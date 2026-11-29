@@ -643,9 +643,9 @@ bool tick_scene() {
     once = scene == settings::SceneOnce;
     speed = mode == settings::DescAudio ? settings::get(settings::SceneSpeed) : 0;
   }
-  // A Theurgy is described like a movie (the user's call, 2026-11-26): the movies' setting, its timing kept, not
-  // recorded as heard.
-  if (playing && c.theurgy) { mode = settings::get(settings::AudioDescription); once = false; speed = 0; }
+  // A Theurgy is described like a movie (the user's call, 2026-11-26): its timing kept, not recorded as heard. Its own
+  // setting since 2026-11-29 (the user's call: off without turning the movies' off).
+  if (playing && c.theurgy) { mode = settings::get(settings::TheurgyDescription); once = false; speed = 0; }
   // The narrator speaks English only: in another language the descriptions are read by the screen reader, translated
   // (the user's call, 2026-11-23: no generated voices).
   if (mode == settings::DescAudio && !core::lang::english()) { mode = settings::DescReader; speed = 0; }

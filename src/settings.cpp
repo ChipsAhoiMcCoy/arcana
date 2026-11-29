@@ -124,6 +124,10 @@ static const Def kDefs[Count] = {
   // voice or the screen reader. A saved 1 from the old on/off toggle is DescAudio.
   {"audio_description", strings::kSetAudioDescription, CatDescription, strings::kHelpAudioDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
    {strings::kOff, strings::kDescAudio, strings::kDescReader}},
+  // a Theurgy's scene in battle (ad.cpp), apart from the movies (the user's call, 2026-11-29). A file from before this row
+  // takes the Movies value, which Theurgies followed until then (load()).
+  {"theurgy_description", strings::kSetTheurgyDescription, CatDescription, strings::kHelpTheurgyDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
+   {strings::kOff, strings::kDescAudio, strings::kDescReader}},
   // the 3D scenes: described, described once (a description heard is not read again), or not; and by whom. The saved
   // scene_description=2 of the old row (Off / narrator / screen reader) meant the screen reader: load() moves it.
   {"scene_description", strings::kSetSceneDescription, CatDescription, strings::kHelpSceneDescription, Unit::Choice, {SceneOff, SceneOnce, SceneOn}, SceneOn,
@@ -193,6 +197,7 @@ static void load() {
     fclose(f);
     // a file from before scene_voice: its scene_description=2 was the screen reader, not "suppress repeated"
     const bool voice_saved = std::ranges::any_of(saved, [](const auto& kv) { return kv.first == "scene_voice"; });
+    const bool theurgy_saved = std::ranges::any_of(saved, [](const auto& kv) { return kv.first == "theurgy_description"; });
     for (auto [key, v] : saved) {
       if (key == "scene_description" && v == DescReader && !voice_saved) {
         g_value[SceneDescription] = SceneOn;
@@ -202,6 +207,7 @@ static void load() {
       for (int i = 0; i < Count; ++i)   // a value the option does not offer (a hand edit) keeps the default
         if (key == kDefs[i].key && std::ranges::find(kDefs[i].values, v) != kDefs[i].values.end()) g_value[i] = v;
     }
+    if (!theurgy_saved) g_value[TheurgyDescription] = g_value[AudioDescription];
   }
   for (int i = 0; i < Count; ++i) apply((Id)i);
 }
@@ -214,7 +220,7 @@ static std::string label(Id id) {
     case Unit::Percent: return strings::count(v, strings::kPercent);
     case Unit::Choice:
       // another language than English has no narrator: its descriptions go to the screen reader (ad.cpp)
-      if (!core::lang::english() && ((id == AudioDescription && v == DescAudio) || id == SceneVoice)) return strings::kDescReader.c_str();
+      if (!core::lang::english() && (((id == AudioDescription || id == TheurgyDescription) && v == DescAudio) || id == SceneVoice)) return strings::kDescReader.c_str();
       return v >= 0 && v < (int)kDefs[id].labels.size() ? std::string(kDefs[id].labels[v].c_str()) : std::to_string(v);
     default: return std::to_string(v);
   }

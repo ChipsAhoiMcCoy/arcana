@@ -538,6 +538,7 @@ inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and w
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
 inline constexpr Tr kHelpEmoteMarks{"The marks that pop over a character's head (the exclamation mark, the sweat drop, \"Zzz\") are said as they appear, in story scenes and in the field: \"Fuuka, awkward\"."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
+inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle is described as it plays: by a narrator's voice, or read by the screen reader."};
 inline constexpr Tr kHelpSceneDescription{"What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only."};
 inline constexpr Tr kHelpSceneVoice{"Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader."};
 inline constexpr Tr kHelpSceneSpeed{"The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines."};
@@ -634,6 +635,7 @@ inline constexpr Tr kSetVoiceEndSound{"When a line ends"};
 inline constexpr Tr kSetSubtitles{"Read subtitles"};
 inline constexpr Tr kSetEmoteMarks{"Emote marks"};
 inline constexpr Tr kSetAudioDescription{"Movies"};
+inline constexpr Tr kSetTheurgyDescription{"Theurgies"};
 inline constexpr Tr kSetSceneDescription{"3D scenes"};
 inline constexpr Tr kSetSceneVoice{"3D scenes read by"};
 inline constexpr Tr kSetSceneSpeed{"Faster narrator in 3D scenes"};

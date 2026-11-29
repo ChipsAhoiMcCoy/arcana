@@ -8,7 +8,7 @@ enum Id { TurnedRooms, AlwaysDash, PoiRange, FloorOnly, WallTones, WallRange, Sh
           Sonar, SonarScope, SonarRange, SonarExits, SonarDoors, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
           MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
           BehindPitch,
-          VoicedLines, VoiceEndSound, Subtitles, EmoteMarks, AudioDescription, SceneDescription, SceneVoice, SceneSpeed,
+          VoicedLines, VoiceEndSound, Subtitles, EmoteMarks, AudioDescription, TheurgyDescription, SceneDescription, SceneVoice, SceneSpeed,
           EntryHints, MenuSpeed, Language, CheckUpdates, Count };
 int get(Id id);   // the value: 0/1, meters, percent, milliseconds or a choice's index
 inline bool on(Id id) { return get(id) != 0; }
@@ -18,7 +18,7 @@ enum Voiced { VoicedRead, VoicedName, VoicedSilent };
 enum EndSound { EndNext, EndPage, EndMessage, EndCursor, EndOff };
 // SonarScope: which points of interest the sonar sounds for.
 enum Scope { ScopeAll, ScopeCategory, ScopeSelected };
-// AudioDescription (the animated movies) and SceneVoice (story scenes in the 3D engine): how a description is given,
+// AudioDescription (the animated movies), TheurgyDescription (a Theurgy's scene in battle) and SceneVoice (story scenes in the 3D engine): how a description is given,
 // by the narrator's recorded voice or as text to the screen reader (ad.cpp). SceneVoice offers no DescOff: that is
 // SceneDescription's.
 enum Description { DescOff, DescAudio, DescReader };
