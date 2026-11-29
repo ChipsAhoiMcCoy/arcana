@@ -1,5 +1,6 @@
 {"movie": "LS_Btl_MixRaidJ_Astrea", "title": "Aigis's Theurgy: Shadow Hound", "cues": [
-{"at": 0.30, "text": "Aigis's eyes glow red as two Personas appear."},
-{"at": 3.30, "text": "One, in a wide hat, rains fiery orbs on the enemy."},
-{"at": 7.00, "text": "The other hurls a blazing spear. The enemy cowers in fear."}
+{"at": 0.30, "text": "Aigis's eyes glow red."},
+{"at": 1.95, "text": "Scathach, in a wide hat, rains fiery orbs and sweeps her cape."},
+{"at": 5.70, "text": "Cu Chulainn's spear blazes gold; he whirls it, glaring."},
+{"at": 9.05, "text": "He hurls it in a streak of flame, and the enemy cowers in fear."}
 ]}

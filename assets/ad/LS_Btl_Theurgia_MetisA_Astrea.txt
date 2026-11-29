@@ -1,3 +1,7 @@
 #scene LS_Btl_Theurgia_MetisA_Astrea
-6.400	3.077	00.mp3	Pink light streaks past, trailing glowing butterflies.
-10.750	2.521	01.mp3	Pink butterfly wings flare behind Metis.
+1.750	1.598	00.mp3	Metis's axe whirls in.
+3.550	2.550	01.mp3	She slams it down in a burst of fire and rock.
+6.500	1.374	02.mp3	Pink streaks whip past.
+8.250	1.986	03.mp3	Butterflies flutter by a white slash.
+10.450	1.128	04.mp3	A pink flare blooms.
+11.800	2.909	05.mp3	Metis swings her axe, wings of light at her back.

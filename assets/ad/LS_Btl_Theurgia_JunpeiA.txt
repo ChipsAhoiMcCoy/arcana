@@ -1,4 +1,6 @@
 #scene LS_Btl_Theurgia_JunpeiA
-0.300	1.039	00.mp3	Junpei grins.
-4.450	1.831	01.mp3	His Persona slashes the enemy.
-6.500	3.582	02.mp3	Junpei raises his sword and brings it down in a golden blast.
+0.300	1.758	00.mp3	Junpei grins, drawing his sword.
+2.300	2.082	01.mp3	His Persona flares as he dashes in.
+4.600	2.526	02.mp3	Red streaks rip the enemy as he slashes past.
+7.330	2.100	03.mp3	He drives down a pillar of golden fire.
+9.650	2.038	04.mp3	Red embers swirl around his Persona.

@@ -1,5 +1,9 @@
 {"movie": "LS_Btl_Theurgia_AragakiA", "title": "Shinjiro's Theurgy: Bleeding Fury", "cues": [
-{"at": 7.85, "text": "Shinjiro wipes blood from his eye."},
-{"at": 10.15, "text": "He leaps and swings his hammer down."},
-{"at": 12.35, "text": "The enemy bursts into dust."}
+{"at": 0.30, "text": "Shinjiro's eye flares red."},
+{"at": 2.05, "text": "Castor charges, lance lowered."},
+{"at": 4.08, "text": "His hammer smashes the enemy in gold."},
+{"at": 6.25, "text": "Castor's blow bursts blood red."},
+{"at": 8.23, "text": "Under red rain, he wipes blood from his eye."},
+{"at": 10.70, "text": "He leaps and whirls the hammer down."},
+{"at": 12.75, "text": "A golden blast bursts the enemy into smoke."}
 ]}

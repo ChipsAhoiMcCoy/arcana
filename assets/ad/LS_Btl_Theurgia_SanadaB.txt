@@ -1,4 +1,6 @@
 #scene LS_Btl_Theurgia_SanadaB
-4.350	2.615	00.mp3	Akihiko rushes in, punching through the enemy.
-7.200	2.104	01.mp3	Glaring, he throws a lightning haymaker.
-9.850	1.159	02.mp3	He holds his guard.
+0.300	2.087	00.mp3	Akihiko's Persona sparks lightning.
+2.600	1.751	01.mp3	He steps out of light and dashes.
+4.850	2.342	02.mp3	He streaks through the enemy, fists crackling.
+7.850	2.444	03.mp3	Teeth bared, he drives a glowing fist forward.
+10.500	1.996	04.mp3	Then he holds his guard as sparks fall.

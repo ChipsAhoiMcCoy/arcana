@@ -1,2 +1,4 @@
 #scene LS_Btl_Theurgia_HukaB
-3.620	0.895	00.mp3	Fuuka glows.
+0.300	1.319	00.mp3	Fuuka's Persona glows.
+1.830	2.284	01.mp3	She raises her hands; light bursts out.
+4.320	1.820	02.mp3	She floats in rings of blue light.

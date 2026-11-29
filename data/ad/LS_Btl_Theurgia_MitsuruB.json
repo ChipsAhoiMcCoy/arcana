@@ -1,4 +1,8 @@
 {"movie": "LS_Btl_Theurgia_MitsuruB", "title": "Mitsuru's Theurgy: Blade of Execution", "cues": [
-{"at": 6.30, "text": "Mitsuru leaps among purple chains."},
-{"at": 9.10, "text": "A glowing sphere bursts over the enemy."}
+{"at": 0.30, "text": "Mitsuru lifts her rapier."},
+{"at": 1.80, "text": "Her Persona whirls its chain whip and strikes."},
+{"at": 4.40, "text": "Great chains pin the enemy. Mitsuru smirks."},
+{"at": 7.00, "text": "She leaps through a burst of light."},
+{"at": 8.85, "text": "A caged sphere bursts over the enemy."},
+{"at": 11.10, "text": "She lands, her Persona at her back."}
 ]}

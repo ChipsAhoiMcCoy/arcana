@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Audio description
+
+- Theurgies are described in full. Their descriptions had to fit between the characters' shouts, which in most Theurgies left a few words: Akihiko's Lightning Spike was just "Akihiko lands a lightning punch." The narrator now speaks over the shouts, lowering them, from the scene's first moment, and finishes over the battle's damage display. Every Theurgy's description was rewritten to follow the move as it plays, and Fuuka's Oracle, which had none, has one.
+
 ### Fixed
 
 - Character voices played far too loud since 0.8.0, in battle, in Tartarus and in story scenes. The new sound dip under scene descriptions reset the game's voice levels to full when the game started, and the game normally keeps voices well below that. The dip now only lowers the game's own levels while a description speaks and puts them back exactly as they were.

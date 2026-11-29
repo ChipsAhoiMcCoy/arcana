@@ -1,3 +1,6 @@
 #scene LS_Btl_Theurgia_JunpeiB
-7.700	1.498	00.mp3	Fire engulfs the enemy.
-10.660	1.174	01.mp3	Chidori heals him.
+0.300	2.660	00.mp3	Junpei's Persona blazes amid fireballs.
+3.300	2.161	01.mp3	He swings, trailing a ribbon of fire.
+5.700	2.481	02.mp3	He leaps high and slashes down, blade blazing.
+8.400	2.405	03.mp3	A girl's glowing silhouette rises behind him.
+11.020	2.249	04.mp3	She melts into golden sparks around him.

@@ -1,4 +1,5 @@
 {"movie": "LS_Btl_MixRaidB", "title": "Your Theurgy: Jack Brothers", "cues": [
-{"at": 0.40, "text": "Jack Frost and Jack-o'-Lantern grin beside you at a microphone."},
-{"at": 4.30, "text": "They leap into confetti."}
+{"at": 0.30, "text": "Jack-o'-Lantern and Jack Frost flank you at a microphone."},
+{"at": 3.60, "text": "They holler into it, grinning ear to ear."},
+{"at": 5.80, "text": "They leap in a burst of stars as confetti rains."}
 ]}

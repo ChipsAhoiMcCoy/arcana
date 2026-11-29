@@ -1,5 +1,8 @@
 {"movie": "LS_Btl_Theurgia_YukariA", "title": "Yukari's Theurgy: Cyclone Arrow", "cues": [
-{"at": 6.45, "text": "Green wind whirls around Yukari and her Persona."},
-{"at": 9.70, "text": "She fires from above in a green blast."},
-{"at": 12.30, "text": "The enemy crumbles."}
+{"at": 0.30, "text": "Yukari's eyes glow red."},
+{"at": 2.50, "text": "She draws a glowing green arrow."},
+{"at": 4.30, "text": "It bursts on the enemy in wind."},
+{"at": 6.50, "text": "Leaves whirl as wind lifts her."},
+{"at": 8.30, "text": "Shielding her eyes, she looses a green blast."},
+{"at": 11.25, "text": "Pillars of light fall. Hand on hip, she watches the enemy crumble."}
 ]}

@@ -1,2 +1,4 @@
 #scene LS_Btl_Theurgia_YukariB
-2.100	2.237	00.mp3	Yukari shoots light into her Persona.
+0.300	1.842	00.mp3	Her Persona's wings frame Yukari.
+2.360	1.500	01.mp3	She draws an arrow of light.
+4.300	1.709	02.mp3	It strikes her Persona in a flare.

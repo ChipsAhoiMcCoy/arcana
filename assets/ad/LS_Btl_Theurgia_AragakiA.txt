@@ -1,4 +1,8 @@
 #scene LS_Btl_Theurgia_AragakiA
-7.850	1.959	00.mp3	Shinjiro wipes blood from his eye.
-10.150	1.880	01.mp3	He leaps and swings his hammer down.
-12.350	1.546	02.mp3	The enemy bursts into dust.
+0.300	1.529	00.mp3	Shinjiro's eye flares red.
+2.050	1.804	01.mp3	Castor charges, lance lowered.
+4.080	1.946	02.mp3	His hammer smashes the enemy in gold.
+6.250	1.779	03.mp3	Castor's blow bursts blood red.
+8.230	2.265	04.mp3	Under red rain, he wipes blood from his eye.
+10.700	1.840	05.mp3	He leaps and whirls the hammer down.
+12.750	2.557	06.mp3	A golden blast bursts the enemy into smoke.

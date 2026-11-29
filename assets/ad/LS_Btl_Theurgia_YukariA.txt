@@ -1,4 +1,7 @@
 #scene LS_Btl_Theurgia_YukariA
-6.450	3.031	00.mp3	Green wind whirls around Yukari and her Persona.
-9.700	2.141	01.mp3	She fires from above in a green blast.
-12.300	1.185	02.mp3	The enemy crumbles.
+0.300	1.569	00.mp3	Yukari's eyes glow red.
+2.500	1.548	01.mp3	She draws a glowing green arrow.
+4.300	1.660	02.mp3	It bursts on the enemy in wind.
+6.500	1.597	03.mp3	Leaves whirl as wind lifts her.
+8.300	2.554	04.mp3	Shielding her eyes, she looses a green blast.
+11.250	3.892	05.mp3	Pillars of light fall. Hand on hip, she watches the enemy crumble.

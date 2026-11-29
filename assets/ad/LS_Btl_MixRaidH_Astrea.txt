@@ -1,3 +1,4 @@
 #scene LS_Btl_MixRaidH_Astrea
-0.300	2.684	00.mp3	Aigis crosses her arms, eyes glowing red.
-3.200	2.434	01.mp3	Two Personas blaze red, blades crossed.
+0.300	2.057	00.mp3	Eyes red, Aigis crosses her arms.
+2.600	3.047	01.mp3	Archangel and Power glare from red light, blades crossed.
+5.850	1.644	02.mp3	Then everything flashes white.
