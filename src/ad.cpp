@@ -410,29 +410,39 @@ void set_movie_volume(UObject* m, float v) {
 // volume options set (by id: the game's code names no category), so the player's levels are never touched. A
 // category's volume multiplies the option's; the system sounds (SYSTEM) keep theirs.
 constexpr const char16_t* kDuckCategories[] = {u"BGM", u"SE", u"VOICE_EVENT", u"VOICE_BATTLE"};
-// The categories' volume as last set (1 = untouched). -1 until the first frame sets them to 1: a dip a crash or an
-// old build left behind ends with the next load.
-float g_cat_volume = -1.0f;
+constexpr size_t kNumDuck = std::size(kDuckCategories);
+// The dip only ever scales the game's own level: its sound data sets VOICE_EVENT and VOICE_BATTLE to 0.2, and setting
+// them to 1 played every voice five times as loud (0.8.0). Each category's volume is read when a dip starts and set
+// back exactly when it ends; nothing is written while no description dips.
+float g_cat_base[kNumDuck] = {};
+float g_cat_dip = 1.0f;   // the dip's factor on the game's levels: 1 = no dip under way
 
-void set_category_volume(float v) {
-  for (const char16_t* name : kDuckCategories) {
-    std::u16string n = name;
+void set_category_dip(float f) {
+  if (g_cat_dip == 1.0f && f != 1.0f) {   // a dip starts: the game's levels as they are now
+    for (size_t i = 0; i < kNumDuck; ++i) {
+      std::u16string n = kDuckCategories[i];
+      Params p = call_static("AtomCategory", "GetVolumeByName", [&](Params& q) { q.set<FString>("CategoryName", make_fstring(n)); });
+      g_cat_base[i] = p.fn ? p.ret<float>() : 1.0f;
+    }
+    log::writef("ad: scene sound levels BGM {:.2f} SE {:.2f} VOICE_EVENT {:.2f} VOICE_BATTLE {:.2f}", g_cat_base[0],
+                g_cat_base[1], g_cat_base[2], g_cat_base[3]);
+  }
+  for (size_t i = 0; i < kNumDuck; ++i) {
+    std::u16string n = kDuckCategories[i];
     call_static("AtomCategory", "SetVolumeByName", [&](Params& p) {
       p.set<FString>("CategoryName", make_fstring(n));
-      p.set<float>("Volume", v);
+      p.set<float>("Volume", g_cat_base[i] * f);
     });
   }
-  g_cat_volume = v;
+  g_cat_dip = f;
 }
 
 // One frame toward the target, as the movie's dip glides.
 void duck_categories(bool on) {
   const float target = on ? kDuck : 1.0f;
-  if (g_cat_volume < 0) { set_category_volume(1.0f); return; }
-  if (g_cat_volume == target) return;
-  if (g_cat_volume == 1.0f || g_cat_volume == kDuck) log::writef("ad: scene sound {}", on ? "dips" : "back");
-  set_category_volume(g_cat_volume < target ? std::min(target, g_cat_volume + kDuckStep)
-                                            : std::max(target, g_cat_volume - kDuckStep));
+  if (g_cat_dip == target) return;
+  if (g_cat_dip == 1.0f || g_cat_dip == kDuck) log::writef("ad: scene sound {}", on ? "dips" : "back");
+  set_category_dip(g_cat_dip < target ? std::min(target, g_cat_dip + kDuckStep) : std::max(target, g_cat_dip - kDuckStep));
 }
 
 void log_endings(const Scene& s) {
@@ -549,7 +559,7 @@ void unload() {
     g_unloading = true;
     close_box(true);
     keys::set_prompt(nullptr);
-    if (g_cat_volume >= 0 && g_cat_volume != 1.0f) set_category_volume(1.0f);   // a dip under way ends with the mod
+    if (g_cat_dip != 1.0f) set_category_dip(1.0f);   // a dip under way ends with the mod
   }, 3000);
   g_unloading = true;
   std::vector<Decoder> list;

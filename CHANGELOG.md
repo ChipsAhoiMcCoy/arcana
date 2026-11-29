@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Character voices played far too loud since 0.8.0, in battle, in Tartarus and in story scenes. The new sound dip under scene descriptions reset the game's voice levels to full when the game started, and the game normally keeps voices well below that. The dip now only lowers the game's own levels while a description speaks and puts them back exactly as they were.
+
 ## 0.8.0
 
 ### Updates
