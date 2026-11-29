@@ -1,0 +1,2 @@
+HP, SP and target at each turn	턴마다 HP, SP와 대상
+Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	매 턴 행동하는 멤버의 이름 뒤에 HP와 SP, 대상의 체력과 상성을 말합니다. 끄면 누구의 턴인지만 말합니다. 1~4는 파티를, 백슬래시는 전체 요약을 읽습니다.

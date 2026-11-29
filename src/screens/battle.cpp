@@ -32,6 +32,7 @@
 #include "hooks.h"
 #include "log.h"
 #include "seh.h"
+#include "settings.h"
 #include <windows.h>
 #include <xinput.h>
 #include <format>
@@ -576,11 +577,15 @@ class BattleScreen : public Screen {
     target_ = WeakObj::of(t);
     // Kept short, it is heard every turn (the user's call, 2026-11-11): HP and SP without their maxima, and the
     // target without its place in the row. A move reads the place; the details and the review key the rest.
-    std::string s = std::format("{}, {}", w_.unit_name(a), w_.hp_sp_short(a));
+    // HP, SP and the target only with Turn summary on (off by default since 2026-11-29, the user's call: the party
+    // keys and the review key read them on demand); whose turn it is is always said.
+    bool summary = settings::on(settings::TurnSummary);
+    std::string s = w_.unit_name(a);
+    if (summary) s += ", " + w_.hp_sp_short(a);
     // The Theurgy gauge (GetUnitTP / GetUnitMaxTP): full means the Theurgy command is open.
     int tp = w_.unit_int("GetUnitTP", a), max_tp = w_.unit_int("GetUnitMaxTP", a);
     if (max_tp > 0 && tp >= max_tp) s += std::string(", ") + strings::kTheurgyReadyWords;
-    if (t) s += ". " + w_.enemy(t);
+    if (t && summary) s += ". " + w_.enemy(t);
     // Main commands the game has greyed out on the wheel (KeyControl: a tutorial's battle, and the last turn of the
     // final battle, where only the Persona's skills are left, 2026-11-11): named, or a press on one goes unanswered.
     std::string locked;

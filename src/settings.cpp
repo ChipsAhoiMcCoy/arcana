@@ -43,9 +43,9 @@ enum class Unit { Toggle, Meters, Percent, Choice };
 // ("Range" under Sonar, "Master" under Volume). The table's order is the menu's order within each category.
 // 2026-11-20 (the user asked to keep it organized as the narrator speed came in): the descriptions left Dialogue and
 // movies for a category of their own, Audio description; Dialogue keeps the game's lines.
-enum Category { CatExploring, CatSonar, CatVolume, CatSound, CatDialogue, CatDescription, CatControls, CatLanguage, CatUpdates, CatCount };
+enum Category { CatExploring, CatSonar, CatVolume, CatSound, CatDialogue, CatDescription, CatBattle, CatControls, CatLanguage, CatUpdates, CatCount };
 static const strings::Tr kCategoryNames[CatCount] = {strings::kCatExploring, strings::kCatSonar, strings::kCatVolume,
-                                                     strings::kCatSound, strings::kCatDialogue, strings::kCatDescription,
+                                                     strings::kCatSound, strings::kCatDialogue, strings::kCatDescription, strings::kBattle,
                                                      strings::kCatControls, strings::kCatLanguage, strings::kCatUpdates};
 struct Def {
   const char* key; strings::Tr name;
@@ -137,6 +137,9 @@ static const Def kDefs[Count] = {
   // the narrator of 3D scenes reads faster, its pitch kept (core/time_stretch, ad.cpp); movies keep their timing
   {"scene_speed", strings::kSetSceneSpeed, CatDescription, strings::kHelpSceneSpeed, Unit::Choice, {0, 1, 2, 3}, 0,
    {strings::kOff, strings::kFaster25, strings::kFaster50, strings::kFaster75}},
+  // a battle turn opens with the acting member's HP and SP and the target's line (battle.cpp announce_top); off by
+  // default since 2026-11-29 (the user's call, to try battles without them: the party keys and Backslash read them)
+  {"turn_summary", strings::kSetTurnSummary, CatBattle, strings::kHelpTurnSummary, Unit::Toggle, {0, 1}, 0},
   {"entry_hints", strings::kSetEntryHints, CatControls, strings::kHelpEntryHints, Unit::Toggle, {0, 1}, 0},
   // the world's time runs faster while a menu is up (menuspeed.cpp): its index into menuspeed's scales
   {"menu_speed", strings::kSetMenuSpeed, CatControls, strings::kHelpMenuSpeed, Unit::Choice, {0, 1, 2, 3}, 0,

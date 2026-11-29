@@ -1,0 +1,2 @@
+HP, SP and target at each turn	ターンごとのHP・SPと対象
+Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	各ターン、行動するメンバーの名前の後にHPとSP、対象の体力と相性を伝えます。オフでは誰のターンかだけを伝えます。1から4でパーティー、バックスラッシュで全体の概要を読みます。

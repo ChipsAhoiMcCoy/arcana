@@ -1,0 +1,2 @@
+HP, SP and target at each turn	每回合的HP、SP和目標
+Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	每回合在行動成員的名字之後說出其HP和SP，以及目標的體力和相性。關閉時只說是誰的回合；1到4讀出隊伍，反斜線讀出完整概要。
