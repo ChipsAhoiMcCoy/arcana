@@ -403,6 +403,38 @@ void set_movie_volume(UObject* m, float v) {
   call(m, p);
 }
 
+// A scene played in the engine (a 3D story scene, a battle's scene, a Theurgy) has no movie sound: its music, sounds
+// and voices are CRI Atom cues. They dip as a movie's sound does, by the CRI categories that group them (cue sheets'
+// CategoryNames): BGM, SE, VOICE_EVENT, VOICE_BATTLE. Each cue is in one of these at most (a voice is VOICE +
+// VOICE_EVENT, so VOICE is left alone: it would dip twice), and none is one of the Configue_* categories the game's
+// volume options set (by id: the game's code names no category), so the player's levels are never touched. A
+// category's volume multiplies the option's; the system sounds (SYSTEM) keep theirs.
+constexpr const char16_t* kDuckCategories[] = {u"BGM", u"SE", u"VOICE_EVENT", u"VOICE_BATTLE"};
+// The categories' volume as last set (1 = untouched). -1 until the first frame sets them to 1: a dip a crash or an
+// old build left behind ends with the next load.
+float g_cat_volume = -1.0f;
+
+void set_category_volume(float v) {
+  for (const char16_t* name : kDuckCategories) {
+    std::u16string n = name;
+    call_static("AtomCategory", "SetVolumeByName", [&](Params& p) {
+      p.set<FString>("CategoryName", make_fstring(n));
+      p.set<float>("Volume", v);
+    });
+  }
+  g_cat_volume = v;
+}
+
+// One frame toward the target, as the movie's dip glides.
+void duck_categories(bool on) {
+  const float target = on ? kDuck : 1.0f;
+  if (g_cat_volume < 0) { set_category_volume(1.0f); return; }
+  if (g_cat_volume == target) return;
+  if (g_cat_volume == 1.0f || g_cat_volume == kDuck) log::writef("ad: scene sound {}", on ? "dips" : "back");
+  set_category_volume(g_cat_volume < target ? std::min(target, g_cat_volume + kDuckStep)
+                                            : std::max(target, g_cat_volume - kDuckStep));
+}
+
 void log_endings(const Scene& s) {
   for (size_t i = 0; i < s.cues.size(); ++i) {
     sched::State st = g_sched.state((int)i);
@@ -511,7 +543,14 @@ bool holding() { return g_box >= 0 || g_releasing; }
 
 void unload() {
   // a box still up lets its scene go (the game thread: it calls the game), and the keys stop coming here
-  hooks::run_on_game_thread([] { close_box(true); keys::set_prompt(nullptr); }, 3000);
+  // On the game thread, between two frames: from here the tick does nothing (it runs on until the mod's frame is
+  // unhooked, and a description still speaking dipped the sound again after it was set back: left low with no mod).
+  hooks::run_on_game_thread([] {
+    g_unloading = true;
+    close_box(true);
+    keys::set_prompt(nullptr);
+    if (g_cat_volume >= 0 && g_cat_volume != 1.0f) set_category_volume(1.0f);   // a dip under way ends with the mod
+  }, 3000);
   g_unloading = true;
   std::vector<Decoder> list;
   { std::lock_guard lk(g_decoders_mu); list.swap(decoders()); }
@@ -563,12 +602,23 @@ Clock clock() {
   return c;
 }
 
+namespace {
+bool tick_scene();
+}
+
 void tick() {
+  if (g_unloading) return;   // unload set the sound back: nothing more of ours plays or dips
   test_tick();
-  UObject* m = playing_mana();   // null for a scene in the engine: its sound is not dipped
+  duck_categories(tick_scene());
+}
+
+namespace {
+// The description's frame; true while a scene in the engine has the narrator speaking over it (duck_categories).
+bool tick_scene() {
+  UObject* m = playing_mana();   // null for a scene in the engine: its sound dips by category (duck_categories)
   Clock c = clock();
   bool playing = c.playing;
-  if (!playing && !g_was_playing && g_sched.playing() < 0) return;   // nothing on, nothing finishing
+  if (!playing && !g_was_playing && g_sched.playing() < 0) return false;   // nothing on, nothing finishing
   // Movies and scenes each have their setting: off, the narrator's voice, or the screen reader. A description
   // finishing after its movie keeps the mode it started in.
   // A 3D scene: SceneDescription says whether (and whether once), SceneVoice by whom.
@@ -592,7 +642,7 @@ void tick() {
   if (mode == settings::DescOff) {
     close_box(playing);
     if (g_was_playing) { stop_all(); g_was_playing = false; g_scene.reset(); g_key.clear(); }
-    return;
+    return false;
   }
   if (playing && (!g_was_playing || g_key != key_of(c.movie) || mode != g_mode || once != g_once || speed != g_speed)) {
     // a movie starts (or the source changed under a running player, or the setting changed): load its
@@ -627,7 +677,7 @@ void tick() {
   }
   g_was_playing = playing;
   std::shared_ptr<Scene> s = g_scene;
-  if (!s || !s->ready) return;
+  if (!s || !s->ready) return false;
 
   bool reader = g_mode == settings::DescReader;
   audio::Narration n = audio::narration();
@@ -757,18 +807,24 @@ void tick() {
   }
   if (g_sched.playing() < 0) g_cur = -1;
   log_endings(*s);
+  // A scene in the engine dips its CRI sound while the narrator speaks (paused for a voice line, it does not): a
+  // description said on after its battle scene ended dips the fight's sound until it ends.
+  const audio::Narration now = audio::narration();
+  const bool dip = !m && g_cur >= 0 && now.id == g_voice_id && now.active && !now.paused;
   if (!playing) {   // the movie is over: keep the scene until a last description has played out
     if (g_sched.playing() < 0) { g_scene.reset(); g_key.clear(); }
-    return;
+    return dip;
   }
-  if (!m) return;   // a scene in the engine: no movie sound to dip
+  if (!m) return dip;   // a scene in the engine: its sound dips by category
   // the movie's own sound dips while a description speaks
   float target = g_base_volume * (g_cur >= 0 && !c.paused ? kDuck : 1.0f);
   if (g_volume != target) {
     g_volume = g_volume < target ? std::min(target, g_volume + kDuckStep) : std::max(target, g_volume - kDuckStep);
     set_movie_volume(m, g_volume);
   }
+  return false;
 }
+}  // namespace
 
 void register_routes() {
   keys::set_prompt([](uint32_t vk, bool repeat) {

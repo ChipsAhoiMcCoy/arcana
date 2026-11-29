@@ -46,6 +46,9 @@
 - A skill or attack that hits the same one several times reads every hit's damage again, as each hit lands, and the last hit adds what they came to: "38 damage", "57 damage", "97 damage, 192 total". Players asked to hear each number back; since the last release these hits were added up into one line per unit at the last hit ("192 damage in all"). With the game's damage numbers switched off, it is still one line at the end.
 - Quick party checks in battle. The number keys 1 to 4 (outside battle they pick a kind of point of interest) are now your party's four slots: the first press says that member's name and HP, and each press of the same key after it the next part: SP, ailments, buffs and debuffs, the Theurgy gauge, then HP again. The name is only said when you switch to another slot. Shift with the key goes back a part. 5 says the navigator's SP on its own (Shift+Apostrophe still reads the whole party with her). On a controller, hold both triggers: the D-pad's up, right, down and left are the four slots, and A is the navigator.
 
+### Audio description
+- The narrator now dips the game's sound in 3D story scenes, battle scenes and Theurgies, as it already did in the animated movies. The narrator was always as loud there as in the movies, but the scene's music and sounds played on at full volume underneath. Now they drop to the same level a movie's sound drops to while a description speaks, and come back up when it ends or pauses for a character's line. Your game volume settings aren't touched.
+
 ## 0.7.0
 
 ### Menus
