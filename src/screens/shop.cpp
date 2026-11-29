@@ -27,6 +27,7 @@
 #include "screens/util.h"
 #include "screens/camp_util.h"
 #include "bmdfile.h"
+#include "calendar.h"
 #include "gametext.h"
 #include "core/battle_text.h"
 #include "core/strings.h"
@@ -128,7 +129,7 @@ class ShopScreen : public MenuScreen {
   }
   // A sale day: the daily script (MAIN_Facility) sets flag 0x20000052 on Mondays for the police station and 0x20000053
   // on Saturdays for Aohige Pharmacy. The shop draws a SALE badge and its rows already hold the lowered prices; the
-  // sale greeting plays only on a second visit that day, so the title says it.
+  // sale greeting plays only on a second visit that day, so the title says it (once a day: decide_sale_line).
   bool on_sale() {
     UObject* o = shop();
     if (!o) return false;
@@ -246,7 +247,7 @@ class ShopScreen : public MenuScreen {
   // The money is not said on entry (the status key reads it; the user's call, 2026-11-17).
   std::string title() override {
     std::string t = antique() ? strings::kAntiqueShop.c_str() : strings::kShop.c_str();
-    return on_sale() ? t + ", " + strings::kShopSale.c_str() : t;
+    return sale_line_ ? t + ", " + strings::kShopSale.c_str() : t;
   }
   // F1: the keys of the state in front (the weapon shop's lists switch member with Q / E, the sell list category).
   std::string keys() {
@@ -263,7 +264,23 @@ class ShopScreen : public MenuScreen {
     if (yes_no(st)) return s()[0x3B8] ? strings::kChooseKeys() : strings::kShopYesNoKeys();
     return st == 6 || st == 0x10 ? strings::kListKeys() : "";
   }
-  void on_enter() override { screens::set_keys([this] { return keys(); }); }
+  // The sale is said with the title on the first opening of that shop on a sale day, not on every visit (the user's
+  // call, 2026-11-28): each shop remembers the game day (CldBpFuncLib's total day) it last said it.
+  bool sale_line_ = false;
+  void decide_sale_line() {
+    static int said_day[2] = {-1, -1};   // police station, Aohige Pharmacy
+    sale_line_ = false;
+    UObject* o = shop();
+    int k = !o ? -1 : is_a(o, "FclWeaponShop") ? 0 : is_a(o, "FclItemShop") ? 1 : -1;
+    int day = calendar::now().total;
+    if (k < 0 || day < 0 || !on_sale() || said_day[k] == day) return;
+    said_day[k] = day;
+    sale_line_ = true;
+  }
+  void on_enter() override {
+    screens::set_keys([this] { return keys(); });
+    if (!screens::returning()) decide_sale_line();
+  }
   void on_tick() override {
     int st = state();
     // The compare view draws its panel as pictures; the keys are the game's (up / down the row, Q / E the member).
