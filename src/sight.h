@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "ue/ue.h"
 
 namespace p3a::sight {
 // Where Tartarus Shadows can see the hero, in sound (the Shadow sight setting):
@@ -10,6 +11,7 @@ namespace p3a::sight {
 // cone for the hero's pace, the trace walls block). Shadows already hunting the hero are left out.
 void tick();      // game thread, with no screen or message up; plays only while the player walks the field
 void install();   // dev route /sight
+bool ambush_clear(ue::UObject* target, const ue::FVector& at, bool tutorial);
 // The sound test: 1.2 s of one sound. 0: a zone halfway through the range; 1: at its edge; 2: hidden.
 void demo(int which);
 }  // namespace p3a::sight

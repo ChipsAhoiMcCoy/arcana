@@ -462,6 +462,8 @@ inline constexpr Tr kPadLayer{"Hold both triggers, then"};
 inline constexpr Tr kPadScanKeys{"Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it."};
 // F1 in the field: the walk that uses its point (Shift+Period; RT on the right stick's point in top-down mode).
 inline constexpr Tr kFieldWalkUseKeys{"{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again."};
+inline constexpr Tr kSetAmbushController{"Controller ambush"};
+inline constexpr Tr kHelpAmbushController{"Hold both triggers and press X to ambush the selected Shadow in Tartarus."};
 // The mod settings menu (settings.cpp)
 inline constexpr Tr kModSettings{"Mod settings"};
 inline constexpr Tr kModSettingsClosed{"Mod settings closed"};
@@ -730,6 +732,9 @@ inline constexpr Tr kRareFleeing{"Rare Shadow fleeing"};
 inline constexpr Tr kRareGotAway{"Rare Shadow got away"};
 inline constexpr Tr kNothingNearbyFull{"Nothing nearby"};
 inline constexpr Tr kNothingSelected{"Nothing selected"};
+inline constexpr Tr kAmbushSelectShadow{"Select a Shadow while exploring Tartarus"};
+inline constexpr Tr kAmbushNotAvailable{"Ambush is unavailable now"};
+inline constexpr Tr kAmbushNoLanding{"No clear place to strike from behind"};
 inline constexpr Tr kOClock{"o'clock"};                 // after the hour, a direction by the clock face: "2 o'clock"
 // The compass in the top-down mode (north fixed): a bearing's eight points, from north clockwise.
 inline constexpr Tr kCompass[8] = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
@@ -1074,6 +1079,7 @@ inline constexpr Tr kKeyHelpWalk{"Walk to the selected point of interest, or sto
 inline constexpr Tr kKeyHelpPoiNearest{"Select the nearest point of interest of any kind; again, the next nearest"};
 inline constexpr Tr kKeyHelpPoiNearestPrev{"Back through the points of interest of any kind, toward the nearest"};
 inline constexpr Tr kKeyHelpWalkUse{"Walk to the selected point of interest and use it: check, talk or open"};
+inline constexpr Tr kKeyHelpAmbush{"Move behind the selected Shadow in Tartarus and strike"};
 // A number key's category ("Shadows: the nearest, again the next; Shift goes back").
 inline constexpr Tr kKeyHelpPoiCatKey{"the nearest, again the next; Shift goes back"};
 inline constexpr Tr kKeyHelpPoiCatBack{"back toward the nearest; first, the farthest"};

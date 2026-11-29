@@ -6,7 +6,6 @@
 #include "hooks.h"
 #include "log.h"
 #include "poi.h"
-#include "seh.h"
 #include "world.h"
 #include <algorithm>
 #include <cmath>
@@ -60,49 +59,6 @@ void dev_tick(ULONGLONG now) {
 }
 
 void install_dev() {
-  // Dev: the field strike without a key. A posted Ctrl reaches the game's input layer but never starts the attack
-  // (2026-10-27); the dungeon component's state machine does: NextBehavior = Attack (7) while Behavior is Free (1)
-  // swings once and returns to Free. The player strikes with Ctrl as usual.
-  dev::route("/strike", [](const dev::Request&, int&) {
-    auto out = std::make_shared<std::string>("no dungeon player\n");
-    hooks::run_on_game_thread([out] {
-      if (!ue::known_build()) { *out = "another build of the game\n"; return; }   // the offsets below are this build's
-      ue::UObject* c = ue::find_first("FldPlayerDungeonComp");
-      if (!c) return;
-      int32_t* b = ue::field<int32_t>(c, "Behavior");
-      int32_t* nb = ue::field<int32_t>(c, "NextBehavior");
-      if (!b || !nb) return;
-      if (*b != 1) { *out = std::format("busy (behavior {})\n", *b); return; }
-      // The attack looks its data up by AttackId (+0x514) in a native set at +0x188 (elements of 0x3c: key +0,
-      // next +0x34; buckets inline at +0x1c0 or behind +0x1c8, size +0x1d0) and reads through null when the id is
-      // missing: that crashed right after a battle (P3R.exe+0x1125183, 2026-10-27). Same lookup here first.
-      uint8_t* p = (uint8_t*)c;
-      // A fresh session's AttackId is 0, which has no data; a real first swing uses 1 (the combo's first blow).
-      auto has = [&](int32_t id) {
-      bool found = false;
-      guarded([&] {
-        if (*(int32_t*)(p + 0x190) == *(int32_t*)(p + 0x1bc)) return;   // empty
-        int32_t* buckets = *(int32_t**)(p + 0x1c8) ? *(int32_t**)(p + 0x1c8) : (int32_t*)(p + 0x1c0);
-        int32_t idx = buckets[(*(int32_t*)(p + 0x1d0) - 1) & id];
-        uint8_t* elems = *(uint8_t**)(p + 0x188);
-        for (int n = 0; idx != -1 && n < 64; ++n) {
-          uint8_t* e = elems + (size_t)idx * 0x3c;
-          if (*(int32_t*)e == id) { found = true; return; }
-          idx = *(int32_t*)(e + 0x34);
-        }
-      });
-      return found;
-      };
-      int32_t* id = (int32_t*)(p + 0x514);
-      if (!has(*id)) {
-        if (!has(1)) { *out = std::format("no attack data for id {}\n", *id); return; }
-        *id = 1;
-      }
-      *nb = 7;
-      *out = "ok\n";
-    });
-    return *out;
-  }, "field strike in Tartarus (dev)");
   dev::route("/nav", [](const dev::Request& r, int&) {
     if (dev::has(r, "walk")) {
       int obj = (int)dev::arg_int(r, "walk", -1);

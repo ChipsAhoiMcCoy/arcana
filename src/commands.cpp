@@ -11,6 +11,7 @@
 #include "nav.h"
 #include "party.h"
 #include "settings.h"
+#include "shadow.h"
 #include "poi.h"
 #include "calendar.h"
 #include "screens/screen.h"
@@ -125,6 +126,21 @@ static void walk_selected() {
   nav::walk_to(p.obj, p.name);
 }
 
+static int ambush_layout(poi::Poi& p) {
+  if (!world::in_control()) return 0;
+  const int layout = poi::tartarus_layout();
+  return layout && poi::selected(p) && p.kind == poi::Kind::Enemy ? layout : 0;
+}
+
+static void ambush_selected() {
+  poi::Poi p{};
+  if (const int layout = ambush_layout(p)) shadow::ambush(p.obj, layout == poi::kTartarusTutorialLayout);
+  else speech::speak(strings::kAmbushSelectShadow.c_str(), true);
+}
+
+void set_ambush_pad(bool on) {
+  keys::bind_pad("shadow.ambush", on ? XINPUT_GAMEPAD_X : 0);
+}
 
 void install() {
   using namespace keys;
@@ -132,6 +148,9 @@ void install() {
   bind(VK_F1, Shift, "help.mod", strings::kKeyHelpModKeys.en, [] { speech::speak(keys::help(), true); });
   bind(VK_F2, None, "settings", strings::kKeyHelpSettings.en, settings::open);
   bind(VK_F3, None, "sonar", strings::kKeyHelpSonar.en, sonar::toggle);
+  bind(VK_F12, None, "shadow.ambush", strings::kKeyHelpAmbush.en, ambush_selected);
+  bind_when("shadow.ambush", [] { poi::Poi p{}; return ambush_layout(p) != 0; });
+  set_ambush_pad(settings::on(settings::AmbushController));
   bind(VK_OEM_2, None, "where", strings::kKeyHelpWhere.en, where_am_i);                                             // /
   bind(VK_OEM_2, Shift, "stats", strings::kKeyHelpStats.en, [] {                                                    // Shift+/
     std::string s = stats::describe();
