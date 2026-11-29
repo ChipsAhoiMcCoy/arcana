@@ -201,6 +201,9 @@ class BattleScreen : public Screen {
   // object is said once, when its page is built.
   int helps_ = watch::want("BP_BtlGuiJyokyoHelp_C", true);
   std::set<WeakObj::Key> helps_said_;
+  WeakObj::Key help_last_{};        // the banner said last and its words: said again for a refused confirm
+  std::string help_last_text_;
+  uint64_t refused_seen_ = refused_confirms();
   // A banner's message as its draw object holds it; page null until the game built it.
   struct HelpMsg { UObject* bmd = nullptr; int dialog = -1, page_no = 0; void* page = nullptr; };
   static bool help_msg(UObject* m, HelpMsg& out) {
@@ -292,6 +295,16 @@ class BattleScreen : public Screen {
       if (!core::has_words(text)) continue;
       log::writef("battle: banner {}{}", name, from_file ? " (from the file)" : "");
       speech::speak(text, false);
+      help_last_ = key;
+      help_last_text_ = text;
+    }
+    // A confirm on a skill its user cannot pay for while that banner is still up: the game makes no new one.
+    if (uint64_t n = refused_confirms(); n != refused_seen_) {
+      refused_seen_ = n;
+      if (live.count(help_last_) && !help_last_text_.empty()) {
+        log::writef("battle: banner again (a refused confirm)");
+        speech::speak(help_last_text_, true);
+      }
     }
     std::erase_if(helps_said_, [&](const WeakObj::Key& k) { return !live.count(k); });
   }

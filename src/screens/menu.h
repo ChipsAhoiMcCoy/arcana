@@ -158,6 +158,8 @@ class MenuScreen : public Screen, public ui::Screen {
   virtual void on_enter() {}
   virtual void on_tick() {}   // before the navigator's pull: refresh the model here
   virtual void on_leave() {}
+  // The host pressed the game's confirm on row `i` of list `key` (the press goes to the game this frame).
+  virtual void on_game_confirm(const std::string& key, int i) {}
   Mirror& mirror(std::string key, std::function<int()> cursor);
   Mirror* mirror_of(const std::string& key);
   // Confirm in the game on the mirrored item once its cursor is there.

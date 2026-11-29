@@ -115,6 +115,10 @@ class BattleSkills : public BattleList {
     if (int c = m_.cursor(); c >= 0) b.set_start(slot(std::format("skills.{}", pid), c));
   }
   void on_tick() override { m_.key = std::format("skills.{}", persona()); }
+  void on_game_confirm(const std::string&, int i) override {
+    auto* ids = skill_ids();
+    if (ids && i >= 0 && i < ids->num && w_.cannot_afford(ids->data[i], acting_member())) ++refused_confirms();
+  }
   // The focused skill, what it does, then the acting member's own details.
   int focused_skill() { return focused_row(m_.key); }
   bool has_details() override { return focused_skill() >= 0; }

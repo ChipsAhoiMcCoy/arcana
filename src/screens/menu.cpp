@@ -484,6 +484,7 @@ struct MenuHost {
       else if (m.seen == s.pending_confirm_ && ready(m)) {
         log::writef("menu: confirm {}#{}", m.key, s.pending_confirm_);
         MenuScreen::press_game(m.confirm_vk, XINPUT_GAMEPAD_A);
+        s.on_game_confirm(m.key, s.pending_confirm_);
         s.confirm_mirror_ = nullptr;
         s.pending_confirm_ = -1;
       }

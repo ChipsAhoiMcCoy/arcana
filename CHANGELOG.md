@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- "Insufficient SP!" in battle is said again each time you confirm a skill you cannot pay for. The game keeps showing the one message while it is up and makes no new one, so a second confirm said nothing.
+
 ## 0.8.1
 
 ### Audio description

@@ -13,6 +13,11 @@ struct BattleObjects {
 };
 inline BattleObjects& battle_objects() { static BattleObjects o; return o; }
 
+// Confirms the skill list pressed on a skill its user cannot pay for (battle_menus.cpp counts them). The game answers
+// with a banner ("Insufficient SP!"), but BP_BtlGuiIcon CreateJyokyoHelp makes none while one of the same msgNo is
+// still up, so the battle screen (watch_help) says the live banner again for each one.
+inline uint64_t& refused_confirms() { static uint64_t n = 0; return n; }
+
 // The GUI's state: 0 when no battle menu is up (or no battle).
 inline int gui_state() {
   ue::UObject* g = battle_objects().gui.get();
