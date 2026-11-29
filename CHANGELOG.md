@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Menu animation speed now covers Shuffle Time and the victory screen. The cards deal, spin and play their effects faster, and the results pages slide in, move on to the level-ups and close faster. A card row, a Persona's status page or a results page waiting for your key runs at normal speed. Attacks, skills and the enemies' turns are unchanged.
+
 ### Fixed
 
 - "Insufficient SP!" in battle is said again each time you confirm a skill you cannot pay for. The game keeps showing the one message while it is up and makes no new one, so a second confirm said nothing.

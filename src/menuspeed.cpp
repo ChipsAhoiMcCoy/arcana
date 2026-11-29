@@ -7,6 +7,7 @@
 #include "settings.h"
 #include "watch.h"
 #include "world.h"
+#include "screens/battle.h"
 #include "screens/battle_state.h"
 #include "screens/camp.h"
 #include "screens/menu.h"
@@ -44,10 +45,25 @@ static float scale_wanted() {
 //   BP_BtlGuiComponent SetBindTimer, then SetState(1)); BP_BtlGuiBaseActor holds BindFlag until its timer binds them.
 //   A list (skills, items, Theurgy, targets, ...): its MenuScreen opening and not yet said (the list's slide-in; the
 //   Theurgy list's InAnimEnd is the end of its 0.9 s opening timeline).
+// After the fighting, Shuffle Time and the victory screen (MenuScreen::speeds_in_battle) are sped whenever the game is at
+// work on them, as a menu outside battle is (MenuScreen::busy: the cards dealing and playing their effects, a results
+// page sliding in, the wait before the level-ups); a card or page waiting for the player keeps the game's time. The
+// result phase between them (the last card's effect gone, the results not up yet; the results closing) is sped too.
 static bool battle_menu_opening() {
   using namespace screens;
   g_why = "battle";
   g_busy = "";
+  if (auto* m = dynamic_cast<MenuScreen*>(current()); m && m->speeds_in_battle()) {
+    const char* busy = nullptr;
+    guarded([&] { busy = m->busy(); });
+    g_why = m->id();
+    g_busy = busy ? busy : "";
+    return busy != nullptr;
+  }
+  if (!current() && !msg::current().open && result_phase()) {
+    int s = result_state(result_ui());
+    if (s <= 0 || s == 8) { g_why = "results"; g_busy = s == 8 ? "closing" : "between Shuffle Time and the results"; return true; }
+  }
   if (gui_state() == 0) return false;
   if (auto* m = dynamic_cast<MenuScreen*>(current())) {
     if (std::string_view(m->id()).starts_with("battle_") && m->opening()) { g_why = m->id(); g_busy = "opening"; return true; }

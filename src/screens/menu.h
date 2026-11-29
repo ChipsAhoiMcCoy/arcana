@@ -85,7 +85,10 @@ class MenuScreen : public Screen, public ui::Screen {
   // game; or the game's own page or prompt is over it (the player reads or answers it). Anything else (opening, a
   // transition, a list's slide) is the game at work: the menu speed runs only then (menuspeed.cpp), so what the game
   // times while a menu sits idle (Igor's and the shopkeepers' idle lines) keeps its pace.
-  const char* busy();   // what the game is at, or null while the menu waits for the player (the log's reason)
+  // A screen whose game page animates with no list to wait on (the victory screen, Shuffle Time) says more here; in a
+  // battle such a screen's busy time is sped too (speeds_in_battle), not only its opening.
+  virtual const char* busy();   // what the game is at, or null while the menu waits for the player (the log's reason)
+  virtual bool speeds_in_battle() { return false; }
   // Opened and not yet said: the menu has not taken input since it opened (a battle list's fly-in).
   bool opening() const { return entry_due_; }
   // Whether the menu has the keys now (false: something of the game's is over it, a term's page, a prompt).

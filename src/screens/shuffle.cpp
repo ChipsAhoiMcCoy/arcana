@@ -299,6 +299,14 @@ class ShuffleScreen : public MenuScreen {
     };
   }
   const char* id() const override { return "shuffle"; }
+  // Menu animation speed runs while the cards deal, spin and play their effects (the row not taking input); a Persona
+  // card's status page or the overstock list waiting for the player runs at the game's time.
+  bool speeds_in_battle() override { return true; }
+  const char* busy() override {
+    UObject* ui = shuffle_ui();
+    if (ui && (persona_page(ui) || overstock_stats(ui))) return nullptr;
+    return MenuScreen::busy();
+  }
   int priority() const override { return 26; }
   // Every card it lets you take is taken: the deal is over once their effects are (a Persona card's status page). The
   // actor outlives it, through the victory screen that always follows (it read the taken card again over the

@@ -270,6 +270,20 @@ class BattleResultScreen : public MenuScreen {
     return strings::kVictory.c_str();
   }
   bool opening_interrupts() override { return false; }
+  // Menu animation speed runs while the game is at work on a page: a page sliding in until its OK key help is up, the
+  // summary's wait before the level-ups slide in by themselves (SecondChangeToLevup, game time), the presses that take
+  // the player past a page, a Persona's status page until its stats are said. A page waiting for its OK runs at the
+  // game's time.
+  bool speeds_in_battle() override { return true; }
+  const char* busy() override {
+    if (const char* b = MenuScreen::busy()) return b;
+    UObject* ui = result_ui();
+    int s = result_state(ui);
+    if (s == 7) return persona_ ? nullptr : "a status page coming";
+    if (finishing_) return "pressing past the page";
+    if (s == 1 && !pending_.empty()) return "the level-ups coming";
+    return ui && takes_press(ui) ? nullptr : "the page sliding in";
+  }
   // A status page said already, back from a window over it: the line in focus. One not said yet (back from the
   // skill-learning list, the skill now in) is said by on_tick, level first ("Level up! Satan" came twice, 2026-11-12).
   bool announce_entry() override { return state_ == 7 && persona_ != 0; }
