@@ -229,6 +229,10 @@ inline constexpr Tr kLevelUp{"Level up!"};
 // EBtlDataBadStatus 0..13
 inline constexpr Tr kBadStatus[] = {"is dizzy", "is charmed", "is distressed", "panics", "is afraid", "is enraged", "is frozen", "is shocked",
                                             "is poisoned", "", "", "", "", "is down"};
+// An ailment ending (EBtlDataBadStatus 0..8; empty = not said).
+inline constexpr Tr kBadStatusEnds[] = {"is no longer dizzy", "is no longer charmed", "is no longer distressed", "is no longer panicked",
+                                        "is no longer afraid", "is no longer enraged", "is no longer frozen", "is no longer shocked",
+                                        "is no longer poisoned", "", "", "", "", ""};
 // A unit's ailments as they stand (EBtlDataBadStatus; empty = not said): on focus and in the details.
 inline constexpr Tr kAilments[] = {"Dizzy", "Charmed", "Distressed", "Panicked", "Afraid", "Enraged", "Frozen", "Shocked",
                                             "Poisoned", "Orgia Mode", "Overheated", "Time bomb", "", "Down"};

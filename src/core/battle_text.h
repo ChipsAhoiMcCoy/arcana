@@ -45,6 +45,7 @@ std::string shop_mode_name(int mode);
 // more than the player has (`yen` below 0: not known); else just "not now".
 const char* cannot_buy_reason(int stock, int have, int price, int yen);
 // A battle banner (jyokyohelp_*, by its message name) that repeats what is said already: an ailment taken ("Inflicted
-// with Freeze!": the unit's own line says who), and the blank and test entries.
+// with Freeze!": the unit's own line says who), an ailment ending ("Status ailment recovered!": the unit's own "is no
+// longer charmed" says who and what), and the blank and test entries.
 bool banner_said_elsewhere(std::string_view name);
 }  // namespace p3a::core

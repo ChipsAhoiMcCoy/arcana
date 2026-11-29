@@ -548,6 +548,11 @@ class BattleScreen : public Screen {
               speech::speak(std::format("{} {}", cur.name, strings::kBadStatus[t]), false);
               if (t == 13 && cur.enemy) downed_since_turn_ = true;
             }
+          // An ailment ending on a unit still standing, by name (the game's own banner, BADSTATUS_REC, names no one
+          // and is not said). Death clears every bit (status 0 at 0 HP): not an ending.
+          uint32_t lost = cur.hp > 0 && it->second.hp > 0 ? it->second.status & ~cur.status : 0;
+          for (int t = 0; t <= 8; ++t)
+            if (lost & (1u << t)) speech::speak(std::format("{} {}", cur.name, strings::kBadStatusEnds[t]), false);
         }
         next[key] = cur;
       }

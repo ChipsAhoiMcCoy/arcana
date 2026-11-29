@@ -5,6 +5,7 @@
 ### Fixed
 
 - "Insufficient SP!" in battle is said again each time you confirm a skill you cannot pay for. The game keeps showing the one message while it is up and makes no new one, so a second confirm said nothing.
+- An ailment wearing off in battle names who and what ("Bestial Wheel is no longer charmed") instead of the game's own "Status ailment recovered!", which says neither.
 
 ## 0.8.1
 

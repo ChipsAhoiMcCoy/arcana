@@ -149,6 +149,7 @@ TEST_CASE("battle_text: Analyze's affinity panel") {
 TEST_CASE("banner_said_elsewhere: ailments taken, blank and test banners") {
   using p3a::core::banner_said_elsewhere;
   CHECK(banner_said_elsewhere("jyokyohelp_SET_BAD_FREEZE"));
+  CHECK(banner_said_elsewhere("jyokyohelp_BADSTATUS_REC"));
   CHECK(banner_said_elsewhere("jyokyohelp_BLANK"));
   CHECK(banner_said_elsewhere("jyokyohelp_LOCALIZATION_TEST"));
   CHECK_FALSE(banner_said_elsewhere("jyokyohelp_BOSS015"));

@@ -120,7 +120,7 @@ const char* cannot_buy_reason(int stock, int have, int price, int yen) {
 }
 
 bool banner_said_elsewhere(std::string_view name) {
-  return name.starts_with("jyokyohelp_SET_BAD_") || name.starts_with("jyokyohelp_BLANK") ||
+  return name.starts_with("jyokyohelp_SET_BAD_") || name == "jyokyohelp_BADSTATUS_REC" || name.starts_with("jyokyohelp_BLANK") ||
          name.starts_with("jyokyohelp_LOCALIZATION");
 }
 }  // namespace p3a::core
