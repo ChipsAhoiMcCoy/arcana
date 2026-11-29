@@ -17,6 +17,8 @@ void set_relaxed_reaper(bool on);
 // The Always advantage option: a battle a roaming Shadow starts begins with the party's advantage, however the two
 // met. Game thread, every frame (field and battle).
 void advantage_tick();
+// While the player controls the hero in Tartarus, move behind the selected Shadow and request a field strike.
+void ambush(const ue::WeakObj& target, bool tutorial);
 // The sound test: 1.5 s of the nearest Shadow's snarl, ahead. 0 facing the hero, 1 hunting him, 2 its back turned.
 void demo(int which);
 // The enemy manager's list (AFldEnemyManager.Enemies, FFldEnemyHolder): each Shadow's actor beside the component

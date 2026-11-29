@@ -89,13 +89,19 @@ bool area_ids(int& major, int& minor) {
 
 int banner_floor() { return g_banner_floor; }
 
-int tartarus_floor() {
+int tartarus_layout() {
+  // The tutorial is displayed as 2F but has its own layout ID.
   static const int dcid = watch::want("FldDungeonControlActor");
   UObject* dc = watch::get(dcid);
   if (!dc || !ue::known_build()) return 0;   // this build's offsets
   int32_t dungeon = 0, floor = 0;
   guarded([&] { int32_t* f = (int32_t*)((uint8_t*)dc + 0x2A0); dungeon = f[0]; floor = f[1]; });
-  return dungeon == 299 && floor >= 1 && floor < 264 ? floor : 0;
+  return dungeon == 299 && floor >= 1 && floor <= kTartarusTutorialLayout ? floor : 0;
+}
+
+int tartarus_floor() {
+  const int layout = tartarus_layout();
+  return layout == kTartarusTutorialLayout ? 0 : layout;
 }
 
 static std::string area_name_now();

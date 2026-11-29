@@ -27,9 +27,11 @@
 #include "flow.h"
 #include "hooks.h"
 #include "log.h"
+#include "nav.h"
 #include "poi.h"
 #include "seh.h"
 #include "settings.h"
+#include "sight.h"
 #include "speech.h"
 #include "watch.h"
 #include "world.h"
@@ -490,7 +492,57 @@ const audio::Pcm& drone_pcm() {
 // its direction from his facing as it starts (AttackForward, written on its first frame, FUN_141124420): turned while
 // the swing is asked for (NextBehavior Attack) the game aims it itself; caught on its first frame instead,
 // AttackForward is set too. Each blow of a combo is aimed again. Every swing is logged, with or without a Shadow.
-constexpr int32_t kBehaviorAttack = 7;   // FldPlayerDungeonComp.Behavior: 1 Free, 7 Attack (nav.cpp's /strike)
+constexpr int32_t kBehaviorAttack = 7;   // FldPlayerDungeonComp.Behavior: 1 Free, 7 Attack
+bool g_ambush_swing = false;
+
+struct StrikeRequest {
+  int32_t* next = nullptr;
+  int32_t* id = nullptr;
+  int32_t value = 0;
+
+  std::string prepare(UObject* comp) {
+    if (!comp) return "no dungeon player\n";
+    auto* behavior = field<int32_t>(comp, "Behavior");
+    next = field<int32_t>(comp, "NextBehavior");
+    if (!behavior || !next) return "no dungeon player\n";
+    if (*behavior != 1) return std::format("busy (behavior {})\n", *behavior);
+
+    // The engine uses AttackId as a key in this native set. A fresh AttackId of 0 may have no data.
+    auto* p = reinterpret_cast<uint8_t*>(comp);
+    auto has = [p](int32_t key) {
+      bool found = false;
+      guarded([&] {
+        if (*(int32_t*)(p + 0x190) == *(int32_t*)(p + 0x1bc)) return;
+        const int32_t count = *(int32_t*)(p + 0x1d0);
+        auto* buckets = *(int32_t**)(p + 0x1c8);
+        if (!buckets) buckets = (int32_t*)(p + 0x1c0);
+        auto* entries = *(uint8_t**)(p + 0x188);
+        if (count <= 0 || !entries) return;
+        int32_t index = buckets[(count - 1) & key];
+        for (int n = 0; index >= 0 && n < 64; ++n) {
+          auto* entry = entries + static_cast<size_t>(index) * 0x3c;
+          if (*(int32_t*)entry == key) { found = true; return; }
+          index = *(int32_t*)(entry + 0x34);
+        }
+      });
+      return found;
+    };
+    id = field<int32_t>(comp, "AttackId");
+    if (!id) return "no attack ID\n";
+    value = *id;
+    if (!has(value)) {
+      if (!has(1)) return std::format("no attack data for id {}\n", value);
+      value = 1;
+    }
+    return {};
+  }
+
+  void start() const {
+    *id = value;
+    *next = kBehaviorAttack;
+  }
+};
+
 void strike_assist(const std::vector<Seen>& seen, const FVector& me) {
   UObject* dc = dungeon_comp();
   int32_t* b = dc ? field<int32_t>(dc, "Behavior") : nullptr;
@@ -507,6 +559,9 @@ void strike_assist(const std::vector<Seen>& seen, const FVector& me) {
   else if (swinging && prev_b == kBehaviorAttack && aid != prev_aid) fire = true;   // the combo's next blow
   prev_b = *b;
   prev_aid = aid;
+  // The ambush already faced the selected Shadow. Keep that aim for this swing.
+  if (!swinging && !asked) g_ambush_swing = false;
+  if (g_ambush_swing) return;
   if (!fire) return;
   const char* when = swinging ? "first frame" : "asked";
   if (!settings::on(settings::StrikeAssist)) { log::writef("shadow: swing (attack {}, {}), strike assist off", aid, when); return; }
@@ -554,7 +609,94 @@ void strike_assist(const std::vector<Seen>& seen, const FVector& me) {
   log::writef("shadow: swing (attack {}, {}): strike assist turned the hero {:.0f} deg to #{} at {:.1f} m, {:.0f} deg off its front{}", aid, when, turned,
               index_of(pick->actor), pick->dist / 100.0f, off_front(*pick, me), hunting(pick->actor) ? ", hunting" : "");
 }
+
+std::string request_strike() {
+  if (!known_build()) return "another build of the game\n";
+  StrikeRequest strike;
+  if (auto error = strike.prepare(find_first("FldPlayerDungeonComp")); !error.empty()) return error;
+  strike.start();
+  return "ok\n";
+}
+
+bool teleport_to(UObject* hero, UFunction* teleport, const FVector& at, float yaw) {
+  Params p(teleport);
+  return p.set<FVector>("DestLocation", at) && p.set<FRotator>("DestRotation", FRotator{0.0f, yaw, 0.0f}) &&
+         call(hero, p) && p.ret<bool>();
+}
 }  // namespace
+
+void ambush(const WeakObj& target, bool tutorial) {
+  UObject* hero = world::player();
+  UObject* enemy = target.resolve();
+  UObject* comp = dungeon_comp();
+  FVector start{};
+  StrikeRequest strike;
+  Box box{};
+  float hero_radius = 0, hero_half = 0, enemy_radius = 0, enemy_half = 0;
+  if (!enemy || !hero || !world::player_location(start) || !strike.prepare(comp).empty() ||
+      *strike.next == kBehaviorAttack || !strike_box(comp, box) || long_range(comp) ||
+      !world::capsule_of(hero, hero_radius, hero_half) || !world::capsule_of(enemy, enemy_radius, enemy_half)) {
+    return speech::speak(strings::kAmbushNotAvailable.c_str(), true);
+  }
+  UFunction* teleport = find_function(class_of(hero), "K2_TeleportTo");
+  if (!teleport) return speech::speak(strings::kAmbushNotAvailable.c_str(), true);
+  const FVector enemy_at = world::actor_location(enemy);
+  const float enemy_yaw = yaw_of(enemy);
+  const float min_distance = hero_radius + enemy_radius + 35.0f;
+  const float max_distance = flat(world::fvec(box.center), start) + box.extent.x + enemy_radius - 20.0f;
+  const float start_yaw = yaw_of(hero);
+  if (max_distance < min_distance) return speech::speak(strings::kAmbushNoLanding.c_str(), true);
+  const auto shadows = look(enemy_at);
+  auto can_land = [&](const FVector& at, float yaw) {
+    if (flat(at, enemy_at) < min_distance || angle_diff(yaw + 180.0f, enemy_yaw) < 110.0f) return false;
+    Box placed = core::turned_about(box, world::vec3(start), box.yaw + yaw - start_yaw);
+    placed.center.x += at.x - start.x;
+    placed.center.y += at.y - start.y;
+    placed.center.z += at.z - start.z;
+    if (!box_holds(placed, enemy_at, enemy_radius, enemy_half)) return false;
+    for (const Seen& other : shadows) {
+      if (other.actor != enemy) {
+        float radius, half_height;
+        body_of(other.actor, radius, half_height);
+        if ((std::fabs(at.z - other.at.z) < hero_half + half_height &&
+             flat(at, other.at) < hero_radius + radius + 35.0f) ||
+            box_holds(placed, other.at, radius, half_height)) return false;
+      }
+      Box zone;
+      if (attack_zone(other.comp, zone) && box_holds(zone, at, hero_radius, hero_half)) return false;
+    }
+    return !world::sight_line(at, enemy_at, enemy).hit && sight::ambush_clear(enemy, at, tutorial);
+  };
+  for (float offset : {0.0f, -2.0f, 2.0f, -20.0f, 20.0f, -45.0f, 45.0f}) {
+    const float angle = (enemy_yaw + 180.0f + offset) * kPi / 180.0f;
+    for (float part : {1.0f, 0.75f, 0.5f, 0.25f, 0.0f}) {
+      const float distance = min_distance + part * (max_distance - min_distance);
+      const FVector feet{enemy_at.x + distance * std::cos(angle), enemy_at.y + distance * std::sin(angle), enemy_at.z - enemy_half};
+      FVector on{};
+      if (!world::project_to_nav(feet, 20.0f, on, 40.0f)) continue;
+      const FVector to{on.x, on.y, on.z + hero_half + 4.0f};
+      const float yaw = core::heading(enemy_at.x - to.x, enemy_at.y - to.y);
+      if (!can_land(to, yaw)) continue;
+
+      nav::stop(false);
+      if (!teleport_to(hero, teleport, to, yaw)) continue;
+      FVector landed{};
+      // The game can adjust the location to avoid a collision. Check it again before starting the strike.
+      if (!world::player_location(landed) || core::dist3(world::vec3(landed), world::vec3(to)) > 5.0f ||
+          !can_land(landed, yaw_of(hero))) {
+        if (!teleport_to(hero, teleport, start, start_yaw)) log::write("shadow: ambush could not restore the starting position");
+        speech::speak(strings::kAmbushNoLanding.c_str(), true);
+        return;
+      }
+      if (auto* movement = get<UObject*>(hero, "CharacterMovement"))
+        call(movement, "StopMovementImmediately");
+      g_ambush_swing = true;
+      strike.start();
+      return;
+    }
+  }
+  speech::speak(strings::kAmbushNoLanding.c_str(), true);
+}
 
 bool strike_reaches(UObject* breakable, const FVector& me, float& yaw) {
   UObject* dc = dungeon_comp();
@@ -696,6 +838,9 @@ void install() {
     hooks::attach((void**)&g_appear_cmd, (void*)&appear_hook, "DUNGEON_REAPER_APPEAR_TIME");
   if ((g_continue_cmd = (flow::Command)flow::command("DUNGEON_REAPER_CONTINUE_APPEAR_TIME")))
     hooks::attach((void**)&g_continue_cmd, (void*)&continue_hook, "DUNGEON_REAPER_CONTINUE_APPEAR_TIME");
+  dev::route("/strike", [](const dev::Request&, int&) {
+    return dev::on_game(request_strike);
+  }, "field strike in Tartarus (dev)");
   // Dev: the hero put `d` cm from a Shadow's middle (deg: where from, clockwise from its front; 180 is behind it),
   // facing it, to measure where a swing connects against where the ring says it would.
   dev::route("/shadows/at", [](const dev::Request& r, int&) {
@@ -713,10 +858,8 @@ void install() {
       FVector to{at.x + std::cos(way) * d, at.y + std::sin(way) * d, at.z}, on;
       if (!world::project_to_nav(to, 300.0f, on)) return std::string("no navmesh there\n");
       to = FVector{to.x, to.y, on.z + 95.0f};
-      Params tp(find_function(class_of(hero), "K2_TeleportTo"));
-      tp.set<FVector>("DestLocation", to);
-      tp.set<FRotator>("DestRotation", FRotator{0.0f, core::heading(at.x - to.x, at.y - to.y) + turn, 0.0f});
-      call(hero, tp);
+      teleport_to(hero, find_function(class_of(hero), "K2_TeleportTo"), to,
+                  core::heading(at.x - to.x, at.y - to.y) + turn);
       FVector me;
       world::player_location(me);
       bool known = false;

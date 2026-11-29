@@ -39,6 +39,7 @@ The game's own controls work as usual. The mod adds:
 - Shift+F1: The mod's own keys
 - F2: Mod settings
 - F3: Sonar on or off
+- F12: Move behind the selected Shadow in Tartarus and strike. Select a roaming Shadow with 7 first. If Arcana finds no clear place within strike range, it gives a spoken message.
 - Hold Alt: Walk. The game only runs on the keyboard (a controller's stick walks when pushed gently); while you hold Alt the movement keys walk, as holding Shift dashes. Shift with Alt still dashes. With Always dash (F2, Exploring, on by default), you dash without Shift outside Tartarus, and holding Shift runs. The mod's keys work while you hold it, and the mod's walk to a point of interest dashes or runs with you
 - Slash: Where am I: date (with the moon: "full moon", or the days to the next one, as the date in the corner counts them), area, yen, unread mail and current objective
 - Shift+Slash: Social stats with their ranks
@@ -66,7 +67,7 @@ Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the f
 - In a battle, the D-pad is your party instead, as 1 to 4 on the keyboard: up the first slot (you), right the second, down the third, left the fourth; each press of the same direction says the next part. A says the navigator's SP
 - A: Walk to the selected point (again, or push the left stick, to stop)
 - B: Describe the area, the person talking, the Persona or Shadow in focus, or a Social Link's picture
-- X: Repeat the message, or describe the screen
+- X: Repeat the message, or describe the screen. If you turn on **Controller ambush** in Mod settings, Controls, X also ambushes the selected Shadow while you control the player in Tartarus. This option is off by default.
 - Y: Where am I
 - LB: Social stats
 - RB: Social Links

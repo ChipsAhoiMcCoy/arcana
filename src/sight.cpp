@@ -355,6 +355,32 @@ void log_heard(int index, const WeakObj::Key& key, bool on, float dist, float le
 
 }  // namespace
 
+bool ambush_clear(ue::UObject* target, const ue::FVector& at, bool tutorial) {
+  if (party::flag(kReaperBit)) return false;
+  bool found = false;
+  const Vec3 point = world::vec3(at);
+  // Check the dash cones as well. A movement input can change the player's pace on the next frame.
+  for (const Eye& e : eyes(true, false)) {
+    if (e.skip) {
+      const std::string_view why = e.why;
+      if (e.actor == target || (why != "hidden" && why != "not roaming" && why != "not a roaming Shadow"))
+        return false;
+      continue;
+    }
+    if (e.cones.empty() || e.step < 0) return false;
+    const bool inside = in_sight(e, point);
+    if (e.actor == target) {
+      // The third tutorial Shadow stays in step 19 during the lesson on striking from behind.
+      const bool tutorial_target = tutorial && e.step == 19 && !e.marked;
+      if ((e.hunting && !tutorial_target) || inside) return false;
+      found = true;
+    } else {
+      if ((e.step >= 6 && e.step <= 8) || (inside && !world::sight_line(world::fvec(e.at), at, e.actor).hit)) return false;
+    }
+  }
+  return found;
+}
+
 void demo(int which) {
   // 1.2 s: the sound test's own length, not a wait on anything.
   if (which == 0) audio::hold(kDemoHold, zone_pcm(), core::zone_level(500, 1000) * g_gain, toward(0, 1, 5), core::zone_rate(500, 1000), 1.0f, 0.0f, 1200);

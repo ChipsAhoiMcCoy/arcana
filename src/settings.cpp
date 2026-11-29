@@ -1,4 +1,5 @@
 #include "settings.h"
+#include "commands.h"
 #include "audio.h"
 #include "core/graph_builder.h"
 #include "core/navigator.h"
@@ -141,6 +142,7 @@ static const Def kDefs[Count] = {
   // the world's time runs faster while a menu is up (menuspeed.cpp): its index into menuspeed's scales
   {"menu_speed", strings::kSetMenuSpeed, CatControls, strings::kHelpMenuSpeed, Unit::Choice, {0, 1, 2, 3}, 0,
    {strings::kOff, strings::kSpeed4, strings::kSpeed8, strings::kSpeed16}},
+  {"ambush_controller", strings::kSetAmbushController, CatControls, strings::kHelpAmbushController, Unit::Toggle, {0, 1}, 0},
   // the mod's own lines: the game's language, or one chosen (core::lang::Code + 1; language.cpp). Each language named
   // in itself.
   {"language", strings::kSetLanguage, CatLanguage, strings::kHelpLanguage, Unit::Choice, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 0,
@@ -175,6 +177,7 @@ static void apply(Id id) {
   if (id == WallVolume) audio::set_bus_volume(audio::Bus::Walls, g_value[id] / 100.0f);
   if (id == DescriptionVolume) audio::set_bus_volume(audio::Bus::Narration, g_value[id] / 100.0f);
   if (id == Language) language::apply(g_value[id]);
+  if (id == AmbushController) commands::set_ambush_pad(g_value[id] != 0);
 }
 
 void set(Id id, int value) {
