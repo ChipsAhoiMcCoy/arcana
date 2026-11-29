@@ -1,3 +1,3 @@
 #scene LS_Btl_MixRaidA
 0.300	1.726	00.mp3	Red-eyed, you fire the Evoker.
-2.250	3.049	01.mp3	Orpheus and Apsaras dance in rings of golden music.
+2.250	1.582	01.mp3	Orpheus and Apsaras dance.

@@ -2,4 +2,4 @@
 0.300	1.441	00.mp3	Aigis's eyes glow red.
 1.950	3.513	01.mp3	Scathach, in a wide hat, rains fiery orbs and sweeps her cape.
 5.700	3.148	02.mp3	Cu Chulainn's spear blazes gold; he whirls it, glaring.
-9.050	3.621	03.mp3	He hurls it in a streak of flame, and the enemy cowers in fear.
+9.050	2.363	03.mp3	He hurls it in flame; the enemy cowers.

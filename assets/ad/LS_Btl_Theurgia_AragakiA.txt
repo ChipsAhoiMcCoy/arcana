@@ -5,4 +5,4 @@
 6.250	1.779	03.mp3	Castor's blow bursts blood red.
 8.230	2.265	04.mp3	Under red rain, he wipes blood from his eye.
 10.700	1.840	05.mp3	He leaps and whirls the hammer down.
-12.750	2.557	06.mp3	A golden blast bursts the enemy into smoke.
+12.750	1.397	06.mp3	The enemy bursts apart.

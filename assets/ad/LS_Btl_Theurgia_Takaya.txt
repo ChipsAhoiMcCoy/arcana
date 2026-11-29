@@ -1,4 +1,3 @@
 #scene LS_Btl_Theurgia_Takaya
-0.300	0.936	00.mp3	Takaya grins.
+0.300	0.932	00.mp3	Takaya grins.
 1.450	2.425	01.mp3	His Persona looms; purple spikes erupt.
-4.120	1.877	02.mp3	Eyes aglow, he spreads his arms.

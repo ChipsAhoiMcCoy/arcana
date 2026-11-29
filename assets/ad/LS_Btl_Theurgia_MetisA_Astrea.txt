@@ -4,4 +4,4 @@
 6.500	1.374	02.mp3	Pink streaks whip past.
 8.250	1.986	03.mp3	Butterflies flutter by a white slash.
 10.450	1.128	04.mp3	A pink flare blooms.
-11.800	2.909	05.mp3	Metis swings her axe, wings of light at her back.
+11.800	1.341	05.mp3	Her wings of light flare.

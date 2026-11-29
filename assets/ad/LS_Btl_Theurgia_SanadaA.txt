@@ -1,3 +1,3 @@
 #scene LS_Btl_Theurgia_SanadaA
 0.300	1.762	00.mp3	His Persona slashes in lightning.
-2.270	3.325	01.mp3	Akihiko streaks in, bursts a golden ring, and strikes.
+2.270	1.818	01.mp3	Akihiko's fist bursts gold.

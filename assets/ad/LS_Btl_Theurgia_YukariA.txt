@@ -4,4 +4,4 @@
 4.300	1.660	02.mp3	It bursts on the enemy in wind.
 6.500	1.597	03.mp3	Leaves whirl as wind lifts her.
 8.300	2.554	04.mp3	Shielding her eyes, she looses a green blast.
-11.250	3.892	05.mp3	Pillars of light fall. Hand on hip, she watches the enemy crumble.
+11.250	2.865	05.mp3	Pillars of light fall. She watches, hand on hip.

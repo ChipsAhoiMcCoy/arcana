@@ -1,3 +1,2 @@
 #scene LS_Btl_MixRaidF
-0.300	3.197	00.mp3	Susano-o looms over you; Loki swoops in on dark wings.
-3.700	1.819	01.mp3	Fire and ice explode around them.
+0.300	3.534	00.mp3	Susano-o and Loki loom over you; fire and ice explode.

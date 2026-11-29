@@ -1,6 +1,6 @@
 #scene LS_Btl_Theurgia_AegisB
 0.300	2.357	00.mp3	Red-eyed, Aigis hefts two huge guns.
 3.000	2.631	01.mp3	She rockets off, and a swarm of missiles fans out.
-5.850	2.783	02.mp3	They slam home, and she sprays the enemy with gunfire.
+5.850	2.755	02.mp3	They slam home, and she sprays the enemy with gunfire.
 8.850	3.244	03.mp3	Ringed by her Persona, she dives on a trail of fire.
-12.300	3.751	04.mp3	The enemy explodes. She lands, jets burning, and lifts a hand.
+12.300	2.471	04.mp3	The enemy explodes. She lands, hand raised.

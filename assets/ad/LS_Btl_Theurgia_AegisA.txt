@@ -1,4 +1,4 @@
 #scene LS_Btl_Theurgia_AegisA
 0.300	1.896	00.mp3	Red-eyed, Aigis rockets skyward.
 2.400	2.346	01.mp3	Blue light swells at her chest, and she soars.
-4.950	2.902	02.mp3	She dives, and a dome of blue light bursts into shards.
+4.950	1.408	02.mp3	She dives in a blue burst.

@@ -1,4 +1,3 @@
 #scene LS_Btl_Theurgia_HukaA
 0.300	1.319	00.mp3	Fuuka's Persona glows.
-1.830	2.098	01.mp3	She raises her hands in rings of light.
-4.450	1.617	02.mp3	She prays by a shining orb.
+1.830	2.074	01.mp3	Rings of light circle her as she prays.

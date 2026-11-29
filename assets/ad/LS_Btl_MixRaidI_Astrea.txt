@@ -1,4 +1,4 @@
 #scene LS_Btl_MixRaidI_Astrea
 0.300	3.945	00.mp3	Aigis raises her hand; Incubus and Succubus swoop in on bat wings.
 4.450	1.644	01.mp3	Succubus smiles, eyes shut.
-6.300	3.254	02.mp3	Incubus leers; Succubus blows a kiss amid pink hearts.
+6.300	1.788	02.mp3	Succubus blows a kiss amid hearts.

@@ -3,4 +3,4 @@
 2.300	2.082	01.mp3	His Persona flares as he dashes in.
 4.600	2.526	02.mp3	Red streaks rip the enemy as he slashes past.
 7.330	2.100	03.mp3	He drives down a pillar of golden fire.
-9.650	2.038	04.mp3	Red embers swirl around his Persona.
+9.650	0.935	04.mp3	Embers swirl.

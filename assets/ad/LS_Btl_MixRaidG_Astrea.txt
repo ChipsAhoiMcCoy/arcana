@@ -1,5 +1,4 @@
 #scene LS_Btl_MixRaidG_Astrea
 0.300	1.383	00.mp3	Helel spreads white wings.
 1.900	1.019	01.mp3	Satan snarls.
-3.150	2.069	02.mp3	Aigis glares, then throws her arms up.
-5.450	1.945	03.mp3	Above her, a sphere of light swells.
+3.150	2.205	02.mp3	Aigis glares; light swells above her.

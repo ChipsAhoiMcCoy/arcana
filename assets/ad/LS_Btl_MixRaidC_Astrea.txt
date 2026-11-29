@@ -1,3 +1,3 @@
 #scene LS_Btl_MixRaidC_Astrea
 0.300	1.446	00.mp3	Aigis throws her arms up.
-1.950	4.224	01.mp3	Black Frost bounces by King Frost's glowing scepter, then spins into light.
+1.950	2.747	01.mp3	Black Frost bounces by King Frost's glowing scepter.

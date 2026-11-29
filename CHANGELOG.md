@@ -4,7 +4,7 @@
 
 ### Audio description
 
-- Theurgies are described in full. Their descriptions had to fit between the characters' shouts, which in most Theurgies left a few words: Akihiko's Lightning Spike was just "Akihiko lands a lightning punch." The narrator now speaks over the shouts, lowering them, from the scene's first moment, and finishes over the battle's damage display. Every Theurgy's description was rewritten to follow the move as it plays, and Fuuka's Oracle, which had none, has one.
+- Theurgies are described in full. Their descriptions had to fit between the characters' shouts, which in most Theurgies left a few words: Akihiko's Lightning Spike was just "Akihiko lands a lightning punch." The narrator now speaks over the shouts, lowering them, from the scene's first moment, and is done when the scene ends. Every Theurgy's description was rewritten to follow the move as it plays, and Fuuka's Oracle, which had none, has one.
 
 ### Fixed
 

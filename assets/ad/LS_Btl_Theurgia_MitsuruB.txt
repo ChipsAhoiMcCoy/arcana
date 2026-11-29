@@ -1,7 +1,6 @@
 #scene LS_Btl_Theurgia_MitsuruB
-0.300	1.281	00.mp3	Mitsuru lifts her rapier.
+0.300	1.246	00.mp3	Mitsuru lifts her rapier.
 1.800	2.341	01.mp3	Her Persona whirls its chain whip and strikes.
 4.400	2.399	02.mp3	Great chains pin the enemy. Mitsuru smirks.
 7.000	1.571	03.mp3	She leaps through a burst of light.
 8.850	2.008	04.mp3	A caged sphere bursts over the enemy.
-11.100	1.994	05.mp3	She lands, her Persona at her back.

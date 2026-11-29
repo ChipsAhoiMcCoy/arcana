@@ -3,4 +3,4 @@
 3.500	1.379	01.mp3	Her rapier flashes white.
 5.080	2.110	02.mp3	Her Persona's whip freezes the enemy.
 7.400	2.587	03.mp3	Perched calmly on the ice, she snaps her fingers.
-10.200	2.983	04.mp3	The ice shatters, and she drifts down, rapier poised.
+10.200	1.781	04.mp3	The ice shatters; she drifts down.

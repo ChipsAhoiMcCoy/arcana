@@ -2,4 +2,4 @@
 0.300	1.383	00.mp3	Helel spreads white wings.
 1.900	0.985	01.mp3	Satan snarls.
 3.100	1.658	02.mp3	You smile, one eye glowing red.
-4.980	2.412	03.mp3	Above you, a sphere of light swells between them.
+4.980	1.048	03.mp3	Light swells above.

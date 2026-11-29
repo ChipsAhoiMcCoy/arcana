@@ -3,4 +3,3 @@
 3.500	2.045	01.mp3	Three-headed Cerberus races beside him.
 5.750	2.128	02.mp3	Koromaru slashes through pink beams.
 8.100	2.402	03.mp3	A blinding pink blast engulfs the enemy.
-10.750	1.727	04.mp3	Koromaru lands, knife ready.

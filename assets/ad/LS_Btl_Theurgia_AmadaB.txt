@@ -1,4 +1,4 @@
 #scene LS_Btl_Theurgia_AmadaB
 0.300	2.104	00.mp3	Light beams rise around Ken's Persona.
-2.620	2.519	01.mp3	Ken plants his spear; runes blaze around him.
-5.340	2.281	02.mp3	Light bursts into a ring of constellations.
+2.620	2.050	01.mp3	Ken plants his spear in blazing runes.
+4.890	1.075	02.mp3	Stars ring him.

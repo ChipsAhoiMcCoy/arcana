@@ -3,4 +3,4 @@
 2.600	1.751	01.mp3	He steps out of light and dashes.
 4.850	2.342	02.mp3	He streaks through the enemy, fists crackling.
 7.850	2.444	03.mp3	Teeth bared, he drives a glowing fist forward.
-10.500	1.996	04.mp3	Then he holds his guard as sparks fall.
+10.500	0.898	04.mp3	Guard raised.

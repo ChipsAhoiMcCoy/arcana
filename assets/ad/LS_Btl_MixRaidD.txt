@@ -1,3 +1,3 @@
 #scene LS_Btl_MixRaidD
 0.300	2.323	00.mp3	You fire; Decarabia and Forneus circle you.
-2.830	2.890	01.mp3	Decarabia rides Forneus on a blazing streak of light.
+2.830	1.297	01.mp3	They streak off in light.

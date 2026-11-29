@@ -12,8 +12,8 @@
 // ("ad: <key> cue N done|cut ... played P of T s") and kept for /ad/status: the in-game tests read those.
 // Each description in a story scene played in the engine is a box like a message window: it pauses the scene and waits
 // for Enter (see "the description box" below). What moves on its own is never stopped: the animated movies' descriptions
-// are timed to fit between their lines, a Theurgy's follow its action over its shouts (the narrator dips them), and a
-// battle's own scene is played over (see tick).
+// are timed to fit between their lines, a Theurgy's follow its action over its shouts (the narrator dips them) and end
+// with it, and a battle's own scene is played over (see tick).
 // A 3D scene's description once heard (its box closed by Enter or Auto, or its narration played to its end) is
 // recorded in seen-descriptions.txt beside the settings (core/heard_cues); with SceneDescription on "suppress repeated
 // descriptions" a scene is loaded without the ones heard. Movies are not recorded.
