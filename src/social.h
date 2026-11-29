@@ -24,7 +24,9 @@ void tick();                             // announces new links, rank ups, point
 // The rank card is up showing this link at this rank (screens/rank_up.cpp, every tick while it is up): the card
 // speaks the change, so tick() leaves that rank to it. Returns what happened ("New Social Link") and what the card
 // shows ("Magician Social Link, Kenji Tomochika, rank 1").
+// `mode` is the rank-up message's (CMM_RANKUP's second argument): 0 a new link, 1 a rank up, 2 MAX, 3 the reversal
+// card, 4 the recovery card; -1 unknown.
 struct Card { std::string what, line; };
-Card card(int arcana, int rank);
+Card card(int arcana, int rank, int mode = -1);
 void install();                          // hooks CMM_RANKUP (the rank card's flowscript command); /social dev route
 }  // namespace p3a::social

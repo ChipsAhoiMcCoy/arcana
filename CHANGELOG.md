@@ -10,6 +10,8 @@
 
 - "Insufficient SP!" in battle is said again each time you confirm a skill you cannot pay for. The game keeps showing the one message while it is up and makes no new one, so a second confirm said nothing.
 - An ailment wearing off in battle names who and what ("Bestial Wheel is no longer charmed") instead of the game's own "Status ailment recovered!", which says neither. An enemy getting up from a Down is said too ("Bestial Wheel gets back up").
+- After you closed Fuuka's support list in Tartarus without using a skill (or asked her about the floor), every choice afterwards began with the whole party's HP and SP until the next area loaded. The party is now read only while her panel is on screen, including when her list comes back after you answer "Hold on."
+- A Social Link reversing was announced as a rank up, and one recovering from a reversal as a rank up too. The rank card now says "Social Link reversed" or "Social Link restored", as the game's card shows.
 
 ## 0.8.1
 

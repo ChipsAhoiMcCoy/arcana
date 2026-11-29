@@ -65,7 +65,7 @@ class RankUpScreen : public Screen {
     if (rank == 0) rank = mode == 0 ? 1 : mode == 2 ? 10 : 0;
     // A MAX card shows the old rank first (Hierophant's read "rank 9" as it was said, 2026-11-24): mode 2 is MAX.
     if (mode == 2) rank = 10;
-    card_ = social::card(arcana, rank);
+    card_ = social::card(arcana, rank, mode);
     if (rank == rank_ && arcana == arcana_) return;
     log::writef("rank_up: rank {} link {} mode {} state {}", rank, arcana, mode, state);
     rank_ = rank; arcana_ = arcana;

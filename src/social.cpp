@@ -240,13 +240,19 @@ static int64_t rankup_hook(uint8_t* ctx) {
 static int g_prev[23] = {};          // rank per link at the last tick
 static bool g_prev_rev[23] = {};
 
-Card card(int arcana, int rank) {
+Card card(int arcana, int rank, int mode) {
   if (arcana < 1 || arcana > 22) arcana = g_rankup_arcana;
   if (arcana < 1 || arcana > 22)
     return {strings::kSocialLinkUp.c_str(), rank > 0 ? std::format("{} {}", strings::kRank.c_str(), rank) : strings::kSocialLinks.c_str()};
   g_card_due[arcana] = true;
   if (rank <= 0) rank = std::max(g_prev[arcana], 1);
-  const char* what = reversed(arcana) ? strings::kSocialLinkReversed
+  // The scripts show the reversal card (mode 3) before they set the reversed flag (CMM_RANKUP(a, 3), then
+  // CMM_SET_REVERSE_POINT(a, 1)) and the recovery card (mode 4) after clearing it: the card's own mode says which.
+  // The flag only when the mode is unknown (a reversal was read as a rank up, 2026-11-29).
+  const char* what = mode == 3 ? strings::kSocialLinkReversed
+                   : mode == 4 ? strings::kSocialLinkRestored
+                   : mode >= 0 && mode <= 2 ? (rank == 1 ? strings::kNewSocialLink : rank >= 10 ? strings::kSocialLinkMaxed : strings::kSocialLinkUp)
+                   : reversed(arcana) ? strings::kSocialLinkReversed
                    : g_prev_rev[arcana] ? strings::kSocialLinkRestored
                    : rank == 1 ? strings::kNewSocialLink
                    : rank >= 10 ? strings::kSocialLinkMaxed : strings::kSocialLinkUp;

@@ -149,7 +149,9 @@ std::string summary() {
   return out;
 }
 
+static void support_tick();   // the support panel (below)
 void tick() {
+  support_tick();
   static std::vector<Member> prev;
   // A battle or the camp speaks its own numbers, and a save loading is not news: take the new values silently. So is
   // the story's own healing: after the first battle the SP it used came back as the scene moved to the infirmary a
@@ -185,34 +187,53 @@ void tick() {
 }
 
 // The support party panel: Fuuka's support talk in Tartarus (BF_FldSupport_Tactics SUB_FUKA_SKILL) opens it with
-// OPEN_SUPPORT_PARTY_PANEL before her skill list and closes it with CLOSE_SUPPORT_PARTY_PANEL: every member's HP and
-// SP and her own SP beside the list. The panel (AUIMiscSupportPartyPanel) is native and unreflected: the script's
-// commands say when it is up, and the choice list under it says the party (msg.cpp), as the money panel's price.
-static flow::Command g_support_open, g_support_close;
-static bool g_support = false;
-static int64_t support_open_hook(uint8_t* ctx) { g_support = true; return g_support_open(ctx); }
-static int64_t support_close_hook(uint8_t* ctx) { g_support = false; return g_support_close(ctx); }
+// OPEN_SUPPORT_PARTY_PANEL before her skill list: every member's HP and SP and her own SP beside the list, and the
+// choice list under it says the party (msg.cpp), as the money panel's price. The panel (AUIMiscSupportPartyPanel, one
+// actor in the persistent level that outlives each talk) keeps its task state at +0x294: 1 opening, 3 up, 4 closing,
+// 5 closed (seen 2026-11-29). The first list is read before it opens, so the command says it is coming; when her list
+// comes back after an answer the panel opens again by itself, in the frame the list is read (so the state is read
+// live as well). The panel itself says when it has gone: the game hides it as soon as the skill list closes, and the
+// script's CLOSE_SUPPORT_PARTY_PANEL is missing on several paths (cancelling her list, Tartarus info, a rare Shadow's
+// offer declined). Following the commands alone left every later choice reading the party until the next load
+// (2026-11-29).
+static flow::Command g_support_open;
+static int g_panel = -1, g_panel_state = -1;
+static bool g_support = false, g_support_up = false;
+static int64_t support_open_hook(uint8_t* ctx) { g_support = true; g_support_up = false; return g_support_open(ctx); }
+static int panel_state() {   // -1: no panel (the first OPEN_SUPPORT_PARTY_PANEL after a load spawns it)
+  auto* a = g_panel >= 0 ? (uint8_t*)watch::get(g_panel) : nullptr;
+  int state = -1;
+  if (a) guarded([&] { state = *(int32_t*)(a + 0x294); });
+  return state;
+}
+static bool panel_up(int state) { return state >= 1 && state <= 3; }
+static void support_tick() {
+  if (screens::loading()) { g_support = g_support_up = false; return; }
+  int state = panel_state();
+  if (state != g_panel_state) {
+    log::writef("party: support panel state {} -> {}{}", g_panel_state, state, g_support ? " (party read)" : "");
+    g_panel_state = state;
+  }
+  if (panel_up(state)) g_support = g_support_up = true;
+  else if (g_support_up) g_support = g_support_up = false;   // (the first open spawns the actor: none yet is no news)
+}
 std::string support_panel_line() {
-  if (!g_support) return {};
-  if (screens::loading()) { g_support = false; return {}; }
-  return summary();
+  return g_support || (!screens::loading() && panel_up(panel_state())) ? summary() : std::string{};
 }
 
 void install() {
-  struct { flow::Command* fn; void* hook; const char* name; } cmds[] = {
-      {&g_support_open, (void*)&support_open_hook, "OPEN_SUPPORT_PARTY_PANEL"},
-      {&g_support_close, (void*)&support_close_hook, "CLOSE_SUPPORT_PARTY_PANEL"}};
-  for (auto& c : cmds)
-    if ((*c.fn = (flow::Command)flow::command(c.name))) hooks::attach((void**)c.fn, c.hook, c.name);
+  if ((g_support_open = (flow::Command)flow::command("OPEN_SUPPORT_PARTY_PANEL")))
+    hooks::attach((void**)&g_support_open, (void*)&support_open_hook, "OPEN_SUPPORT_PARTY_PANEL");
   // Wanted before the first tick, so that tick's one sweep fills them with every other class's.
   watch::want("GlobalWork");
+  g_panel = watch::want("UIMiscSupportPartyPanel");
   watch::want("DatPlayerFirstNameTable", true);
   g_max_hp = resolve("GetUnitMaxHP");
   g_max_sp = resolve("GetUnitMaxSP");
   log::writef("party: max HP routine {}, max SP routine {}", (void*)g_max_hp, (void*)g_max_sp);
   dev::route("/party", [](const dev::Request&, int&) {
     return dev::on_game([] {
-      std::string s = summary() + "\nids:";
+      std::string s = summary() + "\nsupport panel: " + support_panel_line() + "\nids:";
       for (int id : ids()) s += std::format(" {}", id);
       // The unit's address: /ue/poke?addr=..&off=0xC (HP) or 0x10 (SP) sets a member's HP or SP for a test.
       for (int id = 1; id <= 10; ++id)
