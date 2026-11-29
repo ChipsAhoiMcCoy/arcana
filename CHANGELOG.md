@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.0
 
 ### Updates
 - New: the mod updates itself. As the game starts it asks GitHub whether a newer version is out and, if one is, says so once: "Arcana 0.9.0 is available. F2 opens the mod's settings, where Updates downloads it." In the settings' new Updates category, Enter on the first row downloads it while you keep playing; the download is checked against the checksum GitHub lists for it, and the update installs by itself the next time you start the game ("Updated to Arcana 0.9.0"). If something goes wrong (no connection, a file in use), you hear why and your installed version is left as it was. What's new in (version) reads the release notes. Check at startup (on by default) turns the startup check off; Enter on the first row still checks. This is the first version that can do this, so this update itself is installed by hand as before.
