@@ -1,2 +1,2 @@
-HP, SP and target at each turn	PV, PE y objetivo en cada turno
-Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	Cada turno dice, tras el nombre del miembro que actúa, sus PV y PE y el objetivo con su salud y afinidades. Desactivado, el turno solo dice de quién es; del 1 al 4 leen tu grupo y Barra invertida el resumen completo.
+HP and SP at each turn	PV y PE en cada turno
+Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP.	Cada turno dice los PV y PE del miembro que actúa tras su nombre. Desactivado, el turno dice de quién es y el objetivo; del 1 al 4 leen los PV y PE de tu grupo.

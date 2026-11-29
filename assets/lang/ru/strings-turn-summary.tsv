@@ -1,2 +1,2 @@
-HP, SP and target at each turn	ОЗ, ОД и цель в каждом ходу
-Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	Каждый ход после имени действующего персонажа называет его ОЗ и ОД, а также цель с её здоровьем и уязвимостями. Выключено: ход называет только, чей он; клавиши 1–4 читают отряд, Обратная косая черта — всю сводку.
+HP and SP at each turn	ОЗ и ОД в каждом ходу
+Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP.	Каждый ход после имени действующего персонажа называет его ОЗ и ОД. Выключено: ход называет, чей он, и цель; клавиши 1–4 читают ОЗ и ОД отряда.

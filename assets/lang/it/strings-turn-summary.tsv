@@ -1,2 +1,2 @@
-HP, SP and target at each turn	HP, SP e bersaglio a ogni turno
-Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	Ogni turno dice, dopo il nome del membro che agisce, i suoi HP e SP e il bersaglio con salute e affinità. Disattivato, il turno dice solo di chi è; da 1 a 4 leggono il gruppo e Barra rovesciata il riepilogo completo.
+HP and SP at each turn	HP e SP a ogni turno
+Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP.	Ogni turno dice gli HP e SP del membro che agisce dopo il suo nome. Disattivato, il turno dice di chi è e il bersaglio; da 1 a 4 leggono HP e SP del gruppo.

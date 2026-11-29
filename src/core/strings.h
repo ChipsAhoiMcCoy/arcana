@@ -536,7 +536,7 @@ inline constexpr Tr kHelpSoundVolume{"The Shadow sounds and the controller layer
 inline constexpr Tr kHelpWallVolume{"How loud the wall tones are."};
 inline constexpr Tr kHelpWallRange{"How far away a wall starts to sound. Shorter keeps the tones for walls close by."};
 inline constexpr Tr kHelpMenuSpeed{"Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations."};
-inline constexpr Tr kHelpTurnSummary{"Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary."};
+inline constexpr Tr kHelpTurnSummary{"Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP."};
 inline constexpr Tr kHelpEntryHints{"Menus say their keys after their first line. Off, F1 still reads them."};
 inline constexpr Tr kHelpVoicedLines{"What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read."};
 inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing."};
@@ -627,7 +627,7 @@ inline constexpr Tr kSetWallVolume{"Wall tones"};
 inline constexpr Tr kSetWallRange{"Wall tone range"};
 inline constexpr Tr kWallContinuous{"continuous"};
 inline constexpr Tr kWallMoving{"only while moving"};
-inline constexpr Tr kSetTurnSummary{"HP, SP and target at each turn"};
+inline constexpr Tr kSetTurnSummary{"HP and SP at each turn"};
 inline constexpr Tr kSetEntryHints{"Menu key hints on entry"};
 inline constexpr Tr kSetMenuSpeed{"Menu animation speed"};
 inline constexpr Tr kSpeed4{"4 times"};

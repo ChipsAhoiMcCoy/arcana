@@ -177,7 +177,7 @@ They work like any other menu: up and down choose (at either end a further press
 
 **Battle**
 
-- HP, SP and target at each turn: off, on. Each turn opens with the acting member's HP and SP and the target with its health, buffs and the affinities you have found, after the member's name. Off, a turn says only whose it is (with "Theurgy ready" and any unavailable commands); 1 to 4 (triggers + D-pad) read your party and Backslash the whole summary. Off by default
+- HP and SP at each turn: off, on. Each turn says the acting member's HP and SP after their name. Off, a turn says whose it is and the target; 1 to 4 (triggers + D-pad) read your party's HP and SP, and Backslash the whole summary. Off by default
 
 **Controls and help**
 
@@ -288,7 +288,7 @@ Tab opens and closes it; Escape backs out of a submenu. Each entry reads with it
 
 ### Battles
 
-Each turn uses the game's own keys (F1 names those open this turn). A turn opens with whose turn it is ("Junpei"); unavailable commands are named. With "HP, SP and target at each turn" on (F2, Battle; off by default) it adds their HP and SP, then the target with its health, buffs, debuffs (and Charged, Concentrating or a reflecting shield) and the affinities you have found ("Junpei, HP 99, SP 17. Cowardly Maya, 35%, Down, weak to Slash, Fire"). Moving the target adds its place ("1 of 2"); targets do not wrap. Backslash reads the whole summary: whose turn, their HP and SP, and the target.
+Each turn uses the game's own keys (F1 names those open this turn). A turn opens with whose turn it is, then the target with its health, buffs, debuffs (and Charged, Concentrating or a reflecting shield) and the affinities you have found ("Junpei. Cowardly Maya, 35%, Down, weak to Slash, Fire"); unavailable commands are named. "HP and SP at each turn" (F2, Battle; off by default) adds the member's HP and SP after their name ("Junpei, HP 99, SP 17"). Moving the target adds its place ("1 of 2"); targets do not wrap. Backslash reads the whole summary: whose turn, their HP and SP, and the target.
 
 - Keys: Space attack, E skills, R items, C guard (asks first), Q analyze, W tactics, Tab rush, A and D or left and right change target, S survey (up and down go through everyone), F assist, T Theurgy when "Theurgy ready" is announced.
 - Skill lists read name and cost (a physical skill's cost in HP), "not enough" when you can't pay it now and "hits a weakness" when an enemy has a weakness you've found to its element (items and Theurgies too; on the Shift list, "can hit a weakness"). The target list adds an enemy's affinity to that element while you haven't found it ("Fire: unknown"). Space confirms, Q and E change Persona, F shows its status page. A skill or item that hits a whole side asks once ("Use Mazio Gem on all enemies? Space to confirm, Escape to cancel.").

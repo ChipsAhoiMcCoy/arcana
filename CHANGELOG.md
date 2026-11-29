@@ -4,7 +4,7 @@
 
 ### Changed
 
-- A battle turn now opens with whose turn it is alone, without their HP and SP and the target's line. The party keys (1 to 4, or triggers + D-pad) and Backslash read those whenever you want them. To hear them at every turn again, turn on "HP, SP and target at each turn" in the new Battle category of the mod settings (F2).
+- A battle turn now says whose turn it is and the target, without the member's HP and SP. The party keys (1 to 4, or triggers + D-pad) and Backslash read those whenever you want them. To hear them at every turn again, turn on "HP and SP at each turn" in the new Battle category of the mod settings (F2).
 - Menu animation speed now covers Shuffle Time and the victory screen. The cards deal, spin and play their effects faster, and the results pages slide in, move on to the level-ups and close faster, and so do the steps of a Persona learning a skill over them. A card row, a Persona's status page or a results page waiting for your key runs at normal speed. Attacks, skills and the enemies' turns are unchanged.
 
 ### Fixed

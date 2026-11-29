@@ -1,2 +1,2 @@
-HP, SP and target at each turn	PV, PC et cible à chaque tour
-Each turn says the acting member's HP and SP and the target with its health and affinities after their name. Off, the turn says whose it is; 1 to 4 read your party and Backslash the whole summary.	Chaque tour donne, après le nom du membre qui agit, ses PV et PC, puis la cible avec sa santé et ses affinités. Désactivé, le tour dit seulement à qui il est ; 1 à 4 lisent votre équipe et Barre oblique inverse le résumé complet.
+HP and SP at each turn	PV et PC à chaque tour
+Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP.	Chaque tour donne les PV et PC du membre qui agit après son nom. Désactivé, le tour dit à qui il est et la cible ; 1 à 4 lisent les PV et PC de votre équipe.
