@@ -549,10 +549,13 @@ class BattleScreen : public Screen {
               if (t == 13 && cur.enemy) downed_since_turn_ = true;
             }
           // An ailment ending on a unit still standing, by name (the game's own banner, BADSTATUS_REC, names no one
-          // and is not said). Death clears every bit (status 0 at 0 HP): not an ending.
+          // and is not said). Death clears every bit (status 0 at 0 HP): not an ending. An enemy's Down ending is said
+          // too ("gets back up", the user's call, 2026-11-29); a party member's is not.
           uint32_t lost = cur.hp > 0 && it->second.hp > 0 ? it->second.status & ~cur.status : 0;
-          for (int t = 0; t <= 8; ++t)
-            if (lost & (1u << t)) speech::speak(std::format("{} {}", cur.name, strings::kBadStatusEnds[t]), false);
+          if (!cur.enemy) lost &= ~(1u << 13);
+          for (int t = 0; t <= 13; ++t)
+            if ((lost & (1u << t)) && *strings::kBadStatusEnds[t].c_str())
+              speech::speak(std::format("{} {}", cur.name, strings::kBadStatusEnds[t]), false);
         }
         next[key] = cur;
       }
