@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Menu animation speed now covers Shuffle Time and the victory screen. The cards deal, spin and play their effects faster, and the results pages slide in, move on to the level-ups and close faster. A card row, a Persona's status page or a results page waiting for your key runs at normal speed. Attacks, skills and the enemies' turns are unchanged.
+- Menu animation speed now covers Shuffle Time and the victory screen. The cards deal, spin and play their effects faster, and the results pages slide in, move on to the level-ups and close faster, and so do the steps of a Persona learning a skill over them. A card row, a Persona's status page or a results page waiting for your key runs at normal speed. Attacks, skills and the enemies' turns are unchanged.
 
 ### Fixed
 

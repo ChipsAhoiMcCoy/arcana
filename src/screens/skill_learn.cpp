@@ -123,6 +123,9 @@ class SkillLearnScreen : public MenuScreen {
     recall_.ready = slots_.ready;
   }
   const char* id() const override { return "skill_learn"; }
+  // Over the victory screen its busy time is sped as the victory screen's is (menuspeed): the learning sequence's
+  // steps; the slot list waiting for the player keeps the game's time.
+  bool speeds_in_battle() override { return true; }
   // Over the camp Item list, the Velvet Room (a fusion's level up) and the victory screen, whose Persona page (27) it
   // is part of: there the result screen stayed in front with nothing to say while the game waited on the slot list
   // (Satan at level 89 with eight skills, 2026-11-11). Never up with the plain Persona status page.

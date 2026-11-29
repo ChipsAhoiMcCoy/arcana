@@ -48,21 +48,37 @@ static float scale_wanted() {
 // After the fighting, Shuffle Time and the victory screen (MenuScreen::speeds_in_battle) are sped whenever the game is at
 // work on them, as a menu outside battle is (MenuScreen::busy: the cards dealing and playing their effects, a results
 // page sliding in, the wait before the level-ups); a card or page waiting for the player keeps the game's time. The
-// result phase between them (the last card's effect gone, the results not up yet; the results closing) is sped too.
+// result phase between them (the results UI made and not drawing a page yet, the results closing) is sped too. A message
+// window over them (a stock-up notice, a card's), a scene and a paused game (minimized) keep the game's time, as
+// outside battle.
+static bool game_paused() {
+  UObject* w = gworld();
+  if (!w) return false;
+  auto p = call_static("GameplayStatics", "IsGamePaused", [w](Params& p) { p.set<UObject*>("WorldContextObject", w); });
+  return p.fn && p.ret<bool>();
+}
+static bool after_fight_waits() {
+  if (msg::current().open) { g_why = "message window"; return true; }
+  if (world::scene_playing()) { g_why = "story scene"; return true; }
+  if (game_paused()) { g_why = "game paused"; return true; }
+  return false;
+}
 static bool battle_menu_opening() {
   using namespace screens;
   g_why = "battle";
   g_busy = "";
   if (auto* m = dynamic_cast<MenuScreen*>(current()); m && m->speeds_in_battle()) {
+    if (after_fight_waits()) return false;
     const char* busy = nullptr;
     guarded([&] { busy = m->busy(); });
     g_why = m->id();
     g_busy = busy ? busy : "";
     return busy != nullptr;
   }
-  if (!current() && !msg::current().open && result_phase()) {
-    int s = result_state(result_ui());
-    if (s <= 0 || s == 8) { g_why = "results"; g_busy = s == 8 ? "closing" : "between Shuffle Time and the results"; return true; }
+  if (!current() && result_phase()) {
+    UObject* ui = result_ui();
+    int s = result_state(ui);
+    if (ui && (s == 0 || s == 8) && !after_fight_waits()) { g_why = "results"; g_busy = s == 8 ? "closing" : "not drawing a page yet"; return true; }
   }
   if (gui_state() == 0) return false;
   if (auto* m = dynamic_cast<MenuScreen*>(current())) {
@@ -84,10 +100,7 @@ static bool menu_up() {
   // The game pauses itself while its window is minimized (the world's time stands still, the camp root's timer with it):
   // a list then reads as not taking input, and the camp counted as busy for 8 minutes while the player was away
   // (2026-11-17). Nothing runs to be sped.
-  if (UObject* w = gworld()) {
-    auto p = call_static("GameplayStatics", "IsGamePaused", [w](Params& p) { p.set<UObject*>("WorldContextObject", w); });
-    if (p.fn && p.ret<bool>()) { g_why = "game paused"; return false; }
-  }
+  if (game_paused()) { g_why = "game paused"; return false; }
   // A menu sitting idle runs at the game's time: the game times its idle lines (Igor's "Take all the time you need",
   // 15 s in the request list) on the same clock, and they came sixteen times as often (the user's report, 2026-11-17).
   if (auto* m = dynamic_cast<screens::MenuScreen*>(screens::current())) {
