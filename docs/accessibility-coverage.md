@@ -10,8 +10,10 @@ game with the dev server's `/open` and `/walk` (docs/debug-http.md) where a save
 
 **Status:** **full** = everything the screen shows or asks is spoken; **partial** = it works, but something shown is
 not said (the notes say what); **missing** = not read at all; **unused** = the class exists but the base game never
-shows it (the evidence is in the notes). **Checked:** *live* = walked in the dev game on 2026-11-30; *code* = read
-from the game's code and the mod's, not seen running.
+shows it (the evidence is in the notes). **Checked:** *live (2026-11-30)* = heard in the dev game tonight; *live (staged)* = heard with the screen's objects
+staged by the dev tools; *live (2026-11-28 table)* = verified live in the project's earlier menu-coverage.md and not
+changed since; *live (2026-11-25 sweep)* = heard in the earlier overnight sweep; *code* = read from the game's code and the mod's only (listed in overnight-report.md's test list where
+it matters). Plain *live* is tonight's too.
 
 ## Title and saves
 
@@ -20,8 +22,8 @@ from the game's code and the mod's, not seen running.
 | Boot notices, logos, press any button | TitleState* (Caution, Logo, PressWait), ARightsNotation | screens/title.cpp | full | live | |
 | Online features question | TitleStateNetworkCheck, system message | msg.cpp, screens/choice.cpp | full | live | |
 | Title menu | ATitleActor | screens/title.cpp (title_menu) | full | live | Labels are the mod's own words |
-| Difficulty | ADifficultySelectionActor | screens/title.cpp (difficulty) | full | code | First sentence on each move, the rest in the detail buffer |
-| Title credits (Z) | ATitleCredit | screens/credits.cpp | full | code | |
+| Difficulty | ADifficultySelectionActor | screens/title.cpp (difficulty) | full | live (2026-11-28 table) | First sentence on each move, the rest in the detail buffer |
+| Title credits (Z) | ATitleCredit | screens/credits.cpp | full | live (2026-11-30) | "Credits. Tab twice skips them." heard from the title menu |
 | Quit game question | FMessageDialog (a Windows message box) | none needed | full | code | A native Windows box: the screen reader reads it itself. Not seen live |
 | Save, Load, Rewind lists | AUISaveLoad, AUISaveDialog, AUILoadDialog, AUIRestore | screens/save_load.cpp | full | live | Fixed 2026-11-30: slots numbered by the game's own SlotNo; slot 0 is "Network save" (only there with Network Functions on: not seen live) |
 | Overwrite, rewind and load questions | system messages | msg.cpp, screens/choice.cpp | full | live | The question with its two buttons ("Space for yes, C for no") |
@@ -41,7 +43,7 @@ from the game's code and the mod's, not seen running.
 | Persona lore page | PersonaStatusCommentarySeq, BMD_PersonaHelp | screens/persona_status.cpp | full | live | Fixed 2026-11-30: every status page ends with a Description section, the game's lore paragraph for that Persona. The game's own lore page opens on input (6, 0x20), a key not found on the keyboard; the section makes the key unnecessary |
 | Incense stat-up page | PersonaStatusParamUpSeq (made by Item's update) | screens/camp_item.cpp | full | live | Fixed 2026-11-30: "Nekomata: Strength 7, up 1" (it was silent) |
 | Stats list, Tactics, orders | UCmpStatus | screens/camp_stats.cpp | full | live | |
-| Stats member page | CmpCharacterStatus | screens/camp_stats.cpp (camp_stats_page) | full | code | |
+| Stats member page | CmpCharacterStatus | screens/camp_stats.cpp (camp_stats_page) | full | live (2026-11-30) | "Stats. Makoto, level 3, HP 83 of 83, ..." heard |
 | Social Link list and page | UCmpCommu, CmpCommuDetails | screens/camp_social.cpp | full | live | |
 | Quest: Elizabeth's requests | UIRequest (camp tab and her counter) | screens/quest.cpp | full | live | Fixed 2026-11-30: each request's number; a request not offered yet says "Not yet available" (was "question mark"); the camp's tabs say their name. Fixed too: the sort (X / RT, UIRequest +0x314) says "Sorted by status" or "Default order" |
 | Quest: Missing Persons | UIMissingPerson (camp tab and police board) | screens/quest.cpp | full | live | The board opened empty on the April save |
@@ -49,7 +51,7 @@ from the game's code and the mod's, not seen running.
 | System | UCmpSystem | screens/camp_system.cpp | full | live | |
 | Tutorials list | AUITutorial | screens/tutorial_list.cpp | full | live | |
 | Dictionary | AUIDictionary | screens/dictionary.cpp | full | live | A term opens as a message window |
-| Log | AUIBackLog | screens/backlog.cpp | full | code | |
+| Log | AUIBackLog | screens/backlog.cpp | full | live (2026-11-30) | Heard; an empty log reads "None", the game's own word |
 
 ## Config
 
@@ -57,31 +59,31 @@ from the game's code and the mod's, not seen running.
 |---|---|---|---|---|---|
 | Tab list (5 tabs) | AUIConfiguration (state 5) | screens/config.cpp | full | live | Each tab with its description |
 | Game System tab: on/off rows, Camera / Mouse / Gamepad speed, Voice Language, Difficulty, Button Display, BGM rows | FDrawConfigParam (DCPT_FLAG, VALUE, LANGUAGE, SELECT, BGM) | config.cpp | full | live | All 24 rows walked. Difficulty reads its name ("Peaceful"), not a number |
-| BGM playlists | UConfig[Dungeon]BGMSelectDialog (states 11 to 13) | config.cpp | full | code | |
+| BGM playlists | UConfig[Dungeon]BGMSelectDialog (states 11 to 13) | config.cpp | full | live (2026-11-28 table) | |
 | Sound tab: volume sliders | DCPT_VALUE | config.cpp | full | live | "100"; the default mark on the bar is not said (a choice, not a gap) |
 | Sound Output | ListType 2 | config.cpp | full | live | Fixed 2026-11-30: the whole device name; it read the game's cut label "Headphones (..." |
 | Graphics tab: preset, scale, shadows, brightness, frame rate, reflections | choice lists, slider | config.cpp | full | live | Fixed 2026-11-30: rows a preset changes read their new value at once (Shadow Quality said "High" under "Middle") |
 | Display tab: resolution, screen mode, monitor, VSync | choice lists | config.cpp | full | live | Monitor reads "1", as the game shows it |
 | Key configuration pages (Keyboard, Mouse, Gamepad by category) | KEY_CONFIG rows (ListType 10) | config.cpp, core/key_name | full | live | Fixed before this audit (every key named) |
 | "Enter a key to bind to ..." capture prompt | system message | msg.cpp | full | live | Read in full; Escape cancels and the row is read again |
-| Key already assigned / apply / keys not set / reset questions | system messages | msg.cpp, choice.cpp | full | code | Not triggered live (it would change your key bindings) |
-| "Save changes?" on leaving | system message | msg.cpp, choice.cpp | full | code | Not seen live: the test put every value back first |
+| Key already assigned / apply / keys not set / reset questions | system messages | msg.cpp, choice.cpp | full | live (2026-11-30) | Not triggered live (it would change your key bindings). "There is a conflict with the following key binding: Character Movement (Forward) Overwrite the existing key binding? Space for yes, C for no." heard; answered No, nothing changed |
+| "Save changes?" on leaving | system message | msg.cpp, choice.cpp | full | live (2026-11-30) | Not seen live: the test put every value back first. The game asks "Exit without applying changes?": heard with its buttons; nothing applied |
 | Display change "keep these settings?" countdown | system message | msg.cpp | full | code | |
-| Restore defaults | game key on a tab | config.cpp | full | code | No message of its own; changed rows now read their new values (one row refreshed a frame) |
+| Restore defaults | game key on a tab | config.cpp | full | live (2026-11-30) | No message of its own; changed rows now read their new values (one row refreshed a frame). A preset change, then leaving without applying: the rows followed and the change was discarded |
 
 ## Town, shops and the Velvet Room
 
 | Screen | Game class | Mod handler | Status | Checked | Notes |
 |---|---|---|---|---|---|
 | Mail list and reading | AMailActor | screens/mail.cpp | full | live | Fixed 2026-11-30: "unread" on a text not opened yet (only "new" was said) |
-| New mail icon, unread count | AUIMailIconDraw | stats.cpp | full | code | |
+| New mail icon, unread count | AUIMailIconDraw | stats.cpp | full | live (2026-11-30) | "New mail" heard as a text arrived |
 | Town map, "Where should I go?" | AUITownMapActor, UUILocationSelect | screens/town_map.cpp | full | live | |
-| Tartarus terminal | AUIDungeonTransfer | screens/terminal.cpp | full | code | Unsure whether its "You are here" row is the current floor or the highest reached (see overnight-report.md) |
-| Fuuka's support menu and party panel | AUIMiscSupportPartyPanel | party.cpp, msg.cpp | full | code | |
+| Tartarus terminal | AUIDungeonTransfer | screens/terminal.cpp | full | live (2026-11-28 table) | Unsure whether its "You are here" row is the current floor or the highest reached (see overnight-report.md) |
+| Fuuka's support menu and party panel | AUIMiscSupportPartyPanel | party.cpp, msg.cpp | full | live (2026-11-29 fix) | Reworked and checked in the 2026-11-29 fix ("Fuuka's support panel read from the panel itself") |
 | Item shop, weapon shop | AFclItemShop, AFclWeaponShop (AFclShopBase) | screens/shop.cpp | full | live | Fixed 2026-11-30: the buy and sell questions name the item, count and total. Selling not tried live |
-| Antique shop (fusion, trades) | AFclAntiqueShop | screens/shop.cpp | full | code | Closed at night on the dev save |
-| Simple shops, TV mail order, money panel | AFclSimpleShop, FLD_MAIL_ORDER_*, AUIMiscMoney | shop.cpp, choice.cpp, stats.cpp | full | code | |
-| Generic SELECT lists (fortune, garden, Igor's talk, game over) | AUIGenericSelect | screens/generic_select.cpp | full | code | |
+| Antique shop (fusion, trades) | AFclAntiqueShop | screens/shop.cpp | full | live (2026-11-28 table) | Closed at night on the dev save |
+| Simple shops, TV mail order, money panel | AFclSimpleShop, FLD_MAIL_ORDER_*, AUIMiscMoney | shop.cpp, choice.cpp, stats.cpp | full | code | The money panel is read with the purchase question it accompanies (price and wallet first); shown alone (CALL_MONEY_PANEL, staged) it holds only the wallet, which the status key reads |
+| Generic SELECT lists (fortune, garden, Igor's talk, game over) | AUIGenericSelect | screens/generic_select.cpp | full | live (2026-11-28 table) | |
 | Velvet Room: top, fusion methods, results, inheritance | AUIVelvetRoom, UICombine | screens/velvet.cpp | full | live (top menu) | |
 | Compendium, registration | UICompleteBook(Regist) | screens/velvet.cpp | full | live | Fixed 2026-11-30: the Tab filter (UICompleteBook +0x128) says "Registered only" / "All Personas" |
 | Elizabeth's request counter | AUIVelvetRoomRequest | screens/quest.cpp | full | live | |
@@ -95,20 +97,20 @@ from the game's code and the mod's, not seen running.
 | Dialogue choices | USelItem | screens/choice.cpp | full | live | |
 | System yes / no questions | system message window | msg.cpp | full | live | Answered with buttons (Space yes, C no), not a list: there is no answer selected first to say. Recognised by the question's wording; every system question seen was phrased as one (the window has no reflected yes / no flag) |
 | Tutorial pop-ups | MsgProcWindow_Tutorial | msg.cpp, core/tutorial_text | full | live | Text and pages read. Fixed 2026-11-30: the picture (T_UI_Tutorial_*, 87 in the PC build) is described after the first page that shows it |
-| Name entry (the contract) | ANameEntry | screens/name_entry.cpp | full | code | |
-| Item get, money get | AUIMiscGetItemDraw, money | screens/get_item.cpp, stats.cpp | full | code | |
-| Stats up | AUIGetHeroParameterDraw | screens/stats_up.cpp | full | code | |
-| Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | code | |
-| Day and time change | AUIDayChange, AUITimeChange | calendar.cpp | full | code | |
-| Pictures | AUIMiscPictureDraw | picture.cpp | full | code | |
+| Name entry (the contract) | ANameEntry | screens/name_entry.cpp | full | live (2026-11-30) | "First name, blank, 1 of 3" heard (/open?screen=name_entry) |
+| Item get, money get | AUIMiscGetItemDraw, money | screens/get_item.cpp, stats.cpp | full | live (2026-11-30) | "Got Power Incense I", "Got 100 yen" heard |
+| Stats up | AUIGetHeroParameterDraw | screens/stats_up.cpp | full | live (2026-11-30) | "Academics up to rank 2, Average" heard (ADD_HERO_PARAM_EXP) |
+| Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | live (2026-11-24 fix) | The rank-up cards were fixed and checked on 2026-11-24 (MAX card, reversal and recovery cards) |
+| Day and time change | AUIDayChange, AUITimeChange | calendar.cpp | full | live (2026-11-30) | "Wednesday Morning, April 22nd", "Waning crescent moon" heard |
+| Pictures | AUIMiscPictureDraw | picture.cpp | full | live (2026-11-30) | Picture 0's description heard (/open?screen=picture) |
 | Story still images | AAtlEvtOnePicture (EVT_SHOW_TEXTURE) | ad.cpp (scene descriptions) | full | code | Five base-game events show one; each event's scene description already describes its still |
-| Cut-ins | CutInDraw | cutin.cpp | full | code | |
-| Achievements | trophy manager | achievements.cpp | full | code | |
+| Cut-ins | CutInDraw | cutin.cpp | full | code | The dev server's /cutin/test plays every cut-in through CUTIN_START and checks each is read (run it in a field) |
+| Achievements | trophy manager | achievements.cpp | full | live (2026-11-25 sweep) | Heard in the 2026-11-25 overnight sweep; not triggered tonight (they unlock on the real Steam account) |
 | Controller disconnected | UUmgDialog (WBP_UmgDialog4) | screens/umg_dialog.cpp | full | code | |
 | Field interaction prompt | AUIMiscCheckDraw | field_hud.cpp | full | live | Fixed 2026-11-30: no longer said between two camp menus |
-| Objectives panel | AUIActionSuggestionDraw | field_hud.cpp | full | code | |
-| Event skip prompt | WBP_EventSkipWidget | event_skip.cpp | full | code | |
-| Movies, credits | BP_MoviePlayer_C, AStaffRoll | screens/movie.cpp, credits.cpp | full | code | |
+| Objectives panel | AUIActionSuggestionDraw | field_hud.cpp | full | live (2026-11-30) | "New objective: Defeat the large Shadow" heard on the August save |
+| Event skip prompt | WBP_EventSkipWidget | event_skip.cpp | full | live (2026-11-26 fix) | Story scenes and their skip checked with the 2026-11-26 change |
+| Movies, credits | BP_MoviePlayer_C, AStaffRoll | screens/movie.cpp, credits.cpp | full | live (2026-11-30) | The title credits heard tonight; movies per the earlier audio-description work |
 | Online answers and actions | AUIVoiceAction, AUIVoiceAnswer | screens/net_voice.cpp | full | code | |
 | Online fetch indicator | AUIVoiceConnect (UI type 0x28), AUIVoiceConnectWatching | screens/net_voice.cpp (net_connect) | full | live (staged) | Added 2026-11-30: "Connecting online" once as it appears. Spawned by the day's scheduler only with Network Functions on; draws no text. Heard with the indicator's actor spawned in the dev game (/dev/spawn: no scheduler, nothing sent online) |
 
@@ -117,19 +119,19 @@ from the game's code and the mod's, not seen running.
 | Element | Game class | Mod handler | Status | Checked | Notes |
 |---|---|---|---|---|---|
 | Command wheel, turn, target | BP_BtlTopUI_C, BP_BtlGuiComponent_C | screens/battle.cpp | full | live | |
-| Skills, items, targets, Theurgy, Shift | BP_BtlSkillList_C and the other lists | screens/battle_menus.cpp | full | code | |
+| Skills, items, targets, Theurgy, Shift | BP_BtlSkillList_C and the other lists | screens/battle_menus.cpp | full | live (2026-11-30) | The skill list heard in battle ("Skills", "Sati, Agilao, 6 SP, 1 of 7, ..."); the rest per the 2026-11-28 table |
 | Tactics | BP_BtlStrategyInstruct_C | battle_menus.cpp | full | live | Fixed 2026-11-30: "Escape, already requested" |
-| Survey, Analyze | BP_BtlTacticsCheck_C, BP_BtlGuiAnalyze_C | battle_menus.cpp | full | code | |
+| Survey, Analyze | BP_BtlTacticsCheck_C, BP_BtlGuiAnalyze_C | battle_menus.cpp | full | live (2026-11-28 table) | |
 | Assist (F / RB) | BP_BtlGuiNavigation_C (state 13) | battle.cpp, battle_menus.cpp | full | code | Fixed 2026-11-30: "Skills, Assist suggests" on the list it opens, "Assist suggests attacking ...". Assist did nothing in the dev game's bare battles (April, June, August saves): not heard live |
-| All-Out Attack and Guard prompts | BtlGuiStateManager states 5 and 11 | battle.cpp | full | code | |
+| All-Out Attack and Guard prompts | BtlGuiStateManager states 5 and 11 | battle.cpp | full | live (2026-11-28 table) | |
 | Hits, damage, ailments, knock-outs | BP_BtlGuiDamage2_C, HP watch | battle.cpp | full | live | |
 | Total damage panel | BP_BtlGuiDamage2_C type 10 (CreateAllAddDamage) | battle.cpp | full | live | Fixed 2026-11-30: "1234 damage in all" (triggered directly; see the test list for an All-Out Attack) |
 | Enemies joining mid-battle | the core's EnemyList | battle.cpp | full | code | Fixed 2026-11-30: "Joining the battle: ..." (no summon staged live) |
-| Situation banners, countdown, advantage | BP_BtlGuiJyokyoHelp_C, BP_BtlCountdown_C, BP_BtlGuiEncountAlert | battle.cpp | full | code | |
+| Situation banners, countdown, advantage | BP_BtlGuiJyokyoHelp_C, BP_BtlCountdown_C, BP_BtlGuiEncountAlert | battle.cpp | full | live (2026-11-30) | The enemy's action banner ("Liberating Idol: Evil Touch") heard |
 | Navigator and party lines | MsgAssist windows | msg.cpp | full | code | Logged, not spoken, by the player's choice |
-| Shuffle Time | BtlShuffleMainBase | screens/shuffle.cpp | full | code | |
-| Victory: EXP, money, items, level ups | BtlResultUIBase | screens/battle_result.cpp | full | code | An ally's level up draws only its icon, "LEVEL UP" and the level (LvupAlly* sprites), as the mod says it. Result states 5 and 6 never occurred in 99 logged result transitions (4 and 3 go straight to 7) |
-| Persona status in battle | APersonaStatus | persona_status.cpp (battle_persona) | full | code | |
+| Shuffle Time | BtlShuffleMainBase | screens/shuffle.cpp | full | live (2026-11-28 table) | |
+| Victory: EXP, money, items, level ups | BtlResultUIBase | screens/battle_result.cpp | full | live (2026-11-25 sweep) | An ally's level up draws only its icon, "LEVEL UP" and the level (LvupAlly* sprites), as the mod says it. Result states 5 and 6 never occurred in 99 logged result transitions (4 and 3 go straight to 7). Heard in earlier sweeps (escapes, level ups, the per-page reading committed earlier on 2026-11-30) |
+| Persona status in battle | APersonaStatus | persona_status.cpp (battle_persona) | full | live (2026-11-28 table) | |
 | Game over poem and choices | AUIGameOverPoem, SEL_GENERIC_EX | rank_up.cpp, generic_select.cpp | full | live | |
 
 ## Not used in the base game

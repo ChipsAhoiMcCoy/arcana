@@ -76,6 +76,23 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 
 - Nothing in the base game. **Episode Aigis** items (its unknown-date saves) were left out, as CLAUDE.md asks.
 
+## Screens checked in code only, and why
+
+Most rows of the coverage doc were heard tonight or in the earlier sweeps it cites. These were read from the code
+only, because staging them would harm something or needs a situation the dev game can't make:
+
+- **Quit game question**: answering it quits the game.
+- **New game from clear data, the clear-data save**: need a finished game's save, and the second writes a save.
+- **Display "keep these settings?" countdown**: needs a resolution change on your display settings.
+- **Controller disconnected**: needs a real controller to drop.
+- **Online answers and actions**: need Network Functions on, which sends the game's data online.
+- **Assist, enemies joining a battle**: Assist did nothing in the dev game's bare battles, and no summoner was
+  staged; both are on the test list below.
+- **Navigator and party lines in battle**: logged, not spoken, by your earlier choice.
+- **Story stills**: covered by the scene description files, read tonight; the events themselves were not replayed.
+- **Cut-ins**: the dev server's `/cutin/test` checks every one; it was not run tonight.
+- **Money panel alone**: staged tonight; it shows only the wallet, read with the question it accompanies.
+
 ## How to use the new tools
 
 Full reference: docs/debug-http.md. The short version, from the project folder with a dev game up
