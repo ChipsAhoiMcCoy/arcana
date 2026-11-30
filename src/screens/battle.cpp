@@ -816,6 +816,16 @@ class BattleScreen : public Screen {
     // Assist (13, BTL_STATE_NAVIGATION) only plays the navigator's advice over the wheel: back from it is the same
     // turn, not the wheel opening again (each press re-read the turn line, 2026-11-01).
     bool entering = st != bg_state_ && bg_state_ != 13;
+    // Assist's suggestion (BP_BtlGuiNavigation): a skill, an item or a Shift opens that list on it (assist_opened, its
+    // title says so); a plain attack sets the wheel's target and goes back to the wheel, which said nothing of it.
+    if (bg_state_ == 13 && st != 13) {
+      assist_opened() = st == 2 || st == 3 || st == 9 ? st : 0;
+      if (st == 1)
+        if (UObject* t = cursor_target() ? cursor_target() : wheel_target())
+          speech::speak(strings::fmt(strings::kAssistAttackFmt, w_.unit_name(t)), true);
+    } else if (st != assist_opened() && st != 13 && st != 12) {
+      assist_opened() = 0;   // that list closed (12: its Persona status page over it keeps it)
+    }
     // The mod loaded into a battle already in the All-Out state (a hot reload): that state lasts through Shuffle Time
     // and the results, so it is taken as answered (the prompt was said again after Shuffle Time, 2026-11-09).
     bool loaded_into = bg_state_ == -1 && st == 5;

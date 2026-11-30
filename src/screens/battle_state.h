@@ -50,6 +50,9 @@ inline ue::UObject* wheel_target() {
 }
 // The battle's core component, there for as long as a battle exists (Tartarus keeps it between fights).
 inline ue::UObject* battle_core() { return battle_objects().core.get(); }
+// The GUI state Assist (13, BP_BtlGuiNavigation) went to with the navigator's suggestion: 2 the skill list, 3 items,
+// 9 Shift, each opened on the suggestion; 0 none. Set by the battle screen as 13 ends, cleared once that state ends.
+inline int& assist_opened() { static int s = 0; return s; }
 // The result phase while it is the battle's current one (the battle is won), or null.
 inline ue::UObject* result_phase() {
   ue::UObject* c = battle_core();

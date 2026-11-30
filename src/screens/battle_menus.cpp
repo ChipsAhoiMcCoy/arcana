@@ -49,6 +49,11 @@ constexpr int kTargetSound = 224;   // BtlSEPlay(224): a target change
 }  // namespace
 
 // One battle list: open while the GUI state is `state`.
+// A list Assist opened says so with its title: its cursor is on the navigator's suggestion ("Skills, Assist suggests").
+static std::string assist_title(const char* title, int state) {
+  return assist_opened() == state ? strings::fmt(strings::kAssistListFmt, title) : std::string(title);
+}
+
 class BattleList : public MenuScreen {
  protected:
   BtlWords& w_ = btl_words();
@@ -92,7 +97,7 @@ class BattleSkills : public BattleList {
     };
   }
   const char* id() const override { return "battle_skills"; }
-  std::string title() override { return strings::kSkills.c_str(); }
+  std::string title() override { return assist_title(strings::kSkills.c_str(), 2); }
   // The area key: the Persona heading the list (the one Q / E switched to).
   std::string appearance() override { int pid = persona(); return pid > 0 ? core::look::persona(pid) : std::string(); }
   void build(ui::GraphBuilder& b) override {
@@ -151,7 +156,7 @@ class BattleItems : public BattleList {
     };
   }
   const char* id() const override { return "battle_items"; }
-  std::string title() override { return strings::kItems.c_str(); }
+  std::string title() override { return assist_title(strings::kItems.c_str(), 3); }
   void build(ui::GraphBuilder& b) override {
     UObject* l = list_.get();
     auto* list = l ? field<TArray<uint8_t>>(l, "ItemList") : nullptr;
@@ -359,7 +364,7 @@ class BattleShift : public BattleList {
     };
   }
   const char* id() const override { return "battle_shift"; }
-  std::string title() override { return strings::kShift.c_str(); }
+  std::string title() override { return assist_title(strings::kShift.c_str(), 9); }
   void build(ui::GraphBuilder& b) override {
     auto* list = units("PlayerList");
     if (!list) return;
