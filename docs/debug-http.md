@@ -115,6 +115,16 @@ that contains it) and, with `enter=1`, confirms it once the game's cursor is the
 Start an event from a settled field. Dates, money, items, ranks and any other state: `python tools/p3.py jump --set
 key=value ...` (the live-test notes), which runs the same flowscript commands through `/flow/run`.
 
+## Stage a screen's objects: /dev/spawn, /dev/destroy, /dev/bmdpage
+
+    python tools/p3.py get "dev/spawn?class=AddContentDialog"                      # any actor class the game has loaded
+    python tools/p3.py get "dev/bmdpage?name=BMD_AddContent_Message&dialog=3"     # build a page as the game's UI does
+    python tools/p3.py get "dev/destroy?class=AddContentDialog"
+
+For screens whose situation can't be reached (a DLC notice, the online indicator): spawn the screen's actor, build
+the pages its reader waits for (the game's own page wrapper and CreateBmdPage, so the mod's page hook sees them), hear
+it, destroy it. A bare actor does none of its own logic beyond its spawn; this build's addresses only.
+
 ## Batch audit: tools/a11y_audit.py
 
     python tools/p3.py up --slot 9                     # a dev game in a settled field

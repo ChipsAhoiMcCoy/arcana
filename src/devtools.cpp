@@ -19,6 +19,8 @@
 #include "screens/menu.h"
 #include "screens/screen.h"
 #include "screens/umg.h"
+#include "screens/util.h"
+#include "bmdfile.h"
 #include "seh.h"
 #include "speech.h"
 #include "textcap.h"
@@ -527,6 +529,67 @@ void install() {
     }
     return out + flow_run("GET_COUNT", id);
   }, "?id=N[&v=value] read or set a story counter (SET_COUNT / GET_COUNT) (dev)");
+  // Spawn any actor class the game has loaded (GameplayStatics' deferred spawn, as ad_test.cpp spawns a movie player):
+  // a screen's own actor without the situation that makes it (a DLC dialog, an online indicator), to hear its reader.
+  dev::route("/dev/spawn", [](const Request& r, int& status) {
+    std::string out;
+    if (refuse(r, status, out)) return out;
+    std::string cls_name = dev::arg(r, "class");
+    return dev::on_game([cls_name, &status] {
+      using namespace ue;
+      UClass* cls = find_class(cls_name);
+      UObject* gs = find_object("/Script/Engine.Default__GameplayStatics");
+      UFunction* begin = gs ? find_function(class_of(gs), "BeginDeferredActorSpawnFromClass") : nullptr;
+      UFunction* finish = gs ? find_function(class_of(gs), "FinishSpawningActor") : nullptr;
+      if (!cls || !begin || !finish) { status = 404; return std::format("no class {} (or no spawn functions)\n", cls_name); }
+      float xf[12] = {0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0};   // FTransform: identity rotation, origin, unit scale
+      Params p(begin);
+      p.set<UObject*>("WorldContextObject", gworld());
+      p.set<UObject*>("ActorClass", (UObject*)cls);
+      if (auto* t = p.at<float>("SpawnTransform")) memcpy(t, xf, sizeof xf);
+      p.set<uint8_t>("CollisionHandlingOverride", 1);   // AlwaysSpawn
+      call(gs, p);
+      UObject* a = p.ret<UObject*>();
+      if (!a) { status = 500; return std::string("spawn failed\n"); }
+      Params q(finish);
+      q.set<UObject*>("Actor", a);
+      if (auto* t = q.at<float>("SpawnTransform")) memcpy(t, xf, sizeof xf);
+      call(gs, q);
+      return std::format("spawned {} {}\n", name_of(a), full_name(a));
+    });
+  }, "?class=Name spawn an actor of that class (/dev/destroy?class=Name removes them) (dev)");
+  // Build one page of a loaded message file the way the game's UI does: the page wrapper over the file's buffer
+  // (FUN_1412497a0, as its callers pass a UBmdAsset's buffer) and FBmdPage::CreateBmdPage (exe+0x1249820, the function
+  // bmdpages.cpp hooks), so readers that wait for a file's pages (screens/addcontent.cpp) can be heard without the
+  // situation that builds them. This build's addresses only.
+  dev::route("/dev/bmdpage", [](const Request& r, int& status) {
+    std::string out;
+    if (refuse(r, status, out)) return out;
+    std::string name = dev::arg(r, "name");
+    int dialog = (int)dev::arg_int(r, "dialog", 0), page = (int)dev::arg_int(r, "page", 0);
+    return dev::on_game([name, dialog, page, &status] {
+      if (!ue::known_build()) { status = 409; return std::string("another build of the game\n"); }
+      const void* buf = bmdfile::buffer(name.c_str());
+      if (!buf) { status = 404; return std::format("{} is not loaded\n", name); }
+      void* made = nullptr;
+      bool ok = guarded([&] {
+        void* wrapper = screens::fn<void* (*)(const void*)>(0x12497a0)(buf);
+        made = wrapper ? screens::fn<void* (*)(void*, int, int, uint32_t)>(0x1249820)(wrapper, dialog, page, 0) : nullptr;
+      });
+      return std::format("{} dialog {} page {}: {}\n", name, dialog, page, !ok ? "faulted" : made ? "built" : "not built");
+    });
+  }, "?name=BMD_xxx&dialog=N[&page=0] build a page of a loaded message file as the game's UI does (dev)");
+  dev::route("/dev/destroy", [](const Request& r, int& status) {
+    std::string out;
+    if (refuse(r, status, out)) return out;
+    std::string cls_name = dev::arg(r, "class");
+    return dev::on_game([cls_name] {
+      using namespace ue;
+      int n = 0;
+      for (UObject* a : find_all(cls_name)) { guarded([&] { call_ret<bool>(a, "K2_DestroyActor"); }); ++n; }
+      return std::format("destroyed {}\n", n);
+    });
+  }, "?class=Name destroy every actor of that class (dev)");
   dev::route("/dev/event", [](const Request& r, int& status) {
     std::string out;
     if (refuse(r, status, out)) return out;

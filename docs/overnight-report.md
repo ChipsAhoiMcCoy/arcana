@@ -8,8 +8,8 @@ The mod already had a reader or menu for every base-game screen a player navigat
 a value cut short, a row reading an old value, a mark or a picture the game shows that the mod didn't say, a number
 missing from a question.
 
-Of about 27 candidate gaps, I fixed 20 and 7 turned out not to be gaps once checked. Nothing is left open; two of
-the fixes (the DLC notices and the online indicator) can only be heard with real DLC or Network Functions on. The per-screen table is docs/accessibility-coverage.md.
+Of about 27 candidate gaps, I fixed 20 and 7 turned out not to be gaps once checked. Nothing is left open; the DLC
+notices and the online indicator were heard by staging their objects in the dev game. The per-screen table is docs/accessibility-coverage.md.
 
 The dev server can now open most screens directly (Config's Sound tab in about 2 seconds, a shop in about 7), walk
 any menu and list what the mod would say for each item with problems flagged, show shown text next to spoken text,
@@ -53,9 +53,11 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
   heard: Assist did nothing in the dev game's bare battles on three saves.
 - **DLC notices** ("New DLC has been detected...", "DLC must be installed..."): a reader that speaks the pages the
   game builds from the dialog's message file while the dialog is up, unless a message window already reads them.
-  Not heard: it needs DLC a save hasn't seen.
+  Heard with the dialog spawned and its pages built by the game's own page builder; the DLC names the real dialog
+  fills in were not staged.
 - **Online fetch indicator**: "Connecting online" when the game fetches other players' data at the start of a day.
-  It draws no text. Not heard: I didn't turn on Network Functions, which would send the game's data online.
+  It draws no text. Heard with the indicator spawned on its own (no scheduler, so nothing was sent online); I did
+  not turn on Network Functions.
 - **Save list numbering** follows each slot's own number, and the network save slot is called "Network save".
 
 ## Checked and found fine

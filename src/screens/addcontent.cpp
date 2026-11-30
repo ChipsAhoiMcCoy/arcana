@@ -42,6 +42,7 @@ class AddContentScreen : public Screen {
     for (auto& t : read()) all += (all.empty() ? "" : " ") + t;
     if (all.empty() || all == said_) return;
     std::string fresh = all.starts_with(said_) ? all.substr(said_.size()) : all;
+    fresh.erase(0, fresh.find_first_not_of(' '));
     said_ = all;
     speech::speak(fresh, true);
   }
