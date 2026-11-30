@@ -273,6 +273,13 @@ class BattleScreen : public Screen {
     }
     return core::clean_text(core::bmd::plain(pg));
   }
+  // Whether the banner's page names its unit itself (a slot 0 variable: "Fleetfooted Cavalry is frozen!").
+  static bool names_unit(const core::bmd::File& f, int dialog, int page) {
+    if (dialog < 0 || dialog >= (int)f.dialogs.size() || page < 0 || page >= (int)f.dialogs[dialog].pages.size()) return true;
+    for (auto& fn : f.dialogs[dialog].pages[page].functions)
+      if (core::bmd::var_slot(fn) == 0) return true;
+    return false;
+  }
   void watch_help(UObject* btl) {
     std::set<WeakObj::Key> live;
     for (UObject* h : watch::all(helps_)) {
@@ -294,7 +301,12 @@ class BattleScreen : public Screen {
       bool from_file = !core::has_words(text);
       if (from_file) text = help_from_file(*file, d.dialog, d.page_no, h, btl);
       if (!core::has_words(text)) continue;
-      log::writef("battle: banner {}{}", name, from_file ? " (from the file)" : "");
+      // A stat change's words name nobody ("Attack reverted!", "Defense up!": jyokyohelp_BATK_MATK_RES, _DEF_RESET_PLA,
+      // 2026-11-30), but the banner is still one unit's (genus, ID): its name goes in front, as a hit's banner has it.
+      if (!names_unit(*file, d.dialog, d.page_no))
+        if (std::string who = help_name(btl, h); !who.empty()) text = std::format("{}: {}", who, text);
+      log::writef("battle: banner {}{} (genus {}, ID {}, flags {})", name, from_file ? " (from the file)" : "",
+                  get<int32_t>(h, "genus"), get<int32_t>(h, "ID"), get<int32_t>(h, "flags"));
       speech::speak(text, false);
       help_last_ = key;
       help_last_text_ = text;
