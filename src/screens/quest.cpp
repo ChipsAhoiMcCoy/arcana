@@ -221,7 +221,20 @@ class CampQuest : public MenuScreen {
   // Built only when the shown request (+0x300) is not the one said: once said, nothing is read again until it changes;
   // while its details page is still to come (info_text empty) it is tried again on the next frame.
   int info_said_ = -1;
+  // The requests' order (X / RT): UIRequest +0x314, 0 the default (newest first as seen), 1 by status (the list update FUN_1415a9370 flips it
+  // and re-sorts with FUN_1415a5a40, whose second order ranks the six statuses). The game keeps its cursor on the same
+  // request, so the change was only heard as that row's new position.
+  int sort_seen_ = -1;
+  void watch_sort() {
+    uint8_t* r = tab() == 0 ? req() : nullptr;
+    if (!r) { sort_seen_ = -1; return; }
+    int s = i32(r, 0x314);
+    if (s != 0 && s != 1) return;
+    if (sort_seen_ >= 0 && s != sort_seen_) say(s ? strings::kSortedByStatus.c_str() : strings::kSortedByNumber.c_str(), true);
+    sort_seen_ = s;
+  }
   void on_tick() override {
+    watch_sort();
     uint8_t* r = tab() == 0 ? info() : nullptr;
     if (!r) { info_said_ = -1; return; }
     if (i32(r, 0x300) == info_said_) return;

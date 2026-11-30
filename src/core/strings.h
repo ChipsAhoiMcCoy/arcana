@@ -342,6 +342,9 @@ inline constexpr Tr kHowManyWords{"How many?"};
 inline constexpr Tr kTacticsTitle{"Tactics. Give an order?"};
 inline constexpr Tr kTacticsOrder{"Order"};
 inline constexpr Tr kTacticsEscape{"Escape"};
+// Elizabeth's request list's two orders (X / RT).
+inline constexpr Tr kSortedByNumber{"Default order"};   // order 0: newest first on the dev save; its comparator was not decompiled
+inline constexpr Tr kSortedByStatus{"Sorted by status"};
 // Assist (F / RB): a list opened on the navigator's suggestion, and a suggested plain attack.
 inline constexpr Tr kAssistListFmt{"{}, Assist suggests"};
 inline constexpr Tr kAssistAttackFmt{"Assist suggests attacking {}"};
