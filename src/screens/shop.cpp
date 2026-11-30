@@ -259,7 +259,13 @@ class ShopScreen : public MenuScreen {
     if (st == 8) return member() ? strings::kShopDetailWeaponKeys() : strings::kShopDetailKeys();
     if (st == 0x11) return strings::kShopFuseKeys();
     if (st == 0x12) return strings::kShopFuseDetailKeys();
-    if (st == 0x13) return strings::kShopTradeKeys();
+    if (st == 0x13) {
+      // Q / E step to the next trade mode (9 Trade Card, 10 Trade Item) among the shop's modes, when it has both.
+      auto* modes = (TArray<int32_t>*)(s() + 0x2B8);
+      int trades = 0;
+      for (int i = 0; modes->data && i < modes->num && i < 16; ++i) trades += modes->data[i] == 9 || modes->data[i] == 10;
+      return trades >= 2 ? strings::kShopTradeBothKeys() : strings::kShopTradeKeys();
+    }
     if (st == 9 || st == 0x16) return strings::kHowMany();
     if (yes_no(st)) return s()[0x3B8] ? strings::kChooseKeys() : strings::kShopYesNoKeys();
     return st == 6 || st == 0x10 ? strings::kListKeys() : "";

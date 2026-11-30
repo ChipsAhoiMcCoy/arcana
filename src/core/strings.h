@@ -382,6 +382,8 @@ inline constexpr Hint kShopTopKeys{"Up and down arrows choose, Space opens, Esca
 inline constexpr Hint kShopWeaponKeys{"Up and down arrows choose, Space buys, Q and E switch member, Escape back.", "Up and down choose, A buys, LB and RB switch member, B back."};
 inline constexpr Hint kShopSellKeys{"Up and down arrows choose, Space sells, Q and E switch category, Escape back.", "Up and down choose, A sells, LB and RB switch category, B back."};
 inline constexpr Hint kShopTradeKeys{"Up and down arrows choose, Space trades, Escape back.", "Up and down choose, A trades, B back."};
+// A shop with both Trade Card and Trade Item: Q / E (LB / RB) switch between them in the list (FUN_14140c420).
+inline constexpr Hint kShopTradeBothKeys{"Up and down arrows choose, Space trades, Q and E switch between cards and items, Escape back.", "Up and down choose, A trades, LB and RB switch between cards and items, B back."};
 // The antique shop's fusion list (state 0x11, FUN_141400750) and its who-can-equip view (F: 0x12, FUN_141400430).
 inline constexpr Hint kShopFuseKeys{"Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.", "Up and down choose, A fuses, X shows who can equip it, B back."};
 inline constexpr Hint kShopFuseDetailKeys{"Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.", "Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list."};
