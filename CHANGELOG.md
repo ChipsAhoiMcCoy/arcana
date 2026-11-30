@@ -16,6 +16,7 @@
 
 ### Fixed
 
+- A Persona's status page (the camp's Persona list, the Velvet Room, fusion results, battle) ends with a Description section: the Persona's lore, the game's own paragraph ("Incarnations of long-lived cats in Japanese mythology..."). Nothing read it before.
 - Sound Output (System, Config, Sound Settings) says your audio device's whole name, "Headphones (USB-C to 3.5mm Headphone Jack Adapter)". It read the game's shortened label, "Headphones (...".
 - A shop's question before you buy or sell names the deal: "Is this what you want? Medicine, 2, 1400 yen", "Sell it? Bead, 3, 1500 yen". It said only "Is this what you want?" or "Sell it?".
 - The save list numbers each slot as the game does. With Network Functions on, the list starts with the network save, now called "Network save", and the slots after it were each read one number too low.

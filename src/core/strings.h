@@ -874,6 +874,7 @@ inline constexpr Tr kFusionMaterial{"Material"};
 inline constexpr Tr kStatNames[] = {"Strength", "Magic", "Endurance", "Agility", "Luck"};
 inline constexpr Tr kStatsTitle{"Stats"};
 inline constexpr Tr kAffinitiesTitle{"Affinities"};
+inline constexpr Tr kPersonaLoreTitle{"Description"};   // a Persona's lore paragraph, the status page's last section
 inline constexpr Tr kLearnsTitle{"Learns later"};
 inline constexpr Tr kLearnsAt{"at level"};
 inline constexpr Tr kSlBonus{"Social Link bonus"};

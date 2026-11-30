@@ -6,6 +6,8 @@
 #include "screens/util.h"
 #include "screens/persona_status.h"
 #include "core/strings.h"
+#include "core/text_clean.h"
+#include "bmdfile.h"
 #include "persona.h"
 #include <cctype>
 #include <format>
@@ -107,6 +109,18 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
     b.add_item(ui::ControlId::structural(std::format("{}.aff{}", k, i)), M::item([g] { return g; }));
   }
   b.pop_context();
+  // Its lore, the page the game shows for it on its own key (PersonaStatusCommentarySeq: BMD_PersonaHelp, one message
+  // per Persona id). Nothing read it: the key that opens it on the camp's page was never found, and on that page the
+  // mod keeps F. Here it is the page's last section, the game's own text.
+  if (auto f = bmdfile::load("BMD_PersonaHelp"); f && f->ok && id < (int)f->dialogs.size() && !f->dialogs[id].pages.empty()) {
+    std::string lore = bmdfile::text(f->dialogs[id].pages[0]);
+    if (core::has_words(lore)) {
+      b.set_region(k + ".lore");
+      b.push_context(strings::kPersonaLoreTitle.c_str());
+      b.add_item(ui::ControlId::structural(k + ".lore"), M::item([lore] { return lore; }));
+      b.pop_context();
+    }
+  }
   b.set_region({});
 }
 
