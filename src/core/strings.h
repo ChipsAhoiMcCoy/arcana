@@ -1034,6 +1034,8 @@ inline constexpr Tr kTheurgyGauge{"Gauge condition"};
 inline constexpr Tr kPersonality{"Personality"};
 inline constexpr Tr kCharacteristic{"Characteristic"};
 inline constexpr Tr kNotEnough{"not enough"};
+// A skill that works by itself (the skill table's type 1), said where an active skill says its cost.
+inline constexpr Tr kPassive{"passive"};
 // Shops (shop.cpp)
 inline constexpr Tr kOption{"Option"};
 inline constexpr Tr kCannotBuy{"not now"};

@@ -513,7 +513,7 @@ void VelvetScreen::build_inherit(ui::GraphBuilder& b) {
   for (int i = 0; e->data && i < e->num && i < 64; ++i) {
     uint8_t* x = e->data + i * 8;
     int id = *(uint16_t*)x;
-    std::string l = persona::skill_name(id), cost = persona::skill_cost(id);
+    std::string l = persona::skill_name(id), cost = persona::skill_tag(id);
     if (!cost.empty()) l += ", " + cost;
     auto v = game_item(inherit_, i, [l] { return l; });
     // "chosen", said as it changes (Enter toggles it a frame after the press).

@@ -168,6 +168,11 @@ std::string skill_cost(int id) {
   return s;
 }
 
+std::string skill_tag(int id) {
+  std::string c = skill_cost(id);
+  return c.empty() && skill_passive(id) ? std::string(strings::kPassive) : c;
+}
+
 int stat_total(const uint8_t* e, int i) {
   if (!e || i < 0 || i > 4) return 0;
   int v = 0;
@@ -210,7 +215,7 @@ std::vector<std::string> detail_lines(const uint8_t* e) {
   for (int i = 0; i < 5; ++i) out.push_back(std::format("{} {}", strings::kStatNames[i], stat_total(e, i)));
   for (int i = 0; i < 8; ++i)
     if (int sid = *(const uint16_t*)(e + 0xC + i * 2)) {
-      std::string l = skill_name(sid), cost = skill_cost(sid);
+      std::string l = skill_name(sid), cost = skill_tag(sid);
       out.push_back(cost.empty() ? l : l + ", " + cost);
     }
   for (auto& l : affinity_lines(id)) out.push_back(l);

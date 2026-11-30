@@ -55,7 +55,7 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
   for (int i = 0; i < 8; ++i) {
     int sid = *(uint16_t*)(e + 0xC + i * 2);
     if (!sid) continue;
-    std::string l = persona::skill_name(sid), cost = persona::skill_cost(sid);
+    std::string l = persona::skill_name(sid), cost = persona::skill_tag(sid);
     if (!cost.empty()) l += ", " + cost;
     bool had = !before;
     for (int j = 0; before && j < 8; ++j) had |= *(uint16_t*)(before + 0xC + j * 2) == sid;
@@ -74,7 +74,9 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
     b.set_region(k + ".learns");
     b.push_context(strings::kLearnsTitle.c_str());
     for (auto& l : later) {
-      std::string t = std::format("{}, {} {}", persona::skill_name(l.skill), strings::kLearnsAt, l.level);
+      std::string t = persona::skill_name(l.skill), tag = persona::skill_tag(l.skill);
+      if (!tag.empty()) t += ", " + tag;
+      t += std::format(", {} {}", strings::kLearnsAt, l.level);
       int sid = l.skill;
       auto v = M::item([t] { return t; }, {}, [sid] { return persona::skill_help(sid); });
       M::buffer_with(v, [sid] { return persona::skill_help(sid); });

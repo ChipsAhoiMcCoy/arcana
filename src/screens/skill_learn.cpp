@@ -100,7 +100,7 @@ class SkillLearnScreen : public MenuScreen {
     int n = *(int32_t*)(p + 0x354);
     int sid = n > 0 && n <= 8 ? (i < n ? (int)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0) : *(uint16_t*)(e + 0xC + i * 2);
     if (!sid) return strings::kEmptySlot.c_str();
-    std::string s = persona::skill_name(sid), cost = persona::skill_cost(sid);
+    std::string s = persona::skill_name(sid), cost = persona::skill_tag(sid);
     return cost.empty() ? s : s + ", " + cost;
   }
  public:
@@ -248,7 +248,7 @@ class SkillLearnScreen : public MenuScreen {
       for (int i = 0; i < n; ++i) {
         int sid = recall_skill(p, i);
         auto v = game_item(recall_, i, [sid] {
-          std::string c = persona::skill_cost(sid);
+          std::string c = persona::skill_tag(sid);
           return c.empty() ? persona::skill_name(sid) : persona::skill_name(sid) + ", " + c;
         });
         describe_with(v, [sid] { return persona::skill_help(sid); });
@@ -286,7 +286,7 @@ class SkillLearnScreen : public MenuScreen {
       // way out: C declines. A fusion's level up offers it as the next skill instead (slot 9).
       int at = card(p) ? 10 : 9;
       auto v = game_item(slots_, at, [sid] {
-        std::string c = persona::skill_cost(sid);
+        std::string c = persona::skill_tag(sid);
         return std::format("{}: {}{}", strings::kNewSkill, persona::skill_name(sid), c.empty() ? "" : ", " + c);
       });
       describe_with(v, [sid] { return persona::skill_help(sid); });

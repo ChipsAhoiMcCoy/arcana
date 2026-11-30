@@ -331,7 +331,7 @@ class CampStatsPage : public MenuScreen, private CampStatsUi {
       b.set_region(k + ".skills");
       b.push_context(strings::kSkills.c_str());
       for (int i = 0; i < 8; ++i) if (int sid = skill_at(i)) {
-        std::string sl = persona::skill_name(sid), cost = persona::skill_cost(sid);
+        std::string sl = persona::skill_name(sid), cost = persona::skill_tag(sid);
         if (!cost.empty()) sl += ", " + cost;
         auto v = item([sl] { return sl; }, {}, [sid] { return persona::skill_help(sid); });
         buffer_with(v, [sid] { return persona::skill_help(sid); });

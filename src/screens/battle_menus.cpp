@@ -73,6 +73,7 @@ class BattleSkills : public BattleList {
   // WEAK badge (BtlWords::hits_weakness).
   std::string row(int id, UObject* who) {
     std::string s = w_.skill_name(id), cost = w_.skill_cost(id, who);
+    if (cost.empty() && persona::skill_passive(id)) cost = strings::kPassive;
     if (!cost.empty()) s += ", " + cost;
     if (w_.cannot_afford(id, who)) s += std::string(", ") + strings::kNotEnough;
     if (w_.hits_weakness(id, who)) s += std::string(", ") + strings::kHitsWeakness;

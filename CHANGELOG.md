@@ -4,6 +4,7 @@
 
 ### Changed
 
+- A passive skill (one that works by itself, such as Regenerate 1, Resist Fire or Counter) says "passive" where an active skill says its cost: "Regenerate 1, passive". It is said on a Persona's status page (its skills and the ones it learns later, which now give their cost too), a member's page on Stats, learning a skill, fusion inheritance, Be Blue V's relearned skills and the battle skill lists. A skill with a cost is one you use yourself.
 - Events (a story scene's trigger, a Gatekeeper, a full moon's Shadow, the objective's mark) sound on the sonar and are in the points of interest list at any distance, past the sonar's range and the list's. The other kinds keep the range you set.
 - The number keys' categories are in a new order, with the four Tartarus has first, beside WASD: 1 Exits, 2 Objects, 3 Events, 4 Shadows, 5 People, 6 Shops, 7 Doors. The bracket keys and the controller's D-pad step through the categories in the same order. A number key you moved on the Mod keys page stays with its category.
 - New option, Town map areas (F2, Exploring, off by default): the town map names the area of a destination each person is in ("Linked Episode, at Iwatodai Station: Akihiko Sanada" rather than only the destination), and each entrance, on the map and in the list on M, says who is in its area. Off, the map says who is at each destination, as the game's map shows it.
