@@ -17,6 +17,7 @@
 ### Fixed
 
 - Sound Output (System, Config, Sound Settings) says your audio device's whole name, "Headphones (USB-C to 3.5mm Headphone Jack Adapter)". It read the game's shortened label, "Headphones (...".
+- Closing Config, or any other camp submenu, no longer reads the prompt of what stands behind the menu in the field ("Dorm Register") on its way back to the menu before it.
 - In Config, a change that moves other settings (Graphics Quality's preset sets Shadow Quality and the others; Restore defaults; a key that swaps with another) now shows in those settings as soon as you move to them. Shadow Quality said "High" under the Middle preset until you left the page.
 - A choice in a conversation ("Let's talk", "Yes" or "No") takes an Enter (A) pressed as soon as its first answer is read. The answers are read while the box is still opening, and the game ignores a confirm until it has opened, so a quick press did nothing and had to be pressed again. The press now waits and goes through once the box takes it.
 - A text message whose title is only a picture (some of Maiko's) read as just "Mail 3" in the list and said nothing but her name when opened. The list now says "☆Maiko☆: picture", and opening it reads the message.

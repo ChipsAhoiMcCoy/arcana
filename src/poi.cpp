@@ -21,6 +21,7 @@
 #include "hooks.h"
 #include "floors.h"
 #include "msg.h"
+#include "screens/camp.h"
 #include "screens/screen.h"
 #include "seh.h"
 #include "settings.h"
@@ -625,6 +626,10 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
 void tick() {
   if (screens::loading()) objectives_reset();   // asked before the early return: the load list is a screen
   if (screens::current() || msg::current().blocking) return;   // a menu, notice or message has the floor
+  // A pause of the game's (the camp menu, the town map, the log) holds the field still, also on the frame between two
+  // of its menus when no screen is current: the prompt behind the camp was said as Config closed back to System
+  // ("Dorm Register", 2026-11-30). The mod's own pause (its settings) is not counted.
+  if (screens::pause_top() != 0) return;
   pickup_tick();
   // The field's sounds only while the player walks it: a battle between turns has no screen up, and a story scene
   // no blocking window, yet neither is the place for them.
