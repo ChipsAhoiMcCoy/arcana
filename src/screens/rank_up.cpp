@@ -19,6 +19,7 @@
 #include "screens/next_cue.h"
 #include "bmdfile.h"
 #include "input.h"
+#include "menuspeed.h"
 #include "msg.h"
 #include "core/strings.h"
 #include "log.h"
@@ -100,9 +101,13 @@ class RankUpScreen : public Screen {
     return p && is_live(p) ? p : nullptr;
   }
   // The player's confirm or cancel ends the poem (the user's call, 2026-11-25: one press gets past it; it is read out
-  // whole as it starts). A press during the wait counts for when the lines start. The mod presses the skip button
-  // twice, through the game's own pause, each press once the last was delivered in full and the game ran two frames
-  // on it without moving. A pause the player made themself is said, as an event's skip prompt is.
+  // whole as it starts). A press during the wait ends the wait (its timer +0x500 set past the AnimManager's +0x2D4, so
+  // the game starts the lines itself on its next frame). Then the mod presses the skip button once: the game pauses
+  // the lines and plays its pause sound (0x19). A second press would play that sound again before the fade (the
+  // user's report, 2026-11-30: the sound twice on one confirm), so from the pause the mod moves the actor to the hold
+  // with its timer (+0x504) past the AnimManager's +0x2D8: the game's own hold code starts the fade on its next frame,
+  // the short one a skip gets (5 frames, +0x4FC still set), with no sound. A pause the player made themself is said,
+  // as an event's skip prompt is.
   uint32_t presses_ = 0;
   bool skipping_ = false, was_paused_ = false;
   int press_step_ = -1, press_frames_ = 0;
@@ -119,19 +124,28 @@ class RankUpScreen : public Screen {
     else if (pressed && !skipping_) {
       skipping_ = true;
       msg::fast_forward_ours(true);   // until the poem's screen closes
+      menuspeed::game_over_skipped();  // the fade and the list's opening at the menu speed
       press_step_ = -1;
       log::writef("rank_up: the poem skipped (state {}, line {})", state, line);
     }
     if (paused != was_paused_ && !skipping_)
       speech::speak(paused ? strings::kSkipPrompt() : strings::kSkipResumed.c_str(), true);
     was_paused_ = paused;
-    if (!skipping_ || state != 4 || line < 0 || line > 3) return;
+    if (!skipping_) return;
+    auto* a = (uint8_t*)p;
+    if (state == 3) { *(float*)(a + 0x500) = 1e9f; return; }   // the wait over: the lines start
+    if (state != 4 || line < 0 || line > 3) return;
+    if (paused) {
+      *(float*)(a + 0x504) = 1e9f;
+      *(int32_t*)(a + 0x4F4) = 5;
+      log::writef("rank_up: the poem paused, on to its fade");
+      return;
+    }
     if (input::injected_held() || input::busy()) { press_frames_ = 0; return; }
     ++press_frames_;
-    // The step the last press was for: paused or not (the first press pauses, the second skips).
-    int step = paused ? 1 : 0;
-    if (press_step_ != step || press_frames_ > 2) {
-      press_step_ = step;
+    // Pressed again only when the game ran two frames on a delivered press without pausing.
+    if (press_step_ != 0 || press_frames_ > 2) {
+      press_step_ = 0;
       press_frames_ = 0;
       if (input::pad_in_use()) input::press(XINPUT_GAMEPAD_START, 60, 40);
       else input::inject_key(VK_TAB);

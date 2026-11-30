@@ -91,8 +91,29 @@ static bool battle_menu_opening() {
   return false;
 }
 
+// The game over after its poem was ended (header): from the poem's fade until the list of what to do takes input.
+// Over at that list's first idle frame, or when anything else comes up (another screen, the scene over).
+static bool g_game_over = false;
+void game_over_skipped() { g_game_over = true; }
+static bool game_over_running() {
+  if (!g_game_over) return false;
+  auto* s = screens::current();
+  std::string_view id = s ? s->id() : "";
+  if (id == "generic_select") {
+    const char* busy = nullptr;
+    if (auto* m = dynamic_cast<screens::MenuScreen*>(s)) guarded([&] { busy = m->busy(); });
+    if (!busy) { g_game_over = false; return false; }
+    g_why = "game over list"; g_busy = busy;
+    return true;
+  }
+  if ((id == "rank_up" || id.empty()) && world::scene_playing()) { g_why = "game over"; g_busy = ""; return true; }
+  g_game_over = false;
+  return false;
+}
+
 // Whether a menu is up that the scale may speed (header).
 static bool menu_up() {
+  if (game_over_running()) return true;
   static const int battle = watch::want("BtlCoreComponent");
   if (watch::get(battle)) return battle_menu_opening();
   if (world::scene_playing()) { g_why = "story scene"; return false; }

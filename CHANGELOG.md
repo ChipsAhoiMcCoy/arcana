@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Game over: one press of Space or Enter (A) now ends the poem with the game's pause sound once (it played twice) and goes straight to a short fade. With Menu animation speed on, the fade and the list of what to do open at that speed: the list is read about a third of a second after the press, where it took two seconds.
 - The victory screen no longer reads the whole page at once. Each page says the line it lands on with its position ("3394 EXP, 1 of 3", "Level up! Yukari, level 15, 3 of 5"), and the up and down arrows go through the rest: the items, each level up, the hero's HP and SP. A Persona's level-up page says its name and level; the skill it learned and the stats that rose are the lines below.
 - A passive skill (one that works by itself, such as Regenerate 1, Resist Fire or Counter) says "passive" where an active skill says its cost: "Regenerate 1, passive". It is said on a Persona's status page (its skills and the ones it learns later, which now give their cost too), a member's page on Stats, learning a skill, fusion inheritance, Be Blue V's relearned skills and the battle skill lists. A skill with a cost is one you use yourself.
 - Events (a story scene's trigger, a Gatekeeper, a full moon's Shadow, the objective's mark) sound on the sonar and are in the points of interest list at any distance, past the sonar's range and the list's. The other kinds keep the range you set.
