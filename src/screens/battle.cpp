@@ -303,7 +303,10 @@ class BattleScreen : public Screen {
       if (!core::has_words(text)) continue;
       // A stat change's words name nobody ("Attack reverted!", "Defense up!": jyokyohelp_BATK_MATK_RES, _DEF_RESET_PLA,
       // 2026-11-30), but the banner is still one unit's (genus, ID): its name goes in front, as a hit's banner has it.
-      if (!names_unit(*file, d.dialog, d.page_no))
+      // Not while a command menu is up: the menus' own refusals ("Insufficient SP!", BP_BtlGuiComponent,
+      // BP_BtlGuiShiftSelect, BP_BtlTargetSelect, BP_BtlStrategyInstruct) all pass genus 1, ID 1 whoever is acting,
+      // so their unit would read as the hero; they answer the player's own press anyway.
+      if (gui_state() == 0 && !names_unit(*file, d.dialog, d.page_no))
         if (std::string who = help_name(btl, h); !who.empty()) text = std::format("{}: {}", who, text);
       log::writef("battle: banner {}{} (genus {}, ID {}, flags {})", name, from_file ? " (from the file)" : "",
                   get<int32_t>(h, "genus"), get<int32_t>(h, "ID"), get<int32_t>(h, "flags"));
