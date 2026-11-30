@@ -191,6 +191,15 @@ class SkillLearnScreen : public MenuScreen {
     if (kind == "PersonaStatusLvUpSeq") guarded([&] { change = *(UObject**)((uint8_t*)seq + 0x170); });
     return change && is_live(change) ? change : nullptr;
   }
+  // The pairs drawn: {old skill, new skill}.
+  static std::vector<std::pair<int, int>> change_pairs(UObject* change) {
+    std::vector<std::pair<int, int>> r;
+    guarded([&] {
+      auto* pairs = (TArray<uint32_t>*)((uint8_t*)change + 0x38);
+      for (int i = 0; pairs->data && i < pairs->num && i < 8; ++i) r.push_back({int(pairs->data[i] & 0xFFFF), int(pairs->data[i] >> 16)});
+    });
+    return r;
+  }
   // "Patra would become Growth 2", one sentence per pair, and with `help` what the new skill does; empty until the
   // pairs are drawn.
   static std::string change_line(UObject* change, bool help = false) {
@@ -275,7 +284,8 @@ class SkillLearnScreen : public MenuScreen {
       return;
     }
     if (UObject* p = ps_.get(); checking(p)) {
-      build_status_page(b, persona::shown_status(), "", change_line(change_seq(p), true), nullptr);
+      std::vector<std::pair<int, int>> pairs = change_pairs(change_seq(p));
+      build_status_page(b, persona::shown_status(), "", change_line(change_seq(p), true), nullptr, nullptr, {}, &pairs);
       return;
     }
     if (slots_.cursor() < 0) {

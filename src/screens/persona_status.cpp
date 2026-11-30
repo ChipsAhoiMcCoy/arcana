@@ -23,7 +23,8 @@ using namespace ue;
 ui::ControlId status_name_id(int persona) { return ui::ControlId::structural(std::format("ps.{}.name", persona)); }
 
 void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string& lead, const std::string& bonus,
-                       const uint8_t* before, const ui::ControlId* name_id, ui::NodeVtablePtr name_item) {
+                       const uint8_t* before, const ui::ControlId* name_id, ui::NodeVtablePtr name_item,
+                       const std::vector<std::pair<int, int>>* changes) {
   using M = MenuScreen;
   int id = e ? *(uint16_t*)(e + 2) : 0;
   if (!id || persona::name(id).empty()) return;
@@ -60,6 +61,19 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
     bool had = !before;
     for (int j = 0; before && j < 8; ++j) had |= *(uint16_t*)(before + 0xC + j * 2) == sid;
     if (!had) l += std::string(", ") + strings::kNew;
+    // The skill a change would replace: "Patra would become Growth 2", and what the new one does.
+    int to = 0;
+    for (size_t j = 0; changes && j < changes->size(); ++j) if ((*changes)[j].first == sid) to = (*changes)[j].second;
+    if (to && !persona::skill_name(to).empty()) {
+      l = strings::fmt(strings::kWouldBecomeFmt, persona::skill_name(sid), persona::skill_name(to));
+      std::string d = persona::skill_name(to), tag = persona::skill_tag(to);
+      if (!tag.empty()) d += ", " + tag;
+      if (std::string h = persona::skill_help(to); !h.empty()) d += ": " + h;
+      auto v = M::item([l] { return l; }, {}, [sid] { return persona::skill_help(sid); });
+      M::describe_with(v, [d] { return d; });
+      b.add_item(ui::ControlId::structural(std::format("{}.skill{}", k, i)), v);
+      continue;
+    }
     auto v = M::item([l] { return l; }, {}, [sid] { return persona::skill_help(sid); });
     // A skill just learned says what it does; one already known keeps that for the detail buffer.
     if (!had) M::describe_with(v, [sid] { return persona::skill_help(sid); });
