@@ -26,6 +26,7 @@
 #include "world.h"
 #include <windows.h>
 #include <format>
+#include <mutex>
 #include <set>
 #include <string>
 #include <vector>
@@ -45,17 +46,6 @@ bool refuse(const Request& r, int& status, std::string& out) {
 
 std::string screen_id() {
   return dev::on_game([] { auto* s = screens::current(); return std::string(s ? s->id() : ""); });
-}
-
-// Polls the current screen until it is `id` (or, with `not`, until it is no longer `from`). Answers how long it took.
-bool wait_screen(const std::string& id, double secs, std::string& seen) {
-  ULONGLONG t0 = GetTickCount64();
-  while (GetTickCount64() - t0 < (ULONGLONG)(secs * 1000)) {
-    seen = screen_id();
-    if (seen == id) return true;
-    Sleep(50);
-  }
-  return false;
 }
 
 std::string focused() { return dev::on_game([] { return screens::menu::focused_id(); }); }
@@ -232,9 +222,12 @@ std::string widgets(const Request& r) {
 
 // A screen reachable by the game's own commands or menus. `from`: the state it starts from (field: exploring, no
 // menu; camp: from the field through the camp menu; title: the title's boot screens or menu; any). Steps, "|"
-// separated: flow:CMD:a,b (a flowscript command, /flow/run), key:k1,k2 (settled keys), pick:Label (focus a menu item
-// by label and press Enter), wait:screen_id, route:/path?query. {id} and {tab} come from the request.
-struct Target { const char* name; const char* from; const char* steps; const char* note; };
+// separated: field:major,minor (CALL_FIELD there, then wait until it settles), flow:CMD:a,b (a flowscript command,
+// /flow/run), key:k1,k2 (settled keys), pick:Label (focus a menu item by label and press Enter), wait:screen_id
+// (message pages on the way are advanced), route:/path?query. {id} and {tab} come from the request. `back`: steps
+// /close runs once the screen is closed and the field is not back (a shop's script returns to its door with a
+// CALL_FIELD the dev call never runs: without it the game stays between fields).
+struct Target { const char* name; const char* from; const char* steps; const char* note; const char* back = ""; };
 constexpr Target kTargets[] = {
   {"camp", "field", "key:tab|wait:camp", "the camp menu"},
   {"camp_skill", "field", "key:tab|wait:camp|pick:Skill|wait:camp_skill", ""},
@@ -258,12 +251,14 @@ constexpr Target kTargets[] = {
   {"calendar", "field", "flow:CALL_CAMP_CALENDAR:|wait:camp_calendar", "the dorm room's calendar"},
   {"mail", "field", "flow:OPEN_MAIL_MENU:|wait:mail", ""},
   {"town_map", "field", "flow:CALL_LMAP:0|wait:town_map", "the area map (outside Tartarus)"},
-  {"velvet", "field", "flow:CALL_VELVET_ROOM_LV:|wait:velvet", "the Velvet Room's menu"},
-  {"velvet_requests", "field", "flow:CALL_VELVET_REQUEST:|wait:camp_quest", "Elizabeth's requests at her counter"},
-  {"missing_persons", "field", "flow:CALL_DISAPPEAR_LIST:|wait:camp_quest", "the police board"},
-  {"weapon_shop", "field", "flow:CALL_WEAPON_SHOP_LV:|wait:shop", ""},
-  {"item_shop", "field", "flow:CALL_ITEM_SHOP_LV:|wait:shop", ""},
-  {"antique_shop", "field", "flow:CALL_ANTIQUE_SHOP_LV:|wait:shop", ""},
+  {"velvet", "field", "field:103,101|flow:CALL_VELVET_ROOM_LV:|wait:velvet",
+   "the Velvet Room's menu, from Paulownia Mall (its door's script; called from the dorm it crashed the game)",
+   "field:103,101,3001"},
+  {"velvet_requests", "field", "field:103,101|flow:CALL_VELVET_REQUEST:|wait:camp_quest", "Elizabeth's requests at her counter"},
+  {"missing_persons", "field", "field:103,101|flow:CALL_DISAPPEAR_LIST:|wait:camp_quest", "the police board"},
+  {"weapon_shop", "field", "field:103,101|flow:CALL_WEAPON_SHOP_LV:|wait:shop", "from Paulownia Mall", "field:103,101,1005"},
+  {"item_shop", "field", "field:103,101|flow:CALL_ITEM_SHOP_LV:|wait:shop", "from Paulownia Mall", "field:103,101,1008"},
+  {"antique_shop", "field", "field:103,101|flow:CALL_ANTIQUE_SHOP_LV:|wait:shop", "from Paulownia Mall", "field:103,101,1007"},
   {"social_link", "field", "flow:CMM_CALL_CONF_COMMUNITY:{id},0|wait:camp_social_details",
    "&id=arcana id (as the Social Link scripts pass it)"},
   {"tutorial", "field", "flow:CALL_TUTORIAL:2,{id}", "&id=tutorial id (scripts use 33, 36, 38); the page reads as messages"},
@@ -332,35 +327,12 @@ std::string pick(const std::string& label, bool enter) {
   return {};
 }
 
-// Escape until no screen and no message is up and the field takes input again (at most `max` presses). Answers where
-// the game ended up.
-std::string close_all(int max) {
-  std::string out;
-  for (int i = 0; i < max; ++i) {
-    std::string at = where();
-    if (at == "field") return out + "field\n";
-    if (at == "title" || at == "battle" || at == "busy") return out + "stopped at " + at + " (Escape does not close it)\n";
-    int st = 200;
-    std::string res = dev::call("/key?k=escape&settle=1&timeout=4", st);
-    out += std::format("escape on {} ({})\n", at, st);
-  }
-  return out + "still at " + where() + "\n";
-}
+// The last opened target's way back (Target::back), run by /close.
+std::mutex g_back_mu;
+std::string g_back;
 
-std::string open(const Request& r, int& status) {
-  std::string name = dev::arg(r, "screen");
-  const Target* t = target(name);
-  if (!t) { status = 404; return std::format("no target \"{}\" (see /open/list)\n", name); }
-  std::string out;
-  if (refuse(r, status, out)) return out;
-  std::string from = where();
-  std::string need = t->from;
-  if (need != "any" && from != need && !(need == "field" && from == "field")) {
-    status = 409;
-    return std::format("{} opens from {}, the game is at {} (close menus and messages first; /screen says where)\n", name, need, from);
-  }
-  std::string steps = replace_all(replace_all(t->steps, "{id}", dev::arg(r, "id", "1")), "{tab}", dev::arg(r, "tab"));
-  double secs = dev::arg_num(r, "timeout", 15);
+// Runs "|"-separated steps (Target). Returns "" or the failed step's reason; `out` gets each step's outcome.
+std::string run_steps(const std::string& steps, double secs, std::string& out) {
   ULONGLONG t0 = GetTickCount64();
   size_t s = 0;
   while (s <= steps.size()) {
@@ -387,18 +359,111 @@ std::string open(const Request& r, int& status) {
       std::string res = dev::call(arg, st);
       out += "  " + arg + ": " + res;
       if (st != 200) err = std::format("{} answered {}", arg, st);
+    } else if (op == "field") {
+      // Go to the field the command's own script runs in (CALL_VELVET_ROOM_LV called from the dorm crashed the game),
+      // the way p3.py's field() does: only from a settled field (a CALL_FIELD during a field's init script crashed
+      // it), then wait until the change is taken, then until the new field has settled with its own ids.
+      size_t c2 = arg.find(','), c3 = arg.find(',', c2 + 1);
+      std::string major = arg.substr(0, c2), minor = arg.substr(c2 + 1, c3 == std::string::npos ? std::string::npos : c3 - c2 - 1);
+      std::string entry = c3 == std::string::npos ? "1" : arg.substr(c3 + 1);
+      auto ready = [] { int st2 = 200; return dev::call("/area/ready", st2).starts_with("ready"); };
+      auto until = [&](auto cond, int secs_max) {
+        ULONGLONG s0 = GetTickCount64();
+        while (!cond()) { if (GetTickCount64() - s0 > (ULONGLONG)secs_max * 1000) return false; Sleep(100); }
+        return true;
+      };
+      int st2 = 200;
+      if (entry == "1" && dev::call("/area", st2).starts_with(std::format("ids {} {} ", major, minor))) {
+        out += "  already in " + arg + "\n";
+      } else if (!until(ready, 10)) {
+        err = "the field has not settled (a scene or a choice is running): finish it first";
+      } else {
+        int st = 200;
+        std::string res = dev::call(std::format("/area/goto?major={}&minor={}&entry={}", major, minor, entry), st);
+        out += "  goto " + arg + ": " + res;
+        if (st != 200 || !res.starts_with("CALL_FIELD(")) err = "the field change was refused";
+        else if (!until([&] { return !ready(); }, 10)) err = "the field change was not taken";
+        else if (!until([&] { int s = 200; return ready() && dev::call("/area", s).starts_with(std::format("ids {} {} ", major, minor)) &&
+                                   where() == "field"; }, 60))
+          err = std::format("the field {} did not settle (now {})", arg, where());
+      }
     } else if (op == "pick") {
       err = pick(arg, true);
     } else if (op == "tab") {
       if (!arg.empty()) err = pick(arg, true);
     } else if (op == "wait") {
-      std::string seen;
+      // Message pages on the way (a shop's first-visit description) are advanced, as p3.py's flows do; a choice is not.
       double left = secs - (GetTickCount64() - t0) / 1000.0;
-      if (!wait_screen(arg, left > 1 ? left : 1, seen)) err = std::format("waited for {}, the screen is {}", arg, seen.empty() ? "none" : seen);
+      ULONGLONG w0 = GetTickCount64(), limit = (ULONGLONG)((left > 10 ? left : 10) * 1000);
+      std::string seen;
+      while ((seen = screen_id()) != arg && GetTickCount64() - w0 < limit) {
+        if (seen.empty() && where() == "message") {
+          int st = 200;
+          dev::call("/key?k=enter&ms=120", st);
+          out += "  advanced a message page\n";
+          Sleep(300);
+        } else {
+          Sleep(50);
+        }
+      }
+      if (seen != arg) err = std::format("waited for {}, the game is at {}", arg, seen.empty() ? where() : seen);
     }
     out += std::format("  {} {}\n", err.empty() ? "ok" : "FAILED", step);
-    if (!err.empty()) { status = 500; return out + "  " + err + "\n"; }
+    if (!err.empty()) return err;
   }
+  return {};
+}
+
+// Until the field takes input again (at most `max` presses): Escape on a screen, Enter on a message page (a shop's
+// goodbye), and once the game sits with no field, screen or message (a shop's script would have gone back to its
+// door), the last opened target's way back. Answers where the game ended up.
+std::string close_all(int max) {
+  std::string out, at;
+  int busy_polls = 0;
+  for (int i = 0; i < max;) {
+    at = where();
+    if (at == "field" || at == "title" || at == "battle") break;
+    if (at == "busy") {
+      // A screen's own closing (a fade) passes by itself: give it a few seconds before the way back.
+      if (++busy_polls < 40) { Sleep(100); continue; }
+      std::string back;
+      { std::lock_guard lk(g_back_mu); back = g_back; }
+      if (back.empty()) break;
+      std::string err = run_steps(back, 60, out);
+      if (!err.empty()) return out + "way back failed: " + err + "\n";
+      { std::lock_guard lk(g_back_mu); g_back.clear(); }
+      busy_polls = 0;
+      ++i;
+      continue;
+    }
+    busy_polls = 0;
+    int st = 200;
+    if (at == "message") dev::call("/key?k=enter&ms=120", st), Sleep(300);
+    else dev::call("/key?k=escape&settle=1&timeout=4", st);
+    out += std::format("{} on {} ({})\n", at == "message" ? "enter" : "escape", at, st);
+    ++i;
+  }
+  if (at == "field") { std::lock_guard lk(g_back_mu); g_back.clear(); return out + "field\n"; }
+  return out + "stopped at " + at + (at == "busy" ? " (no field and no way back known: /open?screen=... then /close, or p3.py up)" : "") + "\n";
+}
+
+std::string open(const Request& r, int& status) {
+  std::string name = dev::arg(r, "screen");
+  const Target* t = target(name);
+  if (!t) { status = 404; return std::format("no target \"{}\" (see /open/list)\n", name); }
+  std::string out;
+  if (refuse(r, status, out)) return out;
+  std::string from = where();
+  std::string need = t->from;
+  if (need != "any" && from != need) {
+    status = 409;
+    return std::format("{} opens from {}, the game is at {} (/close first; /screen says where)\n", name, need, from);
+  }
+  std::string steps = replace_all(replace_all(t->steps, "{id}", dev::arg(r, "id", "1")), "{tab}", dev::arg(r, "tab"));
+  ULONGLONG t0 = GetTickCount64();
+  { std::lock_guard lk(g_back_mu); g_back = t->back; }
+  std::string err = run_steps(steps, dev::arg_num(r, "timeout", 15), out);
+  if (!err.empty()) { status = 500; return out + "  " + err + "\n"; }
   return std::format("opened {} in {} ms, screen={}\n", name, GetTickCount64() - t0, screen_id()) + out;
 }
 
