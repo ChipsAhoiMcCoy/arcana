@@ -1060,7 +1060,9 @@ inline constexpr Tr kNoTutorials{"There are no tutorials to display."};
 // The camp's tactics as the game draws them (Stats, E), by the unit's tactic index (unit +0x296; read 2026-10-30)
 inline constexpr Tr kTacticNames[] = {"Direct Commands", "Act Freely", "Full Assault", "Conserve SP", "Heal/Support"};
 inline constexpr Tr kRequestStatus[] = {"not accepted", "accepted", "completed", "expired", "ready to report"};
-inline constexpr Tr kRequestLocked{"???"};   // a request not yet open (status 5), as the game lists it
+// A request not yet open (status 5). The game lists it as "???", which a screen reader says as "question mark", six
+// times over on Elizabeth's first list (2026-11-30): said for what it means instead.
+inline constexpr Tr kRequestLocked{"Not yet available"};
 // A request's Deadline column and its Info view (F): "deadline July 5th", "Progress 120 of 200", "Reward: Bead x5",
 // "Difficulty 3 of 5" (the butterflies)
 inline constexpr Tr kRequestDeadlineFmt{"deadline {}"};
