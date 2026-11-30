@@ -24,7 +24,7 @@ from the game's code and the mod's, not seen running.
 | Title credits (Z) | ATitleCredit | screens/credits.cpp | full | code | |
 | Quit game question | FMessageDialog (a Windows message box) | none needed | full | code | A native Windows box: the screen reader reads it itself. Not seen live |
 | Save, Load, Rewind lists | AUISaveLoad, AUISaveDialog, AUILoadDialog, AUIRestore | screens/save_load.cpp | full | live | Fixed 2026-11-30: slots numbered by the game's own SlotNo; slot 0 is "Network save" (only there with Network Functions on: not seen live) |
-| Overwrite, rewind and load questions | system messages | msg.cpp, screens/choice.cpp | partial | live | The question and both answers are read; which answer is selected first is not said (see "System yes / no questions") |
+| Overwrite, rewind and load questions | system messages | msg.cpp, screens/choice.cpp | full | live | The question with its two buttons ("Space for yes, C for no") |
 | New game from clear data | AUIDataInheritanceActor | save_load.cpp, msg.cpp, title.cpp | full | code | Not seen live |
 | Clear-data save after the ending | AUIClearSaveActor | save_load.cpp (a subclass of the save list), msg.cpp | full | code | Not seen live |
 | DLC missing / install notices | AAddContentDialog | msg.cpp (if its text goes through the message manager) | unsure | code | Not seen live; whether its text reaches the message reader is not confirmed |
@@ -38,12 +38,12 @@ from the game's code and the mod's, not seen running.
 | Skill (member, skill, target) | UCmpSkill | screens/camp_skill.cpp | full | live | |
 | Equip (member, slot, gear, compare) | UCmpEquip | screens/camp_equip.cpp | full | live | The member list does not read the gear drawn beside it; the slot list that follows does |
 | Persona list and status page | UCmpPersona, APersonaStatus | screens/camp_persona.cpp, persona_status.cpp | full | live | Release (H) asks through a system question |
-| Persona lore page | PersonaStatusCommentarySeq, BMD_PersonaHelp | none | missing | code | See "Still missing" in overnight-report.md: the key that opens it on the camp page was not found, and the mod takes F there |
-| Incense stat-up page | PersonaStatusParamUpSeq (made by Item's update) | none | unsure | code | skill_learn.cpp reads every other sequence of the status page; this one is not referenced. Not reached live (needs an incense) |
+| Persona lore page | PersonaStatusCommentarySeq, BMD_PersonaHelp | screens/persona_status.cpp | full | live | Fixed 2026-11-30: every status page ends with a Description section, the game's lore paragraph for that Persona. The game's own lore page opens on input (6, 0x20), a key not found on the keyboard; the section makes the key unnecessary |
+| Incense stat-up page | PersonaStatusParamUpSeq (made by Item's update) | screens/camp_item.cpp | full | live | Fixed 2026-11-30: "Nekomata: Strength 7, up 1" (it was silent) |
 | Stats list, Tactics, orders | UCmpStatus | screens/camp_stats.cpp | full | live | |
 | Stats member page | CmpCharacterStatus | screens/camp_stats.cpp (camp_stats_page) | full | code | |
 | Social Link list and page | UCmpCommu, CmpCommuDetails | screens/camp_social.cpp | full | live | |
-| Quest: Elizabeth's requests | UIRequest (camp tab and her counter) | screens/quest.cpp | partial | live | Fixed 2026-11-30: each request's number; a request not offered yet says "Not yet available" (was "question mark"); the camp's tabs say their name. Still missing: the sort (X / RT) changes the order with nothing said |
+| Quest: Elizabeth's requests | UIRequest (camp tab and her counter) | screens/quest.cpp | full | live | Fixed 2026-11-30: each request's number; a request not offered yet says "Not yet available" (was "question mark"); the camp's tabs say their name. Fixed too: the sort (X / RT, UIRequest +0x314) says "Sorted by status" or "Default order" |
 | Quest: Missing Persons | UIMissingPerson (camp tab and police board) | screens/quest.cpp | full | live | The board opened empty on the April save |
 | Calendar | UCmpCalendar | screens/camp_calendar.cpp | full | live | Days with nothing planned are quiet on purpose |
 | System | UCmpSystem | screens/camp_system.cpp | full | live | |
@@ -83,7 +83,7 @@ from the game's code and the mod's, not seen running.
 | Simple shops, TV mail order, money panel | AFclSimpleShop, FLD_MAIL_ORDER_*, AUIMiscMoney | shop.cpp, choice.cpp, stats.cpp | full | code | |
 | Generic SELECT lists (fortune, garden, Igor's talk, game over) | AUIGenericSelect | screens/generic_select.cpp | full | code | |
 | Velvet Room: top, fusion methods, results, inheritance | AUIVelvetRoom, UICombine | screens/velvet.cpp | full | live (top menu) | |
-| Compendium, registration | UICompleteBook(Regist) | screens/velvet.cpp | partial | code | The "registered only" filter is not said when toggled |
+| Compendium, registration | UICompleteBook(Regist) | screens/velvet.cpp | full | live | Fixed 2026-11-30: the Tab filter (UICompleteBook +0x128) says "Registered only" / "All Personas" |
 | Elizabeth's request counter | AUIVelvetRoomRequest | screens/quest.cpp | full | live | |
 | Missing Persons board | AUIMissingPersonActor | screens/quest.cpp | full | live | |
 
@@ -93,15 +93,15 @@ from the game's code and the mod's, not seen running.
 |---|---|---|---|---|---|
 | Dialogue, narration, thoughts | UMsgManager windows | msg.cpp | full | live | |
 | Dialogue choices | USelItem | screens/choice.cpp | full | live | |
-| System yes / no questions | system message window | msg.cpp | partial | code | Decided from the wording (a TODO in msg.cpp); the answer selected first is not said |
-| Tutorial pop-ups | MsgProcWindow_Tutorial | msg.cpp | partial | live | Text and pages read; the pictures are not described |
+| System yes / no questions | system message window | msg.cpp | full | live | Answered with buttons (Space yes, C no), not a list: there is no answer selected first to say. Recognised by the question's wording; every system question seen was phrased as one (the window has no reflected yes / no flag) |
+| Tutorial pop-ups | MsgProcWindow_Tutorial | msg.cpp, core/tutorial_text | full | live | Text and pages read. Fixed 2026-11-30: the picture (T_UI_Tutorial_*, 87 in the PC build) is described after the first page that shows it |
 | Name entry (the contract) | ANameEntry | screens/name_entry.cpp | full | code | |
 | Item get, money get | AUIMiscGetItemDraw, money | screens/get_item.cpp, stats.cpp | full | code | |
 | Stats up | AUIGetHeroParameterDraw | screens/stats_up.cpp | full | code | |
 | Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | code | |
 | Day and time change | AUIDayChange, AUITimeChange | calendar.cpp | full | code | |
 | Pictures | AUIMiscPictureDraw | picture.cpp | full | code | |
-| Story still images | AAtlEvtOnePicture | none | missing | code | No reader; scene description covers 3D scenes, not these stills |
+| Story still images | AAtlEvtOnePicture (EVT_SHOW_TEXTURE) | ad.cpp (scene descriptions) | full | code | Five base-game events show one; each event's scene description already describes its still |
 | Cut-ins | CutInDraw | cutin.cpp | full | code | |
 | Achievements | trophy manager | achievements.cpp | full | code | |
 | Controller disconnected | UUmgDialog (WBP_UmgDialog4) | screens/umg_dialog.cpp | full | code | |
@@ -120,7 +120,7 @@ from the game's code and the mod's, not seen running.
 | Skills, items, targets, Theurgy, Shift | BP_BtlSkillList_C and the other lists | screens/battle_menus.cpp | full | code | |
 | Tactics | BP_BtlStrategyInstruct_C | battle_menus.cpp | full | live | Fixed 2026-11-30: "Escape, already requested" |
 | Survey, Analyze | BP_BtlTacticsCheck_C, BP_BtlGuiAnalyze_C | battle_menus.cpp | full | code | |
-| Assist (F / RB) | BP_BtlGuiNavigation_C (state 13) | battle.cpp | partial | live | The suggested skill, item or Shift is focused as usual, but nothing says it is the navigator's suggestion; Assist did nothing on the April save |
+| Assist (F / RB) | BP_BtlGuiNavigation_C (state 13) | battle.cpp, battle_menus.cpp | full | code | Fixed 2026-11-30: "Skills, Assist suggests" on the list it opens, "Assist suggests attacking ...". Assist did nothing in the dev game's bare battles (April, June, August saves): not heard live |
 | All-Out Attack and Guard prompts | BtlGuiStateManager states 5 and 11 | battle.cpp | full | code | |
 | Hits, damage, ailments, knock-outs | BP_BtlGuiDamage2_C, HP watch | battle.cpp | full | live | |
 | Total damage panel | BP_BtlGuiDamage2_C type 10 (CreateAllAddDamage) | battle.cpp | full | live | Fixed 2026-11-30: "1234 damage in all" (triggered directly; see the test list for an All-Out Attack) |
@@ -128,7 +128,7 @@ from the game's code and the mod's, not seen running.
 | Situation banners, countdown, advantage | BP_BtlGuiJyokyoHelp_C, BP_BtlCountdown_C, BP_BtlGuiEncountAlert | battle.cpp | full | code | |
 | Navigator and party lines | MsgAssist windows | msg.cpp | full | code | Logged, not spoken, by the player's choice |
 | Shuffle Time | BtlShuffleMainBase | screens/shuffle.cpp | full | code | |
-| Victory: EXP, money, items, level ups | BtlResultUIBase | screens/battle_result.cpp | partial | code | An ally's level up says the level only, not their stat gains; result states 5 and 6 (Persona status) are not modelled |
+| Victory: EXP, money, items, level ups | BtlResultUIBase | screens/battle_result.cpp | full | code | An ally's level up draws only its icon, "LEVEL UP" and the level (LvupAlly* sprites), as the mod says it. Result states 5 and 6 never occurred in 99 logged result transitions (4 and 3 go straight to 7) |
 | Persona status in battle | APersonaStatus | persona_status.cpp (battle_persona) | full | code | |
 | Game over poem and choices | AUIGameOverPoem, SEL_GENERIC_EX | rank_up.cpp, generic_select.cpp | full | live | |
 
