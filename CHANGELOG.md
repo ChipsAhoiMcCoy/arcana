@@ -17,6 +17,7 @@
 ### Fixed
 
 - Sound Output (System, Config, Sound Settings) says your audio device's whole name, "Headphones (USB-C to 3.5mm Headphone Jack Adapter)". It read the game's shortened label, "Headphones (...".
+- A shop's question before you buy or sell names the deal: "Is this what you want? Medicine, 2, 1400 yen", "Sell it? Bead, 3, 1500 yen". It said only "Is this what you want?" or "Sell it?".
 - An All-Out Attack's total damage, the number the game shows in the corner, is said: "1234 damage in all". The damage to each enemy was said, but not the total.
 - A request Elizabeth has not offered yet says "Not yet available" in her list and in Quest. It read as "question mark", the game's "???".
 - The mail list says "unread" on a text you have not opened yet, as the game shows it with a closed envelope and a brighter row. Before, only a text that had just arrived said "new"; once it was no longer new, nothing told an unopened text from one you had read.

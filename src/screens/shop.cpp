@@ -287,6 +287,21 @@ class ShopScreen : public MenuScreen {
     screens::set_keys([this] { return keys(); });
     if (!screens::returning()) decide_sale_line();
   }
+  // What a Buy or Sell question is about, as the quantity step showed it: the row's item, the count and the total
+  // ("Medicine, 2, 1400 yen"). The total the way on_tick's quantity line takes it.
+  std::string deal(bool sell) {
+    auto* rows = (TArray<uint8_t>*)(s() + 0x2E8);
+    int i = u16(0x2F8) + u16(0x2FA);
+    if (!rows->data || i < 0 || i >= rows->num) return {};
+    uint8_t* r = rows->data + i * 0x28;
+    std::string out = items::name_of(*(uint16_t*)(r + 4));
+    if (out.empty()) return {};
+    int q = u16(sell ? 0x354 : 0x330), each = *(int32_t*)r;
+    int total = !sell && is_a(shop(), "FclItemShop") ? *(int32_t*)(s() + 0xBA8) : q * each;
+    if (q > 0) out += std::format(", {}", q);
+    if (q > 0 && total > 0) out += std::format(", {} {}", total, strings::kYen);
+    return out;
+  }
   void on_tick() override {
     int st = state();
     // The compare view draws its panel as pictures; the keys are the game's (up / down the row, Q / E the member).
@@ -408,6 +423,9 @@ class ShopScreen : public MenuScreen {
       std::string key = std::format("shop.yn.{}", st);
       yn_.key = key;
       std::string q = st == 10 ? strings::kBuyQuestion.c_str() : st == 0xC ? strings::kEquipQuestion.c_str() : strings::kSellConfirm.c_str();
+      // The question names the deal the game shows beside it (its item, count and total), not only "Sell it?".
+      if (st == 10 || st == 0x17 || st == 0x18)
+        if (std::string d = deal(st != 10); !d.empty()) q += " " + d;
       if (st == 0xD) {
         q = strings::kSellOldQuestion;
         std::string n = items::name_of(u16(0x332));

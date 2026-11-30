@@ -499,8 +499,8 @@ void install() {
   dev::route("/close", [](const Request& r, int& status) {
     std::string out;
     if (refuse(r, status, out)) return out;
-    return close_all((int)dev::arg_int(r, "max", 8));
-  }, "[?max=8] press Escape until the menus and messages are gone and the field takes input (dev)");
+    return close_all((int)dev::arg_int(r, "max", 16));
+  }, "[?max=16] press Escape until the menus and messages are gone and the field takes input (dev)");
   dev::route("/menu/pick", [](const Request& r, int& status) {
     std::string out;
     if (dev::arg(r, "enter") == "1" && refuse(r, status, out)) return out;
