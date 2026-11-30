@@ -15,13 +15,40 @@
 #include "items.h"
 #include "persona.h"
 #include "ue/scan.h"
+#include <array>
 #include <format>
+#include <map>
 
 namespace p3a::screens {
 using namespace ue;
 
 class CampItem : public MenuScreen {
   Finder menu_{"CmpItem"};
+  // An incense raises a Persona's stat on the status page's stat-up sequence (PersonaStatusParamUpSeq, which CmpItem's
+  // update starts): the page is pictures and nothing said what rose (2026-11-30). Every Persona the screen can reach
+  // (the hero's stock, the entry the status page holds: an ally's Persona) is compared frame to frame by stat total;
+  // a rise is said with its Persona. Keyed by entry and Persona id: the page's copy switching Persona is no rise.
+  Finder ps_{"PersonaStatus"};
+  std::map<std::pair<const uint8_t*, int>, std::array<int, 5>> stats_seen_;
+  void watch_stats() {
+    std::vector<const uint8_t*> entries;
+    for (int sl = 0; sl < 12; ++sl) if (const uint8_t* e = persona::stock_entry(sl)) entries.push_back(e);
+    if (UObject* ps = ps_.get()) if (const uint8_t* e = persona::status_entry(ps)) entries.push_back(e);
+    std::map<std::pair<const uint8_t*, int>, std::array<int, 5>> now;
+    for (const uint8_t* e : entries) {
+      int id = *(const uint16_t*)(e + 2);
+      if (!id || persona::name(id).empty()) continue;
+      std::array<int, 5> t{};
+      for (int i = 0; i < 5; ++i) t[i] = persona::stat_total(e, i);
+      auto key = std::make_pair(e, id);
+      if (auto it = stats_seen_.find(key); it != stats_seen_.end())
+        for (int i = 0; i < 5; ++i)
+          if (t[i] > it->second[i])
+            say(std::format("{}: {} {}, {}", persona::name(id), strings::kStatNames[i], t[i], strings::fmt(strings::kUpByFmt, t[i] - it->second[i])), true);
+      now[key] = t;
+    }
+    stats_seen_.swap(now);
+  }
   uint8_t* m() { UObject* o = camp_open() ? menu_.get() : nullptr; return (uint8_t*)o; }
   int state() { return i32(m(), 0x38); }
   uint8_t* sys() { uint8_t* o = m(); return o ? *(uint8_t**)(o + 0x188) : nullptr; }
@@ -82,7 +109,9 @@ class CampItem : public MenuScreen {
   bool active() override { int s = state(); return sys() && s >= 3 && s <= 10; }
   bool holds_keys() override { int s = state(); return s == 3 || s == 4 || s == 6; }
   std::string title() override { return strings::kCampItems[1].c_str(); }
-  void on_enter() override { screens::set_keys([this] { return std::string(state() == 3 ? strings::kItemListKeys() : strings::kListKeys()); }); }
+  void on_leave() override { stats_seen_.clear(); }
+  void on_tick() override { watch_stats(); }
+  void on_enter() override { stats_seen_.clear(); screens::set_keys([this] { return std::string(state() == 3 ? strings::kItemListKeys() : strings::kListKeys()); }); }
   void build(ui::GraphBuilder& b) override {
     uint8_t* s = sys();
     if (!s) return;
