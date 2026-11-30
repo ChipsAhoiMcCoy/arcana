@@ -16,6 +16,7 @@
 
 ### Fixed
 
+- A tutorial's picture is described after the page that shows it: "Picture: Yukari stands in the dorm lounge at night, and a blue smiling speech bubble floats over her head...". The pictures were never described.
 - Using an incense from Item says what it raised: "Nekomata: Strength 7, up 1". The game shows the rise on the Persona's page as pictures, and nothing was said.
 - A Persona's status page (the camp's Persona list, the Velvet Room, fusion results, battle) ends with a Description section: the Persona's lore, the game's own paragraph ("Incarnations of long-lived cats in Japanese mythology..."). Nothing read it before.
 - Sound Output (System, Config, Sound Settings) says your audio device's whole name, "Headphones (USB-C to 3.5mm Headphone Jack Adapter)". It read the game's shortened label, "Headphones (...".

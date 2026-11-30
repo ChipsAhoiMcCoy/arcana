@@ -98,7 +98,7 @@ Everything else (C to go back, Q and E for pages) is the game's, and if the game
 
 ### Key hints
 
-Key hints are only spoken when you press F1 (or triggers + Menu): the keys of the current menu, battle, conversation (next, log, auto, skip), tutorial (Q and E, or LB and RB, turn pages; each page is read with its position) or field ("Space checks and talks, Tab menu, M map, ..."). Escape is Back / Cancel in menus and battle prompts, except in the contract, where it is the game's; C, the game's own key, works too (on the battle command wheel both are the game's Guard).
+Key hints are only spoken when you press F1 (or triggers + Menu): the keys of the current menu, battle, conversation (next, log, auto, skip), tutorial (Q and E, or LB and RB, turn pages; each page is read with its position, and a picture is described after the page that first shows it) or field ("Space checks and talks, Tab menu, M map, ..."). Escape is Back / Cancel in menus and battle prompts, except in the contract, where it is the game's; C, the game's own key, works too (on the battle command wheel both are the game's Guard).
 
 Hints follow what you play with: after a controller button they name Xbox buttons ("A reads, B closes"), after a game key they name keyboard keys again, and tutorial button icons switch the same way. The mod's own keys don't switch them. With a controller connected and nothing pressed yet, hints start on the controller.
 

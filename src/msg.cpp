@@ -13,6 +13,8 @@
 #include "core/poi_text.h"
 #include "core/speech_text.h"
 #include "core/text_clean.h"
+#include "core/tutorial_text.h"
+#include "watch.h"
 #include "core/strings.h"
 #include "devserver.h"
 #include "hooks.h"
@@ -47,7 +49,7 @@ static Current g_current;
 // What the mod has read of one window. `page` is the address of the page read last, only ever compared with the
 // window's current one; `sel_obj` is the choice list read last (index -1: none).
 struct Seen { void* page = nullptr; WeakObj sel_obj; uint64_t seq = 0; std::string spoken, chosen; std::set<std::string> said;
-              int tut_page = -1; };
+              int tut_page = -1; std::string tut_picture; };
 // What a window said is forgotten when it closes (tick): the game reuses its proc and page for the next notice (the
 // camp Persona list's "already equipped", the same text each Enter, was read only the first time, 2026-10-31).
 static std::map<WeakObj::Key, Seen> g_seen;   // by UMsgProcItem (its index and name, not its address)
@@ -360,6 +362,22 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   // (MsgProcWindow_Tutorial +0x74, the one before at +0x70, the page count at +0xA4; measured 2026-10-29), and
   // every page was built from the window's buffer when it opened, one dialog per page.
   int tut_page = -1, tut_pages = 0;
+  // A tutorial's picture (its window draws one texture, loaded while it shows: T_UI_Tutorial_<kind>_<n>, seen
+  // 2026-11-30) is described after the page that first shows it (core/tutorial_entries.inc). Found among the live
+  // textures, newest first, only as a page is read: never per frame.
+  auto tutorial_picture = [&](std::string& line) {
+    static const int textures = watch::want("Texture2D", true);
+    auto all = watch::all(textures);
+    for (auto it = all.rbegin(); it != all.rend(); ++it) {
+      std::string n = name_of(*it);
+      if (!n.starts_with("T_UI_Tutorial_")) continue;
+      if (n != s.tut_picture) {
+        s.tut_picture = n;
+        if (std::string d = core::tutorial::picture(n); !d.empty()) line += " " + d;
+      }
+      return;
+    }
+  };
   if (cur.kind == "Tutorial")
     if (UObject* win = get<UObject*>(item, "mpMsgProcWindow"))
       guarded([&] { tut_page = *(int*)((uint8_t*)win + 0x74); tut_pages = *(int*)((uint8_t*)win + 0xA4); });
@@ -368,6 +386,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
     std::string line = hinted(named ? spoken_line(who, text) : text);
     // A tutorial of several pages says the first one's position too, like the pages turned to.
     if (tut_page >= 0 && tut_pages > 1 && tut_pages < 64 && tut_page < tut_pages) line = core::position(line, (size_t)tut_page + 1, (size_t)tut_pages);
+    if (cur.kind == "Tutorial") tutorial_picture(line);
     if (cur.kind != "System" || !just_said(line)) {   // dialogue may repeat a line ("...") on purpose
       // The log always names the speaker (and never holds a System question, so the key hint is not in it).
       say_page(s, line, named ? who : std::string(), spoken_line(who, text), text, cur.kind, page, cue, page);
@@ -388,6 +407,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
       std::string t = dialog_text(buf, tut_page);
       if (!t.empty() && t != s.spoken) {
         std::string line = tut_pages > tut_page && tut_pages < 64 ? core::position(t, (size_t)tut_page + 1, (size_t)tut_pages) : t;
+        tutorial_picture(line);
         ++g_pages_spoken;
         speech::speak(line, true);
         mark_said(line);
@@ -553,7 +573,7 @@ void tick() {
     int proc_state = 0;
     guarded([&] { proc_state = *(int32_t*)((uint8_t*)proc + 0x30); });
     if (!has_text && s.page && (!item || !is_live(item) || proc_state >= 7)) {
-      s.page = nullptr; s.spoken.clear(); s.said.clear(); s.tut_page = -1;
+      s.page = nullptr; s.spoken.clear(); s.said.clear(); s.tut_page = -1; s.tut_picture.clear();
     }
     read_choices(tk, s, sel);
     next[key] = s;
