@@ -216,9 +216,12 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
   // away with a 50 m range). The unnamed boxes kept for an area with nothing else (the fallback below) keep the range.
   events_anywhere |= list_scan;
   bool fallback = false;
-  auto add = [&](UObject* a, Kind k, std::string name, bool any_floor = false, bool any_distance = false) {
+  // at: where it is listed and heard from, when not the actor's own place (a stairway's walk-in point).
+  auto add = [&](UObject* a, Kind k, std::string name, bool any_floor = false, bool any_distance = false,
+                 const world::FVector* at = nullptr) {
     world::FVector v{};
-    if (!guarded([&] { v = world::actor_location(a); })) return;
+    if (at) v = *at;
+    else if (!guarded([&] { v = world::actor_location(a); })) return;
     float d = std::sqrt((v.x - me.x) * (v.x - me.x) + (v.y - me.y) * (v.y - me.y) + (v.z - me.z) * (v.z - me.z));
     // Floors of one building share a level, stacked about 3.4 m apart and joined by teleporting stairs (the dorm,
     // 2026-10-27): another floor's things count only when the navmesh walks there (Tartarus' raised entrance does).
@@ -487,13 +490,9 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
   for (size_t i : core::distinct_ways(leads)) {
     const floors::Way& w = led[i].w;
     const world::FVector at = led[i].at;
-    const size_t had = out.size();
-    add(w.box, Kind::Way, floors::name(w), true);
-    if (out.size() == had || !led[i].led) continue;
-    Poi& p = out.back();
-    p.loc = at;
-    p.dist = std::sqrt((at.x - me.x) * (at.x - me.x) + (at.y - me.y) * (at.y - me.y) + (at.z - me.z) * (at.z - me.z));
-    p.bearing = world::bearing(me, at);
+    // Placed at its walk-in point before the range test: the August underground base's slabs stand at the far end of
+    // slopes 65 m long, past the list's range, while their foot was a few metres off (2026-11-29).
+    add(w.box, Kind::Way, floors::name(w), true, false, led[i].led ? &at : nullptr);
   }
   for (UObject* a : live("FldNpcActor")) {
     if (!world::actor_visible_level(a) || get_bool(a, "bHidden")) continue;

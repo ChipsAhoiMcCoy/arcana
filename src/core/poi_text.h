@@ -48,9 +48,14 @@ bool stairs(const std::string& actor_name, int& from, int& to);
 // BF_f103_111 AC_001/002, BF_f103_101 AC_008/009: SET_FIELD_PARTS_ID(n), CHANGE_MINIMAP; BP_FldAreaChange_<M>_<m>_H<n>
 // runs AC_00n). They stand in pairs, one setting each side's part, a few metres apart up the flight. Returns the part
 // it sets, 0 for anything else. The parts are the floors the place banner shows (the Iwatodai Strip Mall's three,
-// Club Escapade's two, Paulownia Mall's two). The key-free event copies of those levels and Episode Aigis's mall use
-// the same blueprints.
+// Club Escapade's two, Paulownia Mall's two). Most key-free event copies of those levels and Episode Aigis's mall use
+// the same blueprints; kfev175/kfev600 (the Strip Mall, Paulownia Mall) and kfev475 (Paulownia Mall) have their own,
+// listed too. The August full moon's underground base walks down its depths through such slabs as well
+// (BF_FldHit_MilitaryDungeon FLDHIT_019..022, BP_FldHitActor_305_101_H19..H24).
 int part_box(const std::string& overlap_class);
+// The underground base's (field 305 101) depth in meters for a field part (1 the entrance at 13 m, 2-5 the levels
+// below, as its banner shows them; seen 2026-11-29), 0 for any other part.
+int base_depth(int part);
 // Which of a field's part boxes lead on from the part the hero is in: for each box that sets his part, the nearest box
 // that sets another within kWayPairCm (its pair, at the other end of the same flight). Indices into `boxes`, each once.
 struct PartBox { int part = 0; Vec3 at; };

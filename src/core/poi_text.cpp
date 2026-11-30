@@ -84,10 +84,26 @@ int part_box(const std::string& overlap_class) {
     {"BP_FldAreaChange_105_102_H5_Play_C", 1}, {"BP_FldAreaChange_103_111_H1_Play_C", 2},
     {"BP_FldAreaChange_103_111_H2_Play_C", 1}, {"BP_FldAreaChange_103_101_H8_Play_C", 2},
     {"BP_FldAreaChange_103_101_H9_Play_C", 1},
+    // The key-free event copies with blueprints of their own (BF_kfev175/kfev600_f105_102, BF_kfev600/kfev475_f103_101).
+    {"BP_FldAreaChange_105_102_H3_kfev175_Play_C", 3}, {"BP_FldAreaChange_105_102_H4_kfev175_Play_C", 2},
+    {"BP_FldAreaChange_105_102_H5_kfev175_Play_C", 1}, {"BP_FldAreaChange_105_102_H3_kfev600_Play_C", 3},
+    {"BP_FldAreaChange_105_102_H4_kfev600_Play_C", 2}, {"BP_FldAreaChange_105_102_H5_kfev600_Play_C", 1},
+    {"BP_FldAreaChange_103_101_H8_kfev600_Play_C", 2}, {"BP_FldAreaChange_103_101_H9_kfev600_Play_C", 1},
+    {"BP_FldAreaChange_103_101_001_H0_kfev475_Play_C", 2}, {"BP_FldAreaChange_103_101_H3_kfev475_Play_C", 1},
+    // The August full moon's underground base (BF_FldHit_MilitaryDungeon FLDHIT_019..022; H22 runs 019, H23 022, H24
+    // 021): its parts are its depths (base_depth).
+    {"BP_FldHitActor_305_101_H19_Play_C", 3}, {"BP_FldHitActor_305_101_H22_Play_C", 3},
+    {"BP_FldHitActor_305_101_H20_Play_C", 2}, {"BP_FldHitActor_305_101_H21_Play_C", 4},
+    {"BP_FldHitActor_305_101_H24_Play_C", 4}, {"BP_FldHitActor_305_101_H23_Play_C", 5},
   };
   for (const Row& r : kRows)
     if (overlap_class == r.bp) return r.part;
   return 0;
+}
+
+int base_depth(int part) {
+  static constexpr int kBaseDepths[] = {0, 13, 17, 21, 27, 33};
+  return part > 0 && part < (int)std::size(kBaseDepths) ? kBaseDepths[part] : 0;
 }
 
 std::vector<size_t> ways_from(const std::vector<PartBox>& boxes, int current) {

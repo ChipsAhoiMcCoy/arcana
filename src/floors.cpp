@@ -10,6 +10,7 @@
 #include "core/boxes.h"
 #include "core/poi_text.h"
 #include "core/strings.h"
+#include "core/units.h"
 #include "devserver.h"
 #include "doors.h"
 #include "ue/scan.h"
@@ -192,7 +193,14 @@ bool lead(UObject* box, const FVector& me, FVector& out) {
   return true;
 }
 
-std::string name(const Way& w) { return strings::fmt(strings::kPoiStairsTo, w.to); }
+// The underground base's levels are depths joined by sloping tunnels, not floors: "Way down to 21 meters".
+std::string name(const Way& w) {
+  int major = 0, minor = 0, here = -1;
+  if (where(major, minor, here) && major == 305 && minor == 101)
+    if (const int to = core::base_depth(w.to), from = core::base_depth(here); to && from)
+      return strings::fmt(to > from ? strings::kPoiWayDownTo : strings::kPoiWayUpTo, core::meters((float)to));
+  return strings::fmt(strings::kPoiStairsTo, w.to);
+}
 
 void install() {
   dev::route("/floors", [](const dev::Request& r, int&) {

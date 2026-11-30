@@ -14,7 +14,7 @@ int part();
 // to: the part it leads to, the floor's number.
 struct Way { ue::UObject* box = nullptr; int to = 0; };
 std::vector<Way> ways();
-std::string name(const Way& w);   // "Stairs to floor 2"
+std::string name(const Way& w);   // "Stairs to floor 2"; the underground base's "Way down to 21 meters"
 // A walk-through slab that sets a field part (any of them, the hero's own side's too): never a point of interest by
 // itself.
 bool slab(ue::UObject* hit);

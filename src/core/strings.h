@@ -741,6 +741,8 @@ inline constexpr Tr kPoiDoor{"Door"};
 inline constexpr Tr kPoiThing{"Object"};
 inline constexpr Tr kPoiEvent{"Event"};
 inline constexpr Tr kPoiStairsTo{"Stairs to floor {0}"};   // an unnamed staircase trigger, by the floor it takes you to
+inline constexpr Tr kPoiWayDownTo{"Way down to {0}"};   // the August underground base's sloping tunnels: {0} a depth ("21 meters")
+inline constexpr Tr kPoiWayUpTo{"Way up to {0}"};
 
 inline constexpr Tr kPoiGatekeeper{"Gatekeeper"};   // the game's word for the boss of a border floor
 inline constexpr Tr kPoiLargeShadow{"Large Shadow"};

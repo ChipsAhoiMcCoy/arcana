@@ -52,6 +52,16 @@ TEST_CASE("part boxes: the slabs across a stairway that set the field's part") {
   CHECK(part_box("BP_FldAreaChange_103_101_H8_Play_C") == 2);
   CHECK(part_box("BP_FldAreaChange_105_102_H0_Play_C") == 0);   // a door to another field
   CHECK(part_box("") == 0);
+  // The seasonal copies with blueprints of their own, and the August underground base's levels.
+  CHECK(part_box("BP_FldAreaChange_105_102_H4_kfev175_Play_C") == 2);
+  CHECK(part_box("BP_FldAreaChange_103_101_H9_kfev600_Play_C") == 1);
+  CHECK(part_box("BP_FldAreaChange_103_101_003_H2_kfev475_Play_C") == 0);   // a teleport, not a slab
+  CHECK(part_box("BP_FldHitActor_305_101_H23_Play_C") == 5);
+  CHECK(part_box("BP_FldHitActor_305_101_H18_Play_C") == 0);   // the way back to the entrance
+  CHECK(base_depth(1) == 13);
+  CHECK(base_depth(3) == 21);
+  CHECK(base_depth(5) == 33);
+  CHECK(base_depth(6) == 0);
 }
 
 TEST_CASE("ways_from: the Strip Mall's stairways, from each floor") {
