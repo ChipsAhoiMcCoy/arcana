@@ -160,7 +160,20 @@ class BattleScreen : public Screen {
     std::set<WeakObj::Key> live;
     for (UObject* o : watch::all(popups_)) {
       UObject* u = get<UObject*>(o, "Chara");
-      if (!u) continue;   // not started yet
+      if (!u) {
+        // The total of a combined attack (BP_BtlGuiIcon CreateAllAddDamage, from CreateTotalDamagePanelForBP): type 10
+        // and no unit, the number in the screen's corner. Start breaks Damage into DamageNumList (lowest digit first)
+        // in the same call and leaves Damage at 0, so the number is read back from the digits.
+        auto* digits = get<int32_t>(o, "Type") == 10 ? field<TArray<int32_t>>(o, "DamageNumList") : nullptr;
+        if (!digits || !digits->data || digits->num <= 0 || digits->num > 9) continue;   // not started yet
+        auto key = WeakObj::of(o).key();
+        live.insert(key);
+        if (popups_seen_.count(key)) continue;
+        int total = 0;
+        for (int i = digits->num - 1; i >= 0; --i) total = total * 10 + digits->data[i];
+        speech::speak(strings::fmt(strings::kDamageInAllFmt, total), false);
+        continue;
+      }
       auto key = WeakObj::of(o).key();
       live.insert(key);
       if (popups_seen_.count(key)) continue;
