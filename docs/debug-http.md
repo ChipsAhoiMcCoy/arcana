@@ -121,6 +121,7 @@ key=value ...` (the live-test notes), which runs the same flowscript commands th
     python tools/p3.py get "dev/bmdpage?name=BMD_AddContent_Message&dialog=3"     # build a page as the game's UI does
     python tools/p3.py get "dev/destroy?class=AddContentDialog"
     python tools/p3.py get "dev/disconnect"                                       # the controller-disconnected notice
+    python tools/p3.py get "dev/inherit"                                          # New Game from clear data (from the title)
 
 For screens whose situation can't be reached (a DLC notice, the online indicator): spawn the screen's actor, build
 the pages its reader waits for (the game's own page wrapper and CreateBmdPage, so the mod's page hook sees them), hear

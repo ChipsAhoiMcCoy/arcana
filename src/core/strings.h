@@ -342,7 +342,8 @@ inline constexpr Tr kHowManyWords{"How many?"};
 inline constexpr Tr kTacticsTitle{"Tactics. Give an order?"};
 inline constexpr Tr kTacticsOrder{"Order"};
 inline constexpr Tr kTacticsEscape{"Escape"};
-inline constexpr Tr kOnlineConnecting{"Connecting online"};   // the online fetch's indicator (net_voice.cpp)
+inline constexpr Tr kOnlineConnecting{"Connecting online"};
+inline constexpr Tr kAlwaysCarriedFmt{"Always carried over: {}"};   // New Game from clear data: the list's items in red   // the online fetch's indicator (net_voice.cpp)
 // Elizabeth's request list's two orders (X / RT).
 inline constexpr Tr kSortedByNumber{"Default order"};   // order 0: newest first on the dev save; its comparator was not decompiled
 inline constexpr Tr kSortedByStatus{"Sorted by status"};

@@ -590,6 +590,19 @@ void install() {
       return std::string(ok ? "shown\n" : "faulted\n");
     });
   }, "show the controller-disconnected notice as the game does (dev)");
+  // New Game from clear data (AUIDataInheritanceActor): FUN_1413b75e0(0) spawns it and runs its setup, as the title's
+  // New Game does when a clear save exists. A list of saves to carry over from: nothing is written unless one is
+  // picked. This build's address.
+  dev::route("/dev/inherit", [](const Request& r, int& status) {
+    std::string out;
+    if (refuse(r, status, out)) return out;
+    return dev::on_game([&status] {
+      if (!ue::known_build()) { status = 409; return std::string("another build of the game\n"); }
+      void* a = nullptr;
+      bool ok = guarded([&] { a = screens::fn<void* (*)(uint8_t)>(0x13b75e0)(0); });
+      return std::string(!ok ? "faulted\n" : a ? "opened\n" : "not opened\n");
+    });
+  }, "open the New Game from clear data screen as the title does (dev)");
   dev::route("/dev/destroy", [](const Request& r, int& status) {
     std::string out;
     if (refuse(r, status, out)) return out;

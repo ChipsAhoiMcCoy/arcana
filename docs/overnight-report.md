@@ -8,7 +8,7 @@ The mod already had a reader or menu for every base-game screen a player navigat
 a value cut short, a row reading an old value, a mark or a picture the game shows that the mod didn't say, a number
 missing from a question.
 
-Of about 27 candidate gaps, I fixed 20 and 7 turned out not to be gaps once checked. Nothing is left open; the DLC
+Of about 28 candidate gaps, I fixed 21 and 7 turned out not to be gaps once checked. Nothing is left open; the DLC
 notices and the online indicator were heard by staging their objects in the dev game. The per-screen table is docs/accessibility-coverage.md.
 
 The dev server can now open most screens directly (Config's Sound tab in about 2 seconds, a shop in about 7), walk
@@ -58,6 +58,9 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 - **Online fetch indicator**: "Connecting online" when the game fetches other players' data at the start of a day.
   It draws no text. Heard with the indicator spawned on its own (no scheduler, so nothing was sent online); I did
   not turn on Network Functions.
+- **New Game from clear data**: the list of what carries over is read after its notice, then "Always carried over:
+  ..." for the items the game draws in red. Only the notice's first line was said. Heard (staged with the game's own
+  call, /dev/inherit).
 - **Save list numbering** follows each slot's own number, and the network save slot is called "Network save".
 
 ## Checked and found fine
@@ -79,10 +82,10 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 ## Screens checked in code only, and why
 
 Every row of the coverage doc was heard in the game tonight, staged with the dev tools, or verified in an earlier
-session it cites, except two:
+session it cites, except one:
 
-- **New game from clear data**: needs a finished game's save to start from; none of the dev saves is one.
-- **Online answers and actions**: need Network Functions on, which sends the game's data online from your account.
+- **Online answers and actions**: they need Network Functions on, which sends this game's data to Atlus's servers
+  from your Steam account. I won't do that without your permission; with it, `jump` to a class question and press N.
 
 Staged tonight, so heard but not in their natural situation: the DLC notices, the online indicator, Assist (the
 game's own Assist state entered directly), the controller-disconnected notice (the game's own call), the clear-data
@@ -114,7 +117,8 @@ save, the Velvet Room played its first-visit scene, and the antique shop is clos
 
 Things I changed but couldn't hear in the game:
 
-1. **Assist** (F or RB) in a story battle: heard tonight only by entering its state directly, so check the key.
+1. **Assist** (F or RB): heard with the real key in a late-game battle; in early bare battles F did nothing, likely
+   because no navigator supports them. Worth one try in an early story battle.
 2. **Sell an item** in a shop: the question should say the item, count and total.
 3. **An All-Out Attack**: "... damage in all" after the per-enemy damage.
 4. **A second wave** (a summon was heard): "Joining the battle: ..." once.
@@ -136,7 +140,7 @@ Things I changed but couldn't hear in the game:
   game's key for that page was never found on the keyboard (its input is slot 0x20).
 - **New words** fall back to English in the other 12 languages until translated: "unread", "Not yet available",
   "already requested", "Joining the battle: {}", "Network save", "{}, Assist suggests", "Assist suggests attacking
-  {}", "Sorted by status", "Default order", "Registered only", "All Personas", "Description", "Connecting online", and the 82 picture
+  {}", "Sorted by status", "Default order", "Registered only", "All Personas", "Description", "Connecting online", "Always carried over: {}", and the 82 picture
   descriptions (they are in tools/lang.py's extraction now).
 
 ## Notes

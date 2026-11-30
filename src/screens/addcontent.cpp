@@ -7,6 +7,7 @@
 #include "screens/util.h"
 #include "bmdfile.h"
 #include "core/text_clean.h"
+#include "core/walk_check.h"
 #include "msg.h"
 #include "speech.h"
 
@@ -53,5 +54,63 @@ class AddContentScreen : public Screen {
   }
 };
 
+// New Game from clear data (AUIDataInheritanceActor, BMD_DataInheritance): its second notice, "Content carried over
+// into the new game is as follows ...", shows the list of what carries over as the same message's later pages, all on
+// screen at once (seen 2026-11-30: pages 1 to 6 built with page 0, and Enter went on to the save list). The message
+// reader says page 0 alone, as it waits for a page to be turned to: the list was never said. While the screen is up
+// and that notice shows, the list is said once after it, one item after another.
+class DataInheritanceReader : public Screen {
+  Finder actor_{"UIDataInheritanceActor"};
+  bool said_ = false;
+ public:
+  const char* id() const override { return "data_inheritance"; }
+  bool active() override { return false; }
+  void background() override {
+    if (!actor_.get()) { said_ = false; return; }
+    auto f = bmdfile::load("BMD_DataInheritance");
+    if (said_ || !f || !f->ok || f->dialogs.size() < 2 || f->dialogs[1].pages.size() < 2) return;
+    auto cur = msg::current();
+    std::string head = bmdfile::text(f->dialogs[1].pages[0]);
+    if (!cur.open || head.empty() || core::loose(cur.text).find(core::loose(head.substr(0, 40))) != 0) return;
+    // The list: every later page's own items ("- Personas - Persona Compendium ..."), as a list.
+    std::string list;
+    for (size_t i = 1; i < f->dialogs[1].pages.size(); ++i) {
+      std::string t = bmdfile::text(f->dialogs[1].pages[i]);
+      if (i + 1 < f->dialogs[1].pages.size()) {   // each page's text runs on into the next ones: keep its own part
+        std::string next = bmdfile::text(f->dialogs[1].pages[i + 1]);
+        if (!next.empty() && t.size() > next.size() && t.compare(t.size() - next.size(), next.size(), next) == 0) t.resize(t.size() - next.size());
+      }
+      for (size_t p = 0; (p = t.find("- ", p)) != std::string::npos;) {
+        size_t e = t.find(" - ", p + 2);
+        std::string item = t.substr(p + 2, e == std::string::npos ? std::string::npos : e - p - 2);
+        while (!item.empty() && item.back() == ' ') item.pop_back();
+        if (!item.empty()) list += (list.empty() ? "" : ", ") + item;
+        if (e == std::string::npos) break;
+        p = e + 1;
+      }
+    }
+    if (list.empty()) return;
+    // What always carries over is drawn in red, as the notice says: the spans between a colour change to 259 and back
+    // to 284 (function 0 1) in the notice's first page, after its own "in red".
+    std::string always;
+    const auto& pg = f->dialogs[1].pages[0];
+    size_t red_at = std::string::npos;
+    int spans = 0;
+    for (auto& fn : pg.functions) {
+      if (fn.table != 0 || fn.index != 1 || fn.args.empty()) continue;
+      if (fn.args[0] == 259) { red_at = fn.pos; continue; }
+      if (fn.args[0] != 284 || red_at == std::string::npos || fn.pos <= red_at || fn.pos > pg.text.size()) continue;
+      std::string item = core::clean_text(pg.text.substr(red_at, fn.pos - red_at));
+      red_at = std::string::npos;
+      if (++spans == 1) continue;   // the first is the notice's own "in red"
+      if (item.starts_with("- ")) item = item.substr(2);
+      if (!item.empty()) always += (always.empty() ? "" : ", ") + item;
+    }
+    said_ = true;
+    speech::speak(list + "." + (always.empty() ? std::string() : " " + strings::fmt(strings::kAlwaysCarriedFmt, always) + "."), false);
+  }
+};
+
 std::unique_ptr<Screen> make_addcontent() { return std::make_unique<AddContentScreen>(); }
+std::unique_ptr<Screen> make_data_inheritance() { return std::make_unique<DataInheritanceReader>(); }
 }  // namespace p3a::screens
