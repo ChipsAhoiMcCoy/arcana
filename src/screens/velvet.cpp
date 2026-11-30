@@ -96,6 +96,15 @@ class VelvetScreen : public MenuScreen {
     return 0;
   }
   std::map<int, bool> lock_seen_;   // a compendium entry's lock as last said: "unlocked" once after F clears it
+  // A list's sort line (LB / RB) is not said on entering the list (the user found it slowed the list down), only once
+  // the player has changed the sort since; from then on every sort says its line, the first one again included.
+  struct SortSeen {
+    int first = -1;
+    bool changed = false;
+    bool show(int s) { if (first < 0) first = s; else if (s != first) changed = true; return changed; }
+    void reset() { first = -1; changed = false; }
+  };
+  SortSeen search_sort_, book_sort_;
   bool write_list(uint8_t* list, int i, bool push_draw) {
     if (!ListCursor(list).set(i)) return false;
     uintptr_t b = scan::exe_base();
@@ -313,6 +322,8 @@ class VelvetScreen : public MenuScreen {
   }
   void on_tick() override {
     relead();
+    if (!(scene() == 4 && step() == 13)) search_sort_.reset();
+    if (!(scene() == 5 && i32(book_.get(), 0x34) == 1)) book_sort_.reset();
     // The animation runs 20 seconds with nothing to read until the Persona speaks: say it started (Tab skips it).
     if (scene() == 4 && (step() == 7 || step() == 8)) {
       if (!fusing_) { fusing_ = true; screens::set_keys(strings::kFusingKeys); say(strings::kFusing.c_str(), true); }
@@ -385,8 +396,9 @@ void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
   uint8_t* c = cb();
   // Fusion Search's rows are keyed by its sort as well (LB / RB, UICombine +0x3A0): a new sort is a new list whose
   // cursor the game kept on the same recipe, so the focus lands there and says the sort's line (a context of its own
-  // under the unchanged title) and the row, even where the row kept its place.
+  // under the unchanged title, once the sort has changed: SortSeen) and the row, even where the row kept its place.
   int sort = st == 13 ? i32(cb(), 0x3A0) : -1;
+  bool sort_line = sort >= 0 && sort < 3 && search_sort_.show(sort);
   std::string stop = std::format("velvet.list.{}", st);
   std::string key = sort >= 0 ? std::format("{}.{}", stop, sort) : stop;
   list_.key = key;
@@ -458,7 +470,7 @@ void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
   } else {
     screens::set_keys(strings::kFusionSearchKeys);
     b.push_context(strings::kFusionSearch.c_str());
-    if (sort >= 0 && sort < 3) b.push_context(strings::kFusionSearchSorts[sort].c_str());
+    if (sort_line) b.push_context(strings::kFusionSearchSorts[sort].c_str());
     auto* rs = (TArray<uint8_t>*)(c + 0x178);
     for (int i = 0; rs->data && i < rs->num && i < 400; ++i) {
       uint8_t* r = rs->data + i * kSearchRow;
@@ -475,7 +487,7 @@ void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
     if (rs->num <= 0) b.add_item(ui::ControlId::structural("velvet.none"), item([] { return std::string(strings::kFusionNone); }));
   }
   if (fr >= 0 && fr < n) add_walk(b, key, fr, n, walk);
-  if (sort >= 0 && sort < 3) b.pop_context();
+  if (sort_line) b.pop_context();
   b.pop_context();
   if (int cc = list_.cursor(); cc >= 0) b.set_start(slot(key, cc));
 }
@@ -526,9 +538,10 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   screens::set_keys(strings::kCompendiumKeys);
   auto* rows = (TArray<uint8_t>*)(bk + 0x48);
   // The sort (Q / E, +0x124) and the registered-only filter (Tab) rebuild the list: its count and sort name its rows.
-  // The stop is named by the count alone, so a new sort says its own line (a context under the title) and the row,
-  // as Fusion Search does; a new filter reads the title again.
+  // The stop is named by the count alone, so a new sort says its own line (a context under the title, once the sort
+  // has changed: SortSeen) and the row, as Fusion Search does; a new filter reads the title again.
   int sort = i32(bk, 0x124);
+  bool sort_line = sort >= 0 && sort < 3 && book_sort_.show(sort);
   std::string key = std::format("velvet.book.{}.{}", rows->num, sort);
   book_list_.key = key;
   b.begin_stop(std::format("velvet.book.{}", rows->num));
@@ -538,7 +551,7 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   if (auto* d = (uint8_t*)draw_.get(); d && *(int32_t*)(d + 0x61C) >= 0 && *(int32_t*)(d + 0x61C) <= 100)
     title += " " + strings::fmt(strings::kCompendiumCompleteFmt, *(int32_t*)(d + 0x61C)) + ".";
   b.push_context(title);
-  if (sort >= 0 && sort < 3) b.push_context(strings::kCompendiumSorts[sort].c_str());
+  if (sort_line) b.push_context(strings::kCompendiumSorts[sort].c_str());
   auto stock = persona::stock();
   for (int i = 0; rows->data && i < rows->num && i < 600; ++i) {
     uint8_t* e = rows->data + i * kRow;
@@ -559,7 +572,7 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   // A registered Persona's details to the right, as registered (the row's entry at +0x18).
   int n = rows->data ? std::min(rows->num, 600) : 0, f = focused_row(key);
   if (f >= 0 && f < n && rows->data[f * kRow + 0x88]) add_walk(b, key, f, n, persona::detail_lines(rows->data + f * kRow + 0x18));
-  if (sort >= 0 && sort < 3) b.pop_context();
+  if (sort_line) b.pop_context();
   b.pop_context();
   if (int c = book_list_.cursor(); c >= 0) b.set_start(slot(key, c));
 }
