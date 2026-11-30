@@ -18,6 +18,7 @@
 
 - Sound Output (System, Config, Sound Settings) says your audio device's whole name, "Headphones (USB-C to 3.5mm Headphone Jack Adapter)". It read the game's shortened label, "Headphones (...".
 - A shop's question before you buy or sell names the deal: "Is this what you want? Medicine, 2, 1400 yen", "Sell it? Bead, 3, 1500 yen". It said only "Is this what you want?" or "Sell it?".
+- The save list numbers each slot as the game does. With Network Functions on, the list starts with the network save, now called "Network save", and the slots after it were each read one number too low.
 - An enemy that comes into a battle already under way (a summon, reinforcements, the next wave) is said: "Joining the battle: Maya". It was silent until you came across it on the wheel.
 - Tactics in battle says "Escape, already requested" once you have chosen to escape and it is waiting to happen, as the game marks the row. It sounded the same as before you chose it.
 - An All-Out Attack's total damage, the number the game shows in the corner, is said: "1234 damage in all". The damage to each enemy was said, but not the total.

@@ -75,7 +75,13 @@ class SaveLoadScreen : public MenuScreen {
     uint8_t* it = items->data + i * struct_size(st);
     auto i32 = [&](const char* n) { return *(int32_t*)(it + offset_of(st, n)); };
     auto str = [&](const char* n) { return to_utf8(*(FString*)(it + offset_of(st, n))); };
-    std::string head = rewind() ? std::string() : std::format("{} {}", strings::kSlot, i + 1);
+    // The slot's own number (SlotNo), as the row draws it: with Network Functions on, the list starts with the network
+    // save, SlotNo 0, drawn with its own label (BP_SaveLoadDraw: sprite 143, IsCheckedNetworkSave), and the numbered
+    // slots after it are no longer at index + 1.
+    int no = i32("SlotNo");
+    std::string head = rewind() ? std::string()
+                     : no == 0 ? std::string(strings::kNetworkSave)
+                     : std::format("{} {}", strings::kSlot, no > 0 ? no : i + 1);
     if (!*(bool*)(it + offset_of(st, "bHasData"))) return head + ", " + strings::kEmpty;
     calendar::Now n;
     n.month = i32("Month"); n.day = i32("Day"); n.weekday = i32("Week"); n.valid = true;

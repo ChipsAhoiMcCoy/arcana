@@ -342,6 +342,7 @@ inline constexpr Tr kHowManyWords{"How many?"};
 inline constexpr Tr kTacticsTitle{"Tactics. Give an order?"};
 inline constexpr Tr kTacticsOrder{"Order"};
 inline constexpr Tr kTacticsEscape{"Escape"};
+inline constexpr Tr kNetworkSave{"Network save"};   // the save list's slot 0, there with Network Functions on
 // Enemies that come into a battle already under way (a summon, reinforcements, the next wave): "Joining the battle: Maya".
 inline constexpr Tr kJoinsBattleFmt{"Joining the battle: {}"};
 inline constexpr Tr kEscapeRequested{"already requested"};   // Tactics' Escape once an escape is requested (the game's mark)
