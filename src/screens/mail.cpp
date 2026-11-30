@@ -27,7 +27,7 @@ class MailScreen : public MenuScreen {
   bool reading_ = false;
   bool listed_ = false;   // the list was up this entry: its row said the sender and title
   std::string said_;
-  struct Mail { std::string sender, title, body; bool fresh = false; };
+  struct Mail { std::string sender, title, body; bool fresh = false, read = true; };
   static bool flag(UObject* d, const char* n) { auto* b = field<bool>(d, n); return b && *b; }
   Mail mail(UObject* d, int i) {
     Mail m;
@@ -71,13 +71,21 @@ class MailScreen : public MenuScreen {
       p.set<int32_t>("InIndex", i);
       if (call(d, p)) m.fresh = p.ret<bool>();
     }
+    // Read or not: the list draws a read text greyed with an open envelope (BP_MailDraw: GetListIsRead -> icon 5 and
+    // the list's disable cover), an unread one bright with a closed one.
+    if (UFunction* f = find_function(class_of(d), "GetListIsRead")) {
+      Params p(f);
+      p.set<int32_t>("InIndex", i);
+      if (call(d, p)) m.read = p.ret<bool>();
+    }
     return m;
   }
   // A title that is only a picture (an emoji, which renders to no text) is said as one; the text is for opening it.
   static std::string line(const Mail& m) {
     std::string t = m.title.empty() ? std::string(strings::kMailPictureTitle) : m.title;
     std::string s = m.sender.empty() ? t : m.sender + ": " + t;
-    return m.fresh ? s + ", " + strings::kMailNew : s;
+    if (m.fresh) return s + ", " + strings::kMailNew;
+    return m.read ? s : s + ", " + strings::kMailUnread;
   }
   Mirror& list_ = mirror("mail", [this] {
     UObject* d = draw_.get();
