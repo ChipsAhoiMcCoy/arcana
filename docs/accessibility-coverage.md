@@ -111,7 +111,7 @@ it matters). Plain *live* is tonight's too.
 | Objectives panel | AUIActionSuggestionDraw | field_hud.cpp | full | live (2026-11-30) | "New objective: Defeat the large Shadow" heard on the August save |
 | Event skip prompt | WBP_EventSkipWidget | event_skip.cpp | full | live (2026-11-26 fix) | Story scenes and their skip checked with the 2026-11-26 change |
 | Movies, credits | BP_MoviePlayer_C, AStaffRoll | screens/movie.cpp, credits.cpp | full | live (2026-11-30) | The title credits heard tonight; movies per the earlier audio-description work |
-| Online answers and actions | AUIVoiceAction, AUIVoiceAnswer | screens/net_voice.cpp | full | code | |
+| Online answers and actions | AUIVoiceAction, AUIVoiceAnswer | screens/net_voice.cpp | full | live (offline) |. With Network Functions off (flag 0x40000068 = 0, the default) the N key shows nothing, checked live 2026-11-30. With it on, the screens need data downloaded from Atlus's servers: not run, as it sends the game's data online from the player's account without their say |
 | Online fetch indicator | AUIVoiceConnect (UI type 0x28), AUIVoiceConnectWatching | screens/net_voice.cpp (net_connect) | full | live (staged) | Added 2026-11-30: "Connecting online" once as it appears. Spawned by the day's scheduler only with Network Functions on; draws no text. Heard with the indicator's actor spawned in the dev game (/dev/spawn: no scheduler, nothing sent online) |
 
 ## Battle

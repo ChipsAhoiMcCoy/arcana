@@ -84,8 +84,10 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 Every row of the coverage doc was heard in the game tonight, staged with the dev tools, or verified in an earlier
 session it cites, except one:
 
-- **Online answers and actions**: they need Network Functions on, which sends this game's data to Atlus's servers
-  from your Steam account. I won't do that without your permission; with it, `jump` to a class question and press N.
+- **Online answers and actions, with Network Functions on**: they download other players' data from Atlus's servers
+  and send this game's, from your Steam account, so I didn't run them without your say. With the feature off (the
+  default) the N key shows nothing, which I checked live. To check the online screens: turn Network Functions on,
+  `jump` to a class question, and press N.
 
 Staged tonight, so heard but not in their natural situation: the DLC notices, the online indicator, Assist (the
 game's own Assist state entered directly), the controller-disconnected notice (the game's own call), the clear-data
