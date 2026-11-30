@@ -131,6 +131,8 @@ class CampQuest : public MenuScreen {
     int id = *(const uint16_t*)e, status = e[2];
     if (status == 5) return strings::kRequestLocked.c_str();
     std::string label = quest_title(id);
+    // The list's No. column: the request's own number (QuestIndex), what guides call it by.
+    if (uint8_t* q = quest_row(id); q && *(uint16_t*)(q + 0x44)) label += std::format(", {} {}", strings::kNumber, *(uint16_t*)(q + 0x44));
     if (e[3]) label += std::string(", ") + strings::kNew;
     if (status >= 0 && status < 5) label += std::string(", ") + strings::kRequestStatus[status];
     if (uint8_t* q = quest_row(id); q && q[0x12] && q[0x13])
@@ -236,12 +238,19 @@ class CampQuest : public MenuScreen {
   // A case's profile is read with each row: the game's details key (F / X) does nothing there. A request's info (F)
   // stays the game's: Elizabeth's text names the item only on the page the game builds for that view.
   bool blocks_status() override { return tab() == 1; }
-  std::string title() override { return tab() == 1 ? strings::kMissingPersons.c_str() : strings::kRequests.c_str(); }
+  // In the camp both lists are tabs of one screen: the screen is Quest and each list says its tab as it is entered,
+  // so Q and E name the tab they switch to (only its first row was said, 2026-11-30). Elizabeth's counter and the
+  // police board show one list each: that list is the title.
+  std::string title() override {
+    if (open()) return strings::kCampItems[5].c_str();
+    return tab() == 1 ? strings::kMissingPersons.c_str() : strings::kRequests.c_str();
+  }
   void build(ui::GraphBuilder& b) override {
     if (tab() == 0) {
       uint8_t* r = req() ? req() : info();   // the list stays built under the info view
       auto* list = r ? arr<uint8_t>(r, 0xD0) : nullptr;
       b.begin_stop("requests");
+      if (open()) b.push_context(strings::kRequests.c_str());
       for (int i = 0; list && i < list->num; ++i) {
         uint8_t* e = list->data + i * 0xC;
         int id = *(uint16_t*)e, status = e[2];
@@ -273,6 +282,7 @@ class CampQuest : public MenuScreen {
         }
         b.add_item(slot("requests", i), v);
       }
+      if (open()) b.pop_context();
       if (int c = reqs_.cursor(); c >= 0) b.set_start(slot("requests", c));
       return;
     }
@@ -287,6 +297,7 @@ class CampQuest : public MenuScreen {
       for (int i = 0; map->data && i < map->num && i < 200; ++i) flags[*(uint16_t*)(map->data + i * 0x30)] = (int32_t*)(map->data + i * 0x30 + 8);
     }
     b.begin_stop("cases");
+    if (open()) b.push_context(strings::kMissingPersons.c_str());
     for (int i = 0; list && i < list->num; ++i) {
       int no = (list->data[i] >> 16) & 0xFFFF;
       std::string name = strings::kUnknown.c_str(), profile, status;
@@ -304,6 +315,7 @@ class CampQuest : public MenuScreen {
       describe_with(v, [profile] { return profile; });
       b.add_item(slot("cases", i), v);
     }
+    if (open()) b.pop_context();
     if (int c = cases_.cursor(); c >= 0) b.set_start(slot("cases", c));
   }
 };
