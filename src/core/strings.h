@@ -766,7 +766,7 @@ inline constexpr Tr kPoiFragment{"Twilight Fragment"};                  // the g
 inline constexpr Tr kPoiFragmentCrystal{"Twilight Fragment crystal"};   // Tartarus: strike it for one
 // One point's type, said after its name when the list lands on it ("Vending Machine, Object, 3 meters"), in the
 // categories' order.
-inline constexpr Tr kPoiCategory[7] = {"Exits", "Doors", "People", "Shops", "Objects", "Events", "Shadows"};
+inline constexpr Tr kPoiCategory[7] = {"Exits", "Objects", "Events", "Shadows", "People", "Shops", "Doors"};
 inline constexpr Tr kShadowBackTurned{"Shadow close, back turned"};
 inline constexpr Tr kShadowFacingYou{"Shadow close, facing you"};
 // The same two lines for a Shadow of another kind, named as the list names it ("The Reaper close, facing you").

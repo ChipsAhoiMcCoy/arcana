@@ -156,8 +156,10 @@ void install() {
   // F1 leaves the Shift binding out while both are on their own keys: the plain one's help says so.
   // In a battle 1 to 4 are the party slots' status and 5 the navigator's (screens/battle_party.cpp; the user's
   // design, 2026-11-28): a battle has no points of interest.
+  // Named by category, not key, since the order changed (2026-11-29): keys.cpp reads the old numbered names.
+  static const char* const cat_id[7] = {"exits", "objects", "events", "shadows", "people", "shops", "doors"};
   for (int c = 0; c < 7; ++c) {
-    const std::string name = std::format("poi.cat.{}", c + 1);
+    const std::string name = std::format("poi.cat.{}", cat_id[c]);
     std::string help = std::format("{}{}{}", strings::kPoiCategory[c].en, keys::kHelpJoin, strings::kKeyHelpPoiCatKey.en);
     if (c < 4) help += std::format("{}{}", keys::kHelpJoin, strings::kKeyHelpBattleSlot.en);
     if (c == 4) help += std::format("{}{}", keys::kHelpJoin, strings::kKeyHelpBattleNavigator.en);
@@ -179,7 +181,7 @@ void install() {
   bind(VK_OEM_PERIOD, Shift, "nav.use", strings::kKeyHelpWalkUse.en, walk_and_use);                                  // Shift+.
   // Shift goes back: those move with their plain key and are not listed on the Mod keys page.
   keys::shift_back("poi.nearest.prev", "poi.nearest");
-  for (int c = 1; c <= 7; ++c) keys::shift_back(std::format("poi.cat.{}.prev", c).c_str(), std::format("poi.cat.{}", c).c_str());
+  for (const char* id : cat_id) keys::shift_back(std::format("poi.cat.{}.prev", id).c_str(), std::format("poi.cat.{}", id).c_str());
   // A battle's party keys on the controller (controller-only, vk 0): the D-pad clockwise from up is the four slots, A
   // the navigator; while a battle runs they take those buttons from the field's (keys::bind_when).
   const uint16_t slot_pad[4] = {XINPUT_GAMEPAD_DPAD_UP, XINPUT_GAMEPAD_DPAD_RIGHT, XINPUT_GAMEPAD_DPAD_DOWN, XINPUT_GAMEPAD_DPAD_LEFT};

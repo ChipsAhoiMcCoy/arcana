@@ -272,6 +272,13 @@ static void load_keys() {
     unsigned vk = 0;
     int mods = 0;
     if (sscanf_s(line, "%127[^=]=%u,%d", name, (unsigned)sizeof name, &vk, &mods) != 3 || !vk || vk > 0xFE || (mods & ~(Shift | Ctrl | Alt))) continue;
+    // The number keys' bindings were named by key until their order changed (2026-11-29): 1 Exits, 2 Doors, 3 People,
+    // 4 Shops, 5 Objects, 6 Events, 7 Shadows. A key the player moved stays with its category.
+    if (std::string_view n = name; n.starts_with("poi.cat.") && n.size() >= 9 && n[8] >= '1' && n[8] <= '7' && (n.size() == 9 || n.substr(9) == ".prev")) {
+      static const char* const was[7] = {"exits", "doors", "people", "shops", "objects", "events", "shadows"};
+      const std::string renamed = std::format("poi.cat.{}{}", was[n[8] - '1'], n.substr(9));
+      strcpy_s(name, renamed.c_str());
+    }
     for (auto& b : g_bindings)
       if (b.def_vk && b.name == name) { b.vk = vk; b.mods = mods; ++moved; }
   }

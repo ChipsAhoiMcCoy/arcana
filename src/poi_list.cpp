@@ -32,7 +32,9 @@ std::string describe(const Poi& p) {
   return std::format("{}, {}, {}", who, core::meters(p.dist / 100.0f), clock(p.bearing));
 }
 
-enum class Cat { Exits, Doors, People, Shops, Things, Events, Shadows, Count };
+// Tartarus' four first (number keys 1 to 4, beside WASD), then the town's, which a Tartarus floor never has (the
+// user's call, 2026-11-29).
+enum class Cat { Exits, Things, Events, Shadows, People, Shops, Doors, Count };
 static_assert((int)Cat::Count == 7, "strings::kPoiCategory has a name per category, in order");
 static const char* cat_name(Cat c) { return strings::kPoiCategory[(int)c]; }
 static Cat g_cat = Cat::Exits;
@@ -47,7 +49,8 @@ static bool in_cat(const Poi& p, Cat c) {
     case Cat::Shops: return p.kind == Kind::Shop;
     case Cat::Things: return p.kind == Kind::Thing || p.kind == Kind::Fragment;   // a fragment is an object with its own sound
     case Cat::Events: return p.kind == Kind::Event || p.objective;   // the objective's mark too, in its own category as well
-    default: return p.kind == Kind::Enemy;
+    case Cat::Shadows: return p.kind == Kind::Enemy;
+    default: return false;
   }
 }
 
@@ -141,7 +144,9 @@ void cycle_nearest(int dir) {
   int cur = -1;
   if (g_comma == g_sel) for (int i = 0; i < n; ++i) if (all[(size_t)i].obj == g_sel) cur = i;
   const int i = cur < 0 ? (dir >= 0 ? 0 : n - 1) : ((cur + dir) % n + n) % n;
-  for (int c = 0; c < (int)Cat::Count; ++c) if (in_cat(all[(size_t)i], (Cat)c)) { g_cat = (Cat)c; break; }
+  // Its own kind's category: an objective is in Events as well, which now comes before People, Shops and Doors.
+  g_cat = Cat::Events;
+  for (int c = 0; c < (int)Cat::Count; ++c) if ((Cat)c != Cat::Events && in_cat(all[(size_t)i], (Cat)c)) { g_cat = (Cat)c; break; }
   g_comma = all[(size_t)i].obj;
   announce_at(all, (size_t)i, false);
 }

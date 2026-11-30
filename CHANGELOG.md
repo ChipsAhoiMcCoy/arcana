@@ -4,6 +4,7 @@
 
 ### Changed
 
+- The number keys' categories are in a new order, with the four Tartarus has first, beside WASD: 1 Exits, 2 Objects, 3 Events, 4 Shadows, 5 People, 6 Shops, 7 Doors. The bracket keys and the controller's D-pad step through the categories in the same order. A number key you moved on the Mod keys page stays with its category.
 - New option, Town map areas (F2, Exploring, off by default): the town map names the area of a destination each person is in ("Linked Episode, at Iwatodai Station: Akihiko Sanada" rather than only the destination), and each entrance, on the map and in the list on M, says who is in its area. Off, the map says who is at each destination, as the game's map shows it.
 - A battle turn now says whose turn it is and the target, without the member's HP and SP. The party keys (1 to 4, or triggers + D-pad) and Backslash read those whenever you want them. To hear them at every turn again, turn on "HP and SP at each turn" in the new Battle category of the mod settings (F2).
 - The Calendar no longer says "Nothing in particular" on days without plans, which was most of them. Each day now gives its date, holiday, moon and part-time jobs, and only days with something planned (a holiday's name, exams, a school event) read the plan. The calendar in your dorm room does the same.
