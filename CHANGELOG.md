@@ -25,6 +25,7 @@
 - An enemy that comes into a battle already under way (a summon, reinforcements, the next wave) is said: "Joining the battle: Maya". It was silent until you came across it on the wheel.
 - Tactics in battle says "Escape, already requested" once you have chosen to escape and it is waiting to happen, as the game marks the row. It sounded the same as before you chose it.
 - An All-Out Attack's total damage, the number the game shows in the corner, is said: "1234 damage in all". The damage to each enemy was said, but not the total.
+- The compendium's Tab filter says itself: "Registered only" when it shows only the Personas you registered, "All Personas" when you turn it off again. The title read the same either way.
 - Sorting Elizabeth's requests (X, or RT) says the order: "Sorted by status", "Default order". The list kept your place on the same request, so nothing told you it had been sorted.
 - Quest (camp menu) says the tab as you enter each list, so Q and E (LB and RB) name the tab they switch to: "Missing Persons, Number 1, ...". Each request also says its number, the game's No. column: "Bring me a Muscle Drink., Number 1, new, not accepted".
 - A request Elizabeth has not offered yet says "Not yet available" in her list and in Quest. It read as "question mark", the game's "???".

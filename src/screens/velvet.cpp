@@ -105,6 +105,7 @@ class VelvetScreen : public MenuScreen {
     void reset() { first = -1; changed = false; }
   };
   SortSeen search_sort_, book_sort_;
+  bool book_filtered_ = false;   // the compendium's registered-only filter was on in this opening (build_book)
   bool write_list(uint8_t* list, int i, bool push_draw) {
     if (!ListCursor(list).set(i)) return false;
     uintptr_t b = scan::exe_base();
@@ -323,7 +324,7 @@ class VelvetScreen : public MenuScreen {
   void on_tick() override {
     relead();
     if (!(scene() == 4 && step() == 13)) search_sort_.reset();
-    if (!(scene() == 5 && i32(book_.get(), 0x34) == 1)) book_sort_.reset();
+    if (!(scene() == 5 && i32(book_.get(), 0x34) == 1)) { book_sort_.reset(); book_filtered_ = false; }
     // The animation runs 20 seconds with nothing to read until the Persona speaks: say it started (Tab skips it).
     if (scene() == 4 && (step() == 7 || step() == 8)) {
       if (!fusing_) { fusing_ = true; screens::set_keys(strings::kFusingKeys); say(strings::kFusing.c_str(), true); }
@@ -550,6 +551,10 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   std::string title = strings::kCompendium.c_str();
   if (auto* d = (uint8_t*)draw_.get(); d && *(int32_t*)(d + 0x61C) >= 0 && *(int32_t*)(d + 0x61C) <= 100)
     title += " " + strings::fmt(strings::kCompendiumCompleteFmt, *(int32_t*)(d + 0x61C)) + ".";
+  // The registered-only filter (Tab: UICompleteBook +0x128, 1 on; measured 2026-11-30, the list went from 124 rows to
+  // 4): the title said the same either way. On, the title says so; off again in this opening, it says the list is all.
+  if (bk[0x128] == 1) { title += " " + std::string(strings::kCompendiumRegisteredOnly) + "."; book_filtered_ = true; }
+  else if (book_filtered_) title += " " + std::string(strings::kCompendiumAll) + ".";
   b.push_context(title);
   if (sort_line) b.push_context(strings::kCompendiumSorts[sort].c_str());
   auto stock = persona::stock();

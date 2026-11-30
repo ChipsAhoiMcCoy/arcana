@@ -859,6 +859,8 @@ inline constexpr Tr kNotInCompendium{"not in the compendium"};   // a fusion res
 inline constexpr Tr kCompendiumLocked{"locked"};     // a compendium entry locked against re-registration (F)
 inline constexpr Tr kCompendiumUnlocked{"unlocked"};
 inline constexpr Tr kCompendiumCompleteFmt{"{}% complete"};   // the compendium's registry rate
+inline constexpr Tr kCompendiumRegisteredOnly{"Registered only"};   // its Tab filter on
+inline constexpr Tr kCompendiumAll{"All Personas"};                 // the filter off again
 inline constexpr Tr kCompendium{"Compendium. Select a Persona."};
 inline constexpr Tr kRegister{"Who shall you register?"};
 inline constexpr Tr kRegisterThis{"Register this Persona?"};
