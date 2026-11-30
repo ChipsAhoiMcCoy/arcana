@@ -9,6 +9,8 @@
 
 ### Fixed
 
+- The key configuration (System, Config) names every key and button. Many were read as "key code" and a number: the digits, Enter, Backspace, Tab, Caps Lock, the Shift, Ctrl and Alt keys, the numpad, punctuation, the mouse buttons (the Mouse page said "key code 583" for the left button), the keys of non-English keyboard layouts, and almost everything on the Gamepad page (the sticks, the D-pad, the face buttons, the triggers). A row with no key assigned says "no key".
+- Switching between the Keyboard, Mouse and Gamepad pages of the key configuration says the page ("Mouse, Common") and reads that page's keys. The rows kept the last page's keys, so the Mouse page could read keyboard keys.
 - "Insufficient SP!" in battle is said again each time you confirm a skill you cannot pay for. The game keeps showing the one message while it is up and makes no new one, so a second confirm said nothing.
 - An ailment wearing off in battle names who and what ("Bestial Wheel is no longer charmed") instead of the game's own "Status ailment recovered!", which says neither. An enemy getting up from a Down is said too ("Bestial Wheel gets back up").
 - After you closed Fuuka's support list in Tartarus without using a skill (or asked her about the floor), every choice afterwards began with the whole party's HP and SP until the next area loaded. The party is now read only while her panel is on screen, including when her list comes back after you answer "Hold on."

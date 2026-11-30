@@ -3,7 +3,9 @@
 // 2026-10-28), its DrawActor (BP_UIConfiguration_C) answers reflected calls:
 // GetCursorIndex, GetListNum, IsConfigTypeMode (the tab list) and GetIndexedDrawConfigParam(i) -> FDrawConfigParam
 // (Type, Title, Description, Value, bFlag, bEnable, ListType, ListMaxNum, SelectedLabel). The highlight that marks
-// a value is a sprite, so values come from that struct, not from the drawn text.
+// a value is a sprite, so values come from that struct, not from the drawn text. +0x39D is the page (FUN_141394c00 sets it
+// and rebuilds the rows in one call): 4-15 the key configuration, Keyboard / Mouse / Gamepad (4 each) by Common,
+// Event/Movie, Field/Dungeon, Battle; the device and category names are pictures.
 #include "screens/menu.h"
 #include "screens/util.h"
 #include "core/key_name.h"
@@ -21,7 +23,7 @@ namespace p3a::screens {
 using namespace ue;
 
 namespace {
-struct Row { std::string title, desc, value; int type = -1; bool ok = false; };
+struct Row { std::string title, desc, value; int type = -1, id = -1; bool ok = false; };
 constexpr int kTypeBgm = 4;   // EDrawConfigParamType DCPT_BGM: a row that opens a playlist
 
 std::string take(FString* s) { return s ? core::clean_text(msg::take_fstring(*s)) : std::string(); }
@@ -38,6 +40,7 @@ class ConfigScreen : public MenuScreen {
   ULONGLONG log_st_ms_ = 0;
   std::vector<Row> rows_;
   bool tabs_ = false;
+  int page_ = -1;   // +0x39D when the rows were read
   std::string list_key_;
   // The BGM playlist (Change Battle / Boss Battle / Dungeon BGM, D on the row; state 11): BgmParams (reflected:
   // Title, bNewFlag, bIsFavoriteFlag) indexed by GetBgmListTopIndex + GetBgmCursorIndex (measured 2026-10-28).
@@ -130,15 +133,17 @@ class ConfigScreen : public MenuScreen {
     bool flag = *at("bFlag") != 0, enabled = *at("bEnable") != 0;
     r.ok = !r.title.empty();
     r.type = type;
+    r.id = *(int32_t*)at("MenueID");
     switch (type) {
       case 0: r.value = flag ? strings::kOn : strings::kOff; break;                        // DCPT_FLAG
       case 1: r.value = max > 0 && max != 100 ? std::format("{}", strings::of(value, max)) : std::to_string(value); break;   // DCPT_VALUE
       case 2: r.value = call_str(d, "GetSelLangText", flag ? 1 : 0); break;                // DCPT_LANGUAGE: bFlag, as the draw reads it (Value stays 0)
       case 4: r.value = call_str(d, "GetBGMText", value); break;                           // DCPT_BGM: 0 "Default"
       default:
-        // KEY_CONFIG: the Value is the key's code (measured 2026-10-28 against the defaults: 432 W, 442 S, 441 A,
-        // 443 D, 469 Space, 452 C, 431 Q, 433 E, 454 B).
-        if (list == 10) r.value = core::config_key_name(value);
+        // KEY_CONFIG: the Value is the key's sprite in the key-glyph sheet the row draws (pKeySpr,
+        // SPR_UI_Keyhelp_Camp_Button); on the Gamepad pages (12-15) a controller glyph (0 is LB), elsewhere a key or
+        // mouse button (0 draws nothing: no key). Names: core::config_pad_name / config_key_name.
+        if (list == 10) r.value = page() >= 12 && page() <= 15 ? core::config_pad_name(value) : core::config_key_name(value);
         else r.value = !label.empty() ? label : std::to_string(value);
     }
     if (!enabled) r.value += (r.value.empty() ? "" : ", ") + std::string(strings::kUnavailable);
@@ -168,12 +173,24 @@ class ConfigScreen : public MenuScreen {
     return t;
   }
   bool bgm_mode() { UObject* d = draw(); return d && call_bool(d, "IsBGMMode"); }
+  int page() { auto* a = (uint8_t*)cfg_.get(); return a ? a[0x39D] : -1; }
+  // A key configuration page's device and category, said on landing in it.
+  std::string page_name() const {
+    static const strings::Tr kDevice[] = {strings::kCfgKeyboard, strings::kCfgMouse, strings::kCfgGamepad};
+    static const strings::Tr kCategory[] = {strings::kCfgCommon, strings::kCfgEventMovie, strings::kCfgFieldDungeon,
+                                            strings::kCfgBattle};
+    if (tabs_ || page_ < 4 || page_ > 15) return {};
+    return std::string(kDevice[(page_ - 4) / 4].c_str()) + ", " + kCategory[(page_ - 4) % 4].c_str();
+  }
   void read_all(UObject* d, bool tabs) {
     int n = call_int(d, "GetListNum");
+    page_ = page();
     rows_.clear();
     for (int i = 0; i < n && i < 64; ++i) rows_.push_back(row(d, i));
     tabs_ = tabs;
-    list_key_ = tabs ? std::string("cfg.tabs") : "cfg." + (rows_.empty() ? std::string() : rows_[0].title);
+    // The first row names the list, with the page: the Keyboard, Mouse and Gamepad pages share titles and ids.
+    list_key_ = tabs ? std::string("cfg.tabs")
+                     : rows_.empty() ? std::string("cfg.") : std::format("cfg.{}.{}.{}", page_, rows_[0].id, rows_[0].title);
     list_.key = list_key_;
   }
  public:
@@ -264,9 +281,14 @@ class ConfigScreen : public MenuScreen {
     bool tabs = call_bool(d, "IsConfigTypeMode");
     int n = call_int(d, "GetListNum");
     if (n <= 0) return;
-    // A new list (the tab list, a tab's rows): read it all; its first row names it. The count and the rows lag a
-    // switch by a few frames, so a list whose first row changed is read again too.
-    if (tabs != tabs_ || n != (int)rows_.size() || (!rows_.empty() && row(d, 0).title != rows_[0].title)) { read_all(d, tabs); return; }
+    // A new list (the tab list, a tab's rows, another key page): read it all. The device pages share their rows'
+    // titles (a list kept on a device switch read the last device's keys), so the page says it too. The count and
+    // the rows lag a switch by a few frames, so a list whose first row changed is read again too.
+    auto first_changed = [&] { Row r = row(d, 0); return r.title != rows_[0].title || r.id != rows_[0].id; };
+    if (tabs != tabs_ || page() != page_ || n != (int)rows_.size() || (!rows_.empty() && first_changed())) {
+      read_all(d, tabs);
+      return;
+    }
     // The focused row every frame: its value changes with Left / Right and with the game's own refreshes.
     int c = call_int(d, "GetListTopIndex") + call_int(d, "GetCursorIndex");
     if (c >= 0 && c < (int)rows_.size()) { Row r = row(d, c); if (r.ok) rows_[c] = r; }
@@ -298,6 +320,8 @@ class ConfigScreen : public MenuScreen {
     }
     if (rows_.empty()) return;
     b.begin_stop(list_key_);
+    std::string page_title = page_name();
+    if (!page_title.empty()) b.push_context(page_title);
     for (int i = 0; i < (int)rows_.size(); ++i) {
       if (!rows_[i].ok) continue;
       // Each line is of this list: once the rows are another's (read before the focus has moved), a row of the list
@@ -313,6 +337,7 @@ class ConfigScreen : public MenuScreen {
       buffer_with(v, [this, i, of_list] { return of_list() ? desc(rows_[i]) : std::string(); });
       b.add_item(slot(list_key_, i), v);
     }
+    if (!page_title.empty()) b.pop_context();
     if (int c = list_.cursor(); c >= 0) b.set_start(slot(list_key_, c));
   }
 };
