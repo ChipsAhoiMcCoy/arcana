@@ -37,6 +37,9 @@ struct Mirror {
   // of its opening and drops moves and confirms, as the game does.
   // Empty: the widget's IsAnyAnimationPlaying when `widget` is given, else always ready.
   std::function<bool()> ready;
+  // A list that takes moves before it takes OK (its opening still playing): a confirm waits for this as well, then
+  // goes to the game. Empty: `ready` covers both.
+  std::function<bool()> confirm_ready;
   std::function<ue::UObject*()> widget;    // the UUserWidget that draws the list (the default `ready`)
   // How the game steps a list with no `set`, declared, never guessed:
   bool horizontal = false;                 // the game moves this cursor with left/right

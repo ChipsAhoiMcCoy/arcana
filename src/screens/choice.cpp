@@ -24,6 +24,13 @@ class ChoiceScreen : public MenuScreen {
       int st = s ? *(int32_t*)(s + 0x28) : 0;
       return (st == 5 || st == 6) && !*(uint8_t*)(scan::exe_base() + 0x56ac964);
     };
+    // OK only in state 6: state 5 is the box's opening (its widget's vtable +0x298 not done yet), where the tick
+    // (FUN_14125e6f0, FUN_14125ed00) moves the cursor but never reads the decision. An Enter there was lost (Fuuka's
+    // "Let's talk", confirmed 0.23 s after the list was read, 2026-11-30): it waits for state 6.
+    list_.confirm_ready = [] {
+      auto* s = (uint8_t*)msg::sel_item();
+      return s && *(int32_t*)(s + 0x28) == 6;
+    };
     list_.set = [](int i) {
       ue::UObject* o = msg::sel_item();
       auto* s = (uint8_t*)o;

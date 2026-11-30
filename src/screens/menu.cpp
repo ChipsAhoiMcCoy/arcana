@@ -392,6 +392,12 @@ struct MenuHost {
     });
     return r;
   }
+  static bool confirm_ready(Mirror& m) {
+    if (!ready(m)) return false;
+    bool r = true;
+    if (m.confirm_ready) guarded([&] { r = m.confirm_ready(); });
+    return r;
+  }
   // Follow the game, then drive it: a cursor the game moved by itself (not toward our target) moves the focus; the
   // focused item of a mirrored stop pulls the game's cursor to it.
   static void sync(MenuScreen& s) {
@@ -480,8 +486,8 @@ struct MenuHost {
         if (m.seen >= 0) log::writef("menu: confirm {}#{} dropped, the game's cursor is on {}", m.key, s.pending_confirm_, m.seen);
         s.confirm_mirror_ = nullptr; s.pending_confirm_ = -1;
       }
-      // ...and for the list to take input (an animation that began after the press).
-      else if (m.seen == s.pending_confirm_ && ready(m)) {
+      // ...and for the list to take input (an animation that began after the press), OK included.
+      else if (m.seen == s.pending_confirm_ && confirm_ready(m)) {
         log::writef("menu: confirm {}#{}", m.key, s.pending_confirm_);
         MenuScreen::press_game(m.confirm_vk, XINPUT_GAMEPAD_A);
         s.on_game_confirm(m.key, s.pending_confirm_);
