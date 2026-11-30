@@ -171,6 +171,7 @@ class SkillLearnScreen : public MenuScreen {
                         : seq == "PersonaStatusLvUpSeq"   ? strings::kLearnBattleKeys
                                                           : strings::kLearnLevelUpKeys);
     }
+    else if (checking(p)) screens::set_keys(strings::kLevelUpKeys);
     else screens::set_keys(strings::kCBack);   // back on the page after the skill was learned
   }
   // A skill change offered after a fusion (the fusion rolls it, UICombineCalc: CombineMiscDataAsset's
@@ -182,24 +183,40 @@ class SkillLearnScreen : public MenuScreen {
   // its page is up (messages are read before screens each frame). Seen 2026-11-12 both ways: Ara Mitama after a level
   // up, "Bufu would become Spirit Drain. Agi would become Dodge Ice"; Lilim with none.
   WeakObj change_said_;
-  void background() override {
-    UObject* p = ps_.get();
+  static UObject* change_seq(UObject* p) {
     UObject* seq = p ? get<UObject*>(p, "Sequence_") : nullptr;
-    if (!seq || !ue::known_build()) return;
+    if (!seq || !ue::known_build()) return nullptr;
     std::string kind = name_of(class_of(seq));
     UObject* change = kind == "PersonaStatusChangeSkillSeq" ? seq : nullptr;
     if (kind == "PersonaStatusLvUpSeq") guarded([&] { change = *(UObject**)((uint8_t*)seq + 0x170); });
-    if (!change || !is_live(change) || WeakObj::of(change) == change_said_) return;
-    if (msg::Current m = msg::current(); !m.open || m.text.empty()) return;   // Igor's question not up yet
+    return change && is_live(change) ? change : nullptr;
+  }
+  // "Patra would become Growth 2", one sentence per pair, and with `help` what the new skill does; empty until the
+  // pairs are drawn.
+  static std::string change_line(UObject* change, bool help = false) {
     std::string line;
     guarded([&] {
       auto* pairs = (TArray<uint32_t>*)((uint8_t*)change + 0x38);
       for (int i = 0; pairs->data && i < pairs->num && i < 8; ++i) {
         int from = pairs->data[i] & 0xFFFF, to = pairs->data[i] >> 16;
         std::string a = persona::skill_name(from), b = persona::skill_name(to);
-        if (!a.empty() && !b.empty()) line += (line.empty() ? "" : ". ") + strings::fmt(strings::kWouldBecomeFmt, a, b);
+        if (a.empty() || b.empty()) continue;
+        line += (line.empty() ? "" : ". ") + strings::fmt(strings::kWouldBecomeFmt, a, b);
+        if (std::string h = help ? persona::skill_help(to) : std::string(); !h.empty()) line += ": " + h;
       }
     });
+    return line;
+  }
+  // "Check skills" (Igor's third answer): the Persona's own page with the changing skill flashing between the two
+  // names (seen 2026-11-29, Leanan Sidhe: Patra and Growth 2), no cursor and nothing drawn as text; Space goes back
+  // to his question. Read as the status page, the change after the name.
+  bool checking(UObject* p) { return p && slots_.cursor() < 0 && recall_.cursor() < 0 && !new_skill(p) && change_seq(p); }
+  void background() override {
+    UObject* p = ps_.get();
+    UObject* change = change_seq(p);
+    if (!change || WeakObj::of(change) == change_said_) return;
+    if (msg::Current m = msg::current(); !m.open || m.text.empty()) return;   // Igor's question not up yet
+    std::string line = change_line(change);
     if (line.empty()) return;   // not filled yet: asked again next tick
     change_said_ = WeakObj::of(change);
     speech::speak(line, false);
@@ -255,6 +272,10 @@ class SkillLearnScreen : public MenuScreen {
         b.add_item(slot("recall", i), v);
       }
       b.set_start(slot("recall", at));
+      return;
+    }
+    if (UObject* p = ps_.get(); checking(p)) {
+      build_status_page(b, persona::shown_status(), "", change_line(change_seq(p), true), nullptr);
       return;
     }
     if (slots_.cursor() < 0) {
