@@ -896,6 +896,8 @@ inline constexpr Hint kBgmKeys{"Up and down arrows choose, Tab and Shift Tab jum
 // A music row: Space (or left and right) opens its playlist; the game's confirm would save and leave.
 inline constexpr Hint kConfigBgmRowKeys{"Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.", "Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings."};
 inline constexpr Hint kConfigKeys{"Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.", "Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings."};
+// The key configuration's pages: Q / E (LB / RB) the device, A / D or left / right the category, F (X) rebinds.
+inline constexpr Hint kConfigKeyPageKeys{"Up and down arrows choose, Q and E switch device, left and right arrows switch category, F changes the key, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.", "Up and down choose, LB and RB switch device, left and right switch category, X changes the button, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings."};
 inline constexpr Tr kKeyCode{"key code"};
 // The key configuration's pages (drawn as pictures): device, then category.
 inline constexpr Tr kCfgKeyboard{"Keyboard"};

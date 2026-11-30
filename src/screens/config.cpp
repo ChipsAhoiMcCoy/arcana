@@ -245,7 +245,9 @@ class ConfigScreen : public MenuScreen {
     screens::set_keys([this] {
       int c = list_.cursor ? list_.cursor() : -1;
       bool bgm_row = !tabs_ && c >= 0 && c < (int)rows_.size() && rows_[c].type == kTypeBgm;
-      return keys::fill(bgm_mode() ? strings::kBgmKeys() : tabs_ ? strings::kConfigTabKeys() : bgm_row ? strings::kConfigBgmRowKeys() : strings::kConfigKeys());
+      bool key_page = !tabs_ && page_ >= 4 && page_ <= 15;
+      return keys::fill(bgm_mode() ? strings::kBgmKeys() : tabs_ ? strings::kConfigTabKeys() : bgm_row ? strings::kConfigBgmRowKeys()
+                        : key_page ? strings::kConfigKeyPageKeys() : strings::kConfigKeys());
     });
     rows_.clear();
     state_seen_ = -1;
