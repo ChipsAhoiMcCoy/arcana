@@ -52,6 +52,8 @@ namespace p3a::screens {
   X(choice) \
   X(net_answer) \
   X(net_action) \
+  X(net_connect) \
+  X(addcontent) \
   X(generic_select) \
   X(terminal) \
   X(persona_status) \

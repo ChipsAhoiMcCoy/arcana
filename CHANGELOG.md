@@ -16,6 +16,8 @@
 
 ### Fixed
 
+- The DLC notices that can come up as a save loads ("New DLC has been detected", "DLC must be installed") are read. Nothing read them before.
+- With Network Functions on, "Connecting online" is said when the game fetches other players' data at the start of a day; it shows only an icon.
 - A tutorial's picture is described after the page that shows it: "Picture: Yukari stands in the dorm lounge at night, and a blue smiling speech bubble floats over her head...". The pictures were never described.
 - Using an incense from Item says what it raised: "Nekomata: Strength 7, up 1". The game shows the rise on the Persona's page as pictures, and nothing was said.
 - A Persona's status page (the camp's Persona list, the Velvet Room, fusion results, battle) ends with a Description section: the Persona's lore, the game's own paragraph ("Incarnations of long-lived cats in Japanese mythology..."). Nothing read it before.

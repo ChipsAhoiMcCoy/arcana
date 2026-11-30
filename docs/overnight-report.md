@@ -8,8 +8,8 @@ The mod already had a reader or menu for every base-game screen a player navigat
 a value cut short, a row reading an old value, a mark or a picture the game shows that the mod didn't say, a number
 missing from a question.
 
-Of about 27 candidate gaps, I fixed 18, 7 turned out not to be gaps once checked, and 2 are blocked because the dev
-game can't produce them. Nothing fixable is left open. The per-screen table is docs/accessibility-coverage.md.
+Of about 27 candidate gaps, I fixed 20 and 7 turned out not to be gaps once checked. Nothing is left open; two of
+the fixes (the DLC notices and the online indicator) can only be heard with real DLC or Network Functions on. The per-screen table is docs/accessibility-coverage.md.
 
 The dev server can now open most screens directly (Config's Sound tab in about 2 seconds, a shop in about 7), walk
 any menu and list what the mod would say for each item with problems flagged, show shown text next to spoken text,
@@ -51,6 +51,11 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
   nothing extra (heard); a real summon was not staged.
 - **Assist** says what the navigator suggests: "Skills, Assist suggests", or "Assist suggests attacking ...". Not
   heard: Assist did nothing in the dev game's bare battles on three saves.
+- **DLC notices** ("New DLC has been detected...", "DLC must be installed..."): a reader that speaks the pages the
+  game builds from the dialog's message file while the dialog is up, unless a message window already reads them.
+  Not heard: it needs DLC a save hasn't seen.
+- **Online fetch indicator**: "Connecting online" when the game fetches other players' data at the start of a day.
+  It draws no text. Not heard: I didn't turn on Network Functions, which would send the game's data online.
 - **Save list numbering** follows each slot's own number, and the network save slot is called "Network save".
 
 ## Checked and found fine
@@ -67,10 +72,7 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 
 ## What is still missing, and why
 
-- **DLC notices** (AAddContentDialog: "DLC must be installed..."): shown only when loading a save whose DLC is not
-  installed. I couldn't produce that in the dev game, so I don't know whether its text reaches the message reader.
-- **Online connection status** (AUIVoiceConnect): needs a live online session; it may draw no text at all.
-- **Episode Aigis** items (its unknown-date saves) were left out, as CLAUDE.md asks.
+- Nothing in the base game. **Episode Aigis** items (its unknown-date saves) were left out, as CLAUDE.md asks.
 
 ## How to use the new tools
 
@@ -105,7 +107,9 @@ Things I changed but couldn't hear in the game:
 6. **Mail**: an older text you haven't opened should say "unread".
 7. **Network Functions on**, then the save or load list: the first row should be "Network save".
 8. **Config, Restore defaults**: a row it changed should say its new value.
-9. **A few tutorials with pictures**: the descriptions were written from the game's images (the English versions
+9. **DLC**: a save that sees new DLC should read the dialog's text once (not twice).
+10. **Network Functions on**: "Connecting online" at the start of a day.
+11. **A few tutorials with pictures**: the descriptions were written from the game's images (the English versions
    where they exist) by reading them, so a label might not match the game's wording exactly.
 
 ## Decisions for you
@@ -117,7 +121,7 @@ Things I changed but couldn't hear in the game:
   game's key for that page was never found on the keyboard (its input is slot 0x20).
 - **New words** fall back to English in the other 12 languages until translated: "unread", "Not yet available",
   "already requested", "Joining the battle: {}", "Network save", "{}, Assist suggests", "Assist suggests attacking
-  {}", "Sorted by status", "Default order", "Registered only", "All Personas", "Description", and the 82 picture
+  {}", "Sorted by status", "Default order", "Registered only", "All Personas", "Description", "Connecting online", and the 82 picture
   descriptions (they are in tools/lang.py's extraction now).
 
 ## Notes

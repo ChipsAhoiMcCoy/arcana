@@ -25,6 +25,7 @@
 #include "msg.h"
 #include "log.h"
 #include "seh.h"
+#include "speech.h"
 #include "ue/scan.h"
 #include <format>
 
@@ -231,7 +232,25 @@ class NetActionScreen : public NetMenu {
 };
 }  // namespace
 
+// The online fetch's indicator (AUIVoiceConnect, UI type 0x28): with Network Functions on (flag 0x40000068) the day's
+// scheduler (FUN_14104a470) spawns it while other players' data is still to come, and it draws no text. No instance
+// exists otherwise (seen 2026-11-30). Said once as each one appears; it never takes the keys.
+class NetConnectReader : public Screen {
+  Finder connect_{"UIVoiceConnect"};
+  WeakObj said_;
+ public:
+  const char* id() const override { return "net_connect"; }
+  bool active() override { return false; }
+  void background() override {
+    UObject* c = connect_.get();
+    if (!c || WeakObj::of(c) == said_) return;
+    said_ = WeakObj::of(c);
+    speech::speak(strings::kOnlineConnecting.c_str(), false);
+  }
+};
+
 std::unique_ptr<Screen> make_net_answer() { return std::make_unique<NetAnswerScreen>(); }
+std::unique_ptr<Screen> make_net_connect() { return std::make_unique<NetConnectReader>(); }
 std::unique_ptr<Screen> make_net_action() { return std::make_unique<NetActionScreen>(); }
 
 // The class question's answers offer the other players' answers (AAtlEvtEventManager +0x320 the event asked for it,

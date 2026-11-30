@@ -27,7 +27,7 @@ from the game's code and the mod's, not seen running.
 | Overwrite, rewind and load questions | system messages | msg.cpp, screens/choice.cpp | full | live | The question with its two buttons ("Space for yes, C for no") |
 | New game from clear data | AUIDataInheritanceActor | save_load.cpp, msg.cpp, title.cpp | full | code | Not seen live |
 | Clear-data save after the ending | AUIClearSaveActor | save_load.cpp (a subclass of the save list), msg.cpp | full | code | Not seen live |
-| DLC missing / install notices | AAddContentDialog | msg.cpp (if its text goes through the message manager) | unsure | code | Not seen live; whether its text reaches the message reader is not confirmed |
+| DLC notices (new DLC detected, DLC needed, install in progress) | AAddContentDialog, BMD_AddContent_Message | screens/addcontent.cpp, msg.cpp | full | code | Added 2026-11-30: while the dialog is up and no message window has its text, the pages built from its file are read. No instance exists in play; it can't be made to appear in the dev game (it needs DLC a save has not seen): test it with real DLC |
 
 ## Camp menu
 
@@ -110,7 +110,7 @@ from the game's code and the mod's, not seen running.
 | Event skip prompt | WBP_EventSkipWidget | event_skip.cpp | full | code | |
 | Movies, credits | BP_MoviePlayer_C, AStaffRoll | screens/movie.cpp, credits.cpp | full | code | |
 | Online answers and actions | AUIVoiceAction, AUIVoiceAnswer | screens/net_voice.cpp | full | code | |
-| Online connection status | AUIVoiceConnect, AUIVoiceConnectWatching | none | unsure | code | May show no text |
+| Online fetch indicator | AUIVoiceConnect (UI type 0x28), AUIVoiceConnectWatching | screens/net_voice.cpp (net_connect) | full | code | Added 2026-11-30: "Connecting online" once as it appears. Spawned by the day's scheduler only with Network Functions on; draws no text. Not triggered live: that would send the game's data online from the player's account |
 
 ## Battle
 
