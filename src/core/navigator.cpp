@@ -346,4 +346,12 @@ std::vector<core::WalkItem> GraphNavigator::walk() {
   return out;
 }
 
+bool GraphNavigator::focus_index(std::size_t i, bool announce) {
+  if (!graph_ || !screen_ || !graph_->rerender()) return false;
+  const auto& order = graph_->current()->order();
+  if (i >= order.size()) return false;
+  focus_node(order[i]->id, announce, announce);
+  return true;
+}
+
 }  // namespace p3a::ui

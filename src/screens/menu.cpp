@@ -810,6 +810,24 @@ void frame() {
   battle_details::frame();
 }
 
+std::vector<core::WalkItem> walk() {
+  std::vector<core::WalkItem> out;
+  if (g_active) guarded([&] { out = nav().walk(); });
+  return out;
+}
+
+std::string focused_id() {
+  if (!g_active) return {};
+  auto f = nav().focused_id();
+  return f ? f->to_string() : std::string();
+}
+
+bool focus_index(size_t i, bool announce) {
+  bool ok = false;
+  if (g_active) guarded([&] { ok = nav().focus_index(i, announce); });
+  return ok;
+}
+
 std::string dump() {
   if (!g_active) return "no menu\n";
   return std::format("menu {} focused={}\n{}", g_active->id(), has_focus_now() ? "yes" : "no (message window)", nav().dump());

@@ -54,6 +54,15 @@ std::vector<std::string> text_flags(std::string_view t) {
     }
   }
   if (t.find("???") != std::string_view::npos) add(out, "unknown ???");
+  // A label the game cut to fit its box ("Headphones (..."): three dots right after a word, ending it. A run of more
+  // dots ("......", a pause in dialogue) is the game's own.
+  for (size_t p = t.find("..."); p != std::string_view::npos; p = t.find("...", p + 3)) {
+    size_t e = p + 3;
+    bool run = (p > 0 && t[p - 1] == '.') || (e < t.size() && t[e] == '.');
+    bool after_word = p > 0 && t[p - 1] != ' ';
+    bool ends = e == t.size() || t[e] == ',' || t[e] == ' ' || t[e] == ')';
+    if (!run && after_word && ends) { add(out, "cut short ..."); break; }
+  }
   if (t.find("\xEF\xBF\xBD") != std::string_view::npos) add(out, "bad character");
   if (t.find("/Game/") != std::string_view::npos || t.find("Default__") != std::string_view::npos || t.find(".uasset") != std::string_view::npos)
     add(out, "asset path");

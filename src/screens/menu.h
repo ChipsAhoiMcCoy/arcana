@@ -18,6 +18,7 @@
 #include "ue/ue.h"
 #include "core/graph_builder.h"
 #include "core/graph_types.h"
+#include "core/walk_check.h"
 #include "core/ui_screen.h"
 #include <cstdint>
 #include <functional>
@@ -219,5 +220,10 @@ void frame();                   // every mod tick (screens::tick): pad capture w
 MenuScreen* active();           // the menu that has the keys now, or null
 MenuScreen* under();            // the current menu, also while a message window over it has the keys, or null
 std::string dump();             // the focused screen's graph, one node per line (/menu)
+// The dev walk (devtools.cpp): every item of the current menu as the navigator reads it, flagged (core/walk_check);
+// empty with no menu. Game thread.
+std::vector<core::WalkItem> walk();
+std::string focused_id();       // the focused item's id, "" with no menu or no focus
+bool focus_index(size_t i, bool announce);   // focus the walk's item i (the menu then drives the game's cursor there)
 }  // namespace menu
 }  // namespace p3a::screens

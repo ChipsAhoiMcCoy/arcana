@@ -89,6 +89,8 @@ class GraphNavigator {
   // Every navigable node as the dev walk reads it (core/walk_check): its label and what a move onto it says from the
   // node before it in its stop (the stop's first: as a landing from nothing). Parts are resolved live: game thread.
   std::vector<core::WalkItem> walk();
+  // Focus the walk's item i (its declaration order), read as a move (announce) or quietly. False when there is none.
+  bool focus_index(std::size_t i, bool announce);
 
  private:
   GraphRenderPtr build_render(Screen* screen);

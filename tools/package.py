@@ -56,7 +56,7 @@ def build(version):
     vsdev = os.path.join(ROOT, "tools", "vsdev.cmd")
     # the version goes into the mod (P3A_VERSION): its updater compares it with GitHub's releases
     subprocess.check_call([vsdev, "cmake", "-S", ROOT, "-B", BUILD, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
-                           "-DP3A_REPRODUCIBLE=ON", f"-DP3A_VERSION={version}"])
+                           "-DP3A_REPRODUCIBLE=ON", "-DP3A_DEV_TOOLS=OFF", f"-DP3A_VERSION={version}"])
     subprocess.check_call([vsdev, "cmake", "--build", BUILD, "--target", "arcana", "dsound_proxy", "p3core_tests"])
     subprocess.check_call([os.path.join(BUILD, "p3core_tests.exe")])
 

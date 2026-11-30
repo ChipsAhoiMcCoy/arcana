@@ -27,5 +27,7 @@ double arg_num(const Request& r, const char* key, double def = 0);
 bool has(const Request& r, const char* key);
 // Runs fn on the game thread and returns its text (a timed-out job is answered 503 whatever this returns).
 std::string on_game(std::function<std::string()> fn);
+// Runs another route from inside a handler ("/screen", "/key?k=down&settle=1"), as /batch does.
+std::string call(const std::string& target, int& status);
 using core::contains_ci;   // case-insensitive substring (haystack, needle)
 }  // namespace p3a::dev

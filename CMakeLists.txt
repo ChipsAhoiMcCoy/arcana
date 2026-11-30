@@ -61,6 +61,15 @@ set(P3A_VERSION "" CACHE STRING "Release version built into the mod (empty: a de
 if(P3A_VERSION)
   target_compile_definitions(arcana PRIVATE P3A_VERSION="${P3A_VERSION}")
 endif()
+# The dev server's screen tools (src/devtools.cpp: /open, /walk, /widgets): on in a dev build, off in a release (which
+# sets P3A_VERSION), so they never ship to players. The dev server itself still needs P3A_PORT at launch.
+if(P3A_VERSION)
+  set(P3A_DEV_TOOLS_DEFAULT OFF)
+else()
+  set(P3A_DEV_TOOLS_DEFAULT ON)
+endif()
+option(P3A_DEV_TOOLS "Build the dev server's screen tools (/open, /walk, /widgets)" ${P3A_DEV_TOOLS_DEFAULT})
+target_compile_definitions(arcana PRIVATE P3A_DEV_TOOLS=$<BOOL:${P3A_DEV_TOOLS}>)
 # The headers most of the mod's files include, compiled once (the mod only: src/core stays free of Windows headers).
 target_precompile_headers(arcana PRIVATE <windows.h> <algorithm> <format> <map> <memory> <mutex> <string> <vector> src/core/strings.h)
 # phonon.dll delay-loaded too: without it (or if it fails) the cues fall back to stereo panning.

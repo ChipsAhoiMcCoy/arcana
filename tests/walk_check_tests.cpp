@@ -31,6 +31,9 @@ TEST_CASE("text flags: clean lines pass, leftovers are named") {
   CHECK(has(core::text_flags("None"), "null word None"));
   CHECK(has(core::text_flags("???"), "unknown ???"));
   CHECK(has(core::text_flags("/Game/Xrd777/UI/Foo"), "asset path"));
+  CHECK(has(core::text_flags("Sound Output, Headphones (..., 5 of 5"), "cut short"));
+  CHECK(core::text_flags("......").empty());          // the game's own pause in dialogue
+  CHECK(core::text_flags("Well...... fine").empty());
   // Not identifiers: a capitalised word, a hyphenated term, a lone underscore.
   CHECK(core::text_flags("HP and SP").empty());
   CHECK(core::text_flags("Agi, 3 SP").empty());

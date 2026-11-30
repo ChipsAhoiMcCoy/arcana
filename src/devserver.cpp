@@ -62,7 +62,7 @@ static std::string dispatch(const Request& req, int& status) {
   return out;
 }
 // A route called from inside another (/state, /wait, /batch): "screen", "/world?range=300".
-static std::string call(const std::string& target, int& status) {
+std::string call(const std::string& target, int& status) {
   try { return dispatch(parse_target(target), status); } catch (const std::exception& e) { status = 500; return std::string("exception: ") + e.what() + "\n"; }
 }
 std::string on_game(std::function<std::string()> fn) {

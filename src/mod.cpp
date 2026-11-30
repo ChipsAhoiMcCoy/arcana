@@ -36,6 +36,7 @@
 #include "bmdfile.h"
 #include "audio.h"
 #include "devserver.h"
+#include "devtools.h"
 #include "doors.h"
 #include "screens/screen.h"
 #include "screens/camp.h"
@@ -165,6 +166,7 @@ void init(bool speech_ok) {
   screens::install_routes();
   screens::install_name_entry();
   title_skip::install();
+  devtools::install();
   dev::route("/perf", [](const dev::Request& r, int&) {
     bool reset = dev::has(r, "reset");
     return dev::on_game([reset] { return perf(reset); });
