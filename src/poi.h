@@ -30,7 +30,9 @@ struct Place { ue::FVector at; float dist_m; bool inside = false; };
 Place place_of(const ue::FVector& loc, const Body& b, const ue::FVector& me);
 void place(Poi& p, const ue::FVector& me);   // sets dist and bearing from loc and body
 
-std::vector<Poi> scan(float radius_cm = -1);   // nearest first (game thread); -1 = the range setting
+// events_anywhere: events (story triggers, a Gatekeeper, a full moon's boss, the objective's mark) at any distance
+// (the list's own scan always; the sonar asks for it).
+std::vector<Poi> scan(float radius_cm = -1, bool events_anywhere = false);   // nearest first (game thread); -1 = the range setting
 std::string clock(float bearing_deg);                   // "12 o'clock" etc. (camera-relative)
 std::string describe(const Poi& p);                     // "Iwatodai Station, 6 meters, 2 o'clock"; a state after the name
 

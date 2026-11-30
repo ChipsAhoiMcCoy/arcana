@@ -194,7 +194,8 @@ void rescan() {
   // whose middle is nearer.
   struct Seen { const poi::Poi* p; Body body; float d; };
   std::vector<Seen> seen;
-  const std::vector<poi::Poi> scanned = poi::scan(range_m() * 100.0f + kLookAheadCm);
+  // Events at any distance, past the range (sounded from wherever they are: tick()).
+  const std::vector<poi::Poi> scanned = poi::scan(range_m() * 100.0f + kLookAheadCm, true);
   for (const poi::Poi& p : scanned) {
     if (cue_of(p.kind) < 0) continue;
     Body b = p.body;
@@ -365,7 +366,8 @@ void tick() {
   float nearest = 1e9f;
   for (const Source& s : g_sources) {
     const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
-    if (!any_distance && d > range_m()) continue;   // read ahead of the range: not in it yet
+    // Read ahead of the range: not in it yet. An event sounds however far off (the user's call, 2026-11-29).
+    if (!any_distance && d > range_m() && s.kind != (int)SonarCue::Event) continue;
     items.push_back({(unsigned)s.obj.index, d, s.kind});
     nearest = std::min(nearest, items.back().dist);
   }

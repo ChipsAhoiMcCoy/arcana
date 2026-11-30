@@ -167,7 +167,7 @@ bool breakable(UObject* a) {
   return true;
 }
 
-std::vector<Poi> scan(float radius) {
+std::vector<Poi> scan(float radius, bool events_anywhere) {
   if (radius < 0) radius = settings::get(settings::PoiRange) * 100.0f;
   std::vector<Poi> out;
   world::FVector me;
@@ -212,6 +212,10 @@ std::vector<Poi> scan(float radius) {
   // The list's own scan (not the sonar's or a prompt's nearer one): what the floor's objective is about is listed at
   // any distance on it.
   const bool list_scan = radius >= settings::get(settings::PoiRange) * 100.0f;
+  // Events are heard and listed however far off, past both ranges (the user's call, 2026-11-29: a story trigger 230 m
+  // away with a 50 m range). The unnamed boxes kept for an area with nothing else (the fallback below) keep the range.
+  events_anywhere |= list_scan;
+  bool fallback = false;
   auto add = [&](UObject* a, Kind k, std::string name, bool any_floor = false, bool any_distance = false) {
     world::FVector v{};
     if (!guarded([&] { v = world::actor_location(a); })) return;
@@ -223,7 +227,8 @@ std::vector<Poi> scan(float radius) {
     // stair box up sits 2.3 m over its floor, 1.9 m under the next: "Hallway 3F" was listed on 3F, 2026-11-24).
     float dz = v.z - (me.z - 90.0f);
     bool other_floor = !dungeon && !any_floor && (dz > 280.0f || dz < -120.0f);
-    if (d > radius && !(any_distance && list_scan)) { beyond |= d <= list_radius && !other_floor; return; }
+    const bool unbounded = (any_distance && list_scan) || (k == Kind::Event && events_anywhere && !fallback);
+    if (d > radius && !unbounded) { beyond |= d <= list_radius && !other_floor; return; }
     // A Tartarus floor's Monad section stands in the same level about 74 m above it (z ~7600, area.cpp): no path
     // joins them. From inside it the floor's Head Up and Enter Door were listed and the walk there got stuck
     // (Adamah 231, 2026-11-24); things more than 30 m above or below belong to the other part.
@@ -304,7 +309,10 @@ std::vector<Poi> scan(float radius) {
     // are: after the 5F Gatekeeper the list said "No Exits" with Head Up 68 m off and the teleporter 62 m
     // (2026-11-25). Only for the list's own scan: the sonar's 4 Hz one keeps the range test.
     bool floor_wide = dungeon && list_scan;
-    if (!world::actor_visible_level(a) || is_a(a, "FldNpcActor") || (!lost_one && !way_on && !floor_wide && out_of_range(a))) continue;
+    // An unnamed box may be an event (below), heard at any distance.
+    bool maybe_event = events_anywhere && get<int32_t>(a, "mNameIndex_", -1) < 0 && !get<UObject*>(a, "mKeyPushBluePrint_") &&
+                       get<UObject*>(a, "mOverlapBluePrint_");
+    if (!world::actor_visible_level(a) || is_a(a, "FldNpcActor") || (!lost_one && !way_on && !floor_wide && !maybe_event && out_of_range(a))) continue;
     // A slab across a stairway that sets the field's part: the stairways on from here are listed below (floors::ways).
     if (floors::slab(a)) continue;
     std::string icon = icon_of(a);
@@ -560,7 +568,9 @@ std::vector<Poi> scan(float radius) {
     for (const shadow::Holder& h : holders) if (h.actor == a) { comp = h.comp; break; }
     add(a, Kind::Enemy, shadow_name(a, comp));
   }
+  fallback = true;
   if (out.empty() && !beyond) for (UObject* a : triggers) add(a, Kind::Event, strings::kPoiEvent.c_str());
+  fallback = false;
   // The objective's mark with nothing listed under it: the marker itself, AFldTargetIcon (placed in the hotel of the
   // July full moon, one per floor, and in the key-free walks' fields; the minimap draws its "!" from the marker's
   // place), is listed under Events at any distance, named for the objective, as anything else on another floor only
