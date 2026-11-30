@@ -78,20 +78,17 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 
 ## Screens checked in code only, and why
 
-Most rows of the coverage doc were heard tonight or in the earlier sweeps it cites. These were read from the code
-only, because staging them would harm something or needs a situation the dev game can't make:
+Every row of the coverage doc was heard in the game tonight, staged with the dev tools, or verified in an earlier
+session it cites, except two:
 
-- **Quit game question**: answering it quits the game.
-- **New game from clear data, the clear-data save**: need a finished game's save, and the second writes a save.
-- **Display "keep these settings?" countdown**: needs a resolution change on your display settings.
-- **Controller disconnected**: needs a real controller to drop.
-- **Online answers and actions**: need Network Functions on, which sends the game's data online.
-- **Assist, enemies joining a battle**: Assist did nothing in the dev game's bare battles, and no summoner was
-  staged; both are on the test list below.
-- **Navigator and party lines in battle**: logged, not spoken, by your earlier choice.
-- **Story stills**: covered by the scene description files, read tonight; the events themselves were not replayed.
-- **Cut-ins**: the dev server's `/cutin/test` checks every one; it was not run tonight.
-- **Money panel alone**: staged tonight; it shows only the wallet, read with the question it accompanies.
+- **New game from clear data**: needs a finished game's save to start from; none of the dev saves is one.
+- **Online answers and actions**: need Network Functions on, which sends the game's data online from your account.
+
+Staged tonight, so heard but not in their natural situation: the DLC notices, the online indicator, Assist (the
+game's own Assist state entered directly), the controller-disconnected notice (the game's own call), the clear-data
+save's notices (its own command) and the money panel on its own. The quit question, the display countdown, a real
+summon ("Joining the battle"), all 41 cut-ins, a story still's description and the navigator's logged lines were
+heard in their real situations.
 
 ## How to use the new tools
 
@@ -117,11 +114,10 @@ save, the Velvet Room played its first-visit scene, and the antique shop is clos
 
 Things I changed but couldn't hear in the game:
 
-1. **Assist** (F or RB) in a story battle: the list it opens should say "Assist suggests", and a suggested attack
-   "Assist suggests attacking ...".
+1. **Assist** (F or RB) in a story battle: heard tonight only by entering its state directly, so check the key.
 2. **Sell an item** in a shop: the question should say the item, count and total.
 3. **An All-Out Attack**: "... damage in all" after the per-enemy damage.
-4. **A summon or a second wave**: "Joining the battle: ..." once, with the right names.
+4. **A second wave** (a summon was heard): "Joining the battle: ..." once.
 5. **Quest in the camp, once Missing Persons is open**: Q and E should name the tab.
 6. **Mail**: an older text you haven't opened should say "unread".
 7. **Network Functions on**, then the save or load list: the first row should be "Network save".

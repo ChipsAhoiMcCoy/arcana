@@ -24,11 +24,11 @@ it matters). Plain *live* is tonight's too.
 | Title menu | ATitleActor | screens/title.cpp (title_menu) | full | live | Labels are the mod's own words |
 | Difficulty | ADifficultySelectionActor | screens/title.cpp (difficulty) | full | live (2026-11-28 table) | First sentence on each move, the rest in the detail buffer |
 | Title credits (Z) | ATitleCredit | screens/credits.cpp | full | live (2026-11-30) | "Credits. Tab twice skips them." heard from the title menu |
-| Quit game question | FMessageDialog (a Windows message box) | none needed | full | code | A native Windows box: the screen reader reads it itself. Not seen live |
+| Quit game question | FMessageDialog (a Windows message box) | none needed | full | live (2026-11-30) | A native Windows box: the screen reader reads it itself. Not seen live. Window closed on a dev game: a standard Windows dialog (#32770) titled "Persona 3 Reload", text "Any progress made since your last save will be lost. Are you sure you wish to exit the game?", buttons Yes / No, which screen readers read natively; answered No |
 | Save, Load, Rewind lists | AUISaveLoad, AUISaveDialog, AUILoadDialog, AUIRestore | screens/save_load.cpp | full | live | Fixed 2026-11-30: slots numbered by the game's own SlotNo; slot 0 is "Network save" (only there with Network Functions on: not seen live) |
 | Overwrite, rewind and load questions | system messages | msg.cpp, screens/choice.cpp | full | live | The question with its two buttons ("Space for yes, C for no") |
 | New game from clear data | AUIDataInheritanceActor | save_load.cpp, msg.cpp, title.cpp | full | code | Not seen live |
-| Clear-data save after the ending | AUIClearSaveActor | save_load.cpp (a subclass of the save list), msg.cpp | full | code | Not seen live |
+| Clear-data save after the ending | AUIClearSaveActor | save_load.cpp (a subclass of the save list), msg.cpp | full | live (staged) | Not seen live. CALL_CLEAR_SAVE run from a field: its notices read ("If you load the data you save here, you will start the game over..."; "If you overwrite the original save..."); nothing saved |
 | DLC notices (new DLC detected, DLC needed, install in progress) | AAddContentDialog, BMD_AddContent_Message | screens/addcontent.cpp, msg.cpp | full | live (staged) | Added 2026-11-30: while the dialog is up and no message window has its text, the pages built from its file are read, each new page as it comes. Heard with the dialog spawned and its pages built by the game's own page builder (/dev/spawn, /dev/bmdpage): "The following DLC has been detected:", then "DLC costumes can be obtained...", and "The selected save data cannot be loaded without DLC access...". The DLC names the real dialog fills in were not staged |
 
 ## Camp menu
@@ -68,7 +68,7 @@ it matters). Plain *live* is tonight's too.
 | "Enter a key to bind to ..." capture prompt | system message | msg.cpp | full | live | Read in full; Escape cancels and the row is read again |
 | Key already assigned / apply / keys not set / reset questions | system messages | msg.cpp, choice.cpp | full | live (2026-11-30) | Not triggered live (it would change your key bindings). "There is a conflict with the following key binding: Character Movement (Forward) Overwrite the existing key binding? Space for yes, C for no." heard; answered No, nothing changed |
 | "Save changes?" on leaving | system message | msg.cpp, choice.cpp | full | live (2026-11-30) | Not seen live: the test put every value back first. The game asks "Exit without applying changes?": heard with its buttons; nothing applied |
-| Display change "keep these settings?" countdown | system message | msg.cpp | full | code | |
+| Display change "keep these settings?" countdown | system message | msg.cpp | full | live (2026-11-30) | "Display settings have been adjusted. Do you wish to keep these changes? (Settings will revert in 10 seconds.) Space for yes, C for no." heard after Screen Mode was set to Window; answered No, reverted |
 | Restore defaults | game key on a tab | config.cpp | full | live (2026-11-30) | No message of its own; changed rows now read their new values (one row refreshed a frame). A preset change, then leaving without applying: the rows followed and the change was discarded |
 
 ## Town, shops and the Velvet Room
@@ -82,7 +82,7 @@ it matters). Plain *live* is tonight's too.
 | Fuuka's support menu and party panel | AUIMiscSupportPartyPanel | party.cpp, msg.cpp | full | live (2026-11-29 fix) | Reworked and checked in the 2026-11-29 fix ("Fuuka's support panel read from the panel itself") |
 | Item shop, weapon shop | AFclItemShop, AFclWeaponShop (AFclShopBase) | screens/shop.cpp | full | live | Fixed 2026-11-30: the buy and sell questions name the item, count and total. Selling not tried live |
 | Antique shop (fusion, trades) | AFclAntiqueShop | screens/shop.cpp | full | live (2026-11-28 table) | Closed at night on the dev save |
-| Simple shops, TV mail order, money panel | AFclSimpleShop, FLD_MAIL_ORDER_*, AUIMiscMoney | shop.cpp, choice.cpp, stats.cpp | full | code | The money panel is read with the purchase question it accompanies (price and wallet first); shown alone (CALL_MONEY_PANEL, staged) it holds only the wallet, which the status key reads |
+| Simple shops, TV mail order, money panel | AFclSimpleShop, FLD_MAIL_ORDER_*, AUIMiscMoney | shop.cpp, choice.cpp, stats.cpp | full | live (staged) | The money panel is read with the purchase question it accompanies (price and wallet first); shown alone (CALL_MONEY_PANEL, staged) it holds only the wallet, which the status key reads |
 | Generic SELECT lists (fortune, garden, Igor's talk, game over) | AUIGenericSelect | screens/generic_select.cpp | full | live (2026-11-28 table) | |
 | Velvet Room: top, fusion methods, results, inheritance | AUIVelvetRoom, UICombine | screens/velvet.cpp | full | live (top menu) | |
 | Compendium, registration | UICompleteBook(Regist) | screens/velvet.cpp | full | live | Fixed 2026-11-30: the Tab filter (UICompleteBook +0x128) says "Registered only" / "All Personas" |
@@ -103,10 +103,10 @@ it matters). Plain *live* is tonight's too.
 | Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | live (2026-11-24 fix) | The rank-up cards were fixed and checked on 2026-11-24 (MAX card, reversal and recovery cards) |
 | Day and time change | AUIDayChange, AUITimeChange | calendar.cpp | full | live (2026-11-30) | "Wednesday Morning, April 22nd", "Waning crescent moon" heard |
 | Pictures | AUIMiscPictureDraw | picture.cpp | full | live (2026-11-30) | Picture 0's description heard (/open?screen=picture) |
-| Story still images | AAtlEvtOnePicture (EVT_SHOW_TEXTURE) | ad.cpp (scene descriptions) | full | code | Five base-game events show one; each event's scene description already describes its still |
-| Cut-ins | CutInDraw | cutin.cpp | full | code | The dev server's /cutin/test plays every cut-in through CUTIN_START and checks each is read (run it in a field) |
+| Story still images | AAtlEvtOnePicture (EVT_SHOW_TEXTURE) | ad.cpp (scene descriptions) | full | live (2026-11-30) | Five base-game events show one; each event's scene description already describes its still. Event Cmmu 004_020 replayed: its still's description ("Akihiko remembers a moment in the dorm lounge...") played on cue at 4.0 s |
+| Cut-ins | CutInDraw | cutin.cpp | full | live (2026-11-30) | The dev server's /cutin/test plays every cut-in through CUTIN_START and checks each is read (run it in a field). /cutin/test: all 41 cut-ins read |
 | Achievements | trophy manager | achievements.cpp | full | live (2026-11-25 sweep) | Heard in the 2026-11-25 overnight sweep; not triggered tonight (they unlock on the real Steam account) |
-| Controller disconnected | UUmgDialog (WBP_UmgDialog4) | screens/umg_dialog.cpp | full | code | |
+| Controller disconnected | UUmgDialog (WBP_UmgDialog4) | screens/umg_dialog.cpp | full | live (staged) | "A device was disconnected. Please check the status of the connection. Pressing any button will return you to the game." heard (/dev/disconnect calls the game's own path); a key closed it |
 | Field interaction prompt | AUIMiscCheckDraw | field_hud.cpp | full | live | Fixed 2026-11-30: no longer said between two camp menus |
 | Objectives panel | AUIActionSuggestionDraw | field_hud.cpp | full | live (2026-11-30) | "New objective: Defeat the large Shadow" heard on the August save |
 | Event skip prompt | WBP_EventSkipWidget | event_skip.cpp | full | live (2026-11-26 fix) | Story scenes and their skip checked with the 2026-11-26 change |
@@ -122,13 +122,13 @@ it matters). Plain *live* is tonight's too.
 | Skills, items, targets, Theurgy, Shift | BP_BtlSkillList_C and the other lists | screens/battle_menus.cpp | full | live (2026-11-30) | The skill list heard in battle ("Skills", "Sati, Agilao, 6 SP, 1 of 7, ..."); the rest per the 2026-11-28 table |
 | Tactics | BP_BtlStrategyInstruct_C | battle_menus.cpp | full | live | Fixed 2026-11-30: "Escape, already requested" |
 | Survey, Analyze | BP_BtlTacticsCheck_C, BP_BtlGuiAnalyze_C | battle_menus.cpp | full | live (2026-11-28 table) | |
-| Assist (F / RB) | BP_BtlGuiNavigation_C (state 13) | battle.cpp, battle_menus.cpp | full | code | Fixed 2026-11-30: "Skills, Assist suggests" on the list it opens, "Assist suggests attacking ...". Assist did nothing in the dev game's bare battles (April, June, August saves): not heard live |
+| Assist (F / RB) | BP_BtlGuiNavigation_C (state 13) | battle.cpp, battle_menus.cpp | full | live (staged) | Fixed 2026-11-30: "Skills, Assist suggests" on the list it opens, "Assist suggests attacking ...". Assist did nothing in the dev game's bare battles (April, June, August saves): not heard live. The game's own Assist state (13) entered through BtlGuiStateManager.SetState: "Assist suggests attacking Liberating Idol"; the skill-list path (13 then 2, as the Blueprint does): "Skills, Assist suggests", then the skill |
 | All-Out Attack and Guard prompts | BtlGuiStateManager states 5 and 11 | battle.cpp | full | live (2026-11-28 table) | |
 | Hits, damage, ailments, knock-outs | BP_BtlGuiDamage2_C, HP watch | battle.cpp | full | live | |
 | Total damage panel | BP_BtlGuiDamage2_C type 10 (CreateAllAddDamage) | battle.cpp | full | live | Fixed 2026-11-30: "1234 damage in all" (triggered directly; see the test list for an All-Out Attack) |
-| Enemies joining mid-battle | the core's EnemyList | battle.cpp | full | code | Fixed 2026-11-30: "Joining the battle: ..." (no summon staged live) |
+| Enemies joining mid-battle | the core's EnemyList | battle.cpp | full | live (2026-11-30) | Fixed 2026-11-30: "Joining the battle: ..." (no summon staged live). Encounter 808 (Servant Tower, Enslaved Cupids): "Servant Tower: Summon", then "Joining the battle: Enslaved Cupid" |
 | Situation banners, countdown, advantage | BP_BtlGuiJyokyoHelp_C, BP_BtlCountdown_C, BP_BtlGuiEncountAlert | battle.cpp | full | live (2026-11-30) | The enemy's action banner ("Liberating Idol: Evil Touch") heard |
-| Navigator and party lines | MsgAssist windows | msg.cpp | full | code | Logged, not spoken, by the player's choice |
+| Navigator and party lines | MsgAssist windows | msg.cpp | full | live (2026-11-30) | Logged, not spoken, by the player's choice. Fuuka's "Three targets! They're weak, but don't be careless!" went to the log (/msg/history), not to speech, as chosen |
 | Shuffle Time | BtlShuffleMainBase | screens/shuffle.cpp | full | live (2026-11-28 table) | |
 | Victory: EXP, money, items, level ups | BtlResultUIBase | screens/battle_result.cpp | full | live (2026-11-25 sweep) | An ally's level up draws only its icon, "LEVEL UP" and the level (LvupAlly* sprites), as the mod says it. Result states 5 and 6 never occurred in 99 logged result transitions (4 and 3 go straight to 7). Heard in earlier sweeps (escapes, level ups, the per-page reading committed earlier on 2026-11-30) |
 | Persona status in battle | APersonaStatus | persona_status.cpp (battle_persona) | full | live (2026-11-28 table) | |

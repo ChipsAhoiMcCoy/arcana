@@ -579,6 +579,17 @@ void install() {
       return std::format("{} dialog {} page {}: {}\n", name, dialog, page, !ok ? "faulted" : made ? "built" : "not built");
     });
   }, "?name=BMD_xxx&dialog=N[&page=0] build a page of a loaded message file as the game's UI does (dev)");
+  // The controller-disconnected notice, as a pad dropping shows it: FUN_141241ea0(_, false) takes system text 9003
+  // and opens the UMG dialog with it (FUN_1415670d0). Any key closes it, as in the game. This build's address.
+  dev::route("/dev/disconnect", [](const Request& r, int& status) {
+    std::string out;
+    if (refuse(r, status, out)) return out;
+    return dev::on_game([&status] {
+      if (!ue::known_build()) { status = 409; return std::string("another build of the game\n"); }
+      bool ok = guarded([] { screens::fn<void (*)(void*, char)>(0x1241ea0)(nullptr, 0); });
+      return std::string(ok ? "shown\n" : "faulted\n");
+    });
+  }, "show the controller-disconnected notice as the game does (dev)");
   dev::route("/dev/destroy", [](const Request& r, int& status) {
     std::string out;
     if (refuse(r, status, out)) return out;
