@@ -150,6 +150,7 @@ inline constexpr Hint kFastTravelKeys{"Up and down arrows choose, Space goes, Ta
 inline constexpr Hint kEntranceKeys{"Up and down arrows choose, Space goes, F town info, Escape back to the map.", "Up and down choose, A goes, X town info, B back to the map."};
 inline constexpr Tr kMail{"Mail"};
 inline constexpr Tr kMailNew{"new"};
+inline constexpr Tr kMailPictureTitle{"picture"};   // a text whose title is only an emoji: "☆Maiko☆: picture"
 inline constexpr Tr kNewMail{"New mail"};          // a mail arrived (the field's mail icon lit)
 inline constexpr Tr kUnreadMailOne{"unread mail"};  // the status key: "1 unread mail", "2 unread mails"
 inline constexpr Tr kUnreadMails{"unread mails"};

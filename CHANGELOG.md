@@ -16,6 +16,7 @@
 
 ### Fixed
 
+- A text message whose title is only a picture (some of Maiko's) read as just "Mail 3" in the list and said nothing but her name when opened. The list now says "☆Maiko☆: picture", and opening it reads the message.
 - A stat change in battle ("Attack reverted!", "Defense up!", "Accuracy/Evasion reverted!") now says whose it is: "Fleetfooted Cavalry: Attack reverted!".
 - After a fusion, when Igor offers to change a skill, "Check skills" reads the Persona's page: its name, the change and what the new skill does ("Patra would become Growth 2: Earn 50% EXP..."), then its stats, skills (the changing one says so on its own line: "Patra would become Growth 2"), the skills it learns later and its affinities. Space goes back to his question. The page said nothing before.
 - A Persona's "Learns later" list no longer has blank rows (", at level 23"). The game's level-up table also holds a few items there, which were read as skills with no name; only skills are listed now.

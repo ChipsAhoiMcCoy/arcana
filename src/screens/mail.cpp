@@ -42,9 +42,11 @@ class MailScreen : public MenuScreen {
       if (title) { buf = *(void**)((uint8_t*)title + 0x18); data = *(void**)((uint8_t*)title + 0x20); }
     });
     if (title) m.title = msg::page_string(title);
-    int td = -1;
+    // The title's dialog from its own page: a title that is only a picture (a text message's emoji, two of Maiko's,
+    // 2026-11-30) renders to no text, so it is not among the pages with text, and its body was lost with it.
+    int td = title ? msg::page_info(title).dialog : -1;
     auto pages = buf ? msg::pages_of(buf) : std::vector<msg::Created>{};
-    for (auto& c : pages) if (c.data == data) td = c.dialog;
+    if (td < 0) for (auto& c : pages) if (c.data == data) td = c.dialog;
     // A sender's file is its name (dialog 0), then a title and its body for each mail: the body is the dialog after
     // the title. It is laid out once, with the list, not again when the mail opens (waiting for a newer layout read
     // no mail at all, 2026-11-11).
@@ -71,8 +73,10 @@ class MailScreen : public MenuScreen {
     }
     return m;
   }
+  // A title that is only a picture (an emoji, which renders to no text) is said as one; the text is for opening it.
   static std::string line(const Mail& m) {
-    std::string s = m.sender.empty() ? m.title : m.sender + ": " + m.title;
+    std::string t = m.title.empty() ? std::string(strings::kMailPictureTitle) : m.title;
+    std::string s = m.sender.empty() ? t : m.sender + ": " + t;
     return m.fresh ? s + ", " + strings::kMailNew : s;
   }
   Mirror& list_ = mirror("mail", [this] {
@@ -180,8 +184,8 @@ class MailScreen : public MenuScreen {
       // Not laid out yet: wait for it while the list flips to the mail (bIsFlipToMainAnim, cleared by the flip's
       // end; bIsFinishMailAnim is never set while a mail is open). Once it is open, read what there is.
       if (m.body.empty() && flag(d, "bIsFlipToMainAnim")) return;
-      std::string s = m.sender.empty() ? m.title : m.sender + ". " + m.title;
-      if (!m.body.empty()) s += ". " + m.body;
+      std::string s;
+      for (auto* part : {&m.sender, &m.title, &m.body}) if (!part->empty()) s += (s.empty() ? "" : ". ") + *part;
       // Opened from the list, whose row just said the sender and title: the body alone. Opened straight (the
       // morning's text) or with no body: the whole mail. The review key reads it whole either way.
       say(listed_ && !m.body.empty() ? m.body : s, true); said_ = s; reading_ = true;
@@ -201,7 +205,7 @@ class MailScreen : public MenuScreen {
       b.add_item(slot("mail", i), game_item(list_, i, [this, i] {
         UObject* dd = draw_.get();
         Mail m = dd ? mail(dd, i) : Mail{};
-        return m.title.empty() ? std::format("{} {}", strings::kMail, i + 1) : line(m);
+        return m.title.empty() && m.body.empty() ? std::format("{} {}", strings::kMail, i + 1) : line(m);
       }));
     if (int c = list_.cursor(); c >= 0) b.set_start(slot("mail", c));
   }
