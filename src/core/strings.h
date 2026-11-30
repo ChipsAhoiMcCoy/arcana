@@ -342,6 +342,7 @@ inline constexpr Tr kHowManyWords{"How many?"};
 inline constexpr Tr kTacticsTitle{"Tactics. Give an order?"};
 inline constexpr Tr kTacticsOrder{"Order"};
 inline constexpr Tr kTacticsEscape{"Escape"};
+inline constexpr Tr kEscapeRequested{"already requested"};   // Tactics' Escape once an escape is requested (the game's mark)
 inline constexpr Tr kTacticsWho{"Whose orders?"};
 inline constexpr Tr kTacticsAll{"Everyone"};
 inline constexpr Tr kTacticsWhich{"Which order?"};

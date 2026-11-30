@@ -445,7 +445,19 @@ class BattleTactics : public BattleList {
       else off("tactics0.order", strings::kTacticsOrder);
       if (get_bool(s, "permissionEscape") || !order) {
         int e = order ? 1 : 0;
-        b.add_item(slot("tactics0", e), game_item(m0_, e, [] { return std::string(strings::kTacticsEscape); }));
+        // The game marks the row once an escape is already requested (BP_BtlStrategyInstruct: AlreadyEscape shown from
+        // BtlDataBase.CallCheckAlreadyRequestEscape(BtlGui.BtlCore)).
+        bool asked = false;
+        UObject* db = get<UObject*>(s, "BtlDataBase");
+        UObject* core = battle_core();
+        if (UFunction* f = db && core ? find_function(class_of(db), "CallCheckAlreadyRequestEscape") : nullptr) {
+          Params p(f);
+          p.set<UObject*>("BtlCore", core);
+          asked = call(db, p) && p.ret<bool>();
+        }
+        b.add_item(slot("tactics0", e), game_item(m0_, e, [asked] {
+          return asked ? std::string(strings::kTacticsEscape) + ", " + strings::kEscapeRequested.c_str() : std::string(strings::kTacticsEscape);
+        }));
       } else {
         off("tactics0.escape", strings::kTacticsEscape);
       }
