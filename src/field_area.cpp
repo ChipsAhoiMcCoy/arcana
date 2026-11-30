@@ -121,6 +121,18 @@ static std::string banner_level(int major) {
   return major == 305 ? core::meters((float)g_banner_floor) : std::format("{} {}", strings::kFloor, g_banner_floor);
 }
 
+std::string area_name_of(int major, int minor) {
+  std::string row = std::format("KIN_{:03}{:03}00", major - 100, minor);
+  for (const char* table : {"DT_FldDailyHitName", "DT_FldDungeonHitName"}) {
+    UObject* t = gametext::table(table);
+    if (uint8_t* r = t ? datatable_find(t, row) : nullptr) {
+      std::string s = core::clean_text(to_utf8(*(FString*)(r + offset_of(datatable_struct(t), "Name"))));
+      if (!s.empty()) return s;
+    }
+  }
+  return {};
+}
+
 static std::string area_name_now() {
   banner_tick();
   int major = 0, minor = 0;

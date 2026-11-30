@@ -23,12 +23,145 @@
 #include "speech.h"
 #include "world.h"
 #include "core/text_clean.h"
+#include "devserver.h"
 #include "ue/scan.h"
+#include <algorithm>
+#include <map>
 #include <vector>
 #include <format>
 
 namespace p3a::screens {
 using namespace ue;
+
+// Who is where in a town field now, as the town map's pins and town info show it. The game builds a destination's list
+// with exe+0x11d8fc0(out, destination), from the field characters' own tables, the date and the time of day. `out`
+// is five arrays, freed the way the game's caller (exe+0x14431c0) frees them: +0x00 the Social Links (0x20 each:
+// arcana, rank, reversed, the name FString at +0x10; a maxed link has rank 10), +0x10 / +0x20 / +0x30 other
+// characters by kind (0x18 each: the kind 1-3, the name FString at +0x8; kind 1 is a Linked Episode, the MaleQuest
+// icon), +0x40 the requests (0x28 each: +0 0 a person with the Quest icon, 1 TargetOnly, 2 QuestHit; +0x8 an
+// FString, +0x18 the character's name FString; FUN_1411dd8c0). The map's opening (FUN_141452a90) gives each pin its
+// icons from the same call: a card where there is a link, "!" where there is a request, "!!" where there is a Linked
+// Episode.
+// That call answers for a whole destination: it walks the field's two layout maps (the Social Link NPCs, the
+// subsystem exe+0x115eb00's +0xA0; everyone else, its +0xA8: TMaps of KIN_<major>_<minor>_<time>_<event> -> the
+// area's people, 0x30 an element, the value at +8: major, minor, time, event) for every row of the destination's
+// field (exe+0x11d8a90: destination i is field 101 + i) at the time of day or time 0, through exe+0x11dcc20 and
+// exe+0x11dd620. A destination holds several areas (Iwatodai Station and the Strip Mall; the school's entrance,
+// building, classroom and roof), so the mod asks the same two functions one area at a time, as they answer when given
+// a field's minor (major | minor << 32: the one row KIN_major_minor_time_event and its time-0 row, exe+0x115a140),
+// and names the area beside each person: "Iwatodai Station Strip Mall" alone sent players to the Strip Mall, the
+// entrance list's first row, for an Akihiko waiting at the station (2026-11-29).
+namespace {
+enum class Who { Request, Link, Episode, Other };
+struct Person { Who kind; std::string text; int minor; };
+
+// The areas of `major` a layout map holds rows for.
+void minors_of(const uint8_t* map, int major, std::vector<int>& out) {
+  auto* data = *(uint8_t* const*)map;
+  int bits = *(const int32_t*)(map + 0x28);
+  const uint32_t* flags = *(const uint32_t* const*)(map + 0x20);
+  if (!flags) flags = (const uint32_t*)(map + 0x10);
+  for (int i = 0; data && i < bits && i < 100000; ++i) {
+    if (!(flags[i >> 5] & (1u << (i & 31)))) continue;
+    auto* v = (const int32_t*)(data + i * 0x30 + 8);
+    if (v[0] == major && std::find(out.begin(), out.end(), v[1]) == out.end()) out.push_back(v[1]);
+  }
+}
+
+// Everyone the game places in field `major` now, area by area.
+std::vector<Person> people_of(int major) {
+  uintptr_t b = scan::exe_base();
+  std::vector<Person> ps;
+  auto add = [&ps](Who k, std::string text, int minor) {
+    for (auto& p : ps) if (p.kind == k && p.text == text && p.minor == minor) return;
+    ps.push_back({k, std::move(text), minor});
+  };
+  if (!ue::known_build()) return ps;   // this build's addresses
+  bool ok = guarded([&] {
+    auto* sub = (uint8_t*)((void* (*)())(b + 0x115eb00))();
+    auto* cmm = sub ? *(uint8_t**)(sub + 0xA0) : nullptr;
+    auto* npc = sub ? *(uint8_t**)(sub + 0xA8) : nullptr;
+    void* cal = ((void* (*)(int))(b + 0x10511c0))(1);
+    if (!cmm || !npc || !cal) return;
+    // The time of day and the key-free event as exe+0x11d8fc0 reads them.
+    uint8_t tod = ((uint8_t (*)(void*))(b + 0x104f720))(cal);
+    int time = ((int (*)(uint8_t))(b + 0x11d9620))(tod);
+    int event = 0;
+    auto* fm = (uint8_t*)((void* (*)())(b + 0x11af780))();
+    if (fm && ((bool (*)(void*))(b + 0x11afa50))(fm)) event = *(int32_t*)(fm + 0xB0);
+    std::vector<int> minors;
+    minors_of(cmm, major, minors);
+    minors_of(npc, major, minors);
+    std::sort(minors.begin(), minors.end());
+    std::vector<social::Link> mine = social::read();
+    for (int minor : minors) {
+      alignas(16) uint8_t out[0x100] = {};
+      uint64_t field = (uint32_t)major | ((uint64_t)(uint32_t)minor << 32);
+      ((void (*)(uint64_t, int, int, void*, void*))(b + 0x11dcc20))(field, time, event, cmm, out);
+      ((void (*)(uint64_t, int, int, void*, void*))(b + 0x11dd620))(field, time, event, npc, out);
+      auto* l = (TArray<uint8_t>*)out;
+      for (int i = 0; l->data && i < l->num && i < 32; ++i) {
+        uint8_t* e = l->data + i * 0x20;
+        int arcana = *(int32_t*)e, rank = *(int32_t*)(e + 4);
+        std::string n = core::clean_text(to_utf8(*(FString*)(e + 0x10)));
+        log::writef("town_map: {} {} link {} rank {} reversed {} '{}'", major, minor, arcana, rank, e[8], n);
+        std::string s = std::format("{} ({})", n.empty() ? social::person(arcana) : n,
+                                    rank > 0 ? social::arcana_name(arcana) : strings::kUnknownArcana.c_str());
+        if (rank > 0) s += std::format(", {} {}", strings::kRank, rank);
+        if (e[8]) s += std::string(", ") + strings::kReversed;
+        else for (auto& m : mine) if (m.arcana == arcana && m.rank == rank && social::ready(m)) s += std::string(", ") + strings::kReadyToRankUp;
+        add(Who::Link, s, minor);
+      }
+      for (int k = 1; k <= 3; ++k) {
+        auto* a = (TArray<uint8_t>*)(out + k * 0x10);
+        for (int i = 0; a->data && i < a->num && i < 32; ++i) {
+          std::string n = core::clean_text(to_utf8(*(FString*)(a->data + i * 0x18 + 8)));
+          log::writef("town_map: {} {} other kind {} '{}'", major, minor, k, n);
+          if (!n.empty()) add(k == 1 ? Who::Episode : Who::Other, n, minor);
+        }
+      }
+      auto* q = (TArray<uint8_t>*)(out + 0x40);
+      for (int i = 0; q->data && i < q->num && i < 32; ++i) {
+        uint8_t* e = q->data + i * 0x28;
+        std::string a = to_utf8(*(FString*)(e + 8)), n = core::clean_text(to_utf8(*(FString*)(e + 0x18)));
+        log::writef("town_map: {} {} request kind {} '{}' '{}'", major, minor, e[0], a, n);
+        add(Who::Request, n, minor);   // a request with no one named still counts: the pin's "!"
+      }
+      ((void (*)(void*))(b + 0xa789b0))(out + 0x40);
+      for (int k = 3; k >= 1; --k) ((void (*)(void*))(b + 0x9fbee0))(out + k * 0x10);
+      ((void (*)(void*))(b + 0x8d8330))(out);
+    }
+  });
+  if (!ok) { log::write("town_map: reading who is there faulted"); return {}; }
+  return ps;
+}
+
+// The line for a list of people: by kind as the pins group them and, when `major` is given, by area within a kind
+// ("Linked Episode, at Iwatodai Station: Akihiko Sanada"). A Social Link's line holds commas, so names part by
+// semicolons.
+std::string who_text(const std::vector<Person>& ps, int major) {
+  std::string s;
+  auto group = [&](Who k, const char* head) {
+    std::vector<std::pair<std::string, std::string>> areas;   // area, its names
+    for (auto& p : ps) {
+      if (p.kind != k) continue;
+      std::string area = major ? poi::area_name_of(major, p.minor) : std::string();
+      auto at = std::find_if(areas.begin(), areas.end(), [&](auto& a) { return a.first == area; });
+      if (at == areas.end()) { areas.push_back({area, {}}); at = areas.end() - 1; }
+      if (!p.text.empty()) at->second += (at->second.empty() ? "" : "; ") + p.text;
+    }
+    for (auto& [area, names] : areas) {
+      std::string h = area.empty() ? std::string(head) : strings::fmt(strings::kTownHeadAt, head, area);
+      s += (s.empty() ? "" : ". ") + h + (names.empty() ? "" : ": " + names);
+    }
+  };
+  group(Who::Request, strings::kTownRequest);
+  group(Who::Link, strings::kTownLinks);
+  group(Who::Episode, strings::kIconEpisode);
+  group(Who::Other, strings::kTownOthers);
+  return s;
+}
+}  // namespace
 
 class TownMapScreen : public MenuScreen {
   Finder map_{"UITownMapActor"};
@@ -70,68 +203,8 @@ class TownMapScreen : public MenuScreen {
     log::writef("town_map: order{}", log_line);
     for (int i : order_) who_[i] = people(i);
   }
-  // Who is at a destination now: the list the game builds for town info's card icons, exe+0x11d8fc0(out, destination),
-  // from the field characters' own tables, the date and the time of day. `out` is five arrays, freed the way the
-  // game's caller (exe+0x14431c0) frees them: +0x00 the Social Links (0x20 each: arcana, rank, reversed, the name
-  // FString at +0x10; a maxed link has rank 10), +0x10 / +0x20 / +0x30 other characters by kind (0x18 each: the kind
-  // 1-3, the name FString at +0x8; kind 1 is a Linked Episode, the MaleQuest icon), +0x40 the requests (0x28 each:
-  // +0 0 a person with the Quest icon, 1 TargetOnly, 2 QuestHit; +0x8 an FString, +0x18 the character's name FString;
-  // FUN_1411dd8c0). The map's opening (FUN_141452a90) gives each pin its icons from the same call: a card where
-  // there is a link, "!" where there is a request, "!!" where there is a Linked Episode.
   std::string who_[kCount];
-  static std::string people(int dest) {
-    alignas(16) uint8_t out[0x100] = {};
-    uintptr_t b = scan::exe_base();
-    std::string links, others, episodes, requests;
-    bool request = false;
-    bool ok = guarded([&] {
-      ((void* (*)(void*, int))(b + 0x11d8fc0))(out, dest);
-      std::vector<social::Link> mine = social::read();
-      auto* l = (TArray<uint8_t>*)out;
-      for (int i = 0; l->data && i < l->num && i < 32; ++i) {
-        uint8_t* e = l->data + i * 0x20;
-        int arcana = *(int32_t*)e, rank = *(int32_t*)(e + 4);
-        std::string n = core::clean_text(to_utf8(*(FString*)(e + 0x10)));
-        log::writef("town_map: {} link {} rank {} reversed {} '{}'", dest, arcana, rank, e[8], n);
-        std::string s = std::format("{} ({})", n.empty() ? social::person(arcana) : n,
-                                    rank > 0 ? social::arcana_name(arcana) : strings::kUnknownArcana.c_str());
-        if (rank > 0) s += std::format(", {} {}", strings::kRank, rank);
-        if (e[8]) s += std::string(", ") + strings::kReversed;
-        else for (auto& m : mine) if (m.arcana == arcana && m.rank == rank && social::ready(m)) s += std::string(", ") + strings::kReadyToRankUp;
-        links += (links.empty() ? "" : "; ") + s;
-      }
-      for (int k = 1; k <= 3; ++k) {
-        auto* a = (TArray<uint8_t>*)(out + k * 0x10);
-        for (int i = 0; a->data && i < a->num && i < 32; ++i) {
-          std::string n = core::clean_text(to_utf8(*(FString*)(a->data + i * 0x18 + 8)));
-          log::writef("town_map: {} other kind {} '{}'", dest, k, n);
-          std::string& to = k == 1 ? episodes : others;
-          if (!n.empty() && to.find(n) == std::string::npos) to += (to.empty() ? "" : ", ") + n;
-        }
-      }
-      auto* q = (TArray<uint8_t>*)(out + 0x40);
-      for (int i = 0; q->data && i < q->num && i < 32; ++i) {
-        uint8_t* e = q->data + i * 0x28;
-        std::string a = to_utf8(*(FString*)(e + 8)), n = core::clean_text(to_utf8(*(FString*)(e + 0x18)));
-        log::writef("town_map: {} request kind {} '{}' '{}'", dest, e[0], a, n);
-        request = true;
-        if (!n.empty() && requests.find(n) == std::string::npos) requests += (requests.empty() ? "" : ", ") + n;
-      }
-      ((void (*)(void*))(b + 0xa789b0))(out + 0x40);
-      for (int k = 3; k >= 1; --k) ((void (*)(void*))(b + 0x9fbee0))(out + k * 0x10);
-      ((void (*)(void*))(b + 0x8d8330))(out);
-    });
-    if (!ok) { log::write("town_map: reading who is there faulted"); return {}; }
-    std::string s;
-    auto add = [&s](const char* head, const std::string& names) {
-      s += (s.empty() ? "" : ". ") + std::string(head) + (names.empty() ? "" : ": " + names);
-    };
-    if (request) add(strings::kTownRequest, requests);
-    if (!links.empty()) add(strings::kTownLinks, links);
-    if (!episodes.empty()) add(strings::kIconEpisode, episodes);
-    if (!others.empty()) add(strings::kTownOthers, others);
-    return s;
-  }
+  static std::string people(int dest) { return who_text(people_of(101 + dest), 101 + dest); }
   // F (town info): the destination's shops and places, as the game draws them (FUN_141447000). The rows are the
   // destination's FTownMapInfoTable rows (LocationNo) of the UDatTownMapInfo subsystem's m_aTownMapInfoList (the
   // actor copies them per destination to +0x568, exe+0x14433b0), drawn by CategoryNo 0 to 8, in table order within
@@ -214,6 +287,34 @@ class TownMapScreen : public MenuScreen {
  public:
   TownMapScreen() {
     map_list_.set = [this](int i) { return move_to(i); };
+    // Who the game puts at each destination now, as the map would say it (the map need not be open).
+    static bool routed = false;
+    if (!routed) {
+      routed = true;
+      dev::route("/townmap/people", [](const dev::Request&, int&) {
+        return dev::on_game([] {
+          std::string s;
+          for (int i = 0; i < kCount; ++i) {
+            // The game's own count for the whole destination beside the mod's, area by area: they must agree.
+            int game[5] = {}, mod[5] = {};
+            alignas(16) uint8_t out[0x100] = {};
+            uintptr_t b = scan::exe_base();
+            guarded([&] {
+              ((void* (*)(void*, int))(b + 0x11d8fc0))(out, i);
+              for (int k = 0; k < 5; ++k) game[k] = ((TArray<uint8_t>*)(out + k * 0x10))->num;
+              ((void (*)(void*))(b + 0xa789b0))(out + 0x40);
+              for (int k = 3; k >= 1; --k) ((void (*)(void*))(b + 0x9fbee0))(out + k * 0x10);
+              ((void (*)(void*))(b + 0x8d8330))(out);
+            });
+            for (auto& p : people_of(101 + i))
+              ++mod[p.kind == Who::Link ? 0 : p.kind == Who::Episode ? 1 : p.kind == Who::Request ? 4 : 2];
+            s += std::format("{}: {} [game {}/{}/{}/{}/{}, mod {}/{}/{}/{}/{}]\n", place(i), people(i), game[0], game[1],
+                             game[2], game[3], game[4], mod[0], mod[1], mod[2], mod[3], mod[4]);
+          }
+          return s;
+        });
+      }, "who is at each town map destination now, by area");
+    }
     // FUN_141454640 case 4: the fade over the map (FUN_14108e800), what its confirm waits for; town info has none.
     map_list_.ready = [this] { int s = step(); return s == 6 || (s == 4 && ((int (*)())(scan::exe_base() + 0x108e800))() != 0); };
   }
@@ -297,6 +398,29 @@ class LocationListScreen : public MenuScreen {
   // back to the list at 10) and a destination's entrance list are one trip; it ends when the M screen and the town map
   // are both gone. Every list in it carries the same title, so only the first says it.
   bool titled_ = false, quiet_ = false;
+  // Who stands in each row's area, read once per list (people_of calls into the game): an FShortcutItem's +0x1C is
+  // its field and +0x20 its area (Iwatodai Station 105/101, the Strip Mall 105/102; measured 2026-11-29). Only a row
+  // whose area no other row shares: the dorm's hallways are floors of one area with the lounge, and its people are
+  // not on every floor.
+  std::string here_key_;
+  std::vector<std::string> here_;
+  void read_here(uint8_t* l, TArray<uint8_t>* a) {
+    std::string key = std::format("{}.{}", (uintptr_t)l, a->num);
+    if (key == here_key_) return;
+    here_key_ = key;
+    here_.assign(a->num, std::string());
+    std::vector<std::pair<int, int>> ids(a->num);
+    guarded([&] { for (int i = 0; i < a->num; ++i) ids[i] = {*(int32_t*)(a->data + i * 0xF0 + 0x1C), *(int32_t*)(a->data + i * 0xF0 + 0x20)}; });
+    std::map<int, std::vector<Person>> by_field;
+    for (int i = 0; i < a->num; ++i) {
+      auto [major, minor] = ids[i];
+      if (major < 101 || major > 106 || std::count(ids.begin(), ids.end(), ids[i]) > 1) continue;
+      if (!by_field.count(major)) by_field[major] = people_of(major);
+      std::vector<Person> mine;
+      for (auto& p : by_field[major]) if (p.minor == minor) mine.push_back(p);
+      here_[i] = who_text(mine, 0);
+    }
+  }
   bool trip_open() {
     if (town_map_up(town_.get())) return true;
     int s = access_.get() ? *(int32_t*)((uint8_t*)access_.get() + 0x294) : -1;
@@ -326,12 +450,14 @@ class LocationListScreen : public MenuScreen {
   void on_enter() override {
     quiet_ = titled_;
     titled_ = true;
+    here_key_.clear();
     screens::set_keys([this] { return std::string(town_map_up(town_.get()) ? strings::kEntranceKeys() : strings::kFastTravelKeys()); });
   }
   void build(ui::GraphBuilder& b) override {
     uint8_t* l = list();
     auto* a = l ? (TArray<uint8_t>*)(l + 0xD0) : nullptr;
     if (!a) return;
+    read_here(l, a);
     std::string key = std::format("places.{}", a->num);
     list_.key = key;
     b.begin_stop(key);
@@ -339,7 +465,9 @@ class LocationListScreen : public MenuScreen {
       uint8_t* e = a->data + i * 0xF0;
       std::string n = core::clean_text(to_utf8(*(FString*)(e + 8)));
       if (!e[0x18]) n += std::string(", ") + strings::kUnavailable;
-      b.add_item(slot(key, i), game_item(list_, i, [n] { return n; }));
+      auto v = game_item(list_, i, [n] { return n; });
+      describe_with(v, [this, i] { return i < (int)here_.size() ? here_[i] : std::string(); });
+      b.add_item(slot(key, i), v);
     }
     if (int c = list_.cursor(); c >= 0) b.set_start(slot(key, c));
   }

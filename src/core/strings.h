@@ -933,6 +933,8 @@ inline constexpr Tr kTownCategories[] = {"Facilities", "Shrine", "Fortune-Tellin
 inline constexpr Tr kTownLinks{"Social Links here"};
 inline constexpr Tr kTownOthers{"Also here"};
 inline constexpr Tr kTownRequest{"Requests here"};   // the pin's "!": someone or something a request of Elizabeth's needs
+// A town map heading with the area of the destination its people are in ("Linked Episode, at Iwatodai Station").
+inline constexpr Tr kTownHeadAt{"{0}, at {1}"};
 inline constexpr Tr kTheurgy{"Theurgy"};
 inline constexpr Tr kBuffs[] = {"attack up", "attack down", "defense up", "defense down", "agility up", "agility down"};
 inline constexpr Tr kCharged{"Charged"};
