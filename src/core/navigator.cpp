@@ -313,4 +313,37 @@ std::string GraphNavigator::dump() {
   return out;
 }
 
+std::vector<core::WalkItem> GraphNavigator::walk() {
+  std::vector<core::WalkItem> out;
+  if (!graph_ || !screen_ || !graph_->rerender()) return out;
+  const GraphNode* cur = graph_->current_node();
+  const GraphNode* prev = nullptr;
+  for (const GraphNode* n : graph_->current()->order()) {
+    core::WalkItem it;
+    it.id = n->id.to_string();
+    it.stop = n->stop_key.to_string();
+    it.region = n->region_key.to_string();
+    it.index = n->position_index;
+    it.count = n->position_count;
+    it.focused = n == cur;
+    if (auto l = GraphAnnouncer::first_part_text(n)) it.label = *l;
+    const GraphNode* from = prev && prev->stop_key == n->stop_key ? prev : nullptr;
+    if (auto t = announcer_.compose(from, n)) it.line = *t;
+    if (const NodeVtable* v = n->vtable.get()) {
+      it.activates = (bool)v->on_activate;
+      it.adjusts = (bool)v->on_adjust;
+      it.has_details = (bool)v->details || (bool)v->detail_lines;
+      for (const auto& a : v->announcements)
+        if (a.kind == announcement_kinds::kValue) {
+          it.has_value = true;
+          it.value_empty = !a.text || a.text().empty();
+        }
+    }
+    out.push_back(std::move(it));
+    prev = n;
+  }
+  core::check_walk(out);
+  return out;
+}
+
 }  // namespace p3a::ui

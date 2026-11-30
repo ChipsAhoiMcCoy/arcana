@@ -17,6 +17,7 @@
 #include "core/graph_types.h"
 #include "core/key_graph.h"
 #include "core/ui_screen.h"
+#include "core/walk_check.h"
 
 namespace p3a::ui {
 
@@ -84,6 +85,10 @@ class GraphNavigator {
 
   // Debug inspection: one line per node as the announcer reads it, focused one prefixed '>'.
   std::string dump();
+
+  // Every navigable node as the dev walk reads it (core/walk_check): its label and what a move onto it says from the
+  // node before it in its stop (the stop's first: as a landing from nothing). Parts are resolved live: game thread.
+  std::vector<core::WalkItem> walk();
 
  private:
   GraphRenderPtr build_render(Screen* screen);
