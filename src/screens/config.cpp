@@ -6,7 +6,11 @@
 // a value is a sprite, so values come from that struct, not from the drawn text. +0x39D is the page (FUN_141394c00 sets it
 // and rebuilds the rows in one call): 4-15 the key configuration, Keyboard / Mouse / Gamepad (4 each) by Common,
 // Event/Movie, Field/Dungeon, Battle; the device and category names are pictures.
+// Sound Output (ListType 2) is drawn from the row's device entry, not SelectedLabel (a copy cut to fit with "..."):
+// FUN_1413ac510 takes the native shared pointer at FDrawConfigParam +0x50, calls its virtual +0x48 and draws the FString
+// at +0x10 of what that returns (scrolled on the focused row, cut short elsewhere).
 #include "screens/menu.h"
+#include "seh.h"
 #include "screens/util.h"
 #include "core/key_name.h"
 #include "core/strings.h"
@@ -41,6 +45,7 @@ class ConfigScreen : public MenuScreen {
   std::vector<Row> rows_;
   bool tabs_ = false;
   int page_ = -1;   // +0x39D when the rows were read
+  int refresh_ = 0;   // the row read again this frame (on_tick)
   std::string list_key_;
   // The BGM playlist (Change Battle / Boss Battle / Dungeon BGM, D on the row; state 11): BgmParams (reflected:
   // Title, bNewFlag, bIsFavoriteFlag) indexed by GetBgmListTopIndex + GetBgmCursorIndex (measured 2026-10-28).
@@ -114,6 +119,18 @@ class ConfigScreen : public MenuScreen {
     call(d, p);
     return take(p.at<FString>("ReturnValue"));
   }
+  // The sound output's device name in full, as the game draws it (the header comment), or "".
+  static std::string device_name(uint8_t* row) {
+    std::string out;
+    guarded([&] {
+      auto* entry = *(uint8_t**)(row + 0x50);
+      if (!entry) return;
+      using Get = uint8_t* (*)(void*);
+      uint8_t* item = (*(Get**)entry)[0x48 / 8](entry);
+      if (item) out = core::clean_text(to_utf8(*(FString*)(item + 0x10)));
+    });
+    return out;
+  }
   Row row(UObject* d, int i) {
     Row r;
     UFunction* f = find_function(class_of(d), "GetIndexedDrawConfigParam");
@@ -144,6 +161,7 @@ class ConfigScreen : public MenuScreen {
         // SPR_UI_Keyhelp_Camp_Button); on the Gamepad pages (12-15) a controller glyph (0 is LB), elsewhere a key or
         // mouse button (0 draws nothing: no key). Names: core::config_pad_name / config_key_name.
         if (list == 10) r.value = page() >= 12 && page() <= 15 ? core::config_pad_name(value) : core::config_key_name(value);
+        else if (std::string dev = list == 2 ? device_name(b) : std::string(); !dev.empty()) r.value = dev;
         else r.value = !label.empty() ? label : std::to_string(value);
     }
     if (!enabled) r.value += (r.value.empty() ? "" : ", ") + std::string(strings::kUnavailable);
@@ -293,7 +311,24 @@ class ConfigScreen : public MenuScreen {
     }
     // The focused row every frame: its value changes with Left / Right and with the game's own refreshes.
     int c = call_int(d, "GetListTopIndex") + call_int(d, "GetCursorIndex");
-    if (c >= 0 && c < (int)rows_.size()) { Row r = row(d, c); if (r.ok) rows_[c] = r; }
+    if (c >= 0 && c < (int)rows_.size()) {
+      Row r = row(d, c);
+      if (r.ok) {
+        bool changed = r.value != rows_[c].value;
+        rows_[c] = r;
+        // A value the player changed can move others in the same step (Graphics Quality's preset sets Shadow Quality
+        // and the rest; a key bound to one in use swaps the two): every row is read again, or moving onto one said
+        // its old value (Shadow Quality "High" under the Middle preset, 2026-11-30).
+        if (changed)
+          for (int i = 0; i < (int)rows_.size(); ++i)
+            if (i != c) { Row o = row(d, i); if (o.ok) rows_[i] = o; }
+      }
+    }
+    // The other rows one a frame, in turn: Restore defaults changes rows while the focused one may keep its value.
+    if (!rows_.empty()) {
+      refresh_ = (refresh_ + 1) % (int)rows_.size();
+      if (refresh_ != c) { Row o = row(d, refresh_); if (o.ok) rows_[refresh_] = o; }
+    }
   }
   void build(ui::GraphBuilder& b) override {
     if (bgm_mode()) {
