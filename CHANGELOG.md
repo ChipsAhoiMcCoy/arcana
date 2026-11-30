@@ -12,6 +12,7 @@
 
 ### Fixed
 
+- A Social Link's page (Camp, Social Link) reads the memo and profiles the game shows, picked the way the game picks them: a reversed link's memo (it was often silent), and the special memo and profiles a link shows when someone close to it has gone missing or been lost. Profiles no longer wait for the game to draw them first.
 - The key configuration (System, Config) names every key and button. Many were read as "key code" and a number: the digits, Enter, Backspace, Tab, Caps Lock, the Shift, Ctrl and Alt keys, the numpad, punctuation, the mouse buttons (the Mouse page said "key code 583" for the left button), the keys of non-English keyboard layouts, and almost everything on the Gamepad page (the sticks, the D-pad, the face buttons, the triggers). A row with no key assigned says "no key".
 - F1 on the key configuration names its own keys: Q and E (LB and RB) switch between Keyboard, Mouse and Gamepad, left and right switch the category, and F (X) changes a key. It read the other Config pages' keys, which have no device or category to switch and change a setting with left and right.
 - F1 in the antique shop's trade list says that Q and E (LB and RB) switch between card and item trades.

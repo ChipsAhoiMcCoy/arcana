@@ -15,15 +15,15 @@
 #include "screens/util.h"
 #include "screens/camp_util.h"
 #include "bmdfile.h"
+#include "dat.h"
+#include "seh.h"
 #include "core/social_art.h"
 #include "core/strings.h"
 #include "core/text_clean.h"
 #include "msg.h"
 #include "social.h"
-#include <climits>
 #include <format>
 #include <map>
-#include <tuple>
 #include <utility>
 
 namespace p3a::screens {
@@ -98,9 +98,16 @@ class CampSocial : public MenuScreen, private CampSocialUi {
 
 // ---------------------------------------------------------------- Social Link: a link's page (its people)
 // The details scene (Social Link actor +0x418): +0x54 == 1 while up, +0x58 the arcana, +0x68 a pointer to the people's
-// ListCursor, +0x78 TArray of the people (0x20 each: +0x8 the name FString; read 2026-10-30). RB / LB (Q / E) switch
-// the link. The link's memo is BMD_CmmOutlineHelp dialog arcana * 4 (+1 lover, +2 reversed), page rank - 1; a person's
-// profile is the page drawn beside them.
+// ListCursor, +0x78 TArray of the people (0x20 each: +0 the person's id, +0x8 the name FString; read 2026-10-30). RB /
+// LB (Q / E) switch the link. The memo and the profiles are the pages the game picks, by its own functions:
+//   memo (exe+0x1300f40, the page's draw; out: dialog, page): BMD_CmmOutlineHelp dialog arcana * 4 + 3 (MISSING) while
+//   one of the link's people is tied to a missing-person case (CmmProfileHelpDataAsset DisappearID), page 1 once the
+//   case failed (lost), page 0 while it is shown and not solved; else + 2 (REVERSE) page 0 while reversed; else + 0
+//   (+ 1 LOVER: a romance), page rank - 1.
+//   profile (exe+0x15256c0 (table, arcana, person id), the draw at exe+0x12fb680): BMD_CmmProfileHelp dialog from the
+//   person's ProfileMsgNo: Lost / Missing by the same case test, else Reverse while reversed, else Normal; 1 (a dummy)
+//   for a person the table does not list. The case test (exe+0x13b5210 / 0x13b51d0 / 0x13b5270): DisappearDataAsset's
+//   InfoOn flag on (or none), then Failed on (lost) or Success off (missing).
 class CampSocialDetails : public MenuScreen, private CampSocialUi {
   Mirror& people_ = mirror("people", [this] { uint8_t* d = details(); return d ? cursor_at(d, 0x68).index() : -1; });
   social::Link link() {
@@ -108,65 +115,53 @@ class CampSocialDetails : public MenuScreen, private CampSocialUi {
     return link_of(social::read(), d ? i32(d, 0x58) : 0);
   }
   // The pages the game laid out are told apart by their file's buffer: dialog numbers repeat across files (the
-  // Magician's memo, dialog 4, is also Yukari's name in the profile file). What a page showed is kept, so a link or
-  // person read once keeps the game's variant.
-  std::map<std::tuple<int, int, bool>, std::string> memos_;   // (arcana, rank, reversed) -> the memo drawn
-  std::map<std::pair<int, std::string>, std::string> profiles_;   // (arcana, name) -> the profile drawn
-  // The memo: BMD_CmmOutlineHelp dialog arcana * 4 (+1 lover, +2 reversed), page rank - 1. The page the game laid
-  // out for it, the newest of the two variants (only the game knows the lover variant), else the file's.
-  std::string memo() {
-    social::Link l = link();
-    bool rev = social::reversed(l.arcana);
-    int dialog = l.arcana * 4 + (rev ? 2 : 0);
-    auto key = std::make_tuple(l.arcana, l.rank, rev);
-    if (const void* buf = bmdfile::buffer("BMD_CmmOutlineHelp")) {
+  // Magician's memo, dialog 4, is also Yukari's name in the profile file). What a page showed is kept.
+  std::map<std::pair<int, int>, std::string> memos_;   // (dialog, page) -> the memo drawn
+  std::map<int, std::string> profiles_;                // dialog -> the profile drawn
+  // A page of a help file: the newest copy the game laid out (its text variables filled), else the file's own. A
+  // placeholder the game never filled in (every language's file has "リバース中 ※未使用※", "reversed, unused", for
+  // a link that cannot reverse) says nothing.
+  static std::string page_text(const char* file, int dialog, int page, std::string& kept) {
+    if (const void* buf = bmdfile::buffer(file)) {
       uint64_t seq = 0;
       for (auto& p : msg::pages_of(buf))
-        if ((p.dialog == dialog || p.dialog == dialog + 1) && p.page == l.rank - 1 && p.seq >= seq) {
-          seq = p.seq;
-          memos_[key] = core::clean_text(p.text);
-        }
+        if (p.dialog == dialog && p.page == page && p.seq >= seq) { seq = p.seq; kept = core::clean_text(p.text); }
     }
-    if (auto it = memos_.find(key); it != memos_.end()) return it->second;
-    auto f = bmdfile::load("BMD_CmmOutlineHelp");
-    int pg = l.rank - 1;
-    if (!f || !f->ok || dialog >= (int)f->dialogs.size() || pg < 0 || pg >= (int)f->dialogs[dialog].pages.size()) return {};
-    return bmdfile::text(f->dialogs[dialog].pages[pg]);
+    std::string s = kept;
+    if (s.empty()) {
+      auto f = bmdfile::load(file);
+      if (!f || !f->ok || dialog < 0 || dialog >= (int)f->dialogs.size() || page < 0 ||
+          page >= (int)f->dialogs[dialog].pages.size())
+        return {};
+      s = core::clean_text(bmdfile::text(f->dialogs[dialog].pages[page]));
+    }
+    return s.find("\xE6\x9C\xAA\xE4\xBD\xBF\xE7\x94\xA8") != std::string::npos ? std::string() : s;   // 未使用
   }
-  // A person's profile: BMD_CmmProfileHelp's dialogs from their MSG_PRF_<NAME>_NAME (the name as listed) up to the
-  // next person's (the profile, then _REVERSE, _MISSING, _LOST variants). The one of those the game laid out last
-  // (only the game knows which variant), else the file's plain or reversed one.
-  std::string profile(int i, const std::string& name) {
-    social::Link l = link();
-    auto key = std::make_pair(l.arcana, name);
-    auto f = bmdfile::load("BMD_CmmProfileHelp");
-    if (!f || !f->ok) return profiles_.contains(key) ? profiles_[key] : std::string();
-    int first = -1, end = -1;
-    for (int d = 0; d < (int)f->dialogs.size(); ++d) {
-      auto& dl = f->dialogs[d];
-      if (!dl.name.ends_with("_NAME")) continue;
-      if (first >= 0) { end = d; break; }
-      if (!dl.pages.empty() && bmdfile::text(dl.pages[0]) == name) first = d;
-    }
-    // A name the file does not list: the profile file's newest page, while the game's cursor rests on them.
-    if (first < 0) { first = 0; end = INT_MAX; }
-    else if (end < 0) end = (int)f->dialogs.size();
-    if (const void* buf = bmdfile::buffer("BMD_CmmProfileHelp"); buf && (end != INT_MAX || people_.settled_on(i))) {
-      uint64_t seq = 0;
-      for (auto& p : msg::pages_of(buf))
-        if (p.dialog > first && p.dialog < end && p.dialog < (int)f->dialogs.size() &&
-            !f->dialogs[p.dialog].name.ends_with("_NAME") && p.seq >= seq) {
-          seq = p.seq;
-          profiles_[key] = core::clean_text(p.text);
-        }
-    }
-    if (auto it = profiles_.find(key); it != profiles_.end()) return it->second;
-    if (end == INT_MAX) return {};
-    int pick = first + 1;
-    if (social::reversed(l.arcana))
-      for (int d = first + 1; d < end; ++d) if (f->dialogs[d].name.ends_with("_REVERSE")) pick = d;
-    if (pick >= end || f->dialogs[pick].pages.empty()) return {};
-    return bmdfile::text(f->dialogs[pick].pages[0]);
+  std::string memo() {
+    uint8_t* d = details();
+    int arcana = d ? i32(d, 0x58) : 0;
+    int dialog = -1;
+    uint32_t page = 0;
+    if (arcana <= 0 || !guarded([&] {
+          void* rec = fn<void* (*)(void*, int)>(0x10b6950)(fn<void* (*)()>(0x10b7d40)(), arcana);
+          if (rec) fn<void (*)(void*, int*, uint32_t*, void*)>(0x1300f40)(nullptr, &dialog, &page, rec);
+        }) || dialog < 0)
+      return {};
+    return page_text("BMD_CmmOutlineHelp", dialog, (int)page, memos_[{dialog, (int)page}]);
+  }
+  std::string profile(int i) {
+    uint8_t* d = details();
+    auto* ppl = d ? (TArray<uint8_t>*)(d + 0x78) : nullptr;
+    if (!ppl || !ppl->data || i < 0 || i >= ppl->num) return {};
+    int arcana = i32(d, 0x58);
+    uint16_t person = (uint16_t)*(uint32_t*)(ppl->data + i * 0x20);
+    static const int table_id = watch::want("CmmProfileDataAsset", true);
+    UObject* t = dat::find(table_id, "CmmProfileHelpDataAsset");
+    int dialog = -1;
+    if (!t || !guarded([&] { dialog = fn<int (*)(void*, uint16_t, uint16_t)>(0x15256c0)(t, (uint16_t)arcana, person); }) ||
+        dialog <= 1)
+      return {};
+    return page_text("BMD_CmmProfileHelp", dialog, 0, profiles_[dialog]);
   }
  public:
   CampSocialDetails() {
@@ -207,7 +202,7 @@ class CampSocialDetails : public MenuScreen, private CampSocialUi {
     for (int i = 0; i < ppl->num; ++i) {
       std::string n = core::clean_text(to_utf8(*(FString*)(ppl->data + i * 0x20 + 8)));
       auto v = game_item(people_, i, [n] { return n; });
-      describe_with(v, [this, i, n] { return profile(i, n); });
+      describe_with(v, [this, i] { return profile(i); });
       look_picture(v, arcana, [i] { return i; });
       b.add_item(slot(key, i), v);
     }
