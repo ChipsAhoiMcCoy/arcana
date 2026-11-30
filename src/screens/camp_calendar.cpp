@@ -9,8 +9,8 @@
 // resource 0x2B (FUN_140fc85f0 -> FUN_1415695e0). Data (+0x30) a TArray per month (index = month), each of 0x14-byte
 // rows: +0 Key, +4 TotalDay (u16, the cursor's absolute day), +6 month, +7 day, +8 Period, +0xC MsgLabel (a dialog of
 // BMD_CalendarDateMessages), +0x10 VisibleFlag (shown when 0 or set). As FUN_14104ec60; the day-changed handler
-// (FUN_1412b1a30) hands the old and new day's rows to the draw (+0x1F0 / +0x200). No row: the file's dialog 0
-// ("Nothing in particular"), as the game shows. (The part-time jobs under them, ArbeitInfoDataAsset at draw +0x1E0,
+// (FUN_1412b1a30) hands the old and new day's rows to the draw (+0x1F0 / +0x200). No row: the game shows the file's
+// dialog 0 ("Nothing in particular"); the mod says nothing (the user's call, 2026-11-29). (The part-time jobs under them, ArbeitInfoDataAsset at draw +0x1E0,
 // are drawn as images.) Measured 2026-10-31: April 29 = TotalDay 28, MsgLabel 7 "Showa Day".
 // The grid itself (FUN_1412b9030) marks each day's number red for a holiday and draws a moon on four ages of
 // CldDateDataAsset's 6-byte day rows (+2 MoonAge): 6 first quarter, 14 full (animated), 22 last quarter, 29 new.
@@ -100,8 +100,8 @@ class CampCalendar : public MenuScreen {
         if (!t.empty() && out.find(t) == std::string::npos) out += (out.empty() ? "" : ", ") + t;
       }
     }
-    if (out.empty()) out = text(0);
-    for (auto& j : jobs(day)) out += std::format(", {}: {}", strings::kJob, j);
+    // A day with no row stays silent: the panel's "Nothing in particular" (dialog 0) on most days was noise.
+    for (auto& j : jobs(day)) out += std::format("{}{}: {}", out.empty() ? "" : ", ", strings::kJob, j);
     return events_[day] = out;
   }
   // The part-time jobs a day takes, as the calendar lights them. The draw's list (+0x1E0, count +0x1E8) holds the
