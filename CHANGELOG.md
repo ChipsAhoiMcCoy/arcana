@@ -18,6 +18,7 @@
 
 - Sound Output (System, Config, Sound Settings) says your audio device's whole name, "Headphones (USB-C to 3.5mm Headphone Jack Adapter)". It read the game's shortened label, "Headphones (...".
 - A shop's question before you buy or sell names the deal: "Is this what you want? Medicine, 2, 1400 yen", "Sell it? Bead, 3, 1500 yen". It said only "Is this what you want?" or "Sell it?".
+- An enemy that comes into a battle already under way (a summon, reinforcements, the next wave) is said: "Joining the battle: Maya". It was silent until you came across it on the wheel.
 - Tactics in battle says "Escape, already requested" once you have chosen to escape and it is waiting to happen, as the game marks the row. It sounded the same as before you chose it.
 - An All-Out Attack's total damage, the number the game shows in the corner, is said: "1234 damage in all". The damage to each enemy was said, but not the total.
 - Quest (camp menu) says the tab as you enter each list, so Q and E (LB and RB) name the tab they switch to: "Missing Persons, Number 1, ...". Each request also says its number, the game's No. column: "Bring me a Muscle Drink., Number 1, new, not accepted".

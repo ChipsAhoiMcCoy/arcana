@@ -528,7 +528,10 @@ class BattleScreen : public Screen {
     int picks = deal ? get<int32_t>(deal, "EnableSelectNum") : 0;
     bool won = (picks > 0 && get<int32_t>(deal, "SelectedCardNum") < picks) || allout_finishing();
     std::map<WeakObj::Key, Unit> next;
-    std::vector<std::string> defeated;
+    std::vector<std::string> defeated, joined;
+    // An enemy new to a battle that already had some (a summon, reinforcements, the next wave) is said as it comes in:
+    // the watch only spoke of units it had seen before. The battle's first enemies are the encounter's, not news.
+    bool had_enemies = std::any_of(units_.begin(), units_.end(), [](auto& kv) { return kv.second.enemy; });
     for (const char* list : {"PlayerList", "EnemyList"}) {
       auto* a = field<TArray<UObject*>>(core, list);
       for (int i = 0; a && i < a->num; ++i) {
@@ -550,6 +553,7 @@ class BattleScreen : public Screen {
           }
         }
         auto it = units_.find(key);
+        if (it == units_.end() && cur.enemy && had_enemies && cur.hp > 0 && !won) joined.push_back(cur.name);
         if (it != units_.end() && cur.hp != it->second.hp && cur.hp >= 0 && it->second.hp >= 0) {
           int d = cur.hp - it->second.hp;
           Hits* again = d < 0 && st == 0 && action_now && WeakObj::of(action_now) == hits_by_ ? hit_on(key) : nullptr;
@@ -596,6 +600,11 @@ class BattleScreen : public Screen {
     std::erase_if(fled_, [&](const WeakObj::Key& k) { return !units_.count(k); });
     // Enemies falling together (an All-Out Attack) in one line: "2 Cowardly Maya defeated", not the same line twice.
     if (!defeated.empty()) speech::speak(core::defeated_line(defeated), false);
+    if (!joined.empty()) {
+      std::string names;
+      for (auto& n : joined) names += (names.empty() ? "" : ", ") + n;
+      speech::speak(strings::fmt(strings::kJoinsBattleFmt, names), false);
+    }
   }
 
   void announce_top() {
