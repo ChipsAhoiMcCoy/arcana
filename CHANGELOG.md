@@ -13,6 +13,7 @@
 
 ### Fixed
 
+- Fusion Search and the compendium say the sort Q and E (LB and RB) pick: "Sorted by level", "Sorted by Arcana", and Fusion Search's first, the Personas not in the compendium first. The game keeps your place on the same Persona, so you only heard that Persona again, at its new position, with nothing saying what had changed.
 - In the August full moon's underground base, the way on to each deeper level is a point of interest under Exits, with the stairs' sound on the sonar: "Way down to 21 meters", and back up "Way up to 17 meters". Past 17 meters nothing marked the sloping tunnels between the levels; you only heard the new depth once you were there.
 - The stairs between the floors of the Iwatodai Strip Mall and Paulownia Mall stay in the list and on the sonar during the periods when the game swaps in its event versions of those places. They were left out then.
 - A stairway whose far end is beyond the list's range is listed by where you step onto it, as it is heard.

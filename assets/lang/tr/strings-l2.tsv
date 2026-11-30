@@ -17,3 +17,7 @@ point	puan
 {} to the next rank	sonraki rütbeye {}
 Way down to {0}	{0} derinliğe iniş
 Way up to {0}	{0} derinliğe çıkış
+Sorted with the ones not in the compendium first, then by level.	Sıralama: önce derlemede olmayanlar, sonra seviyeye göre.
+Sorted by level.	Seviyeye göre sıralı.
+Sorted by Arcana.	Arkanaya göre sıralı.
+Sorted in compendium order.	Derleme sırasına göre sıralı.

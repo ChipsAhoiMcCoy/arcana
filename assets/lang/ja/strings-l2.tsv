@@ -17,3 +17,7 @@ point	ポイント
 {} to the next rank	次のランクまで{}
 Way down to {0}	{0}への下り道
 Way up to {0}	{0}への上り道
+Sorted with the ones not in the compendium first, then by level.	並び順：全書に未登録のものが先、次にレベル順。
+Sorted by level.	並び順：レベル順。
+Sorted by Arcana.	並び順：アルカナ順。
+Sorted in compendium order.	並び順：全書の順。

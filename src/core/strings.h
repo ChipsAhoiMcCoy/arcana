@@ -835,6 +835,10 @@ inline constexpr Tr kFusionFrom{"from"};
 inline constexpr Tr kFusionAnd{"and"};
 inline constexpr Hint kFusionSearchKeys{"Space confirms, Q and E sort, Escape back.", "A confirms, LB and RB sort, B back."};
 inline constexpr Tr kFusionNone{"No Persona can be fused."};
+// The sort the bumpers (Q / E) pick, said under the list's title and again whenever it changes. Fusion Search's three
+// in the game's order, then the compendium's.
+inline constexpr Tr kFusionSearchSorts[] = {"Sorted with the ones not in the compendium first, then by level.", "Sorted by level.", "Sorted by Arcana."};
+inline constexpr Tr kCompendiumSorts[] = {"Sorted by Arcana.", "Sorted by level.", "Sorted in compendium order."};
 inline constexpr Tr kSpecialFusion{"Special Fusion. Choose a Persona to fuse."};
 inline constexpr Tr kSpecialHave{"you have"};
 inline constexpr Tr kSpecialReady{"ready to fuse"};

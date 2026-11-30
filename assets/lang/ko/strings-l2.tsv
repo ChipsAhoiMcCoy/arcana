@@ -17,3 +17,7 @@ point	포인트
 {} to the next rank	다음 랭크까지 {}
 Way down to {0}	{0} 깊이로 내려가는 길
 Way up to {0}	{0} 깊이로 올라가는 길
+Sorted with the ones not in the compendium first, then by level.	정렬: 전서 미등록 먼저, 그다음 레벨순.
+Sorted by level.	정렬: 레벨순.
+Sorted by Arcana.	정렬: 아르카나순.
+Sorted in compendium order.	정렬: 전서 순서.

@@ -17,3 +17,7 @@ point	點
 {} to the next rank	距離下一級還差{}
 Way down to {0}	通往{0}的下坡路
 Way up to {0}	通往{0}的上坡路
+Sorted with the ones not in the compendium first, then by level.	排序：未登錄全書的在前，然後按等級。
+Sorted by level.	按等級排序。
+Sorted by Arcana.	按阿爾卡那排序。
+Sorted in compendium order.	按全書順序排序。

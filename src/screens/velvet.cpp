@@ -9,10 +9,12 @@
 //     step 4's results +0x148 (row i = base + row i). Special recipes +0x188 (count +0x190), 0xC0 each: the result
 //     row at +0, materials TArray at +0xA8 (count +0xB0) of rows with +0x8D set when that material is neither in
 //     the stock nor registered (the game ticks the others). Search results +0x178 (count +0x180), 0x1F8 each:
-//     result at +0, material A's id +0xC2, B's +0x16A. The list cursor is the ListCursor at +0x84 for all four; a write is followed by the draw's exe+0x1586b50(draw, top, row) (steps 3
+//     result at +0, material A's id +0xC2, B's +0x16A. Search's sort (LB / RB, 0-2, wraps) +0x3A0: 0 not in the
+//     compendium first, then level; 1 level; 2 Arcana (FUN_141570830). A Persona row's +0x48 is its
+//     FDatPersonaDataRecord copy: +0x4A the Arcana; +0x98 the base level, +0x90 the compendium's order (FUN_1415655c0). The list cursor is the ListCursor at +0x84 for all four; a write is followed by the draw's exe+0x1586b50(draw, top, row) (steps 3
 //     and 4) or +0x40A = 1 (12 and 13), as the game's own move does. The method list: ListCursor +0x48.
 //   UICompleteBook (+0x34: 1 list, 2 status page): rows +0x48 (count +0x50, 0xA8: +0x88 registered, +0x94 price,
-//     sort +0x124), ListCursor +0x58. UICompleteBookRegist (+0x34: 3 list, 5 status): rows +0x58 (count +0x60,
+//     sort +0x124: 0 Arcana, 1 level, 2 compendium order, FUN_1415708b0), ListCursor +0x58. UICompleteBookRegist (+0x34: 3 list, 5 status): rows +0x58 (count +0x60,
 //     +0x8A marked), ListCursor +0xA4.
 //   Inheritance (step 6): APersonaStatus +0x470 entries of 8 (skill id u16, +6 chosen), count +0x478, index =
 //     +0x484 + +0x488.
@@ -381,9 +383,14 @@ class VelvetScreen : public MenuScreen {
 
 void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
   uint8_t* c = cb();
-  std::string key = std::format("velvet.list.{}", st);
+  // Fusion Search's rows are keyed by its sort as well (LB / RB, UICombine +0x3A0): a new sort is a new list whose
+  // cursor the game kept on the same recipe, so the focus lands there and says the sort's line (a context of its own
+  // under the unchanged title) and the row, even where the row kept its place.
+  int sort = st == 13 ? i32(cb(), 0x3A0) : -1;
+  std::string stop = std::format("velvet.list.{}", st);
+  std::string key = sort >= 0 ? std::format("{}.{}", stop, sort) : stop;
   list_.key = key;
-  b.begin_stop(key);
+  b.begin_stop(stop);
   // What Right walks from the focused row (add_walk): the row's Persona, or the result it makes.
   int fr = focused_row(key), n = 0;
   std::vector<std::string> walk;
@@ -451,6 +458,7 @@ void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
   } else {
     screens::set_keys(strings::kFusionSearchKeys);
     b.push_context(strings::kFusionSearch.c_str());
+    if (sort >= 0 && sort < 3) b.push_context(strings::kFusionSearchSorts[sort].c_str());
     auto* rs = (TArray<uint8_t>*)(c + 0x178);
     for (int i = 0; rs->data && i < rs->num && i < 400; ++i) {
       uint8_t* r = rs->data + i * kSearchRow;
@@ -467,6 +475,7 @@ void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
     if (rs->num <= 0) b.add_item(ui::ControlId::structural("velvet.none"), item([] { return std::string(strings::kFusionNone); }));
   }
   if (fr >= 0 && fr < n) add_walk(b, key, fr, n, walk);
+  if (sort >= 0 && sort < 3) b.pop_context();
   b.pop_context();
   if (int cc = list_.cursor(); cc >= 0) b.set_start(slot(key, cc));
 }
@@ -516,16 +525,20 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   if (!bk) return;
   screens::set_keys(strings::kCompendiumKeys);
   auto* rows = (TArray<uint8_t>*)(bk + 0x48);
-  // The sort (Q / E) and the registered-only filter (Tab) rebuild the list: its count and sort name it.
-  std::string key = std::format("velvet.book.{}.{}", rows->num, i32(bk, 0x124));
+  // The sort (Q / E, +0x124) and the registered-only filter (Tab) rebuild the list: its count and sort name its rows.
+  // The stop is named by the count alone, so a new sort says its own line (a context under the title) and the row,
+  // as Fusion Search does; a new filter reads the title again.
+  int sort = i32(bk, 0x124);
+  std::string key = std::format("velvet.book.{}.{}", rows->num, sort);
   book_list_.key = key;
-  b.begin_stop(key);
+  b.begin_stop(std::format("velvet.book.{}", rows->num));
   // The title, then how much of the compendium is filled ("Completed 19%": UIVelvetRoomDraw +0x61C, which
   // FUN_141590690 prints).
   std::string title = strings::kCompendium.c_str();
   if (auto* d = (uint8_t*)draw_.get(); d && *(int32_t*)(d + 0x61C) >= 0 && *(int32_t*)(d + 0x61C) <= 100)
     title += " " + strings::fmt(strings::kCompendiumCompleteFmt, *(int32_t*)(d + 0x61C)) + ".";
   b.push_context(title);
+  if (sort >= 0 && sort < 3) b.push_context(strings::kCompendiumSorts[sort].c_str());
   auto stock = persona::stock();
   for (int i = 0; rows->data && i < rows->num && i < 600; ++i) {
     uint8_t* e = rows->data + i * kRow;
@@ -546,6 +559,7 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   // A registered Persona's details to the right, as registered (the row's entry at +0x18).
   int n = rows->data ? std::min(rows->num, 600) : 0, f = focused_row(key);
   if (f >= 0 && f < n && rows->data[f * kRow + 0x88]) add_walk(b, key, f, n, persona::detail_lines(rows->data + f * kRow + 0x18));
+  if (sort >= 0 && sort < 3) b.pop_context();
   b.pop_context();
   if (int c = book_list_.cursor(); c >= 0) b.set_start(slot(key, c));
 }
