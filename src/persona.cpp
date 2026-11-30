@@ -237,8 +237,10 @@ std::vector<Learn> learnset(int id) {
   if (ev < 0) return out;
   guarded([&] {
     const uint8_t* r = rows.at(id) + ev;
+    // An entry is (level, eventId u16 +2, id u16 +4). eventId 1 learns a skill; 4 names an item instead (a material
+    // such as Jacktite, 0x6065), which read as a skill with no name.
     for (int i = 0; i < 16; ++i, r += 6)
-      if (int sk = *(const uint16_t*)(r + 4)) out.push_back({base + r[0], sk});
+      if (int sk = *(const uint16_t*)(r + 4); sk && *(const uint16_t*)(r + 2) == 1) out.push_back({base + r[0], sk});
   });
   return out;
 }
