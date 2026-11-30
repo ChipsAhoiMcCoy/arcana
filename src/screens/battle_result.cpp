@@ -8,9 +8,9 @@
 // (id, count, name), GetAllyLevelupParam (unit id, level, risen), GetPersonaLevelupParam (id, level, name),
 // GetHeroInfo / GetHeroHumanLvupParam. Nothing is read from drawn text (the item names used to be caught off
 // FontDrawEx as they slid in, the level-ups by matching drawn names).
-// Each thing on a page is a line of its own: said in turn as it comes up, and there to go back to with the arrows (the
-// user's call, 2026-11-05). The level-ups slide in by themselves, so a section the game adds queues after what is being
-// said and leaves the focus where the player is; only a new page or the player's press moves it.
+// Each thing on a page is a line of its own, gone through with the arrows (the user's call, 2026-11-05). Only the line
+// the focus lands on is said: a section's first as it comes up, the rest for the arrows (the user's call, 2026-11-30).
+// The level-ups slide in by themselves: the focus goes to them, said after what is being said.
 // A press goes on (InputButton): taken only while isAvailableKeyHelpButton is on and isStarttingKeyhelpOut off (the OK
 // key help is up); one made before that is held until the game takes it, so each page is said as soon as it is up.
 #include "screens/menu.h"
@@ -175,18 +175,6 @@ class BattleResultScreen : public MenuScreen {
         learned += (learned.empty() ? "" : ", ") + persona::skill_name(sid);
     return learned.empty() ? learned : std::format("{} {}", strings::kLearned, learned);
   }
-  // A status page coming up: the level, then what it animates, the skill learned and the stats that rose. The rest of
-  // the page is for the arrows.
-  static void say_status(const uint8_t* now, const uint8_t* was) {
-    const uint8_t* e = now ? now : was;
-    say(std::format("{} {}", strings::kLevelUp, persona::describe(*(uint16_t*)(e + 2), *(uint16_t*)(e + 4))), true);
-    if (!now) return;
-    if (std::string l = learned_line(now, was); !l.empty()) say(l, false);
-    for (int i = 0; i < 5; ++i) {
-      int v = persona::stat_total(now, i), up = v - persona::stat_total(was, i);
-      if (up > 0) say(std::format("{} {}, {}", strings::kStatNames[i], v, strings::fmt(strings::kUpByFmt, up)), false);
-    }
-  }
   static ui::ControlId line_id(const std::string& key, int i) { return ui::ControlId::structural(std::format("res.{}.{}", key, i)); }
   bool has(const std::string& key) const {
     for (auto& sec : page_) if (sec.key == key) return true;
@@ -235,14 +223,17 @@ class BattleResultScreen : public MenuScreen {
     float* wait = field<float>(ui, "SecondChangeToLevup");
     if (waited && wait && *waited < *wait) *waited = *wait;
   }
-  // A section the game added: its lines in turn, after what is being said unless the player's press brought it.
+  // A section the game added: the focus goes to its first line, which alone is said (with its place on the page), after
+  // what is being said unless the player's press brought it. The rest is for the arrows (the user's call, 2026-11-30:
+  // the whole page read at once was too much). Said here, not by the focus landing: the opening may still be due, and
+  // its quiet seating would swallow the landing.
   void add(const std::string& key, std::vector<std::string> lines) {
     if (lines.empty()) return;
-    bool go_there = page_.empty() || pressed_;
-    bool cut = pressed_;
-    for (auto& l : lines) { say(l, cut); cut = false; }
+    int at = 1, total = (int)lines.size();
+    for (auto& sec : page_) { at += (int)sec.lines.size(); total += (int)sec.lines.size(); }
+    say(std::format("{}, {}", lines.front(), strings::of(at, total)), pressed_);
     page_.push_back({key, std::move(lines)});
-    if (go_there) focus_quietly(line_id(key, 0));
+    focus_quietly(line_id(key, 0));
     pressed_ = false;
   }
 
@@ -284,20 +275,14 @@ class BattleResultScreen : public MenuScreen {
     if (s == 1 && !pending_.empty()) return "the level-ups coming";
     return ui && takes_press(ui) ? nullptr : "the page sliding in";
   }
-  // A status page said already, back from a window over it: the line in focus. One not said yet (back from the
-  // skill-learning list, the skill now in) is said by on_tick, level first ("Level up! Satan" came twice, 2026-11-12).
-  bool announce_entry() override { return state_ == 7 && persona_ != 0; }
+  // A page said already, back from a window over it (the hero's level-up notices, a second into the page): the line in
+  // focus. A status page not said yet (back from the skill-learning list, the skill now in) is said by on_tick ("Level
+  // up! Satan" came twice, 2026-11-12).
+  bool announce_entry() override { return state_ == 7 ? persona_ != 0 : !page_.empty(); }
   // The hero's stock-up notices ("Update Stockup": two windows, then ResultStockType back to 0 and the key help).
   bool window_coming() override { UObject* ui = result_ui(); return ui && get<uint8_t>(ui, "ResultStockType") != 0; }
   void on_enter() override {
     screens::set_keys(state_ == 7 ? strings::kLevelUpKeys : strings::kResultKeys);
-    if (state_ == 7) return;
-    // Back from a message window over the page, which cut its reading off (the hero's level-up notices, a second into
-    // the page): the page again. Through the menu's guard: a page already said, with nothing spoken and no press
-    // since, is not said twice.
-    bool cut = true;
-    for (auto& sec : page_)
-      for (auto& l : sec.lines) { say(l, cut); cut = false; }
   }
   // Tartarus keeps its battle core between fights, so the levels each battle starts from are forgotten here, not
   // when the core goes ("level up to 6" after every later victory, 2026-10-27).
@@ -356,8 +341,10 @@ class BattleResultScreen : public MenuScreen {
       int id = was ? *(uint16_t*)(was + 2) : 0;
       const uint8_t* now = id ? live_entry(id) : nullptr;
       if (id && id != persona_ && settled(now, was)) {
+        // Only its name line ("Level up! Pixie, level 8"); the skill learned and the stats that rose are the lines
+        // below it.
         focus_quietly(status_name_id(id));
-        say_status(now, was);
+        say_focus();
         persona_ = id;
         next_.arm();
       }
