@@ -1,1 +1,3 @@
 {0}, at {1}	{0} ({1})
+Town map areas	마을 지도 구역
+The town map also says which area of a destination each person is in, and each entrance, on the map and in the list on M, says who is in its area. The game's map shows only who is at a destination.	마을 지도에서 각 인물이 목적지의 어느 구역에 있는지도 알려 주고, 지도와 M 목록의 각 입구에서 그 구역에 누가 있는지 알려 줍니다. 게임의 지도는 목적지에 누가 있는지만 보여 줍니다.

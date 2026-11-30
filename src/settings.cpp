@@ -91,6 +91,9 @@ static const Def kDefs[Count] = {
   {"relaxed_reaper", strings::kSetRelaxedReaper, CatExploring, strings::kHelpRelaxedReaper, Unit::Toggle, {0, 1}, 0},
   // every battle a roaming Shadow starts begins with the party's advantage, however the two met (shadow.cpp)
   {"always_advantage", strings::kSetAlwaysAdvantage, CatExploring, strings::kHelpAlwaysAdvantage, Unit::Toggle, {0, 1}, 0},
+  // the town map and M's list name the area of a destination each person is in (town_map.cpp). Off by default: the
+  // game shows people per destination only (the user's call, 2026-11-29)
+  {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
   // every nearby point of interest sounds (sonar.cpp)
   {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Toggle, {0, 1}, 1},
   {"sonar_scope", strings::kSetSonarScope, CatSonar, strings::kHelpSonarScope, Unit::Choice, {ScopeSelected, ScopeCategory, ScopeAll}, ScopeAll,

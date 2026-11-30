@@ -4,13 +4,13 @@
 
 ### Changed
 
+- New option, Town map areas (F2, Exploring, off by default): the town map names the area of a destination each person is in ("Linked Episode, at Iwatodai Station: Akihiko Sanada" rather than only the destination), and each entrance, on the map and in the list on M, says who is in its area. Off, the map says who is at each destination, as the game's map shows it.
 - A battle turn now says whose turn it is and the target, without the member's HP and SP. The party keys (1 to 4, or triggers + D-pad) and Backslash read those whenever you want them. To hear them at every turn again, turn on "HP and SP at each turn" in the new Battle category of the mod settings (F2).
 - The Calendar no longer says "Nothing in particular" on days without plans, which was most of them. Each day now gives its date, holiday, moon and part-time jobs, and only days with something planned (a holiday's name, exams, a school event) read the plan. The calendar in your dorm room does the same.
 - Menu animation speed now covers Shuffle Time and the victory screen. The cards deal, spin and play their effects faster, and the results pages slide in, move on to the level-ups and close faster, and so do the steps of a Persona learning a skill over them. A card row, a Persona's status page or a results page waiting for your key runs at normal speed. Attacks, skills and the enemies' turns are unchanged.
 
 ### Fixed
 
-- The town map names the area each person is in. A destination holds several areas (Iwatodai Station and the Strip Mall, the school's classroom and roof), and the map only named the destination: "Iwatodai Station Strip Mall, Linked Episode: Akihiko Sanada" sent players to the Strip Mall, the first entrance, while he waited at the station. It now says "Linked Episode, at Iwatodai Station: Akihiko Sanada", the same for Social Links, requests and everyone else on the map, and each entrance in the list says who is in its area ("Iwatodai Station, Linked Episode: Akihiko Sanada"). M's own list in town, school and the dorm does the same ("Classroom, Linked Episode: Junpei Iori").
 - The key configuration (System, Config) names every key and button. Many were read as "key code" and a number: the digits, Enter, Backspace, Tab, Caps Lock, the Shift, Ctrl and Alt keys, the numpad, punctuation, the mouse buttons (the Mouse page said "key code 583" for the left button), the keys of non-English keyboard layouts, and almost everything on the Gamepad page (the sticks, the D-pad, the face buttons, the triggers). A row with no key assigned says "no key".
 - F1 on the key configuration names its own keys: Q and E (LB and RB) switch between Keyboard, Mouse and Gamepad, left and right switch the category, and F (X) changes a key. It read the other Config pages' keys, which have no device or category to switch and change a setting with left and right.
 - F1 in the antique shop's trade list says that Q and E (LB and RB) switch between card and item trades.

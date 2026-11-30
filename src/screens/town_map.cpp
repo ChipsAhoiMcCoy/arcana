@@ -19,6 +19,7 @@
 #include "log.h"
 #include "poi.h"
 #include "seh.h"
+#include "settings.h"
 #include "social.h"
 #include "speech.h"
 #include "world.h"
@@ -138,7 +139,7 @@ std::vector<Person> people_of(int major) {
 
 // The line for a list of people: by kind as the pins group them and, when `major` is given, by area within a kind
 // ("Linked Episode, at Iwatodai Station: Akihiko Sanada"). A Social Link's line holds commas, so names part by
-// semicolons.
+// semicolons; a name already in its group (one person in two areas of the destination) is said once.
 std::string who_text(const std::vector<Person>& ps, int major) {
   std::string s;
   auto group = [&](Who k, const char* head) {
@@ -148,7 +149,14 @@ std::string who_text(const std::vector<Person>& ps, int major) {
       std::string area = major ? poi::area_name_of(major, p.minor) : std::string();
       auto at = std::find_if(areas.begin(), areas.end(), [&](auto& a) { return a.first == area; });
       if (at == areas.end()) { areas.push_back({area, {}}); at = areas.end() - 1; }
-      if (!p.text.empty()) at->second += (at->second.empty() ? "" : "; ") + p.text;
+      if (p.text.empty()) continue;
+      bool said = false;
+      for (size_t a = 0, b; !said && a <= at->second.size(); a = b + 2) {
+        b = at->second.find("; ", a);
+        if (b == std::string::npos) b = at->second.size();
+        said = at->second.compare(a, b - a, p.text) == 0;
+      }
+      if (!said) at->second += (at->second.empty() ? "" : "; ") + p.text;
     }
     for (auto& [area, names] : areas) {
       std::string h = area.empty() ? std::string(head) : strings::fmt(strings::kTownHeadAt, head, area);
@@ -204,7 +212,12 @@ class TownMapScreen : public MenuScreen {
     for (int i : order_) who_[i] = people(i);
   }
   std::string who_[kCount];
-  static std::string people(int dest) { return who_text(people_of(101 + dest), 101 + dest); }
+  // The pins and town info show who is at a destination as a whole: the game never asks one area at a time, and its
+  // entrance list shows no one. Naming each person's area is the Town map areas option (off by default, the user's
+  // call 2026-11-29).
+  static std::string people(int dest) {
+    return who_text(people_of(101 + dest), settings::on(settings::TownAreas) ? 101 + dest : 0);
+  }
   // F (town info): the destination's shops and places, as the game draws them (FUN_141447000). The rows are the
   // destination's FTownMapInfoTable rows (LocationNo) of the UDatTownMapInfo subsystem's m_aTownMapInfoList (the
   // actor copies them per destination to +0x568, exe+0x14433b0), drawn by CategoryNo 0 to 8, in table order within
@@ -401,14 +414,16 @@ class LocationListScreen : public MenuScreen {
   // Who stands in each row's area, read once per list (people_of calls into the game): an FShortcutItem's +0x1C is
   // its field and +0x20 its area (Iwatodai Station 105/101, the Strip Mall 105/102; measured 2026-11-29). Only a row
   // whose area no other row shares: the dorm's hallways are floors of one area with the lounge, and its people are
-  // not on every floor.
+  // not on every floor. Only with the Town map areas option: the game's list shows no one.
   std::string here_key_;
   std::vector<std::string> here_;
   void read_here(uint8_t* l, TArray<uint8_t>* a) {
-    std::string key = std::format("{}.{}", (uintptr_t)l, a->num);
+    bool areas = settings::on(settings::TownAreas);
+    std::string key = std::format("{}.{}.{}", (uintptr_t)l, a->num, areas);
     if (key == here_key_) return;
     here_key_ = key;
     here_.assign(a->num, std::string());
+    if (!areas) return;
     std::vector<std::pair<int, int>> ids(a->num);
     guarded([&] { for (int i = 0; i < a->num; ++i) ids[i] = {*(int32_t*)(a->data + i * 0xF0 + 0x1C), *(int32_t*)(a->data + i * 0xF0 + 0x20)}; });
     std::map<int, std::vector<Person>> by_field;
