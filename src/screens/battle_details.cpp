@@ -113,7 +113,8 @@ void install() {
   dev::route("/battle/details", [](const dev::Request& r, int&) {
     int d = (int)dev::arg_int(r, "step", 0);
     int give = (int)dev::arg_int(r, "ailment", -1);
-    return dev::on_game([d, give] {
+    bool supports = dev::has(r, "supports");
+    return dev::on_game([d, give, supports] {
       std::string out;
       guarded([&] {
         UObject* u = focused_unit();
@@ -126,13 +127,22 @@ void install() {
           if (f) { Params p(f); p.set<UObject*>("Actor", u); p.set<int32_t>("Type", give); call(db, p); }
           ((void (*)(void*, uint32_t))(scan::exe_base() + 0xfe2ef0))(u, 1u << give);
         }
+        if (supports && u)   // ?supports=1: every EBtlDataSupportTable entry set on the focused unit, with its turns
+          for (int t = 0; t < 25; ++t)
+            if (btl_words().has_support(u, t)) out += std::format("support {} turns {}\n", t, btl_words().support_turn(u, t));
+        if (supports && u && known_build())
+          if (auto* s = *(uint8_t**)((uint8_t*)u + 0x328)) {   // the unit's support record: stat nibbles +0x34, turns +0x3E
+            out += "raw";
+            for (int i = 0x34; i < 0x48; ++i) out += std::format(" {:02x}", s[i]);
+            out += "\n";
+          }
         if (d) step(d);
         if (u) for (auto& l : btl_words().details(u)) out += l + "\n";
         out += std::format("line {}\n", g_detail_line);
       });
       return out;
     });
-  }, "?step=1|-1 ?ailment=N the focused battle unit's detail lines (what the right stick reads)");
+  }, "?step=1|-1 ?ailment=N ?supports=1 the focused battle unit's detail lines (what the right stick reads)");
 }
 }  // namespace battle_details
 }  // namespace p3a::screens

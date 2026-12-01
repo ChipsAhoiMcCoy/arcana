@@ -34,10 +34,15 @@ inline ue::UObject* cursor_target() {
   auto* a = m ? ue::field<ue::TArray<ue::UObject*>>(m, "CursorTargets") : nullptr;
   return a && a->num > 0 ? a->data[0] : nullptr;
 }
-// The wheel's targets, in the order left and right go through them.
+// The wheel's targets, in the order left and right go through them: sorted by where each stands on screen
+// (BP_BtlGuiComponent SortByList, from the camera). Null until the turn's list is built: as a turn opens the game sets
+// "Target Index" in the new, unsorted list (GetTargetEnemyList) and leaves EnemyList the last turn's until
+// IsCreateEnemyList, so the two read together named the wrong enemy, or the right one with the wrong "1 of 3"
+// (the review key and the details, 2026-11-30).
 inline ue::TArray<ue::UObject*>* wheel_enemies() {
   ue::UObject* g = battle_objects().gui_comp.get();
-  return g ? ue::field<ue::TArray<ue::UObject*>>(g, "EnemyList") : nullptr;
+  if (!g || !ue::get_bool(g, "IsCreateEnemyList")) return nullptr;
+  return ue::field<ue::TArray<ue::UObject*>>(g, "EnemyList");
 }
 // The wheel's target: EnemyList["Target Index"], which only the player's left and right (and a new turn's list)
 // move. CursorTargets also follows other things (it flickered between enemies while a battle opened, 2026-10-27).

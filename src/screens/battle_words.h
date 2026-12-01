@@ -9,6 +9,7 @@
 #include "core/battle_text.h"
 #include "core/strings.h"
 #include "msg.h"
+#include "seh.h"
 #include "party.h"
 #include <format>
 #include <map>
@@ -216,6 +217,19 @@ class BtlWords {
   int support_turn(ue::UObject* a, int type) { return typed_call<int32_t>("GetSupportTurn", a, type, 0); }
   // BtlDataBase CheckSupport(EBtlDataSupportTable): the buff or debuff is on the unit.
   bool has_support(ue::UObject* a, int type) { return typed_call<bool>("CheckSupport", a, type, false); }
+  // Revolution (EBtlDataSupportTable 9, RISKHG). The game's own CheckSupport / GetSupportTurn cannot read it: their
+  // type-to-slot map (FUN_14102b190) has no entry for 9 and falls to slot 0, attack's, so CheckSupport(9) answered
+  // "on" for every unit without an attack buff and GetSupportTurn(9) gave attack's turns (2026-11-30). It lives in
+  // slot 5 of the unit's support record (actor +0x328): its value the high nibble of +0x36 (1 while on), its turns the
+  // high nibble of +0x40 (measured after Revolution: 1 and 3, then 2). Rebellion (8) is slot 4, which the map has.
+  int revolution_turns(ue::UObject* a) {
+    if (!ue::known_build() || !a) return 0;   // the record's layout is this build's
+    int turns = 0;
+    guarded([&] {
+      if (auto* s = *(uint8_t**)((uint8_t*)a + 0x328); s && (s[0x36] >> 4) != 0) turns = s[0x40] >> 4;
+    });
+    return turns;
+  }
   // Stat buffs and debuffs the HUD shows as ATK / DEF / AGI arrows, in strings::kBuffs' order: EBtlDataSupportTable
   // 0/1 attack, 4/5 defense, 2/3 evasion and 6/7 accuracy (agility on the HUD); measured 2026-10-28 after Masukukaja
   // (2 and 6 set). CheckSupportDownUp answered false throughout. The type that holds HUD buff i now, -1 for none.
@@ -363,7 +377,7 @@ class BtlWords {
     for (int i = 0; i < 6; ++i) { int type = hud_buff(a, i); effect(type >= 0, type, strings::kBuffs[i]); }
     effect(has_support(a, 21), 21, strings::kCharged);
     effect(has_support(a, 22), 22, strings::kConcentrating);
-    effect(has_support(a, 9), 9, strings::kCritWayUp);
+    if (int n = revolution_turns(a)) out.push_back(std::format("{}, {}", strings::kCritWayUp, core::turns_text(n)));
     effect(has_support(a, 8), 8, strings::kCritUp);
     effect(has_support(a, 19), 19, strings::kPhysicalShield);
     effect(has_support(a, 20), 20, strings::kMagicShield);
@@ -418,9 +432,12 @@ class BtlWords {
     std::string out;
     for (int i = 0; i < 6; ++i) if (hud_buff(a, i) >= 0) out += std::string(", ") + strings::kBuffs[i];
     static const std::pair<int, const strings::Tr*> marks[] = {
-        {21, &strings::kCharged}, {22, &strings::kConcentrating}, {9, &strings::kCritWayUp}, {8, &strings::kCritUp},
+        {21, &strings::kCharged}, {22, &strings::kConcentrating}, {8, &strings::kCritUp},
         {19, &strings::kPhysicalShield}, {20, &strings::kMagicShield}};
-    for (auto& [type, word] : marks) if (has_support(a, type)) out += std::string(", ") + word->c_str();
+    for (auto& [type, word] : marks) {
+      if (type == 8 && revolution_turns(a)) out += std::string(", ") + strings::kCritWayUp.c_str();   // before Rebellion's
+      if (has_support(a, type)) out += std::string(", ") + word->c_str();
+    }
     return out;
   }
   // An enemy: name, health as a share (the game shows a bar), and the affinities the player has found out.
