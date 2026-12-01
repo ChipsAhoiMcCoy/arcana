@@ -26,7 +26,6 @@
 #include "log.h"
 #include "nav.h"
 #include "poi.h"
-#include "settings.h"
 #include "sonar.h"
 #include "speech.h"
 #include "ue/scan.h"
@@ -126,9 +125,8 @@ int field_part() { return floors::part(); }
 void part_tick() {
   const int part = field_part();
   float turn = 0;
-  if (settings::on(settings::TurnedRooms))
-    for (const RoomTurn& t : kRoomTurns)
-      if (t.major == g_field_major && t.minor == g_field_minor && (t.part == part || t.part < 0)) turn = t.turn;
+  for (const RoomTurn& t : kRoomTurns)
+    if (t.major == g_field_major && t.minor == g_field_minor && (t.part == part || t.part < 0)) turn = t.turn;
   if (part != g_part) log::writef("topdown: field part {}", part);
   g_part = part;
   if (turn == g_turn) return;

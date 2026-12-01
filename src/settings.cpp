@@ -43,9 +43,11 @@ enum class Unit { Toggle, Meters, Percent, Choice };
 // ("Range" under Sonar, "Master" under Volume). The table's order is the menu's order within each category.
 // 2026-11-20 (the user asked to keep it organized as the narrator speed came in): the descriptions left Dialogue and
 // movies for a category of their own, Audio description; Dialogue keeps the game's lines.
-enum Category { CatExploring, CatSonar, CatVolume, CatSound, CatDialogue, CatDescription, CatBattle, CatControls, CatLanguage, CatUpdates, CatCount };
-static const strings::Tr kCategoryNames[CatCount] = {strings::kCatExploring, strings::kCatSonar, strings::kCatVolume,
-                                                     strings::kCatSound, strings::kCatDialogue, strings::kCatDescription, strings::kBattle,
+// 2026-11-30 (the user's call, as options left): Tartarus's own rows and the battle's in categories of their own, the
+// volumes after the descriptions; Sound went with its last row.
+enum Category { CatExploring, CatSonar, CatTartarus, CatBattle, CatDialogue, CatDescription, CatVolume, CatControls, CatLanguage, CatUpdates, CatCount };
+static const strings::Tr kCategoryNames[CatCount] = {strings::kCatExploring, strings::kCatSonar, strings::kTartarus, strings::kBattle,
+                                                     strings::kCatDialogue, strings::kCatDescription, strings::kCatVolume,
                                                      strings::kCatControls, strings::kCatLanguage, strings::kCatUpdates};
 struct Def {
   const char* key; strings::Tr name;
@@ -66,11 +68,11 @@ static std::vector<strings::Tr> language_labels() {
   return v;
 }
 static const Def kDefs[Count] = {
-  // (the top-down mode itself, topdown.cpp, was an option until 2026-11-25: it is always on)
-  // in the top-down mode, a room reached by a jump is turned so the way walked in stays up (topdown.cpp kRoomTurns)
-  {"turned_rooms", strings::kSetTurnedRooms, CatExploring, strings::kHelpTurnedRooms, Unit::Toggle, {0, 1}, 1},
-  // the daily hero dashes whenever he moves, outside Tartarus; Shift (RT) then runs (walkmode.cpp). On by default (the user's call, 2026-11-23)
-  {"always_dash", strings::kSetAlwaysDash, CatExploring, strings::kHelpAlwaysDash, Unit::Toggle, {0, 1}, 1},
+  // Always on, no longer options (the user's call, 2026-11-30, to keep the menu short): the top-down mode
+  // (2026-11-25), a room reached by a jump turned so the way walked in stays up (topdown.cpp kRoomTurns), always dash
+  // outside Tartarus (walkmode.cpp), Shadow alerts (shadow.cpp) and Shadow sight (sight.cpp), and sounds behind
+  // the player played lower (sonar.cpp, shadow.cpp, sight.cpp). Removed with them: the menu key hints on entry (F1 reads
+  // them) and the emote marks' narration. A saved value of theirs is ignored.
   {"poi_range", strings::kSetPoiRange, CatExploring, strings::kHelpPoiRange, Unit::Meters, {20, 40, 60, 100, 150}, 60},
   // the list and the sonar leave out everything on another floor of the place, the stairways aside (poi.cpp)
   {"same_floor", strings::kSetFloorOnly, CatExploring, strings::kHelpFloorOnly, Unit::Toggle, {0, 1}, 0},
@@ -79,18 +81,6 @@ static const Def kDefs[Count] = {
    {strings::kOff, strings::kWallMoving, strings::kWallContinuous}},
   // how far each wall tone reaches, in meters, in either mode (walltones.cpp; Dark Vision's is 15 ft, 1 to 40)
   {"wall_range", strings::kSetWallRange, CatExploring, strings::kHelpWallRange, Unit::Meters, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5},
-  {"shadow_alerts", strings::kSetShadowAlerts, CatExploring, strings::kHelpShadowAlerts, Unit::Toggle, {0, 1}, 1},
-  // the edge of each Shadow's sight, and the hum while a wall hides the hero from one (sight.cpp)
-  {"shadow_sight", strings::kSetShadowSight, CatExploring, strings::kHelpShadowSight, Unit::Toggle, {0, 1}, 1},
-  // how far from the edge of a Shadow's sight its zone is heard, in meters (a new key: the old warning distance meant
-  // something else)
-  {"sight_range", strings::kSetSightRange, CatExploring, strings::kHelpSightRange, Unit::Meters, {2, 4, 6, 8, 10, 12, 14, 16}, 10},
-  // the hero turns to the Shadow his strike can reach as the swing starts (shadow.cpp)
-  {"strike_assist", strings::kSetStrikeAssist, CatExploring, strings::kHelpStrikeAssist, Unit::Toggle, {0, 1}, 1},
-  // the Reaper's timers on a Tartarus floor run twice as long (shadow.cpp); off is the game's own pace
-  {"relaxed_reaper", strings::kSetRelaxedReaper, CatExploring, strings::kHelpRelaxedReaper, Unit::Toggle, {0, 1}, 0},
-  // every battle a roaming Shadow starts begins with the party's advantage, however the two met (shadow.cpp)
-  {"always_advantage", strings::kSetAlwaysAdvantage, CatExploring, strings::kHelpAlwaysAdvantage, Unit::Toggle, {0, 1}, 0},
   // the town map and M's list name the area of a destination each person is in (town_map.cpp). Off by default: the
   // game shows people per destination only (the user's call, 2026-11-29)
   {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
@@ -108,21 +98,24 @@ static const Def kDefs[Count] = {
   {"sonar_objects", strings::kSetSonarThings, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_events", strings::kSetSonarEvents, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_fragments", strings::kSetSonarFragments, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
-  {"master_volume", strings::kSetMasterVolume, CatVolume, strings::kHelpMasterVolume, Unit::Percent, kPercents, 100},
-  {"sonar_volume", strings::kSetSonarVolume, CatVolume, strings::kHelpSonarVolume, Unit::Percent, kPercents, 50},     // the Sonar bus
-  {"wall_volume", strings::kSetWallVolume, CatVolume, strings::kHelpWallVolume, Unit::Percent, kPercents, 50},
-  {"sound_volume", strings::kSetSoundVolume, CatVolume, strings::kHelpSoundVolume, Unit::Percent, kPercents, 50},     // the Cues bus
-  {"description_volume", strings::kSetDescriptionVolume, CatVolume, strings::kHelpDescriptionVolume, Unit::Percent, kPercents, 100},
-  // (how positional cues are placed was a choice until 2026-11-25: Dark Vision's stereo model is the one placement)
-  {"behind_pitch", strings::kSetBehindPitch, CatSound, strings::kHelpBehindPitch, Unit::Toggle, {0, 1}, 1},
+  // how far from the edge of a Shadow's sight its zone is heard, in meters (a new key: the old warning distance meant
+  // something else)
+  {"sight_range", strings::kSetSightRange, CatTartarus, strings::kHelpSightRange, Unit::Meters, {2, 4, 6, 8, 10, 12, 14, 16}, 10},
+  // the hero turns to the Shadow his strike can reach as the swing starts (shadow.cpp)
+  {"strike_assist", strings::kSetStrikeAssist, CatTartarus, strings::kHelpStrikeAssist, Unit::Toggle, {0, 1}, 1},
+  // the Reaper's timers on a Tartarus floor run twice as long (shadow.cpp); off is the game's own pace
+  {"relaxed_reaper", strings::kSetRelaxedReaper, CatTartarus, strings::kHelpRelaxedReaper, Unit::Toggle, {0, 1}, 0},
+  // every battle a roaming Shadow starts begins with the party's advantage, however the two met (shadow.cpp)
+  {"always_advantage", strings::kSetAlwaysAdvantage, CatBattle, strings::kHelpAlwaysAdvantage, Unit::Toggle, {0, 1}, 0},
+  // a battle turn says the acting member's HP and SP after their name (battle.cpp announce_top); off by default since
+  // 2026-11-29 (the user's call, to try battles without them: the party keys and Backslash read them)
+  {"turn_summary", strings::kSetTurnSummary, CatBattle, strings::kHelpTurnSummary, Unit::Toggle, {0, 1}, 0},
   {"voiced_lines", strings::kSetVoicedLines, CatDialogue, strings::kHelpVoicedLines, Unit::Choice, {VoicedSilent, VoicedName, VoicedRead}, VoicedSilent,
    {strings::kVoicedRead, strings::kVoicedName, strings::kVoicedSilent}},
   {"voice_end_sound", strings::kSetVoiceEndSound, CatDialogue, strings::kHelpVoiceEndSound, Unit::Choice, {EndOff, EndNext, EndPage, EndMessage, EndCursor}, EndNext,
    {strings::kEndNext, strings::kEndPage, strings::kEndMessage, strings::kEndCursor, strings::kOff}},
   // the screen reader reads a cutscene's subtitles (msg.cpp)
   {"subtitles", strings::kSetSubtitles, CatDialogue, strings::kHelpSubtitles, Unit::Toggle, {0, 1}, 0},
-  // the marks over a character's head said as they appear (emote.cpp)
-  {"emote_marks", strings::kSetEmoteMarks, CatDialogue, strings::kHelpEmoteMarks, Unit::Toggle, {0, 1}, 1},
   // the descriptions of the animated story movies and of the story scenes in the 3D engine (ad.cpp): the narrator's
   // voice or the screen reader. A saved 1 from the old on/off toggle is DescAudio.
   {"audio_description", strings::kSetAudioDescription, CatDescription, strings::kHelpAudioDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
@@ -140,12 +133,14 @@ static const Def kDefs[Count] = {
   // the narrator of 3D scenes reads faster, its pitch kept (core/time_stretch, ad.cpp); movies keep their timing
   {"scene_speed", strings::kSetSceneSpeed, CatDescription, strings::kHelpSceneSpeed, Unit::Choice, {0, 1, 2, 3}, 0,
    {strings::kOff, strings::kFaster25, strings::kFaster50, strings::kFaster75}},
-  // a battle turn says the acting member's HP and SP after their name (battle.cpp announce_top); off by default since
-  // 2026-11-29 (the user's call, to try battles without them: the party keys and Backslash read them)
-  {"turn_summary", strings::kSetTurnSummary, CatBattle, strings::kHelpTurnSummary, Unit::Toggle, {0, 1}, 0},
-  {"entry_hints", strings::kSetEntryHints, CatControls, strings::kHelpEntryHints, Unit::Toggle, {0, 1}, 0},
-  // the world's time runs faster while a menu is up (menuspeed.cpp): its index into menuspeed's scales
-  {"menu_speed", strings::kSetMenuSpeed, CatControls, strings::kHelpMenuSpeed, Unit::Choice, {0, 1, 2, 3}, 0,
+  {"master_volume", strings::kSetMasterVolume, CatVolume, strings::kHelpMasterVolume, Unit::Percent, kPercents, 100},
+  {"sonar_volume", strings::kSetSonarVolume, CatVolume, strings::kHelpSonarVolume, Unit::Percent, kPercents, 50},     // the Sonar bus
+  {"wall_volume", strings::kSetWallVolume, CatVolume, strings::kHelpWallVolume, Unit::Percent, kPercents, 50},
+  {"sound_volume", strings::kSetSoundVolume, CatVolume, strings::kHelpSoundVolume, Unit::Percent, kPercents, 50},     // the Cues bus
+  {"description_volume", strings::kSetDescriptionVolume, CatVolume, strings::kHelpDescriptionVolume, Unit::Percent, kPercents, 100},
+  // the world's time runs faster while a menu is up (menuspeed.cpp): its index into menuspeed's scales. 16 times by
+  // default (the user's call, 2026-11-30)
+  {"menu_speed", strings::kSetMenuSpeed, CatControls, strings::kHelpMenuSpeed, Unit::Choice, {0, 1, 2, 3}, 3,
    {strings::kOff, strings::kSpeed4, strings::kSpeed8, strings::kSpeed16}},
   // the mod's own lines: the game's language, or one chosen (core::lang::Code + 1; language.cpp). Each language named
   // in itself.

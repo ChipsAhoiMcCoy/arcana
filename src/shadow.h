@@ -3,7 +3,7 @@
 #include "ue/ue.h"
 
 namespace p3a::shadow {
-// The Shadows roaming a Tartarus floor, in sound (the Shadow alerts setting):
+// The Shadows roaming a Tartarus floor, in sound:
 //  - the nearest within 30 m snarls steadily from where it is, louder as it closes in and higher while it hunts the
 //    hero: bright facing him, duller as it turns away, wobbling too once he is behind it (a strike's advantage);
 //  - a Shadow that loses him again sounds a falling note (the game's own sound says it noticed him);

@@ -582,7 +582,6 @@ void tick() {
   if (!world::player_location(me)) return;
   std::vector<Seen> seen = look(me);
   strike_assist(seen, me);   // its own setting, and every swing logged
-  if (!settings::on(settings::ShadowAlerts)) return;
   mind_cues(seen, me);
   rare_cues(me);
   log_zones(seen, me);
@@ -614,7 +613,7 @@ void tick() {
   const audio::Pcm& drone = drone_pcm();
   if (!shadow_near) { audio::release_hold(kDroneId); return; }
   bool hunted = hunting(nearest->actor);
-  bool behind = std::cos(world::bearing(me, nearest->at) * kPi / 180.0f) < -0.2f && settings::on(settings::BehindPitch);
+  bool behind = std::cos(world::bearing(me, nearest->at) * kPi / 180.0f) < -0.2f;
   float off = off_front(*nearest, me);
   audio::hold(kDroneId, drone, hunted ? 1.5f : 1.3f, audio::fading(world::spot(me, nearest->at)),
               (behind ? 0.7f : 1.0f) * (hunted ? 1.3f : 1.0f), 1.0f - off / 180.0f, off > kBackTurnedDeg ? 0.75f : 0.0f);

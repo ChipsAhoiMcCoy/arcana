@@ -5,7 +5,6 @@
 #include "log.h"
 #include "seh.h"
 #include "msg.h"
-#include "settings.h"
 #include "devserver.h"
 #include "speech.h"
 #include "world.h"
@@ -32,20 +31,10 @@ Screen* animating() {
 }
 static Screen* g_keys_screen;
 static std::function<std::string()> g_keys;
-static std::string g_hint_due;   // an entry hint to speak once this tick's lines are out
 void set_keys(const strings::Hint& h) { set_keys([&h] { return std::string(h()); }); }
 void set_keys(std::function<std::string()> keys) {
   g_keys_screen = g_current;
   g_keys = std::move(keys);
-  // The option to hear them anyway, once per screen and set of keys: queued at the end of the tick, after the line
-  // the screen speaks next (screens name their keys just before speaking, and that line interrupts).
-  static Screen* said_screen;
-  static std::string said;
-  if (!settings::on(settings::EntryHints)) return;
-  std::string k = g_keys();
-  if (g_current == said_screen && k == said) return;
-  said_screen = g_current; said = k;
-  g_hint_due = k;
 }
 std::string keys() { return g_current && g_current == g_keys_screen && g_keys ? g_keys() : std::string(); }
 // Screens entered in this opening, with the titles spoken: coming back to one (from a submenu, a message window, a term
@@ -118,12 +107,8 @@ static Screen* best_active(bool over_only, std::vector<Screen*>* gone = nullptr)
   return best;
 }
 
-// The end of every tick: an entry hint queued by this tick's screen, after its lines (`hints`), and the menu host's
-// frame.
-static void end_tick(bool hints = true) {
-  if (hints && !g_hint_due.empty()) { speech::speak(g_hint_due, false); g_hint_due.clear(); }
-  menu::frame();
-}
+// The end of every tick: the menu host's frame.
+static void end_tick() { menu::frame(); }
 
 void tick() {
   // Another build of the game: every screen reads or drives it by fixed offsets, so none runs; the keys stay the game's.
@@ -169,7 +154,7 @@ void tick() {
     // script went on to something else (a boss's talk leaves its proc "between windows" through the whole battle, so
     // the wheel never came up, 2026-11-03).
     bool pressed = hooks::key_count() + input::pad_count() > modal_end;
-    if (!own && !pressed && best == g_current && (coming || msg::window_session_open())) { end_tick(false); return; }   // no screen ran: no hint of this tick's
+    if (!own && !pressed && best == g_current && (coming || msg::window_session_open())) { end_tick(); return; }
     was_modal = false;
     log::write(pressed ? "screens: re-enter at the player's press" : "screens: re-enter, the window's session ended");
     if (g_current && best == g_current) enter_current();

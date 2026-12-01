@@ -4,13 +4,14 @@ namespace p3a::settings {
 // The mod's options, saved to %LOCALAPPDATA%\Arcana\settings.ini (settings-dev.ini for dev launches), and the
 // mod settings menu that changes them: F2, or both triggers and View on a controller (the game's Config keys say so).
 // A new option: an Id here (in the menu's order: the table follows it), a row in settings.cpp's table, its name in strings.h, and its README line.
-enum Id { TurnedRooms, AlwaysDash, PoiRange, FloorOnly, WallTones, WallRange, ShadowAlerts, ShadowSight, SightRange, StrikeAssist, RelaxedReaper, AlwaysAdvantage, TownAreas,
+enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           Sonar, SonarScope, SonarRange, SonarExits, SonarDoors, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
+          SightRange, StrikeAssist, RelaxedReaper,
+          AlwaysAdvantage, TurnSummary,
+          VoicedLines, VoiceEndSound, Subtitles,
+          AudioDescription, TheurgyDescription, SceneDescription, SceneVoice, SceneSpeed,
           MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
-          BehindPitch,
-          VoicedLines, VoiceEndSound, Subtitles, EmoteMarks, AudioDescription, TheurgyDescription, SceneDescription, SceneVoice, SceneSpeed,
-          TurnSummary,
-          EntryHints, MenuSpeed, Language, CheckUpdates, Count };
+          MenuSpeed, Language, CheckUpdates, Count };
 int get(Id id);   // the value: 0/1, meters, percent, milliseconds or a choice's index
 inline bool on(Id id) { return get(id) != 0; }
 // VoicedLines: what the screen reader does with a line the game voices.

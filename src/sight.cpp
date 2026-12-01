@@ -65,7 +65,7 @@ constexpr uint32_t kReaperBit = 0x20000582;   // BIT 1410: set as the Reaper app
 constexpr float kFanStep = 5.0f;              // degrees between the fan's rays
 constexpr int kFanHalf = 6;                   // rays to each side of the hero's bearing (60 degrees in all)
 constexpr int kTickTraces = 40;               // traces in all, a tick (past it, rays count as unblocked)
-constexpr float kBehindRate = 0.84f;          // "Lower pitch behind you", as the sonar
+constexpr float kBehindRate = 0.84f;          // a sound behind plays lower, as the sonar's
 
 // knobs (dev route /sight)
 float g_gain = 1.0f;        // a zone's loudness at its edge
@@ -382,7 +382,7 @@ static void tick_body() {
     for (auto& [key, h] : g_heard) if (h.on) log::writef("sight: #{} zone quiet; its edge came within {:.1f} m (volume {:.2f})", std::get<0>(key), h.closest / 100.0f, h.level_at);
     g_heard.clear();
   };
-  if (!settings::on(settings::ShadowSight) || !world::in_control()) { quiet_all(); g_watch.clear(); return; }
+  if (!world::in_control()) { quiet_all(); g_watch.clear(); return; }
   FVector mef;
   if (!world::player_location(mef)) { quiet_all(); return; }
   const Vec3 me{mef.x, mef.y, mef.z};
@@ -453,7 +453,7 @@ static void tick_body() {
   for (int s = 0; s < kZones; ++s) if (!used[s]) audio::release_hold(kZoneHold + s);
   for (const Heard1& h : zones) {
     audio::Spot at = world::spot(mef, FVector{h.z.at.x, h.z.at.y, me.z});
-    float rate = h.rate * (at.ahead < -0.2f && settings::on(settings::BehindPitch) ? kBehindRate : 1.0f);
+    float rate = h.rate * (at.ahead < -0.2f ? kBehindRate : 1.0f);
     audio::hold(kZoneHold + slots[h.key], zone_pcm(), h.level * g_gain, at, rate, 1.0f, 0.0f);
   }
   g_slot.swap(slots);
@@ -489,8 +489,8 @@ void install() {
     if (dev::has(r, "reset")) { g_match = g_missed = g_false = 0; g_busy_us = g_max_us = 0; g_busy_ticks = g_max_traces = 0; }
     if (dev::has(r, "demo")) { int w = (int)dev::arg_num(r, "demo", 0); return dev::on_game([w] { demo(w); return std::string("ok\n"); }); }
     return dev::on_game([] {
-      std::string s = std::format("on={} range={:.0f} cm dashing={} blind={} hidden={}{} traces={} gain={:.2f} bed={:.2f} tone={:.2f} spread={:.2f}\n",
-                                  settings::on(settings::ShadowSight), g_range_dev > 0 ? g_range_dev : settings::get(settings::SightRange) * 100.0f, g_dashing,
+      std::string s = std::format("range={:.0f} cm dashing={} blind={} hidden={}{} traces={} gain={:.2f} bed={:.2f} tone={:.2f} spread={:.2f}\n",
+                                  g_range_dev > 0 ? g_range_dev : settings::get(settings::SightRange) * 100.0f, g_dashing,
                                   g_blind.empty() ? "-" : g_blind, g_hidden, g_hidden ? std::format(" (#{})", g_hidden_by) : "", g_traces, g_gain, g_bed_gain,
                                   g_bed_tone, g_bed_spread);
       for (auto& [key, slot] : g_slot) {

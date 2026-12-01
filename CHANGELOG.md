@@ -4,6 +4,10 @@
 
 ### Changed
 
+- The mod settings are shorter and regrouped. Always dash, Shadow alerts, Shadow sight, Lower pitch behind you and Keep your heading through passages are no longer settings: they are always on. Shadow sight range, Strike assist and Relaxed Reaper rate are in a new Tartarus category, Always advantage is under Battle, and Volume comes after Audio description. The Sound category is gone with its last row. The categories now run Exploring, Sonar, Tartarus, Battle, Dialogue, Audio description, Volume, Controls and help, Language, Updates.
+- Menu animation speed is 16 times by default for a new install. A settings file you already have keeps its saved speed.
+- The Menu key hints on entry setting is removed: F1 (both triggers + Menu) reads a menu's keys.
+- The marks that pop over a character's head (the exclamation mark, the sweat drop, "Zzz") are no longer said, and the Emote marks setting is removed.
 - "New mail" no longer comes before the place you arrive in. The game delivers most texts as a new area loads, and the mod said "New mail" right then, before you could move. It is now said with the area's name ("Iwatodai Dorm, Lounge. New mail"), and a text that arrives while you walk around is said once you can move.
 - Game over: one press of Space or Enter (A) now ends the poem with the game's pause sound once (it played twice) and goes straight to a short fade. With Menu animation speed on, the fade and the list of what to do open at that speed: the list is read about a third of a second after the press, where it took two seconds.
 - The victory screen no longer reads the whole page at once. Each page says the line it lands on with its position ("3394 EXP, 1 of 3", "Level up! Yukari, level 15, 3 of 5"), and the up and down arrows go through the rest: the items, each level up, the hero's HP and SP. A Persona's level-up page says its name and level; the skill it learned and the stats that rose are the lines below.

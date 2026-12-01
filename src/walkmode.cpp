@@ -38,7 +38,7 @@ static bool g_on = false;
 
 bool on() { return g_on; }
 
-// ---- always dash (settings::AlwaysDash) ----
+// ---- always dash ----
 // The setter is hooked: the game hands it "Dash held and allowed" each frame; with the option on, the daily hero
 // (FldPlayerDailyComp: never the Tartarus or Episode Aigis dungeon hero, FldPlayerDungeonComp) gets "allowed and Dash
 // not held" instead, while the player has him (world::exploring) and Alt is not held (Alt walks: the Dash flag is
@@ -53,7 +53,7 @@ constexpr uint32_t kNoDashFlag = 0x40000075;
 static bool g_dash_turned = false;   // this frame's dash was the option's (/walkmode)
 
 static bool always_dash_for(UObject* comp) {
-  if (!settings::on(settings::AlwaysDash) || g_on || !comp || !world::exploring()) return false;
+  if (g_on || !comp || !world::exploring()) return false;
   static UClass* daily = nullptr;
   if (!daily) daily = find_class("FldPlayerDailyComp");
   return daily && is_a(comp, daily);
@@ -126,8 +126,8 @@ void install() {
     bool flip = dev::has(r, "toggle");
     return dev::on_game([flip] {
       if (flip) g_dev = !g_dev;
-      std::string s = std::format("walking {} (Alt {}, dev {}), auto-walk {}, kept {}, always dash {} (hooked {}, this frame {})\n", g_on, keys::alt_held(),
-                                  g_dev, nav::walking(), g_kept.size(), settings::on(settings::AlwaysDash), g_set_dash != nullptr, g_dash_turned);
+      std::string s = std::format("walking {} (Alt {}, dev {}), auto-walk {}, kept {}, always dash (hooked {}, this frame {})\n", g_on, keys::alt_held(),
+                                  g_dev, nav::walking(), g_kept.size(), g_set_dash != nullptr, g_dash_turned);
       if (UObject* p = world::player())
         for (const char* name : {"FldPlayerDailyComp", "FldPlayerDungeonComp"}) {
           UObject* comp = get<UObject*>(p, name);

@@ -2,7 +2,7 @@
 #include <string>
 
 namespace p3a::sight {
-// Where Tartarus Shadows can see the hero, in sound (the Shadow sight setting):
+// Where Tartarus Shadows can see the hero, in sound:
 //  - the edge: each nearby Shadow's sight sizzles from its point nearest the hero, louder and higher as that edge
 //    nears, within the Shadow sight range;
 //  - hidden: a muffled hum while the hero stands inside a Shadow's sight but a wall blocks its view.

@@ -147,7 +147,7 @@ bool player_velocity(FVector& out) {
 // 260, Run 640, Dash 910). The game's own movement (FUN_1411302c0) sets CharacterMovement.MaxWalkSpeed from it each
 // frame its input is held, and back to 0 when it is not: input from anyone else, with the speed left at 0, moves
 // nobody (the first try at direct movement, "ignored", 2026-11-14). Its order: Assault while bEnableAssault, Dash
-// while bEnableDash (the Dash key, or the Always dash option: walkmode.cpp), else Run.
+// while bEnableDash (the Dash key, or always dash outside Tartarus: walkmode.cpp), else Run.
 static float push_speed(UObject* p) {
   for (const char* comp : {"FldPlayerDailyComp", "FldPlayerDungeonComp"}) {
     UObject* c = get<UObject*>(p, comp);

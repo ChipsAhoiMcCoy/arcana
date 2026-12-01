@@ -526,7 +526,6 @@ inline constexpr Hint kModSettingsKeys{"Up and down arrows choose, Tab and Shift
 // Its categories, in order.
 inline constexpr Tr kCatExploring{"Exploring"};
 inline constexpr Tr kCatSonar{"Sonar"};
-inline constexpr Tr kCatSound{"Sound"};
 inline constexpr Tr kCatVolume{"Volume"};
 inline constexpr Tr kCatDialogue{"Dialogue"};
 inline constexpr Tr kCatDescription{"Audio description"};
@@ -572,16 +571,11 @@ inline constexpr Tr kHelpSonarScope{"Which points the sonar plays: everything ne
 inline constexpr Tr kHelpSonarRange{"How far away a thing can be and still sound."};
 inline constexpr Tr kHelpSonarKind{"Whether this kind of thing sounds. Changing it plays its sound."};
 inline constexpr Tr kHelpSonarVolume{"How loud the sonar's sounds are. Changing it plays one."};
-inline constexpr Tr kHelpShadowSight{"In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way."};
 inline constexpr Tr kHelpSightRange{"How far from the edge of a Shadow's sight you start to hear it."};
-inline constexpr Tr kHelpShadowAlerts{"In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you."};
-inline constexpr Tr kHelpTurnedRooms{"In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere."};
 inline constexpr Tr kHelpStrikeAssist{"In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same."};
 inline constexpr Tr kHelpRelaxedReaper{"In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off."};
 inline constexpr Tr kHelpTownAreas{"The town map also says which area of a destination each person is in, and each entrance, on the map and in the list on M, says who is in its area. The game's map shows only who is at a destination."};
 inline constexpr Tr kHelpAlwaysAdvantage{"Every battle you start by touching a Shadow begins with your advantage, even when it faces you or reaches you first. Boss and story battles stay as they are."};
-inline constexpr Tr kHelpAlwaysDash{"Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too."};
-inline constexpr Tr kHelpBehindPitch{"Sounds whose source is behind you play lower."};
 inline constexpr Tr kHelpPoiRange{"How far the points of interest list reaches."};
 inline constexpr Tr kHelpFloorOnly{"In a place with several floors, the points of interest list and the sonar leave out everything on the other floors. The stairs between floors stay."};
 inline constexpr Tr kHelpMasterVolume{"Every sound the mod plays. The game's own sounds follow the game's settings."};
@@ -590,11 +584,9 @@ inline constexpr Tr kHelpWallVolume{"How loud the wall tones are."};
 inline constexpr Tr kHelpWallRange{"How far away a wall starts to sound. Shorter keeps the tones for walls close by."};
 inline constexpr Tr kHelpMenuSpeed{"Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations."};
 inline constexpr Tr kHelpTurnSummary{"Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP."};
-inline constexpr Tr kHelpEntryHints{"Menus say their keys after their first line. Off, F1 still reads them."};
 inline constexpr Tr kHelpVoicedLines{"What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read."};
 inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing."};
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
-inline constexpr Tr kHelpEmoteMarks{"The marks that pop over a character's head (the exclamation mark, the sweat drop, \"Zzz\") are said as they appear, in story scenes and in the field: \"Fuuka, awkward\"."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
 inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle is described as it plays: by a narrator's voice, or read by the screen reader."};
 inline constexpr Tr kHelpSceneDescription{"What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only."};
@@ -663,16 +655,11 @@ inline constexpr Tr kSetSonarFragments{"Twilight Fragments"};
 inline constexpr Tr kSetSonarVolume{"Sonar"};
 inline constexpr Tr kSonarOn{"Sonar on"};
 inline constexpr Tr kSonarOff{"Sonar off"};
-inline constexpr Tr kSetShadowAlerts{"Shadow alerts"};
-inline constexpr Tr kSetShadowSight{"Shadow sight"};
 inline constexpr Tr kSetSightRange{"Shadow sight range"};
-inline constexpr Tr kSetTurnedRooms{"Keep your heading through passages"};
 inline constexpr Tr kSetStrikeAssist{"Strike assist"};
-inline constexpr Tr kSetAlwaysDash{"Always dash"};
 inline constexpr Tr kSetRelaxedReaper{"Relaxed Reaper rate"};
 inline constexpr Tr kSetAlwaysAdvantage{"Always advantage"};
 inline constexpr Tr kSetTownAreas{"Town map areas"};
-inline constexpr Tr kSetBehindPitch{"Lower pitch behind you"};
 inline constexpr Tr kSetPoiRange{"Points of interest range"};
 inline constexpr Tr kSetFloorOnly{"Same floor only"};
 inline constexpr Tr kSetMasterVolume{"Master"};
@@ -682,7 +669,6 @@ inline constexpr Tr kSetWallRange{"Wall tone range"};
 inline constexpr Tr kWallContinuous{"continuous"};
 inline constexpr Tr kWallMoving{"only while moving"};
 inline constexpr Tr kSetTurnSummary{"HP and SP at each turn"};
-inline constexpr Tr kSetEntryHints{"Menu key hints on entry"};
 inline constexpr Tr kSetMenuSpeed{"Menu animation speed"};
 inline constexpr Tr kSpeed4{"4 times"};
 inline constexpr Tr kSpeed8{"8 times"};
@@ -693,7 +679,6 @@ inline constexpr Tr kVoicedName{"speaker's name only"};
 inline constexpr Tr kVoicedSilent{"not read, the voice plays alone"};
 inline constexpr Tr kSetVoiceEndSound{"When a line ends"};
 inline constexpr Tr kSetSubtitles{"Read subtitles"};
-inline constexpr Tr kSetEmoteMarks{"Emote marks"};
 inline constexpr Tr kSetAudioDescription{"Movies"};
 inline constexpr Tr kSetTheurgyDescription{"Theurgies"};
 inline constexpr Tr kSetSceneDescription{"3D scenes"};
@@ -902,12 +887,6 @@ inline constexpr Hint kFusingKeys{"Tab pauses the animation and offers to skip i
 // cancelled.
 inline constexpr Hint kSkipPrompt{"Paused. Tab skips, Escape resumes.", "Paused. The Menu button skips, B resumes."};
 inline constexpr Tr kSkipResumed{"Resumed."};
-// An emote mark over a character (the game's handwritten "!", "?", sweat drop ...), in the field and in story scenes:
-// "Junpei, surprised". kEmotes follows EAtlEvtHandwritingType (anger twice, sweat drop twice).
-inline constexpr Tr kEmoteFmt{"{0}, {1}"};
-inline constexpr Tr kEmoteYou{"You"};
-inline constexpr Tr kEmotes[] = {"angry", "angry", "calling out", "knocking", "surprised", "awkward", "shocked", "puzzled",
-                                 "startled", "awkward", "woof", "whimpering", "asleep", "irritated", "listening"};
 inline constexpr Hint kInheritSkill{"Up and down arrows move, Space takes a skill or puts it back, Escape back.", "Up and down move, A takes a skill or puts it back, B back."};
 inline constexpr Hint kFusionConfirmKeys{"Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.", "A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back."};
 // Config (System > Config, and the title screen's)

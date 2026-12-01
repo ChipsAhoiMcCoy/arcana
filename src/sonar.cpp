@@ -46,7 +46,7 @@ constexpr int kMaxPerKind = 2;         // a corridor of students must not drown 
 // (the user, 2026-11-13: beside a thing it was hard to tell among the others).
 constexpr float kCloseM = 2.5f;
 constexpr float kCloseDuckDb = 10.0f;
-constexpr float kBehindRate = 0.84f;   // "Lower pitch behind you": three semitones down
+constexpr float kBehindRate = 0.84f;   // a sound behind plays lower: three semitones down
 constexpr ULONGLONG kRescanMs = 250;   // how often the list of things is read again (their sounds are placed per pulse)
 constexpr float kLookAheadCm = 300.0f; // how far past the range that reading looks
 
@@ -146,7 +146,7 @@ Voice voice(int kind, const audio::Spot& at) {
   Voice v;
   // Lower behind: in the top-down mode too (behind is the south there). The stereo model's darkening behind barely reaches
   // the exit's thump or the door's knocks, so without it they sounded the same north and south.
-  v.rate = at.ahead < -0.2f && settings::on(settings::BehindPitch) ? kBehindRate : 1.0f;
+  v.rate = at.ahead < -0.2f ? kBehindRate : 1.0f;
   v.pcm = cue(kind);
   return v;
 }
@@ -447,7 +447,7 @@ void demo(int kind, bool behind) {
   audio::Spot s{};   // straight ahead
   s.dist_m = 2.0f;
   if (behind) s.ahead = -1;
-  bool lower = behind && settings::on(settings::BehindPitch);
+  bool lower = behind;
   audio::play(cue(kind), 1.0f, s, audio::Bus::Sonar, lower ? kBehindRate : 1.0f);
 }
 
