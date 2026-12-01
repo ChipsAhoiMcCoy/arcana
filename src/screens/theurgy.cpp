@@ -6,6 +6,8 @@
 // (+0xCC the current one's id; +0x1A8 TArray<short> ids).
 #include "screens/menu.h"
 #include "screens/util.h"
+#include "screens/next_cue.h"
+#include "log.h"
 #include "bmdfile.h"
 #include "core/bmd.h"
 #include "core/strings.h"
@@ -54,10 +56,24 @@ class TheurgyMenu : public MenuScreen {
   // moves to each (Ken's awakening, 10/6: Divine Retribution, then Divine Intervention at +0x114 = 1, the flags
   // cleared; the second went unsaid, 2026-11-03).
   int obtained_said_ = 0;
+  int scene_state_ = -1;
+  NextCue next_{"theurgy"};
   void background() override {
     UObject* o = ui_.get();
     int st = o ? i32(o, 0x34) : 0;
-    if (st < 2 || st > 0xD) { if (st == 0 || st >= 0x11) obtained_said_ = 0; return; }
+    // Its OK (the user's report, 2026-12-01: no "Next" on Yukari's and Akihiko's cards): the scene waits for the
+    // decide button in state 5 (the cards a Social Link event gives: MASTERY_THEURGIA_DRAW, 2-6) or 0xB (a Theurgy the
+    // story gives: GET_THEURGIA_SKILL_DRAW, 7-0xD), measured 2026-12-01. The field under it asks for OK the whole
+    // time, so the game's state is the sign. The cue is due again each time the scene comes back to a wait.
+    bool scene = st >= 2 && st <= 0xD, waits = st == 5 || st == 0xB;
+    if (st != scene_state_) {
+      log::writef("theurgy: state {} -> {}", scene_state_, st);
+      if (scene && (!next_.armed() || waits)) next_.arm();
+      scene_state_ = st;
+    }
+    if (!scene) next_.disarm();
+    next_.tick(waits, true);
+    if (!scene) { if (st == 0 || st >= 0x11) obtained_said_ = 0; return; }
     auto* a = arr<uint8_t>(o, 0x140);
     // No carousel: the PERSONALITY card a dorm hangout ends on (Akihiko's hotpot, MASTERY_THEURGIA_DRAW(4) after
     // ADD_SPECIAL_SKILL(4, 907)): the character (+0xCC), their gauge condition and the characteristic the hangout

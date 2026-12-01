@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A new Theurgy or Combat Characteristic (the card a Social Link event or the story shows) now gives the "Next" cue once it takes your key. It gave none.
+- A new Social Link (and a rank MAX) gives the "Next" cue once its poem takes your key, as well as on the card after it. The poem waited in silence.
+
 ## 0.9.0
 
 ### Changed

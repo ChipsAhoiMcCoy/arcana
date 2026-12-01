@@ -40,9 +40,28 @@ class RankUpScreen : public Screen {
   social::Card card_;
   WeakObj spoken_;   // the card last read out: a message window closing re-enters it (a later card can reuse its address)
   bool what_said_ = false, card_said_ = false;
-  // Its OK: the cue once the card has turned in and the game asks for OK (next_cue.h). The poem before a new link's
-  // card does not take OK, nor the card while it turns in.
+  // Its OK (next_cue.h), from the manager's state (byte +0x2B0, set by exe+0x138bec0; its handler exe+0x13a04e0):
+  // 3 the poem (a new link, rank MAX), which takes OK once its lines are all in (the poem draw's +0x2BA: OK then brings
+  // the card; before that OK only hurries the line coming in); 4 the card turning in (no OK); 5 the card waiting for
+  // OK; 7-9 a broken link's card (mode 3), waiting in 9. A new link has two OKs, each with its cue (the user's
+  // report, 2026-12-01: the poem waited for OK in silence, only the card had the cue).
   NextCue next_{"rank_up"};
+  int state_ = -1;
+  int state() {
+    UObject* m = manager();
+    int st = -1;
+    if (m) guarded([&] { st = *((uint8_t*)m + 0x2B0); });
+    return st;
+  }
+  // The poem's lines are all in: AUIRankUpDraw.PoetryActor (+0x2B8) -> pUIPoetryDraw (+0x2B8), its flag +0x2BA.
+  bool poem_waits() {
+    UObject* m = manager();
+    UObject* a = m ? get<UObject*>(m, "PoetryActor") : nullptr;
+    UObject* d = a && is_live(a) ? get<UObject*>(a, "pUIPoetryDraw") : nullptr;
+    bool done = false;
+    if (d && is_live(d)) guarded([&] { done = *((uint8_t*)d + 0x2BA) != 0; });
+    return done;
+  }
 
   // Reads the card's rank and link (every read tells the social module the card is up).
   void read() {
@@ -187,7 +206,7 @@ class RankUpScreen : public Screen {
     screens::set_keys(d == spoken_ && mode_ == 5 ? strings::kGameOverKeys : strings::kSpaceContinues);
     if (d == spoken_) return;
     spoken_ = d;
-    rank_ = -1; arcana_ = 0;
+    rank_ = -1; arcana_ = 0; state_ = -1;
     what_said_ = card_said_ = false;
     skipping_ = was_paused_ = false;
     presses_ = msg::press_count();
@@ -224,7 +243,14 @@ class RankUpScreen : public Screen {
     } else if (was <= 0 && rank_ > 0) {
       speak_card();   // the rank arrived after the card was read
     }
-    next_.tick(card_said_ && finished(card));
+    // The poem's cue given, the card's is due once the poem has gone.
+    int st = state();
+    if (st != state_) {
+      if (state_ == 3 && next_.armed()) next_.arm();
+      state_ = st;
+    }
+    bool waits = (st == 3 && poem_waits()) || (card_said_ && (st == 5 || st == 9));
+    next_.tick(waits, true);
   }
   std::string describe() override {
     if (mode_ == 5) return line_;
