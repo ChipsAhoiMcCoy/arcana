@@ -123,4 +123,12 @@ bool banner_said_elsewhere(std::string_view name) {
   return name.starts_with("jyokyohelp_SET_BAD_") || name == "jyokyohelp_BADSTATUS_REC" || name.starts_with("jyokyohelp_BLANK") ||
          name.starts_with("jyokyohelp_LOCALIZATION");
 }
+
+bool banner_is_menu_refusal(std::string_view name) {
+  for (std::string_view n : {"jyokyohelp_HP_PLAYER", "jyokyohelp_SP_PLAYER", "jyokyohelp_NO_TARGET", "jyokyohelp_NO_SHIFT",
+                             "jyokyohelp_EXCESS", "jyokyohelp_ALREADY", "jyokyohelp_DONTUSE", "jyokyohelp_ESCAPE_IMPOSS",
+                             "jyokyohelp_TRG_ORGIAM_SH", "jyokyohelp_TRG_ORGIAM_AI"})
+    if (name == n) return true;
+  return false;
+}
 }  // namespace p3a::core

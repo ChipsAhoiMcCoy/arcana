@@ -195,6 +195,10 @@ inline constexpr Tr kChooseTarget{"Choose target"};
 inline constexpr Tr kAllEnemies{"all enemies"};
 inline constexpr Tr kAllAllies{"all allies"};
 inline constexpr Tr kAllUnits{"everyone"};
+// A stat change that landed on a whole side at once, in front of the game's words: "Party: Attack up!".
+inline constexpr Tr kPartySide{"Party"};
+inline constexpr Tr kEnemySide{"Enemies"};
+inline constexpr Tr kBothSides{"Everyone"};
 inline constexpr Hint kAllTargetsKeys{"Space to confirm, Escape to cancel.", "A to confirm, B to cancel."};
 // EBtlDataAnalyze 0..6: normal, null, repel, drain, weak, resist, unknown
 inline constexpr Tr kAttrNames[] = {"Slash", "Strike", "Pierce", "Fire", "Ice", "Elec", "Wind", "Light", "Dark"};
@@ -229,14 +233,14 @@ inline constexpr Tr kYen{"yen"};
 inline constexpr Tr kPrice{"Price"};
 inline constexpr Tr kLevelUp{"Level up!"};
 // EBtlDataBadStatus 0..13
-inline constexpr Tr kBadStatus[] = {"is dizzy", "is charmed", "is distressed", "panics", "is afraid", "is enraged", "is frozen", "is shocked",
+inline constexpr Tr kBadStatus[] = {"is dizzy", "is charmed", "is distressed", "is confused", "is afraid", "is enraged", "is frozen", "is shocked",
                                             "is poisoned", "", "", "", "", "is down"};
 // An ailment ending (EBtlDataBadStatus 0..8, 13 an enemy's Down; empty = not said).
-inline constexpr Tr kBadStatusEnds[] = {"is no longer dizzy", "is no longer charmed", "is no longer distressed", "is no longer panicked",
+inline constexpr Tr kBadStatusEnds[] = {"is no longer dizzy", "is no longer charmed", "is no longer distressed", "is no longer confused",
                                         "is no longer afraid", "is no longer enraged", "is no longer frozen", "is no longer shocked",
                                         "is no longer poisoned", "", "", "", "", "gets back up"};
 // A unit's ailments as they stand (EBtlDataBadStatus; empty = not said): on focus and in the details.
-inline constexpr Tr kAilments[] = {"Dizzy", "Charmed", "Distressed", "Panicked", "Afraid", "Enraged", "Frozen", "Shocked",
+inline constexpr Tr kAilments[] = {"Dizzy", "Charmed", "Distressed", "Confused", "Afraid", "Enraged", "Frozen", "Shocked",
                                             "Poisoned", "Orgia Mode", "Overheated", "Time bomb", "", "Down"};
 inline constexpr Tr kNoAilments{"No ailments"};
 inline constexpr Tr kNoEffects{"No buffs or debuffs"};
@@ -946,6 +950,9 @@ inline constexpr Tr kTheurgy{"Theurgy"};
 inline constexpr Tr kBuffs[] = {"attack up", "attack down", "defense up", "defense down", "agility up", "agility down"};
 inline constexpr Tr kCharged{"Charged"};
 inline constexpr Tr kConcentrating{"Concentrating"};
+// Rebellion and Revolution (EBtlDataSupportTable 8 HIRISK, 9 RISKHG), as the game's banners name them.
+inline constexpr Tr kCritUp{"Critical rate up"};
+inline constexpr Tr kCritWayUp{"Critical rate way up"};
 inline constexpr Tr kPhysicalShield{"Physical attacks reflected"};
 inline constexpr Tr kMagicShield{"Magic attacks reflected"};
 inline constexpr Tr kAilmentsDoubled{"Ailments land more easily"};

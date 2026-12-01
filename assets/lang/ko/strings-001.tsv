@@ -208,7 +208,7 @@ Level up!	레벨 업!
 is dizzy	현기증 상태가 됨
 is charmed	뇌쇄 상태가 됨
 is distressed	동요 상태가 됨
-panics	패닉 상태가 됨
+is confused	혼란 상태가 됨
 is afraid	공포 상태가 됨
 is enraged	자포자기 상태가 됨
 is frozen	동결 상태가 됨
@@ -218,7 +218,7 @@ is down	다운됨
 Dizzy	현기증
 Charmed	뇌쇄
 Distressed	동요
-Panicked	패닉
+Confused	혼란
 Afraid	공포
 Enraged	자포자기
 Frozen	동결

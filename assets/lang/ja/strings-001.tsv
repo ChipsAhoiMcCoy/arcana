@@ -208,7 +208,7 @@ Level up!	レベルアップ！
 is dizzy	めまい状態
 is charmed	悩殺状態
 is distressed	動揺状態
-panics	混乱状態
+is confused	混乱状態
 is afraid	恐怖状態
 is enraged	ヤケクソ状態
 is frozen	凍結状態
@@ -218,7 +218,7 @@ is down	ダウン
 Dizzy	めまい
 Charmed	悩殺
 Distressed	動揺
-Panicked	混乱
+Confused	混乱
 Afraid	恐怖
 Enraged	ヤケクソ
 Frozen	凍結

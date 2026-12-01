@@ -363,6 +363,8 @@ class BtlWords {
     for (int i = 0; i < 6; ++i) { int type = hud_buff(a, i); effect(type >= 0, type, strings::kBuffs[i]); }
     effect(has_support(a, 21), 21, strings::kCharged);
     effect(has_support(a, 22), 22, strings::kConcentrating);
+    effect(has_support(a, 9), 9, strings::kCritWayUp);
+    effect(has_support(a, 8), 8, strings::kCritUp);
     effect(has_support(a, 19), 19, strings::kPhysicalShield);
     effect(has_support(a, 20), 20, strings::kMagicShield);
     for (int i = 0; i < 4; ++i) effect(has_support(a, 15 + i), 15 + i, strings::kWalls[i]);
@@ -416,7 +418,8 @@ class BtlWords {
     std::string out;
     for (int i = 0; i < 6; ++i) if (hud_buff(a, i) >= 0) out += std::string(", ") + strings::kBuffs[i];
     static const std::pair<int, const strings::Tr*> marks[] = {
-        {21, &strings::kCharged}, {22, &strings::kConcentrating}, {19, &strings::kPhysicalShield}, {20, &strings::kMagicShield}};
+        {21, &strings::kCharged}, {22, &strings::kConcentrating}, {9, &strings::kCritWayUp}, {8, &strings::kCritUp},
+        {19, &strings::kPhysicalShield}, {20, &strings::kMagicShield}};
     for (auto& [type, word] : marks) if (has_support(a, type)) out += std::string(", ") + word->c_str();
     return out;
   }

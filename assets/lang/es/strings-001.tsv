@@ -208,7 +208,7 @@ Level up!	¡Subes de nivel!
 is dizzy	sufre mareo
 is charmed	sufre encanto
 is distressed	sufre angustia
-panics	entra en pánico
+is confused	está confundido
 is afraid	sufre miedo
 is enraged	sufre furia
 is frozen	sufre congelación
@@ -218,7 +218,7 @@ is down	cae al suelo
 Dizzy	Mareo
 Charmed	Encanto
 Distressed	Angustia
-Panicked	Pánico
+Confused	Confusión
 Afraid	Miedo
 Enraged	Furia
 Frozen	Congelación

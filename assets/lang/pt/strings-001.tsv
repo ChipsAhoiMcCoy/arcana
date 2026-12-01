@@ -208,7 +208,7 @@ Level up!	Subiu de nível!
 is dizzy	sofre tontura
 is charmed	sofre encanto
 is distressed	sofre angústia
-panics	entra em pânico
+is confused	está confuso
 is afraid	fica com medo
 is enraged	entra em fúria
 is frozen	sofre congelamento
@@ -218,7 +218,7 @@ is down	cai
 Dizzy	Tontura
 Charmed	Encanto
 Distressed	Angústia
-Panicked	Pânico
+Confused	Confusão
 Afraid	Medo
 Enraged	Fúria
 Frozen	Congelamento

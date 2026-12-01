@@ -186,18 +186,23 @@ class BattleScreen : public Screen {
     }
     popups_seen_.swap(live);
   }
-  // The one unit an action hits (ABtlActor.GetActionTargets), null for none or several.
-  UObject* attacked(UObject* action) {
+  // Every unit an action hits (ABtlActor.GetActionTargets).
+  std::vector<UObject*> action_targets(UObject* action) {
     UFunction* f = action ? find_function(class_of(action), "GetActionTargets") : nullptr;
-    if (!f) return nullptr;
+    if (!f) return {};
     Params p(f);
-    if (!call(action, p)) return nullptr;
+    if (!call(action, p)) return {};
     auto* a = p.at<TArray<UObject*>>("ReturnValue");
-    if (!a || !a->data) return nullptr;
-    UObject* one = a->num == 1 ? a->data[0] : nullptr;
+    if (!a || !a->data) return {};
+    std::vector<UObject*> out(a->data, a->data + std::max(a->num, 0));
     msg::game_free(a->data);
     a->data = nullptr;
-    return one;
+    return out;
+  }
+  // The one unit an action hits, null for none or several.
+  UObject* attacked(UObject* action) {
+    auto t = action_targets(action);
+    return t.size() == 1 ? t[0] : nullptr;
   }
   // The situation banner (BP_BtlGuiJyokyoHelp_C, "jyokyohelp" in BMD_BtlJyokyoHelp): the box the game slides in for
   // what a turn did beyond its damage, a boss's warnings above all: "... is charging up...", "... has set its
@@ -293,6 +298,27 @@ class BattleScreen : public Screen {
       if (core::bmd::var_slot(fn) == 0) return true;
     return false;
   }
+  // "Party" or "Enemies" when the action under way hits several units of the banner's side, one of them the
+  // banner's own unit, "Everyone" when it hits both sides; "" otherwise (one target, or no action behind it).
+  std::string side_of_help(UObject* btl, UObject* help) {
+    UObject* action = get<UObject*>(btl, "CurrentAction");
+    int genus = get<int32_t>(help, "genus"), id = get<int32_t>(help, "ID");
+    if (!action || (genus != 1 && genus != 2)) return {};
+    bool enemies = genus == 2;
+    int on_side = 0, other_side = 0;
+    bool has_unit = false;
+    for (UObject* t : action_targets(action)) {
+      auto u = units_.find(WeakObj::of(t).key());
+      if (u == units_.end()) continue;
+      if (u->second.enemy != enemies) { ++other_side; continue; }
+      ++on_side;
+      if (w_.unit_int("GetUnitID", t) == id) has_unit = true;
+    }
+    if (!has_unit || on_side + other_side < 2) return {};
+    // Both sides at once (Stagnant Air: one banner, an enemy's ID, 2026-11-30): everyone.
+    if (other_side) return strings::kBothSides.c_str();
+    return enemies ? strings::kEnemySide.c_str() : strings::kPartySide.c_str();
+  }
   void watch_help(UObject* btl) {
     std::set<WeakObj::Key> live;
     for (UObject* h : watch::all(helps_)) {
@@ -316,11 +342,15 @@ class BattleScreen : public Screen {
       if (!core::has_words(text)) continue;
       // A stat change's words name nobody ("Attack reverted!", "Defense up!": jyokyohelp_BATK_MATK_RES, _DEF_RESET_PLA,
       // 2026-11-30), but the banner is still one unit's (genus, ID): its name goes in front, as a hit's banner has it.
-      // Not while a command menu is up: the menus' own refusals ("Insufficient SP!", BP_BtlGuiComponent,
-      // BP_BtlGuiShiftSelect, BP_BtlTargetSelect, BP_BtlStrategyInstruct) all pass genus 1, ID 1 whoever is acting,
-      // so their unit would read as the hero; they answer the player's own press anyway.
-      if (gui_state() == 0 && !names_unit(*file, d.dialog, d.page_no))
-        if (std::string who = help_name(btl, h); !who.empty()) text = std::format("{}: {}", who, text);
+      // Not on a command menu's own refusal ("Insufficient SP!"): those pass genus 1, ID 1 whoever is acting, so their
+      // unit would read as the hero; they answer the player's own press anyway. A stat change can come up while a
+      // menu is: a whole-side skill's second banner ("Defense drop extended!" for the targets that had it already)
+      // lands after the next turn's wheel opened (2026-11-30), and keeps its name.
+      // A skill on a whole side (Matarukaja, Marakunda) makes one banner, its unit the last target (2026-11-30:
+      // Matarukaja read as "Aigis: Attack up!"): with the action on several units of the banner's side, the side.
+      if (!core::banner_is_menu_refusal(name) && !names_unit(*file, d.dialog, d.page_no))
+        if (std::string who = side_of_help(btl, h); !who.empty() || !(who = help_name(btl, h)).empty())
+          text = std::format("{}: {}", who, text);
       log::writef("battle: banner {}{} (genus {}, ID {}, flags {})", name, from_file ? " (from the file)" : "",
                   get<int32_t>(h, "genus"), get<int32_t>(h, "ID"), get<int32_t>(h, "flags"));
       speech::speak(text, false);
@@ -532,6 +562,9 @@ class BattleScreen : public Screen {
     // An enemy new to a battle that already had some (a summon, reinforcements, the next wave) is said as it comes in:
     // the watch only spoke of units it had seen before. The battle's first enemies are the encounter's, not news.
     bool had_enemies = std::any_of(units_.begin(), units_.end(), [](auto& kv) { return kv.second.enemy; });
+    // The game clears every ailment once the last enemy is gone: not one wearing off ("Junpei is no longer poisoned"
+    // just before Victory, 2026-11-30).
+    bool foes_left = std::any_of(units_.begin(), units_.end(), [](auto& kv) { return kv.second.enemy && kv.second.hp > 0; });
     for (const char* list : {"PlayerList", "EnemyList"}) {
       auto* a = field<TArray<UObject*>>(core, list);
       for (int i = 0; a && i < a->num; ++i) {
@@ -584,7 +617,7 @@ class BattleScreen : public Screen {
           // An ailment ending on a unit still standing, by name (the game's own banner, BADSTATUS_REC, names no one
           // and is not said). Death clears every bit (status 0 at 0 HP): not an ending. An enemy's Down ending is said
           // too ("gets back up", the user's call, 2026-11-29); a party member's is not.
-          uint32_t lost = cur.hp > 0 && it->second.hp > 0 ? it->second.status & ~cur.status : 0;
+          uint32_t lost = cur.hp > 0 && it->second.hp > 0 && foes_left ? it->second.status & ~cur.status : 0;
           if (!cur.enemy) lost &= ~(1u << 13);
           for (int t = 0; t <= 13; ++t)
             if ((lost & (1u << t)) && *strings::kBadStatusEnds[t].c_str())

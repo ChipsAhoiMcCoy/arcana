@@ -155,3 +155,13 @@ TEST_CASE("banner_said_elsewhere: ailments taken, blank and test banners") {
   CHECK_FALSE(banner_said_elsewhere("jyokyohelp_BOSS015"));
   CHECK_FALSE(banner_said_elsewhere(""));
 }
+
+TEST_CASE("banner_is_menu_refusal: the command menus' refusals, not a stat change") {
+  using p3a::core::banner_is_menu_refusal;
+  CHECK(banner_is_menu_refusal("jyokyohelp_SP_PLAYER"));
+  CHECK(banner_is_menu_refusal("jyokyohelp_ESCAPE_IMPOSS"));
+  CHECK(banner_is_menu_refusal("jyokyohelp_TRG_ORGIAM_AI"));
+  CHECK_FALSE(banner_is_menu_refusal("jyokyohelp_TRG_ORGIAM_SE"));
+  CHECK_FALSE(banner_is_menu_refusal("jyokyohelp_DEF_DOWN_ADD_"));
+  CHECK_FALSE(banner_is_menu_refusal("jyokyohelp_SP_PLAYER_X"));
+}

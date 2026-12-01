@@ -48,4 +48,8 @@ const char* cannot_buy_reason(int stock, int have, int price, int yen);
 // with Freeze!": the unit's own line says who), an ailment ending ("Status ailment recovered!": the unit's own "is no
 // longer charmed" says who and what), and the blank and test entries.
 bool banner_said_elsewhere(std::string_view name);
+// A command menu's own refusal ("Insufficient SP!", "No target", "Cannot escape!"): BP_BtlGuiComponent,
+// BP_BtlGuiShiftSelect, BP_BtlTargetSelect and BP_BtlStrategyInstruct raise them as JyokyoHelp(1, 1, msgNo) whoever is
+// acting (message numbers 36 38 193 195 214 232 234 238 434 435), so the unit they carry is nobody's.
+bool banner_is_menu_refusal(std::string_view name);
 }  // namespace p3a::core
