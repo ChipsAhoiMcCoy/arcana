@@ -285,7 +285,24 @@ void install() {
     int id = (int)dev::arg_int(r, "id", -1);
     std::string find = dev::arg(r, "find");
     bool learn = dev::has(r, "learn"), levelup = dev::has(r, "levelup");
-    return dev::on_game([id, find, learn, levelup] {
+    int set_slot = (int)dev::arg_int(r, "slot", -1);
+    std::string set_skills = dev::arg(r, "skills");
+    return dev::on_game([id, find, learn, levelup, set_slot, set_skills] {
+      if (set_slot >= 0 && !set_skills.empty()) {   // ?slot=N&skills=a,b,..: that stock entry's eight skills (dev)
+        auto* e = (uint8_t*)stock_entry(set_slot);
+        if (!e) return std::string("no such slot\n");
+        uint16_t ids[8] = {};
+        int n = 0;
+        for (size_t at = 0; at < set_skills.size() && n < 8;) {
+          size_t comma = set_skills.find(',', at);
+          ids[n++] = (uint16_t)std::atoi(set_skills.substr(at, comma - at).c_str());
+          at = comma == std::string::npos ? set_skills.size() : comma + 1;
+        }
+        memcpy(e + 0xC, ids, sizeof ids);
+        std::string s;
+        for (int i = 0; i < n; ++i) s += skill_name(ids[i]) + (i + 1 < n ? ", " : "\n");
+        return s;
+      }
       if (!find.empty()) {
         for (int i = 1; i < 600; ++i) if (name(i) == find) return std::format("{} {}\n", i, find);
         return std::string("not found\n");
@@ -325,6 +342,6 @@ void install() {
       for (auto& o : stock()) s += std::format("  slot {} id {} {}\n", o.slot, o.id, describe(o.id, o.level));
       return s;
     });
-  }, "the hero's Persona stock | ?id=N one Persona | ?learn=1 the equipped one 1 EXP short of its next skill | ?levelup=1 of its next level (dev)");
+  }, "the hero's Persona stock | ?id=N one Persona | ?learn=1 the equipped one 1 EXP short of its next skill | ?levelup=1 of its next level | ?slot=N&skills=a,b,.. set a stock entry's skills (dev)");
 }
 }  // namespace p3a::persona
