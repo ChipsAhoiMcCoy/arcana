@@ -64,6 +64,7 @@ bool prompt_settled();     // the prompt has finished appearing (its draw's stat
 std::string objectives();
 std::string area_name();   // the current field area ("Iwatodai Station"), from the game's hit-name table
 std::string area_name_of(int major, int minor);   // any field area's name in that table; empty when it has no row
+bool arrival_pending();    // the hero has arrived somewhere (a field loaded, a new banner) and the area is not said yet
 bool area_ids(int& major, int& minor);   // the field's ids from its visible hit actors' levels (LV_F102_121 = 102, 121)
 int tartarus_floor();      // the Tartarus floor the player is on, else 0
 int banner_floor();        // the floor number the place banner shows (2 for "Hotel Hallway 2F"), else 0

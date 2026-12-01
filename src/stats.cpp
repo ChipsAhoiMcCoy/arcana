@@ -9,6 +9,7 @@
 #include "hooks.h"
 #include "log.h"
 #include "party.h"
+#include "poi.h"
 #include "seh.h"
 #include "screens/screen.h"
 #include "screens/util.h"
@@ -185,18 +186,26 @@ int unread_mail() {
   return n;
 }
 
-// A mail arriving lights the field's mail icon, nothing else (no sound, no line): said once the field is back in
-// front, while it is still unopened.
+// A mail arriving lights the field's mail icon, nothing else (no sound, no line): said while it is still unopened,
+// once the player walks the field again. The game delivers most mail as a new field loads, before the hero can move
+// and before the place is said ("New mail" came first, then the area, 2026-11-30): on an arrival the area's line says
+// it (poi arrival_tick takes it), otherwise it is said alone once the player is in control.
+static int g_mail_pending = 0;
+bool take_new_mail() {
+  if (g_mail_pending <= 0) return false;
+  g_mail_pending = 0;
+  return true;
+}
 static void mail_tick(bool load) {
-  static int prev = -1, pending = 0;
+  static int prev = -1;
   int n = unread_mail();
-  if (load || n < 0) { prev = -1; pending = 0; return; }
-  if (prev >= 0 && n > prev) pending += n - prev;
-  if (n < pending) pending = n;   // opened meanwhile
+  if (load || n < 0) { prev = -1; g_mail_pending = 0; return; }
+  if (prev >= 0 && n > prev) g_mail_pending += n - prev;
+  if (n < g_mail_pending) g_mail_pending = n;   // opened meanwhile
   prev = n;
-  if (pending > 0 && !screens::current() && world::exploring()) {
+  if (g_mail_pending > 0 && !screens::current() && world::in_control() && !poi::arrival_pending()) {
     speech::speak(std::string(strings::kNewMail), false);
-    pending = 0;
+    g_mail_pending = 0;
   }
 }
 

@@ -17,6 +17,7 @@
 #include "seh.h"
 #include "ue/scan.h"
 #include "speech.h"
+#include "stats.h"
 #include "world.h"
 #include <algorithm>
 #include <cstdio>
@@ -168,14 +169,25 @@ static std::string area_name_now() {
   return name;
 }
 
+// The arrival's state, kept for arrival_pending: the hero last seen and whether its area is still to be said.
+static WeakObj g_hero_seen;
+static bool g_arrival_due = false;
+static bool g_arrival_waiting = false;   // due, and the name is coming (between places, or known and not said yet)
+
+bool arrival_pending() {
+  UObject* hero = world::player();
+  if (hero && !(WeakObj::of(hero) == g_hero_seen)) return true;   // a field loaded: arrival_tick has not seen it yet
+  return g_arrival_waiting;
+}
+
 // Speak the area when it changes (the game shows it as a banner on arrival).
 void arrival_tick() {
   // The area is said on arrival: when the hero is a new actor (a field loaded) or the place banner changes (the game
   // sets it on every arrival, a floor or room of the same field included); until the hit actors that name it have
   // loaded it is looked up again each tick.
   static std::string spoken, banner_seen;
-  static WeakObj hero_seen;
-  static bool due = false;
+  WeakObj& hero_seen = g_hero_seen;
+  bool& due = g_arrival_due;
   // The floor alone changed, the place and the field staying (the stairs of the Strip Mall, Paulownia Mall or Club
   // Escapade walked up or down): only the floor is said ("Floor 2"), not the whole place again. The floor is the
   // field's part (floors::part), which the stairs' script sets before it changes the banner: the banner itself shows
@@ -189,10 +201,13 @@ void arrival_tick() {
   std::string key = g_banner + "|" + std::to_string(g_banner_floor);
   if (!(WeakObj::of(hero) == hero_seen)) { hero_seen = WeakObj::of(hero); spoken.clear(); due = true; fresh = true; }   // a field loaded: said again
   if (key != banner_seen) { banner_seen = key; due = true; }
+  g_arrival_waiting = due;
   if (!due || g_banner_moving) return;
   std::string a = area_name();
-  if (a == strings::kUnknownArea) return;
+  // A place nothing names keeps it due, but no line is coming for it now: the mail is not held for it.
+  if (a == strings::kUnknownArea) { g_arrival_waiting = false; return; }
   due = false;
+  g_arrival_waiting = false;
   if (a == spoken) return;
   spoken = a;
   const int part = floors::part();
@@ -202,6 +217,8 @@ void arrival_tick() {
   fresh = false;
   int major = 0, minor = 0;
   if (floor_only && area_ids(major, minor) && major != 305) a = std::format("{} {}", strings::kFloorTitle, part);
+  // Mail the game delivered as the field loaded is said with the place, not before it (stats.cpp mail_tick).
+  if (stats::take_new_mail()) a = std::format("{}. {}", a, strings::kNewMail);
   speech::speak(a, false);
 }
 }  // namespace p3a::poi
