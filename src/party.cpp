@@ -19,6 +19,7 @@
 #include <windows.h>
 #include <algorithm>
 #include <format>
+#include <utility>
 
 namespace p3a::party {
 using namespace ue;
@@ -195,11 +196,13 @@ void tick() {
 // live as well). The panel itself says when it has gone: the game hides it as soon as the skill list closes, and the
 // script's CLOSE_SUPPORT_PARTY_PANEL is missing on several paths (cancelling her list, Tartarus info, a rare Shadow's
 // offer declined). Following the commands alone left every later choice reading the party until the next load
-// (2026-11-29).
+// (2026-11-29). The command counts for the one list that follows it (msg.cpp reads a list's party line once, as it
+// opens), and the panel's own state for every list after: a command whose panel never came up left the flag standing
+// in v0.8.1, and every later choice read the party ("Let's go!" with everyone's HP and SP, players' reports 2026-11-30).
 static flow::Command g_support_open;
 static int g_panel = -1, g_panel_state = -1;
-static bool g_support = false, g_support_up = false;
-static int64_t support_open_hook(uint8_t* ctx) { g_support = true; g_support_up = false; return g_support_open(ctx); }
+static bool g_support = false;   // the command ran and its list has not been read yet
+static int64_t support_open_hook(uint8_t* ctx) { g_support = true; return g_support_open(ctx); }
 static int panel_state() {   // -1: no panel (the first OPEN_SUPPORT_PARTY_PANEL after a load spawns it)
   auto* a = g_panel >= 0 ? (uint8_t*)watch::get(g_panel) : nullptr;
   int state = -1;
@@ -208,17 +211,16 @@ static int panel_state() {   // -1: no panel (the first OPEN_SUPPORT_PARTY_PANEL
 }
 static bool panel_up(int state) { return state >= 1 && state <= 3; }
 static void support_tick() {
-  if (screens::loading()) { g_support = g_support_up = false; return; }
+  if (screens::loading()) { g_support = false; return; }
   int state = panel_state();
   if (state != g_panel_state) {
-    log::writef("party: support panel state {} -> {}{}", g_panel_state, state, g_support ? " (party read)" : "");
+    log::writef("party: support panel state {} -> {}{}", g_panel_state, state, g_support ? " (command pending)" : "");
     g_panel_state = state;
   }
-  if (panel_up(state)) g_support = g_support_up = true;
-  else if (g_support_up) g_support = g_support_up = false;   // (the first open spawns the actor: none yet is no news)
 }
 std::string support_panel_line() {
-  return g_support || (!screens::loading() && panel_up(panel_state())) ? summary() : std::string{};
+  bool pending = std::exchange(g_support, false);
+  return pending || (!screens::loading() && panel_up(panel_state())) ? summary() : std::string{};
 }
 
 void install() {
@@ -233,7 +235,7 @@ void install() {
   log::writef("party: max HP routine {}, max SP routine {}", (void*)g_max_hp, (void*)g_max_sp);
   dev::route("/party", [](const dev::Request&, int&) {
     return dev::on_game([] {
-      std::string s = summary() + "\nsupport panel: " + support_panel_line() + "\nids:";
+      std::string s = summary() + std::format("\nsupport panel: state {}, command pending {}\nids:", panel_state(), g_support);
       for (int id : ids()) s += std::format(" {}", id);
       // The unit's address: /ue/poke?addr=..&off=0xC (HP) or 0x10 (SP) sets a member's HP or SP for a test.
       for (int id = 1; id <= 10; ++id)
