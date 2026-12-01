@@ -27,6 +27,10 @@ class MailScreen : public MenuScreen {
   bool reading_ = false;
   bool listed_ = false;   // the list was up this entry: its row said the sender and title
   std::string said_;
+  // The rows the game marked NEW this visit. Its NEW mark goes as the cursor leaves a row (the actor clears the mail
+  // left), so the same unopened text said "new", then "unread" on coming back (2026-11-30): a text new when the list
+  // opened stays new until it is opened or the list closes.
+  std::vector<bool> fresh_;
   struct Mail { std::string sender, title, body; bool fresh = false, read = true; };
   static bool flag(UObject* d, const char* n) { auto* b = field<bool>(d, n); return b && *b; }
   Mail mail(UObject* d, int i) {
@@ -71,6 +75,8 @@ class MailScreen : public MenuScreen {
       p.set<int32_t>("InIndex", i);
       if (call(d, p)) m.fresh = p.ret<bool>();
     }
+    if ((size_t)i >= fresh_.size()) fresh_.resize((size_t)i + 1, false);
+    if (m.fresh) fresh_[(size_t)i] = true;
     // Read or not: the list draws a read text greyed with an open envelope (BP_MailDraw: GetListIsRead -> icon 5 and
     // the list's disable cover), an unread one bright with a closed one.
     if (UFunction* f = find_function(class_of(d), "GetListIsRead")) {
@@ -78,6 +84,7 @@ class MailScreen : public MenuScreen {
       p.set<int32_t>("InIndex", i);
       if (call(d, p)) m.read = p.ret<bool>();
     }
+    m.fresh = fresh_[(size_t)i] && !m.read;
     return m;
   }
   // A title that is only a picture (an emoji, which renders to no text) is said as one; the text is for opening it.
@@ -175,11 +182,11 @@ class MailScreen : public MenuScreen {
   }
   void on_enter() override {
     after_reply_ = false;
-    if (!screens::returning()) { reading_ = false; listed_ = false; said_.clear(); }
+    if (!screens::returning()) { reading_ = false; listed_ = false; said_.clear(); fresh_.clear(); }
     else if (reading_) after_reply_ = true;
     screens::set_keys([this] { UObject* d = draw_.get(); return std::string(d && flag(d, "bIsStartMailAnim") ? strings::kMailOpenKeys() : strings::kMailKeys()); });
   }
-  void on_leave() override { if (!active()) { after_reply_ = false; reading_ = false; said_.clear(); } }   // closed, not covered
+  void on_leave() override { if (!active()) { after_reply_ = false; reading_ = false; said_.clear(); fresh_.clear(); } }   // closed, not covered
   void on_tick() override {
     UObject* d = draw_.get();
     auto* si = field<int32_t>(d, "SelectedIndex");
