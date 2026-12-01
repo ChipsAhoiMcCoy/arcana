@@ -190,7 +190,7 @@ std::string widgets(const Request& r) {
     using namespace ue;
     std::string out, trees;
     std::vector<std::string> shown;
-    // One scan of the object table per request: a dev route, never a tick (CLAUDE.md's ~1 ms scan).
+    // One scan of the object table per request: a dev route, never a tick (a scan costs about 1 ms).
     int roots = 0;
     for (UObject* w : find_all("UserWidget")) {
       bool top = false;

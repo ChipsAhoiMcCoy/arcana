@@ -113,7 +113,7 @@ that contains it) and, with `enter=1`, confirms it once the game's cursor is the
     python tools/p3.py get "dev/event?major=310&minor=10"     # CALL_EVENT; &cmm=1 for CALL_EVENT_CMM
 
 Start an event from a settled field. Dates, money, items, ranks and any other state: `python tools/p3.py jump --set
-key=value ...` (the live-test notes), which runs the same flowscript commands through `/flow/run`.
+key=value ...` (tools/jump.py), which runs the same flowscript commands through `/flow/run`.
 
 ## Stage a screen's objects: /dev/spawn, /dev/destroy, /dev/bmdpage
 

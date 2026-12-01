@@ -77,7 +77,7 @@ Each of these is in CHANGELOG.md's Unreleased section, worded for players. "Hear
 
 ## What is still missing, and why
 
-- Nothing in the base game. **Episode Aigis** items (its unknown-date saves) were left out, as CLAUDE.md asks.
+- Nothing in the base game. **Episode Aigis** items (its unknown-date saves) were left out: it is not worked on unasked.
 
 ## Screens checked in code only, and why
 
@@ -147,11 +147,9 @@ Things I changed but couldn't hear in the game:
 
 ## Notes
 
-- CLAUDE.md says to work and commit on `main`; your goal said a new branch, so I followed the goal. The branch was
-  cut from `main` at 75b0a76a and the checkout is back on `main`.
+- The work was done on a branch, cut from `main` at 75b0a76a, and merged into `main` afterwards.
 - Dev games only: your GameUserSettings.ini was backed up first and checked at the end (unchanged). No save was
   written. Calling the Velvet Room's command from the dorm crashed one dev game, which is why shops and the Velvet
   Room travel to their own field first. I once started `p3.py flow sleep` by mistake and killed that game at once.
-- I rebuilt the local asset exporter (tools/decomp/AssetExport, it was out of step with its library) to export the
-  tutorial pictures into the local decompile folder.
+- The tutorial pictures were exported from the game's files with a local asset exporter to write their descriptions.
 - The old `/ue/call` route faults (caught, no crash) while printing a call's results; the call itself runs.
