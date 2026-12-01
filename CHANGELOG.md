@@ -5,6 +5,7 @@
 ### Changed
 
 - The mod settings are shorter and regrouped. Always dash, Shadow alerts, Shadow sight, Lower pitch behind you and Keep your heading through passages are no longer settings: they are always on. Shadow sight range, Strike assist and Relaxed Reaper rate are in a new Tartarus category, Always advantage is under Battle, and Volume comes after Audio description. The Sound category is gone with its last row. The categories now run Exploring, Sonar, Tartarus, Battle, Dialogue, Audio description, Volume, Controls and help, Language, Updates.
+- The missing persons list (the bulletin board in Paulownia Mall and Quest's Missing Persons tab) says each case's deadline, the last day to find them: "Number 3, Yoshimi Miyama, searching, deadline July 6th".
 - Menu animation speed is 16 times by default for a new install. A settings file you already have keeps its saved speed.
 - The Menu key hints on entry setting is removed: F1 (both triggers + Menu) reads a menu's keys.
 - The marks that pop over a character's head (the exclamation mark, the sweat drop, "Zzz") are no longer said, and the Emote marks setting is removed.

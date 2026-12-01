@@ -11,7 +11,8 @@
 //   +0x4D (no move while either is set), +0x531 1 from the camp (FUN_14148f9e0) and 0 from a board outside it
 //   (FUN_14147fc20, 2026-11-24), +0x538 a pointer to its ListCursor,
 //   +0x548 the bar, +0x728 the highlighted case, +0xB48 TArray<{u16, u16 case}> (count also at +0xB50).
-//   DisappearDataAsset +0x30: a TMap, elements of 0x30 (key at +0, the case's flags at +8).
+//   DisappearDataAsset +0x30: a TMap, elements of 0x30 (key at +0, FDisappearItem at +4: +6 LimitMonth, +7 LimitDays
+//   (the Deadline column), the case's flags at +8).
 //   VelvetRoomQuestDataAsset (the game's common resource 0x12, FUN_1414fcee0): Data +0x30 / count +0x38, rows of
 //   0x48 indexed by the list's quest id: +0x12 EndMonth, +0x13 EndDay (the Deadline column, 0 none), +0x20 Rank (the
 //   Info view's difficulty butterflies, of 5), +0x24 Request {u8 type (0 event, 1 item, 2 Persona, 3 counter), +0x28
@@ -302,19 +303,20 @@ class CampQuest : public MenuScreen {
     uint8_t* r = missing();
     auto* list = r ? arr<uint32_t>(r, 0xB48) : nullptr;
     auto f = bmdfile::load("BMD_DisappearHelp");
-    // Each case's state from DisappearDataAsset (a TMap: elements of 0x30, key at +0, flags Active, Success,
-    // Failed, Npc, InfoOn, Award at +8), and its name only once InfoOn is set.
-    std::map<int, const int32_t*> flags;
+    // Each case's state from DisappearDataAsset (a TMap: elements of 0x30, key at +0, LimitMonth / LimitDays at +6 /
+    // +7, flags Active, Success, Failed, Npc, InfoOn, Award at +8), and its name only once InfoOn is set.
+    std::map<int, const uint8_t*> cases;
     if (UObject* d = quests_data_.get()) {
       auto* map = (TArray<uint8_t>*)((uint8_t*)d + 0x30);
-      for (int i = 0; map->data && i < map->num && i < 200; ++i) flags[*(uint16_t*)(map->data + i * 0x30)] = (int32_t*)(map->data + i * 0x30 + 8);
+      for (int i = 0; map->data && i < map->num && i < 200; ++i) cases[*(uint16_t*)(map->data + i * 0x30)] = map->data + i * 0x30;
     }
     b.begin_stop("cases");
     if (open()) b.push_context(strings::kMissingPersons.c_str());
     for (int i = 0; list && i < list->num; ++i) {
       int no = (list->data[i] >> 16) & 0xFFFF;
       std::string name = strings::kUnknown.c_str(), profile, status;
-      const int32_t* fl = flags.count(no) ? flags[no] : nullptr;
+      const uint8_t* c = cases.count(no) ? cases[no] : nullptr;
+      const int32_t* fl = c ? (const int32_t*)(c + 8) : nullptr;
       if (fl) status = party::flag(fl[1]) ? strings::kMissingFound : party::flag(fl[2]) ? strings::kMissingDiscontinued : strings::kMissingSearching;
       if ((!fl || party::flag(fl[4])) && f && f->ok && no < (int)f->dialogs.size()) {
         auto& dlg = f->dialogs[no];
@@ -324,6 +326,8 @@ class CampQuest : public MenuScreen {
       }
       std::string label = std::format("{} {}, {}", strings::kNumber, no, name);
       if (!status.empty()) label += ", " + status;
+      // The Deadline column: the last day the case can be solved.
+      if (c && c[6] && c[7]) label += ", " + strings::fmt(strings::kRequestDeadlineFmt, core::date_text(c[6], c[7], -1, false, ""));
       auto v = game_item(cases_, i, [label] { return label; }, [profile] { return profile; });
       describe_with(v, [profile] { return profile; });
       b.add_item(slot("cases", i), v);
