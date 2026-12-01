@@ -334,12 +334,12 @@ class BattleScreen : public Screen {
       if (!file) continue;   // the file not read yet: a later tick
       helps_said_.insert(key);
       std::string name = d.dialog >= 0 && d.dialog < (int)file->dialogs.size() ? file->dialogs[d.dialog].name : "";
-      if (core::banner_said_elsewhere(name)) continue;
+      if (core::banner_said_elsewhere(name)) { log::writef("battle: banner {} left to the unit's own line", name); continue; }
       std::string text = msg::page_string(d.page);   // rendered and cleaned
       // The page the game built renders to nothing (no page renderer in this build): the file's page, filled in.
       bool from_file = !core::has_words(text);
       if (from_file) text = help_from_file(*file, d.dialog, d.page_no, h, btl);
-      if (!core::has_words(text)) continue;
+      if (!core::has_words(text)) { log::writef("battle: banner {} has no words (dialog {}, page {})", name, d.dialog, d.page_no); continue; }
       // A stat change's words name nobody ("Attack reverted!", "Defense up!": jyokyohelp_BATK_MATK_RES, _DEF_RESET_PLA,
       // 2026-11-30), but the banner is still one unit's (genus, ID): its name goes in front, as a hit's banner has it.
       // Not on a command menu's own refusal ("Insufficient SP!"): those pass genus 1, ID 1 whoever is acting, so their
@@ -482,7 +482,9 @@ class BattleScreen : public Screen {
     return false;
   }
   // total: every hit of this action on the unit; pending: the hits not said yet; said: how many lines were said.
-  struct Hits { WeakObj::Key key; std::string name; int total; int count; bool chosen; int pending; int said = 0; };
+  // `after`: what the hit did besides its damage (an ailment, a Down), said once the damage is: a weakness hit read
+  // "Spurious Book is down" before its "133 damage" (2026-11-30). Dropped with the hit when the unit falls.
+  struct Hits { WeakObj::Key key; std::string name; int total; int count; bool chosen; int pending; int said = 0; std::vector<std::string> after; };
   std::vector<Hits> hits_;
   WeakObj hits_by_;   // the acting unit whose action landed them
   Hits* hit_on(const WeakObj::Key& k) {
@@ -497,6 +499,10 @@ class BattleScreen : public Screen {
   // The unit's last hit: the plain line for a single hit, the hit and the total after hits already said, the total
   // alone when none was (no popups).
   void say_hit(const Hits& h) {
+    say_hit_damage(h);
+    for (auto& line : h.after) speech::speak(line, false);
+  }
+  void say_hit_damage(const Hits& h) {
     if (h.count < 2) say_damage(h, h.total);
     else if (h.said > 0 && h.pending > 0)
       speech::speak(h.chosen ? strings::fmt(strings::kDamageThenTotalFmt, h.pending, h.total)
@@ -611,7 +617,9 @@ class BattleScreen : public Screen {
           uint32_t gained = cur.status & ~it->second.status;
           for (int t = 0; t <= 13; ++t)
             if (gained & (1u << t)) {
-              speech::speak(std::format("{} {}", cur.name, strings::kBadStatus[t]), false);
+              std::string line = std::format("{} {}", cur.name, strings::kBadStatus[t]);
+              if (Hits* h = hit_on(key)) h->after.push_back(line);   // after the damage that brought it
+              else speech::speak(line, false);
               if (t == 13 && cur.enemy) downed_since_turn_ = true;
             }
           // An ailment ending on a unit still standing, by name (the game's own banner, BADSTATUS_REC, names no one

@@ -957,7 +957,7 @@ inline constexpr Tr kPhysicalShield{"Physical attacks reflected"};
 inline constexpr Tr kMagicShield{"Magic attacks reflected"};
 inline constexpr Tr kAilmentsDoubled{"Ailments land more easily"};
 inline constexpr Tr kWalls[] = {"Fire resisted", "Ice resisted", "Electricity resisted", "Wind resisted"};
-inline constexpr Tr kBreaks[] = {"Fire resistance broken", "Ice resistance broken", "Wind resistance broken", "Electricity resistance broken"};
+inline constexpr Tr kBreaks[] = {"Fire resistance nullified", "Ice resistance nullified", "Wind resistance nullified", "Electricity resistance nullified"};
 inline constexpr Tr kLog{"Log"};
 inline constexpr Tr kRequests{"Elizabeth's requests"};
 inline constexpr Tr kMissingPersons{"Missing Persons"};

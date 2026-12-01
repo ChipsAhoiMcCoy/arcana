@@ -438,6 +438,11 @@ class BtlWords {
       if (type == 8 && revolution_turns(a)) out += std::string(", ") + strings::kCritWayUp.c_str();   // before Rebellion's
       if (has_support(a, type)) out += std::string(", ") + word->c_str();
     }
+    // What changes which attack works or what lands (2026-11-30: a Fire Break was only in the details): walls,
+    // breaks and Stagnant Air's mark.
+    for (int i = 0; i < 4; ++i) if (has_support(a, 15 + i)) out += std::string(", ") + strings::kWalls[i].c_str();
+    for (int i = 0; i < 4; ++i) if (has_support(a, 10 + i)) out += std::string(", ") + strings::kBreaks[i].c_str();
+    if (has_support(a, 14)) out += std::string(", ") + strings::kAilmentsDoubled.c_str();
     return out;
   }
   // An enemy: name, health as a share (the game shows a bar), and the affinities the player has found out.

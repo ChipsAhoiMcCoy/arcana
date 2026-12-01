@@ -839,10 +839,10 @@ Fire resisted	耐火焰
 Ice resisted	耐冰冻
 Electricity resisted	耐电击
 Wind resisted	耐疾风
-Fire resistance broken	火焰耐性被破除
-Ice resistance broken	冰冻耐性被破除
-Wind resistance broken	疾风耐性被破除
-Electricity resistance broken	电击耐性被破除
+Fire resistance nullified	火焰耐性被破除
+Ice resistance nullified	冰冻耐性被破除
+Wind resistance nullified	疾风耐性被破除
+Electricity resistance nullified	电击耐性被破除
 Log	回顾
 Elizabeth's requests	伊莉莎白的委托
 Missing Persons	失踪者

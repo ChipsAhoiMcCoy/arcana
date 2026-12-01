@@ -839,10 +839,10 @@ Fire resisted	Сопротивление огню
 Ice resisted	Сопротивление льду
 Electricity resisted	Сопротивление молнии
 Wind resisted	Сопротивление ветру
-Fire resistance broken	Сопротивление огню снято
-Ice resistance broken	Сопротивление льду снято
-Wind resistance broken	Сопротивление ветру снято
-Electricity resistance broken	Сопротивление молнии снято
+Fire resistance nullified	Сопротивление огню снято
+Ice resistance nullified	Сопротивление льду снято
+Wind resistance nullified	Сопротивление ветру снято
+Electricity resistance nullified	Сопротивление молнии снято
 Log	Журнал
 Elizabeth's requests	Просьбы Элизабет
 Missing Persons	Пропавшие люди
