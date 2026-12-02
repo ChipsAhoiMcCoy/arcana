@@ -10,7 +10,8 @@ any screen in seconds and checking what the mod says on it, from src/devtools.cp
   `tools/package.py` also passes `-DP3A_DEV_TOOLS=OFF`. Without it the routes do not exist.
 - **Only with the dev server.** A Steam launch never starts the server.
 - **Not in the player's game by accident.** The routes that change the game (`/open`, `/close`, `/walk?live=1`,
-  `/menu/pick?enter=1`, `/dev/flag` or `/dev/count` with `v=`, `/dev/event`) answer 403 in a game launched without
+  `/menu/pick?enter=1`, `/dev/flag` or `/dev/count` with `v=`, `/dev/event`, `/dev/spawn`, `/dev/destroy`,
+  `/dev/bmdpage`, `/dev/disconnect`, `/dev/inherit`) answer 403 in a game launched without
   `P3A_NOFOCUS` (`p3.py play`, the player's own) unless the request adds `&player=1`. Read-only routes work anywhere.
 
 From git bash, call routes through p3.py without the leading slash: `python tools/p3.py get "open?screen=config"`.
@@ -123,7 +124,7 @@ key=value ...` (tools/jump.py), which runs the same flowscript commands through 
     python tools/p3.py get "dev/disconnect"                                       # the controller-disconnected notice
     python tools/p3.py get "dev/inherit"                                          # New Game from clear data (from the title)
 
-For screens whose situation can't be reached (a DLC notice, the online indicator): spawn the screen's actor, build
+For screens whose situation can't be reached (a DLC notice): spawn the screen's actor, build
 the pages its reader waits for (the game's own page wrapper and CreateBmdPage, so the mod's page hook sees them), hear
 it, destroy it. A bare actor does none of its own logic beyond its spawn; this build's addresses only.
 

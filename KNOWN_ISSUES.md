@@ -4,7 +4,7 @@ Arcana is an alpha. This is what is missing and what has not been tested. If you
 
 ## Not covered
 
-- Audio description covers every animated movie, the 3D story scenes of the main story (the main story, every Social Link, outings, requests, field and Tartarus moments) and the story battles' own scenes (boss entrances and falls, Persona first summons). Episode Aigis's 3D scenes are not described yet; its movies are.
+- Audio description covers every animated movie, the 3D story scenes of the main story (the main story, every Social Link, outings, requests, field and Tartarus moments) and the story battles' own scenes (boss entrances and falls, Persona first summons) and every Theurgy. Episode Aigis's 3D scenes are not described yet; its movies are.
 
 ## Never tried in the running game
 

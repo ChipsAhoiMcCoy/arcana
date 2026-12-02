@@ -55,8 +55,8 @@ base game once a party member knows a Theurgy (gate UUICmpStatus +0x58).
 
 Audit 2026-11-28 (every xrd777 UI class and every flowscript menu/shop command against src): no base-game menu
 without a screen or reader. Added then: "New mail" and the unread count (the field's mail icon, AUIMailIconDraw: the
-mailbox at GlobalWork +0xC82C), the party line under Fuuka's support menu (AUIMiscSupportPartyPanel via
-OPEN/CLOSE_SUPPORT_PARTY_PANEL). Never seen created in play and referenced by no script or Blueprint:
+mailbox at GlobalWork +0xC82C), the party line under Fuuka's support menu (AUIMiscSupportPartyPanel, read from the panel's own state since
+2026-11-30). Never seen created in play and referenced by no script or Blueprint:
 AUIHeroParameterStatus (BP_HeroParameterStatusDraw), AUIDialogSingle / AUIDialogDouble; watch for them
 (`/watch/born?match=HeroParameter`) if a silent screen is reported. Readers added since 11-12 and not in the table:
-net_voice, credits, get_item, stats_up, rank_up, umg_dialog.
+net_voice, credits, get_item, stats_up, rank_up, umg_dialog, addcontent (DLC notices, New Game from clear data).

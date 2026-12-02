@@ -12,8 +12,7 @@ game with the dev server's `/open` and `/walk` (docs/debug-http.md) where a save
 not said (the notes say what); **missing** = not read at all; **unused** = the class exists but the base game never
 shows it (the evidence is in the notes). **Checked:** *live (2026-11-30)* = heard in the dev game tonight; *live (staged)* = heard with the screen's objects
 staged by the dev tools; *live (2026-11-28 table)* = verified live in the project's earlier menu-coverage.md and not
-changed since; *live (2026-11-25 sweep)* = heard in the earlier overnight sweep; *code* = read from the game's code and the mod's only (listed in overnight-report.md's test list where
-it matters). Plain *live* is tonight's too.
+changed since; *live (2026-11-25 sweep)* = heard in the earlier overnight sweep; *code* = read from the game's code and the mod's only. Plain *live* is tonight's too.
 
 ## Title and saves
 
@@ -46,7 +45,7 @@ it matters). Plain *live* is tonight's too.
 | Stats member page | CmpCharacterStatus | screens/camp_stats.cpp (camp_stats_page) | full | live (2026-11-30) | "Stats. Makoto, level 3, HP 83 of 83, ..." heard |
 | Social Link list and page | UCmpCommu, CmpCommuDetails | screens/camp_social.cpp | full | live | |
 | Quest: Elizabeth's requests | UIRequest (camp tab and her counter) | screens/quest.cpp | full | live | Fixed 2026-11-30: each request's number; a request not offered yet says "Not yet available" (was "question mark"); the camp's tabs say their name. Fixed too: the sort (X / RT, UIRequest +0x314) says "Sorted by status" or "Default order" |
-| Quest: Missing Persons | UIMissingPerson (camp tab and police board) | screens/quest.cpp | full | live | The board opened empty on the April save |
+| Quest: Missing Persons | UIMissingPerson (camp tab and police board) | screens/quest.cpp | full | live | The board opened empty on the April save. Fixed 2026-11-30: each case says its deadline (the Deadline column) |
 | Calendar | UCmpCalendar | screens/camp_calendar.cpp | full | live | Days with nothing planned are quiet on purpose |
 | System | UCmpSystem | screens/camp_system.cpp | full | live | |
 | Tutorials list | AUITutorial | screens/tutorial_list.cpp | full | live | |
@@ -78,8 +77,8 @@ it matters). Plain *live* is tonight's too.
 | Mail list and reading | AMailActor | screens/mail.cpp | full | live | Fixed 2026-11-30: "unread" on a text not opened yet (only "new" was said) |
 | New mail icon, unread count | AUIMailIconDraw | stats.cpp | full | live (2026-11-30) | "New mail" heard as a text arrived |
 | Town map, "Where should I go?" | AUITownMapActor, UUILocationSelect | screens/town_map.cpp | full | live | |
-| Tartarus terminal | AUIDungeonTransfer | screens/terminal.cpp | full | live (2026-11-28 table) | Unsure whether its "You are here" row is the current floor or the highest reached (see overnight-report.md) |
-| Fuuka's support menu and party panel | AUIMiscSupportPartyPanel | party.cpp, msg.cpp | full | live (2026-11-29 fix) | Reworked and checked in the 2026-11-29 fix ("Fuuka's support panel read from the panel itself") |
+| Tartarus terminal | AUIDungeonTransfer | screens/terminal.cpp | full | live (2026-11-28 table) | The game's marked row is the furthest floor reached, and the mod says so ("furthest floor reached") |
+| Fuuka's support menu and party panel | AUIMiscSupportPartyPanel | party.cpp, msg.cpp | full | live (2026-11-30 fix) | Reworked on 2026-11-29 and again on 2026-11-30: the party is read from the panel's own state alone (its script's open and close commands are one handler), so no later choice starts with the party's HP and SP. Every path checked live: the list, Hold on, a skill used or cancelled, her confirm choice |
 | Item shop, weapon shop | AFclItemShop, AFclWeaponShop (AFclShopBase) | screens/shop.cpp | full | live | Fixed 2026-11-30: the buy and sell questions name the item, count and total. Selling not tried live |
 | Antique shop (fusion, trades) | AFclAntiqueShop | screens/shop.cpp | full | live (2026-11-28 table) | Closed at night on the dev save |
 | Simple shops, TV mail order, money panel | AFclSimpleShop, FLD_MAIL_ORDER_*, AUIMiscMoney | shop.cpp, choice.cpp, stats.cpp | full | live (staged) | The money panel is read with the purchase question it accompanies (price and wallet first); shown alone (CALL_MONEY_PANEL, staged) it holds only the wallet, which the status key reads |
@@ -100,7 +99,8 @@ it matters). Plain *live* is tonight's too.
 | Name entry (the contract) | ANameEntry | screens/name_entry.cpp | full | live (2026-11-30) | "First name, blank, 1 of 3" heard (/open?screen=name_entry) |
 | Item get, money get | AUIMiscGetItemDraw, money | screens/get_item.cpp, stats.cpp | full | live (2026-11-30) | "Got Power Incense I", "Got 100 yen" heard |
 | Stats up | AUIGetHeroParameterDraw | screens/stats_up.cpp | full | live (2026-11-30) | "Academics up to rank 2, Average" heard (ADD_HERO_PARAM_EXP) |
-| Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | live (2026-11-24 fix) | The rank-up cards were fixed and checked on 2026-11-24 (MAX card, reversal and recovery cards) |
+| Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | live (2026-11-24 fix) | The rank-up cards were fixed and checked on 2026-11-24 (MAX card, reversal and recovery cards). Since 2026-12-01 a new link's poem and the card give the Next cue once they take OK |
+| Theurgy list, Theurgy obtained, Personality card | UITheurgia | screens/theurgy.cpp | full | live (2026-11-28 table) | Since 2026-12-01 a Theurgy or Combat Characteristic obtained gives the Next cue once it takes OK |
 | Day and time change | AUIDayChange, AUITimeChange | calendar.cpp | full | live (2026-11-30) | "Wednesday Morning, April 22nd", "Waning crescent moon" heard |
 | Pictures | AUIMiscPictureDraw | picture.cpp | full | live (2026-11-30) | Picture 0's description heard (/open?screen=picture) |
 | Story still images | AAtlEvtOnePicture (EVT_SHOW_TEXTURE) | ad.cpp (scene descriptions) | full | live (2026-11-30) | Five base-game events show one; each event's scene description already describes its still. Event Cmmu 004_020 replayed: its still's description ("Akihiko remembers a moment in the dorm lounge...") played on cue at 4.0 s |
@@ -128,7 +128,7 @@ it matters). Plain *live* is tonight's too.
 | Total damage panel | BP_BtlGuiDamage2_C type 10 (CreateAllAddDamage) | battle.cpp | full | live | Fixed 2026-11-30: "1234 damage in all" (triggered directly; see the test list for an All-Out Attack) |
 | Enemies joining mid-battle | the core's EnemyList | battle.cpp | full | live (2026-11-30) | Fixed 2026-11-30: "Joining the battle: ..." (no summon staged live). Encounter 808 (Servant Tower, Enslaved Cupids): "Servant Tower: Summon", then "Joining the battle: Enslaved Cupid" |
 | Situation banners, countdown, advantage | BP_BtlGuiJyokyoHelp_C, BP_BtlCountdown_C, BP_BtlGuiEncountAlert | battle.cpp | full | live (2026-11-30) | The enemy's action banner ("Liberating Idol: Evil Touch") heard |
-| Navigator and party lines | MsgAssist windows | msg.cpp | full | live (2026-11-30) | Logged, not spoken, by the player's choice. Fuuka's "Three targets! They're weak, but don't be careless!" went to the log (/msg/history), not to speech, as chosen |
+| Navigator and party lines | MsgAssist windows | msg.cpp | full | live (2026-11-30) | Logged, not spoken, by the player's choice. Fuuka's "Three targets! They're weak, but don't be careless!" went to the log (/msg/history), not to speech, as chosen. A line whose voice is too short to say it is read (2026-12-02); the mod setting Read voiced exploring lines reads the field's ones aloud, never battle's |
 | Shuffle Time | BtlShuffleMainBase | screens/shuffle.cpp | full | live (2026-11-28 table) | |
 | Victory: EXP, money, items, level ups | BtlResultUIBase | screens/battle_result.cpp | full | live (2026-11-25 sweep) | An ally's level up draws only its icon, "LEVEL UP" and the level (LvupAlly* sprites), as the mod says it. Result states 5 and 6 never occurred in 99 logged result transitions (4 and 3 go straight to 7). Heard in earlier sweeps (escapes, level ups, the per-page reading committed earlier on 2026-11-30) |
 | Persona status in battle | APersonaStatus | persona_status.cpp (battle_persona) | full | live (2026-11-28 table) | |
