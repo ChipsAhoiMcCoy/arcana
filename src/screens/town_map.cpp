@@ -370,12 +370,14 @@ std::unique_ptr<Screen> make_town_map() { return std::make_unique<TownMapScreen>
 
 // The town map is up: its pause (EAppPauseType::TownMap) on top and its actor past opening (+0x294: 4 the map, 5 the
 // entrance list, 6 town info, 11-14 an entrance confirmed). The area map and Tartarus' map (M on a floor, a shortcut
-// list: measured 2026-11-22) raise the same pause with the actor idle at step 0.
+// list: measured 2026-11-22) raise the same pause with the actor idle: step 0 before the town map was ever opened,
+// 14 after (FUN_141454640: Cancel 7-10 and a confirmed entrance 11-13 both end at 14, which nothing leaves until the
+// next open). Counting 14 as up took Tartarus' map for the town map after any trip on it, and read nothing.
 static bool town_map_up(UObject* t) {
   if (!t || pause_top() != 2) return false;
   int s = 0;
   guarded([&] { s = *(int32_t*)((uint8_t*)t + 0x294); });
-  return s >= 4;
+  return s >= 4 && s < 14;
 }
 
 // "Where should I go?": the town map's entrance list and the M key's own list in a daily area are both a
