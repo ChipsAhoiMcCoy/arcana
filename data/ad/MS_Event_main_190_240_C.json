@@ -2,7 +2,13 @@
  "movie": "MS_Event_main_190_240_C",
  "title": "School trip snapshots",
  "cues": [
-  {"at": 0.3, "text": "Ryoji leaps over Junpei at a temple."},
-  {"at": 3.0, "text": "Aigis holds up a cat charm in a gift shop. Fuuka watches."}
+  {
+   "at": 0.25,
+   "text": "Ryoji leaps over Junpei; you hold his scarf."
+  },
+  {
+   "at": 3.1,
+   "text": "In a gift shop, Aigis holds up a cat charm; Fuuka watches."
+  }
  ]
 }
