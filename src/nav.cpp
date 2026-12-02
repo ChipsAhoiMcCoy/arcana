@@ -71,6 +71,10 @@ struct Walk {
   std::shared_ptr<BodyPlanner> planner;
   enum class PlanFor { Start, StartRoom, Blocked, Replan } plan_for = PlanFor::Start;
   bool stuck_now = false;     // a plan asked when blocked found nothing: on with the blocked checks at once
+  // The other exits about (not the target, not one he stands in), kept out of: see exit_ahead.
+  std::vector<core::Box> exits;
+  ULONGLONG exits_at = 0;
+  int exit_steps = 0;         // steps round an exit on this walk
 };
 static Walk g_w;
 static bool g_walking = false;
@@ -561,11 +565,47 @@ static bool walks_into(const FVector& a, const FVector& b, const std::vector<ue:
   }
   return false;
 }
-// The body can go a -> b: nothing solid on the way and nobody to walk into. `me` gives the height.
+// ---- other exits ----
+// Tartarus' stairs take the hero up the moment he walks into them, with no prompt. The walk after a fleeing Rare
+// Shadow on floor 48 ran on through the stairs it fled past, 1.6 m behind it, and the party went up to 49 (the
+// player's game, 2026-12-01); the navmesh runs on through every exit's box. So an exit that is not the target is
+// kept out of like someone in the way: stepped round, and never walked into.
+static void refresh_exits(const FVector& me, ULONGLONG now) {
+  g_w.exits_at = now;
+  g_w.exits.clear();
+  for (const poi::Poi& p : poi::scan(3000.0f))
+    // One he stands in (the walk started on it) he only walks out of.
+    if (p.kind == poi::Kind::Exit && p.body.has && !(p.obj == g_w.target) && !core::box_holds(p.body.box, world::vec3(me), 0.0f, 150.0f))
+      g_w.exits.push_back(p.body.box);
+}
+// The body going a -> b would touch one of them (radius and a little more round his middle).
+static bool crosses_exit(const FVector& a, const FVector& b, float radius) {
+  if (g_w.exits.empty()) return false;
+  float len = flat(a, b);
+  int steps = std::max(1, static_cast<int>(len / 20.0f));
+  for (int i = 0; i <= steps; ++i) {
+    float k = static_cast<float>(i) / steps;
+    core::Vec3 p = world::vec3(FVector{a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k});
+    for (const core::Box& box : g_w.exits)
+      if (core::box_holds(box, p, radius + 15.0f, 150.0f)) return true;
+  }
+  return false;
+}
+// An exit in the next stretch toward the waypoint.
+static bool exit_ahead(const FVector& me, const FVector& wp) {
+  float d = flat(me, wp);
+  if (d < 1.0f || g_w.exits.empty()) return false;
+  float radius, half;
+  hero_body(radius, half);
+  float k = std::min(d, 150.0f) / d;
+  return crosses_exit(me, FVector{me.x + (wp.x - me.x) * k, me.y + (wp.y - me.y) * k, me.z}, radius);
+}
+
+// The body can go a -> b: nothing solid on the way, nobody to walk into and no other exit. `me` gives the height.
 static bool body_clear(const FVector& a, const FVector& b, const FVector& me, float radius, float half) {
   std::vector<ue::UObject*> people;
   world::Hit hit = sweep_body(a, b, me, radius, half, people);
-  return !hit.hit && !walks_into(a, b, people);
+  return !hit.hit && !walks_into(a, b, people) && !crosses_exit(a, b, radius);
 }
 // Somebody stands in the next stretch toward the waypoint.
 static bool person_ahead(const FVector& me, const FVector& wp, const FVector& goal) {
@@ -875,6 +915,7 @@ void tick() {
     // The step to the side is taken: back on the path from there.
     if (g_w.side_on && flat(g_w.side, me) < 45.0f) { g_w.side_on = false; refresh_path(me); }
     if (now - g_w.path_at > 700) refresh_path(me);
+    if (now - g_w.exits_at > 700) refresh_exits(me, now);
     FVector wp;
     if (g_w.body) {
       // Leg by leg, held to its line (core::follow): a leg is done at its end or once past it.
@@ -910,6 +951,23 @@ void tick() {
     if (!g_w.body && !g_w.side_on && !g_w.direct && person_ahead(me, wp, goal) && find_sidestep(me, wp, 0, g_w.side)) {
       g_w.side_on = true;
       log::writef("nav: someone in the way at ({:.0f}, {:.0f}), round via ({:.0f}, {:.0f})", me.x, me.y, g_w.side.x, g_w.side.y);
+    }
+    // Another exit ahead (see refresh_exits): round it, a few steps a walk; with no way round, stop short of it.
+    if (!g_w.body && !g_w.direct && exit_ahead(me, g_w.side_on ? g_w.side : wp)) {
+      g_w.side_on = false;
+      if (g_w.exit_steps < 8 && find_sidestep(me, wp, 0, g_w.side)) {
+        ++g_w.exit_steps;
+        ++g_w.sides;
+        g_w.side_on = true;
+        restart_progress(me, now);
+        log::writef("nav: another exit in the way at ({:.0f}, {:.0f}), round via ({:.0f}, {:.0f})", me.x, me.y, g_w.side.x, g_w.side.y);
+      } else {
+        log::writef("nav: stopped short of another exit at ({:.0f}, {:.0f})", me.x, me.y);
+        finish("stuck (another exit in the way)");
+        stop(false);
+        speech::speak(strings::kStuck.c_str(), true);
+        return;
+      }
     }
     if (g_w.side_on) wp = g_w.side;
     steer(me, wp, now);
