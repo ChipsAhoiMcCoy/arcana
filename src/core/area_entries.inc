@@ -563,8 +563,8 @@ constexpr const char* kSummer = "It is summer: the air is hot and humid, the sun
 constexpr const char* kAutumn = "It is autumn: the trees have turned orange and red, and dry leaves gather on the ground.";
 constexpr const char* kWinter = "It is winter: the trees stand bare and the air is cold enough to see your breath.";
 constexpr const char* kJanuary1 =
-    "This January the colour seems to be draining out of the world; everything looks faded and grey.";
-constexpr const char* kJanuary2 = "It is late January, and the world has gone almost grey, as if its colour were dying out.";
+    "This January the colours everywhere are faded, washed toward grey.";
+constexpr const char* kJanuary2 = "It is late January, and almost all colour has gone: everything is nearly grey.";
 constexpr const char* kTown1 =
     "Litter lies uncollected, black garbage bags pile up in the corners, and white posters stamped with a red symbol, "
     "put up by the cult that welcomes the coming Fall, are pasted over the walls, pillars and signs.";
