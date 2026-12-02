@@ -2,3 +2,6 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_140_210_M_Movi_VP9.MS_Event_Main_140_210_M_Movi_VP9
 #id 9
 0.100	2.377	00.mp3	A projector beams over the group on sofas.
+10.020	1.592	01.mp3	On the screen, a man, lit red.
+30.180	0.940	02.mp3	Fuuka frowns.
+47.020	1.080	03.mp3	The screen flickers.

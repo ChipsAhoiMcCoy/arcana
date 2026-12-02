@@ -1,3 +1,9 @@
 #file Movie_VP9/Anim/MS_Event_Main_190_140_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_190_140_M_Movi_VP9.MS_Event_Main_190_140_M_Movi_VP9
 #id 11
+0.100	2.477	00.mp3	Yukari, on her bed, types on a laptop.
+8.860	1.793	01.mp3	On the screen, her father, lit red.
+21.700	1.816	02.mp3	Yukari watches, unmoving.
+35.020	1.132	03.mp3	The picture glitches.
+79.360	1.485	04.mp3	Her hands rest on the keys.
+101.180	2.539	05.mp3	Yukari bows her head, hands at her chest.

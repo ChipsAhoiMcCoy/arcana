@@ -1,5 +1,36 @@
 {
  "movie": "MS_Event_Main_190_140_M",
  "title": "Yukari's father's true message",
- "cues": []
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "Yukari, on her bed, types on a laptop.",
+   "over": true
+  },
+  {
+   "at": 8.86,
+   "text": "On the screen, her father, lit red.",
+   "over": true
+  },
+  {
+   "at": 21.7,
+   "text": "Yukari watches, unmoving.",
+  "over": true
+  },
+  {
+   "at": 35.02,
+   "text": "The picture glitches.",
+   "over": true
+  },
+  {
+   "at": 79.36,
+   "text": "Her hands rest on the keys.",
+   "over": true
+  },
+  {
+   "at": 101.18,
+   "text": "Yukari bows her head, hands at her chest.",
+   "over": true
+  }
+ ]
 }

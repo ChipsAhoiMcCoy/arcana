@@ -2,6 +2,24 @@
  "movie": "MS_Event_Main_140_210_M",
  "title": "The recording",
  "cues": [
-  {"at": 0.1, "text": "A projector beams over the group on sofas."}
+  {
+   "at": 0.1,
+   "text": "A projector beams over the group on sofas."
+  },
+  {
+   "at": 10.02,
+   "text": "On the screen, a man, lit red.",
+   "over": true
+  },
+  {
+   "at": 30.18,
+   "text": "Fuuka frowns.",
+   "over": true
+  },
+  {
+   "at": 47.02,
+   "text": "The screen flickers.",
+   "over": true
+  }
  ]
 }
