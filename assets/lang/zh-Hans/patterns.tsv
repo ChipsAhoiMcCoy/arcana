@@ -16,3 +16,4 @@ up {}	提升{}
 {} damage, {} total	{} 伤害，共 {}
 {} {} damage, {} total	{} {} 伤害，共 {}
 Learned {}, in place of {}	学会了{}，取代{}
+{} resists but {}	{0}：耐性，但仍{1}

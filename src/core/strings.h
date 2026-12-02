@@ -123,6 +123,7 @@ inline constexpr Tr kGotFmt{"Got {}"};                 // "Got Bead x3, Medicine
 inline constexpr Tr kSkillCardFmt{"{} skill card"};    // an item that is a skill card: "Got Maragi skill card"
 inline constexpr Tr kCountFmt{"{} x{}"};               // an item and how many: "Bead x3"
 inline constexpr Tr kHitOnFmt{"{} on {}"};             // a hit's word and whom: "Weak on Junpei"
+inline constexpr Tr kResistedButFmt{"{} resists but {}"};   // an ailment landing through a resistance: "Colton resists but is charmed"
 inline constexpr Tr kUseOnFmt{"Use {} on {}?"};        // "Use Agi on all enemies?"
 inline constexpr Tr kUseOnSideFmt{"Use on {}?"};       // "Use on all allies?"
 inline constexpr Tr kNoneOfFmt{"No {}"};               // "No Shadows": a category key with nothing in its category

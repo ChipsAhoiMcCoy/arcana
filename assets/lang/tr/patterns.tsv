@@ -16,3 +16,4 @@ up {}	{} arttı
 {} damage, {} total	{} hasar, toplam {}
 {} {} damage, {} total	{} {} hasar, toplam {}
 Learned {}, in place of {}	{1} yerine {0} öğrenildi
+{} resists but {}	{0} direndi ama {1}

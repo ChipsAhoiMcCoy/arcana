@@ -182,9 +182,31 @@ class BattleScreen : public Screen {
       if (type < 5 || type > 9) continue;
       const char* word = strings::kHitWords[type - 5];
       bool chosen = st == 0 && action_now && commanded_.resolve() == action_now && attacked(action_now) == u;
+      if (type == 7 && ailment_skill(action_now)) { resisted_[WeakObj::of(u).key()] = {w_.unit_name(u), chosen}; continue; }
       speech::speak(chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, w_.unit_name(u)), false);
     }
     popups_seen_.swap(live);
+  }
+  // A RESIST on an ailment skill (Sexy Dance, Charm's element, 10..15 in EBtlDataAttr: Charm, Poison, Upset, Panic,
+  // Fear, Anger) is the target's resistance to that ailment (Lamia's Resist Charm), which only lowers the odds: the
+  // ailment can still land, and "Resist on Colton" then "Colton is charmed" sounded like a contradiction (2026-12-02).
+  // The word waits for the action's outcome: one line if the ailment lands on that unit (watch_units), the plain
+  // "Resist on" once the action is over without it (say_resisted).
+  struct Resisted { std::string name; bool chosen; };
+  std::map<WeakObj::Key, Resisted> resisted_;
+  WeakObj resisted_by_;   // the action they came up in
+  bool ailment_skill(UObject* action) {
+    if (!action || call_ret<uint8_t>(action, "GetActionType") != 2) return false;
+    int skill = call_ret<int32_t>(action, "GetSkillID");
+    int attr = skill > 0 ? w_.skill_attr(skill) : -1;
+    return attr >= 10 && attr <= 15;
+  }
+  void say_resisted() {
+    for (auto& [k, r] : resisted_) {
+      const char* word = strings::kHitWords[2];
+      speech::speak(r.chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, r.name), false);
+    }
+    resisted_.clear();
   }
   // Every unit an action hits (ABtlActor.GetActionTargets).
   std::vector<UObject*> action_targets(UObject* action) {
@@ -381,6 +403,8 @@ class BattleScreen : public Screen {
     watch_rush(core);
     UObject* action_now = get<UObject*>(core, "CurrentAction");
     if (!hits_.empty() && (st != 0 || !(WeakObj::of(action_now) == hits_by_))) flush_hits();   // that action is over
+    if (!resisted_.empty() && (st != 0 || !(WeakObj::of(action_now) == resisted_by_))) say_resisted();
+    resisted_by_ = WeakObj::of(action_now);
     watch_commands(st, action_now);
     watch_banner(action_now);
     watch_help(core);
@@ -618,6 +642,10 @@ class BattleScreen : public Screen {
           for (int t = 0; t <= 13; ++t)
             if (gained & (1u << t)) {
               std::string line = std::format("{} {}", cur.name, strings::kBadStatus[t]);
+              if (auto r = resisted_.find(key); r != resisted_.end() && t != 13) {   // through its resistance
+                line = strings::fmt(strings::kResistedButFmt, cur.name, strings::kBadStatus[t]);
+                resisted_.erase(r);
+              }
               if (Hits* h = hit_on(key)) h->after.push_back(line);   // after the damage that brought it
               else speech::speak(line, false);
               if (t == 13 && cur.enemy) downed_since_turn_ = true;

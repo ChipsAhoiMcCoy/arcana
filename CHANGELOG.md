@@ -10,6 +10,7 @@
 
 ### Fixed
 
+- An ailment that lands through a resistance is said as one line: "Colton resists but is charmed". A Persona with a skill such as Resist Charm only lowers the odds, so the game shows RESIST and the ailment can still land; this was read as "Resist on Colton" then "Colton is charmed", which sounded like a contradiction. If the ailment does not land, "Resist on Colton" is said as before.
 - The map in Tartarus (M, or LB) is read again: "Where should I go?" and its shortcuts, such as Go to the Next Floor, or "No shortcuts found yet". Once you had used the town map, the mod took every later map for the town map and said nothing on it.
 - Lines the game opens with only a short voiced sound (a "Hm?" or a sigh) are read in full again, even with Voiced dialogue set to say the name only. Fuuka's "Did you need something?" when you open her menu in Tartarus, and her "A dead end..." on a border floor, said just her name.
 - "Rare Shadow got away" is no longer said after a battle with that rare Shadow (one that ran from the battle was announced again over the Victory screen). Catching it still ends the chase quietly.

@@ -16,3 +16,4 @@ up {}	{}アップ
 {} damage, {} total	{} ダメージ、合計 {}
 {} {} damage, {} total	{} {} ダメージ、合計 {}
 Learned {}, in place of {}	{1}の代わりに{0}を習得
+{} resists but {}	{0}：耐性、それでも{1}
