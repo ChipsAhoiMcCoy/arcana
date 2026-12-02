@@ -268,10 +268,13 @@ int behaviour_step(UObject* comp) {
   return step;
 }
 // "Rare Shadow fleeing" as one within kMindRange starts to run (a sighted player sees it turn and bolt), and "Rare
-// Shadow got away" when one told as fleeing vanishes. Caught (a battle) or anything else ends the flight quietly.
+// Shadow got away" when one told as fleeing vanishes. Caught (a battle) or anything else ends the flight quietly: a
+// battle with it forgets the flight (log_encounter), since one that runs from the battle is gone from the field after
+// it, and "got away" was said over the victory screen after the battle had said so (2026-12-01).
+std::map<WeakObj::Key, bool> g_rare_fleeing;   // the Rare Shadows told as fleeing
 void rare_cues(const FVector& me) {
   if (!ue::known_build()) return;   // the state object's layout is this build's
-  static std::map<WeakObj::Key, bool> fleeing;   // the Rare Shadows told as fleeing
+  auto& fleeing = g_rare_fleeing;
   std::map<WeakObj::Key, bool> now;
   for (const Holder& h : holders()) {
     if (!is_rare(h.comp)) continue;
@@ -407,6 +410,7 @@ void log_encounter() {
   last_type = type;
   last_enemy = enemy;
   if (type < 1 || type > 5 || !h.actor) return;
+  g_rare_fleeing.erase(enemy.key());   // caught: its flight ends quietly (rare_cues)
   static const char* kinds[] = {"", "your strike, the Shadow facing you: a normal battle", "your strike from behind: your advantage",
                                 "Ambush, the Shadow facing you: your advantage", "Ambush from behind: your advantage",
                                 "the Shadow reached you first: its attack"};
