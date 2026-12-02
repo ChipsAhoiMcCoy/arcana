@@ -105,6 +105,8 @@ static const Def kDefs[Count] = {
   {"strike_assist", strings::kSetStrikeAssist, CatTartarus, strings::kHelpStrikeAssist, Unit::Toggle, {0, 1}, 1},
   // the Reaper's timers on a Tartarus floor run twice as long (shadow.cpp); off is the game's own pace
   {"relaxed_reaper", strings::kSetRelaxedReaper, CatTartarus, strings::kHelpRelaxedReaper, Unit::Toggle, {0, 1}, 0},
+  // a Shadow that spots the hero waits at least a second before it chases or runs (shadow.cpp reaction_delay)
+  {"slower_reactions", strings::kSetSlowerReactions, CatTartarus, strings::kHelpSlowerReactions, Unit::Toggle, {0, 1}, 1},
   // every battle a roaming Shadow starts begins with the party's advantage, however the two met (shadow.cpp)
   {"always_advantage", strings::kSetAlwaysAdvantage, CatBattle, strings::kHelpAlwaysAdvantage, Unit::Toggle, {0, 1}, 0},
   // a battle turn says the acting member's HP and SP after their name (battle.cpp announce_top); off by default since

@@ -34,6 +34,7 @@
 #include "watch.h"
 #include "world.h"
 #include <windows.h>
+#include <algorithm>
 #include <cmath>
 #include <format>
 #include <map>
@@ -575,7 +576,42 @@ std::vector<Holder> enemy_holders() {
   return out;
 }
 
+// Slower Shadow reactions. A Shadow that spots the hero stands with its mark for its block's DiscoverWaitTime before
+// the chase (Normal machine step 6 -> 7) or, a rare one, the escape (FUN_14111c670 case 6 -> 7; EscapeSpeed 850,
+// EscapeTime 15 s, then it vanishes). UFldEnemyDataAsset: FFldEnemyNormalParam Normal (DiscoverWaitTime +0x50, 0.8 s)
+// and FFldEnemyRareParam Rare (+0x44, 0.5 s); the struct offsets are Dumper-7's. With the option on, each wait is
+// raised to kReactionS in every loaded data asset the floor's Shadows point at; off puts the game's value back. The
+// game's values are learned from the asset itself (whatever is not our own value), the shipped ones until then.
+constexpr float kReactionS = 1.0f;
+static void reaction_delay() {
+  struct Wait { const char* block; int off; float game; };
+  static Wait waits[] = {{"Normal", 0x50, 0.8f}, {"Rare", 0x44, 0.5f}};
+  const bool on = settings::on(settings::SlowerReactions);
+  UObject* done[8]{};
+  int n = 0;
+  for (const Holder& h : enemy_holders()) {
+    if (!h.comp) continue;
+    UObject* da = nullptr;
+    guarded([&] { da = get<UObject*>(h.comp, "EnemyData"); });
+    if (!da || std::find(done, done + n, da) != done + n) continue;
+    if (n < 8) done[n++] = da;
+    for (Wait& w : waits) {
+      guarded([&] {
+        auto* blk = field<uint8_t>(da, w.block);
+        if (!blk) return;
+        float& v = *(float*)(blk + w.off);
+        if (v != kReactionS) w.game = v;
+        float want = on ? std::max(w.game, kReactionS) : w.game;
+        if (v == want) return;
+        log::writef("shadow: {} reaction wait {:.2f} s, now {:.2f} s ({})", w.block, v, want, ue::name_of(da));
+        v = want;
+      });
+    }
+  }
+}
+
 void tick() {
+  if (ue::known_build()) reaction_delay();   // the struct offsets are this build's
   log_encounter();   // the battle starts as the field is left, so before the check below
   if (!world::in_control()) return;
   FVector me;

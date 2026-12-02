@@ -578,6 +578,7 @@ inline constexpr Tr kHelpSonarVolume{"How loud the sonar's sounds are. Changing 
 inline constexpr Tr kHelpSightRange{"How far from the edge of a Shadow's sight you start to hear it."};
 inline constexpr Tr kHelpStrikeAssist{"In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same."};
 inline constexpr Tr kHelpRelaxedReaper{"In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off."};
+inline constexpr Tr kHelpSlowerReactions{"In Tartarus: a Shadow that spots you waits a full second before it chases you, or before a rare Shadow runs away. Off is the game's own pace: 0.8 seconds, and half a second for a rare Shadow."};
 inline constexpr Tr kHelpTownAreas{"The town map also says which area of a destination each person is in, and each entrance, on the map and in the list on M, says who is in its area. The game's map shows only who is at a destination."};
 inline constexpr Tr kHelpAlwaysAdvantage{"Every battle you start by touching a Shadow begins with your advantage, even when it faces you or reaches you first. Boss and story battles stay as they are."};
 inline constexpr Tr kHelpPoiRange{"How far the points of interest list reaches."};
@@ -662,6 +663,7 @@ inline constexpr Tr kSonarOff{"Sonar off"};
 inline constexpr Tr kSetSightRange{"Shadow sight range"};
 inline constexpr Tr kSetStrikeAssist{"Strike assist"};
 inline constexpr Tr kSetRelaxedReaper{"Relaxed Reaper rate"};
+inline constexpr Tr kSetSlowerReactions{"Slower Shadow reactions"};
 inline constexpr Tr kSetAlwaysAdvantage{"Always advantage"};
 inline constexpr Tr kSetTownAreas{"Town map areas"};
 inline constexpr Tr kSetPoiRange{"Points of interest range"};

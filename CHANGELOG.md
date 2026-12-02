@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- New: Slower Shadow reactions (F2, Tartarus, on by default). A Shadow that spots you waits a full second before it chases you, or before a rare Shadow runs away, which gives you a little longer to strike first. The game's own wait is 0.8 seconds, and half a second for a rare Shadow. Turn it off for the game's pace.
+
 ### Fixed
 
 - A new Theurgy or Combat Characteristic (the card a Social Link event or the story shows) now gives the "Next" cue once it takes your key. It gave none.

@@ -6,7 +6,7 @@ namespace p3a::settings {
 // A new option: an Id here (in the menu's order: the table follows it), a row in settings.cpp's table, its name in strings.h, and its README line.
 enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           Sonar, SonarScope, SonarRange, SonarExits, SonarDoors, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
-          SightRange, StrikeAssist, RelaxedReaper,
+          SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, VoiceEndSound, Subtitles,
           AudioDescription, TheurgyDescription, SceneDescription, SceneVoice, SceneSpeed,

@@ -147,6 +147,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 - Shadow sight range: 10 meters; 2 to 16 in steps of 2. How far from the edge of a Shadow's sight you start to hear it
 - Strike assist: off, on. In Tartarus, when you attack, you turn to the Shadow your strike can reach, whichever way it is (with no Shadow in reach, to a breakable object)
 - Relaxed Reaper rate: off, on. In Tartarus, you can stay on a floor twice as long before the Reaper comes (about six minutes on a normal floor instead of three); Fuuka's warning still comes shortly before it. Turned on while on a floor, the time left there doubles (and halves when turned off)
+- Slower Shadow reactions: off, on. In Tartarus, a Shadow that spots you waits a full second before it chases you, or before a rare Shadow runs away. The game's own wait is 0.8 seconds, and half a second for a rare Shadow
 
 **Battle**
 

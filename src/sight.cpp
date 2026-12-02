@@ -85,7 +85,7 @@ int g_busy_ticks = 0, g_max_traces = 0;
 std::string g_shadows;        // one line per Shadow considered
 
 // The mod's prediction against the game's noticing, per Shadow.
-struct Watch { int seen_ago = 1000; int seen_run = 0; bool alarm_counted = false; int step = -1; };
+struct Watch { int seen_ago = 1000; int seen_run = 0; bool alarm_counted = false; int step = -1; float step_s = 0; };
 std::map<WeakObj::Key, Watch> g_watch;
 int g_match = 0, g_missed = 0, g_false = 0;
 constexpr int kMatchFrames = 3;    // the game notices within this many ticks of the mod saying "seen"
@@ -146,16 +146,18 @@ struct Eye {
   const char* block = "";
   bool hunting = false, marked = false;
   int step = -1;   // its behaviour's step (see behaviour_step)
+  float step_s = 0;   // the seconds it has been at that step
   bool skip = false; const char* why = "";
 };
 
 // The step a Shadow's behaviour is at: FldEnemyNormalComp +0x388 holds its native state object (built per mood,
 // FUN_141140a40), whose +0x08 is the step and +0x6C the seconds in it (floor 2, 2026-11-19). -1: none.
-int behaviour_step(UObject* comp) {
+int behaviour_step(UObject* comp, float* seconds = nullptr) {
   int step = -1;
   guarded([&] {
     uint8_t* so = *reinterpret_cast<uint8_t**>(reinterpret_cast<uint8_t*>(comp) + 0x388);
     if (so) step = *reinterpret_cast<int32_t*>(so + 0x08);
+    if (so && seconds) *seconds = *reinterpret_cast<float*>(so + 0x6C);
   });
   return step;
 }
@@ -190,7 +192,7 @@ std::vector<Eye> eyes(bool dashing, bool jamming) {
       if ((state != 2 && state != 4) || get_bool(h.comp, "bIsDead") || get_bool(h.comp, "bVanish")) { e.skip = true; e.why = "not roaming"; return; }
       UObject* mark = first_object(h.comp, "CurrentMarkEffectParam");
       e.marked = mark && mark == first_object(h.comp, "ExclamationEffect");
-      if (is_a(h.comp, "FldEnemyNormalComp")) e.step = behaviour_step(h.comp);
+      if (is_a(h.comp, "FldEnemyNormalComp")) e.step = behaviour_step(h.comp, &e.step_s);
       // Not searching: any step but wandering. Without a behaviour to read, the mark stands in.
       e.hunting = e.step >= 0 ? e.step != 4 && e.step != 5 : e.marked;
       if (jamming) {
@@ -324,7 +326,11 @@ void log_prediction(const std::vector<Eye>& all, const std::vector<bool>& seen_n
       log::writef("sight: FALSE ALARM #{}: the mod has said seen for {} ticks at {:.1f} m and the game has not noticed ({} block, dashing {})", e.index,
                   w.seen_run, dist / 100.0f, e.block, g_dashing);
     }
+    // How long it stood with the mark before it gave chase (or a rare one ran): the Slower Shadow reactions option.
+    if (w.step == 6 && e.step != 6)
+      log::writef("sight: #{} stood with its mark {:.2f} s, then step {} ({} block)", e.index, w.step_s, e.step, e.block);
     w.step = e.step;
+    w.step_s = e.step_s;
     next[key] = w;
   }
   g_watch.swap(next);
