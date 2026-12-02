@@ -10,7 +10,7 @@
 
 ### Changed
 
-- Every animated movie's audio description is rewritten from scratch, from frames at two a second: 691 descriptions instead of 598. What is on screen is said plainly, violence, injuries and nudity included, where some movies had softened or skipped it, and long stretches that had little or nothing now follow the pictures shot by shot. Your character is "you" in every description, never "the hero". The two movies that are talk from start to finish, which had one description or none, now get a few short ones said over the dialogue.
+- Every animated movie's audio description is rewritten from scratch, from frames at two a second: 684 descriptions instead of 598. What is on screen is said plainly, violence, injuries and nudity included, where some movies had softened or skipped it, and long stretches that had little or nothing now follow the pictures shot by shot. Your character is "you" in every description, never "the hero". A projected video that is talk from start to finish, which had one description, now gets a few short ones said over the dialogue; a recorded message watched on a laptop stays undescribed, so nothing covers its words.
 - The looks of Personas and Shadows, the dialogue portraits, the Social Link pictures and the area descriptions say what is there and no longer add an opinion: no closing mood line, no "it looks ferocious", no guess at what a face or pose means. Your own portrait is "you" too, and so are the tutorial pictures.
 - Changed descriptions are said in English in the other languages until they are translated again.
 
