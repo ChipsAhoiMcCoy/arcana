@@ -3,8 +3,7 @@
 #id 5
 0.000	3.210	00.mp3	A jacket with a red S.E.E.S. armband on a hook.
 3.500	1.694	01.mp3	Bare feet behind fogged glass.
-5.400	1.294	02.mp3	Her clothes in a basket.
-6.900	2.028	03.mp3	Water runs over the tiles to a drain.
-9.200	3.506	04.mp3	Yukari stands naked under the spray, back turned, eyes closed.
-13.000	1.534	05.mp3	She pushes her wet hair back.
-15.100	1.533	06.mp3	She looks back over her shoulder.
+5.400	3.597	02.mp3	A pink cardigan, a skirt and heart-marked stockings in a basket.
+9.200	3.304	03.mp3	A short-haired girl stands naked under the spray, back turned.
+13.000	1.534	04.mp3	She pushes her wet hair back.
+15.100	2.347	05.mp3	She looks back over her shoulder: Yukari.
