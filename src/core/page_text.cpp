@@ -107,4 +107,20 @@ int declared_voice_type(const uint8_t* d, size_t size) {
   }
   return -1;
 }
+bool voice_says_text(int ms, std::string_view text) {
+  int units = 0;
+  for (size_t i = 0; i < text.size();) {
+    unsigned char c = (unsigned char)text[i];
+    uint32_t cp = c;
+    size_t n = c < 0x80 ? 1 : c < 0xE0 ? 2 : c < 0xF0 ? 3 : 4;
+    if (n > 1 && i + n <= text.size()) {
+      cp = c & (0xFF >> (n + 1));
+      for (size_t k = 1; k < n; ++k) cp = cp << 6 | ((unsigned char)text[i + k] & 0x3F);
+    }
+    i += n;
+    if (cp == ' ' || cp == '\n' || cp == '\t' || cp == 0x3000) continue;
+    units += cp >= 0x2E80 && cp < 0xFF00 ? 3 : 1;
+  }
+  return ms >= units * 40;
+}
 }  // namespace p3a::core

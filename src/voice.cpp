@@ -116,6 +116,27 @@ int event_has_cue(int cue) {
   return has ? 1 : seen ? 0 : -1;
 }
 
+// A sheet's cues: USoundAtomCueSheet.CueInfos, a TArray of FAtomCueInfo (0x60 bytes: +0x00 ID, +0x18 Duration, an
+// FTimespan in 100 ns ticks). Read in place: BP_GetCueInfoFromId would hand back FStrings to free.
+int cue_ms(int cue) {
+  int best = -1;
+  each_sheet([&](int, UObject* s, const std::string& name) {
+    if (_strnicmp(name.c_str(), "voice", 5) != 0) return;
+    int32_t off = offset_of(class_of(s), "CueInfos");
+    if (off < 0) return;
+    guarded([&] {
+      auto& a = *(TArray<uint8_t>*)((uint8_t*)s + off);
+      for (int32_t i = 0; i < a.num && a.data; ++i) {
+        const uint8_t* e = a.data + (size_t)i * 0x60;
+        if (*(const int32_t*)e != cue) continue;
+        int ms = (int)(*(const int64_t*)(e + 0x18) / 10000);
+        if (ms > best) best = ms;
+      }
+    });
+  });
+  return best;
+}
+
 uint64_t started(int cue) {
   for (size_t i = g_starts.size(); i-- > 0;) if (g_starts[i].cue == cue) return g_starts[i].n;
   return 0;
@@ -167,8 +188,10 @@ void install() {
   dev::route("/voice", [](const dev::Request& r, int&) {
     auto out = std::make_shared<std::string>("timeout\n");
     bool all = dev::has(r, "all");
-    hooks::run_on_game_thread([out, all] {
+    int cue = dev::arg_int(r, "cue", -1);
+    hooks::run_on_game_thread([out, all, cue] {
       std::string s = std::format("playing={}\n", g_playing);
+      if (cue >= 0) s += std::format("cue {} lasts {} ms\n", cue, cue_ms(cue));
       if (all) {   // every player block in use: type (0 BGM, 1 voice, 2 SE), bank, the cue last requested
         Raw raw[0x100]{};
         read_blocks(raw);
@@ -182,6 +205,6 @@ void install() {
       *out = s;
     });
     return *out;
-  }, "voice players and recent voice starts");
+  }, "?all ?cue=N voice players, recent voice starts, a cue's length");
 }
 }  // namespace p3a::voice

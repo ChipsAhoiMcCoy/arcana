@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- Lines the game opens with only a short voiced sound (a "Hm?" or a sigh) are read in full again, even with Voiced dialogue set to say the name only. Fuuka's "Did you need something?" when you open her menu in Tartarus, and her "A dead end..." on a border floor, said just her name.
 - "Rare Shadow got away" is no longer said after a battle with that rare Shadow (one that ran from the battle was announced again over the Victory screen). Catching it still ends the chase quietly.
 - A new Theurgy or Combat Characteristic (the card a Social Link event or the story shows) now gives the "Next" cue once it takes your key. It gave none.
 - A new Social Link (and a rank MAX) gives the "Next" cue once its poem takes your key, as well as on the card after it. The poem waited in silence.

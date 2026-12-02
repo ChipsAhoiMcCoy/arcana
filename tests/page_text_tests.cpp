@@ -155,3 +155,15 @@ TEST_CASE("declared_voice_type tells a reaction from a whole voiced line") {
   CHECK(declared_voice_type(second, sizeof second) == 3);
   CHECK(declared_voice_type(nullptr, 0) == -1);
 }
+
+TEST_CASE("voice_says_text tells a short reaction from a voice that says the line") {
+  using p3a::core::voice_says_text;
+  // Fuuka on a border floor and in her support menu: Voice_Dungeon cues 20134 (807 ms) and 20131 (739 ms).
+  CHECK_FALSE(voice_says_text(807, "A dead end. Looks like we can't progress any further for now..."));
+  CHECK_FALSE(voice_says_text(739, "Did you need something?"));
+  CHECK(voice_says_text(3000, "A dead end. Looks like we can't progress any further for now..."));
+  CHECK(voice_says_text(400, "Hm?"));
+  // A CJK character counts three, the full-width question mark one: 520 ms.
+  CHECK(voice_says_text(800, "\xE4\xBD\x95\xE3\x81\x8B\xE7\x94\xA8\xE4\xBA\x8B\xEF\xBC\x9F"));
+  CHECK_FALSE(voice_says_text(500, "\xE4\xBD\x95\xE3\x81\x8B\xE7\x94\xA8\xE4\xBA\x8B\xEF\xBC\x9F"));
+}

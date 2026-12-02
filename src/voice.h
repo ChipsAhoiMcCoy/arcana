@@ -12,6 +12,9 @@ uint64_t started(int cue);
 // Whether the event voice sheets loaded now (Voice_Event_*) have this cue: 1 yes, 0 none of them has it (the line
 // will not be voiced), -1 no event sheet loaded or none answered. Game thread.
 int event_has_cue(int cue);
+// The length of this cue in milliseconds, the longest among the voice sheets loaded now (Voice_*, voice_*); -1 when
+// none has it. Game thread.
+int cue_ms(int cue);
 bool playing();
 // The setting VoiceEndSound's cue from the game's system cue sheet, through USoundApp::PlayComSE (none for "Next"
 // or off).

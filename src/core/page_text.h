@@ -48,4 +48,10 @@ inline bool voices_whole_line(const uint8_t* data, size_t size) {
   int t = declared_voice_type(data, size);
   return t >= 0 && t != kReactionVoice;
 }
+// Whether a voice `ms` long can say the whole of `text`. Types 1 and 2 play short reactions too: Fuuka's "A dead end.
+// Looks like we can't progress any further for now..." on a border floor and her support menu's "Did you need
+// something?" declare Voice_Dungeon cues 20134 and 20131, 0.81 s and 0.74 s (2026-12-02), and the lines went unread.
+// The fastest whole line is taken as 25 characters a second (40 ms each, spaces not counted); a CJK or Hangul
+// character, a syllable or more, counts three.
+bool voice_says_text(int ms, std::string_view text);
 }  // namespace p3a::core

@@ -205,13 +205,28 @@ static int declared_cue(void* page, bool any = false) {
 // reaction voice (type 3, a voice_singleword grunt or laugh) says none of it: on the Overhead Bridge (field 302,
 // 2026-11-15) Junpei's "Alright, bring on the big one!" and Yukari's "Hey, don't get too excited..." play one, and
 // were never heard. Such a line is read as an unvoiced one is.
-static bool voices_whole_line(void* page) {
+// A declared voice too short to say the page's text is a reaction whatever its type (core::voice_says_text): the line
+// is read. Its length comes from the voice sheets loaded now; a cue none of them has is left to the other checks.
+// The last answer is kept: a support window asks every tick it shows.
+static bool too_short_for(int cue, const std::string& text) {
+  if (!cue) return false;
+  static int last_cue = 0;
+  static std::string last_text;
+  static bool last = false;
+  if (cue == last_cue && text == last_text) return last;
+  last_cue = cue; last_text = text; last = false;
+  int ms = voice::cue_ms(cue);
+  if (ms < 0 || core::voice_says_text(ms, text)) return false;
+  log::writef("msg: voice cue {} lasts {} ms, too short for the line: read", cue, ms);
+  return last = true;
+}
+static bool voices_whole_line(void* page, const std::string& text) {
   bool v = false;
   guarded([&] {
     uint8_t* d = page ? *(uint8_t**)((uint8_t*)page + 0x20) : nullptr;
     if (d) v = core::voices_whole_line(d, 128);
   });
-  return v;
+  return v && !too_short_for(declared_cue(page, true), text);
 }
 
 static void say_dialogue(const std::string& line, const std::string& who, const std::string& kind, void* page, bool cue) {
@@ -234,7 +249,8 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
   int cue_declared = declared_cue(page);
   bool unvoiced = cue_declared && voice::event_has_cue(cue_declared) == 0;
   if (unvoiced) log::writef("msg: page declares voice cue {}, which no event voice sheet has: read", cue_declared);
-  if (!may_be_voiced(kind) || !cue_declared || unvoiced) {
+  if (!may_be_voiced(kind) || !cue_declared || unvoiced ||
+      too_short_for(cue_declared, !who.empty() && line.rfind(who + ": ", 0) == 0 ? line.substr(who.size() + 2) : line)) {
     g_pending.active = false;
     speech::speak(line, may_interrupt() && !g_auto);
     if (cue) wait_for_key(page, true);
@@ -341,7 +357,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   if (!own_pace) cur.blocking = true;
   // Hushed lines still reach the log. Cutscene subtitles are read only if the player turned them on.
   bool subtitle = ic == "MsgSubtitles" || ic == "MsgMindSubtitles";
-  g_hush = (ic == "MsgAssist" && voices_whole_line(page)) || (own_pace && tk.in_battle) || (subtitle && !settings::on(settings::Subtitles));
+  g_hush = (ic == "MsgAssist" && voices_whole_line(page, text)) || (own_pace && tk.in_battle) || (subtitle && !settings::on(settings::Subtitles));
   bool cue = cur.blocking && cur.kind != "System" && cur.kind != "Tutorial";
   if (who.empty() && cur.kind == "Mind") who = strings::kThinking;   // a thought bubble with no speaker line
   cur.speaker = who;
