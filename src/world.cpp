@@ -148,18 +148,33 @@ bool player_velocity(FVector& out) {
 // frame its input is held, and back to 0 when it is not: input from anyone else, with the speed left at 0, moves
 // nobody (the first try at direct movement, "ignored", 2026-11-14). Its order: Assault while bEnableAssault, Dash
 // while bEnableDash (the Dash key, or always dash outside Tartarus: walkmode.cpp), else Run.
-static float push_speed(UObject* p) {
+// The same frame it sets the turn rate and acceleration: CharacterMovement.RotationRate.Yaw = PlayerData.RotSpeed for
+// a run, dash or assault (RotSpeed_Walk for a walk) and MaxAcceleration = PlayerData.Acceleration. The hero turns to
+// face the way he moves at that rate (orient to movement), and the game sets it to 0 when the player lets go, so a walk
+// driven by anyone else ran on with him facing wherever he last stood (2026-12-01).
+struct Push { float speed = 625.0f, turn = -1.0f, accel = -1.0f; };
+static Push push_of(UObject* p) {
+  Push out;
   for (const char* comp : {"FldPlayerDailyComp", "FldPlayerDungeonComp"}) {
     UObject* c = get<UObject*>(p, comp);
     float* s = c ? field<float>(c, "SpeedData") : nullptr;
     if (!s) continue;
     bool* assault = field<bool>(c, "bEnableAssault");
     bool* dash = field<bool>(c, "bEnableDash");
-    if (assault && *assault && s[3] > 0.0f) return s[3];
-    if (dash && *dash && s[2] > 0.0f) return s[2];
-    if (s[1] > 0.0f) return s[1];   // Run
+    if (assault && *assault && s[3] > 0.0f) out.speed = s[3];
+    else if (dash && *dash && s[2] > 0.0f) out.speed = s[2];
+    else if (s[1] > 0.0f) out.speed = s[1];   // Run
+    else continue;
+    if (FField* pd = find_prop(class_of(c), "PlayerData")) {
+      UStruct* st = prop_inner_object(pd);
+      uint8_t* d = (uint8_t*)c + prop_offset(pd);
+      int32_t rot = st ? offset_of(st, "RotSpeed") : -1, acc = st ? offset_of(st, "Acceleration") : -1;
+      if (rot >= 0) out.turn = *(float*)(d + rot);
+      if (acc >= 0) out.accel = *(float*)(d + acc);
+    }
+    return out;
   }
-  return 625.0f;
+  return out;
 }
 
 bool add_move_input(const FVector& dir, float scale) {
@@ -167,8 +182,12 @@ bool add_move_input(const FVector& dir, float scale) {
   if (!p) return false;
   UFunction* fn = find_function(class_of(p), "AddMovementInput");
   if (!fn) return false;
-  if (UObject* cmc = get<UObject*>(p, "CharacterMovement"))
-    if (float* m = field<float>(cmc, "MaxWalkSpeed")) *m = push_speed(p) * std::clamp(scale, 0.0f, 1.0f);
+  if (UObject* cmc = get<UObject*>(p, "CharacterMovement")) {
+    Push push = push_of(p);
+    if (float* m = field<float>(cmc, "MaxWalkSpeed")) *m = push.speed * std::clamp(scale, 0.0f, 1.0f);
+    if (FRotator* r = field<FRotator>(cmc, "RotationRate"); r && push.turn > 0.0f) r->yaw = push.turn;
+    if (float* a = field<float>(cmc, "MaxAcceleration"); a && push.accel > 0.0f) *a = push.accel;
+  }
   Params a(fn);
   a.set<FVector>("WorldDirection", dir);
   a.set<float>("ScaleValue", scale);

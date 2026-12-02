@@ -53,8 +53,14 @@ void dev_tick(ULONGLONG now) {
     auto v3 = [](ue::UObject* o, const char* n) { ue::FVector v = o ? ue::get<ue::FVector>(o, n) : ue::FVector{}; return std::format("({:.0f},{:.0f})", v.x, v.y); };
     ue::Params ig(ue::find_function(ue::class_of(hero), "IsMoveInputIgnored"));
     ue::call(hero, ig);
-    log::writef("nav dev: at ({:.0f}, {:.0f}) vel {} accel {} maxwalk {:.0f} ctlin {} lastin {} ignored {} held {:c}{:c}", me.x, me.y, v3(cmc, "Velocity"), v3(cmc, "Acceleration"),
-                cmc ? ue::get<float>(cmc, "MaxWalkSpeed") : -1.0f, v3(hero, "ControlInputVector"), v3(hero, "LastControlInputVector"), ig.ret<bool>(),
+    // Facing against the way he moves: the yaw he faces, his velocity's yaw, and the turn rate and acceleration the
+    // movement component works with this frame.
+    ue::FVector vel = cmc ? ue::get<ue::FVector>(cmc, "Velocity") : ue::FVector{};
+    float vyaw = std::hypot(vel.x, vel.y) > 1.0f ? std::atan2(vel.y, vel.x) * 180.0f / 3.14159265f : 0.0f;
+    ue::FRotator rr = cmc ? ue::get<ue::FRotator>(cmc, "RotationRate") : ue::FRotator{};
+    log::writef("nav dev: at ({:.0f}, {:.0f}) vel {} accel {} maxwalk {:.0f} maxaccel {:.0f} yaw {:.0f} moving {:.0f} turnrate {:.0f} ctlin {} lastin {} ignored {} held {:c}{:c}", me.x, me.y,
+                v3(cmc, "Velocity"), v3(cmc, "Acceleration"), cmc ? ue::get<float>(cmc, "MaxWalkSpeed") : -1.0f, cmc ? ue::get<float>(cmc, "MaxAcceleration") : -1.0f,
+                world::yaw_of(hero), vyaw, rr.yaw, v3(hero, "ControlInputVector"), v3(hero, "LastControlInputVector"), ig.ret<bool>(),
                 g_held[0] ? (char)g_held[0] : '-', g_held[1] ? (char)g_held[1] : '-');
   }
 }

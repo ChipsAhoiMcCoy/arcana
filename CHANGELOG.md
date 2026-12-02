@@ -7,6 +7,7 @@
 - A new Theurgy or Combat Characteristic (the card a Social Link event or the story shows) now gives the "Next" cue once it takes your key. It gave none.
 - A new Social Link (and a rank MAX) gives the "Next" cue once its poem takes your key, as well as on the card after it. The poem waited in silence.
 - The auto-walk steps round any exit it isn't headed for, and never walks into one. Chasing a Shadow past Tartarus' stairs took you up to the next floor, since walking into the stairs uses them. If there is no way round, it stops short and says "Stuck".
+- During the auto-walk the hero now turns to face the way he is going, as he does when you walk him yourself. He kept facing wherever he stood when the walk began and ran sideways or backwards along the path, turning only on arrival.
 
 ## 0.9.0
 
