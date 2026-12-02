@@ -1,6 +1,3 @@
 #scene LS_Btl_Theurgia_AmadaA
-0.300	2.749	00.mp3	Red-eyed, Ken grips a spear of golden light and swings.
-3.250	2.194	01.mp3	His Persona charges with golden spears.
-5.660	1.700	02.mp3	They rain on the enemy in light.
-7.580	2.755	03.mp3	A last spear strikes, and light erupts behind Ken.
-10.550	1.577	04.mp3	Golden feathers drift down.
+#wait
+0.000	56.053	00.mp3	Red light, pink crystal shards drifting. Ken, in a black coat with one red sleeve over an orange hoodie, grips a glowing yellow spear before his face, then spins it around his body and flings his arm up. His Persona, a red robot whose body is two dark globes caged in white bands and stamped with orange zodiac signs, swoops over him out of smoke, the spear now in its grip. It whirls through the dark trailing gold sparks, bursts through a ring of yellow light, and glassy bubbles swirl around it, each holding a small golden spear that streaks ahead. Far below, the lone enemy is pelted by shafts of light on a blazing disc, streaks of colour whipping around it. Ken thrusts a hand upward; the Persona dives and spikes its spear straight down through the enemy. A huge dome of light erupts behind Ken. He turns and sweeps his arm out to the side as gold flakes rain down and the enemy wisps away in red.

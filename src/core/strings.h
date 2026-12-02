@@ -595,7 +595,7 @@ inline constexpr Tr kHelpReadFieldVoices{"Reads aloud the voiced lines of Fuuka 
 inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing."};
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
-inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle is described as it plays: by a narrator's voice, or read by the screen reader."};
+inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle waits on its first moment while all of it is described, by a narrator's voice or the screen reader; Enter, Space or A plays it."};
 inline constexpr Tr kHelpSceneDescription{"What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only."};
 inline constexpr Tr kHelpSceneVoice{"Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader."};
 inline constexpr Tr kHelpSceneSpeed{"The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines."};

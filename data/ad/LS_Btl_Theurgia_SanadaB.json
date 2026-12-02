@@ -1,7 +1,1 @@
-{"movie": "LS_Btl_Theurgia_SanadaB", "title": "Akihiko's Theurgy: Electric Onslaught", "cues": [
-{"at": 0.30, "text": "Akihiko's Persona sparks lightning."},
-{"at": 2.60, "text": "He steps out of light and dashes."},
-{"at": 4.85, "text": "He streaks through the enemy, fists crackling."},
-{"at": 7.85, "text": "Teeth bared, he drives a glowing fist forward."},
-{"at": 10.50, "text": "Guard raised."}
-]}
+{"movie": "LS_Btl_Theurgia_SanadaB", "title": "Akihiko's Theurgy: Electric Onslaught", "wait": true, "cues": [{"at": 0.00, "text": "Akihiko's Persona looms in red light: a tall figure in white robes and a crown of laurel leaves, its face dark, its eyes glowing red, a sword in one hand and a small blue globe like the Earth in the other. It raises the sword, and lightning falls into a ring of white light that bursts into a spinning star. Akihiko stands in a column of light in his red vest, one red boxing glove raised, his Persona behind him. He closes his eyes, opens them, raises his guard, crouches low and dashes at the enemy, lightning flaring at his feet. He punches it again and again from every side, each blow bursting in white, yellow and violet light. A bandage on his forehead, teeth gritted, he drives fist after fist through streaks of light. A last straight punch sends a blue shockwave through the enemy, and it collapses in red flames. Akihiko holds his stance, left arm out in a jab, right glove at his chin."}]}

@@ -1,4 +1,3 @@
-{"movie": "LS_Btl_MixRaidH_Astrea", "title": "Aigis's Theurgy: Justice", "cues": [
-{"at": 0.30, "text": "Eyes red, Aigis crosses her arms."},
-{"at": 2.60, "text": "Archangel and Power glare from red light, blades crossed."}
+{"movie": "LS_Btl_MixRaidH_Astrea", "title": "Aigis's Theurgy: Justice", "wait": true, "cues": [
+{"at": 0.00, "text": "Under a starry night sky, red sparks drifting around you, you fling your arms wide, eyes glowing red, the black gun barrels at your wrists showing past your white mechanical hands. Then you cross your forearms over your face, mouth open. A white glare swells and fades into drifting orbs of light. Against the stars, Archangel looks out between two long crossed blades, everything edged in glowing red: a helmet swept up into points like horns, its face in shadow, two glowing green eyes. Then Power, a dark face, brows low, with glowing green eyes and down-turned mouth, in a white helmet pierced with rows of holes and a gold stripe down the middle, a chainmail collar below and red wings spread behind it, a long blade raised at its side. Everything goes dark, then floods white."}
 ]}

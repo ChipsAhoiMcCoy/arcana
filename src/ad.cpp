@@ -11,9 +11,9 @@
 // narrator, and the movie's own volume (Mana SetVolume) dips under a description. Every cue's end is logged
 // ("ad: <key> cue N done|cut ... played P of T s") and kept for /ad/status: the in-game tests read those.
 // Each description in a story scene played in the engine is a box like a message window: it pauses the scene and waits
-// for Enter (see "the description box" below). What moves on its own is never stopped: the animated movies' descriptions
-// are timed to fit between their lines, a Theurgy's follow its action over its shouts (the narrator dips them) and end
-// with it, and a battle's own scene is played over (see tick).
+// for Enter (see "the description box" below). A Theurgy is held the same way on its first frame: one description of
+// the whole of it, then Enter, then it plays (2026-12-02). What moves on its own is never stopped: the animated movies'
+// descriptions are timed to fit between their lines, and a battle's own scene is played over (see tick).
 // A 3D scene's description once heard (its box closed by Enter or Auto, or its narration played to its end) is
 // recorded in seen-descriptions.txt beside the settings (core/heard_cues); with SceneDescription on "suppress repeated
 // descriptions" a scene is loaded without the ones heard. Movies are not recorded.
@@ -128,7 +128,7 @@ bool is_battle_key(const std::string& k) {
 }
 // A Theurgy's scene: LS_Btl_Theurgia_<member><A|B> (a member's, Takaya's) or LS_Btl_MixRaid<letter> (the hero's), one
 // per row of DT_BtlTheurgiaSeqList (the skill's id), played by BP_BtlTheurgiaController with a _Sound sub-sequence of
-// its own beside it (no description). It runs on its own, like a movie: no line holds it.
+// its own beside it (no description; the box holds it with the picture: sound_player_of).
 bool is_theurgy_key(std::string_view k) {
   if (k.ends_with("_Astrea")) k.remove_suffix(7);
   return (k.starts_with("LS_Btl_Theurgia_") || k.starts_with("LS_Btl_MixRaid")) && !k.ends_with("_Sound");
@@ -502,6 +502,21 @@ void set_rate(UObject* player, float r) {
   if (UFunction* fn = find_function(class_of(player), "SetPlayRate")) { Params p(fn); p.set<float>("PlayRate", r); call(player, p); }
 }
 
+// A Theurgy's sounds play from a sequence of their own, LS_Btl_..._Sound (BP_BtlTheurgiaController's "LS Actor
+// Sound"), started in the same frame as its picture: the box holds both, or its music and cries played on under the
+// held picture. That sequence's player, by its name, or null.
+UObject* sound_player_of(UObject* ev) {
+  UObject* seq = get<UObject*>(ev, "Sequence");
+  if (!seq || !is_live(seq)) return nullptr;
+  const std::string want = name_of(seq) + "_Sound";
+  for (UObject* a : watch::all(seq_actor_id())) {
+    UObject* p = get<UObject*>(a, "SequencePlayer");
+    UObject* sq = p && is_live(p) ? get<UObject*>(p, "Sequence") : nullptr;
+    if (sq && is_live(sq) && name_of(sq) == want) return p;
+  }
+  return nullptr;
+}
+
 void hold_source(bool on) {
   if (UObject* m = playing_mana()) {
     if (UFunction* fn = find_function(class_of(m), "Pause")) { Params p(fn); p.set<uint8_t>("bPause", on ? 1 : 0); call(m, p); }
@@ -511,11 +526,15 @@ void hold_source(bool on) {
   UObject* ev = playing_event(nullptr, &battle);
   if (!ev) return;
   if (!battle) { call(ev, on ? "Pause" : "Play"); return; }
+  UObject* sound = sound_player_of(ev);
   const float r = call_ret<float>(ev, "GetPlayRate", 1.0f);
   if (on) {
     if (r > kHeldRate * 2) { g_rate = r; set_rate(ev, kHeldRate); }
-  } else if (r <= kHeldRate * 2) {
-    set_rate(ev, g_rate > kHeldRate * 2 ? g_rate : 1.0f);
+    if (sound && call_ret<float>(sound, "GetPlayRate", 1.0f) > kHeldRate * 2) set_rate(sound, kHeldRate);
+  } else {
+    const float back = g_rate > kHeldRate * 2 ? g_rate : 1.0f;
+    if (r <= kHeldRate * 2) set_rate(ev, back);
+    if (sound && call_ret<float>(sound, "GetPlayRate", 1.0f) <= kHeldRate * 2) set_rate(sound, back);
   }
 }
 
@@ -643,8 +662,8 @@ bool tick_scene() {
     once = scene == settings::SceneOnce;
     speed = mode == settings::DescAudio ? settings::get(settings::SceneSpeed) : 0;
   }
-  // A Theurgy is described like a movie (the user's call, 2026-11-26): its timing kept, not recorded as heard. Its own
-  // setting since 2026-11-29 (the user's call: off without turning the movies' off).
+  // A Theurgy is not recorded as heard: its box comes every time it is used. Its own setting since 2026-11-29 (the
+  // user's call: off without turning the movies' off).
   if (playing && c.theurgy) { mode = settings::get(settings::TheurgyDescription); once = false; speed = 0; }
   // The narrator speaks English only: in another language the descriptions are read by the screen reader, translated
   // (the user's call, 2026-11-23: no generated voices).
@@ -671,6 +690,9 @@ bool tick_scene() {
     g_sched.load(s ? s->cues : std::vector<sched::Cue>{}, c.battle);
     g_runs.assign(g_sched.size(), Run{});
     g_seen.assign(g_sched.size(), sched::State::Pending);
+    // A Theurgy that waits is held from its first frame, before its clip has decoded: its box is up at once (its cue
+    // plays into it as soon as it is ready; see the box below).
+    if (c.theurgy && s && s->wait && !s->cues.empty()) open_box(0);
     g_base_volume = m ? call_ret<float>(m, "GetVolume", 1.0f) : 1.0f;
     g_volume = g_base_volume;
     g_opening = 0;
@@ -698,13 +720,15 @@ bool tick_scene() {
   sched::Voice v = reader ? sched::Voice{false, g_sched.playing() >= 0} : sched::Voice{ours && n.active, ours && n.ended};
   // A story scene in the engine always waits: each description is a box until Enter (the user's call, 2026-11-26: "should
   // not even be optional"). What moves on its own is never held (the same day): an animated movie's descriptions are timed
-  // to fit its gaps (2026-11-18), a Theurgy's too, and a battle's own scene (a boss's entrance or fall, a first summon)
+  // to fit its gaps (2026-11-18), and a battle's own scene (a boss's entrance or fall, a first summon)
   // is played over: the description plays as the scene moves; one that comes due while another is said waits its turn
   // (Clock::queue); the narrator pauses while a character's voice line plays and goes on after it.
   const bool scene3d = c.event && !c.theurgy;
   // A battle scene marked "#wait" (Scene::wait) is held like a story scene: a boss's entrance, a big reveal, a first
-  // summon, posed moments whose look the description sells in full (the user's call, 2026-11-26).
-  const bool wait = scene3d && (!c.battle || s->wait);
+  // summon, posed moments whose look the description sells in full (the user's call, 2026-11-26). A Theurgy too, since
+  // 2026-12-02 (the user's call: the description read in full, then Enter, then the Theurgy plays): its one description
+  // is at its first frame, and the box holds its picture and its sound sequence (hold_source) until Enter.
+  const bool wait = (scene3d && (!c.battle || s->wait)) || (c.theurgy && s->wait);
   const bool over = scene3d && !wait;
   sched::Clock sc{playing, c.paused, c.time, c.fast};
   // A 3D scene's description waits while someone talks: under the game's Auto the scene runs on through its lines
@@ -767,7 +791,8 @@ bool tick_scene() {
       } else {
         if (!c.paused) hold_source(true);   // the game let it go meanwhile: hold it again
         sc.paused = false;
-        sc.held = true;
+        // a box put up before its cue started (a Theurgy's, at its load) lets the cue start into it
+        sc.held = g_sched.state(g_box) != sched::State::Pending;
         // The description is said and the box waits: the cue a message window's page gets then (msg's end_cue_tick),
         // "Next" or the chosen sound; none under Auto, which goes on by itself. The narrator: once its clip ended.
         // The screen reader: "Next" is speech, queued behind the description at once; a sound waits until the reader

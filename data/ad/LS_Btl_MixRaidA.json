@@ -1,4 +1,3 @@
-{"movie": "LS_Btl_MixRaidA", "title": "Your Theurgy: Cadenza", "cues": [
-{"at": 0.30, "text": "Red-eyed, you fire the Evoker."},
-{"at": 2.25, "text": "Orpheus and Apsaras dance."}
+{"movie": "LS_Btl_MixRaidA", "title": "Your Theurgy: Cadenza", "wait": true, "cues": [
+{"at": 0.00, "text": "Your face, close, your eyes glowing red, red sparks drifting past. You raise the Evoker beside your head, and two Personas burst out of red light on either side of you. On your left, Apsaras: a pale blue-white dancer with a bare midriff, a short pleated skirt and long white ribbons trailing from her arms, balanced on one bare foot. On your right, Orpheus: a white-haired figure in a red scarf with a jointed mechanical body, carrying a tall silver lyre. Orange streaks whip around you. The two Personas spin upward together, then side by side, Orpheus strums the lyre while Apsaras presses her palms together and winks. Huge golden musical staves swirl around them in rings, music notes and rainbow arcs fly, and everything goes white."}
 ]}

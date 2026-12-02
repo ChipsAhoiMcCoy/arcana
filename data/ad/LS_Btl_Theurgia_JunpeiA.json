@@ -1,7 +1,3 @@
-{"movie": "LS_Btl_Theurgia_JunpeiA", "title": "Junpei's Theurgy: Hack n' Blast", "cues": [
-{"at": 0.30, "text": "Junpei grins, drawing his sword."},
-{"at": 2.30, "text": "His Persona flares as he dashes in."},
-{"at": 4.60, "text": "Red streaks rip the enemy as he slashes past."},
-{"at": 7.33, "text": "He drives down a pillar of golden fire."},
-{"at": 9.65, "text": "Embers swirl."}
+{"movie": "LS_Btl_Theurgia_JunpeiA", "title": "Junpei's Theurgy: Hack n' Blast", "wait": true, "cues": [
+{"at": 0.00, "text": "Junpei crouches in the dark, red light on his face: a navy cap pulled low, a goatee, a red armband, a katana in his gloved hand. He grins, swings the katana up across his face, throws his head back with a shout, and gold light bursts around him. Behind him rises his Persona: a tall, thin figure in pleated crimson armour with a pointed helm and jagged golden wings. The Persona blurs forward in a red streak and Junpei sprints after it. The Persona slams down beside him, a ring of white dust blasting outward, and red and gold slashes cross the enemy again and again. Junpei leaps, raises the katana over his head in both hands, and drives it down in a column of gold light. The enemy erupts in blinding rays. He lands crouched, blade swept out behind him, his Persona beside him with a glowing red lance, as the enemy burns away in red flames."}
 ]}

@@ -1,3 +1,3 @@
 #scene LS_Btl_Theurgia_HukaA
-0.300	1.319	00.mp3	Fuuka's Persona glows.
-1.830	2.074	01.mp3	Rings of light circle her as she prays.
+#wait
+0.000	39.639	00.mp3	Over rippling blue water floats Fuuka's Persona, glowing pink: a slender woman's body rising from a huge glassy dome of a skirt, two wings of silver-rimmed panels set with round discs like speakers. It spreads its arms as pink rings of light sweep around it. Fuuka opens her eyes, her short teal hair lit blue, a silver headset over her ears. She cups her gloved hands at her collar around a blue-white light, then clasps them in prayer, eyes closed, as glowing rings circle her and tiny white fish shapes stream past. The light bursts white. A faceted sphere of light like a cut crystal appears beside her, and she turns her face toward it.

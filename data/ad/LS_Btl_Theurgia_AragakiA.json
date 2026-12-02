@@ -1,9 +1,3 @@
-{"movie": "LS_Btl_Theurgia_AragakiA", "title": "Shinjiro's Theurgy: Bleeding Fury", "cues": [
-{"at": 0.30, "text": "Shinjiro's eye flares red."},
-{"at": 2.05, "text": "Castor charges, lance lowered."},
-{"at": 4.08, "text": "His hammer smashes the enemy in gold."},
-{"at": 6.25, "text": "Castor's blow bursts blood red."},
-{"at": 8.23, "text": "Under red rain, he wipes blood from his eye."},
-{"at": 10.70, "text": "He leaps and whirls the hammer down."},
-{"at": 12.75, "text": "The enemy bursts apart."}
+{"movie": "LS_Btl_Theurgia_AragakiA", "title": "Shinjiro's Theurgy: Bleeding Fury", "wait": true, "cues": [
+{"at": 0.00, "text": "Red light. Shinjiro, in a black beanie and a long maroon coat with studded black lapels, pulls the beanie's brim down, one eye glowing red between his fingers, teeth bared. Pink-white flames flare as his Persona rises behind him, a hulking figure in a small skull mask with long blond hair and steel plates on its chest, astride an armoured black horse. Shinjiro leaps on in front of it, his long-handled, double-headed hammer across his knees, and they charge through smoke. He jumps clear and slams the hammer down on the enemy: a white-gold flash, a cloud of dust. He shoulders the hammer and shouts, until a spray of red bursts from the Persona's masked head. Red streaks fall like rain; Shinjiro crouches and presses a glove to his face as blood runs from his eye down his cheek, teeth gritted. He smashes the enemy again, leaps high, spins the hammer, and plunges down inside a white whirlwind laced with fire. A golden explosion of debris, then grey smoke rolls over everything."}
 ]}

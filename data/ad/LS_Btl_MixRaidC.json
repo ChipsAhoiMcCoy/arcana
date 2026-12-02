@@ -1,4 +1,3 @@
-{"movie": "LS_Btl_MixRaidC", "title": "Your Theurgy: King and I", "cues": [
-{"at": 0.30, "text": "King Frost towers over you, and Black Frost springs up."},
-{"at": 3.40, "text": "Black Frost dives."}
+{"movie": "LS_Btl_MixRaidC", "title": "Your Theurgy: King and I", "wait": true, "cues": [
+{"at": 0.00, "text": "You stand at the feet of King Frost, a giant white snowman glowing pink, with a wide fanged grin, a gold crown, a fur-trimmed robe fastened by a padlock, and a tall scepter topped with a ball ringed by a gold halo. You raise the Evoker to your head, then throw an arm high in a burst of yellow light and lightning, and leap away. Black Frost, a small imp like a dark Jack Frost with a yellow emblem on its hood, floats up beside King Frost's head and waves. Yellow exclamation marks pop up over both of them. Black Frost spins, then rockets upward through swirling blue light into a glowing white ring high above the scepter. King Frost lifts the scepter; its tip flares inside a second white ring, beams of blue light fan out across a starry sky, snowflakes fall, and everything goes white."}
 ]}

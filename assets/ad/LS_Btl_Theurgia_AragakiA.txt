@@ -1,8 +1,3 @@
 #scene LS_Btl_Theurgia_AragakiA
-0.300	1.529	00.mp3	Shinjiro's eye flares red.
-2.050	1.804	01.mp3	Castor charges, lance lowered.
-4.080	1.946	02.mp3	His hammer smashes the enemy in gold.
-6.250	1.779	03.mp3	Castor's blow bursts blood red.
-8.230	2.265	04.mp3	Under red rain, he wipes blood from his eye.
-10.700	1.840	05.mp3	He leaps and whirls the hammer down.
-12.750	1.397	06.mp3	The enemy bursts apart.
+#wait
+0.000	61.607	00.mp3	Red light. Shinjiro, in a black beanie and a long maroon coat with studded black lapels, pulls the beanie's brim down, one eye glowing red between his fingers, teeth bared. Pink-white flames flare as his Persona rises behind him, a hulking figure in a small skull mask with long blond hair and steel plates on its chest, astride an armoured black horse. Shinjiro leaps on in front of it, his long-handled, double-headed hammer across his knees, and they charge through smoke. He jumps clear and slams the hammer down on the enemy: a white-gold flash, a cloud of dust. He shoulders the hammer and shouts, until a spray of red bursts from the Persona's masked head. Red streaks fall like rain; Shinjiro crouches and presses a glove to his face as blood runs from his eye down his cheek, teeth gritted. He smashes the enemy again, leaps high, spins the hammer, and plunges down inside a white whirlwind laced with fire. A golden explosion of debris, then grey smoke rolls over everything.

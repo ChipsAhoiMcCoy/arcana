@@ -1,7 +1,1 @@
-{"movie": "LS_Btl_Theurgia_MitsuruA", "title": "Mitsuru's Theurgy: Blizzard Edge", "cues": [
-{"at": 0.30, "text": "Eyes aglow, Mitsuru smiles; her Persona rises."},
-{"at": 3.50, "text": "Her rapier flashes white."},
-{"at": 5.08, "text": "Her Persona's whip freezes the enemy."},
-{"at": 7.40, "text": "Perched calmly on the ice, she snaps her fingers."},
-{"at": 10.20, "text": "The ice shatters; she drifts down."}
-]}
+{"movie": "LS_Btl_Theurgia_MitsuruA", "title": "Mitsuru's Theurgy: Blizzard Edge", "wait": true, "cues": [{"at": 0.00, "text": "Mitsuru stands in red light, gloved arms raised over her head, face in shadow, eyes glowing red, a small smile on her lips. Behind her rises her Persona, a tall figure in a red mask and a violet gown ringed with gold spikes, a long segmented whip curling around it. Mitsuru lowers her gold-hilted rapier and steps into a hall of blue ice. She lunges at the enemy, and a curved blue arc of light slices through it in a burst of white sparks. Her Persona swings its arm; a pillar of light falls, and a huge crystal of ice seals the enemy inside. Mitsuru leaps onto the ice block and sits on top, legs crossed, rapier across her lap, and brushes her hair back. She snaps her fingers, one finger raised inside a ring of blue light. The ice cracks and bursts into great shards. Mitsuru drifts down through the falling ice and mist and lands beside the frozen enemy, rapier held low."}]}

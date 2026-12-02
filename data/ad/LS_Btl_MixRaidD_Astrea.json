@@ -1,4 +1,3 @@
-{"movie": "LS_Btl_MixRaidD_Astrea", "title": "Aigis's Theurgy: Best Friends", "cues": [
-{"at": 0.30, "text": "Aigis's eyes blaze red."},
-{"at": 2.10, "text": "Forneus streaks past into a white flash."}
+{"movie": "LS_Btl_MixRaidD_Astrea", "title": "Aigis's Theurgy: Best Friends", "wait": true, "cues": [
+{"at": 0.00, "text": "Your eyes blaze red, your lips parted, the edges of your blue jacket and the rims of your ear units lit with a red glow over your white ruffled collar. Then, high in the night sky beside a dark office tower with rows of lit windows, Decarabia rides on Forneus's back: a big starfish, dark blue and violet here, edged in glowing red, perched on a huge flat ray whose wide fins and long tail curl beneath it, red light streaking along their edges and sparks trailing behind. They sweep past the tower and out of sight, and everything goes white."}
 ]}

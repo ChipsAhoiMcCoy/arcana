@@ -1,7 +1,3 @@
-{"movie": "LS_Btl_Theurgia_AmadaA", "title": "Ken's Theurgy: Divine Retribution", "cues": [
-{"at": 0.30, "text": "Red-eyed, Ken grips a spear of golden light and swings."},
-{"at": 3.25, "text": "His Persona charges with golden spears."},
-{"at": 5.66, "text": "They rain on the enemy in light."},
-{"at": 7.58, "text": "A last spear strikes, and light erupts behind Ken."},
-{"at": 10.55, "text": "Golden feathers drift down."}
+{"movie": "LS_Btl_Theurgia_AmadaA", "title": "Ken's Theurgy: Divine Retribution", "wait": true, "cues": [
+{"at": 0.00, "text": "Red light, pink crystal shards drifting. Ken, in a black coat with one red sleeve over an orange hoodie, grips a glowing yellow spear before his face, then spins it around his body and flings his arm up. His Persona, a red robot whose body is two dark globes caged in white bands and stamped with orange zodiac signs, swoops over him out of smoke, the spear now in its grip. It whirls through the dark trailing gold sparks, bursts through a ring of yellow light, and glassy bubbles swirl around it, each holding a small golden spear that streaks ahead. Far below, the lone enemy is pelted by shafts of light on a blazing disc, streaks of colour whipping around it. Ken thrusts a hand upward; the Persona dives and spikes its spear straight down through the enemy. A huge dome of light erupts behind Ken. He turns and sweeps his arm out to the side as gold flakes rain down and the enemy wisps away in red."}
 ]}

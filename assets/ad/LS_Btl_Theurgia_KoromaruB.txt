@@ -1,3 +1,3 @@
 #scene LS_Btl_Theurgia_KoromaruB
-0.300	2.850	00.mp3	Knife in his jaws, Koromaru leaps by Cerberus.
-3.400	1.079	01.mp3	Gold light bursts.
+#wait
+0.000	46.004	00.mp3	Koromaru, a white dog with a grey back, a long knife in his jaws, a first-aid box with a red heart on his back and small white wings on his harness, crouches low, eyes glowing orange. In columns of orange light his Persona appears beside him: a three-headed hound in dark red and navy with chained collars, long thin legs ending in trident prongs and a long whip of a tail. Koromaru leaps, knife pointed ahead. Then he falls through starry space onto a huge glowing orange moon. He and his Persona prowl side by side over the rock, heads low, then lunge into a burst of light. At the end the two stand on a rocky ridge, dark against the enormous full moon, the Persona's three heads raised high and Koromaru lifting his head beside it.

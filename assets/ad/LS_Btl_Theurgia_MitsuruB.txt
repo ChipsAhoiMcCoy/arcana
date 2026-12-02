@@ -1,6 +1,3 @@
 #scene LS_Btl_Theurgia_MitsuruB
-0.300	1.246	00.mp3	Mitsuru lifts her rapier.
-1.800	2.341	01.mp3	Her Persona whirls its chain whip and strikes.
-4.400	2.399	02.mp3	Great chains pin the enemy. Mitsuru smirks.
-7.000	1.571	03.mp3	She leaps through a burst of light.
-8.850	2.008	04.mp3	A caged sphere bursts over the enemy.
+#wait
+0.000	62.983	00.mp3	Mitsuru holds her gold-hilted rapier upright before her face, eyes closed, pink shards drifting in red light. She opens her eyes; they glow red. Her Persona sweeps past behind her, a tall figure in a red beaked mask, a violet gown and a skirt of gold spikes. It whirls its long segmented whip in a ring of blue and orange light and lashes it out. The spiked tip shoots through a swirling vortex and spears through the enemy. Giant chains plunge down around it, anchored in glowing purple pools. Mitsuru reaches out an open hand, smirks, and closes it into a fist wrapped in blue frost. She leaps among the chains as bursts of colored light explode around the enemy, drives her rapier into a glowing sphere caged in rings of pink light, then flips backward away. She lands and bows her head, eyes closed; the sphere bursts above the enemy, and violet flames engulf it. Mitsuru stands, rapier lowered, one gloved hand raised beside her face, her Persona towering behind her, the enemy a heap of red embers.

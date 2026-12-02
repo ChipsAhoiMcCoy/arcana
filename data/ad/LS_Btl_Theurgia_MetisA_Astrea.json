@@ -1,8 +1,3 @@
-{"movie": "LS_Btl_Theurgia_MetisA_Astrea", "title": "Metis's Theurgy: Orgia Mode", "cues": [
-{"at": 1.75, "text": "Metis's axe whirls in."},
-{"at": 3.55, "text": "She slams it down in a burst of fire and rock."},
-{"at": 6.50, "text": "Pink streaks whip past."},
-{"at": 8.25, "text": "Butterflies flutter by a white slash."},
-{"at": 10.45, "text": "A pink flare blooms."},
-{"at": 11.80, "text": "Her wings of light flare."}
+{"movie": "LS_Btl_Theurgia_MetisA_Astrea", "title": "Metis's Theurgy: Orgia Mode", "wait": true, "cues": [
+{"at": 0.00, "text": "Metis's axe whirls in through streaks of light: a heavy steel head shaped like a cross, a spike on each arm, on a long shaft. Metis, in black stockings and red shoes, brings it down, and flames, sparks and broken rock burst up around it. She sinks into a crouch, her legs glowing bright magenta, small glowing butterflies rising from her shoes. Pink and violet streaks whip past, and glowing pink butterflies drift by a long white slash. A point of light blooms into a pair of huge pink and violet wings of light. Metis leaps through them with the axe raised in both hands, a glowing butterfly-shaped mask over her eyes, and swings it down in a blur of magenta light."}
 ]}

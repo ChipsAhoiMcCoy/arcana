@@ -1,6 +1,3 @@
 #scene LS_Btl_Theurgia_AegisB
-0.300	2.357	00.mp3	Red-eyed, Aigis hefts two huge guns.
-3.000	2.631	01.mp3	She rockets off, and a swarm of missiles fans out.
-5.850	2.755	02.mp3	They slam home, and she sprays the enemy with gunfire.
-8.850	3.244	03.mp3	Ringed by her Persona, she dives on a trail of fire.
-12.300	2.471	04.mp3	The enemy explodes. She lands, hand raised.
+#wait
+0.000	52.712	00.mp3	Aigis's eyes glow red. Beside her stands her Persona, a woman in white robes with a red-crested Greek helmet and a huge round red shield ringed with gold spirals. A long gun bar locks across Aigis's shoulders, a cluster of barrels at each end, and she rockets off on flame beside her Persona. Both launchers fire: dozens of missiles curl out on white smoke trails and rain down on the enemy, and blasts burst over the target. Aigis leans back on jets of flame from her legs and fires her forearm guns into a wall of fire and smoke. She throws off the empty launchers, kneels at the center of her Persona's spinning shield, and a white blast erupts from it. Wrapped in flame and shouting, she drives into the enemy in a flying kick, and a white-hot explosion bursts outward in sparks and debris. She lands in the smoke, jets still burning on her legs, turns, and raises one hand.

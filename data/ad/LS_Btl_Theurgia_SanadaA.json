@@ -1,4 +1,1 @@
-{"movie": "LS_Btl_Theurgia_SanadaA", "title": "Akihiko's Theurgy: Lightning Spike", "cues": [
-{"at": 0.30, "text": "His Persona slashes in lightning."},
-{"at": 2.27, "text": "Akihiko's fist bursts gold."}
-]}
+{"movie": "LS_Btl_Theurgia_SanadaA", "title": "Akihiko's Theurgy: Lightning Spike", "wait": true, "cues": [{"at": 0.00, "text": "Akihiko's Persona fills the dark: a tall figure in a white hooded robe and a crown of laurel leaves, its face dark, its eyes glowing red. Lightning crackles around it as it raises a long sword and swings it down in a yellow flash. Akihiko runs in low through the dark beside a streak of yellow lightning and leaps at the enemy, fist cocked back, as a burning ring of orange and gold energy, edged in pink, blooms beside him. His gray hair, his teeth gritted, a red boxing glove raised beside his cheek. He throws the punch: a white flash, then orange, and his gloved fist drives through spinning rings of light until everything goes white."}]}
