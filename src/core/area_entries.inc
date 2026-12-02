@@ -12,8 +12,8 @@ const Entry kEntries[] = {
          "wrought-iron gates, onto a broad, straight approach of paving stone that runs ahead to Gekkoukan High. "
          "Cherry trees and lamp posts line both sides above low hedged beds. At the far end, wide stone steps climb "
          "to the main entrance: a row of massive round pillars before a tall front of glass and dark steel, the "
-         "entrance hall and its shoe lockers just visible through it. The whole approach is built to impress, wide, "
-         "symmetrical and orderly, and students stream up and down the steps every morning and after class.",
+         "entrance hall and its shoe lockers just visible through it. The approach is wide and symmetrical, and "
+         "students stream up and down the steps every morning and after class.",
  .day = "Sunlight glints off the great glass facade.",
  .evening = "Dusk washes the approach in deep blue; the lamps are lit, and the pillars stand dark against the "
             "glass.",
@@ -23,14 +23,14 @@ const Entry kEntries[] = {
  .autumn = "The trees have turned red and gold, and fallen leaves skitter across the steps.",
  .winter = "The trees are bare, and the stone approach looks grey and wind-swept under the cold sky."},
 {.major = 101, .minor = 102, .floor = 1,
- .base = "School Building, first floor: the main lobby. A grand, high-ceilinged hall like an old bank, held up by "
-         "massive fluted stone columns around a statue of a figure holding a sword and a staff, with a wide "
-         "staircase rising under an arch at the back and tall latticed windows along one side. A counter sells "
-         "school goods, and bulletin boards carry event notices and, at exam time, the posted results. Tiled "
-         "corridors lead off past sliding doors to the faculty office, the nurse's office, the library, the "
-         "laboratory, the science, art, music and home economics rooms with their prep rooms, the printing room, "
-         "the janitor's room and the restrooms. One ends at heavy double doors under a green exit sign, beside a "
-         "row of sinks where students loiter."},
+ .base = "School Building, first floor: the main lobby. A high-ceilinged hall like an old bank, held up by massive "
+         "fluted stone columns around a statue of a figure holding a sword and a staff, with a wide staircase "
+         "rising under an arch at the back and tall latticed windows along one side. A counter sells school goods, "
+         "and bulletin boards carry event notices and, at exam time, the posted results. Tiled corridors lead off "
+         "past sliding doors to the faculty office, the nurse's office, the library, the laboratory, the science, "
+         "art, music and home economics rooms with their prep rooms, the printing room, the janitor's room and the "
+         "restrooms. One ends at heavy double doors under a green exit sign, beside a row of sinks where students "
+         "loiter."},
 {.major = 101, .minor = 102, .floor = 2,
  .base = "School Building, second floor: the classroom hallway. The stairs come up into a landing of pale stone "
          "tiles, with a pair of drinking fountains and a row of sinks. Across it a long stone bench runs under "
@@ -81,9 +81,8 @@ const Entry kEntries[] = {
          "its tall windows patterned in art deco ironwork. A short, wide flight of stone steps rises between stone "
          "posts to double front doors of dark wood with tall arched windows, lit by a single round lamp. A low iron "
          "fence over a hedge runs along the front. Plain concrete office buildings stand on either side, a car and "
-         "a covered motorbike parked beneath one. Among the modern blocks the old dorm looks grand and out of its "
-         "time.",
- .day = "The street is calm and sunlit.",
+         "a covered motorbike parked beneath one.",
+ .day = "The street is sunlit.",
  .evening = "The streetlights flicker on as the sunset fades behind the dorm.",
  .night = "The dorm's tall windows glow warm yellow against the dark, quiet street.",
  .spring = "Fresh green leaves fill the trees along the street.",
@@ -91,26 +90,24 @@ const Entry kEntries[] = {
  .autumn = "The roadside trees have turned, and fallen leaves gather along the curb and the steps.",
  .winter = "The trees are bare, and dry leaves collect in drifts by the steps and along the curb."},
 {.major = 102, .minor = 102, .floor = 1,
- .base = "The dorm lounge, on the first floor. The dorm feels like an old Western hotel turned home. Just inside "
-         "the front doors, on your left, is a curved wooden reception counter with the dorm register you sign to "
-         "save, a pen and a little bell. Ahead the room opens out over a green and cream checked carpet. To the "
-         "right, red velvet sofas and armchairs with carved wooden frames gather around a low table on a patterned "
-         "rug, with an old-fashioned TV in a wooden cabinet beside them. Straight ahead, behind glass partitions on "
-         "brass posts, is the dining room under a chandelier, with the kitchen and its fridge beyond. On the left a "
-         "red carpet runner leads past wooden doors, a bulletin board and brass wall lamps to a red-carpeted "
-         "staircase with a wooden banister climbing to the rooms. Bookshelves, a computer desk and a post box stand "
-         "about, and a storeroom and the rear entrance are off to the side. Your dormmates often relax here in the "
-         "evenings.",
+ .base = "The dorm lounge, on the first floor. Just inside the front doors, on your left, is a curved wooden "
+         "reception counter with the dorm register you sign to save, a pen and a little bell. Ahead the room opens "
+         "out over a green and cream checked carpet. To the right, red velvet sofas and armchairs with carved "
+         "wooden frames gather around a low table on a patterned rug, with an old-fashioned TV in a wooden cabinet "
+         "beside them. Straight ahead, behind glass partitions on brass posts, is the dining room under a "
+         "chandelier, with the kitchen and its fridge beyond. On the left a red carpet runner leads past wooden "
+         "doors, a bulletin board and brass wall lamps to a red-carpeted staircase with a wooden banister climbing "
+         "to the rooms. Bookshelves, a computer desk and a post box stand about, and a storeroom and the rear "
+         "entrance are off to the side. Your dormmates often relax here in the evenings.",
  .dark = "It is the Dark Hour. The lamps are dead and the lounge is washed in a sickly green glow; the clock has "
-         "stopped, and the room feels hollow and still.",
+         "stopped, and nothing moves.",
  .christmas = "A tall Christmas tree stands in the lounge, hung with ornaments and twinkling lights."},
 {.major = 102, .minor = 102, .floor = 2,
  .base = "The dorm's second floor, the boys' floor. The stairs come up beside a turned wooden banister onto a red "
          "carpet runner. A sitting area opens here: low red upholstered benches around a wooden table, a "
          "glass-fronted bookcase, potted plants, a floor lamp and tall windows with roll-down blinds. A vending "
          "machine stands in the corner. Along the hallway, lit by brass wall lamps, are your room, Sanada's room "
-         "and vacant rooms waiting for new residents. Stairs lead down to the lounge and up to the third floor. It "
-         "feels more like an old hotel than a student dorm.",
+         "and vacant rooms waiting for new residents. Stairs lead down to the lounge and up to the third floor.",
  .dark = "It is the Dark Hour. The hallway is dead quiet under the green light, and the vending machine's glow has gone out."},
 {.major = 102, .minor = 102, .floor = 3,
  .base = "The dorm's third floor, the girls' floor. The stairs arrive by a turned wooden banister onto a red carpet "
@@ -121,10 +118,9 @@ const Entry kEntries[] = {
          "fourth.",
  .dark = "It is the Dark Hour. The hallway is silent and bathed in green light."},
 {.major = 102, .minor = 102, .floor = 4,
- .base = "The dorm's fourth floor. The stairs climb to a quiet landing: a long red bench under a window and a "
-         "potted plant. The hallway leads to a large, heavy door: the command room, where SEES meets. There are "
-         "restrooms here, and stairs lead down to the rooms and up to the rooftop landing. The floor feels hushed "
-         "and set apart.",
+ .base = "The dorm's fourth floor. The stairs climb to a landing: a long red bench under a window and a potted "
+         "plant. The hallway leads to a large, heavy door: the command room, where SEES meets. There are restrooms "
+         "here, and stairs lead down to the rooms and up to the rooftop landing.",
  .dark = "It is the Dark Hour. The hallway is bathed in green light; behind the large door, the command room is "
          "where the team gathers on nights like this."},
 {.major = 102, .minor = 102, .floor = 5,
@@ -137,8 +133,7 @@ const Entry kEntries[] = {
          "wallpaper. Just inside the door are a small fridge and a sink with a mirror and shelves of towels, and "
          "beside them a wide built-in closet. Next to it two bare wall shelves hold a single moving box still not "
          "unpacked, and a calendar hangs on the wall. A rug covers the middle of the floor. Further in are your bed "
-         "by the window, a desk with a computer and a TV. A shelf holds the things you have collected. It is plain "
-         "and barely lived in yet, but it is yours.",
+         "by the window, a desk with a computer and a TV. A shelf holds the things you have collected.",
  .day = "Daylight comes in through the window over the bed.",
  .evening = "The setting sun throws orange light across the room through the window.",
  .night = "Outside the window it is night; the room is lit by its lamp.",
@@ -146,8 +141,7 @@ const Entry kEntries[] = {
          "floor under a huge, pale moon. Everything is utterly silent."},
 {.major = 102, .minor = 125,
  .base = "Aragaki's Room. Shinjiro's room on the dorm's second floor: an iron-framed bed, a desk and swivel chair "
-         "with an open cardboard box, empty wall shelves and a coat rack. Sparse and quiet, it is kept the way he "
-         "left it."},
+         "with an open cardboard box, empty wall shelves and a coat rack."},
 {.major = 102, .minor = 141,
  .base = "The command room on the dorm's fourth floor, the meeting room of SEES. You enter through tall double "
          "doors of dark wood. Green-striped wallpaper runs above wood panelling, and fluted grey columns rise "
@@ -181,8 +175,8 @@ const Entry kEntries[] = {
          "karaoke bar Mandragora and its neon sign. Around the ring are Chagall Cafe, the accessory shop Be Blue V, "
          "Mayoido Antiques, Aohige Pharmacy, the CD and DVD shop Kenneth Arnold, the police station, and the arcade "
          "Game Parade with crane games outside, besides a bulletin board and the neon-lit entrance of Club "
-         "Escapade. Tucked away in a corner is a strange blue door that only you seem to notice: the way into the "
-         "Velvet Room. Shoppers mill about under the dome.",
+         "Escapade. Tucked away in a corner is a blue door that only you seem to notice: the way into the Velvet "
+         "Room. Shoppers mill about under the dome.",
  .day = "Daylight falls through the glass dome, the plaza bustles with shoppers, and the fountain sparkles.",
  .evening = "Shop signs light up as the dome turns orange overhead, and students crowd the plaza after school.",
  .night = "The dome shows a starry night sky. The fountain glows blue, neon signs blaze over Escapade, Mandragora and "
@@ -222,7 +216,7 @@ const Entry kEntries[] = {
          "bags spill around a dumpster by a stairway. The Mahjong Parlor Red Hawk and the bar Que Sera Sera have "
          "their doors here. It is a hangout for delinquents, and most students know to stay away. A "
          "familiar-looking black cat sometimes prowls about.",
- .day = "Even in daylight the alley feels shadowed and stale.",
+ .day = "Even in daylight the alley lies in shadow.",
  .evening = "The alley falls into shadow early as the sun sets.",
  .night = "The alley is dark, lit only by a few buzzing lights and the signs over the bar and the mahjong parlor.",
  .spring = "", .summer = "The summer heat makes the alley stink of garbage.", .autumn = "", .winter = ""},
@@ -271,14 +265,14 @@ const Entry kEntries[] = {
          "of the steps. To the left a tunnel of small red torii gates leads to the Inari fox statues; a roofed "
          "stone basin is there for cleansing your hands, a huge sacred tree spreads its branches overhead, and "
          "fortune slips are tied in white rows on a rack. Beside the grounds is a small playground: a slide, a "
-         "jungle gym, a see-saw, a horizontal bar and a sandbox. Old and quiet, it feels sheltered from the town.",
- .day = "It is peaceful here; birdsong and the rustle of leaves replace the noise of the town.",
+         "jungle gym, a see-saw, a horizontal bar and a sandbox.",
+ .day = "Birdsong and the rustle of leaves replace the noise of the town.",
  .evening = "The low sun filters through the trees in long beams, and the playground stands empty and quiet.",
  .night = "The shrine is dark and hushed, the trees black against the sky.",
  .spring = "The trees around the grounds are fresh with new green.",
- .summer = "The trees are dense and green, and the shade is welcome in the heat.",
+ .summer = "The trees are dense and green, casting deep shade.",
  .autumn = "The trees have turned red and gold, and fallen leaves cover the paving and the playground.",
- .winter = "The trees are bare, and the shrine grounds look stark and cold."},
+ .winter = "The trees over the shrine grounds are bare."},
 // ---- Yakushima (F107) ----
 {.major = 107, .minor = 101, .outdoor = true,
  .base = "The Kirijo family's private beach on Yakushima. A path comes down out of the trees onto soft white sand "
@@ -328,86 +322,78 @@ const Entry kEntries[] = {
                                      "tatami, futons laid out for the night, a square paper lamp overhead. Painted "
                                      "closet doors fill the back wall; to the left are a paper-paned sliding door, "
                                      "a round window and a small old TV. To the right stand a low red-lacquered "
-                                     "table with a tea set and floor cushions, and a hanging scroll in the alcove. "
-                                     "It feels settled into."},
+                                     "table with a tea set and floor cushions, and a hanging scroll in the alcove."},
 {.major = 108, .minor = 107, .base = "The Shoubu Room, a guest room at Godaigo Inn named for the iris. Pale tatami, "
                                      "futons laid out, a square paper lamp overhead. Painted closet doors fill the "
                                      "back wall; to the left are a paper-paned sliding door, a bamboo-barred round "
                                      "window, and a small old TV. To the right stand a low red-lacquered table with "
-                                     "a tea set and floor cushions, and an ink painting of a pine. Hushed and tidy, "
-                                     "it waits for guests."},
+                                     "a tea set and floor cushions, and an ink painting of a pine."},
 {.major = 108, .minor = 108, .base = "The Kikyo Room, a guest room at Godaigo Inn named for the bellflower. A "
                                      "square paper lamp hangs over pale tatami, futons down the left, paper-paned "
                                      "sliding doors across the far wall. To the right, a low red-lacquered table "
                                      "holds a tea set, with floor cushions and a paper lantern in the corner; "
-                                     "painted closet doors, a small old TV and a round window complete it. Snug, it "
-                                     "is ready for a late night of talk."},
+                                     "painted closet doors, a small old TV and a round window complete it."},
 {.major = 108, .minor = 109, .base = "The Ajisai Room, a guest room at Godaigo Inn named for the hydrangea. A "
                                      "square paper lamp hangs over pale tatami, futons in a neat row down the left, "
                                      "paper-paned sliding doors across the far wall. To the right, a low "
                                      "red-lacquered table holds a tea set, with floor cushions and a telephone on a "
-                                     "shelf; painted closet doors, a small old TV and a round window complete it. "
-                                     "Bright and roomy, set for several guests."},
+                                     "shelf; painted closet doors, a small old TV and a round window complete it."},
 {.major = 108, .minor = 110, .base = "The Suisen Room, a guest room at Godaigo Inn named for the daffodil. A square "
                                      "paper lamp hangs over pale tatami, futons along the left, paper-paned sliding "
                                      "doors across the far wall. On the right, a long, low red-lacquered table "
                                      "holds a tea set, with floor cushions and travel bags by a telephone; painted "
-                                     "closet doors, a small old TV and a round window complete it. It has the calm "
-                                     "of a day that is over."},
+                                     "closet doors, a small old TV and a round window complete it."},
 {.major = 108, .minor = 111, .base = "The Sazanka Room, a guest room at Godaigo Inn named for the sasanqua "
                                      "camellia, dimmer than its neighbours: pale tatami, futons laid out, a square "
                                      "paper lamp overhead. To the left are a paper-paned sliding door and a round "
                                      "window. Ahead are painted closet doors; to the right, a recess holds a small "
                                      "old TV, a telephone and a safe, beside a low table with a tea set and floor "
-                                     "cushions. It feels tucked away."},
+                                     "cushions."},
 {.major = 108, .minor = 112, .base = "The Suzuran Room, a guest room at Godaigo Inn named for the lily of the "
                                      "valley: pale tatami, futons laid out, a square paper lamp overhead. To the "
                                      "left are a paper-paned sliding door and a round window. Ahead are painted "
                                      "closet doors; to the right, under a painting of autumn trees, a recess holds "
                                      "a small old TV and a telephone, beside a low table with a tea set and floor "
-                                     "cushions. It looks lived in."},
+                                     "cushions."},
 // ---- The full-moon operations and the first night (Dark Hour only) ----
 {.major = 302, .minor = 102, .name = "Inside Monorail",
  .base = "Inside the monorail, stalled on its elevated track in the Dark Hour. A narrow, cramped car drowned in "
          "murky green light, as if under deep water. Bench seats run along both walls beneath hand straps hanging "
          "dead still, and advertisements dangle from the ceiling. Ahead, a connecting door with a small window "
          "leads car after car toward the front of the train. Upright coffins stand where the passengers were. "
-         "Through the windows lie the sea and the silent city under a huge moon. It is close, airless and utterly "
-         "still.", .dark_only = true},
+         "Through the windows lie the sea and the silent city under a huge moon.", .dark_only = true},
 {.major = 302, .minor = 101, .name = "Overhead Bridge",
  .base = "The Overhead Bridge: the monorail's elevated concrete track, above the city in the Dark Hour. The "
          "guideway sweeps away in a long curve between low railed walls, red splashes dripping down the concrete "
          "like blood. Far ahead around the bend, the stalled train waits, and above the rooftops an enormous green "
-         "moon hangs low. Exposed and silent, it is very far from the ground.", .dark_only = true},
+         "moon hangs low.", .dark_only = true},
 {.major = 304, .minor = 101, .name = "Hotel Hallway",
  .base = "Champs de Fleurs, a love hotel on Shirakawa Boulevard, transformed by the Dark Hour. The hallways are "
          "carpeted in a dull check, the walls papered with faded flowers, lined with potted palms and floor lamps. "
          "On the ground floor are the entrance, a reception window, an information panel of room photos, curtained "
          "waiting booths, vending machines and elevators; at the end of the hall narrow stairs climb into darkness. "
-         "Above, corridors of numbered doors run across three floors, with a strange vending machine on each "
-         "landing. Coffins stand where guests were caught. Everything is sunk in a sickly green, cheap glamour gone "
-         "stale.", .dark_only = true},
+         "Above, corridors of numbered doors run across three floors, with a vending machine on each landing. "
+         "Coffins stand where guests were caught. Everything is sunk in a sickly green.", .dark_only = true},
 {.major = 304, .minor = 104, .name = "Hierophant's Chamber",
  .base = "A love hotel suite where the Shadow lies in wait, drenched in magenta and red light: red velvet curtains, "
-         "mirrors covering the walls, a low sofa and a bed. Lurid and overheated.", .dark_only = true},
+         "mirrors covering the walls, a low sofa and a bed.", .dark_only = true},
 {.major = 304, .minor = -1, .name = "Hotel Room",
  .base = "A love hotel room on Shirakawa Boulevard, built around a big round red bed on a low platform in the "
          "middle. Behind it hangs a large mirror framed in hearts. A sofa and a glass coffee table sit to one side, "
          "and there are a heart-shaped chair, a glass-walled bathroom, a TV, a floor lamp and a small fridge. The "
-         "Dark Hour washes it a sickly green, its romance gone hollow.",
+         "Dark Hour washes it a sickly green.",
  .dark_only = true},
 {.major = 305, .minor = 101, .name = "Underground",
  .base = "An abandoned military base deep underground, entered through heavy riveted steel doors streaked with "
          "rust. Cracked concrete floors are strewn with rubble, and timber posts and beams shore up the walls "
          "against heaps of rock. Passages descend level by level, with signs marking 13 and then 17 meters "
          "underground. Rusting military equipment, cannon and artillery parts lie about, and side rooms hold beds, "
-         "boxes, canned food, desks with diaries left behind, and a messy work area. Dim and stale, it has the "
-         "weight of earth pressing close overhead.", .dark_only = true},
+         "boxes, canned food, desks with diaries left behind, and a messy work area. It is dimly lit.", .dark_only = true},
 {.major = 308, .minor = 101, .name = "Moonlight Bridge",
  .base = "The Moonlight Bridge, the suspension bridge linking Port Island to the mainland, in the Dark Hour. A "
          "broad roadway runs ahead between hanging cables to a great arched tower, an enormous moon hanging right "
          "over the road. A trailer and a few cars sit abandoned, coffins stand where people were, and pools like "
-         "blood smear the asphalt. Vast and dead still, it is a road out with no one on it.", .dark_only = true},
+         "blood smear the asphalt.", .dark_only = true},
 {.major = 150, .minor = 211,
  .base = "A vast floor of blue marble high in a tower, a round dais at its heart, walled in by great gears and "
          "glowing green windows, like the inside of a giant clock.", .dark_only = true},
@@ -426,74 +412,70 @@ const Entry kEntries[] = {
  .base = "Tartarus: Gates. This is Gekkoukan High's front approach, but in the Dark Hour the school has twisted and "
          "risen into Tartarus: a colossal tower of contorted, mismatched shapes stacked impossibly high, spiralling up "
          "into the green sky toward the enormous moon. The trees along the old approach still stand at its foot.",
- .spring = "Strangely, the cherry trees by the gate are still in bloom.",
- .autumn = "The trees by the gate still wear their autumn colours, eerie in the green light.", .dark_only = true},
+ .spring = "The cherry trees by the gate are still in bloom.",
+ .autumn = "The trees by the gate still wear their autumn colours under the green light.", .dark_only = true},
 {.major = 201, .minor = 102, .name = "Tartarus: Entrance",
  .base = "Tartarus: Entrance. A palatial hall. A bright blue carpet runs straight ahead from where you enter, down "
          "the middle of a polished marble floor circled by broad rings of gold, between tall white columns; the "
          "walls behind glow green. Ahead, a steep blue staircase climbs to a gigantic gilded clock face, its gears "
          "turning in green light: the way up into the tower. To the left stands a grandfather clock, the blue door "
          "of the Velvet Room nearby; at the foot of the stairs on the right Mitsuru's motorcycle is parked, and "
-         "beyond it a small arch of coiled metal around a screen that carries you to floors you have reached. Grand "
-         "and cold, it feels like the lobby of a palace built for no one.", .dark_only = true},
+         "beyond it a small arch of coiled metal around a screen that carries you to floors you have reached.", .dark_only = true},
 {.name = "Monad Passage",
- .base = "The Monad Passage, a hidden way beneath Tartarus's entrance hall: dark corridors that feel even heavier "
-         "and more hostile than the tower above.", .dark_only = true},
+ .base = "The Monad Passage, a hidden way beneath Tartarus's entrance hall: dark corridors under the tower.", .dark_only = true},
 {.name = "Monad Chambers",
- .base = "The Monad Chambers, a hidden area beyond a secret gate in the Abyss of Time, floating high above the floor you came from. It is built like the labyrinth below, but harsher: the same halls are lit by glowing red lamps and thin red strips of light, in a hot, dusty haze, and the strongest Shadows wait here. The exit stands near where you arrive.", .dark_only = true},
+ .base = "The Monad Chambers, a hidden area beyond a secret gate in the Abyss of Time, floating high above the "
+         "floor you came from. It is built like the labyrinth below, but the same halls are lit by glowing red "
+         "lamps and thin red strips of light, in a hot, dusty haze. The exit stands near where you arrive.", .dark_only = true},
 {.name = "Monad",
  .base = "Monad, a hidden area beyond a Monad door, floating high above the floor you came from. It is built like the block below, but drenched in harsh red and orange light, with dark puddles like blood smeared across the floors and red glowing arches in a pale haze. The exit door stands near where you arrive.", .dark_only = true},
 {.major = 202, .minor = -1, .name = "Thebel",
  .base = "Tartarus, Thebel block, the first block of the tower: a maze that reshapes itself every night. Corridors "
          "of dark blue stone blocks stepping back in tiers like a ziggurat run over black and white checkered "
          "floors edged with glowing green. Where you arrive, a ring of green lights glows around a dark star-shaped "
-         "seal. On special floors a stained-glass window burns at a long corridor's end. Cold and bare, it is a "
-         "tomb laid out as a puzzle.", .dark_only = true},
+         "seal. On special floors a stained-glass window burns at a long corridor's end.", .dark_only = true},
 {.major = 203, .minor = -1, .name = "Arqa",
- .base = "Tartarus, Arqa block, the second block: a maze that feels alive. Its walls are twisting, ribbed forms "
-         "like coiled arms, knotted together overhead and glowing magenta and violet. The floor is dark and rippled "
-         "like wet sand, with gnarled black spires rising from it. It feels like the inside of something breathing.", .dark_only = true},
+ .base = "Tartarus, Arqa block, the second block: a maze. Its walls are twisting, ribbed forms like coiled arms, "
+         "knotted together overhead and glowing magenta and violet. The floor is dark and rippled like wet sand, "
+         "with gnarled black spires rising from it.", .dark_only = true},
 {.major = 204, .minor = -1, .name = "Yabbashah",
  .base = "Tartarus, Yabbashah block, the third block: an industrial maze of steel girders. Broad halls run between "
          "steel pillars ringed with yellow light, over dark metal floors lined like a circuit board, to a girder "
-         "arch crowned with a stained-glass window. Cold and mechanical, it feels like the engine room of the "
-         "tower.", .dark_only = true},
+         "arch crowned with a stained-glass window.", .dark_only = true},
 {.major = 205, .minor = -1, .name = "Tziah",
  .base = "Tartarus, Tziah block, the fourth block: a dark gothic palace. A wide red carpet runs down a long hall "
          "between spiked iron railings and massive carved columns, toward a tall stained-glass window glowing "
-         "green, a violet flame burning before it. Solemn and oppressive, it is like a cathedral to something that "
-         "should not be worshipped.",
+         "green, a violet flame burning before it.",
  .dark_only = true},
 {.major = 206, .minor = -1, .name = "Harabah",
- .base = "Tartarus, Harabah block, the fifth block: a psychedelic maze like a nightclub gone mad. The floors are "
-         "glowing checkerboards of magenta, cyan, red and blue, spiralling in to a dark hole so the ground seems to "
-         "swirl away underfoot. The walls are forests of dark pillars topped with neon blocks, and tall cones of "
-         "yellow light rise from glowing pools. Dizzying, it seems built to make you lose your footing.", .dark_only = true},
+ .base = "Tartarus, Harabah block, the fifth block: a maze of neon colour. The floors are glowing checkerboards of "
+         "magenta, cyan, red and blue, spiralling in to a dark hole so the ground seems to swirl away underfoot. "
+         "The walls are forests of dark pillars topped with neon blocks, and tall cones of yellow light rise from "
+         "glowing pools.", .dark_only = true},
 {.major = 207, .minor = 104,
  .base = "A floor of Tartarus built like its first block, drowned in green. Where you arrive, a circle of green "
          "lights rings a star-shaped seal. Ahead, a corridor of dark stone climbs a few steps to a stained-glass "
-         "window, side passages opening to either hand. Still and hushed, it feels like a gathering place before a "
-         "climb.", .dark_only = true},
+         "window, side passages opening to either hand.", .dark_only = true},
 {.major = 207, .minor = -1, .name = "Adamah",
- .base = "Tartarus, Adamah block, the sixth and last block, near the tower's top. The floors are dizzying black and "
-         "white stripes sweeping in curves along winding paths over a glossy black ground. Ahead, a smooth white "
-         "dome rises with three white spheres floating above it. All around tower pale monoliths carved with "
-         "zigzags, like a city of white towers, under a dark green sky. Hypnotic, it feels less built than dreamed.", .dark_only = true},
+ .base = "Tartarus, Adamah block, the sixth and last block, near the tower's top. The floors are black and white "
+         "stripes sweeping in curves along winding paths over a glossy black ground. Ahead, a smooth white dome "
+         "rises with three white spheres floating above it. All around tower pale monoliths carved with zigzags, "
+         "like a city of white towers, under a dark green sky.", .dark_only = true},
 {.name = "Tartarus",
  .base = "Tartarus, the tower of the Dark Hour. A maze of corridors that reshapes itself every night: dark blue "
          "stone walls over checkered floors edged with green, where Shadows roam.", .dark_only = true},
 {.major = 201, .minor = 103,
  .base = "A room in velvet blue. One wall is tufted blue upholstery, the far wall wrought-iron grillwork. A row of "
-         "panelled doors, one with a window glowing yellow; a sofa and a round table. Hushed, like a waiting room.", .dark_only = true},
+         "panelled doors, one with a window glowing yellow; a sofa and a round table.", .dark_only = true},
 {.major = 401, .minor = 103,
  .base = "A room all in deep velvet blue: walls of ornate patterned panels, a tufted blue wall, a tufted blue sofa "
          "and a round table draped in blue cloth, in a dim blue light.", .dark_only = true},
 // ---- Episode Aigis: the Abyss of Time ----
 {.major = 401, .minor = 102, .name = "Desert of Doors",
- .base = "The Desert of Doors, at the bottom of the Abyss of Time. An endless expanse of pale golden sand, rippled in "
-         "wide rings, under a hazy white sky. Tall cream-coloured doors trimmed with gold ornament stand alone in the "
-         "sand around you, each one leading into a labyrinth born of someone's past, with the blue door of the Velvet "
-         "Room among them and a glowing point of light that carries you onward. Time does not move here.",
+ .base = "The Desert of Doors, at the bottom of the Abyss of Time. An endless expanse of pale golden sand, rippled "
+         "in wide rings, under a hazy white sky. Tall cream-coloured doors trimmed with gold ornament stand alone "
+         "in the sand around you, each one leading into a labyrinth born of someone's past, with the blue door of "
+         "the Velvet Room among them and a glowing point of light that carries you onward.",
  .dark_only = true},
 {.major = 402, .minor = -1,
  .base = "The landing at the gate of a labyrinth in the Abyss of Time: a raised platform of polished black and gold "
@@ -539,17 +521,27 @@ const Entry kEntries[] = {
  .base = "Colosseo Purgatorio, the arena of the Abyss of Time: a wide floor of raked sand ringed by towering walls "
          "with balconies high above, all washed in a hazy golden light.", .dark_only = true},
 {.name = "Malebolge",
- .base = "Malebolge, the first labyrinth behind the doors of the Abyss of Time: a stately old hall like the corridor of a grand public building: thick round columns banded in bronze, globe lamps on the walls, high windows of red glass, and a long green runner over a worn tile floor, all in a dim, dusty amber light.", .dark_only = true},
+ .base = "Malebolge, the first labyrinth behind the doors of the Abyss of Time: an old hall like the corridor of a "
+         "large public building: thick round columns banded in bronze, globe lamps on the walls, high windows of "
+         "red glass, and a long green runner over a worn tile floor, all in a dim, dusty amber light.", .dark_only = true},
 {.name = "Cocytus",
- .base = "Cocytus, a labyrinth behind the doors of the Abyss of Time: a nightmarish violet dungeon. Webs and glistening purple slime cover the floor and stone walls, gothic iron fences and a great barred gate close off the way, clusters of round lights glow overhead, and a huge grinning face leers down from behind the bars.", .dark_only = true},
+ .base = "Cocytus, a labyrinth behind the doors of the Abyss of Time: a violet dungeon. Webs and glistening purple "
+         "slime cover the floor and stone walls, gothic iron fences and a great barred gate close off the way, "
+         "clusters of round lights glow overhead, and a huge grinning face looks down from behind the bars.", .dark_only = true},
 {.name = "Caina",
- .base = "Caina, a labyrinth behind the doors of the Abyss of Time: a cold high-tech maze: steel walkways lined with thick pipes run between walls of glowing blue hexagonal grids, with security cameras in round frames watching from the walls and glowing blue rings and hanging screens of symbols overhead.", .dark_only = true},
+ .base = "Caina, a labyrinth behind the doors of the Abyss of Time: a high-tech maze: steel walkways lined with "
+         "thick pipes run between walls of glowing blue hexagonal grids, with security cameras in round frames "
+         "watching from the walls and glowing blue rings and hanging screens of symbols overhead.", .dark_only = true},
 {.name = "Antenora",
  .base = "Antenora, a labyrinth behind the doors of the Abyss of Time: an ancient temple of carved sandstone. Square pillars with round glowing lamps line a paved processional way, screens of geometric lattice stand between them, and pale green light spills from a doorway far ahead.", .dark_only = true},
 {.name = "Ptolomea",
- .base = "Ptolomea, a labyrinth behind the doors of the Abyss of Time. Its first floors are a stately old hall like the corridor of a grand public building: thick round columns banded in bronze, globe lamps on the walls, high windows of red glass, and a long green runner over a worn tile floor, all in a dim, dusty amber light.", .dark_only = true},
+ .base = "Ptolomea, a labyrinth behind the doors of the Abyss of Time. Its first floors are an old hall like the "
+         "corridor of a large public building: thick round columns banded in bronze, globe lamps on the walls, high "
+         "windows of red glass, and a long green runner over a worn tile floor, all in a dim, dusty amber light.", .dark_only = true},
 {.name = "Judecca",
- .base = "Judecca, a labyrinth behind the doors of the Abyss of Time: a cold high-tech maze: steel walkways lined with thick pipes run between walls of glowing blue hexagonal grids, with security cameras in round frames watching from the walls and glowing blue rings and hanging screens of symbols overhead.", .dark_only = true},
+ .base = "Judecca, a labyrinth behind the doors of the Abyss of Time: a high-tech maze: steel walkways lined with "
+         "thick pipes run between walls of glowing blue hexagonal grids, with security cameras in round frames "
+         "watching from the walls and glowing blue rings and hanging screens of symbols overhead.", .dark_only = true},
 {.name = "Empyrean",
  .base = "Empyrean, the last labyrinth behind the doors of the Abyss of Time: a golden cathedral. Huge twisted marble columns rise from a polished checkerboard floor of gold and black inlaid with circular medallions, red marble walls and hanging banners lead the eye to a tall stained-glass window glowing at the end of the nave, and warm golden light pours over everything.", .dark_only = true},
 };
