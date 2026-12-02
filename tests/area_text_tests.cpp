@@ -61,9 +61,9 @@ TEST_CASE("area outdoor seasons, Christmas and January") {
   lounge.christmas_tree = true;
   CHECK(has(describe(lounge), "Christmas tree"));
   std::string jan = describe(at(106, 101, 1, 20));
-  CHECK(has(jan, "almost grey"));
+  CHECK(has(jan, "nearly grey"));
   CHECK(has(jan, "red symbol are everywhere"));
-  CHECK(has(describe(at(102, 121, 1, 5, Light::Night)), "draining"));   // indoors: the colour, no posters
+  CHECK(has(describe(at(102, 121, 1, 5, Light::Night)), "washed toward grey"));   // indoors: the colour, no posters
   CHECK(!has(describe(at(102, 121, 1, 5, Light::Night)), "posters"));
 }
 
