@@ -2,9 +2,11 @@
  "movie": "MS_Event_Main_130_140_M",
  "title": "Yukari in the shower",
  "cues": [
-  {"at": 0.1, "text": "A jacket with a red armband hangs on a hook."},
-  {"at": 3.2, "text": "Bare feet in a steamy shower."},
-  {"at": 5.0, "text": "Clothes in a basket."},
-  {"at": 16.2, "text": "Yukari glances back."}
+  {"at": 0.1, "text": "A jacket with a red S.E.E.S. armband, on a hook."},
+  {"at": 4.08, "text": "Bare feet behind fogged glass."},
+  {"at": 6.18, "text": "A pink cardigan and black skirt in a basket."},
+  {"at": 9.05, "text": "Yukari, bare-shouldered, lifts her face to the spray, eyes closed."},
+  {"at": 13.04, "text": "She pushes her wet hair back with both hands."},
+  {"at": 16.25, "text": "She looks back over her shoulder."}
  ]
 }

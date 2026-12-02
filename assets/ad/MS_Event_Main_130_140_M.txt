@@ -1,7 +1,9 @@
 #file Movie_VP9/Anim/MS_Event_Main_130_140_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_130_140_M_Movi_VP9.MS_Event_Main_130_140_M_Movi_VP9
 #id 5
-0.100	2.538	00.mp3	A jacket with a red armband hangs on a hook.
-3.200	1.500	01.mp3	Bare feet in a steamy shower.
-5.000	1.215	02.mp3	Clothes in a basket.
-16.200	1.453	03.mp3	Yukari glances back.
+0.100	3.307	00.mp3	A jacket with a red S.E.E.S. armband, on a hook.
+4.080	1.782	01.mp3	Bare feet behind fogged glass.
+6.180	2.430	02.mp3	A pink cardigan and black skirt in a basket.
+9.050	3.680	03.mp3	Yukari, bare-shouldered, lifts her face to the spray, eyes closed.
+13.040	2.395	04.mp3	She pushes her wet hair back with both hands.
+16.250	1.533	05.mp3	She looks back over her shoulder.
