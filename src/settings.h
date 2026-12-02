@@ -8,7 +8,7 @@ enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           Sonar, SonarScope, SonarRange, SonarExits, SonarDoors, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
-          VoicedLines, VoiceEndSound, Subtitles,
+          VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles,
           AudioDescription, TheurgyDescription, SceneDescription, SceneVoice, SceneSpeed,
           MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
           MenuSpeed, Language, CheckUpdates, Count };

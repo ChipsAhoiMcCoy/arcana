@@ -114,6 +114,8 @@ static const Def kDefs[Count] = {
   {"turn_summary", strings::kSetTurnSummary, CatBattle, strings::kHelpTurnSummary, Unit::Toggle, {0, 1}, 0},
   {"voiced_lines", strings::kSetVoicedLines, CatDialogue, strings::kHelpVoicedLines, Unit::Choice, {VoicedSilent, VoicedName, VoicedRead}, VoicedSilent,
    {strings::kVoicedRead, strings::kVoicedName, strings::kVoicedSilent}},
+  // the party's and Fuuka's voiced lines while exploring are read whatever Voiced dialogue says (msg.cpp)
+  {"read_field_voices", strings::kSetReadFieldVoices, CatDialogue, strings::kHelpReadFieldVoices, Unit::Toggle, {0, 1}, 0},
   {"voice_end_sound", strings::kSetVoiceEndSound, CatDialogue, strings::kHelpVoiceEndSound, Unit::Choice, {EndOff, EndNext, EndPage, EndMessage, EndCursor}, EndNext,
    {strings::kEndNext, strings::kEndPage, strings::kEndMessage, strings::kEndCursor, strings::kOff}},
   // the screen reader reads a cutscene's subtitles (msg.cpp)

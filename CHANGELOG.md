@@ -6,6 +6,8 @@
 
 - New: Slower Shadow reactions (F2, Tartarus, on by default). A Shadow that spots you waits a full second before it chases you, or before a rare Shadow runs away, which gives you a little longer to strike first. The game's own wait is 0.8 seconds, and half a second for a rare Shadow. Turn it off for the game's pace.
 
+- New: Read voiced exploring lines (F2, Dialogue, off by default). Fuuka's and the party's voiced lines while you explore, in Tartarus and on the full moon operations, are read aloud as well as voiced, whatever Voiced dialogue says. Useful if you play with the Japanese voices and want the English text.
+
 ### Fixed
 
 - Lines the game opens with only a short voiced sound (a "Hm?" or a sigh) are read in full again, even with Voiced dialogue set to say the name only. Fuuka's "Did you need something?" when you open her menu in Tartarus, and her "A dead end..." on a border floor, said just her name.

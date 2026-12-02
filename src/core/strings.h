@@ -590,6 +590,7 @@ inline constexpr Tr kHelpWallRange{"How far away a wall starts to sound. Shorter
 inline constexpr Tr kHelpMenuSpeed{"Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations."};
 inline constexpr Tr kHelpTurnSummary{"Each turn says the acting member's HP and SP after their name. Off, the turn says whose it is and the target; 1 to 4 read your party's HP and SP."};
 inline constexpr Tr kHelpVoicedLines{"What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read."};
+inline constexpr Tr kHelpReadFieldVoices{"Reads aloud the voiced lines of Fuuka and the party while you explore, such as in Tartarus and before a full moon's battle, even though their voice plays: for a translation of Japanese voices. Off, they follow Voiced dialogue. Lines in battle are not read either way."};
 inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing."};
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
@@ -684,6 +685,7 @@ inline constexpr Tr kVoicedRead{"read aloud"};
 inline constexpr Tr kVoicedName{"speaker's name only"};
 inline constexpr Tr kVoicedSilent{"not read, the voice plays alone"};
 inline constexpr Tr kSetVoiceEndSound{"When a line ends"};
+inline constexpr Tr kSetReadFieldVoices{"Read voiced exploring lines"};
 inline constexpr Tr kSetSubtitles{"Read subtitles"};
 inline constexpr Tr kSetAudioDescription{"Movies"};
 inline constexpr Tr kSetTheurgyDescription{"Theurgies"};

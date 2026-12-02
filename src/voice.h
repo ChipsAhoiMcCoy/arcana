@@ -15,6 +15,9 @@ int event_has_cue(int cue);
 // The length of this cue in milliseconds, the longest among the voice sheets loaded now (Voice_*, voice_*); -1 when
 // none has it. Game thread.
 int cue_ms(int cue);
+// Whether a field voice sheet loaded now (Voice_Dungeon: the party's and the navigator's lines while exploring) has
+// this cue and no event sheet does. Game thread.
+bool field_cue(int cue);
 bool playing();
 // The setting VoiceEndSound's cue from the game's system cue sheet, through USoundApp::PlayComSE (none for "Next"
 // or off).

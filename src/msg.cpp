@@ -180,7 +180,9 @@ static std::string g_ffwd_line, g_ffwd_text;
 // and the party's voiced chatter in the field (MsgAssist, BMD_FldSupport_DungeonTalk_*) talk over what matters: they go
 // to the log unspoken (the player's calls, 2026-11-01 for battle, 2026-11-06 for the field: "Thebel, floor 4" and "Junpei,
 // HP 1 of 106" were cut off). A field line the game does not voice is still read, and so is one whose voice is only a
-// reaction (voices_whole_line). The Reaper's warning is voiced too: the user is content with the voice.
+// reaction (voices_whole_line). The Reaper's warning is voiced too: the user is content with the voice. The setting
+// ReadFieldVoices (off by default) reads the field's chatter all the same: for a player who hears the Japanese voices
+// and wants the text (2026-12-02). Battle's support lines stay hushed.
 static bool g_hush = false;
 // Whether the game will voice a page: its BMD data (FCurrentBmdPage +0x20) opens with message functions, FE then a byte
 // F0 | (1 + argument count), the function (table << 5 | index) and two bytes per argument; a voiced page has table 3
@@ -249,7 +251,10 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
   int cue_declared = declared_cue(page);
   bool unvoiced = cue_declared && voice::event_has_cue(cue_declared) == 0;
   if (unvoiced) log::writef("msg: page declares voice cue {}, which no event voice sheet has: read", cue_declared);
-  if (!may_be_voiced(kind) || !cue_declared || unvoiced ||
+  // The setting ReadFieldVoices reads a voiced line of the field's sheet (Fuuka's lines in Tartarus) as well.
+  bool field_read = cue_declared && !unvoiced && settings::on(settings::ReadFieldVoices) && voice::field_cue(cue_declared);
+  if (field_read) log::writef("msg: page declares field voice cue {}: read (Read voiced exploring lines)", cue_declared);
+  if (!may_be_voiced(kind) || !cue_declared || unvoiced || field_read ||
       too_short_for(cue_declared, !who.empty() && line.rfind(who + ": ", 0) == 0 ? line.substr(who.size() + 2) : line)) {
     g_pending.active = false;
     speech::speak(line, may_interrupt() && !g_auto);
@@ -357,7 +362,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   if (!own_pace) cur.blocking = true;
   // Hushed lines still reach the log. Cutscene subtitles are read only if the player turned them on.
   bool subtitle = ic == "MsgSubtitles" || ic == "MsgMindSubtitles";
-  g_hush = (ic == "MsgAssist" && voices_whole_line(page, text)) || (own_pace && tk.in_battle) || (subtitle && !settings::on(settings::Subtitles));
+  g_hush = (ic == "MsgAssist" && !settings::on(settings::ReadFieldVoices) && voices_whole_line(page, text)) || (own_pace && tk.in_battle) || (subtitle && !settings::on(settings::Subtitles));
   bool cue = cur.blocking && cur.kind != "System" && cur.kind != "Tutorial";
   if (who.empty() && cur.kind == "Mind") who = strings::kThinking;   // a thought bubble with no speaker line
   cur.speaker = who;

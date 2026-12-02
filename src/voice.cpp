@@ -137,6 +137,15 @@ int cue_ms(int cue) {
   return best;
 }
 
+bool field_cue(int cue) {
+  if (event_has_cue(cue) == 1) return false;
+  bool has = false;
+  each_sheet([&](int, UObject* s, const std::string& name) {
+    if (!has && _strnicmp(name.c_str(), "Voice_Dungeon", 13) == 0) has = sheet_has(s, cue) == 1;
+  });
+  return has;
+}
+
 uint64_t started(int cue) {
   for (size_t i = g_starts.size(); i-- > 0;) if (g_starts[i].cue == cue) return g_starts[i].n;
   return 0;
