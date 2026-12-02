@@ -1,17 +1,26 @@
 {
  "movie": "MS_Event_main_200_070_A",
- "title": "Chidori's sacrifice",
+ "title": "Chidori and Junpei",
  "cues": [
-  {"at": 0.3, "text": "Chidori kneels beside Junpei, lying still."},
-  {"at": 3.6, "text": "Behind her, a ghostly Persona rises. Her glowing hand rests on his bloody chest."},
-  {"at": 9.6, "text": "The team watches in silence. Fuuka clasps her hands."},
-  {"at": 13.1, "text": "Golden sparks drift around Chidori. Yukari, Mitsuru and Ken look on."},
-  {"at": 41.55, "text": "Chidori smiles sadly."},
-  {"at": 45.6, "text": "Chidori has fallen into his arms. Junpei holds her as the team gathers close."},
-  {"at": 70.3, "text": "Her head rests on his chest."},
-  {"at": 118.6, "text": "Tears fill Junpei's eyes."},
-  {"at": 134.55, "text": "A memory: Chidori sketching."},
-  {"at": 141.2, "text": "Chidori lies limp in his arms. Junpei bows his head. A tear falls."},
-  {"at": 151.4, "text": "A thin crescent moon hangs in the green sky."}
+  {"at": 0.10, "text": "Chidori kneels over Junpei."},
+  {"at": 2.30, "text": "Blood soaks his shirt over the heart."},
+  {"at": 4.60, "text": "Her ghostly Persona rises behind her."},
+  {"at": 7.10, "text": "The team watches. Fuuka clasps her hands."},
+  {"at": 9.80, "text": "Golden sparks burst around Chidori."},
+  {"at": 12.20, "text": "Light pours from her hands into him."},
+  {"at": 14.40, "text": "Yukari, Mitsuru, Ken and Akihiko look on."},
+  {"at": 41.50, "text": "Chidori closes her eyes."},
+  {"at": 45.50, "text": "She has collapsed into Junpei's arms. The team crowds around."},
+  {"at": 49.60, "text": "He hugs her tight."},
+  {"at": 70.25, "text": "Her eyes drift shut on his shoulder."},
+  {"at": 118.50, "text": "Junpei's eyes fill with tears."},
+  {"at": 134.55, "text": "Her hand hangs limp."},
+  {"at": 141.20, "text": "He bows his head, then looks up grinning, eyes wet."},
+  {"at": 144.60, "text": "Under a green moon, he cradles her."},
+  {"at": 151.25, "text": "The team bows their heads."},
+  {"at": 152.90, "text": "From above, he holds her."},
+  {"at": 154.50, "text": "A memory: Chidori on a sunny bench, sketchbook in hand, smiling."},
+  {"at": 158.60, "text": "In a hospital gown, she smiles."},
+  {"at": 172.25, "text": "A green crescent moon glows through the clouds."}
  ]
 }

@@ -1,29 +1,40 @@
 #file Movie_VP9/Anim/MS_Event_Main_100_010_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_100_010_M_Movi_VP9.MS_Event_Main_100_010_M_Movi_VP9
 #id 0
-0.500	4.563	00.mp3	A sunny seaside promenade. A boy in a black school uniform walks alone.
-7.000	1.734	01.mp3	The hero settles his headphones.
-9.500	3.467	02.mp3	He scrolls his music player to a song: Full Moon Full Life.
-15.500	4.140	03.mp3	In stark blue and white, he walks down a back alley, hands in his pockets.
-24.600	1.347	04.mp3	Blue butterflies swirl.
-28.000	2.153	05.mp3	A city of blue blocks, from far above.
-33.000	2.031	06.mp3	A schoolgirl leaps from a tall building.
-36.500	3.051	07.mp3	A girl in a pink cardigan puts on lipstick at a mirror.
-42.000	1.870	08.mp3	A young man in a black cap grins.
-45.000	3.591	09.mp3	A red-haired girl races a motorcycle down an empty highway.
-49.000	2.476	10.mp3	On a train, three boys sit apart, silent.
-52.300	3.741	11.mp3	The sky turns green. A giant clock looms over red water.
-56.500	2.670	12.mp3	A boy on a sofa raises a pistol to his head.
-60.000	3.005	13.mp3	In a blue room, a man bows by a framed contract.
-65.000	5.492	14.mp3	One by one, young fighters put pistols to their heads. Huge spirits burst out behind them.
-74.000	4.120	15.mp3	Red shrine gates line a stone stairway. A white dog sits at the top.
-79.200	3.174	16.mp3	On a rooftop, a girl stands alone by a wind turbine.
-82.700	2.237	17.mp3	A long-haired man at a wall of monitors.
-85.300	3.913	18.mp3	The hero falls past a huge yellow moon. A winged shadow fills it.
-90.200	3.096	19.mp3	The moon thins to a crescent. Red drips into a pool.
-94.000	3.947	20.mp3	A red-haired girl with a machine body kneels. Cards scatter around her.
-99.000	1.548	21.mp3	A mechanical eye closes.
-101.600	2.038	22.mp3	A robot girl in a glowing capsule.
-104.000	2.672	23.mp3	Smiling faces flash by, and a white dog.
-109.000	3.450	24.mp3	The hero stands tall, the silhouettes of friends behind him.
-113.000	1.798	25.mp3	Title: Persona 3 Reload.
+0.400	5.100	00.mp3	A bright seaside promenade. You walk alone in a black school uniform and sit on a bench.
+6.800	1.247	01.mp3	You put on your headphones.
+9.500	3.296	02.mp3	Your music player scrolls to a song: Full Moon Full Life.
+15.300	3.879	03.mp3	In stark blue and white, you walk down a back alley, hands in pockets.
+20.200	1.334	04.mp3	You look up at the buildings.
+24.500	1.363	05.mp3	Blue butterflies swarm.
+26.200	1.593	06.mp3	Two faces, splashed blue.
+28.200	1.600	07.mp3	A blue city from high above.
+30.000	2.004	08.mp3	A white crow on a red traffic light.
+33.200	1.678	09.mp3	A schoolgirl leaps off a building.
+35.600	3.756	10.mp3	A dark-haired girl in a pink cardigan paints her lips red at a mirror.
+40.200	2.403	11.mp3	A young man in a black cap walks down steps.
+43.100	2.251	12.mp3	He waves; the glass behind him is cracked.
+45.600	2.294	13.mp3	A red-haired woman races a motorcycle.
+48.300	3.761	14.mp3	A train. A silver-haired boy, a man in a beanie, a small boy.
+52.600	2.782	15.mp3	Green sky. A giant clock over a glowing tower.
+55.600	3.751	16.mp3	A boy on a sofa shoots his own head; a blue giant bursts out.
+59.600	1.662	17.mp3	A man bows by a contract.
+61.800	2.369	18.mp3	A woman in blue holds a red spider lily.
+64.400	1.715	19.mp3	A girl with arrows shoots her head.
+66.700	1.618	20.mp3	The capped youth fires at his head.
+68.800	1.925	21.mp3	A silver-haired boy raises his fists.
+71.000	1.299	22.mp3	A woman with a rapier.
+72.500	2.865	23.mp3	A girl in headphones; a spirit holds her in a sphere.
+75.600	3.549	24.mp3	Red shrine gates over stone stairs. A white dog at the top.
+79.400	2.790	25.mp3	A rooftop wind turbine. A girl at the railing.
+82.400	2.758	26.mp3	A striped sweater. A long-haired figure at monitors.
+85.400	3.059	27.mp3	You drift past a yellow moon. A winged figure fills it.
+89.600	2.340	28.mp3	The moon thins. Red drips into a pool.
+92.200	1.493	29.mp3	A figure hangs upside down.
+93.900	3.819	30.mp3	A red-haired girl with a machine body kneels. Tarot cards ring her.
+99.000	2.254	31.mp3	A blonde girl's mechanical eye closes.
+101.900	2.272	32.mp3	A blonde machine girl in a glowing capsule.
+104.400	2.578	33.mp3	Faces flash: a girl winks; the capped youth.
+107.200	2.197	34.mp3	A teal-haired girl. A red-haired girl.
+109.600	4.124	35.mp3	You stand, friends in silhouette behind you. You toss up the music player.
+114.600	1.798	36.mp3	Title: Persona 3 Reload.

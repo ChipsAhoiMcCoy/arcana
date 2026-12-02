@@ -2,10 +2,11 @@
  "movie": "MS_Event_Main_220_030_M",
  "title": "Mitsuru's graduation speech",
  "cues": [
-  {"at": 1.35,  "text": "A packed school auditorium, hung with red and white bunting."},
-  {"at": 4.75,  "text": "Mitsuru reads a speech at the microphone."},
-  {"at": 16.7,  "text": "Yukari, in her seat."},
-  {"at": 63.9,  "text": "Mitsuru steps away from the microphone and hurries off the stage."},
-  {"at": 80.5,  "text": "They run out into the light."}
+  {"at": 0.05, "text": "A packed school auditorium hung with red-and-white bunting."},
+  {"at": 3.90, "text": "On stage, Mitsuru reads a speech at the microphone."},
+  {"at": 16.68, "text": "Yukari listens from her seat."},
+  {"at": 63.85, "text": "Mitsuru steps away from the microphone."},
+  {"at": 66.25, "text": "She leaps off the stage."},
+  {"at": 80.50, "text": "They run into white light."}
  ]
 }

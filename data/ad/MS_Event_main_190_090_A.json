@@ -1,94 +1,98 @@
 {
  "movie": "MS_Event_main_190_090_A",
- "title": "Ikutsuki's betrayal",
+ "title": "Aigis breaks the chains",
  "cues": [
   {
-   "at": 0.0,
-   "text": "Atop Tartarus, Ikutsuki aims a pistol at Mitsuru's father."
+   "at": 0.2,
+   "text": "Ikutsuki aims a pistol at Mitsuru's father, beside Aigis."
   },
   {
-   "at": 5.45,
-   "text": "Chained to crosses: Akihiko, the hero, Junpei, Fuuka, Yukari and Mitsuru."
+   "at": 5.42,
+   "text": "On crosses: Akihiko, Ken, you, Junpei, Fuuka, Yukari, Mitsuru."
   },
   {
-   "at": 11.0,
-   "text": "The two men fire at once."
+   "at": 10.2,
+   "text": "The two men fire. Mitsuru's father drops to one knee."
   },
   {
-   "at": 16.3,
-   "text": "Mitsuru's father doubles over, bleeding onto his gun."
+   "at": 16.25,
+   "text": "He doubles over, clutching his stomach."
   },
   {
-   "at": 36.7,
-   "text": "Aigis stands alone."
+   "at": 19.0,
+   "text": "Blood drips over his gun."
   },
   {
-   "at": 47.5,
-   "text": "Aigis's targeting sight locks onto each of them."
+   "at": 36.55,
+   "text": "Aigis stands below the crosses."
   },
   {
-   "at": 54.8,
-   "text": "Her raised hand shakes as the sights sweep across them."
+   "at": 47.45,
+   "text": "Aigis's sight locks red targets on her friends and you."
   },
   {
-   "at": 58.5,
-   "text": "The hero."
+   "at": 54.7,
+   "text": "Red rings lock onto each of them. Her raised hand trembles."
+  },
+  {
+   "at": 58.3,
+   "text": "Then you."
   },
   {
    "at": 63.15,
-   "text": "Memories flash: the dorm, the beach, school."
+   "text": "Flashes: the team at a table, the beach, the school gate."
   },
   {
-   "at": 69.0,
-   "text": "She turns her fingertip guns away from them and fires."
+   "at": 67.45,
+   "text": "Aigis stares. Her fingertips open into gun barrels."
   },
   {
-   "at": 72.9,
-   "text": "The chains break. Mitsuru lands on the cracked floor."
+   "at": 70.8,
+   "text": "She fires."
   },
   {
-   "at": 76.6,
-   "text": "Akihiko drops free."
+   "at": 72.4,
+   "text": "Broken chains fall around you. Bits of metal hit the floor."
   },
   {
-   "at": 89.47,
-   "text": "Koromaru, with the remote."
+   "at": 76.2,
+   "text": "Mitsuru and Akihiko drop free."
   },
   {
-   "at": 93.4,
-   "text": "From above, the freed team closes in on Ikutsuki."
+   "at": 89.48,
+   "text": "Koromaru snatches it."
   },
   {
-   "at": 113.1,
-   "text": "The whole team stares at him, silent."
+   "at": 92.95,
+   "text": "He bites down; sparks. From above, the team circles Ikutsuki."
   },
   {
-   "at": 116.6,
-   "text": "Ikutsuki doubles over. Blood drips onto the floor."
+   "at": 113.0,
+   "text": "Junpei, Yukari, Ken and Aigis stare."
   },
   {
-   "at": 141.6,
-   "text": "He steps to the edge."
+   "at": 116.2,
+   "text": "Ikutsuki coughs a spray of blood. Bent double, he drips a red pool."
   },
   {
-   "at": 148.1,
-   "text": "Grinning, he tips backward off the edge."
+   "at": 141.55,
+   "text": "His shoes step to the roof's edge."
   },
   {
-   "at": 150.8,
-   "text": "He falls into the dark until he is gone."
+   "at": 148.0,
+   "text": "He tips backward off the edge, arms spread, into the dark."
   },
   {
-   "at": 155.0,
-   "text": "The team stands in shock."
+   "at": 151.6,
+   "text": "The team at the edge. Akihiko closes his eyes."
   },
   {
-   "at": 156.9,
-   "text": "Mitsuru kneels beside her fallen father."
+   "at": 154.7,
+   "text": "Mitsuru kneels by her father. He lies face down, blood under him."
   },
   {
-   "at": 159.6,
-   "text": "Tears on her face. Her eyes close."
+   "at": 158.8,
+   "text": "Tears on her face. She closes her eyes."
   }
  ]
 }

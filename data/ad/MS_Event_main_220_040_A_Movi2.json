@@ -2,57 +2,17 @@
  "movie": "MS_Event_main_220_040_A_Movi2",
  "title": "On the rooftop, part 2",
  "cues": [
-  {
-   "at": 0.2,
-   "text": "From below, Aigis looks down. The view narrows, like eyes closing, and goes black."
-  },
-  {
-   "at": 6.9,
-   "text": "In darkness, a glowing blue butterfly flutters past, trailing sparks."
-  },
-  {
-   "at": 12.9,
-   "text": "Light returns. Across the rooftop, Aigis sits on the bench beside the hero."
-  },
-  {
-   "at": 26.4,
-   "text": "Aigis leans close, smiling softly."
-  },
-  {
-   "at": 30.0,
-   "text": "Her gloved hand rests on his."
-  },
-  {
-   "at": 33.8,
-   "text": "A stairwell. Light floods through the doors at the top."
-  },
-  {
-   "at": 36.95,
-   "text": "The doors open onto the rooftop."
-  },
-  {
-   "at": 39.1,
-   "text": "Aigis turns her head."
-  },
-  {
-   "at": 40.6,
-   "text": "At the door stand Yukari, Mitsuru, Akihiko, Junpei, Fuuka and Ken, with Koromaru."
-  },
-  {
-   "at": 46.2,
-   "text": "Ken hugs Koromaru up off the ground."
-  },
-  {
-   "at": 49.0,
-   "text": "Aigis looks at them. Her face softens."
-  },
-  {
-   "at": 53.0,
-   "text": "A faint smile."
-  },
-  {
-   "at": 56.3,
-   "text": "The picture fades to white."
-  }
+  {"at": 0.10, "text": "Through your eyes: Aigis's face above you, blurring."},
+  {"at": 3.45, "text": "Darkness closes over her like eyelids. Black."},
+  {"at": 7.33, "text": "A glowing blue butterfly flutters across the dark, trailing sparks, and is gone."},
+  {"at": 13.13, "text": "From far away, the rooftop returns: Aigis on the bench, you lying still."},
+  {"at": 26.33, "text": "Close, she smiles down at you."},
+  {"at": 30.33, "text": "Her gloved hand rests on your hand, on your chest."},
+  {"at": 34.33, "text": "A stairwell. Light floods through the doors at the top."},
+  {"at": 38.13, "text": "White, then the wide rooftop. Aigis looks back."},
+  {"at": 41.33, "text": "In the doorway: Mitsuru, Yukari, Akihiko, Junpei, Fuuka, Ken, and Koromaru."},
+  {"at": 46.23, "text": "Junpei grins, hand on his head. Ken holds Koromaru up."},
+  {"at": 49.93, "text": "Aigis faces them. She blinks slowly."},
+  {"at": 55.63, "text": "Light washes everything to white."}
  ]
 }

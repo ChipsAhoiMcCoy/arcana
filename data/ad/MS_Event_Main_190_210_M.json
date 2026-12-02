@@ -2,25 +2,11 @@
  "movie": "MS_Event_Main_190_210_M",
  "title": "Arriving in Kyoto",
  "cues": [
-  {
-   "at": 0.2,
-   "text": "A sleek white bullet train stands at a sunlit platform."
-  },
-  {
-   "at": 3.7,
-   "text": "A vast hall of steel and glass."
-  },
-  {
-   "at": 6.3,
-   "text": "Students crowd a giant staircase."
-  },
-  {
-   "at": 29.6,
-   "text": "Yukari stands among the students in the station."
-  },
-  {
-   "at": 32.8,
-   "text": "Nearby, Mitsuru, Aigis and Fuuka wait together."
-  }
+  {"at": 0.1, "text": "A white bullet train at a sunny platform."},
+  {"at": 2.6, "text": "The board: trains to Shin-Osaka."},
+  {"at": 4.7, "text": "A vast hall of steel lattice."},
+  {"at": 6.45, "text": "Students crowd a giant staircase."},
+  {"at": 29.55, "text": "Yukari, in a pink cardigan and red bow, glances back."},
+  {"at": 33.1, "text": "Aigis, Mitsuru and Fuuka wait among the students."}
  ]
 }

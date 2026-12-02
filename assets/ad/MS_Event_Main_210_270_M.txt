@@ -1,14 +1,18 @@
 #file Movie_VP9/Anim/MS_Event_Main_210_270_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_210_270_M_Movi_VP9.MS_Event_Main_210_270_M_Movi_VP9
 #id 16
-15.000	3.895	00.mp3	The tower stands dark against the green sky, the yellow moon above it.
-22.000	2.822	01.mp3	The sky turns blue. Light pours over the tower.
-25.300	2.858	02.mp3	Its walls crumble into white light, piece by piece.
-32.400	2.065	03.mp3	Beneath it, a school courtyard appears.
-35.000	1.366	04.mp3	Akihiko watches.
-37.700	0.994	05.mp3	The tower, dark.
-46.600	2.427	06.mp3	Light rises from the tower's top and scatters.
-53.800	1.394	07.mp3	The school entrance, empty.
-55.900	1.923	08.mp3	The hero stands alone at the doors.
-60.700	0.850	09.mp3	A full moon.
-62.000	2.635	10.mp3	From high above, Aigis, alone on the paving.
+14.900	1.684	00.mp3	Tartarus's dark walls loom.
+16.800	1.866	01.mp3	A yellow moon hangs over its spire.
+19.600	2.818	02.mp3	Light bursts from the moon. The sky turns night blue.
+22.700	1.834	03.mp3	Light washes down the tower's top.
+25.000	3.070	04.mp3	Its walls dissolve into white light, piece by piece.
+28.300	1.798	05.mp3	Whole sections flicker and vanish.
+32.400	2.717	06.mp3	A school courtyard appears below. Ken looks up.
+35.500	1.365	07.mp3	Akihiko looks on.
+37.300	1.929	08.mp3	The dark tower stands against the sky.
+46.600	2.089	09.mp3	A ring of light glows at the tower's top.
+53.800	1.394	10.mp3	The school entrance, empty.
+56.600	1.765	11.mp3	You stand alone before the doors.
+59.300	1.224	12.mp3	Aigis steps forward.
+61.000	0.850	13.mp3	A full moon.
+62.300	1.459	14.mp3	From above, Aigis runs.

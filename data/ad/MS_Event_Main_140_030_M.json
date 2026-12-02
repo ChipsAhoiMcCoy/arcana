@@ -2,7 +2,7 @@
  "movie": "MS_Event_Main_140_030_M",
  "title": "Mitsuru tells the story of the accident",
  "cues": [
-  {"at": 0.6, "text": "An old man in a white coat, holding a pipe."},
-  {"at": 53.35, "text": "Tartarus, before the moon."}
+  {"at": 0.4, "text": "A man in a white suit, a pipe in his fist."},
+  {"at": 53.35, "text": "A green-lit tower of ruins rises before a huge yellow moon."}
  ]
 }

@@ -1,9 +1,10 @@
 {
  "movie": "MS_Event_Main_140_170_M",
- "title": "Swimsuits at the beach",
+ "title": "Swimsuits on the beach",
  "cues": [
-  {"at": 2.8,   "text": "A sunny beach. Yukari steps out of the trees in a pink bikini."},
-  {"at": 10.1,  "text": "Akihiko has joined the boys."},
-  {"at": 58.65, "text": "Mitsuru, in a white bikini."}
+  {"at": 2.8, "text": "Yukari steps out of the trees in a pink bikini top and denim shorts."},
+  {"at": 7.2, "text": "Junpei, shirtless, hugs a swim ring."},
+  {"at": 9.95, "text": "Yukari, sunglasses up in her hair."},
+  {"at": 58.66, "text": "Mitsuru, in a white bikini."}
  ]
 }

@@ -1,7 +1,7 @@
 {
  "movie": "MS_Event_Main_140_210_M",
- "title": "The scientist's recording",
+ "title": "The recording",
  "cues": [
-  {"at": 0.1,   "text": "A projector glows in the dark."}
+  {"at": 0.1, "text": "A projector beams over the group on sofas."}
  ]
 }

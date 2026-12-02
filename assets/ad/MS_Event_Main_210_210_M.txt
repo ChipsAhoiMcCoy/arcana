@@ -1,15 +1,17 @@
 #file Movie_VP9/Anim/MS_Event_Main_210_210_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_210_210_M_Movi_VP9.MS_Event_Main_210_210_M_Movi_VP9
 #id 14
-0.300	3.261	00.mp3	A green sky. A winged figure rises toward the moon.
-4.100	1.248	01.mp3	The moon turns black.
-7.900	1.877	02.mp3	Red cracks spread across its face.
-13.900	1.942	03.mp3	It breaks apart into jagged rock.
-19.800	2.105	04.mp3	Inside, a vast red eye opens.
-23.200	2.311	05.mp3	Far below, the group stands, looking up.
-26.000	2.053	06.mp3	The winged figure flies into the glare.
-56.100	4.044	07.mp3	The town below. Coffins stand in the streets, beside pools of blood.
-60.900	1.717	08.mp3	The coffins burst into flame.
-62.900	1.649	09.mp3	Now people stand in their place.
-119.500	2.307	10.mp3	The glowing tower looms over the dark city.
-122.200	3.693	11.mp3	A beam joins the tower's peak to the sky. Red water below.
+0.500	3.689	00.mp3	A full moon in a green sky. A winged figure flies before it.
+4.400	2.599	01.mp3	Darkness spreads over the moon until it is black.
+9.000	1.877	02.mp3	Red cracks spread across its face.
+14.300	2.569	03.mp3	The dark shell crumbles away in jagged plates.
+17.400	1.406	04.mp3	Light seeps through the gaps.
+20.300	2.646	05.mp3	Inside, a huge red ring glows like an eye.
+23.300	2.468	06.mp3	Below, the team stands in a row, looking up.
+26.000	2.433	07.mp3	The winged figure, sword in hand, flies up.
+56.100	2.943	08.mp3	Coffins stand in a plaza, pools of blood between them.
+59.300	2.745	09.mp3	More coffins and blood at a station and a crossing.
+62.500	3.188	10.mp3	The coffins burst into flame. People stand in their place.
+65.900	0.942	11.mp3	They look around.
+119.400	3.908	12.mp3	Tartarus glows green, towering into the clouds over the dark city.
+123.700	3.050	13.mp3	Far off, a beam rises from its peak over red water.

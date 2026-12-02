@@ -1,12 +1,13 @@
 #file Movie_VP9/Anim/MS_Event_Main_220_060_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_220_060_M_Movi_VP9.MS_Event_Main_220_060_M_Movi_VP9
 #id 19
-0.300	3.347	00.mp3	Hand-drawn now. A sunlit rooftop, seen from high above.
-4.400	1.870	01.mp3	Two figures on a bench far below.
-7.000	2.331	02.mp3	Wind turbines turn against a bright sky.
-10.900	3.010	03.mp3	Across the rooftop, the friends wait at the open door.
-20.700	1.795	04.mp3	Aigis turns to them and smiles.
-24.900	5.113	05.mp3	On the bench, the hero leans against Aigis, eyes closed. Her hand rests on his shoulder.
-30.800	3.544	06.mp3	His face is calm, a faint smile. Petals drift past.
-35.500	1.454	07.mp3	The picture fades to white.
-39.600	1.225	08.mp3	In the corner: Fin.
+0.300	4.592	00.mp3	White light clears. From high above, rows of solar panels on a school rooftop.
+5.500	4.071	01.mp3	On a curved bench, Aigis sits with you lying along it, your head in her lap.
+10.900	2.585	02.mp3	Across the rooftop, the friends crowd a doorway.
+20.700	2.164	03.mp3	Aigis looks back toward them and smiles.
+24.600	2.551	04.mp3	She closes her eyes, her hand on your shoulder.
+28.000	1.351	05.mp3	Your head rests in her lap.
+30.400	3.244	06.mp3	Eyes closed, you smile faintly. Petals drift past.
+34.300	1.454	07.mp3	The picture fades to white.
+39.000	1.533	08.mp3	In the corner, the word: Fin.
+43.200	0.938	09.mp3	Fade to black.

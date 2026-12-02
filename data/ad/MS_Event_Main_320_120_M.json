@@ -2,15 +2,16 @@
  "movie": "MS_Event_Main_320_120_M",
  "title": "The Great Seal",
  "cues": [
-  {"at": 2.25,  "text": "Aigis, among the stars."},
-  {"at": 5.6,   "text": "The team floats behind her. The hero, eyes closed, grips his collar."},
-  {"at": 9.9,   "text": "He reaches up into a blazing white light."},
-  {"at": 18.3,  "text": "A tangled black shape shrinks to a speck."},
-  {"at": 20.9,  "text": "A small white figure in a black doorway."},
-  {"at": 23.3,  "text": "A stone figure, arms spread, wrapped in barbed wire."},
-  {"at": 26.9,  "text": "At a golden door painted with eyes, the team looks up."},
-  {"at": 35.1,  "text": "Shafts of light fall on the stone figure."},
-  {"at": 38.4,  "text": "Its stone face is the hero's, head bowed."},
-  {"at": 43.0,  "text": "The picture darkens."}
+  {"at": 2.25, "text": "You, among the stars."},
+  {"at": 5.5, "text": "The team floats behind you."},
+  {"at": 7.2, "text": "A boy with blue hair over one eye grips his collar."},
+  {"at": 10.3, "text": "He reaches into a blazing white sphere."},
+  {"at": 18.3, "text": "A mass of grasping black hands shrinks to a speck, then a tiny figure in a doorway."},
+  {"at": 23.4, "text": "A naked stone figure, arms spread, wrapped in barbed wire."},
+  {"at": 27.0, "text": "Painted eyes cover the golden door. The team stands before it, hand in hand."},
+  {"at": 35.2, "text": "Shafts of light fall on the stone figure."},
+  {"at": 37.5, "text": "Barbed wire crosses its chest."},
+  {"at": 40.0, "text": "The stone face is the blue-haired boy's, eyes closed, head bowed."},
+  {"at": 43.7, "text": "The light dims to black."}
  ]
 }

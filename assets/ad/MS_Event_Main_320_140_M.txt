@@ -1,14 +1,15 @@
 #file Astrea/Movie_VP9/Anim/MS_Event_Main_320_140_M_Movi_VP9.usm
 #asset /Game/Astrea/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_320_140_M_Movi_VP9.MS_Event_Main_320_140_M_Movi_VP9
 #id 75
-0.900	3.099	00.mp3	Through golden clouds, a huge black hand rises.
-5.850	3.793	01.mp3	A giant black arm claws up the golden door. The team backs away.
-11.850	4.222	02.mp3	A colossal creature rears up, a skull with red eyes and huge teeth.
-16.400	1.619	03.mp3	It reaches for the stone figure.
-70.700	1.949	04.mp3	The skull looms over a line of fire.
-72.950	1.116	05.mp3	It claws at the door.
-91.450	1.065	06.mp3	The team scatters.
-93.250	1.722	07.mp3	Gold drips from the skull's teeth.
-95.600	0.846	08.mp3	It rears up.
+0.900	4.241	00.mp3	Golden clouds. A huge black hand rises out of them, fingers spread.
+5.900	4.226	01.mp3	A giant black arm stretches up the golden door. The team stands below it.
+11.850	1.578	02.mp3	The team backs against the door.
+13.650	2.531	03.mp3	A huge skull: glowing red eyes, giant teeth.
+16.400	1.996	04.mp3	Its hand reaches for the stone figure.
+70.700	1.987	05.mp3	The skull roars before a line of fire.
+72.900	1.116	06.mp3	It claws at the door.
+91.450	1.138	07.mp3	The team leaps back.
+93.300	3.604	08.mp3	Golden light bursts. Gold slime drips from the skull's teeth.
 99.450	1.259	09.mp3	Its red eyes blaze.
-103.500	3.319	10.mp3	The team faces it: one dark body with two skull heads.
+101.000	1.506	10.mp3	Smoke curls from its brow.
+103.300	3.681	11.mp3	The team faces it: one black body, a skull head at each end.

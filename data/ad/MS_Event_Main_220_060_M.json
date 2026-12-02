@@ -2,41 +2,15 @@
  "movie": "MS_Event_Main_220_060_M",
  "title": "Ending: the rooftop",
  "cues": [
-  {
-   "at": 0.3,
-   "text": "Hand-drawn now. A sunlit rooftop, seen from high above."
-  },
-  {
-   "at": 4.4,
-   "text": "Two figures on a bench far below."
-  },
-  {
-   "at": 7.0,
-   "text": "Wind turbines turn against a bright sky."
-  },
-  {
-   "at": 10.9,
-   "text": "Across the rooftop, the friends wait at the open door."
-  },
-  {
-   "at": 20.7,
-   "text": "Aigis turns to them and smiles."
-  },
-  {
-   "at": 24.9,
-   "text": "On the bench, the hero leans against Aigis, eyes closed. Her hand rests on his shoulder."
-  },
-  {
-   "at": 30.8,
-   "text": "His face is calm, a faint smile. Petals drift past."
-  },
-  {
-   "at": 35.5,
-   "text": "The picture fades to white."
-  },
-  {
-   "at": 39.6,
-   "text": "In the corner: Fin."
-  }
+  {"at": 0.30, "text": "White light clears. From high above, rows of solar panels on a school rooftop."},
+  {"at": 5.50, "text": "On a curved bench, Aigis sits with you lying along it, your head in her lap."},
+  {"at": 10.90, "text": "Across the rooftop, the friends crowd a doorway."},
+  {"at": 20.70, "text": "Aigis looks back toward them and smiles."},
+  {"at": 24.60, "text": "She closes her eyes, her hand on your shoulder."},
+  {"at": 28.00, "text": "Your head rests in her lap."},
+  {"at": 30.40, "text": "Eyes closed, you smile faintly. Petals drift past."},
+  {"at": 34.30, "text": "The picture fades to white."},
+  {"at": 39.00, "text": "In the corner, the word: Fin."},
+  {"at": 43.20, "text": "Fade to black."}
  ]
 }

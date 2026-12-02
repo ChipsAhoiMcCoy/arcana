@@ -1,8 +1,9 @@
 #file Movie_VP9/Anim/MS_Event_Main_220_030_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_220_030_M_Movi_VP9.MS_Event_Main_220_030_M_Movi_VP9
 #id 17
-1.350	3.200	00.mp3	A packed school auditorium, hung with red and white bunting.
-4.750	2.305	01.mp3	Mitsuru reads a speech at the microphone.
-16.700	1.377	02.mp3	Yukari, in her seat.
-63.900	3.581	03.mp3	Mitsuru steps away from the microphone and hurries off the stage.
-80.500	1.422	04.mp3	They run out into the light.
+0.050	3.175	00.mp3	A packed school auditorium hung with red-and-white bunting.
+3.900	2.950	01.mp3	On stage, Mitsuru reads a speech at the microphone.
+16.680	1.600	02.mp3	Yukari listens from her seat.
+63.850	2.057	03.mp3	Mitsuru steps away from the microphone.
+66.250	1.320	04.mp3	She leaps off the stage.
+80.500	1.380	05.mp3	They run into white light.

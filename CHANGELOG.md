@@ -8,9 +8,14 @@
 
 - New: Read voiced exploring lines (F2, Dialogue, off by default). Fuuka's and the party's voiced lines while you explore, in Tartarus and on the full moon operations, are read aloud as well as voiced, whatever Voiced dialogue says. Useful if you play with the Japanese voices and want the English text.
 
+### Changed
+
+- Every animated movie's audio description is rewritten from scratch, from frames at two a second: 682 descriptions instead of 598. What is on screen is said plainly, violence, injuries and nudity included, where some movies had softened or skipped it, and long stretches that had little or nothing now follow the pictures shot by shot. Your character is "you" in every description, never "the hero".
+- The looks of Personas and Shadows, the dialogue portraits, the Social Link pictures and the area descriptions say what is there and no longer add an opinion: no closing mood line, no "it looks ferocious", no guess at what a face or pose means. Your own portrait is "you" too, and so are the tutorial pictures.
+- Changed descriptions are said in English in the other languages until they are translated again.
+
 ### Fixed
 
-- The early-July shower movie is described more fully: six descriptions instead of four, covering each shot (the jacket, the feet behind the glass, the clothes in the basket, Yukari under the spray, her hands in her hair, the look over her shoulder).
 - An ailment that lands through a resistance is said as one line: "Colton resists but is charmed". A Persona with a skill such as Resist Charm only lowers the odds, so the game shows RESIST and the ailment can still land; this was read as "Resist on Colton" then "Colton is charmed", which sounded like a contradiction. If the ailment does not land, "Resist on Colton" is said as before.
 - The map in Tartarus (M, or LB) is read again: "Where should I go?" and its shortcuts, such as Go to the Next Floor, or "No shortcuts found yet". Once you had used the town map, the mod took every later map for the town map and said nothing on it.
 - Lines the game opens with only a short voiced sound (a "Hm?" or a sigh) are read in full again, even with Voiced dialogue set to say the name only. Fuuka's "Did you need something?" when you open her menu in Tartarus, and her "A dead end..." on a border floor, said just her name.

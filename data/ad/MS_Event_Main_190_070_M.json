@@ -1,22 +1,10 @@
 {
  "movie": "MS_Event_Main_190_070_M",
- "title": "Bound atop Tartarus",
+ "title": "Bound to crosses",
  "cues": [
-  {
-   "at": 0.2,
-   "text": "Under a green sky, Tartarus rises into churning clouds."
-  },
-  {
-   "at": 4.9,
-   "text": "At its top, Junpei hangs chained to a cross."
-  },
-  {
-   "at": 7.9,
-   "text": "Beside him, two girls hang limp, and then the hero."
-  },
-  {
-   "at": 11.0,
-   "text": "A row of crosses, one for each of them."
-  }
+  {"at": 0.4, "text": "A tall, glowing tower rises into green clouds."},
+  {"at": 4.5, "text": "Junpei hangs on a cross, arms tied, head down."},
+  {"at": 7.5, "text": "Mitsuru and Yukari hang chained, heads bowed."},
+  {"at": 10.4, "text": "You hang chained. Seven crosses stand in a row."}
  ]
 }
