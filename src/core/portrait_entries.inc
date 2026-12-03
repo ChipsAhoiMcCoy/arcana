@@ -39,9 +39,10 @@ const Outfit kOutfits[] = {
   {2, 102, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
            "big brown eyes and small silver studs in her ears. Chunky dark-framed sunglasses with smoky lenses are "
            "pushed up on top of her head like a hairband. She wears a pale pink triangle bikini top edged in teal, "
-           "its thin teal strings running up from the cups and tied behind her neck. The cups cover her breasts; "
-           "her shoulders, arms, collarbones and upper chest are bare, and there is no choker at her throat. Her "
-           "lips rest closed."},
+           "its thin teal strings running up from the cups and tied behind her neck. The cups cover her breasts, "
+           "the strings dipping in a deep V between them to the bottom of the picture, a line of cleavage showing "
+           "in the gap; her shoulders, arms, collarbones and upper chest are bare, and there is no choker at her "
+           "throat. Her lips rest closed."},
   {2, 106, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
            "big brown eyes and small silver studs in her ears. A black headband holds a tall white frill of "
            "scalloped, eyelet-punched lace upright on her head. Her maid's dress is charcoal black with puffed "
@@ -202,8 +203,8 @@ const Outfit kOutfits[] = {
            "curl flicking out at the side, and a long fringe over her left eye. Her visible eye is red, her coral "
            "lips softly closed. She wears a plain white halter bikini top on thin strings that run up over her "
            "collarbones and tie behind her neck. Its two triangle cups cover her breasts and are gathered into a "
-           "small knot between them; her shoulders, arms, collarbones and the middle of her upper chest are bare. A "
-           "large red hibiscus with a long golden stamen is pinned at one strap."},
+           "small knot between them, a short line of cleavage showing above it; her shoulders, arms, collarbones "
+           "and the middle of her upper chest are bare. A large red hibiscus with a long golden stamen is pinned at one strap."},
   {5, 154, "A tall teenage girl with her crimson hair pinned up high at the back of her head, falling from there in "
            "big loose curls, the long fringe still sweeping over her left eye and a few strands loose at her cheeks "
            "and nape. Her visible eye is red and half-lidded, her coral lips slightly parted. She is wrapped in a "
