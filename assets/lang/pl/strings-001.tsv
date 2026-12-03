@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Góra i dół wybierają, LB i RB zmieniają kategorię, lewo i prawo zmieniają wartość, A zmienia, odczytuje lub odtwarza, B zamyka.
 Exploring	Eksploracja
 Sonar	Sonar
-Sound	Dźwięk
 Volume	Głośność
 Dialogue	Dialogi
 Audio description	Audiodeskrypcja
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	Jak daleko może być rzecz, by nadal było ją słychać.
 Whether this kind of thing sounds. Changing it plays its sound.	Czy ten rodzaj rzeczy wydaje dźwięk. Zmiana odtwarza jego dźwięk.
 How loud the sonar's sounds are. Changing it plays one.	Jak głośne są dźwięki sonaru. Zmiana odtwarza jeden z nich.
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	W Tartarusie: pole widzenia każdego pobliskiego Cienia skwierczy od krawędzi najbliższej tobie, tym głośniej, im ta krawędź jest bliżej. Wejdź w nie, a Cień cię zauważy. Stłumiony szum oznacza, że Cień by cię zobaczył, gdyby nie zasłaniała go ściana.
 How far from the edge of a Shadow's sight you start to hear it.	Jak daleko od krawędzi pola widzenia Cienia zaczynasz je słyszeć.
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	W Tartarusie: miarowy warkot najbliższego Cienia, stłumiony i falujący, gdy stoi do ciebie plecami, ton, gdy któryś cię zgubi, dzwonek, gdy twój cios sięgnie, oraz to, czy bliski Cień jest zwrócony do ciebie.
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	W eksploracji z góry, gdy gra przenosi cię do pomieszczenia skokiem, który cię obraca, jak w zaułku prowadzącym do Aksamitnego Pokoju, północ tego pomieszczenia zostaje obrócona tak, by droga wejścia pozostała u góry, a dół prowadził z powrotem. Po wyłączeniu północ wszędzie jest północą mapy.
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	W Tartarusie: gdy atakujesz, obracasz się w stronę Cienia, którego sięga twój cios, z dowolnej strony, a gdy żaden Cień nie jest w zasięgu, w stronę obiektu do rozbicia. Twój zasięg się nie zmienia.
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	W Tartarusie: możesz zostać na piętrze dwa razy dłużej, zanim przyjdzie Żniwiarz. Na piętrze pozostały czas się podwaja albo, gdy to wyłączysz, zmniejsza o połowę.
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	Poza Tartarusem: biegniesz sprintem, gdy tylko się ruszasz, bez trzymania Shift ani RT. Trzymanie Shift lub RT daje wtedy zwykły bieg, a Alt nadal daje chód. Droga do punktu zainteresowania też odbywa się sprintem.
-Sounds whose source is behind you play lower.	Dźwięki, których źródło jest za tobą, grają niżej.
 How far the points of interest list reaches.	Jak daleko sięga lista punktów zainteresowania.
 Every sound the mod plays. The game's own sounds follow the game's settings.	Każdy dźwięk moda. Dźwięki samej gry zależą od ustawień gry.
 The Shadow sounds and the controller layer's tick.	Dźwięki Cieni i tyknięcie warstwy kontrolera.
 How loud the wall tones are.	Jak głośne są tony ścian.
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	Z jakiej odległości ściana zaczyna brzmieć. Krótsza zostawia tony tylko dla bliskich ścian.
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	Menu otwierają się, zamykają i zmieniają szybciej, więc wcześniej przyjmują twoje klawisze. Dźwięki menu gry nadal grają. W walce tylko koło poleceń i listy podczas otwierania, nigdy akcja. Nie dotyczy scen fabularnych ani rozmów.
-Menus say their keys after their first line. Off, F1 still reads them.	Menu podają swoje klawisze po pierwszym wierszu. Po wyłączeniu F1 nadal je odczytuje.
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	Co czytnik ekranu robi z kwestią, którą gra wypowiada głosem: milczy, podaje tylko, kto mówi, albo czyta ją na głos. Kwestie bez głosu są zawsze czytane.
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	Co mówi ci, że kwestia się skończyła i na ciebie czeka: słowo Dalej, jeden z dźwięków gry albo nic.
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Czytnik ekranu czyta napisy filmów i przerywników, gdy się pojawiają. I tak trafiają do dziennika.
@@ -595,20 +588,15 @@ Events	Wydarzenia
 Twilight Fragments	Fragment Zmierzchu|Fragmenty Zmierzchu|Fragmentów Zmierzchu
 Sonar on	Sonar włączony
 Sonar off	Sonar wyłączony
-Shadow alerts	Ostrzeżenia o Cieniach
 Shadow sight range	Zasięg pola widzenia Cieni
-Keep your heading through passages	Zachowaj kierunek w przejściach
 Strike assist	Wspomaganie ciosu
-Always dash	Zawsze sprint
 Relaxed Reaper rate	Wolniejsze przybycie Żniwiarza
-Lower pitch behind you	Niższy ton za tobą
 Points of interest range	Zasięg punktów zainteresowania
 Master	Główna
 Shadow sounds	Dźwięki Cieni
 Wall tone range	Zasięg tonów ścian
 continuous	ciągle
 only while moving	tylko w ruchu
-Menu key hints on entry	Podpowiedzi klawiszy przy wejściu do menu
 Menu animation speed	Szybkość animacji menu
 4 times	4 razy
 8 times	8 razy

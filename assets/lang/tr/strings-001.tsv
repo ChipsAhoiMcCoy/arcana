@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Yukarı ve aşağı seçer, LB ve RB kategori değiştirir, sol ve sağ değiştirir, A değiştirir, okur ya da çalar, B kapatır.
 Exploring	Keşif
 Sonar	Sonar
-Sound	Ses
 Volume	Ses düzeyi
 Dialogue	Diyalog
 Audio description	Sesli betimleme
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	Bir şeyin ne kadar uzakta olup hâlâ duyulabileceği.
 Whether this kind of thing sounds. Changing it plays its sound.	Bu tür şeylerin ses çıkarıp çıkarmadığı. Değiştirmek sesini çalar.
 How loud the sonar's sounds are. Changing it plays one.	Sonar seslerinin ne kadar yüksek olduğu. Değiştirmek bir tanesini çalar.
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	Tartarus'ta: yakındaki her Gölgenin görüş alanı sana en yakın kenarından cızırdar; o kenar yaklaştıkça ses yükselir. İçine adım atarsan Gölge seni fark eder. Boğuk bir uğultu, araya bir duvar girmeseydi bir Gölgenin seni göreceği anlamına gelir.
 How far from the edge of a Shadow's sight you start to hear it.	Bir Gölgenin görüş alanının kenarına ne kadar uzaktan onu duymaya başladığın.
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	Tartarus'ta: en yakın Gölgenin sürekli hırlaması, sırtı sana dönükken boğuk ve titrek; biri seni kaybettiğinde çalan nota, darben ulaşacakken çalan zil ve yakındaki bir Gölgenin sana bakıp bakmadığı.
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	Yukarıdan görünümlü keşifte, oyunun seni döndüren bir geçişle bir odaya soktuğu yerlerde, örneğin Kadife Oda'ya giden arka sokak gibi, o odanın kuzeyi girdiğin yön yukarıda kalacak şekilde döndürülür ve aşağı seni dışarı çıkarır. Kapalıyken kuzey her yerde haritanın kuzeyidir.
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	Tartarus'ta: saldırdığında, hangi yanda olursa olsun darbenin ulaşabileceği Gölgeye, menzilde Gölge yoksa kırılabilir bir nesneye dönersin. Menzilin aynı kalır.
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	Tartarus'ta: Ölüm Meleği gelmeden önce bir katta iki kat uzun kalabilirsin. Bir kattayken kalan süre iki katına çıkar, kapattığında ise yarıya iner.
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	Tartarus dışında: Shift ya da RT'yi basılı tutmadan, her hareket ettiğinde koşarsın. O zaman Shift ya da RT'yi basılı tutmak normal koşturur, Alt hâlâ yürütür. Bir ilgi noktasına yürüyüş de koşarak olur.
-Sounds whose source is behind you play lower.	Kaynağı arkanda olan sesler daha pes çalar.
 How far the points of interest list reaches.	İlgi noktaları listesinin ne kadar uzağa uzandığı.
 Every sound the mod plays. The game's own sounds follow the game's settings.	Modun çaldığı her ses. Oyunun kendi sesleri oyunun ayarlarını izler.
 The Shadow sounds and the controller layer's tick.	Gölge sesleri ve kontrolcü katmanının tıkırtısı.
 How loud the wall tones are.	Duvar tonlarının ne kadar yüksek olduğu.
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	Bir duvarın ne kadar uzaktan ses çıkarmaya başladığı. Daha kısası tonları yakındaki duvarlara bırakır.
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	Menüler daha hızlı açılır, kapanır ve değişir, böylece tuşlarını daha erken alırlar. Oyunun menü sesleri yine çalar. Savaşta yalnızca komut çarkı ve listeler açılırken, hiçbir zaman bir eylem sırasında değil. Hikâye sahnelerinde ya da konuşmalarda değil.
-Menus say their keys after their first line. Off, F1 still reads them.	Menüler ilk satırlarından sonra tuşlarını söyler. Kapalıyken F1 onları yine okur.
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	Oyunun seslendirdiği bir satırla ekran okuyucunun ne yaptığı: sessiz kalır, yalnızca kimin konuştuğunu söyler ya da sesli okur. Seslendirilmemiş satırlar her zaman okunur.
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	Bir satırın bittiğini ve seni beklediğini sana neyin bildirdiği: Sonraki sözcüğü, oyunun seslerinden biri ya da hiçbir şey.
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Ekran okuyucu videoların ve ara sahnelerin altyazılarını göründükçe okur. Her iki durumda da kayıtta yer alırlar.
@@ -595,20 +588,15 @@ Events	Olaylar
 Twilight Fragments	Alaca Karanlık Parçaları
 Sonar on	Sonar açık
 Sonar off	Sonar kapalı
-Shadow alerts	Gölge uyarıları
 Shadow sight range	Gölge görüşü menzili
-Keep your heading through passages	Geçitlerde yönünü koru
 Strike assist	Darbe yardımı
-Always dash	Her zaman koş
 Relaxed Reaper rate	Gevşek Ölüm Meleği hızı
-Lower pitch behind you	Arkandakiler daha pes
 Points of interest range	İlgi noktaları menzili
 Master	Ana ses
 Shadow sounds	Gölge sesleri
 Wall tone range	Duvar tonu menzili
 continuous	sürekli
 only while moving	yalnızca hareket ederken
-Menu key hints on entry	Girişte menü tuş ipuçları
 Menu animation speed	Menü animasyon hızı
 4 times	4 kat
 8 times	8 kat

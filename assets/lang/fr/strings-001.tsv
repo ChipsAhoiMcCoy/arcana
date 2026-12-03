@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Haut et bas pour choisir, LB et RB changent de catégorie, gauche et droite pour modifier, A modifie, lit ou joue, B ferme.
 Exploring	Exploration
 Sonar	Sonar
-Sound	Son
 Volume	Volume
 Dialogue	Dialogues
 Audio description	Audiodescription
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	Jusqu'à quelle distance une chose peut encore se faire entendre.
 Whether this kind of thing sounds. Changing it plays its sound.	Si ce genre de chose se fait entendre. Le changer joue son son.
 How loud the sonar's sounds are. Changing it plays one.	Le volume des sons du sonar. Le changer en joue un.
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	Dans le Tartare : le champ de vision de chaque Ombre proche grésille depuis son bord le plus proche de vous, plus fort à mesure que ce bord se rapproche. Entrez-y et l'Ombre vous remarque. Un bourdonnement étouffé signifie qu'une Ombre vous verrait si un mur ne lui bouchait pas la vue.
 How far from the edge of a Shadow's sight you start to hear it.	À quelle distance du bord du champ de vision d'une Ombre vous commencez à l'entendre.
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	Dans le Tartare : le grondement continu de l'Ombre la plus proche, étouffé et vacillant quand elle vous tourne le dos, la note quand l'une d'elles vous perd, le tintement quand votre coup peut l'atteindre, et si une Ombre proche vous fait face.
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	En exploration vue de dessus, quand le jeu vous fait entrer dans une pièce par un saut qui vous fait pivoter, comme la ruelle qui mène à la Chambre de velours, le nord de cette pièce est tourné pour que le chemin par lequel vous êtes entré reste en haut, et bas ramène dehors. Désactivé, le nord est partout le nord de la carte.
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	Dans le Tartare : quand vous attaquez, vous vous tournez vers l'Ombre que votre coup peut atteindre, de n'importe quel côté, ou, sans Ombre à portée, vers un objet destructible. Votre portée reste la même.
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	Dans le Tartare : vous pouvez rester deux fois plus longtemps sur un étage avant l'arrivée de la Faucheuse. Sur un étage, le temps restant double, ou diminue de moitié quand vous le désactivez.
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	Hors du Tartare : vous courez dès que vous bougez, sans maintenir Maj ou RT. Maintenir Maj ou RT fait alors trotter, et Alt fait toujours marcher. La marche vers un point d'intérêt court aussi.
-Sounds whose source is behind you play lower.	Les sons dont la source est derrière vous jouent plus grave.
 How far the points of interest list reaches.	La portée de la liste des points d'intérêt.
 Every sound the mod plays. The game's own sounds follow the game's settings.	Tous les sons que joue le mod. Les sons du jeu suivent les options du jeu.
 The Shadow sounds and the controller layer's tick.	Les sons des Ombres et le tic de la couche manette.
 How loud the wall tones are.	Le volume des sons des murs.
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	À quelle distance un mur commence à se faire entendre. Plus court garde les sons pour les murs tout proches.
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	Les menus s'ouvrent, se ferment et changent plus vite, et prennent donc vos touches plus tôt. Les sons des menus du jeu jouent toujours. En combat, seulement la roue de commandes et les listes à leur ouverture, jamais une action. Pas dans les scènes de l'histoire ni dans les conversations.
-Menus say their keys after their first line. Off, F1 still reads them.	Les menus disent leurs touches après leur première ligne. Désactivé, F1 les lit toujours.
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	Ce que fait le lecteur d'écran d'une réplique doublée par le jeu : rester silencieux, dire seulement qui parle, ou la lire à voix haute. Les répliques non doublées sont toujours lues.
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	Ce qui vous indique qu'une réplique est terminée et vous attend : le mot Suite, un des sons du jeu, ou rien.
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Le lecteur d'écran lit les sous-titres des vidéos et des cinématiques à mesure qu'ils apparaissent. Ils sont dans l'historique de toute façon.
@@ -595,20 +588,15 @@ Events	Événements
 Twilight Fragments	Fragments de crépuscule
 Sonar on	Sonar activé
 Sonar off	Sonar désactivé
-Shadow alerts	Alertes des Ombres
 Shadow sight range	Portée de la vision des Ombres
-Keep your heading through passages	Garder votre cap dans les passages
 Strike assist	Frappe assistée
-Always dash	Toujours courir
 Relaxed Reaper rate	Faucheuse moins pressée
-Lower pitch behind you	Plus grave derrière vous
 Points of interest range	Portée des points d'intérêt
 Master	Général
 Shadow sounds	Sons des Ombres
 Wall tone range	Portée des sons des murs
 continuous	en continu
 only while moving	seulement en mouvement
-Menu key hints on entry	Touches des menus à l'ouverture
 Menu animation speed	Vitesse des animations des menus
 4 times	4 fois
 8 times	8 fois

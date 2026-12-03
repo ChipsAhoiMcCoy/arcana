@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Вверх и вниз выбирают, LB и RB меняют категорию, влево и вправо меняют значение, A меняет, читает или проигрывает, B закрывает.
 Exploring	Исследование
 Sonar	Сонар
-Sound	Звук
 Volume	Громкость
 Dialogue	Диалоги
 Audio description	Тифлокомментарий
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	Как далеко может быть предмет, чтобы его ещё было слышно.
 Whether this kind of thing sounds. Changing it plays its sound.	Звучит ли такой вид объектов. При изменении проигрывается его звук.
 How loud the sonar's sounds are. Changing it plays one.	Громкость звуков сонара. При изменении проигрывается один из них.
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	В Тартаре: поле зрения каждой ближней Тени шипит со своего края, ближайшего к вам, тем громче, чем ближе этот край. Шагните в него, и Тень вас заметит. Приглушённый гул означает, что Тень увидела бы вас, если бы ей не мешала стена.
 How far from the edge of a Shadow's sight you start to hear it.	С какого расстояния от края поля зрения Тени вы начинаете его слышать.
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	В Тартаре: ровное рычание ближайшей Тени, приглушённое и дрожащее, когда она стоит к вам спиной, звук, когда Тень теряет вас, звон, когда ваш удар достанет, и смотрит ли на вас ближняя Тень.
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	При исследовании с видом сверху, если игра переносит вас в комнату переходом, который вас разворачивает, например в переулок к Бархатной комнате, север этой комнаты поворачивается так, чтобы путь, которым вы вошли, оставался вверху, а вниз вёл обратно. Если выключено, север везде совпадает с севером карты.
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	В Тартаре: при атаке вы поворачиваетесь к Тени, до которой достаёт ваш удар, с любой стороны, а если ни одной Тени нет в досягаемости, к разрушаемому предмету. Дальность удара не меняется.
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	В Тартаре: на этаже можно оставаться вдвое дольше, прежде чем придёт Жнец. На этаже оставшееся время удваивается, а при выключении сокращается вдвое.
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	Вне Тартара: вы бежите при любом движении, не удерживая Shift или RT. Удержание Shift или RT тогда даёт обычный бег, а Alt по-прежнему переключает на шаг. Путь к точке интереса тоже проходится бегом.
-Sounds whose source is behind you play lower.	Звуки, источник которых позади вас, звучат ниже.
 How far the points of interest list reaches.	Как далеко охватывает список точек интереса.
 Every sound the mod plays. The game's own sounds follow the game's settings.	Все звуки, которые проигрывает мод. Звуки самой игры следуют настройкам игры.
 The Shadow sounds and the controller layer's tick.	Звуки Теней и щелчок слоя управления на контроллере.
 How loud the wall tones are.	Громкость тонов стен.
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	С какого расстояния стена начинает звучать. Меньшее значение оставляет тоны только для близких стен.
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	Меню открываются, закрываются и сменяются быстрее, поэтому раньше принимают ваши нажатия. Звуки меню игры по-прежнему звучат. В бою — только колесо команд и списки, пока они открываются, но не действия. Не действует в сюжетных сценах и разговорах.
-Menus say their keys after their first line. Off, F1 still reads them.	Меню называют свои клавиши после первой строки. Если выключено, F1 всё равно читает их.
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	Что программа экранного доступа делает со строкой, которую озвучивает игра: молчит, называет только говорящего или читает её вслух. Неозвученные строки читаются всегда.
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	Что сообщает, что строка закончилась и ждёт вас: слово «Далее», один из звуков игры или ничего.
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Программа экранного доступа читает субтитры роликов и катсцен по мере их появления. В журнале они есть в любом случае.
@@ -595,20 +588,15 @@ Events	События
 Twilight Fragments	Сумеречный фрагмент|Сумеречных фрагмента|Сумеречных фрагментов
 Sonar on	Сонар включён
 Sonar off	Сонар выключен
-Shadow alerts	Сигналы Теней
 Shadow sight range	Дальность поля зрения Теней
-Keep your heading through passages	Сохранять направление в проходах
 Strike assist	Помощь при ударе
-Always dash	Всегда бегом
 Relaxed Reaper rate	Жнец приходит реже
-Lower pitch behind you	Ниже тон позади вас
 Points of interest range	Дальность точек интереса
 Master	Общая
 Shadow sounds	Звуки Теней
 Wall tone range	Дальность тонов стен
 continuous	постоянно
 only while moving	только в движении
-Menu key hints on entry	Подсказки клавиш при входе в меню
 Menu animation speed	Скорость анимации меню
 4 times	в 4 раза
 8 times	в 8 раз

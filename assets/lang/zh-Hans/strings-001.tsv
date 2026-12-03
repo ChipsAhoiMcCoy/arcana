@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	上下选择，LB 和 RB 切换类别，左右更改，A 更改、阅读或播放，B 关闭。
 Exploring	探索
 Sonar	声呐
-Sound	声音
 Volume	音量
 Dialogue	对话
 Audio description	口述影像
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	物体在多远的距离内仍会发声。
 Whether this kind of thing sounds. Changing it plays its sound.	这类物体是否发声。更改时会播放它的声音。
 How loud the sonar's sounds are. Changing it plays one.	声呐的声音有多大。更改时会播放一次。
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	在塔尔塔罗斯中：附近每个暗影的视野会从离你最近的边缘发出嘶嘶声，边缘越近越响。踏进视野，暗影就会发现你。闷闷的嗡鸣声表示若不是有墙挡着，暗影就会看见你。
 How far from the edge of a Shadow's sight you start to hear it.	离暗影视野边缘多远时开始听到它。
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	在塔尔塔罗斯中：最近的暗影持续发出的低吼，背对你时声音沉闷且颤动；暗影跟丢你时的提示音；你的攻击能打到时的铃声；以及附近的暗影是否面对着你。
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	在俯视探索中，当游戏通过会让你转向的跳转把你移进某个房间时，例如通往天鹅绒房间的后巷，该房间的北方会被转动，让你走进来的方向保持朝上，按下则走回去。关闭时，所有地方的北方都是地图的北方。
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	在塔尔塔罗斯中：攻击时，你会转身面向攻击能打到的暗影，任何方向都可以；附近没有暗影时，则面向可破坏的物体。你的攻击距离不变。
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	在塔尔塔罗斯中：你能在一层停留的时间延长一倍，猎杀者才会出现。在楼层中开启时剩余时间加倍，关闭时减半。
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	塔尔塔罗斯以外：只要移动就会冲刺，不必按住 Shift 或 RT。此时按住 Shift 或 RT 则为跑步，Alt 仍是步行。走向兴趣点时也会冲刺。
-Sounds whose source is behind you play lower.	声源在你身后的声音音调更低。
 How far the points of interest list reaches.	兴趣点列表的范围。
 Every sound the mod plays. The game's own sounds follow the game's settings.	模组播放的所有声音。游戏自身的声音跟随游戏设置。
 The Shadow sounds and the controller layer's tick.	暗影的声音和手柄层的提示音。
 How loud the wall tones are.	墙壁音调的音量。
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	墙壁在多远时开始发声。越短，只有近处的墙才有音调。
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	菜单打开、关闭和切换更快，能更早接受你的按键。游戏的菜单音效仍会播放。战斗中只在指令轮盘和列表打开时加速，行动不会加速。剧情场景和对话中无效。
-Menus say their keys after their first line. Off, F1 still reads them.	菜单在第一行之后说出它的按键。关闭时，F1 仍可读出按键。
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	读屏软件如何处理游戏配音的台词：保持安静、只说出说话的人，或朗读出来。无配音的台词总会朗读。
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	用什么提示一句台词已结束并在等你：说出“下一句”、游戏的某个音效，或不提示。
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	读屏软件在动画和过场的字幕出现时朗读它们。无论如何，字幕都会留在记录中。
@@ -595,20 +588,15 @@ Events	事件
 Twilight Fragments	黄昏的碎片
 Sonar on	声呐开启
 Sonar off	声呐关闭
-Shadow alerts	暗影警报
 Shadow sight range	暗影视野范围
-Keep your heading through passages	穿过通道时保持方向
 Strike assist	攻击辅助
-Always dash	始终冲刺
 Relaxed Reaper rate	放缓猎杀者出现
-Lower pitch behind you	身后音调更低
 Points of interest range	兴趣点范围
 Master	总音量
 Shadow sounds	暗影声音
 Wall tone range	墙壁音调范围
 continuous	持续
 only while moving	只在移动时
-Menu key hints on entry	进入菜单时提示按键
 Menu animation speed	菜单动画速度
 4 times	4 倍
 8 times	8 倍

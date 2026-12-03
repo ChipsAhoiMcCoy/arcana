@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	上下で選択、LBとRBでカテゴリ変更、左右で値を変更、Aで変更・読み上げ・再生、Bで閉じます。
 Exploring	探索
 Sonar	ソナー
-Sound	サウンド
 Volume	音量
 Dialogue	会話
 Audio description	音声解説
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	どこまで離れたものが鳴るか。
 Whether this kind of thing sounds. Changing it plays its sound.	この種類のものを鳴らすかどうか。変更するとその音が鳴ります。
 How loud the sonar's sounds are. Changing it plays one.	ソナーの音の大きさ。変更すると一度鳴ります。
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	タルタロスで、近くのシャドウの視界が、あなたに一番近い縁からジジッと鳴ります。縁が近づくほど大きくなります。視界に踏み込むとシャドウに気づかれます。こもったうなりは、壁がなければシャドウに見られている場所であることを示します。
 How far from the edge of a Shadow's sight you start to hear it.	シャドウの視界の縁からどれだけ離れた所で聞こえ始めるか。
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	タルタロスで、一番近いシャドウの低いうなり声。背中を向けているときはこもって揺れます。見失われたときの音、攻撃が届くときの響き、近くのシャドウがこちらを向いているかどうかも伝えます。
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	見下ろし探索で、ゲームが向きの変わる移動で部屋に入れる場所（ベルベットルームへの路地裏など）では、入ってきた方向が上になるよう部屋の北を回します。下で外へ戻れます。オフにすると、どこでも北はマップの北です。
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	タルタロスで、攻撃すると、どの方向でも攻撃が届くシャドウの方を向きます。届くシャドウがいなければ、壊せるオブジェクトの方を向きます。攻撃の届く範囲は変わりません。
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	タルタロスで、刈り取るものが現れるまで同じフロアに2倍長くいられます。フロアにいる間にオンにすると残り時間が2倍に、オフにすると半分になります。
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	タルタロスの外で、移動すると常にダッシュします。ShiftやRTを押し続ける必要はありません。そのときShiftやRTを押し続けると走り、Altではこれまで通り歩きます。注目地点への自動歩行もダッシュになります。
-Sounds whose source is behind you play lower.	後ろから聞こえる音を低い音で鳴らします。
 How far the points of interest list reaches.	注目地点リストに含める範囲。
 Every sound the mod plays. The game's own sounds follow the game's settings.	MODが鳴らすすべての音。ゲーム自体の音はゲームの設定に従います。
 The Shadow sounds and the controller layer's tick.	シャドウの音と、コントローラーレイヤーのカチッという音。
 How loud the wall tones are.	壁の音の大きさ。
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	壁の音が鳴り始める距離。短くすると、近くの壁だけが鳴ります。
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	メニューの開閉や切り替えが速くなり、早く操作を受け付けます。ゲームのメニュー音はそのまま鳴ります。バトルではコマンドとリストが開く間だけで、行動は速くなりません。ストーリーシーンと会話では無効です。
-Menus say their keys after their first line. Off, F1 still reads them.	メニューを開いたとき、最初の一行の後にキーを伝えます。オフでもF1で読み上げられます。
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	ボイス付きのセリフをスクリーンリーダーでどうするか：読まない、話し手の名前だけ読む、読み上げる。ボイスのないセリフは常に読み上げます。
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	セリフが終わって入力待ちになったことを知らせる方法：「次へ」と言う、ゲームの効果音を鳴らす、何もしない。
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	ムービーやカットシーンの字幕を、表示されたときにスクリーンリーダーで読み上げます。どちらの設定でもログには残ります。
@@ -595,20 +588,15 @@ Events	イベント
 Twilight Fragments	薄明の欠片
 Sonar on	ソナーオン
 Sonar off	ソナーオフ
-Shadow alerts	シャドウの警告音
 Shadow sight range	シャドウの視界の範囲
-Keep your heading through passages	通路で向きを保つ
 Strike assist	攻撃アシスト
-Always dash	常にダッシュ
 Relaxed Reaper rate	刈り取るものの出現を遅く
-Lower pitch behind you	後ろの音を低くする
 Points of interest range	注目地点の範囲
 Master	全体
 Shadow sounds	シャドウの音
 Wall tone range	壁の音の範囲
 continuous	常に
 only while moving	移動中のみ
-Menu key hints on entry	メニューを開いたときのキー案内
 Menu animation speed	メニューのアニメーション速度
 4 times	4倍
 8 times	8倍

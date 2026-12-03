@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Hoch und runter wählen, LB und RB wechseln die Kategorie, links und rechts ändern, A ändert, liest oder spielt ab, B schließt.
 Exploring	Erkunden
 Sonar	Sonar
-Sound	Klang
 Volume	Lautstärke
 Dialogue	Dialog
 Audio description	Audiodeskription
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	Wie weit etwas entfernt sein kann und trotzdem klingt.
 Whether this kind of thing sounds. Changing it plays its sound.	Ob diese Art von Ding klingt. Ändern spielt ihren Klang.
 How loud the sonar's sounds are. Changing it plays one.	Wie laut die Klänge des Sonars sind. Ändern spielt einen ab.
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	Im Tartarus: Das Sichtfeld jedes nahen Schattens zischt von seinem Rand, der dir am nächsten ist, lauter, je näher dieser Rand kommt. Trittst du hinein, bemerkt dich der Schatten. Ein gedämpftes Summen heißt, ein Schatten würde dich sehen, wenn keine Wand im Weg wäre.
 How far from the edge of a Shadow's sight you start to hear it.	Wie weit vom Rand des Sichtfelds eines Schattens entfernt du es zu hören beginnst.
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	Im Tartarus: das stetige Knurren des nächsten Schattens, gedämpft und wabernd, wenn er dir den Rücken zukehrt, der Ton, wenn einer dich verliert, das Klingen, wenn dein Schlag reicht, und ob ein naher Schatten dich ansieht.
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	Wo dich das Spiel in der Draufsicht mit einem Sprung, der dich dreht, in einen Raum bringt, etwa von der Gasse in den Velvet Room, wird der Norden dieses Raums so gedreht, dass der Weg, auf dem du hereinkamst, oben bleibt und runter wieder hinausführt. Aus: Norden ist überall der Norden der Karte.
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	Im Tartarus: Wenn du angreifst, drehst du dich zu dem Schatten, den dein Schlag erreichen kann, auf jeder Seite, oder, wenn kein Schatten in Reichweite ist, zu einem zerbrechlichen Objekt. Deine Reichweite bleibt gleich.
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	Im Tartarus: Du kannst doppelt so lange auf einer Ebene bleiben, bevor der Reaper kommt. Auf einer Ebene verdoppelt sich die verbleibende Zeit, oder halbiert sich, wenn du es ausschaltest.
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	Außerhalb des Tartarus: Du sprintest, sobald du dich bewegst, ohne Shift oder RT zu halten. Shift oder RT halten lässt dich dann laufen, und Alt geht weiterhin. Auch der Weg zu einem Ort von Interesse wird gesprintet.
-Sounds whose source is behind you play lower.	Klänge, deren Quelle hinter dir ist, spielen tiefer.
 How far the points of interest list reaches.	Wie weit die Liste der Orte von Interesse reicht.
 Every sound the mod plays. The game's own sounds follow the game's settings.	Jeder Klang, den die Mod spielt. Die eigenen Klänge des Spiels folgen den Einstellungen des Spiels.
 The Shadow sounds and the controller layer's tick.	Die Schattenklänge und das Ticken der Controller-Ebene.
 How loud the wall tones are.	Wie laut die Wandtöne sind.
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	Ab welcher Entfernung eine Wand zu klingen beginnt. Kürzer behält die Töne für nahe Wände.
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	Menüs öffnen, schließen und wechseln schneller, sodass sie deine Tasten früher annehmen. Die Menüklänge des Spiels spielen weiterhin. Im Kampf nur das Befehlsrad und die Listen, während sie sich öffnen, nie eine Aktion. Nicht in Story-Szenen oder Gesprächen.
-Menus say their keys after their first line. Off, F1 still reads them.	Menüs nennen ihre Tasten nach ihrer ersten Zeile. Aus: F1 liest sie weiterhin.
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	Was der Screenreader mit einer vom Spiel vertonten Zeile macht: still bleiben, nur sagen, wer spricht, oder sie vorlesen. Unvertonte Zeilen werden immer gelesen.
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	Was dir sagt, dass eine Zeile zu Ende ist und auf dich wartet: das Wort Weiter, einer der Klänge des Spiels, oder nichts.
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Der Screenreader liest die Untertitel von Filmen und Zwischensequenzen, sobald sie erscheinen. Im Verlauf stehen sie so oder so.
@@ -595,20 +588,15 @@ Events	Ereignisse
 Twilight Fragments	Zwielichtfragmente
 Sonar on	Sonar an
 Sonar off	Sonar aus
-Shadow alerts	Schattenwarnungen
 Shadow sight range	Reichweite der Schattensicht
-Keep your heading through passages	Richtung in Durchgängen beibehalten
 Strike assist	Schlaghilfe
-Always dash	Immer sprinten
 Relaxed Reaper rate	Gemächlicherer Reaper
-Lower pitch behind you	Tiefer hinter dir
 Points of interest range	Reichweite der Orte von Interesse
 Master	Gesamt
 Shadow sounds	Schattenklänge
 Wall tone range	Reichweite der Wandtöne
 continuous	ständig
 only while moving	nur in Bewegung
-Menu key hints on entry	Tastenhinweise beim Öffnen von Menüs
 Menu animation speed	Tempo der Menüanimationen
 4 times	4-fach
 8 times	8-fach

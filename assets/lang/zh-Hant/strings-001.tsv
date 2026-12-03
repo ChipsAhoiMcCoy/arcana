@@ -481,7 +481,6 @@ Up and down arrows choose, Tab and Shift+Tab change category, left and right arr
 Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	上下選擇，LB 和 RB 切換類別，左右變更，A 變更、朗讀或播放，B 關閉。
 Exploring	探索
 Sonar	聲納
-Sound	音效
 Volume	音量
 Dialogue	對話
 Audio description	口述影像
@@ -497,21 +496,15 @@ Which points the sonar plays: everything nearby, only the category the points of
 How far away a thing can be and still sound.	物體在多遠以內仍會發出聲音。
 Whether this kind of thing sounds. Changing it plays its sound.	這類物體是否發出聲音。變更時會播放它的聲音。
 How loud the sonar's sounds are. Changing it plays one.	聲納的聲音有多大聲。變更時會播放一次。
-In Tartarus: each nearby Shadow's sight sizzles from its edge nearest you, louder as that edge comes closer. Step into it and the Shadow notices you. A muffled hum means a Shadow would see you if a wall were not in its way.	在塔耳塔羅斯：附近每個陰影的視野，會從離你最近的邊緣發出嘶嘶聲，邊緣越近越大聲。踏進視野，陰影就會發現你。悶悶的嗡嗡聲表示：要不是有牆擋住，陰影就會看見你。
 How far from the edge of a Shadow's sight you start to hear it.	距離陰影視野邊緣多遠時開始聽到聲音。
-In Tartarus: the nearest Shadow's steady snarl, muffled and wobbling when its back is to you, the note when one loses you, the ring when your strike will reach, and whether a close Shadow faces you.	在塔耳塔羅斯：最近的陰影持續低吼，背對你時聲音悶悶且搖晃；陰影跟丟你時的提示音；攻擊打得到時的鈴聲；以及附近的陰影是否面向你。
-In top-down exploration, where the game moves you into a room by a jump that turns you, such as the back alley to the Velvet Room, that room's north is turned so the way you walked in stays up, and down leads back out. Off, north is the map's north everywhere.	在俯視探索中，當遊戲用會讓你轉向的跳轉把你送進某個房間時，例如通往天鵝絨房間的後巷，該房間的北方會跟著旋轉，讓你走進來的方向保持朝上，往下就能走回去。關閉時，任何地方的北方都是地圖的北方。
 In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same.	在塔耳塔羅斯：攻擊時，你會轉身面向攻擊打得到的陰影，不論在哪個方向；附近沒有陰影時，則面向可破壞的物件。攻擊距離不變。
 In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off.	在塔耳塔羅斯：你可以在同一樓層停留兩倍的時間，死神才會出現。在樓層中開啟時，剩餘時間加倍；關閉時減半。
-Outside Tartarus: you dash whenever you move, without holding Shift or RT. Holding Shift or RT then runs, and Alt still walks. The walk to a point of interest dashes too.	在塔耳塔羅斯以外：只要移動就會衝刺，不必按住 Shift 或 RT。此時按住 Shift 或 RT 改為跑步，Alt 仍然是步行。走向興趣點時也會衝刺。
-Sounds whose source is behind you play lower.	聲源在你後方的聲音，音調會較低。
 How far the points of interest list reaches.	興趣點列表涵蓋的範圍。
 Every sound the mod plays. The game's own sounds follow the game's settings.	模組播放的所有聲音。遊戲本身的聲音依照遊戲設定。
 The Shadow sounds and the controller layer's tick.	陰影的聲音，以及控制器層的滴答聲。
 How loud the wall tones are.	牆壁音調有多大聲。
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	牆壁在多遠時開始發出聲音。越短，就只有近處的牆會發出音調。
 Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	選單的開啟、關閉與切換變快，能更快接受你的按鍵。遊戲的選單音效仍會播放。戰鬥中只在指令輪盤和列表開啟時加速，行動不會加速。劇情場景和對話中不適用。
-Menus say their keys after their first line. Off, F1 still reads them.	選單在第一行之後說出它的按鍵。關閉時，F1 仍可讀出。
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	遊戲有配音的台詞，螢幕閱讀器要怎麼處理：保持安靜、只說出說話者，或朗讀出來。沒有配音的台詞一定會朗讀。
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	用什麼告訴你一句台詞已結束並在等你：說出「下一句」、遊戲的某個音效，或什麼都沒有。
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	螢幕閱讀器會在影片與過場動畫的字幕出現時朗讀。無論如何，字幕都會記錄在紀錄中。
@@ -595,20 +588,15 @@ Events	事件
 Twilight Fragments	黃昏碎片
 Sonar on	聲納開啟
 Sonar off	聲納關閉
-Shadow alerts	陰影警示
 Shadow sight range	陰影視野範圍
-Keep your heading through passages	穿過通道時保持方向
 Strike assist	攻擊輔助
-Always dash	總是衝刺
 Relaxed Reaper rate	放寬死神出現時間
-Lower pitch behind you	後方音調較低
 Points of interest range	興趣點範圍
 Master	主音量
 Shadow sounds	陰影音效
 Wall tone range	牆壁音調範圍
 continuous	持續
 only while moving	只在移動時
-Menu key hints on entry	進入選單時提示按鍵
 Menu animation speed	選單動畫速度
 4 times	4 倍
 8 times	8 倍
