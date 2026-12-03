@@ -1230,7 +1230,8 @@ const Model kModels[] = {
         "green and bronze streaked like feathers or marbled silk, split down one side by a stepped zigzag seam. "
         "Long ribbons and torn sheets of jet-black matter spread from it like a burst flower or a ruined web, and "
         "from their ends reach some twenty thin, bony black arms ending in skeletal clawed hands, grasping in every "
-        "direction. There is no face and no mask, only the cracked, shimmering core and its many withered hands."},
+        "direction. There is no face and no mask, only the cracked core and its many thin hands. In battle the "
+        "shell glows gold and the sheets show as translucent white."},
   {"Em0601_000",  // ?
         "A gaunt, two-headed beast with a skull at each end of its body and no front or back. Each head is a long "
         "tan bone skull with a grin of jagged teeth and two bright red bead eyes, crowned with long horns that "
@@ -1238,28 +1239,29 @@ const Model kModels[] = {
         "flesh, hung with dripping, shredded strands like wet rags, held up on four long, thin limbs that end in "
         "spindly clawed hands. It wears no mask."},
   {"Human_Chidori",  // Chidori
-        "A pale young woman. Very long red hair with blunt bangs falls to her waist, laced with white ribbons and "
-        "crowned by a frilly white headdress pierced with a silver dagger-shaped pin. Her long white gothic-lolita "
-        "dress is all tiers of ruffles and lace, with long white sleeves and a high frilled collar, down to chunky "
-        "white platform boots with dark soles and silver ankle bands. From one hand trails a long, heavy chain "
-        "ending in a small red-handled hatchet."},
+        "A pale young woman. Very long red hair with blunt bangs falls to her waist, the locks at each side laced "
+        "with criss-crossed white ribbons, under a frilly white headdress pierced by a long silver dagger-shaped "
+        "pin. A frilled white choker circles her neck above a square neckline. Her long white dress has a "
+        "diamond-quilted bodice edged in jagged lace, long bell sleeves of the same quilting with ragged lace hems, "
+        "and a two-tiered skirt with ruffled hems to her calves. White stockings lead down to chunky white platform "
+        "shoes with dark soles and studded dark ankle cuffs. A long dark chain hangs from one hand to the floor."},
   {"Human_Elizabeth",  // Elizabeth
         "A slender young woman with pale skin. Her short silver bob with straight blunt bangs frames bright yellow "
-        "eyes under a small blue cap. She wears a sleeveless, high-collared dark blue dress, a stripe of lighter "
-        "blue down its front set with large round brass-centred buttons like ringed targets, matching fingerless "
-        "blue gauntlets on her forearms and tall, glossy blue boots over dark stockings. A thick leather-bound tome "
-        "sits at her feet."},
+        "eyes under a small blue cap. She wears a sleeveless, high-collared dress, bright blue down its front and "
+        "dark navy at the sides, set with large round buttons ringed in blue around dark centres like targets. Her "
+        "arms are bare from the shoulders to long blue gloves that reach past her elbows, and tall, glossy blue "
+        "boots rise over dark stockings. In one gloved hand she holds a thick book bound in gold and brown."},
   {"Human_Jin",  // Jin
-        "A lean young man. His jaw-length dark blue hair falls over one eye behind narrow glasses with "
-        "orange-tinted lenses. He's zipped into a bright green jacket with a tall collar hiding his chin, crossed "
-        "by black buckled harness straps and bands, over baggy dark navy cargo trousers with thigh pockets. At his "
-        "feet sits a chunky green and navy attache case."},
+        "A lean young man. His jaw-length dark blue hair is cut in a bob, its fringe swept across one side of his "
+        "face, behind narrow glasses with orange-tinted lenses. He's zipped into a bright green jacket with a tall "
+        "collar hiding his chin, crossed by black harness straps at the chest and black bands round the upper arms, "
+        "over baggy dark navy trousers and dark trainers. He carries a chunky attache case of ribbed silver metal."},
   {"Human_Takaya",  // Takaya
         "A gaunt, bare-chested man. Long, wavy silver-grey hair falls past his shoulders, held off his face by a "
         "thin dark circlet, over sunken cheeks, stubble and yellow eyes. Purple and red tattoos of serpents and "
         "suns wind down both arms from shoulder to wrist. Below his pale, ribby torso he wears faded light-blue "
-        "flared jeans on a white studded belt with a gold buckle, a ragged scrap of blood-red cloth hanging from "
-        "his hip, and worn sandals, with a revolver kept close."},
+        "flared jeans, torn across the thighs, on a white studded belt, a revolver tucked into the front of it and "
+        "a ragged scrap of blood-red cloth hanging behind one hip, with worn dark sandals."},
   {"Ps0001_000",  // Archangel
         "A dark-skinned man in the full kit of a medieval knight, a great pair of crimson feathered wings sweeping "
         "up around him. His round silver helmet has a perforated faceguard, gold trim and a tall spike flying a "
@@ -2304,7 +2306,7 @@ const Model kModels[] = {
         "silver buckle. White gloves, bare legs and feet, a dark tattoo on one thigh. Plum-red bat wings spread "
         "from her back, and a thin tail ends in an arrowhead."},
   {"Ps0083_000",  // Lucifer
-        "A towering winged figure hanging in the air, legs together and feet pointed down, clawed hands splayed "
+        "A towering fallen angel hanging in the air, legs together and feet pointed down, clawed hands splayed "
         "inside a great spread of six bat wings. His body is dark blue-green and ribbed with sinew, and long, "
         "ridged ivory horns curl up from his brow like a ram's. Wild golden hair falls about a scowling face with "
         "red eyes. The wings fan out in three pairs, dark teal outside and blood red within, veined like flesh, "
