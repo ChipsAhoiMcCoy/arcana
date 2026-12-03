@@ -208,8 +208,8 @@ const Outfit kOutfits[] = {
   {5, 154, "A tall teenage girl with her crimson hair pinned up high at the back of her head, falling from there in "
            "big loose curls, the long fringe still sweeping over her left eye and a few strands loose at her cheeks "
            "and nape. Her visible eye is red and half-lidded, her coral lips slightly parted. She is wrapped in a "
-           "dusty pink bath towel, its fluffy top edge running straight across her chest just above her breasts; "
-           "her neck, collarbones, shoulders and arms are bare above it."},
+           "dusty pink bath towel, its fluffy top edge running straight across her chest just above her breasts, "
+           "a short line of cleavage showing above it; her neck, collarbones, shoulders and arms are bare above it."},
   {5, 155, "A tall teenage girl with her crimson hair pinned up high at the back of her head and falling in big "
            "loose curls, the long fringe still over her left eye and a few strands loose at her cheeks. Her visible "
            "eye is red and half-lidded, her coral lips slightly parted. She wears an inn's white cotton yukata "
