@@ -3,52 +3,56 @@
  "title": "Tartarus rises",
  "cues": [
   {
-   "at": 0.0,
-   "text": "Night. A phone clock: 23:59."
+   "at": 0.05,
+   "text": "Night. A red flip phone reads 23:59."
   },
   {
-   "at": 2.75,
-   "text": "At the school gate: Akihiko, Yukari, Junpei."
+   "at": 2.7,
+   "text": "At the school gate stand Akihiko, Yukari and Junpei, red armbands on their sleeves."
   },
   {
-   "at": 5.95,
-   "text": "Through the bars, the dark school."
+   "at": 7.0,
+   "text": "Beyond the gate's bars, the school lies dark."
   },
   {
-   "at": 7.85,
-   "text": "You stand beside them, and Mitsuru, arms folded, a pistol at her hip."
+   "at": 9.0,
+   "text": "You stand with them, beside Mitsuru, arms folded."
   },
   {
-   "at": 12.2,
-   "text": "Everything turns green. The school's windows warp and multiply across the walls."
+   "at": 11.7,
+   "text": "The lamps go dark; everything turns green."
   },
   {
-   "at": 17.9,
-   "text": "The building stretches into a green sky: arches, columns, balconies."
+   "at": 14.0,
+   "text": "On the school's wall, the arched windows warp, split and multiply into rows."
+  },
+  {
+   "at": 18.0,
+   "text": "The building stretches up into the green sky, arches, balconies and columns piling ever higher."
   },
   {
    "at": 25.4,
-   "text": "Giant blocks fold outward. A glowing clock face splits in two."
+   "text": "Giant stepped blocks fold outward around a glowing light, and a clock face splits in two."
   },
   {
    "at": 29.8,
-   "text": "Stone ribs overhead."
+   "text": "Curved ribs arch overhead."
   },
   {
-   "at": 31.2,
+   "at": 32.5,
    "text": "Mitsuru glances back over her shoulder."
   },
   {
-   "at": 33.9,
-   "text": "The tower climbs; glowing clock faces stud its walls."
+   "at": 34.3,
+   "text": "The tower climbs."
   },
   {
    "at": 39.6,
-   "text": "Tier on tier, it rises past the clouds."
+   "text": "Tier on tier, studded with glowing clock faces, it rises past the clouds to a crescent moon."
   },
   {
-   "at": 42.2,
-   "text": "A crescent moon over its peak. Mitsuru looks up."
+   "at": 45.05,
+   "text": "Mitsuru looks up."
   }
  ]
 }

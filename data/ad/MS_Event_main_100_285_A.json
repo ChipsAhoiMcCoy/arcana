@@ -4,215 +4,195 @@
  "cues": [
   {
    "at": 0.2,
-   "text": "Night, under a huge green moon. On the school rooftop, Yukari glances back."
+   "text": "Night, under a huge green moon. On the school rooftop, Yukari looks back; you stand behind her."
   },
   {
-   "at": 5.2,
-   "text": "The moon shines in her eye."
+   "at": 5.6,
+   "text": "The moon shines in her wide eye."
   },
   {
-   "at": 7.2,
-   "text": "At the roof's edge, a black hand rises and grips the rail."
+   "at": 7.6,
+   "text": "At the roof's edge, a black hand, edged in red, rises and grips the rail."
   },
   {
    "at": 13.6,
-   "text": "Dozens of black hands rise along the edge."
+   "text": "Dozens of black hands rise all along the edge."
   },
   {
-   "at": 16.3,
-   "text": "One lifts a blue mask with a sorrowful face."
+   "at": 16.2,
+   "text": "One grips the rail while another lifts a blue mask with a sorrowful face."
   },
   {
-   "at": 19.3,
+   "at": 20.6,
    "text": "Against the moon, a mass of long black arms holds the mask high, a numeral one on its brow."
   },
   {
-   "at": 24.9,
-   "text": "Its hands raise swords."
-  },
-  {
-   "at": 26.4,
-   "text": "The arms scuttle across the roof."
+   "at": 25.0,
+   "text": "Its hands raise swords, and the arms scuttle across the roof toward you."
   },
   {
    "at": 33.8,
    "text": "Yukari draws a silver pistol from a holster on her thigh."
   },
   {
-   "at": 37.3,
-   "text": "Engraved on the barrel: S.E.E.S. Her teeth clench."
+   "at": 37.1,
+   "text": "S.E.E.S. is engraved on the barrel. Her teeth clench, she shuts her eyes and raises the gun toward her head."
   },
   {
-   "at": 40.6,
-   "text": "She raises it toward her head. A black hand slams into her."
+   "at": 43.3,
+   "text": "A black arm sweeps into her; she hits the tiles, and the gun skids across them to your feet."
   },
   {
-   "at": 44.5,
-   "text": "She hits the ground; the gun skids across the tiles to your feet."
+   "at": 48.6,
+   "text": "The masked Shadow towers over you, its many hands raising swords around you."
   },
   {
-   "at": 48.9,
-   "text": "The masked Shadow towers over you, swords raised around you."
+   "at": 52.9,
+   "text": "A huge black hand slams down on the tiles, Yukari lying still beyond it."
   },
   {
-   "at": 53.0,
-   "text": "A huge black hand lands near Yukari, lying on the ground."
-  },
-  {
-   "at": 56.5,
+   "at": 56.4,
    "text": "Your face stays calm."
   },
   {
-   "at": 58.2,
-   "text": "A control room of monitors."
+   "at": 57.9,
+   "text": "A control room full of screens."
   },
   {
    "at": 64.25,
-   "text": "Mitsuru and Akihiko watch, Ikutsuki behind them."
+   "text": "Mitsuru and Akihiko rise and turn to go, past Ikutsuki, his arms crossed."
   },
   {
-   "at": 68.0,
-   "text": "On a screen, you stand by a brick wall."
+   "at": 68.3,
+   "text": "On a screen, through static, you stand by a brick wall, head lowered."
   },
   {
-   "at": 70.9,
-   "text": "The gun lies on the tiles."
+   "at": 72.0,
+   "text": "The gun lies by your shoes. A flash: a small boy in a striped shirt, on white."
   },
   {
-   "at": 72.8,
-   "text": "A flash: a small boy in a striped shirt, on white."
+   "at": 76.5,
+   "text": "Your hand picks up the gun."
   },
   {
-   "at": 76.0,
-   "text": "A hand picks up the gun."
+   "at": 78.2,
+   "text": "Blue streaks of light rush into your eye."
   },
   {
-   "at": 77.9,
-   "text": "Your eye. Blue streaks of light rush into it."
-  },
-  {
-   "at": 81.1,
-   "text": "White. The striped boy fades in."
+   "at": 80.6,
+   "text": "White. The striped boy fades in, his eyes blue."
   },
   {
    "at": 85.8,
-   "text": "You lift the gun to your temple."
+   "text": "By a door, you lift the gun to your temple."
   },
   {
-   "at": 88.4,
-   "text": "You close your eye. The corner of your mouth lifts."
+   "at": 88.6,
+   "text": "You close your eye; the corner of your mouth lifts."
   },
   {
    "at": 96.0,
-   "text": "Your eyes blaze blue. Shards of light burst out the other side of your head."
+   "text": "Your eyes blaze blue, and shards of light burst out the other side of your head."
   },
   {
-   "at": 100.6,
-   "text": "A pillar of light shoots up."
+   "at": 100.0,
+   "text": "Gun raised, you smile as light swirls up around you in a pillar."
   },
   {
    "at": 120.3,
-   "text": "Orpheus hovers above you: a pale, jointed figure with a lyre."
+   "text": "Orpheus hovers above you against the moon: a pale, jointed figure with a lyre at its back."
   },
   {
    "at": 125.0,
-   "text": "White hair, one glowing red eye, a red scarf."
+   "text": "White hair over one glowing red eye, a red scarf over its mouth."
   },
   {
-   "at": 127.9,
+   "at": 128.2,
    "text": "Yukari pushes herself up off the ground."
   },
   {
    "at": 132.5,
-   "text": "You stand with the gun raised, Orpheus behind you."
+   "text": "Eyes glowing, you stand with the gun raised, Orpheus behind you."
   },
   {
-   "at": 136.2,
-   "text": "You double over, gripping your head with both hands."
+   "at": 135.8,
+   "text": "You double over, clutching your head, the gun still in hand; the striped boy flashes past."
   },
   {
-   "at": 139.1,
-   "text": "You stagger, fingers clawing at your hair."
+   "at": 140.6,
+   "text": "Mitsuru, Ikutsuki and Akihiko stare."
   },
   {
-   "at": 141.3,
-   "text": "The three watchers stare."
-  },
-  {
-   "at": 143.3,
+   "at": 142.7,
    "text": "Orpheus clutches its head and arches back."
   },
   {
    "at": 150.7,
-   "text": "Red light beams out of Orpheus's head. A pale hand tears up through its scarf."
+   "text": "Red light beams out of Orpheus's head, and a pale hand tears up through its scarf."
   },
   {
-   "at": 155.3,
-   "text": "Orpheus bursts apart. A tall figure in a black coat spreads its arms, its white mask full of fangs."
+   "at": 154.9,
+   "text": "Orpheus bursts apart. In its place, a tall figure in a long black coat spreads its arms, its white mask full of fangs."
   },
   {
-   "at": 161.4,
-   "text": "Behind it, carved coffins hang on chains like wings."
+   "at": 160.7,
+   "text": "Coffins carved with robed figures hang behind it on chains, like wings."
   },
   {
-   "at": 165.6,
-   "text": "Yukari stares up. Ikutsuki's mouth hangs open."
+   "at": 164.3,
+   "text": "Yukari stares up; Mitsuru and Akihiko watch, and Ikutsuki's lips part."
   },
   {
-   "at": 169.1,
-   "text": "The masked figure tilts its head."
+   "at": 168.1,
+   "text": "The masked figure tilts its head, whips a chain and lunges, coffins fanning out around it."
   },
   {
-   "at": 171.1,
-   "text": "It whips a chain and lunges."
+   "at": 172.7,
+   "text": "It dives at the Shadow, and a blade of light shears through its arms."
   },
   {
-   "at": 173.1,
-   "text": "Coffins swing out around it as it dives at the Shadow."
+   "at": 176.4,
+   "text": "Tangled among the black arms, the figure seizes one and wrenches it."
   },
   {
-   "at": 176.5,
-   "text": "A blade of light shears through the Shadow's arms."
+   "at": 179.9,
+   "text": "It swings a long thin blade, and a slash of red light splits the blue mask."
   },
   {
-   "at": 179.4,
-   "text": "The figure seizes a black arm and wrenches it."
+   "at": 183.4,
+   "text": "A severed black arm writhes on the tiles; beyond it, Yukari sits up, watching."
   },
   {
-   "at": 182.3,
-   "text": "A slash of red light splits the blue mask."
+   "at": 187.3,
+   "text": "The cracked mask melts into a black puddle, its red glow dying."
   },
   {
-   "at": 184.9,
-   "text": "A severed black arm writhes on the tiles; Yukari watches beyond it."
+   "at": 190.4,
+   "text": "Against the moon, the masked figure grips a torn black arm in both hands, chains looped around it."
   },
   {
-   "at": 189.0,
-   "text": "The cracked mask melts into a black puddle."
+   "at": 195.3,
+   "text": "It squeezes, and dark blood sprays over its white gloves."
   },
   {
-   "at": 191.6,
-   "text": "Against the moon, the masked figure grips a torn black arm in both hands."
+   "at": 198.2,
+   "text": "Yukari stares, tears in her eyes."
   },
   {
-   "at": 196.0,
-   "text": "It squeezes. Dark blood sprays over its white gloves."
+   "at": 200.0,
+   "text": "The glow fades from your eyes, and you smile."
   },
   {
-   "at": 199.5,
-   "text": "Yukari stares, eyes wet."
+   "at": 202.4,
+   "text": "The coffin-winged shape fades in over you, then rises against the moon."
   },
   {
-   "at": 201.4,
-   "text": "The glow fades from your eyes. You smile."
-  },
-  {
-   "at": 204.6,
-   "text": "The coffin-winged shape looms over you, then rises against the moon."
-  },
-  {
-   "at": 208.4,
+   "at": 206.7,
    "text": "It shrinks back into Orpheus, floating before the giant moon."
+  },
+  {
+   "at": 210.2,
+   "text": "A lyre frames its head, its long black legs hanging below."
   }
  ]
 }

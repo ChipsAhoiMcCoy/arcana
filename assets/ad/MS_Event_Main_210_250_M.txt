@@ -1,21 +1,17 @@
 #file Movie_VP9/Anim/MS_Event_Main_210_250_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_210_250_M_Movi_VP9.MS_Event_Main_210_250_M_Movi_VP9
 #id 15
-0.600	2.740	00.mp3	A beam joins Tartarus's peak to a vast disc above.
-3.600	1.771	01.mp3	A ring of green light bursts outward.
-5.600	1.843	02.mp3	The team lies scattered on the summit.
-8.000	1.737	03.mp3	Yukari strains on all fours.
-26.250	2.103	04.mp3	You walk off, then rise toward the eye.
-52.300	1.487	05.mp3	You float up into darkness.
-54.400	2.653	06.mp3	The eye's red rim and silver plates fill the sky.
-57.400	2.519	07.mp3	In darkness, you stand, light on your face.
-60.800	3.655	08.mp3	You hurtle through a swirling tunnel of color toward a blinding light.
-66.300	2.614	09.mp3	You fly on, stretched out, through rushing streaks.
-72.800	1.225	10.mp3	Everything turns white.
-74.300	2.788	11.mp3	Below you, a glowing egg of light rests on stone.
-77.300	1.848	12.mp3	You fly toward it, arms raised.
-79.400	1.990	13.mp3	Your shoes step across glowing ground.
-82.900	1.625	14.mp3	You stand before a huge light.
-84.800	2.020	15.mp3	Crackling wings of light spread around you.
-87.300	2.527	16.mp3	Your face, lit gold. Wind lifts your hair.
-91.000	0.584	17.mp3	White.
+0.500	3.679	00.mp3	A beam joins Tartarus's peak to a vast disc above, and a ring of green light bursts outward.
+4.800	2.493	01.mp3	The team lies scattered on the round summit, ringed by winged pillars.
+8.000	1.775	02.mp3	Yukari strains on all fours beside you.
+26.250	2.497	03.mp3	Your shoes cross the glowing floor, then you float up toward the red eye.
+52.300	3.317	04.mp3	You float up through darkness, past the eye's red rim and silver plates.
+56.600	3.926	05.mp3	In the dark, you stand with light rising on your face, and blue streaks rush past as you look up.
+61.000	4.434	06.mp3	You hurtle through a swirling tunnel of white, red and pink light toward a blinding glare.
+66.200	5.026	07.mp3	Then you fly on, stretched out on your side, as streaks of yellow, white and violet light rush past.
+72.700	1.151	08.mp3	Everything turns white.
+74.200	4.227	09.mp3	You drop toward a glowing egg of light on a cracked stone floor, then fly at it, arms raised over your head.
+79.000	3.033	10.mp3	Your shoes step across the glowing ground, light rippling around them.
+82.300	4.468	11.mp3	You stand before a huge light among tilted stone blocks, and crackling wings of pale blue light spread out around you.
+87.300	3.078	12.mp3	Your face is lit gold, and wind lifts your hair as you gaze ahead.
+90.700	0.482	13.mp3	White.

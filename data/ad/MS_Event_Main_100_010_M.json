@@ -3,152 +3,120 @@
  "title": "Opening song",
  "cues": [
   {
-   "at": 0.4,
-   "text": "A seaside promenade. A blue-haired boy in a black uniform sits on a bench."
+   "at": 0.3,
+   "text": "On a sunlit seaside promenade by the bay, a blue-haired boy in a black uniform walks to the railing and sits on a bench."
   },
   {
-   "at": 6.8,
-   "text": "He puts on his headphones."
+   "at": 6.9,
+   "text": "He slips white headphones over his ears."
   },
   {
    "at": 9.5,
-   "text": "His music player scrolls to a song: Full Moon Full Life."
+   "text": "His silver music player says HELLO!, then scrolls past Burn My Dread to Full Moon Full Life."
   },
   {
-   "at": 15.3,
-   "text": "In stark blue and white, he walks down a back alley, hands in pockets."
+   "at": 15.4,
+   "text": "In stark blue and white, he walks down a back alley of pipes and air-conditioner fans, hands in his pockets, then stops and looks up at the buildings towering over him."
   },
   {
-   "at": 20.2,
-   "text": "He looks up at the buildings."
+   "at": 24.1,
+   "text": "Blue butterflies swarm his eye, and two blue-splashed faces meet, lips almost touching."
   },
   {
-   "at": 24.5,
-   "text": "Blue butterflies swarm."
+   "at": 28.5,
+   "text": "Over the blue city, a white crow perches on a traffic light as its red lamp glows."
   },
   {
-   "at": 26.2,
-   "text": "Two faces, splashed blue."
-  },
-  {
-   "at": 28.2,
-   "text": "A blue city from high above."
-  },
-  {
-   "at": 30.0,
-   "text": "A white crow on a red traffic light."
-  },
-  {
-   "at": 33.2,
+   "at": 33.4,
    "text": "A schoolgirl leaps off a building."
   },
   {
-   "at": 35.6,
-   "text": "A dark-haired girl in a pink cardigan paints her lips red at a mirror."
+   "at": 35.5,
+   "text": "In a bedroom mirror, a dark-haired girl in a pink cardigan paints her lips red."
   },
   {
    "at": 40.2,
-   "text": "A young man in a black cap walks down steps."
+   "text": "A young man in a black cap strolls down some steps and waves, the glass behind him cracked."
   },
   {
-   "at": 43.1,
-   "text": "He waves; the glass behind him is cracked."
+   "at": 44.7,
+   "text": "A red-haired woman in a helmet races a motorcycle down a highway."
   },
   {
-   "at": 45.6,
-   "text": "A red-haired woman races a motorcycle."
-  },
-  {
-   "at": 48.3,
-   "text": "A train. A silver-haired boy, a man in a beanie, a small boy."
+   "at": 48.0,
+   "text": "On a train sit a silver-haired boy in a red vest, a man in a beanie and a small boy."
   },
   {
    "at": 52.6,
-   "text": "Green sky. A giant clock over a glowing tower."
+   "text": "Under a green sky, a tower glows by giant clocks."
   },
   {
-   "at": 55.6,
-   "text": "A boy on a sofa shoots his own head; a blue giant bursts out."
+   "at": 55.2,
+   "text": "A boy on a sofa puts a gun to his head and fires; a blue giant bursts out in shards."
   },
   {
    "at": 59.6,
-   "text": "A man bows by a contract."
+   "text": "A man bows by a contract that burns away."
   },
   {
-   "at": 61.8,
-   "text": "A woman in blue holds a red spider lily."
+   "at": 61.7,
+   "text": "A woman in blue cradles a red spider lily."
   },
   {
-   "at": 64.4,
-   "text": "A girl with arrows shoots her head."
+   "at": 64.5,
+   "text": "A girl with a bow fires a gun at her head; the capped young man fires at his and swings a sword."
   },
   {
-   "at": 66.7,
-   "text": "The capped youth fires at his head."
+   "at": 68.9,
+   "text": "A silver-haired boy raises his fists, and a long-haired woman lunges with a rapier."
   },
   {
-   "at": 68.8,
-   "text": "A silver-haired boy raises his fists."
+   "at": 73.25,
+   "text": "A girl in headphones floats in a glass sphere."
   },
   {
-   "at": 71.0,
-   "text": "A woman with a rapier."
+   "at": 75.3,
+   "text": "Red shrine gates rise over stone stairs; a white dog sits at the top."
   },
   {
-   "at": 72.5,
-   "text": "A girl in headphones; a spirit holds her in a sphere."
-  },
-  {
-   "at": 75.6,
-   "text": "Red shrine gates over stone stairs. A white dog at the top."
-  },
-  {
-   "at": 79.4,
-   "text": "A rooftop wind turbine. A girl at the railing."
+   "at": 79.2,
+   "text": "On a rooftop by a wind turbine, a girl stands at the railing."
   },
   {
    "at": 82.4,
-   "text": "A striped sweater. A long-haired figure at monitors."
+   "text": "A striped sleeve reaches toward a long-haired figure at a wall of monitors."
   },
   {
-   "at": 85.4,
-   "text": "The blue-haired boy drifts past a yellow moon. A winged figure fills it."
+   "at": 85.9,
+   "text": "The blue-haired boy drifts past a yellow moon, and a winged figure fills it."
   },
   {
-   "at": 89.6,
-   "text": "The moon thins. Red drips into a pool."
+   "at": 89.8,
+   "text": "The moon thins and drips red into a pool, where a figure hangs upside down."
   },
   {
-   "at": 92.2,
-   "text": "A figure hangs upside down."
+   "at": 94.0,
+   "text": "A red-haired girl with a machine body kneels on a bridge under a red sky, tarot cards circling her."
   },
   {
-   "at": 93.9,
-   "text": "A red-haired girl with a machine body kneels. Tarot cards ring her."
-  },
-  {
-   "at": 99.0,
+   "at": 99.1,
    "text": "A blonde girl's mechanical eye closes."
   },
   {
-   "at": 101.9,
-   "text": "A blonde machine girl in a glowing capsule."
+   "at": 101.6,
+   "text": "A blonde machine girl stands in a glowing capsule."
   },
   {
-   "at": 104.4,
-   "text": "Faces flash: a girl winks; the capped youth."
+   "at": 104.2,
+   "text": "A girl in a pink cardigan winks; the capped young man and a teal-haired girl turn."
   },
   {
-   "at": 107.2,
-   "text": "A teal-haired girl. A red-haired girl."
-  },
-  {
-   "at": 109.6,
-   "text": "The blue-haired boy stands, friends in silhouette behind, and tosses up his player."
+   "at": 107.9,
+   "text": "With his friends and a white dog gathered behind, the blue-haired boy steps forward and tosses up his music player."
   },
   {
    "at": 114.6,
-   "text": "Title: Persona 3 Reload."
+   "text": "Its label reads PERSONA3, and the title appears: Persona 3 Reload."
   }
  ]
 }

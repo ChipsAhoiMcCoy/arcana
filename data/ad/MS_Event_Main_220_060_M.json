@@ -2,15 +2,13 @@
  "movie": "MS_Event_Main_220_060_M",
  "title": "Ending: the rooftop",
  "cues": [
-  {"at": 0.30, "text": "White light clears. From high above, rows of solar panels on a school rooftop."},
-  {"at": 5.50, "text": "On a curved bench, Aigis sits with you lying along it, your head in her lap."},
-  {"at": 10.90, "text": "Across the rooftop, the friends crowd a doorway."},
-  {"at": 20.70, "text": "Aigis looks back toward them and smiles."},
-  {"at": 24.60, "text": "She closes her eyes, her hand on your shoulder."},
-  {"at": 28.00, "text": "Your head rests in her lap."},
-  {"at": 30.40, "text": "Eyes closed, you smile faintly. Petals drift past."},
-  {"at": 34.30, "text": "The picture fades to white."},
-  {"at": 39.00, "text": "In the corner, the word: Fin."},
-  {"at": 43.20, "text": "Fade to black."}
+  {"at": 0.3, "text": "White light clears. From high above, rows of blue solar panels cover a school rooftop."},
+  {"at": 4.8, "text": "On a curved bench by a planter, Aigis sits with you lying along it, as wind turbines turn overhead."},
+  {"at": 10.5, "text": "Across the rooftop, your friends stand in an open doorway, looking out."},
+  {"at": 20.65, "text": "Ken holds Koromaru up among the friends. Aigis looks back at them and smiles."},
+  {"at": 25.1, "text": "She closes her eyes, her hand on your shoulder, your head in her lap."},
+  {"at": 28.9, "text": "Eyes closed, you smile faintly as petals drift past and the picture fades to white."},
+  {"at": 39.0, "text": "In the lower corner, the word: Fin."},
+  {"at": 43.3, "text": "Fade to black."}
  ]
 }

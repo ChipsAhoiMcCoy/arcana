@@ -2,19 +2,18 @@
  "movie": "MS_Event_Main_210_210_M",
  "title": "The moon breaks open",
  "cues": [
-  {"at": 0.50, "text": "A full moon in a green sky. A winged figure flies before it."},
-  {"at": 4.40, "text": "Darkness spreads over the moon until it is black."},
-  {"at": 9.00, "text": "Red cracks spread across its face."},
-  {"at": 14.30, "text": "The dark shell crumbles away in jagged plates."},
-  {"at": 17.40, "text": "Light seeps through the gaps."},
-  {"at": 20.30, "text": "Inside, a huge red ring glows like an eye."},
-  {"at": 23.30, "text": "Below, the team stands in a row, looking up."},
-  {"at": 26.00, "text": "The winged figure, sword in hand, flies up."},
-  {"at": 56.10, "text": "Coffins stand in a plaza, pools of blood between them."},
-  {"at": 59.30, "text": "More coffins and blood at a station and a crossing."},
-  {"at": 62.50, "text": "The coffins burst into flame. People stand in their place."},
-  {"at": 65.90, "text": "They look around."},
-  {"at": 119.40, "text": "Tartarus glows green, towering into the clouds over the dark city."},
-  {"at": 123.70, "text": "Far off, a beam rises from its peak over red water."}
+  {"at": 0.50, "text": "A full moon glows in a green sky, and a winged figure flies across its face."},
+  {"at": 4.20, "text": "Darkness spreads over the moon until it is black, light glinting at its rim."},
+  {"at": 8.50, "text": "Red cracks split from its centre and spread across its whole face, until the picture goes black."},
+  {"at": 13.90, "text": "The dark shell breaks away in jagged plates and lattices, green light pouring through the gaps."},
+  {"at": 19.00, "text": "Inside, a huge ring glows red like an eye, and the winged figure flies toward its centre."},
+  {"at": 23.30, "text": "Below, the team stands in a row looking up, Koromaru at their feet."},
+  {"at": 26.20, "text": "The winged figure, sword in hand, flies up into the light."},
+  {"at": 56.05, "text": "Coffins stand in a dark plaza by a bare tree, pools of blood between them."},
+  {"at": 59.30, "text": "More stand in a station and at a street crossing, blood pooled around them."},
+  {"at": 62.70, "text": "The coffins burst into flame, and people stand in their place, looking around."},
+  {"at": 66.70, "text": "Another coffin burns away."},
+  {"at": 119.40, "text": "Tartarus towers into the green clouds over the dark city, its tangled sides studded with lights."},
+  {"at": 123.80, "text": "Far off across red water, a beam rises from its peak into the clouds."}
  ]
 }

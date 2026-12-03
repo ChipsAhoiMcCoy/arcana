@@ -2,15 +2,13 @@
  "movie": "MS_Event_Main_230_060_M",
  "title": "Ending: graduation",
  "cues": [
-  {"at": 0.05, "text": "A gatepost sign, in Japanese: Graduation Ceremony."},
-  {"at": 3.70, "text": "Akihiko, bag on his shoulder, stands among students."},
-  {"at": 7.20, "text": "Mitsuru stands under the blossoms."},
-  {"at": 9.40, "text": "A karaoke room. A mirror ball scatters colored light."},
-  {"at": 12.80, "text": "Yukari sings, one hand out."},
-  {"at": 14.90, "text": "Junpei lounges on a sofa, phone to his ear, grinning."},
-  {"at": 18.60, "text": "You sit apart, eyes down, tapping a glowing handheld game with a stylus."},
-  {"at": 23.90, "text": "Colors drain to gray, and the room blurs."},
-  {"at": 27.10, "text": "In the corner: End..."},
-  {"at": 29.00, "text": "Fade to black."}
+  {"at": 0.05, "text": "The gatepost sign reads, in Japanese: Graduation Ceremony."},
+  {"at": 3.40, "text": "Akihiko, in a red vest, stands among classmates, bag on his shoulder."},
+  {"at": 6.90, "text": "Mitsuru stands under the blossoms, a red bow at her throat."},
+  {"at": 10.10, "text": "In a karaoke room under a mirror ball, Yukari sings, one hand held out."},
+  {"at": 14.50, "text": "Junpei lounges on the sofa, phone to his ear, grinning."},
+  {"at": 18.20, "text": "You sit apart, eyes down, tapping a glowing handheld game with a stylus, your bag beside you."},
+  {"at": 23.30, "text": "Yukari sings and Junpei talks on, until the colours drain to grey and the room blurs."},
+  {"at": 28.70, "text": "In the corner: End... Then black."}
  ]
 }

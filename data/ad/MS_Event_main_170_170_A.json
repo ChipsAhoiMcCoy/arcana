@@ -2,113 +2,30 @@
  "movie": "MS_Event_main_170_170_A",
  "title": "Shinjiro takes the bullet",
  "cues": [
-  {
-   "at": 0.3,
-   "text": "Through a chain-link fence, Takaya aims a revolver at Ken."
-  },
-  {
-   "at": 3.8,
-   "text": "Ken stands still and closes his eyes."
-  },
-  {
-   "at": 9.65,
-   "text": "Blood sprays. Shinjiro hugs Ken, a bloody hole torn in his back."
-  },
-  {
-   "at": 14.1,
-   "text": "Ken stares over his shoulder, eyes wide. Drops of blood float around them."
-  },
-  {
-   "at": 18.3,
-   "text": "Ken's hand rises by the ragged wound."
-  },
-  {
-   "at": 21.1,
-   "text": "Takaya, yellow-eyed, aims again."
-  },
-  {
-   "at": 26.45,
-   "text": "Takaya lowers the gun. Shirtless, arms tattooed."
-  },
-  {
-   "at": 41.35,
-   "text": "The others run in."
-  },
-  {
-   "at": 50.4,
-   "text": "Takaya closes his eyes, turns, and walks off into the dark."
-  },
-  {
-   "at": 64.2,
-   "text": "Akihiko holds Shinjiro across his lap."
-  },
-  {
-   "at": 67.6,
-   "text": "Koromaru noses at Shinjiro's limp, gloved hand."
-  },
-  {
-   "at": 73.3,
-   "text": "Blood trickles from Shinjiro's mouth."
-  },
-  {
-   "at": 97.2,
-   "text": "His head tips back."
-  },
-  {
-   "at": 106.0,
-   "text": "His eyes sink half closed."
-  },
-  {
-   "at": 112.65,
-   "text": "Mitsuru looks down, eyes wet."
-  },
-  {
-   "at": 115.0,
-   "text": "Shinjiro rests his hand on Koromaru's head."
-  },
-  {
-   "at": 118.4,
-   "text": "Akihiko holds him close."
-  },
-  {
-   "at": 126.95,
-   "text": "Akihiko grips his hand."
-  },
-  {
-   "at": 132.4,
-   "text": "Blood runs from his mouth. His eyes close."
-  },
-  {
-   "at": 136.6,
-   "text": "You and Aigis. Fuuka, crying."
-  },
-  {
-   "at": 139.2,
-   "text": "Yukari, Junpei, Mitsuru, Akihiko."
-  },
-  {
-   "at": 142.0,
-   "text": "Shinjiro does not move."
-  },
-  {
-   "at": 147.8,
-   "text": "Tears run down Ken's face."
-  },
-  {
-   "at": 149.6,
-   "text": "He drops to his hands and knees, fists on the stones."
-  },
-  {
-   "at": 152.8,
-   "text": "His tears drip onto the ground."
-  },
-  {
-   "at": 165.8,
-   "text": "A green moon hangs between the dark buildings."
-  },
-  {
-   "at": 168.6,
-   "text": "Its glow fades; the sky turns night blue."
-  }
+  {"at": 0.1, "text": "Through a chain-link fence, Takaya aims a revolver at Ken, who stands still. Shinjiro lies on the stones behind him."},
+  {"at": 9.65, "text": "Blood sprays. Shinjiro hugs Ken, a bloody hole torn in his back, blood running from his gritted teeth."},
+  {"at": 14.6, "text": "Ken stares over his shoulder, eyes wide, drops of blood floating around them."},
+  {"at": 18.6, "text": "Ken's gloved hand rises by the ragged wound."},
+  {"at": 21.3, "text": "Takaya, yellow-eyed, aims again and tips the barrel up."},
+  {"at": 26.42, "text": "Takaya lets the gun hang: shirtless, arms tattooed, in torn jeans."},
+  {"at": 41.3, "text": "The others run in past the pillars."},
+  {"at": 50.4, "text": "Takaya closes his eyes, turns, and walks off into the dark between shafts of light."},
+  {"at": 64.2, "text": "Akihiko holds Shinjiro across his lap; Fuuka kneels behind Ken."},
+  {"at": 67.5, "text": "Koromaru noses Shinjiro's limp, gloved hand."},
+  {"at": 69.75, "text": "Fuuka grips Ken's shoulders."},
+  {"at": 73.3, "text": "Blood trickles from Shinjiro's mouth."},
+  {"at": 97.2, "text": "His head tips back."},
+  {"at": 106.0, "text": "His eyes sink half closed, lips parted."},
+  {"at": 112.65, "text": "Mitsuru looks down, eyes wet."},
+  {"at": 114.45, "text": "Shinjiro's gloved hand rests on Koromaru's head as Akihiko grips his arm."},
+  {"at": 118.4, "text": "Akihiko holds him close."},
+  {"at": 126.95, "text": "Akihiko grips his hand tight."},
+  {"at": 132.35, "text": "Eyes shut, blood at his mouth; Akihiko clenches his fist."},
+  {"at": 136.6, "text": "The team looks on: you and Aigis, Fuuka crying, Koromaru, Yukari, Junpei, Mitsuru, Akihiko."},
+  {"at": 141.6, "text": "Shinjiro's head slumps on Akihiko's arm; he does not move."},
+  {"at": 147.8, "text": "Tears run down Ken's face. He drops to his hands and knees, fists on the stones."},
+  {"at": 152.7, "text": "His tears drip onto the ground."},
+  {"at": 165.8, "text": "A huge green moon hangs between the dark buildings."},
+  {"at": 168.5, "text": "Its glow fades; the moon turns pale in a starry blue sky."}
  ]
 }

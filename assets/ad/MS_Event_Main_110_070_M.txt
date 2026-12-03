@@ -1,15 +1,16 @@
 #file Movie_VP9/Anim/MS_Event_Main_110_070_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_110_070_M_Movi_VP9.MS_Event_Main_110_070_M_Movi_VP9
 #id 3
-0.000	2.546	00.mp3	Night. A phone clock: 23:59.
-2.750	2.969	01.mp3	At the school gate: Akihiko, Yukari, Junpei.
-5.950	1.604	02.mp3	Through the bars, the dark school.
-7.850	4.020	03.mp3	You stand beside them, and Mitsuru, arms folded, a pistol at her hip.
-12.200	4.683	04.mp3	Everything turns green. The school's windows warp and multiply across the walls.
-17.900	4.337	05.mp3	The building stretches into a green sky: arches, columns, balconies.
-25.400	3.878	06.mp3	Giant blocks fold outward. A glowing clock face splits in two.
-29.800	1.190	07.mp3	Stone ribs overhead.
-31.200	2.115	08.mp3	Mitsuru glances back over her shoulder.
-33.900	3.124	09.mp3	The tower climbs; glowing clock faces stud its walls.
-39.600	2.347	10.mp3	Tier on tier, it rises past the clouds.
-42.200	2.821	11.mp3	A crescent moon over its peak. Mitsuru looks up.
+0.050	2.062	00.mp3	Night. A red flip phone reads 23:59.
+2.700	3.748	01.mp3	At the school gate stand Akihiko, Yukari and Junpei, red armbands on their sleeves.
+7.000	1.695	02.mp3	Beyond the gate's bars, the school lies dark.
+9.000	2.377	03.mp3	You stand with them, beside Mitsuru, arms folded.
+11.700	1.992	04.mp3	The lamps go dark; everything turns green.
+14.000	3.718	05.mp3	On the school's wall, the arched windows warp, split and multiply into rows.
+18.000	3.922	06.mp3	The building stretches up into the green sky, arches, balconies and columns piling ever higher.
+25.400	4.155	07.mp3	Giant stepped blocks fold outward around a glowing light, and a clock face splits in two.
+29.800	1.328	08.mp3	Curved ribs arch overhead.
+32.500	1.462	09.mp3	Mitsuru glances back over her shoulder.
+34.300	0.935	10.mp3	The tower climbs.
+39.600	4.919	11.mp3	Tier on tier, studded with glowing clock faces, it rises past the clouds to a crescent moon.
+45.050	0.930	12.mp3	Mitsuru looks up.

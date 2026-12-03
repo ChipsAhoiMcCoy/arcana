@@ -2,7 +2,18 @@
  "movie": "MS_Event_Main_140_030_M",
  "title": "Mitsuru tells the story of the accident",
  "cues": [
-  {"at": 0.4, "text": "A man in a white suit, a pipe in his fist."},
-  {"at": 53.35, "text": "A green-lit tower of ruins rises before a huge yellow moon."}
+  {
+   "at": 0.2,
+   "text": "A man in a white suit and dark vest grips a pipe in his fist."
+  },
+  {
+   "at": 37.85,
+   "text": "The lab glows green at night.",
+   "over": true
+  },
+  {
+   "at": 53.35,
+   "text": "Tartarus, lit green, towers before a huge yellow moon; Junpei, Fuuka and Yukari sit listening."
+  }
  ]
 }

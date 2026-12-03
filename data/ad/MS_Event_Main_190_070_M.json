@@ -2,9 +2,9 @@
  "movie": "MS_Event_Main_190_070_M",
  "title": "Bound to crosses",
  "cues": [
-  {"at": 0.4, "text": "A tall, glowing tower rises into green clouds."},
-  {"at": 4.5, "text": "Junpei hangs on a cross, arms tied, head down."},
-  {"at": 7.5, "text": "Mitsuru and Yukari hang chained, heads bowed."},
-  {"at": 10.4, "text": "You hang chained. Seven crosses stand in a row."}
+  {"at": 0.3, "text": "A tall tower glows pale against churning green clouds, rising out of sight."},
+  {"at": 4.35, "text": "Junpei hangs on a cross, wrists chained, head down."},
+  {"at": 7.1, "text": "Mitsuru and Yukari hang chained, heads bowed."},
+  {"at": 9.6, "text": "You hang chained too. Seven crosses stand in a row before tilted, ruined buildings."}
  ]
 }

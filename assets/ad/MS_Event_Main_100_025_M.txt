@@ -1,9 +1,9 @@
 #file Movie_VP9/Anim/MS_Event_Main_100_025_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_100_025_M_Movi_VP9.MS_Event_Main_100_025_M_Movi_VP9
 #id 21
-0.300	1.897	00.mp3	A blue butterfly in a shaft of light.
-2.400	5.764	01.mp3	Words appear: Time waits for no one. All are equal in its flow, all lives borne to their ends.
-8.600	2.837	02.mp3	You, who would protect the glimmer of the finite future.
-11.900	3.732	03.mp3	You have a single year. Go forth, and live in the time given to you.
-16.900	5.372	04.mp3	Even in these halcyon days of repose, let your heart guide you, and never stray from its path.
-23.000	2.633	05.mp3	The butterfly fades; the words dim to black.
+0.200	2.677	00.mp3	A blue butterfly flutters in a shaft of pale light, trailing sparkles.
+3.500	5.193	01.mp3	White words appear: Time waits for no one. All are equal in its flow, all lives borne to their ends.
+9.000	2.443	02.mp3	You, who would protect the glimmer of the finite future.
+11.900	3.123	03.mp3	You have a single year... Go forth, and live in the time given to you.
+16.900	4.514	04.mp3	Even in these halcyon days of repose, let your heart guide you, and never stray from its path.
+22.900	3.290	05.mp3	The butterfly flutters among the words, then everything fades to black.

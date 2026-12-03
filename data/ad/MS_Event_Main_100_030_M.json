@@ -4,39 +4,35 @@
  "cues": [
   {
    "at": 0.6,
-   "text": "A huge sun sinks behind golden clouds."
+   "text": "A huge sun sinks behind golden clouds. The picture flickers, and broad white stripes slide in and tilt sideways."
   },
   {
    "at": 7.6,
-   "text": "Evening. From high above, people stream across a wide crosswalk, long shadows trailing."
+   "text": "Evening. From high above, people stream across a wide crosswalk, long shadows trailing beside them, while cars and a truck wait at the line."
   },
   {
    "at": 14.9,
-   "text": "Office towers glow orange along an avenue. Cars and a truck roll past."
+   "text": "Office towers glow orange along an avenue as traffic rolls past."
   },
   {
-   "at": 19.4,
-   "text": "In a shadowed passage, people wait, checking phones."
+   "at": 18.6,
+   "text": "In a red-lit passage, people wait along the walls, some checking their phones."
   },
   {
-   "at": 22.4,
-   "text": "A line outside a bright cafe."
+   "at": 22.5,
+   "text": "A line waits outside a bright cafe."
   },
   {
-   "at": 24.4,
-   "text": "You walk through the crowd in a black school uniform, earphones in."
+   "at": 24.5,
+   "text": "You walk through the crowd in a black school uniform, hair over one eye, earphones in, a music player hanging from your lanyard."
   },
   {
-   "at": 28.5,
-   "text": "A music player on your lanyard. A schoolgirl's bag covered in plush charms."
+   "at": 30.9,
+   "text": "A schoolgirl's bag is covered in plush charms. You pass teenagers squatting on the pavement; one lies back."
   },
   {
-   "at": 33.1,
-   "text": "You pass teenagers squatting on the pavement; one lies back."
-  },
-  {
-   "at": 37.2,
-   "text": "A woman in glasses walks four dogs in little coats."
+   "at": 36.5,
+   "text": "A woman in glasses walks four dogs in little coats, a puppy in her arm."
   },
   {
    "at": 48.1,
@@ -44,54 +40,54 @@
   },
   {
    "at": 58.0,
-   "text": "The gun drops. She kneels by the door."
+   "text": "The gun lies on the floor. She kneels by the door."
   },
   {
    "at": 73.0,
-   "text": "A blue butterfly flutters through a pale shaft of light."
+   "text": "In the dark, a blue butterfly flutters down through a pale shaft of light, trailing sparks."
   },
   {
    "at": 88.7,
-   "text": "From above, you cross an empty station."
+   "text": "From above, you walk alone across the empty station."
   },
   {
    "at": 91.5,
-   "text": "A full moon behind the glass roof."
+   "text": "A full moon shines through the slanted glass roof."
   },
   {
-   "at": 93.7,
-   "text": "You stop at the ticket gates, then walk through."
+   "at": 94.3,
+   "text": "You stop at the ticket gates, then walk through between them, green arrows glowing on their sides."
   },
   {
-   "at": 97.0,
-   "text": "Green arrows glow on the gates."
+   "at": 99.5,
+   "text": "The station clock's hands meet on twelve. A red sign beside it says service has ended."
   },
   {
-   "at": 99.3,
-   "text": "A station clock: both hands on twelve. A red sign: service has ended."
+   "at": 104.4,
+   "text": "The lights go out. The gates sink into shadow, and the empty hall slowly fills with green light."
   },
   {
-   "at": 104.2,
-   "text": "The lights go out. The empty hall glows green."
+   "at": 109.8,
+   "text": "The moon hangs huge and yellow in a green sky."
   },
   {
-   "at": 110.4,
-   "text": "The moon, huge and yellow, in a green sky."
+   "at": 113.0,
+   "text": "You look around, one hand on your bag strap. The music player on your lanyard has gone dark."
   },
   {
-   "at": 113.3,
-   "text": "You look around, one hand on your bag strap."
+   "at": 118.6,
+   "text": "You walk down a long staircase out of the station."
   },
   {
-   "at": 116.5,
-   "text": "Your music player's screen is dark."
+   "at": 121.6,
+   "text": "From high above, you step out into an empty plaza splashed with pools of blood."
   },
   {
-   "at": 124.3,
-   "text": "Outside, pools of blood stain the empty plaza, by traffic cones and bicycles."
+   "at": 125.8,
+   "text": "Blood pools by traffic cones and bicycles."
   },
   {
-   "at": 129.0,
+   "at": 128.6,
    "text": "You stand still, face blank, as the picture fades."
   }
  ]

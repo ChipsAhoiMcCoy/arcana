@@ -1,7 +1,7 @@
 #file Movie_VP9/Anim/MS_Event_Main_140_140_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_140_140_M_Movi_VP9.MS_Event_Main_140_140_M_Movi_VP9
 #id 7
-0.200	3.160	00.mp3	From high above, a white ferry crosses a bright blue sea.
-24.000	2.181	01.mp3	On deck, Akihiko checks his watch.
-29.000	3.303	02.mp3	Yukari, in a pink camisole, grips the rail, hair blowing.
-32.600	2.394	03.mp3	The ferry heads toward a green, hilly island.
+0.200	3.543	00.mp3	From high above, a white ferry crosses a bright blue sea, trailing a wake.
+24.000	2.202	01.mp3	Akihiko checks his watch. Mitsuru, arms folded.
+29.000	3.391	02.mp3	Yukari grips the rail in a pink camisole, the wind blowing her hair.
+32.800	2.121	03.mp3	The ferry heads on toward a hilly green island.

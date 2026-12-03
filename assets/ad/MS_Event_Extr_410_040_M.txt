@@ -1,21 +1,18 @@
 #file Movie_VP9/Anim/MS_Event_Extr_410_040_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Extr_410_040_M_Movi_VP9.MS_Event_Extr_410_040_M_Movi_VP9
 #id 4
-0.300	2.291	00.mp3	A great golden clock face, in white light.
-2.800	3.115	01.mp3	Dark pillars tower overhead; blue light streaks between them.
-6.200	3.399	02.mp3	From behind, you and your friends walk toward a bright opening.
-10.600	2.923	03.mp3	Akihiko, gloved fist in his palm, walks on.
-14.900	3.330	04.mp3	Mitsuru, a rapier at her hip, glances back, then turns away.
-18.500	1.735	05.mp3	Her long hair sways as she walks.
-20.700	1.693	06.mp3	Boots stride across a blue carpet.
-22.650	1.350	07.mp3	Junpei tips his cap.
-24.500	1.715	08.mp3	A sword on his back, he smirks.
-26.600	1.571	09.mp3	Bull heads carved on a pillar.
-29.600	3.572	10.mp3	Fuuka, a hand on her headset, looks back, then follows the others.
-33.400	1.428	11.mp3	They walk between the pillars.
-37.500	3.015	12.mp3	Yukari tugs her jacket straight, arrows on her back.
-41.700	3.010	13.mp3	Red S.E.E.S. armbands, one after another.
-45.000	3.511	14.mp3	You stand still, looking up; a giant clock face behind you.
-49.600	1.660	15.mp3	You turn and walk into the light.
-54.300	1.753	16.mp3	A huge golden clock gleams.
-57.500	5.812	17.mp3	The six of you walk forward side by side: Mitsuru, Fuuka, Yukari, you, Junpei, Akihiko.
+0.300	2.285	00.mp3	A great golden clock face glows in white light.
+2.900	2.985	01.mp3	Dark pillars tower overhead, blue light streaking between them.
+6.300	2.456	02.mp3	From behind, you and your friends walk toward a bright opening.
+9.200	4.911	03.mp3	Akihiko grips his wrist and flexes his gloved hand into a fist, then looks ahead and walks on.
+14.800	5.659	04.mp3	Mitsuru, a rapier at her hip, glances back at the others, then turns away, her long hair swaying as she walks.
+20.800	1.490	05.mp3	Boots stride across a blue carpet.
+22.600	3.143	06.mp3	Junpei, a sword on his back, touches his cap brim and smirks.
+26.400	2.157	07.mp3	Carved bull heads on the pillars catch blue light.
+29.000	4.013	08.mp3	Fuuka, a hand on her headset, looks back, then follows the others along the carpet.
+33.300	1.474	09.mp3	They stride on between the pillars.
+35.700	3.128	10.mp3	Yukari tugs her jacket straight, a quiver of arrows on her back.
+39.700	5.136	11.mp3	You tug at your sleeve, then red S.E.E.S. armbands pass one after another, each with a number.
+45.200	3.713	12.mp3	You stand still, looking up, a giant clock face behind you, then turn away.
+50.200	2.644	13.mp3	You walk on into the light, toward a huge golden clock.
+57.400	5.340	14.mp3	The six of you walk forward side by side: Mitsuru, Fuuka, Yukari, you, Junpei and Akihiko.

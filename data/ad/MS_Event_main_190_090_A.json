@@ -2,97 +2,28 @@
  "movie": "MS_Event_main_190_090_A",
  "title": "Aigis breaks the chains",
  "cues": [
-  {
-   "at": 0.2,
-   "text": "Ikutsuki aims a pistol at Mitsuru's father, beside Aigis."
-  },
-  {
-   "at": 5.42,
-   "text": "On crosses: Akihiko, Ken, you, Junpei, Fuuka, Yukari, Mitsuru."
-  },
-  {
-   "at": 10.2,
-   "text": "The two men fire. Mitsuru's father drops to one knee."
-  },
-  {
-   "at": 16.25,
-   "text": "He doubles over, clutching his stomach."
-  },
-  {
-   "at": 19.0,
-   "text": "Blood drips over his gun."
-  },
-  {
-   "at": 36.55,
-   "text": "Aigis stands below the crosses."
-  },
-  {
-   "at": 47.45,
-   "text": "Aigis's sight locks red targets on her friends and you."
-  },
-  {
-   "at": 54.7,
-   "text": "Red rings lock onto each of them. Her raised hand trembles."
-  },
-  {
-   "at": 58.3,
-   "text": "Then you."
-  },
-  {
-   "at": 63.15,
-   "text": "Flashes: the team at a table, the beach, the school gate."
-  },
-  {
-   "at": 67.45,
-   "text": "Aigis stares. Her fingertips open into gun barrels."
-  },
-  {
-   "at": 70.8,
-   "text": "She fires."
-  },
-  {
-   "at": 72.4,
-   "text": "Broken chains fall around you. Bits of metal hit the floor."
-  },
-  {
-   "at": 76.2,
-   "text": "Mitsuru and Akihiko drop free."
-  },
-  {
-   "at": 89.48,
-   "text": "Koromaru snatches it."
-  },
-  {
-   "at": 92.95,
-   "text": "He bites down; sparks. From above, the team circles Ikutsuki."
-  },
-  {
-   "at": 113.0,
-   "text": "Junpei, Yukari, Ken and Aigis stare."
-  },
-  {
-   "at": 116.2,
-   "text": "Ikutsuki coughs a spray of blood. Bent double, he drips a red pool."
-  },
-  {
-   "at": 141.55,
-   "text": "His shoes step to the roof's edge."
-  },
-  {
-   "at": 148.0,
-   "text": "He tips backward off the edge, arms spread, into the dark."
-  },
-  {
-   "at": 151.6,
-   "text": "The team at the edge. Akihiko closes his eyes."
-  },
-  {
-   "at": 154.7,
-   "text": "Mitsuru kneels by her father. He lies face down, blood under him."
-  },
-  {
-   "at": 158.8,
-   "text": "Tears on her face. She closes her eyes."
-  }
+  {"at": 0.15, "text": "Ikutsuki aims a pistol at Mitsuru's father, beside Aigis below the crosses."},
+  {"at": 5.45, "text": "On a domed tower's roof, Akihiko, Ken, you, Junpei, Fuuka, Yukari and Mitsuru hang on crosses."},
+  {"at": 10.45, "text": "Both men fire; her father drops to one knee."},
+  {"at": 16.25, "text": "He doubles over, clutching his stomach, eyes shut."},
+  {"at": 18.9, "text": "Blood drips over his gun."},
+  {"at": 36.55, "text": "Aigis stands by Mitsuru's slumped father."},
+  {"at": 47.45, "text": "Through Aigis's sight, past her raised hand, red rings lock onto each cross."},
+  {"at": 54.7, "text": "Ring after ring locks on as her raised hand trembles."},
+  {"at": 57.9, "text": "The last ring closes on you."},
+  {"at": 63.15, "text": "Memories flash: the team at a table, on a beach, at school."},
+  {"at": 67.45, "text": "Aigis's blue eye stares; her fingertips split into gun barrels."},
+  {"at": 70.8, "text": "She fires, flame bursting from the barrels."},
+  {"at": 72.9, "text": "Broken chains fall from you; bits of metal rain onto the cracked floor."},
+  {"at": 76.65, "text": "Mitsuru and Akihiko drop free."},
+  {"at": 89.48, "text": "Koromaru snatches the remote."},
+  {"at": 92.95, "text": "Koromaru bites down, sparks flying. From above, the team circles Ikutsuki."},
+  {"at": 113.0, "text": "Yukari, Ken, Junpei, you, Aigis and Akihiko watch him."},
+  {"at": 116.4, "text": "Ikutsuki coughs a spray of blood; bent double, he drops his gun, blood pooling below."},
+  {"at": 141.55, "text": "His shoes reach the rim; he stands atop the dome."},
+  {"at": 148.0, "text": "He tips backward off the edge, arms spread, and drops into the dark."},
+  {"at": 151.9, "text": "At the edge, Junpei and Akihiko close their eyes."},
+  {"at": 154.7, "text": "Mitsuru kneels by her father, face down on the floor, blood under him."},
+  {"at": 158.7, "text": "Tears on her cheeks, she closes her eyes, lips parted in a faint smile."}
  ]
 }

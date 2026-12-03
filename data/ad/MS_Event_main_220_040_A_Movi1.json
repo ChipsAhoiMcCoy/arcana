@@ -2,16 +2,14 @@
  "movie": "MS_Event_main_220_040_A_Movi1",
  "title": "On the rooftop, part 1",
  "cues": [
-  {"at": 0.20, "text": "Lying in Aigis's lap, you reach up and wipe a tear from her eye."},
-  {"at": 5.10, "text": "She clasps your hand to her cheek."},
-  {"at": 15.90, "text": "The two of you, alone on a rooftop bench."},
-  {"at": 20.95, "text": "She gazes down at you."},
-  {"at": 53.10, "text": "Your eyes are closed."},
-  {"at": 55.20, "text": "Petals drift over the school's iron gate, blossoms against a blue sky."},
-  {"at": 59.40, "text": "The school building, ringed by cherry trees in bloom."},
-  {"at": 62.80, "text": "Its main doors, framed between the gateposts."},
-  {"at": 70.40, "text": "Your eyes, barely open."},
-  {"at": 80.80, "text": "From behind: Aigis on the bench, you stretched out along it."},
-  {"at": 85.40, "text": "Solar panels and towers beyond. Then, blossoms."}
+  {"at": 0.20, "text": "Your head in Aigis's lap on a rooftop bench, you reach up and wipe a tear from her eye."},
+  {"at": 5.00, "text": "She clasps your hand to her cheek."},
+  {"at": 15.90, "text": "On the rooftop bench, you lie in her lap."},
+  {"at": 20.95, "text": "She looks out over the sea."},
+  {"at": 53.05, "text": "Your eyes are closed. Petals drift past the iron spikes of the school gate, against blue sky."},
+  {"at": 59.50, "text": "Cherry trees in bloom frame the school building, then its columned front, framed between the gateposts."},
+  {"at": 70.35, "text": "Your eyes barely open."},
+  {"at": 80.70, "text": "From behind, Aigis sits on the bench with you lying along it, solar panels and city towers beyond."},
+  {"at": 87.20, "text": "Blossoms sway, and she looks down."}
  ]
 }

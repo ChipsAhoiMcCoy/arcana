@@ -2,7 +2,7 @@
  "movie": "MS_Event_main_190_270_C",
  "title": "Kyoto photos",
  "cues": [
-  {"at": 0.3, "text": "Yukari and Mitsuru in kimonos."},
-  {"at": 3.0, "text": "The group poses before a golden temple, under red maples."}
+  {"at": 0.3, "text": "Yukari and Mitsuru in kimonos, a red parasol."},
+  {"at": 3.0, "text": "The group poses by a golden temple, Junpei grinning in front."}
  ]
 }

@@ -4,59 +4,51 @@
  "cues": [
   {
    "at": 0.0,
-   "text": "Fuuka holds a pistol to her temple, finger on the trigger. Her eyes close."
+   "text": "Fuuka raises a blue pistol to her temple, her finger on the trigger. Her eyes close."
   },
   {
-   "at": 4.3,
-   "text": "Light bursts out."
+   "at": 3.6,
+   "text": "Light bursts up behind the caped Shadow."
   },
   {
-   "at": 5.65,
-   "text": "Natsuki clutches her head."
+   "at": 5.3,
+   "text": "Natsuki gasps, then clutches her head."
   },
   {
-   "at": 7.3,
-   "text": "The others stare."
+   "at": 7.0,
+   "text": "The others stare, Junpei open-mouthed."
   },
   {
-   "at": 10.2,
-   "text": "A blue whirlwind erupts."
+   "at": 10.15,
+   "text": "A blue whirlwind tears through the hall; Akihiko, Mitsuru, Junpei, Yukari and you brace against it."
   },
   {
-   "at": 12.9,
-   "text": "The five brace against it, arms over their faces."
+   "at": 14.8,
+   "text": "Inside it, a pale figure with a bandaged head and a red visor blasts light from a spread hand."
   },
   {
-   "at": 15.9,
-   "text": "A pale figure with a wrapped head and red visor blasts light at the Shadow."
+   "at": 19.0,
+   "text": "The red-caped Shadow crashes down, its sword falling from a limp black arm."
   },
   {
-   "at": 20.4,
-   "text": "The armored Shadow crashes down; its sword falls from a limp black arm."
-  },
-  {
-   "at": 24.4,
+   "at": 23.3,
    "text": "Natsuki holds her head, crying, then looks up."
   },
   {
-   "at": 27.0,
+   "at": 26.0,
    "text": "You look up into the light."
   },
   {
-   "at": 28.9,
-   "text": "Atop a glass dome, a tall female figure spreads her arms, visor over her eyes, bodice showing cleavage."
+   "at": 27.6,
+   "text": "Atop a glass dome, a tall pale woman spreads her long-gloved arms, a red visor over her eyes."
   },
   {
-   "at": 35.6,
-   "text": "Inside the dome, Fuuka and Natsuki."
+   "at": 32.2,
+   "text": "Her upper chest is bare above a pink bodice that dips to show cleavage; inside the dome stand Fuuka and Natsuki."
   },
   {
-   "at": 38.0,
-   "text": "Light ripples over Fuuka's face."
-  },
-  {
-   "at": 40.3,
-   "text": "Her eyes open, glowing blue."
+   "at": 37.6,
+   "text": "Light ripples over Fuuka's hair and face, and her eyes open, glowing blue."
   }
  ]
 }

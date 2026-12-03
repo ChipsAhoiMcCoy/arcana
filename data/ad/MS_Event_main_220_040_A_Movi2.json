@@ -2,17 +2,14 @@
  "movie": "MS_Event_main_220_040_A_Movi2",
  "title": "On the rooftop, part 2",
  "cues": [
-  {"at": 0.10, "text": "Through your eyes: Aigis's face above you, blurring."},
-  {"at": 3.45, "text": "Darkness closes over her like eyelids. Black."},
-  {"at": 7.33, "text": "A glowing blue butterfly flutters across the dark, trailing sparks, and is gone."},
-  {"at": 13.13, "text": "From far away, the rooftop returns: Aigis on the bench, you lying still."},
-  {"at": 26.33, "text": "Close, she smiles down at you."},
-  {"at": 30.33, "text": "Her gloved hand rests on your hand, on your chest."},
-  {"at": 34.33, "text": "A stairwell. Light floods through the doors at the top."},
-  {"at": 38.13, "text": "White, then the wide rooftop. Aigis looks back."},
-  {"at": 41.33, "text": "In the doorway: Mitsuru, Yukari, Akihiko, Junpei, Fuuka, Ken, and Koromaru."},
-  {"at": 46.23, "text": "Junpei grins, hand on his head. Ken holds Koromaru up."},
-  {"at": 49.93, "text": "Aigis faces them. She blinks slowly."},
+  {"at": 0.10, "text": "Through your eyes, Aigis's face tilts above you and blurs, as darkness closes in from top and bottom."},
+  {"at": 5.70, "text": "In the black, a glowing blue butterfly flutters across, trailing sparks, and flies off into the dark."},
+  {"at": 13.25, "text": "From far away, the empty rooftop fades in: Aigis on the bench, you lying still."},
+  {"at": 26.25, "text": "Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest."},
+  {"at": 34.33, "text": "Light floods a stairwell through the doors at the top."},
+  {"at": 37.93, "text": "On the wide rooftop, Aigis looks back over her shoulder."},
+  {"at": 41.53, "text": "Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up."},
+  {"at": 50.73, "text": "Aigis looks at them, petals drifting past, and blinks slowly."},
   {"at": 55.63, "text": "Light washes everything to white."}
  ]
 }

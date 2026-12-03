@@ -1,9 +1,9 @@
 #file Movie_VP9/Anim/MS_Event_Main_190_210_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_190_210_M_Movi_VP9.MS_Event_Main_190_210_M_Movi_VP9
 #id 12
-0.100	2.135	00.mp3	A white bullet train at a sunny platform.
-2.600	1.896	01.mp3	The board: trains to Shin-Osaka.
-4.700	1.548	02.mp3	A vast hall of steel lattice.
-6.450	1.853	03.mp3	Students crowd a giant staircase.
-29.550	3.307	04.mp3	Yukari, in a pink cardigan and red bow, glances back.
-33.100	2.638	05.mp3	Aigis, Mitsuru and Fuuka wait among the students.
+0.100	2.212	00.mp3	A white bullet train waits at a sunny platform.
+2.600	1.661	01.mp3	The board lists trains to Shin-Osaka.
+4.600	1.820	02.mp3	Escalators climb a vast hall of steel lattice.
+6.900	1.282	03.mp3	Students on a giant staircase.
+29.500	2.926	04.mp3	Yukari, in a pink cardigan and red bow, looks back.
+32.700	3.555	05.mp3	She smiles faintly. Aigis, Mitsuru and Fuuka wait among the students.

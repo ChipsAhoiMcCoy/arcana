@@ -1,13 +1,11 @@
 #file Movie_VP9/Anim/MS_Event_Main_230_060_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_230_060_M_Movi_VP9.MS_Event_Main_230_060_M_Movi_VP9
 #id 18
-0.050	3.449	00.mp3	A gatepost sign, in Japanese: Graduation Ceremony.
-3.700	3.027	01.mp3	Akihiko, bag on his shoulder, stands among students.
-7.200	1.852	02.mp3	Mitsuru stands under the blossoms.
-9.400	3.177	03.mp3	A karaoke room. A mirror ball scatters colored light.
-12.800	1.866	04.mp3	Yukari sings, one hand out.
-14.900	3.341	05.mp3	Junpei lounges on a sofa, phone to his ear, grinning.
-18.600	4.401	06.mp3	You sit apart, eyes down, tapping a glowing handheld game with a stylus.
-23.900	2.434	07.mp3	Colors drain to gray, and the room blurs.
-27.100	1.223	08.mp3	In the corner: End...
-29.000	0.938	09.mp3	Fade to black.
+0.050	2.686	00.mp3	The gatepost sign reads, in Japanese: Graduation Ceremony.
+3.400	3.051	01.mp3	Akihiko, in a red vest, stands among classmates, bag on his shoulder.
+6.900	2.894	02.mp3	Mitsuru stands under the blossoms, a red bow at her throat.
+10.100	3.931	03.mp3	In a karaoke room under a mirror ball, Yukari sings, one hand held out.
+14.500	2.747	04.mp3	Junpei lounges on the sofa, phone to his ear, grinning.
+18.200	4.701	05.mp3	You sit apart, eyes down, tapping a glowing handheld game with a stylus, your bag beside you.
+23.300	4.502	06.mp3	Yukari sings and Junpei talks on, until the colours drain to grey and the room blurs.
+28.700	1.646	07.mp3	In the corner: End... Then black.

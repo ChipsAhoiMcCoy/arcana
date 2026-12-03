@@ -1,43 +1,43 @@
 #file Astrea/Movie_VP9/Anim/MS_Astrea_EndCredits_BG_Movi_VP9.usm
 #asset /Game/Astrea/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Astrea_EndCredits_BG_Movi_VP9.MS_Astrea_EndCredits_BG_Movi_VP9
 #id 78
-3.200	10.713	00.mp3	Everything is drawn in flat shades of blue. You walk past apartment blocks along a railing, in a school uniform with a red ribbon, a school bag in your hand. The credits roll.
-19.800	1.610	01.mp3	A drawing of Fuuka fades in.
-21.900	5.046	02.mp3	Beside it, the dormitory lounge, furniture shoved aside around a square pit in the floor.
-27.300	3.716	03.mp3	Mitsuru, in a leather jacket, kneels by a man sprawled on the ground.
-31.300	5.484	04.mp3	A golden cross-shaped key. Then a woman in a red and gold butterfly mask, holding a staff.
-37.900	1.629	05.mp3	Koromaru, the white dog.
-40.400	2.754	06.mp3	A domed shopping arcade with a fountain in the middle.
-45.600	5.663	07.mp3	The team faces a police officer, Koromaru at their feet. A question mark floats over his head.
-51.500	2.480	08.mp3	Exclamation marks pop up over all their heads.
-55.800	2.291	09.mp3	Ken, in an orange-lined hooded jacket.
-58.300	6.490	10.mp3	Inside a cluttered police box: desks, filing drawers, wanted posters and a yellow mascot statue.
-65.600	5.515	11.mp3	A police officer rests a hand on the shoulder of a small boy in a thick knit sweater and shorts.
-73.800	2.237	12.mp3	Akihiko, a bandage on his brow.
-76.500	3.218	13.mp3	A lamplit hallway, red folding chairs against the wall.
-82.000	5.696	14.mp3	A silver-haired boy in a white shirt and a red-haired girl in a school skirt stand facing each other.
-91.800	1.730	15.mp3	Junpei, in his cap, grinning.
-94.500	3.494	16.mp3	A stone fountain ringed by benches on a patterned plaza.
-100.000	6.764	17.mp3	At night by the fountain, a young man in a cap and padded jacket stands with Koromaru and others in winter coats.
-110.300	2.649	18.mp3	Mitsuru, her long hair blowing across one eye.
-114.200	4.882	19.mp3	A grand hall. A blue staircase climbs toward a round golden door glowing green.
-120.200	5.775	20.mp3	Below, a man in a dark suit stands over a small red-haired girl. She staggers back, arms up.
-126.200	1.477	21.mp3	A flash of pink and white.
-128.600	1.850	22.mp3	Yukari, in a pink cardigan.
-131.000	4.357	23.mp3	A dim, wood-paneled hallway. A wall lamp glows over a bench and a bag.
-136.400	5.926	24.mp3	Yukari, in a pink jacket, reads a yellow slip beside a woman with glasses and a green apron.
-146.300	2.531	25.mp3	Metis, a red and silver crest on her head.
-149.200	4.637	26.mp3	An ornate golden gate under an orange sky, a glowing emblem at its center.
-154.600	3.971	27.mp3	Metis and you, in your armored bodies, clasp hands on a blue floor.
-159.800	3.054	28.mp3	Pink sparks swirl around you, and your body glows white.
-164.600	2.209	29.mp3	The pictures are gone. You walk on alone.
-194.300	7.935	30.mp3	A wipe of white, and you walk along a seaside bridge. Cables rise into a cloudy sky. Wind turbines stand on the far shore.
-230.000	2.212	31.mp3	You lift a hand to your ear, then lower it.
-309.500	1.651	32.mp3	You carry your bag in front of you now.
-367.800	1.261	33.mp3	Again you touch your ear.
-396.000	1.652	34.mp3	The picture fades to plain blue.
-398.300	6.154	35.mp3	You walk beside a tall wrought-iron fence. Pink cherry blossoms blur behind it, and petals drift down.
-407.800	2.333	36.mp3	You pass a stone gatepost with an arched door.
-413.800	2.779	37.mp3	You stop and hold out your palm to the falling petals.
-419.500	3.080	38.mp3	You lower your hand, turn, and walk back toward the gate.
-424.500	2.271	39.mp3	The picture fades to blue, then to black.
+3.200	9.092	00.mp3	Everything is drawn in flat shades of blue. You walk past apartment blocks along a railing, in a school uniform with a red ribbon, a school bag in your hand. The credits roll.
+19.800	1.323	01.mp3	A drawing of Fuuka fades in.
+21.900	4.407	02.mp3	Beside it, the dormitory lounge, furniture shoved aside around a square pit in the floor.
+27.300	3.341	03.mp3	Mitsuru, in a leather jacket, kneels by a man sprawled on the ground.
+31.300	4.763	04.mp3	A golden cross-shaped key. Then a woman in a red and gold butterfly mask, holding a staff.
+37.900	1.339	05.mp3	Koromaru, the white dog.
+40.400	2.377	06.mp3	A domed shopping arcade with a fountain in the middle.
+45.600	5.042	07.mp3	The team faces a police officer, Koromaru at their feet. A question mark floats over his head.
+51.500	2.297	08.mp3	Exclamation marks pop up over all their heads.
+55.800	1.918	09.mp3	Ken, in an orange-lined hooded jacket.
+58.300	5.296	10.mp3	Inside a cluttered police box: desks, filing drawers, wanted posters and a yellow mascot statue.
+65.600	4.613	11.mp3	A police officer rests a hand on the shoulder of a small boy in a thick knit sweater and shorts.
+73.800	1.968	12.mp3	Akihiko, a bandage on his brow.
+76.500	2.697	13.mp3	A lamplit hallway, red folding chairs against the wall.
+82.000	4.824	14.mp3	A silver-haired boy in a white shirt and a red-haired girl in a school skirt stand facing each other.
+91.800	1.501	15.mp3	Junpei, in his cap, grinning.
+94.500	2.915	16.mp3	A stone fountain ringed by benches on a patterned plaza.
+100.000	5.790	17.mp3	At night by the fountain, a young man in a cap and padded jacket stands with Koromaru and others in winter coats.
+110.300	2.254	18.mp3	Mitsuru, her long hair blowing across one eye.
+114.200	4.121	19.mp3	A grand hall. A blue staircase climbs toward a round golden door glowing green.
+120.200	4.880	20.mp3	Below, a man in a dark suit stands over a small red-haired girl. She staggers back, arms up.
+126.200	1.291	21.mp3	A flash of pink and white.
+128.600	1.540	22.mp3	Yukari, in a pink cardigan.
+131.000	3.742	23.mp3	A dim, wood-paneled hallway. A wall lamp glows over a bench and a bag.
+136.400	5.010	24.mp3	Yukari, in a pink jacket, reads a yellow slip beside a woman with glasses and a green apron.
+146.300	2.195	25.mp3	Metis, a red and silver crest on her head.
+149.200	3.870	26.mp3	An ornate golden gate under an orange sky, a glowing emblem at its center.
+154.600	3.245	27.mp3	Metis and you, in your armored bodies, clasp hands on a blue floor.
+159.800	2.692	28.mp3	Pink sparks swirl around you, and your body glows white.
+164.600	1.931	29.mp3	The pictures are gone. You walk on alone.
+194.300	6.799	30.mp3	A wipe of white, and you walk along a seaside bridge. Cables rise into a cloudy sky. Wind turbines stand on the far shore.
+230.000	1.935	31.mp3	You lift a hand to your ear, then lower it.
+309.500	1.485	32.mp3	You carry your bag in front of you now.
+367.800	1.092	33.mp3	Again you touch your ear.
+396.000	1.571	34.mp3	The picture fades to plain blue.
+398.300	5.197	35.mp3	You walk beside a tall wrought-iron fence. Pink cherry blossoms blur behind it, and petals drift down.
+407.800	1.990	36.mp3	You pass a stone gatepost with an arched door.
+413.800	2.444	37.mp3	You stop and hold out your palm to the falling petals.
+419.500	2.726	38.mp3	You lower your hand, turn, and walk back toward the gate.
+424.500	1.993	39.mp3	The picture fades to blue, then to black.

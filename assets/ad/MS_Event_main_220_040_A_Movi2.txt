@@ -1,15 +1,12 @@
 #file Movie_VP9/Event/MS_Event_main_220_040_A_Movi2_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_220_040_A_Movi2_VP9.MS_Event_main_220_040_A_Movi2_VP9
 #id 66
-0.100	2.724	00.mp3	Through your eyes: Aigis's face above you, blurring.
-3.450	2.780	01.mp3	Darkness closes over her like eyelids. Black.
-7.330	4.664	02.mp3	A glowing blue butterfly flutters across the dark, trailing sparks, and is gone.
-13.130	4.230	03.mp3	From far away, the rooftop returns: Aigis on the bench, you lying still.
-26.330	1.662	04.mp3	Close, she smiles down at you.
-30.330	2.512	05.mp3	Her gloved hand rests on your hand, on your chest.
-34.330	2.834	06.mp3	A stairwell. Light floods through the doors at the top.
-38.130	2.878	07.mp3	White, then the wide rooftop. Aigis looks back.
-41.330	4.636	08.mp3	In the doorway: Mitsuru, Yukari, Akihiko, Junpei, Fuuka, Ken, and Koromaru.
-46.230	3.489	09.mp3	Junpei grins, hand on his head. Ken holds Koromaru up.
-49.930	2.283	10.mp3	Aigis faces them. She blinks slowly.
-55.630	1.831	11.mp3	Light washes everything to white.
+0.100	5.384	00.mp3	Through your eyes, Aigis's face tilts above you and blurs, as darkness closes in from top and bottom.
+5.700	5.063	01.mp3	In the black, a glowing blue butterfly flutters across, trailing sparks, and flies off into the dark.
+13.250	3.969	02.mp3	From far away, the empty rooftop fades in: Aigis on the bench, you lying still.
+26.250	5.640	03.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
+34.330	2.184	04.mp3	Light floods a stairwell through the doors at the top.
+37.930	2.641	05.mp3	On the wide rooftop, Aigis looks back over her shoulder.
+41.530	8.034	06.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
+50.730	3.095	07.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
+55.630	1.526	08.mp3	Light washes everything to white.

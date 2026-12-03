@@ -1,7 +1,7 @@
 #file Movie_VP9/Anim/MS_Event_Main_190_070_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_190_070_M_Movi_VP9.MS_Event_Main_190_070_M_Movi_VP9
 #id 10
-0.400	2.987	00.mp3	A tall, glowing tower rises into green clouds.
-4.500	2.783	01.mp3	Junpei hangs on a cross, arms tied, head down.
-7.500	2.677	02.mp3	Mitsuru and Yukari hang chained, heads bowed.
-10.400	2.837	03.mp3	You hang chained. Seven crosses stand in a row.
+0.300	3.706	00.mp3	A tall tower glows pale against churning green clouds, rising out of sight.
+4.350	2.507	01.mp3	Junpei hangs on a cross, wrists chained, head down.
+7.100	2.259	02.mp3	Mitsuru and Yukari hang chained, heads bowed.
+9.600	4.315	03.mp3	You hang chained too. Seven crosses stand in a row before tilted, ruined buildings.

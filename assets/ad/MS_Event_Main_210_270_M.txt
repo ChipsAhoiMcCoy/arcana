@@ -1,18 +1,18 @@
 #file Movie_VP9/Anim/MS_Event_Main_210_270_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_210_270_M_Movi_VP9.MS_Event_Main_210_270_M_Movi_VP9
 #id 16
-14.900	1.684	00.mp3	Tartarus's dark walls loom.
-16.800	1.866	01.mp3	A yellow moon hangs over its spire.
-19.600	2.818	02.mp3	Light bursts from the moon. The sky turns night blue.
-22.700	1.834	03.mp3	Light washes down the tower's top.
-25.000	3.070	04.mp3	Its walls dissolve into white light, piece by piece.
-28.300	1.798	05.mp3	Whole sections flicker and vanish.
-32.400	2.717	06.mp3	A school courtyard appears below. Ken looks up.
-35.500	1.365	07.mp3	Akihiko looks on.
-37.300	1.929	08.mp3	The dark tower stands against the sky.
-46.600	2.089	09.mp3	A ring of light glows at the tower's top.
-53.800	1.394	10.mp3	The school entrance, empty.
-56.600	1.765	11.mp3	You stand alone before the doors.
-59.300	1.224	12.mp3	Aigis steps forward.
-61.000	0.850	13.mp3	A full moon.
-62.300	1.459	14.mp3	From above, Aigis runs.
+14.900	2.856	00.mp3	Tartarus's dark walls rise past, stairways winding up its sides.
+18.000	2.209	01.mp3	A yellow moon hangs over its spire in the green sky.
+20.600	2.524	02.mp3	Light bursts from the moon in a wide ring, and the sky turns night blue.
+23.700	2.230	03.mp3	Light washes down the tower's top, sparks streaming up from it.
+26.500	3.123	04.mp3	Its walls dissolve into white light, piece by piece, over school roofs far below.
+30.200	1.533	05.mp3	Whole sections flicker and vanish.
+32.200	1.756	06.mp3	In the school courtyard, Ken looks up.
+34.700	1.769	07.mp3	Akihiko looks on, a plaster on his brow.
+36.800	2.259	08.mp3	The dark tower stands against the night sky, above the trees.
+46.600	3.568	09.mp3	A ring of light glows at the tower's top, and light pours down its sides.
+53.800	2.400	10.mp3	Night. The pillared school entrance stands empty between bare trees.
+56.700	1.416	11.mp3	Then you stand alone before its doors.
+58.400	1.878	12.mp3	Aigis's armoured legs step forward on the paving.
+60.800	1.290	13.mp3	A full moon shines through the clouds.
+62.500	3.456	14.mp3	From high above, Aigis runs across the paving, her long shadow trailing.

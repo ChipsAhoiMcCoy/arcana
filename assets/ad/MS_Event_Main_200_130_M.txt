@@ -1,27 +1,22 @@
 #file Movie_VP9/Anim/MS_Event_Main_200_130_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_200_130_M_Movi_VP9.MS_Event_Main_200_130_M_Movi_VP9
 #id 13
-0.400	2.292	00.mp3	Aigis stands on a bridge under a green sky.
-2.900	1.460	01.mp3	Her ear rotors glow red.
-4.900	1.933	02.mp3	Blue wings of light burst from her back.
-7.300	2.686	03.mp3	Down the road stands Ryoji, in a yellow scarf.
-10.200	1.396	04.mp3	Aigis's wings blaze.
-12.100	1.277	05.mp3	Her eye opens wide.
-13.800	3.179	06.mp3	In grey, Aigis plunges headfirst past bridge cables.
-17.200	2.785	07.mp3	She crashes into a dark mass. A white flash.
-60.100	1.967	08.mp3	Sparks and fire throw Aigis back.
-62.300	3.087	09.mp3	A giant in a ragged black cloak, a white skull mask.
-65.600	2.496	10.mp3	Aigis tumbles upside down, eyes on it.
-68.300	1.877	11.mp3	She rights herself. Rockets flare.
-70.400	2.162	12.mp3	She slams into it. Smoke billows.
-72.800	1.946	13.mp3	The skull mask looms out of the smoke.
-75.100	1.631	14.mp3	Aigis leaps and dives again.
-97.200	3.259	15.mp3	Aigis glows at the railing. Light shoots up from the bridge.
-115.850	1.477	16.mp3	Aigis's eyes glow blue.
-117.900	2.029	17.mp3	Light flakes off her. She staggers.
-134.400	4.319	18.mp3	Her Persona appears: a giant blue-armored warrior in a crested helmet.
-154.900	2.439	19.mp3	The Persona lunges down the road, lance first.
-157.600	2.842	20.mp3	Ryoji stands before it. Lightning crackles.
-164.700	1.387	21.mp3	A blazing sphere swells.
-168.150	1.576	22.mp3	Smoke rises off Aigis.
-169.950	1.789	23.mp3	One eye and her chest glow red.
+0.400	3.676	00.mp3	Under a green sky, Aigis stands on a bridge; her ear rotors spin and glow red.
+4.600	3.413	01.mp3	Blue wings of light burst from her back as a green ring glows at her feet.
+8.400	2.900	02.mp3	Down the road stands Ryoji, his long yellow scarf lifting in the wind.
+12.000	1.695	03.mp3	Her eye opens wide, a falling figure in it.
+14.200	5.489	04.mp3	In grey, Aigis plunges headfirst past the bridge cables and slams into a ragged black cloak, sparks bursting against rings of light.
+60.100	1.980	05.mp3	Sparks fly as Aigis is thrown back from a wall of light.
+62.500	2.739	06.mp3	A giant in a ragged black cloak and white skull mask stands on the bridge.
+65.550	3.657	07.mp3	Aigis tumbles headfirst, then rights herself and rockets up, firing down from her fingertips.
+69.900	1.883	08.mp3	The shots hit the giant, and smoke billows around it.
+72.300	2.564	09.mp3	Its skull mask looms out of the smoke, chains hanging from the cloak.
+75.100	2.003	10.mp3	Aigis leaps, arm outstretched, and dives at it again.
+97.200	3.150	11.mp3	A figure of blue light rises past the railing; a beam shoots up from the bridge.
+115.850	2.087	12.mp3	Blue light bursts from Aigis's chest and hurls her back.
+118.400	2.590	13.mp3	She falls through the green air and lands crouched, light flaking off her.
+134.400	4.109	14.mp3	Her Persona rises over her: a giant in glowing blue armour, its lance crackling with lightning.
+154.900	2.506	15.mp3	Her Persona charges down the road lance first, lightning trailing.
+157.900	2.718	16.mp3	Ryoji stands his ground before it, and light blazes up where they meet.
+164.700	1.460	17.mp3	A blazing white sphere swells.
+168.150	3.410	18.mp3	Aigis stands smoking on the bridge, one eye and her chest glowing red.

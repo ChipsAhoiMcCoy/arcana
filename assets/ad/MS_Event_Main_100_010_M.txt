@@ -1,40 +1,32 @@
 #file Movie_VP9/Anim/MS_Event_Main_100_010_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_100_010_M_Movi_VP9.MS_Event_Main_100_010_M_Movi_VP9
 #id 0
-0.400	4.690	00.mp3	A seaside promenade. A blue-haired boy in a black uniform sits on a bench.
-6.800	1.409	01.mp3	He puts on his headphones.
-9.500	3.419	02.mp3	His music player scrolls to a song: Full Moon Full Life.
-15.300	3.991	03.mp3	In stark blue and white, he walks down a back alley, hands in pockets.
-20.200	1.383	04.mp3	He looks up at the buildings.
-24.500	1.363	05.mp3	Blue butterflies swarm.
-26.200	1.593	06.mp3	Two faces, splashed blue.
-28.200	1.600	07.mp3	A blue city from high above.
-30.000	2.004	08.mp3	A white crow on a red traffic light.
-33.200	1.678	09.mp3	A schoolgirl leaps off a building.
-35.600	3.756	10.mp3	A dark-haired girl in a pink cardigan paints her lips red at a mirror.
-40.200	2.403	11.mp3	A young man in a black cap walks down steps.
-43.100	2.251	12.mp3	He waves; the glass behind him is cracked.
-45.600	2.294	13.mp3	A red-haired woman races a motorcycle.
-48.300	3.761	14.mp3	A train. A silver-haired boy, a man in a beanie, a small boy.
-52.600	2.782	15.mp3	Green sky. A giant clock over a glowing tower.
-55.600	3.751	16.mp3	A boy on a sofa shoots his own head; a blue giant bursts out.
-59.600	1.662	17.mp3	A man bows by a contract.
-61.800	2.369	18.mp3	A woman in blue holds a red spider lily.
-64.400	1.715	19.mp3	A girl with arrows shoots her head.
-66.700	1.618	20.mp3	The capped youth fires at his head.
-68.800	1.925	21.mp3	A silver-haired boy raises his fists.
-71.000	1.299	22.mp3	A woman with a rapier.
-72.500	2.865	23.mp3	A girl in headphones; a spirit holds her in a sphere.
-75.600	3.549	24.mp3	Red shrine gates over stone stairs. A white dog at the top.
-79.400	2.790	25.mp3	A rooftop wind turbine. A girl at the railing.
-82.400	2.758	26.mp3	A striped sweater. A long-haired figure at monitors.
-85.400	3.991	27.mp3	The blue-haired boy drifts past a yellow moon. A winged figure fills it.
-89.600	2.340	28.mp3	The moon thins. Red drips into a pool.
-92.200	1.493	29.mp3	A figure hangs upside down.
-93.900	3.819	30.mp3	A red-haired girl with a machine body kneels. Tarot cards ring her.
-99.000	2.254	31.mp3	A blonde girl's mechanical eye closes.
-101.900	2.272	32.mp3	A blonde machine girl in a glowing capsule.
-104.400	2.578	33.mp3	Faces flash: a girl winks; the capped youth.
-107.200	2.197	34.mp3	A teal-haired girl. A red-haired girl.
-109.600	4.487	35.mp3	The blue-haired boy stands, friends in silhouette behind, and tosses up his player.
-114.600	1.798	36.mp3	Title: Persona 3 Reload.
+0.300	6.259	00.mp3	On a sunlit seaside promenade by the bay, a blue-haired boy in a black uniform walks to the railing and sits on a bench.
+6.900	1.714	01.mp3	He slips white headphones over his ears.
+9.500	4.760	02.mp3	His silver music player says HELLO!, then scrolls past Burn My Dread to Full Moon Full Life.
+15.400	8.368	03.mp3	In stark blue and white, he walks down a back alley of pipes and air-conditioner fans, hands in his pockets, then stops and looks up at the buildings towering over him.
+24.100	4.002	04.mp3	Blue butterflies swarm his eye, and two blue-splashed faces meet, lips almost touching.
+28.500	4.165	05.mp3	Over the blue city, a white crow perches on a traffic light as its red lamp glows.
+33.400	1.522	06.mp3	A schoolgirl leaps off a building.
+35.500	3.822	07.mp3	In a bedroom mirror, a dark-haired girl in a pink cardigan paints her lips red.
+40.200	4.272	08.mp3	A young man in a black cap strolls down some steps and waves, the glass behind him cracked.
+44.700	2.733	09.mp3	A red-haired woman in a helmet races a motorcycle down a highway.
+48.000	4.275	10.mp3	On a train sit a silver-haired boy in a red vest, a man in a beanie and a small boy.
+52.600	2.164	11.mp3	Under a green sky, a tower glows by giant clocks.
+55.200	3.615	12.mp3	A boy on a sofa puts a gun to his head and fires; a blue giant bursts out in shards.
+59.600	1.632	13.mp3	A man bows by a contract that burns away.
+61.700	2.184	14.mp3	A woman in blue cradles a red spider lily.
+64.500	3.874	15.mp3	A girl with a bow fires a gun at her head; the capped young man fires at his and swings a sword.
+68.900	4.084	16.mp3	A silver-haired boy raises his fists, and a long-haired woman lunges with a rapier.
+73.250	1.732	17.mp3	A girl in headphones floats in a glass sphere.
+75.300	3.650	18.mp3	Red shrine gates rise over stone stairs; a white dog sits at the top.
+79.200	2.996	19.mp3	On a rooftop by a wind turbine, a girl stands at the railing.
+82.400	2.873	20.mp3	A striped sleeve reaches toward a long-haired figure at a wall of monitors.
+85.900	3.494	21.mp3	The blue-haired boy drifts past a yellow moon, and a winged figure fills it.
+89.800	3.733	22.mp3	The moon thins and drips red into a pool, where a figure hangs upside down.
+94.000	4.892	23.mp3	A red-haired girl with a machine body kneels on a bridge under a red sky, tarot cards circling her.
+99.100	1.962	24.mp3	A blonde girl's mechanical eye closes.
+101.600	2.395	25.mp3	A blonde machine girl stands in a glowing capsule.
+104.200	2.980	26.mp3	A girl in a pink cardigan winks; the capped young man and a teal-haired girl turn.
+107.900	5.617	27.mp3	With his friends and a white dog gathered behind, the blue-haired boy steps forward and tosses up his music player.
+114.600	3.998	28.mp3	Its label reads PERSONA3, and the title appears: Persona 3 Reload.

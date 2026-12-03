@@ -2,11 +2,29 @@
  "movie": "MS_Event_Main_100_025_M",
  "title": "Time waits for no one",
  "cues": [
-  {"at": 0.3, "text": "A blue butterfly in a shaft of light."},
-  {"at": 2.4, "text": "Words appear: Time waits for no one. All are equal in its flow, all lives borne to their ends."},
-  {"at": 8.6, "text": "You, who would protect the glimmer of the finite future."},
-  {"at": 11.9, "text": "You have a single year. Go forth, and live in the time given to you."},
-  {"at": 16.9, "text": "Even in these halcyon days of repose, let your heart guide you, and never stray from its path."},
-  {"at": 23.0, "text": "The butterfly fades; the words dim to black."}
+  {
+   "at": 0.2,
+   "text": "A blue butterfly flutters in a shaft of pale light, trailing sparkles."
+  },
+  {
+   "at": 3.5,
+   "text": "White words appear: Time waits for no one. All are equal in its flow, all lives borne to their ends."
+  },
+  {
+   "at": 9.0,
+   "text": "You, who would protect the glimmer of the finite future."
+  },
+  {
+   "at": 11.9,
+   "text": "You have a single year... Go forth, and live in the time given to you."
+  },
+  {
+   "at": 16.9,
+   "text": "Even in these halcyon days of repose, let your heart guide you, and never stray from its path."
+  },
+  {
+   "at": 22.9,
+   "text": "The butterfly flutters among the words, then everything fades to black."
+  }
  ]
 }

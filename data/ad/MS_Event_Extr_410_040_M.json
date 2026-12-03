@@ -2,77 +2,20 @@
  "movie": "MS_Event_Extr_410_040_M",
  "title": "S.E.E.S. march together",
  "cues": [
-  {
-   "at": 0.3,
-   "text": "A great golden clock face, in white light."
-  },
-  {
-   "at": 2.8,
-   "text": "Dark pillars tower overhead; blue light streaks between them."
-  },
-  {
-   "at": 6.2,
-   "text": "From behind, you and your friends walk toward a bright opening."
-  },
-  {
-   "at": 10.6,
-   "text": "Akihiko, gloved fist in his palm, walks on."
-  },
-  {
-   "at": 14.9,
-   "text": "Mitsuru, a rapier at her hip, glances back, then turns away."
-  },
-  {
-   "at": 18.5,
-   "text": "Her long hair sways as she walks."
-  },
-  {
-   "at": 20.7,
-   "text": "Boots stride across a blue carpet."
-  },
-  {
-   "at": 22.65,
-   "text": "Junpei tips his cap."
-  },
-  {
-   "at": 24.5,
-   "text": "A sword on his back, he smirks."
-  },
-  {
-   "at": 26.6,
-   "text": "Bull heads carved on a pillar."
-  },
-  {
-   "at": 29.6,
-   "text": "Fuuka, a hand on her headset, looks back, then follows the others."
-  },
-  {
-   "at": 33.4,
-   "text": "They walk between the pillars."
-  },
-  {
-   "at": 37.5,
-   "text": "Yukari tugs her jacket straight, arrows on her back."
-  },
-  {
-   "at": 41.7,
-   "text": "Red S.E.E.S. armbands, one after another."
-  },
-  {
-   "at": 45.0,
-   "text": "You stand still, looking up; a giant clock face behind you."
-  },
-  {
-   "at": 49.6,
-   "text": "You turn and walk into the light."
-  },
-  {
-   "at": 54.3,
-   "text": "A huge golden clock gleams."
-  },
-  {
-   "at": 57.5,
-   "text": "The six of you walk forward side by side: Mitsuru, Fuuka, Yukari, you, Junpei, Akihiko."
-  }
+  {"at": 0.30, "text": "A great golden clock face glows in white light."},
+  {"at": 2.90, "text": "Dark pillars tower overhead, blue light streaking between them."},
+  {"at": 6.30, "text": "From behind, you and your friends walk toward a bright opening."},
+  {"at": 9.20, "text": "Akihiko grips his wrist and flexes his gloved hand into a fist, then looks ahead and walks on."},
+  {"at": 14.80, "text": "Mitsuru, a rapier at her hip, glances back at the others, then turns away, her long hair swaying as she walks."},
+  {"at": 20.80, "text": "Boots stride across a blue carpet."},
+  {"at": 22.60, "text": "Junpei, a sword on his back, touches his cap brim and smirks."},
+  {"at": 26.40, "text": "Carved bull heads on the pillars catch blue light."},
+  {"at": 29.00, "text": "Fuuka, a hand on her headset, looks back, then follows the others along the carpet."},
+  {"at": 33.30, "text": "They stride on between the pillars."},
+  {"at": 35.70, "text": "Yukari tugs her jacket straight, a quiver of arrows on her back."},
+  {"at": 39.70, "text": "You tug at your sleeve, then red S.E.E.S. armbands pass one after another, each with a number."},
+  {"at": 45.20, "text": "You stand still, looking up, a giant clock face behind you, then turn away."},
+  {"at": 50.20, "text": "You walk on into the light, toward a huge golden clock."},
+  {"at": 57.40, "text": "The six of you walk forward side by side: Mitsuru, Fuuka, Yukari, you, Junpei and Akihiko."}
  ]
 }

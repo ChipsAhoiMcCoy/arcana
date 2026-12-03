@@ -2,9 +2,9 @@
  "movie": "MS_Event_Main_140_140_M",
  "title": "Ferry to the island",
  "cues": [
-  {"at": 0.2, "text": "From high above, a white ferry crosses a bright blue sea."},
-  {"at": 24.0, "text": "On deck, Akihiko checks his watch."},
-  {"at": 29.0, "text": "Yukari, in a pink camisole, grips the rail, hair blowing."},
-  {"at": 32.6, "text": "The ferry heads toward a green, hilly island."}
+  {"at": 0.2, "text": "From high above, a white ferry crosses a bright blue sea, trailing a wake."},
+  {"at": 24.0, "text": "Akihiko checks his watch. Mitsuru, arms folded."},
+  {"at": 29.0, "text": "Yukari grips the rail in a pink camisole, the wind blowing her hair."},
+  {"at": 32.8, "text": "The ferry heads on toward a hilly green island."}
  ]
 }
