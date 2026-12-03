@@ -497,6 +497,31 @@ uint16_t pad_a() { return input::layer_open() ? 0 : (input::real_buttons() & a_m
 bool g_battle = false;        // the scene loaded is a battle's (playing_event): held by its rate, not paused
 float g_rate = 1.0f;          // a held battle scene's play rate before the box held it
 bool g_box_over_msg = false;  // the box came up over a battle line's window that waits for the player (see tick)
+bool g_theurgy = false;       // the scene loaded is a Theurgy's
+
+// A held battle scene's sounds that are already playing. The rate hold stops a sequence's keys, not a CRI cue one of
+// them started, and a Theurgy's cry is not in its sequences at all: BP_BtlTheurgiaController calls
+// PlayVoiceTheurgia in the frame it plays them, so the cry played on under the box and ran ahead of the picture (the
+// user's report, 2026-12-03). The box pauses the CRI categories they play in (AtomCategory.PauseByName) and lets them
+// go with the scene. A Theurgy's music is its own too (BGM); a boss entrance's music plays on, as it does under a
+// story scene's held line. SYSTEM (the box's own cues) is never paused.
+constexpr const char16_t* kHeldCategories[] = {u"SE", u"VOICE_EVENT", u"VOICE_BATTLE", u"BGM"};
+int g_cats_held = 0;   // how many of kHeldCategories the box paused (0: none)
+
+void hold_categories(int n) {
+  if (n == g_cats_held) return;
+  for (int i = 0; i < (int)std::size(kHeldCategories); ++i) {
+    const bool want = i < n, had = i < g_cats_held;
+    if (want == had) continue;
+    std::u16string name = kHeldCategories[i];
+    call_static("AtomCategory", "PauseByName", [&](Params& p) {
+      p.set<FString>("CategoryName", make_fstring(name));
+      p.set<uint8_t>("bPause", want ? 1 : 0);
+    });
+  }
+  log::writef("ad: scene sound {}", n ? (n == 4 ? "paused with its music" : "paused") : "goes on");
+  g_cats_held = n;
+}
 
 void set_rate(UObject* player, float r) {
   if (UFunction* fn = find_function(class_of(player), "SetPlayRate")) { Params p(fn); p.set<float>("PlayRate", r); call(player, p); }
@@ -531,7 +556,9 @@ void hold_source(bool on) {
   if (on) {
     if (r > kHeldRate * 2) { g_rate = r; set_rate(ev, kHeldRate); }
     if (sound && call_ret<float>(sound, "GetPlayRate", 1.0f) > kHeldRate * 2) set_rate(sound, kHeldRate);
+    hold_categories(g_theurgy ? 4 : 3);
   } else {
+    hold_categories(0);
     const float back = g_rate > kHeldRate * 2 ? g_rate : 1.0f;
     if (r <= kHeldRate * 2) set_rate(ev, back);
     if (sound && call_ret<float>(sound, "GetPlayRate", 1.0f) <= kHeldRate * 2) set_rate(sound, back);
@@ -562,6 +589,7 @@ void close_box(bool resume, bool cut = true) {
   if (g_box < 0) return;
   if (cut && g_cur >= 0) audio::narrate_stop();   // gone on before the narrator finished: the cue is logged cut
   if (resume) { hold_source(false); g_releasing = true; }
+  hold_categories(0);   // the scene may have gone under the box: its sounds are never left paused
   input::set_swallow_prompt(0);
   g_box = -1;
   g_box_go = false;
@@ -681,6 +709,7 @@ bool tick_scene() {
     stop_all();
     g_key = key_of(c.movie);
     g_battle = c.battle;
+    g_theurgy = c.theurgy;
     g_mode = mode;
     g_once = once;
     g_speed = speed;
