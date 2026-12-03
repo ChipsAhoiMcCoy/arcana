@@ -105,55 +105,54 @@ const Model kModels[] = {
         "tie sits at the neck, and every fingertip ends in a glossy red-painted nail. Bolted over the face with "
         "silver spikes is the long teal-blue mask marked I, round black eyeholes over a small downturned mouth."},
   {"Em0012_000",  // Laughing Table
-        "A small conjuror's table come to life, with the four tools of the tarot magician floating in a tower above "
-        "it. The table stands on thin dark legs that splay out into curling feet, draped in a dusty grey-brown "
-        "cloth with a faint cobweb pattern and a frayed, striped hem, and bolted to its front is a long teal-blue "
-        "mask marked I, round black eyeholes over a small downturned mouth. Above it hang a plain pewter goblet, a "
-        "single-edged steel blade standing point-up out of it, a flat dark disc, and on top a gnarled wooden club "
-        "with a lumpy knob."},
+        "A small table draped in cloth, with four objects floating one above another over it. The table stands on "
+        "thin dark legs that splay out into curling feet, its cloth a dusty grey-brown with a faint cobweb pattern "
+        "and a frayed, striped hem, and bolted to its front is a long teal-blue mask marked I, round black eyeholes "
+        "over a small downturned mouth. Above it hang a plain pewter goblet, a single-edged steel blade standing "
+        "point-up out of it, a flat dark disc, and on top a gnarled wooden club with a lumpy knob."},
   {"Em0012_001",  // Grievous Table
-        "A small conjuror's table come to life, with the four tools of the tarot magician floating in a tower above "
-        "it. The table stands on thin dark legs that splay into curling feet, draped in a harlequin cloth of red "
-        "and black diamonds hemmed in gold, a long teal-blue mask marked I bolted to its front. Above it hang a "
-        "black goblet ringed with red flame-shaped points, a red-hilted sword with a blade of glowing amber "
-        "crystal, a flat red disc, and on top a gnarled wooden crook curled like a question mark around a red orb."},
+        "A small table draped in cloth, with four objects floating one above another over it. The table stands on "
+        "thin dark legs that splay into curling feet, its cloth a harlequin pattern of red and black diamonds "
+        "hemmed in gold, a long teal-blue mask marked I bolted to its front. Above it hang a black goblet ringed "
+        "with red flame-shaped points, a red-hilted sword with a blade of amber crystal, a flat red disc, and on "
+        "top a gnarled wooden crook curled like a question mark around a red orb."},
   {"Em0012_002",  // Angry Table
-        "A small conjuror's table come to life, with the four tools of the tarot magician floating in a tower above "
-        "it. The table stands on thin dark legs that splay into curling feet, draped in a cloth split down the "
-        "middle, red and royal blue in front, yellow and black behind, with a heavy gold fringe, a long teal-blue "
-        "mask marked I bolted to its front. Above it hang a tan goblet banded with dark triangles, a straight steel "
-        "sword with a gold crossguard, a flat gold disc, and on top a gnarled wooden crook shod in silver."},
+        "A small table draped in cloth, with four objects floating one above another over it. The table stands on "
+        "thin dark legs that splay into curling feet, its cloth split down the middle, red and royal blue in front, "
+        "yellow and black behind, with a heavy gold fringe, a long teal-blue mask marked I bolted to its front. "
+        "Above it hang a tan goblet banded with dark triangles, a straight steel sword with a gold crossguard, a "
+        "flat gold disc, and on top a gnarled wooden crook shod in silver."},
   {"Em0012_003",  // Terminal Table
-        "A small conjuror's table come to life, with the four tools of the tarot magician floating in a tower above "
-        "it. The table stands on pale silver legs that splay into curling feet, draped in a white lace cloth, a "
-        "long teal-blue mask marked I bolted to its front. Above it hang a dark blue-black goblet shaped like a "
-        "wine glass, a slender silver rapier with an ornate swept hilt rising from it, a thin silver disc, and on "
-        "top a slim navy rod banded in gold, crowned with a small gold cross and ending in a spike."},
+        "A small table draped in cloth, with four objects floating one above another over it. The table stands on "
+        "pale silver legs that splay into curling feet, its cloth white lace, a long teal-blue mask marked I bolted "
+        "to its front. Above it hang a dark blue-black goblet shaped like a wine glass, a slender silver rapier "
+        "with an ornate swept hilt rising from it, a thin silver disc, and on top a slim navy rod banded in gold, "
+        "crowned with a small gold cross and ending in a spike."},
   {"Em0013_000",  // Magical Magus
-        "A tall robed sorcerer in a jester's hood, standing before a vast black shape that rises into two gigantic "
+        "A tall robed figure in a jester's hood, standing before a vast black shape that rises into two gigantic "
         "hands, their long fingers spread wide on either side like a curtain thrown open. Its long robe falls in "
         "bold black and white stripes, the flared sleeves trimmed in studded navy, small white hands held open at "
         "its sides. A studded navy collar meets at a round gold cross brooch, and a navy sash hangs to the hem. A "
         "white two-pointed hood curls down into horns, a gold ring at each tip, around the long teal-blue mask "
         "marked I."},
   {"Em0013_001",  // Venomous Magus
-        "A tall robed sorcerer in a jester's hood, standing before a vast black shape that rises into two gigantic "
+        "A tall robed figure in a jester's hood, standing before a vast black shape that rises into two gigantic "
         "hands, their long fingers spread wide on either side like a curtain thrown open. Its robe is candy-pink "
         "scattered with purple stars, the wide sleeves lined in orange-gold, pink hands open at its sides. A gold "
         "collar set with green gems meets at a round brooch of teal stones, and a pink sash hangs to the hem. A "
         "starry pink two-pointed hood curls down into horns, a gold ring at each tip, around the long teal-blue "
         "mask marked I."},
   {"Em0013_002",  // Prime Magus
-        "A tall robed sorcerer in a jester's hood, standing before a vast black shape that rises into two gigantic "
+        "A tall robed figure in a jester's hood, standing before a vast black shape that rises into two gigantic "
         "hands, their long fingers spread wide on either side like a curtain thrown open. Its robe is deep crimson "
         "striped in darker red, the wide sleeves cuffed in gold, cream hands open at its sides. A gold collar set "
         "with purple stones meets at a jewelled brooch, and a gold band of purple gems runs to the hem. A crimson "
         "two-pointed hood curls down into horns, a gold ring at each tip, around the long teal-blue mask marked I."},
   {"Em0013_003",  // Grand Magus
-        "A tall robed sorcerer in a jester's hood, standing before two gigantic hands that spread their long "
-        "fingers wide on either side, but here they are pale, mint fading to sky blue, and the mass beneath them "
-        "blushes lavender and pink toward the floor. Its robe shimmers in stripes of buttery yellow and aqua, the "
-        "wide sleeves trimmed in silver, aqua hands open at its sides, a silver collar studded with teal. A "
+        "A tall robed figure in a jester's hood, standing before two gigantic hands that spread their long fingers "
+        "wide on either side, but here they are pale, mint fading to sky blue, and the mass beneath them blushes "
+        "lavender and pink toward the floor. Its robe shimmers in stripes of buttery yellow and aqua, the wide "
+        "sleeves trimmed in silver, aqua hands open at its sides, a silver collar studded with teal. A "
         "mint-and-yellow two-pointed hood curls down into horns, a silver ring at each tip, around the long "
         "teal-blue mask marked I."},
   {"Em0021_000",  // Loathsome Tiara
@@ -188,62 +187,63 @@ const Model kModels[] = {
         "A floating head with no body, a long mane of wavy indigo-violet hair hanging beneath it in ragged, "
         "tentacle-like locks. The dark grey face is blank but for a rose-pink butterfly-wing domino mask edged in "
         "silver. On its head sits a teal-green crown with gold leaf-shaped points, and rising from it a tall "
-        "arching hoop of riveted bronze topped with a spearhead finial, framing a thick holy book standing upright: "
+        "arching hoop of riveted bronze topped with a spearhead finial, framing a thick book standing upright: "
         "brown leather, an olive-green panel on its cover and a raised cross within."},
   {"Em0022_001",  // Tome of Persecution
         "A floating head with no body, a long mane of wavy candy-pink hair hanging beneath it in ragged, "
         "tentacle-like locks that deepen to magenta at the tips. The dark grey face is blank but for a rose-pink "
         "butterfly-wing domino mask edged in silver. On its head sits a pale blue crown with leafy green points, "
         "and rising from it a tall arching hoop of riveted moss-green metal topped with a silver finial, framing a "
-        "thick holy book standing upright: a mauve-pink tome with a sky-blue panel and a bright gold cross on its "
-        "cover."},
+        "thick book standing upright: a mauve-pink tome with a sky-blue panel and a bright gold cross on its cover."},
   {"Em0022_002",  // Silent Book
         "A floating head with no body, a long mane of wavy dark navy-blue hair hanging beneath it in ragged, "
         "tentacle-like locks. The dark grey face is blank but for a rose-pink butterfly-wing domino mask edged in "
         "silver. On its head sits a steel-blue crown set with small red stones, and rising from it a tall arching "
-        "hoop of riveted steel-blue metal topped with a spearhead finial, framing a thick holy book standing "
-        "upright: charcoal-black, a blood-red panel on its cover and a darker red cross within."},
+        "hoop of riveted steel-blue metal topped with a spearhead finial, framing a thick book standing upright: "
+        "charcoal-black, a blood-red panel on its cover and a darker red cross within."},
   {"Em0022_003",  // Morbid Book
         "A floating head with no body, a long mane of wavy pale cream-blonde hair hanging beneath it in ragged, "
         "tentacle-like locks, the face a light grey. It is blank but for a rose-pink butterfly-wing domino mask "
         "edged in silver. On its head sits a teal and navy crown with gold points, and rising from it a tall "
-        "arching hoop of riveted brass topped with a spearhead finial, framing a thick holy book standing upright: "
+        "arching hoop of riveted brass topped with a spearhead finial, framing a thick book standing upright: "
         "silvery white, a gold panel on its cover and a raised gold cross within."},
   {"Em0023_000",  // Tranquil Idol
-        "A slender, faceless woman of smooth dark slate grey, sitting cross-legged in meditation on a floating "
-        "stepped pedestal of dark stone that narrows to a point beneath her like an upside-down pyramid. Her long, "
-        "thin arms reach down to either side, hands resting on the pedestal's edge. She is bare and smooth as a "
-        "statue, with a woman's breasts and narrow waist, a rose-pink butterfly-wing domino mask over her eyes. A "
-        "crimson veil edged in gold falls from her head like a hood and spreads into wide wings across the stone, "
-        "above a green band of bronze studs."},
+        "A slender woman of smooth dark slate grey, sitting cross-legged on a floating stepped pedestal of dark "
+        "stone that narrows to a point beneath her like an upside-down pyramid, long, thin arms reaching down to "
+        "its edge. She is nude and smooth as a doll, no nipples on her breasts, her groin featureless above her "
+        "crossed ankles, her face blank below a rose-pink butterfly-wing domino mask. A crimson veil edged in gold "
+        "covers her head like a hood and hangs down her back, leaving her front bare, then spreads into wide wings "
+        "across the stone, above a green band of bronze studs."},
   {"Em0023_001",  // Liberating Idol
-        "A slender, faceless woman of smooth dusky grey, sitting cross-legged in meditation on a floating stepped "
-        "pedestal of magenta stone that narrows to a point beneath her. Her long, thin arms reach down, hands "
-        "resting on its edge. She is bare and smooth as a statue, with a woman's breasts and a rose-pink "
-        "butterfly-wing domino mask, and a pale sea-green veil falls from her head and spreads wide across the "
-        "stone. Behind her rises a tall magenta throne-back with an indigo panel, crowned by a great spoked wheel "
-        "with a golden sunburst at its hub."},
+        "A slender woman of smooth dusky grey, sitting cross-legged on a floating stepped pedestal of magenta stone "
+        "that narrows to a point beneath her, long, thin arms reaching down to its edge. She is nude and smooth as "
+        "a doll, no nipples on her breasts, her groin featureless above her crossed ankles, her face blank below a "
+        "rose-pink butterfly-wing domino mask. A pale sea-green veil hangs from her head down her back, leaving her "
+        "front bare, and spreads wide across the stone. Behind her rises a tall magenta throne-back with an indigo "
+        "panel, crowned by a great spoked wheel with a golden sunburst at its hub."},
   {"Em0023_002",  // Ruinous Idol
-        "A slender, faceless woman of smooth charcoal grey, sitting cross-legged in meditation on a floating "
-        "stepped pedestal of tarnished brass. Her long, thin arms reach down, hands resting on its edge. She is "
-        "bare and smooth as a statue, with a woman's breasts and a rose-pink butterfly-wing domino mask, and a "
-        "cream veil traced in gold spreads wide across the brass. Behind her rises a brass throne-back with a "
-        "royal-blue panel, topped by two spoked wheels stacked in a blue oval, a crescent moon at the upper hub and "
-        "a sunburst at the lower, a star on either side."},
+        "A slender woman of smooth charcoal grey, sitting cross-legged on a floating stepped pedestal of tarnished "
+        "brass, long, thin arms reaching down to its edge. She is nude and smooth as a doll, no nipples on her "
+        "breasts, her groin featureless above her crossed ankles, her face blank below a rose-pink butterfly-wing "
+        "domino mask. A cream veil traced in gold hangs down her back, leaving her front bare, and spreads wide "
+        "across the brass. Behind her a brass throne-back with a royal-blue panel is topped by two spoked wheels "
+        "stacked in a blue oval, a crescent moon at the upper hub, a sunburst at the lower, a star either side."},
   {"Em0023_003",  // Vehement Idol
-        "A slender, faceless woman of smooth icy pale blue, sitting cross-legged in meditation on a floating "
-        "stepped pedestal of sea-green stone ringed with coloured jewels. Her long, thin arms reach down, hands "
-        "resting on its edge. She is bare and smooth as a statue, with a woman's breasts and a rose-pink "
-        "butterfly-wing domino mask, and a long peachy-blonde veil flows from her head like hair, blushing pink "
-        "where it spreads across the stone. Behind her stands a pale blue throne-back with an olive-gold panel, "
-        "crowned by a silvery full moon in navy rings, star-tipped rays bursting from it."},
+        "A slender woman of smooth icy pale blue, sitting cross-legged on a floating stepped pedestal of sea-green "
+        "stone ringed with coloured jewels, long, thin arms reaching down to its edge. She is nude and smooth as a "
+        "doll, no nipples on her breasts, her groin featureless above her crossed ankles, her face blank below a "
+        "rose-pink butterfly-wing domino mask. A long peachy-blonde veil falls like hair down her back and beside "
+        "her body, leaving her front bare, turning pink where it spreads across the stone. Behind her a pale blue "
+        "throne-back with an olive-gold panel is crowned by a silvery full moon in navy rings, star-tipped rays "
+        "bursting from it."},
   {"Em0023_004",  // ?
-        "A slender, faceless woman of smooth deep teal green, sitting cross-legged in meditation on a floating "
-        "stepped pedestal of weathered bronze whose point breaks off into raw rock. Her long, thin arms reach down, "
-        "hands resting on its edge. She is bare and smooth as a statue, with a woman's breasts and a rose-pink "
-        "butterfly-wing domino mask, and a pale blue hood falls into a royal-blue veil edged in gold, spread wide "
-        "across the stone. Behind her a bronze throne-back frames a silver tablet carved with script, ivy spilling "
-        "over it, crowned by two stacked wheels of sun and moon."},
+        "A slender woman of smooth deep teal green, sitting cross-legged on a floating stepped pedestal of "
+        "weathered bronze whose point breaks off into raw rock, long, thin arms reaching down to its edge. She is "
+        "nude and smooth as a doll, no nipples on her breasts, her groin featureless above her crossed ankles, her "
+        "face blank below a rose-pink butterfly-wing domino mask. A pale blue hood falls into a gold-edged "
+        "royal-blue veil down her back, leaving her front bare, spread wide across the stone. Behind her a bronze "
+        "throne-back frames a silver tablet carved with script, ivy spilling over it, crowned by two stacked wheels "
+        "of sun and moon."},
   {"Em0031_000",  // Lightning Eagle
         "A great raven-black bird of prey standing upright on long scaly legs with red-tipped talons, huge ragged "
         "wings spread wide and a long tail sweeping behind. Over its dark, beak-like face sits an ivory mask with "
@@ -269,70 +269,75 @@ const Model kModels[] = {
         "hugs its breast under a white pleated ruff. Its face is an ivory mask with closed eyes, a tall crown-like "
         "point, the numeral III on its brow and a small gold ring at one cheek."},
   {"Em0032_000",  // Creation Relic
-        "A mother carved in warm, grain-streaked wood, seated upright on a tall throne of dark iron-grey stone, a "
-        "small wooden child held against her chest in one arm while her other hand lifts a heavy iron ball before "
-        "her. Her long hair falls over her shoulders from under a tall flat-topped hat, and her face is hidden by "
-        "an ivory mask with closed eyes, a crown-like point and the numeral III on the brow. Beside the throne hang "
-        "five long, slender iron spearheads in a row, all aimed ahead."},
+        "A woman carved in warm, grain-streaked wood, seated upright on a tall throne of dark iron-grey stone set "
+        "with small clear crystals down its back, a small wooden child held against her chest in one arm while her "
+        "other hand lifts a heavy iron ball before her. Her long hair falls to her shoulders from under a tall "
+        "flat-topped hat, and her face is hidden by an ivory mask with closed eyes, a crown-like point and the "
+        "numeral III on the brow. Behind the throne float long, slender iron spearheads in five stacked rows, all "
+        "pointing forward at its back."},
   {"Em0032_001",  // Constancy Relic
-        "A mother carved as a weathered statue, seated upright on a tall throne of glossy black stone studded with "
+        "A woman carved as a weathered statue, seated upright on a tall throne of glossy black stone studded with "
         "small clear crystals down its back. Her robe and tall flat-topped hat are a mottled jade green like old "
         "bronze, her skin and flowing hair a blue-grey, and she cradles a small grey child against her chest while "
         "her other hand lifts a pale tan ball. An ivory mask with closed eyes, a crown-like point and the numeral "
-        "III hides her face. Five long spearheads of glassy pale green hang in a row beside her, aimed ahead."},
+        "III hides her face. Long spearheads of glassy pale green float behind the throne in five stacked rows, "
+        "pointing forward at its back."},
   {"Em0032_002",  // Heartless Relic
-        "A mother carved as a statue, seated upright on a tall throne of glossy black stone set with small clear "
+        "A woman carved as a statue, seated upright on a tall throne of glossy black stone set with small clear "
         "crystals down its back. Her robe and tall flat-topped hat are a deep navy blue, her skin and long, flowing "
         "hair a chalky pale grey, and a small grey child clings to her chest in one arm while her other hand lifts "
         "a dark grey ball. An ivory mask with closed eyes, a crown-like point and the numeral III hides her face. "
-        "Five long, slender white-silver spearheads hang in a row beside her, aimed ahead."},
+        "Long, slender white-silver spearheads float behind the throne in five stacked rows, pointing forward at "
+        "its back."},
   {"Em0032_003",  // Change Relic
-        "A mother carved entirely from pale cream limestone, seated upright on a stone throne: her robe, her long "
+        "A woman carved entirely from pale cream limestone, seated upright on a stone throne: her robe, her long "
         "hair, her tall flat-topped hat, the small child held to her chest and the throne all one weathered stone. "
         "Behind the throne bursts a great fan of flat stone rays, a sunburst crowned by one tall central spike that "
         "towers over her head. In her free hand she lifts a small golden ball, and her face is hidden by a pinkish "
-        "ivory mask with closed eyes, a crown-like point and the numeral III. Five long stone spearheads hang "
-        "beside her, aimed ahead."},
+        "ivory mask with closed eyes, a crown-like point and the numeral III. Long stone spearheads float behind it "
+        "all in five stacked rows, pointing forward."},
   {"Em0032_004",  // ?
-        "A mother carved as a statue, seated upright on a tall throne of dusky purple stone set with small clear "
+        "A woman carved as a statue, seated upright on a tall throne of dusky purple stone set with small clear "
         "crystals down its back. Her robe and tall flat-topped hat are a dull khaki gold trimmed with dusky purple, "
         "her skin and long, flowing hair pale grey. One arm holds a small grey child to her chest; the other hand "
         "lifts a bright red ball, round and glossy as an apple. An ivory mask with closed eyes, a crown-like point "
-        "and the numeral III hides her face. Five long silver spearheads hang beside her, aimed ahead."},
+        "and the numeral III hides her face. Long silver spearheads float behind the throne in five stacked rows, "
+        "pointing forward at its back."},
   {"Em0033_000",  // Elegant Mother
-        "A tall, slender woman with a sleek, featureless black body, lounging sideways on an ornate chaise longue, "
-        "both long black legs stretched up along the seat and her arms draped over its sides, clawed fingers "
-        "dangling. The chaise is bottle-green upholstery framed in copper-brown wrought scrolls. A floor-length "
-        "dark navy-violet coat with gold piping spills to the ground from a huge shaggy tawny fur collar, with "
-        "pearls and gold chains at her throat. An ivory mask with closed eyes, a crown-like point and the numeral "
-        "III sits under a tall black hat, straight magenta locks at her cheeks."},
+        "A tall, slender woman with a featureless black body, sitting at one end of an ornate chaise longue, both "
+        "long bare legs held straight out along it above the seat, clawed hands dangling over its sides. The chaise "
+        "is bottle-green upholstery framed in copper-brown wrought scrolls. A floor-length navy-violet coat with "
+        "gold piping and a huge shaggy tawny fur collar hangs open, baring her torso: smooth breasts with no "
+        "nipples, her lap hidden by her raised legs, pearls and gold chains at her throat. An ivory mask with "
+        "closed eyes, a crown-like point and the numeral III sits under a tall black hat, straight magenta locks at "
+        "her cheeks."},
   {"Em0033_001",  // Regal Mother
-        "A tall, slender woman with a sleek, featureless black body, lounging sideways on a plum-purple chaise "
-        "longue framed in silver-grey wrought iron, both long black legs stretched up along the seat and her clawed "
-        "hands hanging over its sides. Behind it fans a great spread of black spikes webbed with sheer fins shading "
-        "from lime green to sea blue, flecked orange at the edges. Her floor-length crimson coat has fluffy lilac "
-        "fur at collar and cuffs, with pearls at her throat, a tall lilac hat over long honey-brown hair and an "
-        "ivory mask with closed eyes, a crown-like point and the numeral III."},
+        "A tall, slender woman with a featureless black body, sitting at one end of a plum-purple chaise longue "
+        "framed in silver-grey wrought iron, both long bare legs held straight out along it above the seat, clawed "
+        "hands hanging over its sides. Behind it fan black spikes webbed with sheer fins shading from lime green to "
+        "sea blue, flecked orange at the edges. Her floor-length crimson coat, lilac-furred at collar and cuffs, "
+        "hangs open over a bare torso, smooth breasts with no nipples, pearls at her throat. A tall lilac hat sits "
+        "over long honey-brown hair and an ivory mask with closed eyes, a crown-like point and the numeral III."},
   {"Em0033_002",  // Lascivious Lady
-        "A tall, slender woman with a sleek, featureless black body, lounging sideways on a tiger-striped chaise "
-        "longue framed in gold scrollwork, both long black legs stretched up along the seat and her clawed hands "
+        "A tall, slender woman with a featureless black body, sitting at one end of a tiger-striped chaise longue "
+        "framed in gold scrollwork, both long bare legs held straight out along it above the seat, clawed hands "
         "hanging over its sides. Behind it fans a huge spread of dark purple spikes webbed with white fins spotted "
-        "in black. Her floor-length coat and tall hat are leopard print, the collar and cuffs smoky grey fur, with "
-        "pearls at her throat and long purple hair framing an ivory mask with closed eyes, a crown-like point and "
-        "the numeral III."},
+        "in black. Her floor-length coat and tall hat are leopard print, the collar and cuffs smoky grey fur, the "
+        "coat hanging open over a bare torso, smooth breasts with no nipples, pearls at her throat. Long purple "
+        "hair frames an ivory mask with closed eyes, a crown-like point and the numeral III."},
   {"Em0033_003",  // Divine Mother
-        "A tall, slender woman with a smooth, featureless lilac-grey body, lounging sideways on a lavender chaise "
-        "longue framed in pale silver scrollwork, both long legs stretched up along the seat and her clawed hands "
-        "resting over its sides. Behind her rises a full peacock's tail, green feathers with blue and gold eye "
-        "spots shading to violet at the roots. Her floor-length pale mint coat has feathery mint fur at collar and "
-        "cuffs, with pearls at her throat, a tall mint hat over long blonde hair and an ivory mask with closed "
-        "eyes, a crown-like point and the numeral III."},
+        "A tall, slender woman with a featureless lilac-grey body, sitting at one end of a lavender chaise longue "
+        "framed in pale silver scrollwork, both long bare legs held straight out along it above the seat, clawed "
+        "hands resting over its sides. Behind her rises a full peacock's tail, green feathers with blue and gold "
+        "eyes, violet at the roots. Her floor-length pale mint coat, trimmed with feathery mint fur, hangs open "
+        "over a bare torso, smooth breasts with no nipples, pearls at her throat. A tall mint hat sits over long "
+        "blonde hair and an ivory mask with closed eyes, a crown-like point and the numeral III."},
   {"Em0041_000",  // Grave Beetle
-        "A huge rhinoceros beetle, longer than a car, standing high on four pairs of black, jagged legs, its domed "
-        "shell cracked all over like old glaze in mottled purple and moss green and splashed with streaks of blood "
-        "red. From its snout a long horn curves up and back like a swan's neck, balancing on its tip a lavender "
-        "half mask with hollow eye slots, the numeral IV on its brow and five barbed spikes fanning up like a "
-        "crown. Pale, bulging eyes sit low on its head, and thin smoky wings jut straight out sideways."},
+        "A huge rhinoceros beetle standing high on four pairs of black, jagged legs, its domed shell cracked all "
+        "over like old glaze in mottled purple and moss green and splashed with streaks of blood red. From its "
+        "snout a long horn curves up and back like a swan's neck, balancing on its tip a lavender half mask with "
+        "hollow eye slots, the numeral IV on its brow and five barbed spikes fanning up like a crown. Pale, bulging "
+        "eyes sit low on its head, and thin smoky wings jut straight out sideways."},
   {"Em0041_001",  // Adamant Beetle
         "A huge rhinoceros beetle standing high on four pairs of dark, thorny legs, its smooth shell a deep "
         "crimson-maroon like polished lacquer. A band of gold key pattern runs around the edge of its wing case, "
@@ -341,17 +346,17 @@ const Model kModels[] = {
         "numeral IV on its brow and five barbed spikes. Its eyes are glossy pink domes, and pale tan wings jut "
         "straight out sideways."},
   {"Em0041_002",  // Golden Beetle
-        "A huge rhinoceros beetle dressed as a king, standing high on four pairs of black, thorny legs. Its head "
-        "and thorax are armoured in bright gold, and its wing case is a royal blanket embroidered in purple, teal "
-        "and gold swirls on deep navy. On its back sits a full coronation crown: crimson velvet under gold arches "
-        "studded with jewels, a white fur band at the base and a jewelled cross on top. A long gold horn curves up "
-        "from its snout, holding high a lavender half mask with hollow eyes, the numeral IV and five barbed spikes."},
+        "A huge rhinoceros beetle standing high on four pairs of black, thorny legs. Its head and thorax are "
+        "armoured in bright gold, and its wing case is deep navy embroidered in purple, teal and gold swirls like a "
+        "blanket. On its back sits a full crown: crimson velvet under gold arches studded with jewels, a white fur "
+        "band at the base and a jewelled cross on top. A long gold horn curves up from its snout, holding high a "
+        "lavender half mask with hollow eyes, the numeral IV and five barbed spikes."},
   {"Em0041_003",  // Emperor Beetle
         "A huge rhinoceros beetle in shimmering pastel blue, violet and mint, standing on four pairs of pale, "
         "almost white, spiky legs. Unlike its plainer kin it has two extra horns, long curved tusks rising from its "
         "thorax and arching forward to meet in a point above its head, draped with strings of teal, lilac and "
         "yellow beads like a festival archway. A row of round turquoise stones studs its wing case. Its snout horn "
-        "curves up beneath the arch, holding a dark violet half mask with hollow eyes, the numeral IV and five "
+        "curves up beneath the arch, holding the same lavender half mask with hollow eyes, the numeral IV and five "
         "barbed spikes."},
   {"Em0041_004",  // ?
         "A huge rhinoceros beetle in bold scarlet, standing high on four pairs of dark, thorny legs, its wing case "
@@ -383,10 +388,10 @@ const Model kModels[] = {
   {"Em0042_003",  // Intrepid Knight
         "A headless knight on a dragon steed, all pale, his armour hollow: frosty mint-white plates with flared, "
         "pointed shoulder guards and a red-patterned chest band hang in place with empty air between them, a vivid "
-        "violet scarf streaming behind. Where the head should be floats a dark violet half mask with hollow eyes, "
-        "the numeral IV and five barbed spikes. His mount is bone white, its dragon head crested with one long horn "
-        "and a spiky mane, under a pale lilac-grey caparison trimmed in red and hung with purple charms. He bears a "
-        "red-banded grey lance and a small round shield."},
+        "violet scarf streaming behind. Where the head should be floats the same lavender half mask with hollow "
+        "eyes, the numeral IV and five barbed spikes. His mount is bone white, its dragon head crested with one "
+        "long horn and a spiky mane, under a pale lilac-grey caparison trimmed in red and hung with purple charms. "
+        "He bears a red-banded grey lance and a small round shield."},
   {"Em0043_000",  // Haunted Castle
         "A walking crag with a castle on its summit: a towering column of grey rock wound with ledges like a "
         "twisted tooth, narrowing below into two thick stony legs with an arch between them. A narrow stair winds "
@@ -519,11 +524,10 @@ const Model kModels[] = {
         "hand dangles a candy-pink bow with curled ends and black-shafted arrows tipped with bright red hearts."},
   {"Em0061_003",  // Luckless Cupid
         "A small, plump cherub, the size of a toddler, standing slack with its round belly pushed out, its body, "
-        "stubby legs and long-fingered hands are a glassy mint aqua under a white hood. Its wings shimmer in "
-        "pastels, lilac at the root through pale green and yellow to warm orange tips. Its whole face is a "
-        "crimson-pink mask stamped with a pale VI and bolted with gold clasps; the eyes droop half-shut and the "
-        "little mouth hangs open in a small O. One hand dangles a gold bow with curled ends and arrows tipped with "
-        "gold hearts."},
+        "stubby legs and long-fingered hands a glassy mint aqua under a white hood. Its wings shimmer in pastels, "
+        "lilac at the root through pale green and yellow to warm orange tips. Its whole face is a crimson-pink mask "
+        "stamped with a pale VI and bolted with gold clasps; the eyes droop half-shut and the little mouth hangs "
+        "open in a small O. One hand dangles a gold bow with curled ends and arrows tipped with gold hearts."},
   {"Em0062_000",  // Lustful Snake
         "A long serpent held rigidly upright, taller than a person and straight as a spear, its pitch-black body "
         "finely ringed, tapering to a needle point below and a small blunt head above. A tiny crimson-pink mask "
@@ -677,63 +681,66 @@ const Model kModels[] = {
         "a gold crest of three swirling commas on its breastplate. Its face is a smooth cobalt-blue mask, "
         "expressionless, with the numeral XI and a diamond on its brow, under a white helmet crowned with a gold "
         "blade flanked by two sweeping horns. A navy capelet sits on its shoulders and a long cloak falls behind, "
-        "navy outside and blood red within. Arrows stick out of its shoulder guards, and it carries an enormously "
-        "long, thin curved sword."},
+        "navy outside and blood red within. Arrows stick out of its shoulder guards, and an enormously long, thin "
+        "curved sword lies at its feet."},
   {"Em0081_001",  // Blazing Middle Sibling
         "A tall samurai standing straight-backed in red lacquered armour edged with silver over a black body, a "
         "gold three-comma crest on its breastplate. Its face is a smooth cobalt-blue mask with the numeral XI and a "
         "diamond on its brow. In place of a horned crest it wears a towering ribbed red cone with a gold disc on "
         "each side, taller than its head and neck together. A black capelet and long black cloak edged in gold hang "
-        "from its shoulders, arrows stick out of its shoulder guards, and it carries an enormously long, thin "
-        "curved sword."},
+        "from its shoulders, arrows stick out of its shoulder guards, and an enormously long, thin curved sword "
+        "lies at its feet."},
   {"Em0081_002",  // Deadly Eldest Sibling
         "A tall samurai standing straight-backed in dark violet lacquered armour edged with lilac over a black "
         "body, a blood-red three-comma crest on its breastplate. Its face is a smooth cobalt-blue mask with the "
         "numeral XI on its brow and a black patch strapped over one eye, under a dark purple helmet crowned by a "
         "wide silver crescent moon. A plum capelet sits on its shoulders and a long cloak falls behind, purple "
-        "outside and sea-teal within. Red-fletched arrows stick out of its shoulder guards, and it carries an "
-        "enormously long, thin curved sword."},
+        "outside and sea-teal within. Red-fletched arrows stick out of its shoulder guards, and an enormously long, "
+        "thin curved sword lies at its feet."},
   {"Em0081_003",  // Tenjin Musha
         "A tall samurai standing straight-backed in cream and pale gold lacquered armour bound with green cord, "
         "over a body of pale blue-grey, a deep blue three-comma crest on its breastplate. Its face is a smooth "
         "cobalt-blue mask with the numeral XI and a diamond on its brow, under a cream helmet crowned with a gold "
         "ring between two upswept feathered wings. A cream capelet and a long cream cloak drape from its shoulders, "
-        "arrows stick out of its shoulder guards, and it carries an enormously long, thin curved sword with a pale "
-        "gold blade and a blue-corded hilt."},
+        "arrows stick out of its shoulder guards, and an enormously long, thin curved sword with a pale gold blade "
+        "and a blue-corded hilt lies at its feet."},
   {"Em0082_000",  // Steel Gigas
         "A colossal giant built like a professional wrestler, its glossy black body swollen into slabs of muscle, "
-        "the shoulders and chest so huge that its small head sits low between them. Round silver rivets stud its "
-        "chest, shoulders and the fronts of its thighs. Its face is a smooth cobalt-blue mask with the numeral XI "
-        "on the brow, fixed above a metal frame that cages its jaw, and long straight white hair hangs from the "
-        "back of its head. It wears nothing but silver wrestling briefs with a swirling pattern, silver wristbands "
-        "and tall silver boots."},
+        "its small head sunk low between huge shoulders. Round silver rivets stud its shoulders, belly and thighs, "
+        "one low on each pectoral; no nipples are modelled. Its face is a smooth cobalt-blue mask with the numeral "
+        "XI on the brow, above a metal frame caging its jaw, and long straight white hair hangs from the back of "
+        "its head. It is bare but for silver wrestling briefs with a swirling pattern, covering crotch and "
+        "buttocks, silver wristbands and tall silver boots."},
   {"Em0082_001",  // Profligate Gigas
         "A colossal giant built like a professional wrestler, its glossy black body swollen into slabs of muscle, "
-        "the shoulders and chest so huge that its small head sits low between them. Bronze rivets stud its chest, "
-        "shoulders and the fronts of its thighs. Its face is a smooth cobalt-blue mask with the numeral XI on the "
-        "brow, fixed above a metal frame that cages its jaw, and long golden-blond hair hangs from the back of its "
-        "head. It wears only gold wrestling briefs with an orange centre and swirling trim, gold wristbands and "
-        "tall gold boots."},
+        "its small head sunk low between huge shoulders. Bronze rivets stud its shoulders, belly and thighs, one "
+        "low on each pectoral; no nipples are modelled. Its face is a smooth cobalt-blue mask with the numeral XI "
+        "on the brow, above a metal frame caging its jaw, and long golden-blond hair hangs from the back of its "
+        "head. It is bare but for gold wrestling briefs with an orange centre and swirling trim, covering crotch "
+        "and buttocks, gold wristbands and tall gold boots."},
   {"Em0082_002",  // Daring Gigas
         "A colossal giant built like a professional wrestler, its glossy black body swollen into slabs of muscle, "
-        "its small head sunk between huge shoulders. Rose-pink rivets stud its chest, shoulders and thighs. Its "
-        "face is a smooth cobalt-blue mask with the numeral XI on the brow, above a jaw cage with pink bars, and "
-        "long straight hair falls from the back of its head in a rainbow, purple and red at the crown through "
-        "orange and yellow to green at the tips. It wears pastel, rainbow-sheened briefs with a pink centre, pale "
-        "teal wristbands and mint-green boots."},
+        "its small head sunk between huge shoulders. Rose-pink rivets stud its shoulders, belly and thighs, one low "
+        "on each pectoral; no nipples are modelled. Its face is a smooth cobalt-blue mask with the numeral XI on "
+        "the brow, above a jaw cage with pink bars, and long hair falls from the back of its head in a rainbow, "
+        "violet at the crown through green and yellow to red at the tips. It is bare but for pastel, "
+        "rainbow-sheened briefs with a pink centre, covering crotch and buttocks, pale teal wristbands and "
+        "mint-green boots."},
   {"Em0082_003",  // Ultimate Gigas
-        "A colossal giant built like a professional wrestler, its body swollen into slabs of muscle, its small head "
-        "sunk between huge shoulders, its skin chalk white, painted with bold red flame markings like kabuki paint, "
-        "curling over its chest, shoulders and back and down its legs. Grey rivets stud its muscles. Its face is a "
-        "smooth cobalt-blue mask with the numeral XI on the brow, above a jaw cage with red bars, and long straight "
-        "red hair hangs from the back of its head. It wears black briefs, black wristbands and tall black boots."},
+        "A colossal giant built like a professional wrestler, its chalk-white body swollen into slabs of muscle, "
+        "its small head sunk between huge shoulders, painted with bold red flame markings like kabuki paint over "
+        "its chest, shoulders, back and legs. Grey rivets stud its muscles, one low on each pectoral; no nipples "
+        "are modelled. Its face is a smooth cobalt-blue mask with the numeral XI on the brow, above a jaw cage with "
+        "red bars, and long straight red hair hangs from the back of its head. It is bare but for black briefs "
+        "covering crotch and buttocks, black wristbands and tall black boots."},
   {"Em0082_004",  // ?
-        "A colossal giant built like a professional wrestler, its body swollen into slabs of muscle, its small head "
-        "sunk between huge shoulders, the skin a deep purple-black painted with vivid green flame markings over its "
-        "chest, back, arms and calves and studded with green rivets. Its face is a smooth cobalt-blue mask with the "
-        "numeral XI on the brow, above a jaw cage, and long straight bright green hair hangs from the back of its "
-        "head. Unlike its kin it wears longer green trunks down to mid-thigh, edged with spiky white bands, with "
-        "green-banded wristbands and tall green boots."},
+        "A colossal giant built like a professional wrestler, its deep purple-black body swollen into slabs of "
+        "muscle, its small head sunk between huge shoulders, painted with green flame markings over its chest, "
+        "back, arms and calves and studded with green rivets, one low on each pectoral; no nipples are modelled. "
+        "Its face is a smooth cobalt-blue mask with the numeral XI on the brow, above a jaw cage, and long straight "
+        "bright green hair hangs from the back of its head. Unlike its kin it wears longer green trunks down to "
+        "mid-thigh, edged with spiky white bands, with green-banded wristbands and tall green boots; the rest of it "
+        "is bare."},
   {"Em0083_000",  // Wild Beast
         "A big sandy-gold lion standing square on all fours, with a thick, shaggy brown mane, a long tail ending in "
         "a brown tuft, and pale, almost white eyes in a heavy face. A black iron collar engraved with patterns "
@@ -748,20 +755,20 @@ const Model kModels[] = {
         "numeral XI on its brow."},
   {"Em0083_002",  // Feral Beast
         "A big lion standing square on all fours, its body dusky purple, with a thick, shaggy mane of pure black, a "
-        "long tail ending in a black tuft, and small eyes burning red in a dark face. A bronze-trimmed collar "
+        "long tail ending in a black tuft, and small bright red eyes in a dark face. A bronze-trimmed collar "
         "engraved with patterns rings its neck under the mane, and dark iron chains hang from it, one running down "
         "to a huge black iron ball wider than the lion's head. Set into the back of that ball is the Shadow's face: "
         "a smooth cobalt-blue mask, expressionless, with the numeral XI on its brow."},
   {"Em0083_003",  // Nemean Beast
         "A big white lion standing square on all fours, its body pale grey-white as marble, with a thick, shaggy "
-        "mane of olive-gold, a long tail ending in an olive tuft, and piercing yellow eyes. A silver collar "
-        "engraved with patterns rings its neck, and bright steel chains hang from it, one running down to a huge "
-        "cracked grey stone ball wider than the lion's head. Set into the back of that ball is the Shadow's face: a "
-        "smooth cobalt-blue mask, expressionless, with the numeral XI on its brow."},
+        "mane of olive-gold, a long tail ending in an olive tuft, and bright yellow eyes. A silver collar engraved "
+        "with patterns rings its neck, and bright steel chains hang from it, one running down to a huge cracked "
+        "grey stone ball wider than the lion's head. Set into the back of that ball is the Shadow's face: a smooth "
+        "cobalt-blue mask, expressionless, with the numeral XI on its brow."},
   {"Em0083_004",  // ?
         "A big lion standing square on all fours, its body a rich mustard gold, with a thick, tousled mane streaked "
         "in black and bright yellow like a storm cloud shot with lightning, a long tail ending in a black and "
-        "yellow tuft, and glowing yellow eyes. An engraved silver collar rings its neck, and steel chains hang from "
+        "yellow tuft, and bright yellow eyes. An engraved silver collar rings its neck, and steel chains hang from "
         "it, one running down to a huge cracked grey stone ball wider than the lion's head. Set into the back of "
         "that ball is the Shadow's face: a smooth cobalt-blue mask, expressionless, with the numeral XI on its "
         "brow."},
@@ -772,28 +779,28 @@ const Model kModels[] = {
         "lolling on its lower jaw. A cluster of glossy red bulbous eyes sits along its brow, and stubby clawed feet "
         "with red talons poke out at the sides. Dozens of swords stand thrust into its back."},
   {"Em0091_000",  // Black Raven
-        "A large black raven, its ragged wings spread wide, gripping the iron handle of a hanging lantern in its "
-        "talons: a brass-framed lantern with a single white candle inside, swinging beneath it as it flies. It has "
-        "a heavy hooked beak held slightly open and dusky black feathers that fray at every edge. Strapped across "
-        "its breast by thin metal bands is its mask, a rust-orange plate with one round black eyehole at the centre "
-        "ringed by grooves, the numeral IX above it and a grille of slits below."},
+        "A large black raven standing upright on the iron handle of a hanging lantern, its ragged wings spread "
+        "wide; below its claws hangs a brass-framed lantern with a single white candle inside. It has a heavy "
+        "hooked beak held slightly open, a long trailing tail and dusky black feathers that fray at every edge. "
+        "Strapped across its breast by thin metal bands is its mask, a rust-orange plate with one round black "
+        "eyehole at the centre ringed by grooves, the numeral IX above it and a grille of slits below."},
   {"Em0091_001",  // Will O' Wisp Raven
         "A big black raven standing upright on the handle of a hanging lantern, its heavy hooked beak half open and "
-        "its wings spread wide, the long feathers of its wings and trailing tail burning from black through crimson "
-        "and orange to ragged tips of flame yellow, as if the bird were catching fire at the edges. Below its claws "
-        "swings a bronze-framed lantern holding one white candle. Strapped across its breast with steel bands is "
-        "its mask, a rust-orange plate with one round black hole ringed by grooves, the numeral IX above and slits "
-        "below."},
+        "its wings spread wide, the long feathers of its back, wings and trailing tail shading from black through "
+        "crimson and orange to ragged tips of flame yellow. Below its claws hangs a bronze-framed lantern holding "
+        "one white candle. Strapped across its breast with steel bands is its mask, a rust-orange plate with one "
+        "round black hole ringed by grooves, the numeral IX above and slits below."},
   {"Em0091_002",  // Ruthless Ice Raven
         "A big black raven standing upright on the handle of a hanging lantern, its heavy hooked beak half open and "
-        "its wings spread wide, the long feathers of its wings and trailing tail shading from black through deep "
-        "violet to jagged tips of icy sky blue, like feathers rimed with frost. Below its claws swings a grey steel "
-        "lantern holding one white candle. Strapped across its breast with steel bands is its mask, a rust-orange "
-        "plate with a single round black hole ringed by grooves, the numeral IX above it and slits below."},
+        "its wings spread wide, the long feathers of its back, wings and trailing tail shading from black through "
+        "deep violet to jagged tips of icy sky blue, like feathers rimed with frost. Below its claws hangs a grey "
+        "steel lantern holding one white candle. Strapped across its breast with steel bands is its mask, a "
+        "rust-orange plate with a single round black hole ringed by grooves, the numeral IX above it and slits "
+        "below."},
   {"Em0091_003",  // Amenti Raven
         "A raven drained entirely of colour, beak, legs and every feather a pale white, standing upright on the "
         "handle of a hanging lantern with its ragged wings spread wide and its long tail trailing behind. Below its "
-        "claws swings a black iron lantern holding one white candle. The only colour on it is the mask strapped "
+        "claws hangs a black iron lantern holding one white candle. The only colour on it is the mask strapped "
         "across its breast with steel bands, a rust-orange plate with a single round black hole ringed by grooves, "
         "the numeral IX above it and slits below."},
   {"Em0092_000",  // Phantom Mage
@@ -822,7 +829,7 @@ const Model kModels[] = {
         "chest, and below hangs a gold lantern with a small pair of feathered wings, one white candle inside."},
   {"Em0092_004",  // ?
         "A gaunt phantom with a dark teal body and long, thin teal arms and legs, wrapped in a plum-purple hood and "
-        "short capelet from which long purple stoles hang in strips almost to its feet, each embroidered with "
+        "short capelet from which long purple stoles hang in strips down to its shins, each embroidered with "
         "twisting gold glyphs. Gold-capped red teardrop gems dangle from the capelet's points. In the hood's shadow "
         "sits a rust-orange mask with a single round black hole, the numeral IX above and a grille of slits at the "
         "chin. A gold chain crosses its chest above an ornate gold lantern set with a red gem."},
@@ -907,8 +914,8 @@ const Model kModels[] = {
         "narrow waist, bound by cream-white metal straps studded with plum rivets. Long, thin charcoal-black arms "
         "hang from the top bulb down to the lower bulb, and two spindly black legs carry the lower one, so it "
         "stands like a stooped, headless man. Its mask, a shallow green dome with black markings, sits pinned on "
-        "its crown, face to the sky. Round its waist turns a wide, flat olive-gold ring engraved with strange "
-        "lettering and fringed with feather-like blades."},
+        "its crown, face to the sky. Round its waist turns a wide, flat olive-gold ring engraved with lettering and "
+        "fringed with feather-like blades."},
   {"Em0105_001",  // Ochlocratic Sand
         "A tall, gangly hourglass that walks: its body is two swollen bulbs of rose-red glass pinched to a narrow "
         "waist, bound by cream metal straps studded with plum rivets. Long, thin charcoal-black arms hang from the "
@@ -932,28 +939,28 @@ const Model kModels[] = {
         "with pale feather-like blades."},
   {"Em0111_000",  // Cruel Greatsword
         "A giant arm of rough brown and tan masonry rising straight out of a dark earthen mound, its stone hand "
-        "lifted high, fingers together and palm forward, a carved teal band around the wrist. Standing upright "
-        "before it, hilt down and point to the sky, floats a huge sword: a broad steel blade, a carved bronze-brown "
-        "crossguard and grip, a pale lavender gem in the pommel near the ground. On the guard sits its mask, a "
-        "grey-green shield bearing a bold black cross and the numeral VIII."},
+        "lifted high, fingers together, the flat of the hand turned sideways, a carved teal band around the wrist. "
+        "Standing upright before it, hilt down and point to the sky, floats a huge sword: a broad steel blade, a "
+        "carved bronze-brown crossguard and grip, a pale lavender gem in the pommel near the ground. On the guard "
+        "sits its mask, a grey-green shield bearing a bold black cross and the numeral VIII."},
   {"Em0111_001",  // Conviction Sword
         "A giant arm of rough blue-grey masonry rising straight out of a black earthen mound, its stone hand lifted "
-        "high, fingers together and palm forward, a carved gold band around the wrist. Standing upright before it, "
-        "hilt down and point to the sky, floats a huge sword: a broad, icy pale-blue blade, a black crossguard and "
-        "grip, a magenta gem in the pommel near the ground. On the guard sits its mask, a grey-green shield bearing "
-        "a bold black cross and the numeral VIII."},
+        "high, fingers together, the flat of the hand turned sideways, a carved gold band around the wrist. "
+        "Standing upright before it, hilt down and point to the sky, floats a huge sword: a broad, icy pale-blue "
+        "blade, a black crossguard and grip, a magenta gem in the pommel near the ground. On the guard sits its "
+        "mask, a grey-green shield bearing a bold black cross and the numeral VIII."},
   {"Em0111_002",  // Judgment Sword
         "A giant arm of rough, mossy green masonry rising straight out of a dark green earthen mound, its stone "
-        "hand lifted high, fingers together and palm forward, a carved bronze band around the wrist. Standing "
-        "upright before it, hilt down and point to the sky, floats a huge sword: a broad, bright sky-blue blade, a "
-        "carved olive-gold crossguard and grip, a magenta gem in the pommel near the ground. On the guard sits its "
-        "mask, a grey-green shield bearing a bold black cross and the numeral VIII."},
+        "hand lifted high, fingers together, the flat of the hand turned sideways, a carved bronze band around the "
+        "wrist. Standing upright before it, hilt down and point to the sky, floats a huge sword: a broad, bright "
+        "sky-blue blade, a carved olive-gold crossguard and grip, a magenta gem in the pommel near the ground. On "
+        "the guard sits its mask, a grey-green shield bearing a bold black cross and the numeral VIII."},
   {"Em0111_003",  // Doom Sword
         "A giant arm of pale grey, faintly lilac masonry rising straight out of a slate-grey mound, its stone hand "
-        "lifted high, fingers together and palm forward, a carved teal band around the wrist. Standing upright "
-        "before it, hilt down and point to the sky, floats a huge sword: a broad, gleaming silver-blue blade, a "
-        "black crossguard and grip, a magenta gem in the pommel near the ground. On the guard sits its mask, a pale "
-        "shield bearing a bold black cross and the numeral VIII."},
+        "lifted high, fingers together, the flat of the hand turned sideways, a carved teal band around the wrist. "
+        "Standing upright before it, hilt down and point to the sky, floats a huge sword: a broad, gleaming "
+        "silver-blue blade, a black crossguard and grip, a magenta gem in the pommel near the ground. On the guard "
+        "sits its mask, a pale shield bearing a bold black cross and the numeral VIII."},
   {"Em0112_000",  // Heat Balance
         "A towering black iron cross, its foot sharpened to a stake, hung as a giant pair of scales: from each arm "
         "a chain carries a shallow pan, the left one fiery red, the right one sky blue, hanging level and evenly "
@@ -980,116 +987,123 @@ const Model kModels[] = {
         "a bold black cross and the numeral VIII."},
   {"Em0113_000",  // Order Giant
         "A towering giant built like a crumbling castle keep, its body and huge, blocky arms all stacked courses of "
-        "weathered tan and brown stone, its shoulders rising as square turrets on either side of a small broken "
-        "tower for a head. Sunk in that tower is a tiny pale green shield mask marked with a black cross, ringed by "
-        "a half-wheel of iron spikes. Down its front hangs an enormous broadsword, point to the ground, its carved "
-        "copper-brown hilt at its throat, and near the point dangles a small black cross carrying golden scales."},
+        "weathered tan and brown stone, its shoulders square turrets either side of a small broken tower for a "
+        "head. Below the waist the stone darkens to black over two short, thick legs. Sunk in that tower is a tiny "
+        "pale green shield mask marked with a black cross, ringed by a half-wheel of iron spikes. Down its front "
+        "hangs an enormous broadsword, point down, its carved copper-brown guard on its chest and its grip rising "
+        "above its head, and near the point dangles a small black cross carrying golden scales."},
   {"Em0113_001",  // Merciless Judge
         "A towering giant built like a castle keep of blue-violet bricks with teal mortar, its body and huge, "
-        "blocky arms all masonry, its shoulders rising as square turrets on either side of a small broken tower for "
-        "a head. Sunk in that tower is a tiny pale shield mask marked with a black cross, framed by a gold crescent "
-        "collar bristling with blue spikes. Down its front hangs an enormous broadsword, point to the ground, blade "
-        "and hilt in cold teal-blue with a magenta gem in the pommel, and near the point dangles a small cross "
-        "carrying golden scales."},
+        "blocky arms all masonry, its shoulders square turrets either side of a small broken tower for a head. "
+        "Below the waist the bricks darken to black over two short, thick legs. Sunk in that tower is a tiny pale "
+        "shield mask marked with a black cross, framed by a gold crescent collar bristling with blue spikes. Down "
+        "its front hangs an enormous broadsword, point down, its blade blue and its teal hilt rising above its head "
+        "to a magenta gem, and near the point dangles a small cross carrying golden scales."},
   {"Em0113_002",  // ?
         "A towering giant built like a castle keep overgrown with moss, its body and huge arms grey stone thick "
-        "with bright green, its shoulders rising as square turrets on either side of a small broken tower for a "
-        "head. Sunk in that tower is a tiny pale shield mask marked with a black cross, framed by a carved wheel of "
-        "pale silver set with short spikes. Down its front hangs an enormous steel broadsword, point to the ground, "
-        "with an olive-gold hilt and a purple gem in the pommel, and near the point dangles a small cross carrying "
-        "golden scales."},
+        "with bright green, its shoulders square turrets either side of a small broken tower for a head. Below the "
+        "waist the stone darkens to black over two short, thick legs. Sunk in that tower is a tiny pale shield mask "
+        "marked with a black cross, framed by a carved wheel of pale silver set with short spikes. Down its front "
+        "hangs an enormous steel broadsword, point down, its olive-gold hilt rising above its head to a purple gem, "
+        "and near the point dangles a small cross carrying golden scales."},
   {"Em0113_003",  // Void Giant
         "A towering giant built like a frost-pale castle keep of white and soft lavender bricks, its body and huge, "
-        "blocky arms all masonry, its shoulders rising as square turrets on either side of a small broken tower for "
-        "a head. Sunk in that tower is a tiny pale shield mask marked with a black cross, framed by gold spikes, "
-        "one shooting straight up. Down its front hangs an enormous broadsword, point to the ground, with a pale "
-        "teal hilt and a magenta gem in the pommel, and near the point dangles a small silvery cross carrying pale "
-        "scales."},
+        "blocky arms all masonry, its shoulders square turrets either side of a small broken tower for a head. "
+        "Below the waist the bricks darken to black over two short, thick legs. Sunk in that tower is a tiny pale "
+        "shield mask marked with a black cross, framed by gold spikes, one shooting straight up. Down its front "
+        "hangs an enormous broadsword, point down, its pale teal hilt rising above its head to a magenta gem, and "
+        "near the point dangles a small silvery cross carrying pale scales."},
   {"Em0113_004",  // ?
-        "A towering giant built like a castle keep, its body and huge arms black bricks with molten orange seams "
-        "glowing between them, its shoulders rising as square turrets on either side of a small broken tower for a "
-        "head. Sunk in that tower is a tiny pale shield mask marked with a black cross in a gold crescent of "
-        "spikes. Down its front hangs an enormous broadsword, point down, its blade glowing orange under a grey "
-        "iron hilt with an amber gem, and near the point dangles a small dark cross carrying golden scales."},
+        "A towering giant built like a castle keep of orange and black bricks with bright yellow seams between "
+        "them, its shoulders square turrets either side of a small broken tower for a head. Below the waist the "
+        "bricks darken to black over two short, thick legs. Sunk in that tower is a tiny pale shield mask marked "
+        "with a black cross in a gold crescent of spikes. Down its front hangs an enormous broadsword, point down, "
+        "its blade orange, its grey iron hilt rising above its head to an amber gem, and near the point dangles a "
+        "small dark cross carrying golden scales."},
   {"Em0121_000",  // Deviant Convict
-        "A hulking bull-man of hard black muscle, standing hunched with its knees bent and its chin lifted, huge "
-        "arms and swollen thighs tapering into backward-jointed legs and hooves. A long, shaggy mane of sandy blond "
-        "hair pours over its shoulders and back, a bib of brown fur covers its chest and belly. Short cream horns "
-        "curl up from its head, and its face is a smooth grey-blue mask of a sleeping face, eyes shut, the numeral "
-        "XII over the mouth. A silver collar rings its neck, heavy chains running from it to cuffs on both wrists."},
+        "A hulking bull-man of black muscle, hunched with its knees bent and its chin lifted, swollen thighs "
+        "tapering into backward-jointed legs and hooves. A shaggy mane of sandy blond hair pours over its shoulders "
+        "and back, and a bib of brown fur covers its chest and belly, narrowing to a point between its thighs; it "
+        "wears nothing else, its bare buttocks and groin smooth. Short cream horns curl up from its head, and its "
+        "face is a smooth grey-blue mask of a sleeping face, eyes shut, the numeral XII over the mouth. A silver "
+        "collar rings its neck, chains running from it to cuffs on both wrists."},
   {"Em0121_001",  // Minotaur III
-        "A hulking bull-man of hard black muscle, standing hunched with its knees bent and its chin lifted, huge "
-        "arms and swollen thighs tapering into backward-jointed legs and hooves. A long mane of vivid violet hair "
-        "falls over its shoulders above a bib of shaggy purple fur, and two tall tawny-gold horns, studded with "
-        "rivets, sweep high above its head. Its face is a smooth grey-blue mask of a sleeping face, eyes shut, the "
-        "numeral XII over the mouth. A black iron collar rings its neck, heavy black chains running from it to "
-        "cuffs on both wrists."},
+        "A hulking bull-man of black muscle, hunched with its knees bent and its chin lifted, swollen thighs "
+        "tapering into backward-jointed legs and hooves. A long mane of vivid violet hair falls over its shoulders "
+        "above a bib of shaggy purple fur, narrowing to a point between its thighs; it wears nothing else, its bare "
+        "buttocks and groin smooth. Two tall tawny-gold horns, studded with rivets, sweep high above its head. Its "
+        "face is a smooth grey-blue mask of a sleeping face, eyes shut, the numeral XII over the mouth. A black "
+        "iron collar and black chains bind its neck and wrists."},
   {"Em0121_002",  // Minotaur II
-        "A hulking bull-man of hard black muscle standing hunched with its knees bent and its chin lifted, swollen "
-        "thighs tapering into backward-jointed legs and hooves. Its long mane flares red, orange and yellow like a "
-        "blaze, over a bib of crimson fur, and its horns, banded deep red and gold, are swagged with strings of "
-        "gold beads. Its face is a smooth grey-blue mask of a sleeping face, eyes shut, the numeral XII over the "
-        "mouth. A gold collar and gold chains bind its neck and wrists, and a red and gold beaded collar-piece "
-        "hangs across its upper chest."},
+        "A hulking bull-man of black muscle, hunched with its knees bent and its chin lifted, swollen thighs "
+        "tapering into backward-jointed legs and hooves. Its long mane flares red, orange and yellow like a blaze, "
+        "over a bib of crimson fur narrowing to a point between its thighs; it wears nothing else, its bare "
+        "buttocks and groin smooth. Its horns, banded deep red and gold, are swagged with strings of gold beads. "
+        "Its face is a smooth grey-blue mask of a sleeping face, eyes shut, the numeral XII over the mouth. Gold "
+        "chains bind its neck and wrists, and a red and gold beaded collar-piece hangs across its upper chest."},
   {"Em0121_003",  // Minotaur Nulla
-        "A hulking bull-man drained of all colour, ashen grey from his hunched back and massive arms down to "
-        "backward-jointed legs ending in hooves. A long white mane spills over his shoulders and down his back, and "
-        "shaggy white fur covers his chest and belly. Two tall pale horns curve up from his skull. His face is a "
+        "A hulking bull-man drained of all colour, ashen grey from its hunched back and massive arms down to "
+        "backward-jointed legs ending in hooves. A long white mane spills over its shoulders and down its back, and "
+        "shaggy white fur covers its chest and belly, narrowing to a point between its thighs; it wears nothing "
+        "else, its bare buttocks and groin smooth. Two tall pale horns curve up from its skull. Its face is a "
         "smooth grey-blue mask of a sleeping face, eyes shut and brow creased, the numeral XII over the mouth. "
-        "Silver chains run from a pale collar at his neck to cuffs at both wrists."},
+        "Silver chains run from a pale collar at its neck to cuffs at both wrists."},
   {"Em0121_004",  // ?
-        "A hulking bull-man of hard navy-black muscle, hunched and massive in the arms, his backward-jointed legs "
-        "ending in hooves. A long sky-blue mane falls over his shoulders and back above a bib of shaggy blue fur. "
-        "Two great horns banded red and black curve up, with a third, smaller horn jutting from his brow. His face "
-        "is a smooth grey-blue mask of a sleeping face, eyes shut, the numeral XII over the mouth. A red collar "
-        "holds a breastplate of silver discs fringed with red beads, and blood-red chains run from it to his wrist "
-        "cuffs."},
+        "A hulking bull-man of navy-black muscle, hunched, its backward-jointed legs ending in hooves. A long "
+        "sky-blue mane falls over its shoulders and back above a bib of shaggy blue fur, narrowing to a point "
+        "between its thighs; it wears nothing else, its bare buttocks and groin smooth. Two great horns banded red "
+        "and black curve up, with a third, smaller horn jutting from its brow. Its face is a smooth grey-blue mask "
+        "of a sleeping face, eyes shut, the numeral XII over the mouth. A red collar holds a breastplate of silver "
+        "discs fringed with red beads, and red chains run from it to its wrist cuffs."},
   {"Em0122_000",  // Jotun of Power
-        "A grotesquely fat giant with dark charcoal skin, a vast round belly and four thick arms, perched astride a "
-        "child's rocking horse far too small for him, built of weathered grey planks riveted together, with a "
-        "jagged mane and long curved rockers. His small bald head wears a pale grey-blue mask of a sleeping face, "
-        "brow furrowed, the numeral XII over the mouth. Purple-blue leather straps truss him at the throat, under "
-        "the belly and at wrists, thighs and ankles, and two heavy rings pierce his chest, joined by a sagging "
-        "silver chain."},
+        "A hugely fat giant with dark charcoal skin, a vast round belly and four thick arms, perched astride a "
+        "child's rocking horse far too small for him, of weathered grey planks riveted together, with a jagged mane "
+        "and long curved rockers. His small bald head wears a pale grey-blue mask of a sleeping face, brow "
+        "furrowed, the numeral XII over the mouth. Purple-blue leather straps truss his throat, belly, wrists, "
+        "thighs and ankles, and a strap runs down between his legs; otherwise he is naked, his buttocks bare. Two "
+        "fists push out of his chest, each clamped in a heavy ring, linked by a sagging silver chain."},
   {"Em0122_001",  // Jotun of Blood
-        "A grotesquely fat giant with dark charcoal skin, a vast round belly and four thick arms, perched astride a "
-        "rocking horse far too small for him, its body of salmon-pink planks riveted together, with a jagged mane "
-        "and long pink rockers. His small bald head wears a pale grey-blue mask of a sleeping face, brow furrowed, "
-        "the numeral XII over the mouth. Olive-green straps studded with orange truss his neck, wrists, thighs and "
-        "ankles, a maroon band circles under his belly, and two heavy rings pierce his chest, joined by a sagging "
-        "blood-red chain."},
+        "A hugely fat giant with dark charcoal skin, a vast round belly and four thick arms, perched astride a "
+        "rocking horse far too small for him, its body of salmon-pink planks riveted together, with long pink "
+        "rockers. His small bald head wears a pale grey-blue mask of a sleeping face, brow furrowed, the numeral "
+        "XII over the mouth. Olive-green straps studded with orange truss his neck, wrists, thighs and ankles, a "
+        "maroon band circles his belly, and a strap runs down between his legs; otherwise he is naked, his buttocks "
+        "bare. Two fists push out of his chest, each clamped in a heavy ring, linked by a sagging blood-red chain."},
   {"Em0122_002",  // Jotun of Evil
-        "A grotesquely fat giant with dark olive-drab skin, a vast round belly and four thick arms, perched astride "
-        "a rocking horse far too small for him, built of dark gunmetal plates painted all over with staring gold "
-        "and white eyes, with a mane of steel spikes. His small bald head wears a pale grey-blue mask of a sleeping "
-        "face, brow furrowed, the numeral XII over the mouth. Gold bands truss his neck, wrists, thighs and ankles, "
-        "collar and cuffs bristling with spikes, and two spiked rings pierce his chest, joined by a sagging gold "
-        "chain."},
+        "A hugely fat giant with dark olive-drab skin, a vast round belly and four thick arms, perched astride a "
+        "rocking horse far too small for him, of gunmetal plates painted with staring gold and white eyes, with a "
+        "mane of steel spikes. His small bald head wears a pale grey-blue mask of a sleeping face, brow furrowed, "
+        "the numeral XII over the mouth. Gold bands bristling with spikes truss his neck, wrists, thighs and "
+        "ankles, and a strap runs down between his legs; otherwise he is naked, his buttocks bare. Two fists push "
+        "out of his chest, each clamped in a heavy ring, linked by a sagging gold chain."},
   {"Em0122_003",  // Genocidal Mercenary
-        "A grotesquely fat giant with ghostly white skin, a vast round belly and four thick arms, perched astride a "
-        "rocking horse far too small for him, built of pale mint-green, faintly pearly plates with a jagged mane "
-        "and long curved rockers. His small bald head wears a darker grey mask of a sleeping face, brow furrowed, "
-        "the numeral XII over the mouth. Dull teal straps truss his neck, belly, wrists, thighs and ankles, and two "
-        "heavy rings pierce his chest, joined by a sagging blood-red chain, the only warm colour on him."},
+        "A hugely fat giant with ghostly white skin, a vast round belly and four thick arms, perched astride a "
+        "rocking horse far too small for him, of pale mint-green, pearly plates with long curved rockers. His small "
+        "bald head wears a darker grey mask of a sleeping face, brow furrowed, the numeral XII over the mouth. Dull "
+        "teal straps truss his neck, belly, wrists, thighs and ankles, and a strap runs down between his legs; "
+        "otherwise he is naked, his buttocks bare. Two fists push out of his chest, each clamped in a heavy ring, "
+        "linked by a sagging blood-red chain, the only warm colour on him."},
   {"Em0123_000",  // Mighty Cyclops
         "A muscular man with dark grey skin hung upside down at the centre of a great steel wheel taller than a "
-        "person. His booted ankles are clamped together and chained to the top of the rim, his arms bound behind "
-        "his back, a silver harness of straps and rings across his chest. His head, at the bottom, is one huge blue "
-        "eye, a small grey mask of a sleeping face set at its centre like a pupil. The wheel is a heavy ring of "
-        "bolts and dark slots edged all round with spikes, eight barred spokes behind him."},
+        "person, bare but for black briefs and a silver harness of straps and rings across his chest. His booted "
+        "ankles are clamped together and chained to the top of the rim, his arms bound behind his back. His head, "
+        "at the bottom, is one huge blue eye, a small grey mask of a sleeping face set at its centre like a pupil. "
+        "The wheel is a heavy ring of bolts and dark slots edged all round with spikes, eight barred spokes behind "
+        "him."},
   {"Em0123_001",  // Mad Cyclops
-        "A muscular man with charcoal skin and black boots hung upside down against a great round disc taller than "
-        "a person. His ankles are clamped in a brass cuff and chained to the top, his arms bound behind his back, a "
-        "brass harness across his chest. His head, at the bottom, is one huge yellow eye, a small grey sleeping "
-        "mask at its centre like a pupil. The disc is deep violet painted with red flame-shaped petals around round "
-        "black eyes, in a black rim of red panels and brass bolts ringed by violet studs, brass chains looping "
-        "down."},
+        "A muscular man with charcoal skin hung upside down against a great round disc taller than a person, bare "
+        "but for black briefs, black boots and a brass harness across his chest. His ankles are clamped in a brass "
+        "cuff and chained to the top, his arms bound behind his back. His head, at the bottom, is one huge yellow "
+        "eye, a small grey sleeping mask at its centre like a pupil. The disc is deep violet painted with red "
+        "flame-shaped petals around round black eyes, in a black rim of red panels and brass bolts ringed by violet "
+        "studs, brass chains looping down."},
   {"Em0123_002",  // Fierce Cyclops
-        "A muscular man with charcoal skin and black boots hung upside down against a great round disc taller than "
-        "a person. His ankles are clamped in a steel cuff and chained to the top, his arms bound behind his back, a "
-        "steel harness across his chest. His head, at the bottom, is one huge red eye, a small grey sleeping mask "
-        "at its centre like a pupil. The disc is a shallow bowl of mustard gold etched with radiating lines, framed "
-        "in a thick black rim pierced with slots and edged with silver spikes, silver chains looping down."},
+        "A muscular man with charcoal skin hung upside down against a great round disc taller than a person, bare "
+        "but for black briefs, black boots and a steel harness across his chest. His ankles are clamped in a steel "
+        "cuff and chained to the top, his arms bound behind his back. His head, at the bottom, is one huge red eye, "
+        "a small grey sleeping mask at its centre like a pupil. The disc is a shallow bowl of mustard gold etched "
+        "with radiating lines, framed in a thick black rim pierced with slots and edged with silver spikes, silver "
+        "chains looping down."},
   {"Em0123_003",  // Chaos Cyclops
         "A muscular man with chalk-white skin hung upside down against a great round disc taller than a person, "
         "bare but for black leather: a strapped harness across his chest and tight black briefs. His ankles are "
@@ -1098,55 +1112,53 @@ const Model kModels[] = {
         "shaggy fur in a silver rim edged with golden spikes, pale gold chains looping down."},
   {"Em0123_004",  // ?
         "A muscular man with dark plum-purple skin hung upside down at the centre of a great wheel taller than a "
-        "person. His booted ankles are clamped in a cobalt-blue cuff and chained to the top of the rim, his arms "
-        "bound behind his back, a cobalt harness across his chest. His head, at the bottom, is one huge red eye, a "
-        "small grey sleeping mask at its centre like a pupil. The wheel is a broad ring of icy, mottled sky-blue "
-        "metal edged all round with blue spikes, eight barred spokes behind him, cobalt chains looping down its "
-        "sides."},
+        "person, bare but for black briefs, black boots and a cobalt harness across his chest. His ankles are "
+        "clamped in a cobalt-blue cuff and chained to the top of the rim, his arms bound behind his back. His head, "
+        "at the bottom, is one huge red eye, a small grey sleeping mask at its centre like a pupil. The wheel is a "
+        "broad ring of icy, mottled sky-blue metal edged all round with blue spikes, eight barred spokes behind "
+        "him, cobalt chains looping down its sides."},
   {"Em0123_005",  // ?
-        "A muscular man with dark purple skin hung upside down against a great round disc taller than a person. His "
-        "booted ankles are clamped in a red cuff and chained to the top, his arms bound behind his back, a red "
-        "harness across his chest. His head, at the bottom, is one huge teal-green eye, a small grey sleeping mask "
-        "at its centre like a pupil. The disc is a bowl of glossy mint green warming to amber at its edge, in a "
-        "bright green rim edged with red and green spikes, red chains looping down."},
+        "A muscular man with dark purple skin hung upside down against a great round disc taller than a person, "
+        "bare but for black briefs, black boots and a red harness across his chest. His ankles are clamped in a red "
+        "cuff and chained to the top, his arms bound behind his back. His head, at the bottom, is one huge "
+        "teal-green eye, a small grey sleeping mask at its centre like a pupil. The disc is a bowl of glossy mint "
+        "green warming to amber at its edge, in a bright green rim edged with red and green spikes, red chains "
+        "looping down."},
   {"Em0131_000",  // The Reaper
-        "A tall, gaunt figure of death in a long double-breasted coat of black and crimson with brass buttons, its "
-        "collar, sleeves and skirts torn into ragged tatters that trail around it in place of legs, all spattered "
-        "with blood. Its head is a pale hood soaked red, one bulging, bloodshot eye staring out of one side, a rope "
+        "A tall, gaunt figure in a long double-breasted coat of black and crimson with brass buttons, its collar, "
+        "sleeves and skirts torn into ragged tatters that trail around it in place of legs, all spattered with "
+        "blood. Its head is a pale hood soaked red, one bulging, bloodshot eye staring out of one side, a rope "
         "cinched around its neck like a noose. Long chains cross its chest and loop over its shoulders. Its arms "
         "hang at its sides, each gloved hand gripping a revolver whose very long silver barrel reaches nearly to "
         "the floor."},
   {"Em0511_000",  // Priestess
-        "A woman split exactly down the middle, one half jet black, the other bone white, sitting on the ground "
-        "with her legs flung wide apart, one black and one white, her pale sea-blue skirts, edged with white lace, "
-        "spread open between them and caught at the waist by a gold clasp. She is bare to the waist and thin enough "
-        "that her ribs show on the white side, a letter on each breast, B on the black side and J on the white. A "
-        "glossy magenta masquerade mask with pointed wings, a small numeral II beside one eye, hides her eyes above "
-        "dark lips, and a corkscrew ringlet hangs beside each cheek. From behind her head burst two vast fans of "
-        "paper strips covered in tiny printed script and tipped in red, white on her black side and black on her "
-        "white."},
+        "A woman split down the middle, half jet black, half bone white, seated with her legs flung wide apart. A "
+        "sheer pale blue skirt edged with white lace, clasped low on her hips with gold, drapes over her crotch. "
+        "Above it she is bare: small breasts with no nipples, a B on the black one and a J on the white, ribs "
+        "showing on the white side. A magenta mask with pointed wings hides her eyes above dark lips, a corkscrew "
+        "ringlet at each cheek. Behind her head burst two vast fans of printed paper strips tipped in red, white on "
+        "her black side, black on her white."},
   {"Em0521_000",  // Empress
-        "A queen built around a huge riveted globe of dark slate-green metal, closed with gold latches and a gold "
+        "A figure built around a huge riveted globe of dark slate-green metal, closed with gold latches and a gold "
         "medallion like a jewel box, framed by puffed teal silk sleeves and bloomers, spindly black legs ending in "
-        "red high heels. From it rises an impossibly long black neck ringed with gold and hung with amethysts, a "
-        "vast fan of cream, feather-like scallops dotted with gold stars spreading behind it like a peacock's tail. "
-        "Her face is a cream crown-shaped mask, eyes closed, marked III. Thin black arms trail a sheer aqua veil, "
-        "and she carries a gold-headed sceptre."},
+        "red high heels. From it rises a very long black neck ringed with gold and hung with amethysts, a vast fan "
+        "of cream, feather-like scallops dotted with gold stars spreading behind it like a peacock's tail. Her face "
+        "is a cream crown-shaped mask, eyes closed, marked III. Thin black arms trail a sheer aqua veil, and she "
+        "carries a gold-headed sceptre."},
   {"Em0522_000",  // Emperor
-        "A stiff, towering king shaped like a walking shield: his body is one long rounded plate of teal-green "
+        "A stiff, towering figure shaped like a walking shield: his body is one long rounded plate of teal-green "
         "studded with brass rosettes and emblazoned with a bold red cross, a small round red face with shut eyes at "
         "its foot. His head is a spiky purple crown-mask marked IV. His shoulders swell into ribbed teal puffs "
         "capped with brass and fringed with white tassels, a scarlet cape hangs behind, and long sleeves fall to "
         "white fur cuffs and black clawed hands, one gripping a long blue sword held low. Thin black legs end in "
         "curled, pointed shoes."},
   {"Em0531_000",  // Hierophant
-        "A figure dressed like a pope, on a throne that walks. An enormously round white body, its face a small "
-        "blue mask marked V, its mouth gaping, peering from a black hood, sits in a red brocade capelet and striped "
-        "cyan breeches on a gilded throne, a red banner of crossed keys hanging before it. The throne has no feet "
-        "of its own: it stands on four women's legs in black fishnets and red high heels. From the back of the "
-        "throne rises a naked headless woman of white porcelain, arms spread, her breasts and buttocks huge and "
-        "round, and where her head should be grows a golden branch studded with red jewels, forked like a "
-        "many-armed cross. Two white crosses stand beside it."},
+        "A figure dressed like a pope, on a throne that walks: a round white body in a red capelet and striped cyan "
+        "breeches, its face a small blue mask marked V, mouth gaping, in a black hood. A red banner of crossed keys "
+        "hangs before the gilded throne, standing on four women's legs in black fishnets and red heels. From its "
+        "back rises a headless white porcelain woman, her huge round breasts smooth, no nipples, her bare buttocks "
+        "filling a cut-out in the throne's back. A golden branch set with red jewels grows from her neck. Two white "
+        "crosses stand before it, one splashed black, one bearing a red rose."},
   {"Em0532_000",  // Lovers
         "A giant heart of translucent red glass, caged in riveted brass bands like a corset of armour, spikes "
         "bristling along its top. Thick branching limbs spread from its sides like bare antlers or wings, shading "
@@ -1197,14 +1209,15 @@ const Model kModels[] = {
   {"Em0571_000",  // Hanged Man
         "A massive grey-green brute strung face down beneath a steel girder like a carcass on a crane, his muscular "
         "body slung level from hooks and straps, his arms stretched straight out to either side so that he hangs as "
-        "a cross, cuffed at wrists and ankles, with dark hands and heavy black boots. Over his head sits a "
-        "lavender-grey mask of a sleeping face worn upside down, eyes shut, the numeral XII upright on its brow, "
-        "above a black, glassy face plate ringed in teal, like a diver's mask. Above, chains run up to two long "
-        "brass beams stacked one over the other, each sprouting ragged sky-blue wings of jagged feathers."},
+        "a cross, cuffed at wrists and ankles, with black hands and bare feet. Over his head sits a lavender-grey "
+        "mask of a sleeping face worn upside down, eyes shut, the numeral XII upright on its brow, above a black, "
+        "glassy face plate ringed in teal, like a diver's mask. Above, chains run up to two long brass beams "
+        "stacked one over the other, each sprouting ragged sky-blue wings of jagged feathers."},
   {"Em0572_000",  // Statue
         "A life-size statue of a woman carved in pale grey stone, standing on a low plinth. A long veil covers her "
-        "head and falls over her shoulders in heavy folds almost to her feet, over a plain, high-waisted gown. Her "
-        "head bows slightly, her eyes are lowered, and her hands are pressed together in prayer before her chest."},
+        "head and falls over her shoulders and down her back in heavy folds to the plinth, over a plain, "
+        "high-waisted gown with a draped neckline. Her head bows slightly, her eyes are lowered, her lips closed, "
+        "and her hands are pressed together in prayer before her chest."},
   {"Em0581_000",  // Nyx Avatar
         "A dark figure borne on two pairs of vast black feathered wings, wider than a house, their undersides "
         "veined with glowing electric-blue lines like cracks of lightning. At their centre is a slender, humanlike "
@@ -1216,11 +1229,11 @@ const Model kModels[] = {
         "A huge egg-shaped orb hanging at the heart of a vast black tangle, its shell a pearly swirl of pale sage "
         "green and bronze streaked like feathers or marbled silk, split down one side by a stepped zigzag seam. "
         "Long ribbons and torn sheets of jet-black matter spread from it like a burst flower or a ruined web, and "
-        "from their ends reach dozens of thin, bony black arms ending in skeletal clawed hands, grasping in every "
+        "from their ends reach some twenty thin, bony black arms ending in skeletal clawed hands, grasping in every "
         "direction. There is no face and no mask, only the cracked, shimmering core and its many withered hands."},
   {"Em0601_000",  // ?
         "A gaunt, two-headed beast with a skull at each end of its body and no front or back. Each head is a long "
-        "tan bone skull with a grin of jagged teeth and two glowing red bead eyes, crowned with long horns that "
+        "tan bone skull with a grin of jagged teeth and two bright red bead eyes, crowned with long horns that "
         "sweep back like scythe blades. Between them stretches a hunched, heavily muscled body of sooty black-brown "
         "flesh, hung with dripping, shredded strands like wet rags, held up on four long, thin limbs that end in "
         "spindly clawed hands. It wears no mask."},
@@ -1248,38 +1261,38 @@ const Model kModels[] = {
         "flared jeans on a white studded belt with a gold buckle, a ragged scrap of blood-red cloth hanging from "
         "his hip, and worn sandals, with a revolver kept close."},
   {"Ps0001_000",  // Archangel
-        "A dark-skinned warrior angel in the full kit of a medieval knight, a great pair of crimson feathered wings "
-        "sweeping up around him. His round silver helmet has a perforated faceguard, gold trim and a tall spike "
-        "flying a little red pennant marked with a black glyph, and beneath it his eyes glow green. He wears fine "
-        "silver chainmail over gold-edged plate, a red leather strap across his chest, and a white tabard striped "
-        "down the middle in red with a black star and glyph, cinched by a studded red belt. He carries a plain long "
-        "sword."},
+        "A dark-skinned man in the full kit of a medieval knight, a great pair of crimson feathered wings sweeping "
+        "up around him. His round silver helmet has a perforated faceguard, gold trim and a tall spike flying a "
+        "little red pennant marked with a black glyph, and beneath it his eyes glow green. He wears fine silver "
+        "chainmail over gold-edged plate, a red leather strap across his chest, and a white tabard striped down the "
+        "middle in red with a black star and glyph, cinched by a studded red belt. He carries a plain long sword."},
   {"Ps0001_010",  // Asura
-        "A towering demigod with blazing red skin, a powerful bare chest and six arms fanning from his shoulders, "
-        "each ringed with gold bands. His head bears faces on three sides, the front one scowling with pale blue "
-        "eyes under a tall spiked gold helmet. Broad gold shoulder plates join a gold collar, a thin gold chain "
-        "loops across his chest and a white sash falls from one shoulder. A gold buckle shaped like a snarling "
-        "beast's face holds a skirt of layered gold plates over patterned white cloth, gold rings stacked at his "
-        "ankles."},
+        "A towering man with bright red skin, a powerful bare chest and six arms fanning from his shoulders, each "
+        "ringed with gold bands. His head bears faces on three sides, the front one scowling with pale blue eyes "
+        "under a tall spiked gold helmet. Broad gold shoulder plates join a gold collar, a thin gold chain loops "
+        "across his chest and a white sash falls from one shoulder. A gold buckle shaped like a snarling beast's "
+        "face holds a skirt of layered gold plates over patterned white cloth, split in front to show his legs, and "
+        "gold rings are stacked at his ankles above bare feet."},
   {"Ps0001_020",  // Atavaka
-        "A guardian deity with green skin, a lean, muscled bare torso and eight arms spreading around him like a "
-        "wheel. His head is a cluster of scowling faces with blood-red eyes and a red mark on the brow, under spiky "
-        "royal-blue hair and a gold diadem, a smaller head with a blue topknot rising on top. Silver hoops hang "
-        "from his ears. White scarves stream over a blue sash, baggy white trousers and ornate gold knee guards. "
-        "His hands carry a tall gold trident hung with a red tassel, a gold sword, a ritual sceptre and a long "
-        "coiled rope."},
+        "A figure with green skin, a lean, muscled bare torso and eight arms spreading around him like a wheel. His "
+        "head is a cluster of scowling faces with blood-red eyes and a red mark on the brow, under spiky royal-blue "
+        "hair and a gold diadem, a smaller head with a blue topknot rising on top. Silver hoops hang from his ears. "
+        "White scarves stream over a blue sash, baggy white trousers and ornate gold knee guards. His hands carry a "
+        "tall gold trident hung with a red tassel, a gold sword, a ritual sceptre and a long coiled rope."},
   {"Ps0001_030",  // Attis
-        "A slender youth wrapped from neck to toe in worn tan bandages like a mummy, the wrappings outlining a "
-        "lean, muscled body. A shaggy mop of blond hair spills from his head, and two short, dark curved horns rise "
-        "through the bandage binding his brow. His teal-skinned face is crossed by pale bands, leaving narrow "
-        "golden eyes showing, and his teal hands and feet carry the same stripes. Long ragged ribbons of bandage "
+        "A slender youth wrapped from neck to toe in worn tan bandages like a mummy, outlining a lean, muscled "
+        "body, smooth at the groin. The body stops at the tops of his thighs, and his bandaged legs hang below it "
+        "with a gap where the thighs should be. Shaggy blond hair spills from his head, and two short, dark curved "
+        "horns rise through the bandage binding his brow. His teal-skinned face is crossed by pale bands, leaving "
+        "narrow golden eyes showing, and his teal forearms and feet carry the same stripes. Ragged bandage ribbons "
         "stream from his shoulders and heel, and one hand holds a small curved blade."},
   {"Ps0001_040",  // Atropos
-        "A tall, slim woman in a skin-tight black bodysuit finely pinstriped in grey, with black gloves and bare "
+        "A tall, slim woman in a skin-tight black bodysuit finely pinstriped in grey, covering her from the neck to "
+        "the ankles and moulding her breasts and buttocks, smooth, no nipples shown, with black gloves and bare "
         "feet. Her head is swallowed by a tall grey cylinder of woven, interlocking lattice, like a basket or a "
         "cage, rising well above her crown and split down the front by a narrow gap. Through it shows a pale face "
-        "with glowing golden eyes and teal hair under a braided gold band. One hand holds a slender golden needle, "
-        "and a long, thin black thread trails from her."},
+        "with golden eyes and teal hair under a braided gold band. One hand holds a slender golden needle, and a "
+        "long, thin black thread trails from her."},
   {"Ps0001_050",  // Ananta
         "An enormous serpent whose seven cobra heads rise together from one trunk and fan out like the fingers of "
         "an opening hand. Each broad, flared hood is salmon-pink and ribbed in front, sea-blue scales behind marked "
@@ -1287,11 +1300,11 @@ const Model kModels[] = {
         "together, and below them a gold collar with a hanging gold ornament holds a draped white cloth. Beneath, "
         "the body bends to the ground and becomes one long blue and pink tail stretching far away behind it."},
   {"Ps0001_060",  // Anubis
-        "A jackal-headed god, jet black from head to foot, sitting cross-legged in mid-air with his back straight. "
-        "He has a long, narrow muzzle and two very tall, pointed ears, and his red-rimmed eyes have teal irises. A "
-        "blue and white striped headcloth drapes behind his head in two flat lappets. A broad silver and gold "
-        "collar with a red inner band circles his neck, silver bands ring his arms, and he wears a white pleated "
-        "kilt tied with a teal sash. One hand holds up golden balance scales with two hanging pans."},
+        "A jackal-headed figure, jet black from head to foot, sitting cross-legged in mid-air with his back "
+        "straight. He has a long, narrow muzzle and two very tall, pointed ears, and his red-rimmed eyes have teal "
+        "irises. A blue and white striped headcloth drapes behind his head in two flat lappets. A broad silver and "
+        "gold collar with a red inner band circles his neck, silver bands ring his arms, and he wears a white "
+        "pleated kilt tied with a teal sash. One hand holds up golden balance scales with two hanging pans."},
   {"Ps0001_070",  // Abaddon
         "A colossal mound of olive-green flesh, wider than it is tall, made almost entirely of a gaping mouth. Its "
         "lumpy hide is covered in small pointed warts, and the whole bulk slumps down behind like a melting hill. "
@@ -1299,12 +1312,12 @@ const Model kModels[] = {
         "white teeth, its throat a deep red cavern with a dangling uvula and a huge red tongue rolling at the "
         "bottom. Small clawed hands poke out at either side of its base."},
   {"Ps0001_080",  // Apsaras
-        "A celestial dancer with smooth pale blue skin and a slender, shapely figure, poised on bare toes. Her navy "
-        "hair is pinned into two round buns under a silver circlet with a blue teardrop jewel, her golden eyes "
-        "heavy-lidded, blue gems at her ears and throat. A skin-tight white leotard, wrapped across the chest and "
-        "edged in silver, moulds her breasts and belly; below a belt of glossy blue teardrops, a short skirt of "
-        "sheer mint-green silk shows the leotard cut high over her bare legs. A sheer green ribbon arcs over her "
-        "head."},
+        "A slender dancer with smooth pale blue skin, poised on bare toes. Her navy hair is pinned into two round "
+        "buns under a silver circlet with a blue teardrop jewel, her golden eyes heavy-lidded, blue gems at her "
+        "ears and throat. A skin-tight, sleeveless white leotard, wrapped across the chest and edged in silver, "
+        "moulds her breasts and belly, no nipples shown, and covers her back. Below a belt of glossy blue "
+        "teardrops, a short skirt of sheer mint-green silk hangs at her sides and back, open in front, where the "
+        "leotard is cut high over her hips, her legs bare. A sheer green ribbon arcs over her head."},
   {"Ps0001_090",  // Arahabaki
         "A squat, chunky figure shaped like an ancient Japanese clay idol, cast all over in dark teal stone with a "
         "faint mottled sheen. Its big round head is dominated by two enormous goggle eyes, each shut to a thin "
@@ -1324,11 +1337,11 @@ const Model kModels[] = {
         "broad white sash ties in a big bow at her back, a frilled white petticoat peeks below the full skirt, and "
         "she stands in black strapped shoes."},
   {"Ps0001_120",  // Alilat
-        "A tall, double-pointed crystal of dusky rose stone standing on end, a six-sided column as tall as a person "
-        "that narrows to a sharp point above and below. Deep red lines are cut into every face, each showing the "
-        "same squat goddess idol: a domed head banded with stripes, two almond eyes, full round breasts, a narrow "
-        "waist and wide hips over short, stubby legs. On each pointed end sits a ring within a ring crossed by a "
-        "straight bar, like an eye."},
+        "A tall, double-pointed crystal of dusky rose stone standing on end, a four-sided column as tall as a "
+        "person that narrows to a sharp point above and below. Deep red lines are cut into every face, each showing "
+        "the same squat, nude female idol: a domed head banded with stripes, two almond eyes, full round breasts "
+        "with a small ring for each nipple, a narrow waist and wide hips over short, stubby legs. On each pointed "
+        "end sits a ring within a ring on a straight bar, like an eye."},
   {"Ps0002_000",  // Inugami
         "A black dog's head on a very long, thin white body that hangs straight down like a strip of cloth, ending "
         "far below in a long, pale, feathery tail. The head is jet black with tall pointed ears, small red eyes, a "
@@ -1336,17 +1349,19 @@ const Model kModels[] = {
         "the neck two thin white forelegs dangle, tipped with black claws, and far down the body two small hind "
         "legs hang limp."},
   {"Ps0002_010",  // Incubus
-        "A wiry little demon with dusty pink skin stretched over a scrawny, rib-showing body, his long spindly arms "
-        "and shins darkening to black at the claws. His bald, egg-shaped head sprouts pointed ears and two long "
-        "curling antennae, and his face has narrowed yellow eyes, a jutting chin and a wide, toothy grin. Tall bat "
-        "wings rise high over him, pink bony struts with black membrane. He wears only skimpy black briefs, a "
-        "curved red horn jutting from the front of them, and a whip-thin tail ends in an arrowhead."},
+        "A wiry little demon with dusty pink skin over a scrawny, rib-showing body, a shaggy black ruff on his "
+        "chest, his spindly arms and shins darkening to black at the claws. His bald, egg-shaped head sprouts "
+        "pointed ears and two long curling antennae above narrowed yellow eyes, a jutting chin and a wide, toothy "
+        "grin. Tall bat wings rise over him, pink bony struts with black membrane. He wears only skimpy black "
+        "briefs, and from their front a long, curved red horn spotted with black juts forward and up from his "
+        "crotch. A whip-thin tail ends in an arrowhead; a chained cuff rings one ankle."},
   {"Ps0003_000",  // Virtue
-        "An angel that seems carved whole from dark green stone flecked like weathered bronze. She hangs in the air "
-        "with her body in a gentle twist, hips turned, one knee drawn forward and her bare feet pointed down, her "
-        "arms folded tight across her breasts and her head turned aside and lowered. She is nude, her curves smooth "
-        "as polished sculpture, with short, softly waved hair. A pair of long, narrow feathered wings sweeps down "
-        "from her shoulders almost to her feet, the same green stone as the rest of her."},
+        "An angel that seems carved whole from dark green stone flecked like weathered bronze. She hangs in the "
+        "air, nude, in a strong twist: hips turned so her bare buttocks face the same way as her chest, one knee "
+        "drawn forward, bare feet pointed down. Her arms are folded tight across her breasts, hiding them, and her "
+        "head is turned aside and lowered. Her body is smooth as polished sculpture, the crotch smooth with nothing "
+        "modelled, her short hair softly waved. Long, narrow feathered wings sweep down from her shoulders almost "
+        "to her feet, the same green stone."},
   {"Ps0003_010",  // Vasuki
         "A small, many-armed figure perched on top of an immensely long, thin snake's tail of purple scales that "
         "stretches far below him to a needle point, so he seems a head and shoulders. Around his chest a wheel of "
@@ -1354,13 +1369,14 @@ const Model kModels[] = {
         "around the eyes, long red hair falling behind. Above it rise a gold crown, a grey cobra's hood painted "
         "with two staring green eyes, a gold spire and two long gold feelers."},
   {"Ps0003_020",  // Valkyrie
-        "A warrior maiden on a blood-red horse, her long cape streaming behind. She sits tall in a fitted brown "
-        "leather bodysuit plated with silver scale armour down the chest and hips, a long silver sword in each "
-        "hand. Her golden hair is swept up into a tall, curling crest, her red lips set off by a silver half-mask "
-        "whose sides flare into little wings. The horse is crimson, with a flame-like red mane and tail tipped in "
-        "gold, and a round red shield slung at its side."},
+        "A young woman with a blood-red horse beneath her, a cape falling from her shoulders, brown inside and "
+        "cream outside. Her fitted brown leather bodysuit leaves her shoulders bare and is plated with silver scale "
+        "armour down the sides of the chest and over the hips; brown sleeves with silver cuffs cover her arms, and "
+        "she holds a silver sword in each hand. Her golden hair sweeps up into a tall, curling crest, and a silver "
+        "half-mask with little wings at its sides frames teal eyes above red lips. The horse has a flame-like red "
+        "mane and tail tipped in gold, a round red shield slung at its side."},
   {"Ps0003_030",  // Vishnu
-        "A four-armed god with smooth golden-yellow skin and a lean build, standing tall and barefoot. His long "
+        "A four-armed man with smooth golden-yellow skin and a lean build, standing tall and barefoot. His long "
         "black hair is drawn up into a topknot under a tall silver crown, framing a face with teal eyes and a "
         "slight smile. A braided silver cord loops around his body and curls up behind his shoulders into two great "
         "scrolls. A pale blue wrap skirt covers his hips. His four hands hold a heavy silver mace, a pink spiral "
@@ -1378,11 +1394,12 @@ const Model kModels[] = {
         "A long dark purple cape hangs behind him, and he levels a long, thin spear. His horse is near black, with "
         "a wild, pale silvery-green mane and tail."},
   {"Ps0004_010",  // Angel
-        "A winged woman, slim and long-legged. A dark band blindfolds her eyes, printed with a single open eye, and "
-        "below it her red lips are just parted. A black collar rings her throat, and a heavy chain drops from it "
-        "past her knees. Her outfit is little more than black straps: a narrow band pulled tight across her "
-        "breasts, leaving their undersides bare, a wide belt at her waist and tiny black shorts. Wavy dark blonde "
-        "hair falls loose, and two broad white-grey wings spread wide from her back."},
+        "A winged woman, slim, long-legged and barefoot. A dark navy blindfold printed with a single open eye "
+        "covers her eyes above just-parted red lips. From a navy collar a strap runs straight down her front to "
+        "tiny navy shorts, a heavy silver chain riveted along it and hanging on past her knees. Otherwise she wears "
+        "only a narrow band across her breasts, covering the nipples and leaving their undersides bare, and a wide "
+        "belt at her waist, her belly bare around it. Behind, two straps run from the blindfold's knot down her "
+        "bare back to the shorts. Wavy dark blonde hair falls loose, and broad white-grey wings spread wide."},
   {"Ps0005_000",  // Okuninushi
         "A slim young man of ancient Japan with a fine-boned face, brown eyes and long straight black hair that "
         "hangs past his shoulders in front, the rest looped into two round coils on top of his head and held by a "
@@ -1390,7 +1407,7 @@ const Model kModels[] = {
         "robe and baggy white trousers. A necklace of curved orange jewels sits at his throat, and he holds a long, "
         "straight, double-edged sword."},
   {"Ps0005_010",  // ?
-        "A tall, lean god with dusky purple skin and a hard, muscled body, standing barefoot and nearly bare. His "
+        "A tall, lean man with dusky purple skin and a hard, muscled body, standing barefoot and nearly bare. His "
         "long black hair falls past his shoulders from under a gold helmet, two tall, slender gold horns rising "
         "straight up from it like blades. Beneath it his eyes glow pale white. A white cloth is wrapped low on his "
         "hips, and a long white cloak falls from his shoulders to the ground behind him. He grips a long, slender "
@@ -1408,11 +1425,12 @@ const Model kModels[] = {
         "fangs. A short navy cape with a white collar covers his shoulders; baggy navy shorts sit under a dark "
         "sash. He swings a huge iron cleaver on a long pole."},
   {"Ps0005_040",  // Oberon
-        "A slender fairy king dressed like a toy soldier, framed by four huge butterfly wings, black veined with "
-        "green and dotted with yellow spots, the lower pair trailing long swallowtails nearly to his ankles. His "
-        "face is pale as porcelain, with ice-blue eyes and a faint smile, straight black hair falling to his "
-        "shoulders under a tall gold crown set with red jewels. He wears a red military jacket with puffed sleeves, "
-        "short flared red trunks, white tights and tall black boots, and holds a slim rapier."},
+        "A slender winged man dressed like a toy soldier, framed by four huge butterfly wings, dark grey-green "
+        "veined in black, the lower pair dotted with yellow spots and trailing long swallowtails nearly to his "
+        "ankles. His face is pale as porcelain, with ice-blue eyes and a faint smile, straight black hair falling "
+        "to his shoulders under a tall gold crown set with red jewels. He wears a red military jacket with puffed "
+        "red shoulders and white sleeves, short flared red trunks, white tights and tall black boots, and holds a "
+        "slim rapier."},
   {"Ps0005_050",  // Omoikane
         "A human brain the size of a boulder, hanging in the air, pinkish-orange and deeply folded, with two round, "
         "glossy blue eyes set low on its front where a face would be. From its underside dangles a tangle of long, "
@@ -1421,16 +1439,16 @@ const Model kModels[] = {
         "through a specimen, some ending in more staring blue eyes, others in flat, frilled tips like fins."},
   {"Ps0005_060",  // Orthrus
         "A huge two-headed hound, bigger than a horse, its two wolfish heads side by side at the front of one lean, "
-        "long-legged body of dull mustard-gold fur. Each head has tall pointed ears, piercing teal eyes and a "
-        "snarling mouth full of sharp teeth, and both are buried in a shaggy dark teal-black mane bristling in "
-        "spikes over the shoulders. Behind it a startlingly long, whip-thin tail of purple segmented scales juts "
-        "straight out, several times the length of the body."},
+        "long-legged body of dull mustard-gold fur. Each head has tall pointed ears, purple inside, piercing teal "
+        "eyes and a snarling mouth full of sharp teeth, and both are buried in a shaggy dark teal-black mane "
+        "bristling in spikes over the shoulders. Behind it a startlingly long, thin tail of purple segments, a row "
+        "of small spikes along its top, juts straight out, several times the length of the body."},
   {"Ps0005_070",  // Orobas
         "A tall, wiry horse-man standing upright on a horse's hind legs, the knees bending backward to tan hooves. "
         "His man-shaped body is deep crimson, lean and ribbed, fading to pale cream on the chest, throat and lower "
-        "legs. On his shoulders sits a full horse's head glinting green eyes and flat teeth bared in a stiff, "
-        "toothy grin. A thick, wild mane of dark green hair tumbles over his head and shoulders, and a long green "
-        "tail sweeps out behind him."},
+        "legs. He wears nothing, and his groin is smooth, with nothing modelled. On his shoulders sits a full "
+        "horse's head with glinting green eyes and flat teeth bared in a stiff, toothy grin. A thick, wild mane of "
+        "dark green hair tumbles over his head and shoulders, and a long green tail sweeps out behind him."},
   {"Ps0005_080",  // Onmoraki
         "A scrawny little creature like a plucked chicken wearing an onion for a head. The head is a big, pale "
         "cream bulb topped by a twisting green shoot, with two sleepy, half-closed eyes and a wide black grin "
@@ -1438,13 +1456,13 @@ const Model kModels[] = {
         "neck that curls from the back of the bulb. Below is a round, pot-bellied body, spindly arms and skinny, "
         "bony bird legs."},
   {"Ps0011_000",  // Kali
-        "A six-armed goddess with blood-red skin, her arms fanned out around her like a wheel, four of them "
+        "A six-armed woman with blood-red skin, her arms fanned out around her like a wheel, four of them "
         "gripping long, sweeping curved blades. Her black hair is slicked back to her shoulders, a green jewel sits "
         "like a third eye in her forehead, and her green eyes sit above a mouth showing small fangs. Her torso is "
         "cased in a ribbed silver breastplate, a green eye set at her belly. A grey apron marked with a great "
         "spiral hangs over a navy fringed skirt, and a girdle of grinning skulls rings her hips."},
   {"Ps0011_010",  // Ganesha
-        "A big, pot-bellied elephant-headed god with dusky blue skin, standing square on sturdy legs and broad bare "
+        "A big, pot-bellied elephant-headed figure with dusky blue skin, standing square on sturdy legs and broad bare "
         "feet. Huge pink-lined ears fan out beneath a gold domed helmet topped by a stacked gold crown, and his "
         "yellow eyes sit above the trunk. One white tusk curves out; the other is snapped off short. A wide collar "
         "of green bands and gold plates covers his shoulders, a string of gold beads hangs over his round belly, "
@@ -1456,7 +1474,7 @@ const Model kModels[] = {
         "wears a short cream tunic dress in the Chinese style, with a high collar, its long sleeves printed with "
         "blossoms, and little orange slippers on her bare red legs."},
   {"Ps0011_030",  // ?
-        "A tall, graceful angel with sage-green skin, long wavy black hair swept back from her face, amber eyes and "
+        "A tall, winged woman with sage-green skin, long wavy black hair swept back from her face, amber eyes and "
         "a faint smile. Two great feathered wings rise from her back, pale grey-green in front and rich green "
         "behind. Her chest and belly are cased in a gold cuirass moulded to her breasts and stomach, above a long, "
         "flowing white gown banded in crimson and patterned with red diamonds at the hem. In one hand she holds a "
@@ -1468,19 +1486,21 @@ const Model kModels[] = {
         "blue swirls hang down his front, gold bands circle his ankles above bare feet, and a long, stiff, pointed "
         "tail juts out behind him like a spear."},
   {"Ps0011_050",  // Ganga
-        "A slender goddess of pale blue-white skin from the waist up, rising from an immensely long serpent's tail "
-        "of silvery scales that runs straight down far below her to a needle point. Two great fins of coral-red "
-        "membrane fan out from her arms and sides, like a fish's fins. Her head carries a tall stacked gold crown, "
-        "a red jewel on her brow, and her eyes are pale green. A small gold bra hung with red tassels covers her "
-        "breasts above a bare, slim waist."},
+        "A slender woman of pale blue-white skin from the hips up, rising from an immensely long serpent's tail "
+        "that runs straight down to a needle point, silvery scales behind and banded dark grey in front. Her arms "
+        "spread into long pale spines webbed with coral-red membrane, like a fish's fins. A tall stacked gold crown "
+        "sits on her head, a pleated cream veil rising behind it, a red jewel on her brow; her eyes are pale green. "
+        "Two gold cups set with green gems cover her breasts, pink tassels hanging beside them on cords from her "
+        "ears; her belly is bare past the navel to where the scales begin."},
   {"Ps0012_000",  // Kaiwan
         "A huge five-pointed star with a face at its heart, hanging upright. Its spikes are charcoal black slashed "
-        "with wavy grey stripes in front and plain black behind. In the centre sits a long, pale grey face with "
-        "pointed ears, a ridged, lilac-tinged forehead, deep lines down the cheeks, a heavy downturned mouth and "
-        "small blood-red eyes under a heavy, lowered brow. Around it writhe thick, twisting purple tendrils, "
-        "curling up like smoke above the head and trailing down in a long, ragged beard."},
+        "with wavy grey stripes, front and back, the back plain black at its centre. In the centre of the front "
+        "sits a long, pale grey face with pointed ears, a ridged, lilac-tinged forehead, deep lines down the "
+        "cheeks, a heavy downturned mouth and small blood-red eyes under a heavy, lowered brow. Around it writhe "
+        "thick, twisting purple tendrils, curling up like smoke above the head and trailing down in a long, ragged "
+        "beard."},
   {"Ps0012_010",  // Kikuri-Hime
-        "A tall, slender goddess with dark charcoal skin, pale blue eyes and pale blue lips, barefoot and very "
+        "A tall, slender woman with dark charcoal skin, pale blue eyes and pale blue lips, barefoot and very "
         "straight. Very long, straight white hair falls from her crown to below her waist, and at each side of her "
         "head sits a big pink-red ornament shaped like a lotus seed pod. Her fitted top is banded in red, cream and "
         "black; at her hips two great round lotus buds, pink with green petals, sit like a belt, with long white "
@@ -1492,11 +1512,12 @@ const Model kModels[] = {
         "and long ridged horns curving up and back. Its tail is an enormous serpent in bright blue scales banded "
         "with purple, stretching far behind to a blue snake's head."},
   {"Ps0012_030",  // Cybele
-        "A tall, curvy goddess with vivid blue skin and nothing on her but paint: swooping white stripes curl "
-        "around her like ribbons, cupping her full breasts, crossing her belly and spiralling down her hips and "
-        "long legs. Long ridged brown ram's horns sweep back from her head, and glossy black hair falls in a long "
-        "ponytail almost to her knees. She has pointed ears, amber eyes under painted lids and dark lips curled in "
-        "a smile. In each hand she holds a slim curved sword with a bronze hilt."},
+        "A tall, curvy woman with vivid blue skin, nude, with nothing on her but white paint: swooping stripes "
+        "curve over the top of each full breast, cross her belly, mark a white triangle over her crotch and spiral "
+        "down her arms, hips and long legs. Her body is smooth, with no nipples or genitals modelled. Long ridged "
+        "brown ram's horns curl from her head, and glossy black hair falls over one eye in front and in a long "
+        "ponytail to her thighs behind. She has pointed ears, amber eyes and dark lips curled in a smile. In each "
+        "hand she holds a slim curved sword with a bronze hilt."},
   {"Ps0012_040",  // Girimekhala
         "A massive, pot-bellied elephant demon with teal-blue skin streaked with dark, tiger-like stripes, its huge "
         "head stooped low on its shoulders. A single great purple eye stares from the middle of its brow above a "
@@ -1504,20 +1525,21 @@ const Model kModels[] = {
         "cap its shoulders over a dark collar, a thick black sash wraps its swollen belly with a round gold "
         "medallion hanging below, and gold bands ring its arms and ankles. It holds a long curved sword."},
   {"Ps0012_050",  // King Frost
-        "A small snowman king perched on top of an enormous golden war machine. His head is a round white snowball "
+        "A small crowned snowman perched on top of an enormous golden war machine. His head is a round white snowball "
         "with two oval black eyes and a wide black grin with two little fangs, framed by a powdered, curly blond "
         "wig. A tall, spiked gold crown with a white snowflake on its front rises above. Below him swells a huge "
         "dome of riveted gold metal, a big padlock on its front and arched wheel openings at the sides. A white "
         "mitten holds out an outsized gold key."},
   {"Ps0013_000",  // Queen Medb
-        "A tall, long-legged queen with a wild cloud of lilac-pink hair that tumbles to her waist and spills down "
-        "over her chest, her face hidden behind a sharp green mask. A cropped bolero of cream scales covers her "
-        "shoulders over a shiny silver bra that lifts her breasts, and below it a skin-tight bodysuit in chevrons "
-        "clings to her hips and legs. Fluffy lilac fur cuffs swallow her forearms above clawed red gloves, and a "
-        "long cape of cream scales falls behind her to the ground."},
+        "A long-legged woman with no skin in view. Lilac-pink hair rises in a wild cloud around her head, and a "
+        "thick lock hangs from under her chin down the middle of her chest to below her breasts. A sharp green mask "
+        "with red eye slits hides her face. A cropped bolero of cream scales covers her shoulders and arms and "
+        "closes in a band under her breasts, its open front showing a silver bra; below, a skin-tight bodysuit in "
+        "green, purple and cream chevrons clings to her hips and legs. Lilac fur cuffs swallow her forearms above "
+        "clawed red gloves, and a cape of cream scales falls behind her."},
   {"Ps0013_010",  // Cu Chulainn
-        "A tall, slim warrior standing straight, long straight black hair falling past his shoulders under a white "
-        "circlet set with a violet diamond above his brow. His eyes are pale blue, his mouth unsmiling. He wears "
+        "A tall, slim armoured man standing straight, long straight black hair falling past his shoulders under a "
+        "white circlet set with a violet diamond above his brow. His eyes are pale blue, his mouth unsmiling. He wears "
         "sleek white armour traced with violet lines, with a high collar, layered shoulder plates, over a short "
         "skirt of dark mail, with dark violet gloves and tall violet boots. A long pale grey cape falls behind him "
         "to the ground. He holds a very long, slender spear."},
@@ -1525,8 +1547,9 @@ const Model kModels[] = {
         "A gaunt, skeletal ghoul standing hunched with its bony knees bent and splayed, its dark green-black flesh "
         "stretched over ribs, spine and long, knobbly limbs that end in clawed hands and feet. Its head is a long "
         "grey face like a horse's skull, fixed in a grin of flat teeth, with glowing yellow eyes and lank dark red "
-        "hair hanging to its chest. On top sits a wide, flat red hat, its brim hung all round with long cords "
-        "ending in barbed hooks. It holds a curved, rusty blade."},
+        "hair hanging to its chest. A long blood-red cloak tied at the throat hangs open in front and falls behind "
+        "it to the ground. On top sits a wide, flat red hat, its brim hung all round with long cords ending in "
+        "barbed hooks. It holds a curved, rusty blade."},
   {"Ps0013_030",  // Kushi Mitama
         "A big, glossy, olive-green bead shaped like a comma, its round head sweeping off to one side into a long, "
         "pointed, curling tail, like an ancient curved jewel. Across the round part is a face: one eye screwed shut "
@@ -1547,9 +1570,10 @@ const Model kModels[] = {
   {"Ps0013_060",  // Clotho
         "A slender, poised woman with porcelain-pale skin and amber eyes. Her golden-blond hair is shaped into a "
         "full, rounded bob, two bright green spools of thread wound into it at either side of her face. A "
-        "high-necked, close-fitting white suit covers her from throat to ankle, her feet bare. From her waist hangs "
-        "a tall cylinder of a skirt woven in a dark grey lattice like a loom's work, open down the front. In one "
-        "hand she holds a black and gold handle trailing a single long, fine thread."},
+        "high-necked, close-fitting white suit covers her from throat to ankle, her hands in black gloves and her "
+        "feet bare. From her waist hangs a tall cylinder of a skirt woven in a dark grey lattice like a loom's "
+        "work, open down the front. In one hand she holds a black and gold handle trailing a single long, fine "
+        "thread."},
   {"Ps0014_000",  // Quetzalcoatl
         "An immense winged serpent caught in level flight, its impossibly long, thin body of pale sea-green scales "
         "stretched out straight behind it to a fine, tapering tail. Just behind its head bursts a great upright fan "
@@ -1581,12 +1605,12 @@ const Model kModels[] = {
         "nose and a soft smile, the lips just parted. It has no body, limbs or clothes, only that single bright "
         "shape."},
   {"Ps0021_010",  // Succubus
-        "A tall, long-legged demon woman mostly bare skin framed in black. Her high-necked black leotard clings to "
-        "her breasts and is cut away at both sides and down the whole back, rising to her hip bones in front and "
-        "narrowing to a thong behind, with long black opera gloves and thigh-high black stockings. Huge bat wings, "
-        "dark crimson inside and navy outside, tower over her head, and a whip-thin black tail ends in a spade at "
-        "her heels. Wavy dark blonde hair, pointed ears, blue eyes and dark lips; a red heart hangs from her black "
-        "choker, and a cuff with a short chain rings one ankle."},
+        "A long-legged demon woman in a high-necked black leotard. In front it runs from throat to crotch, smooth "
+        "over her breasts with no nipples shown, cut away at each side from armpit to hip, baring the outer curve "
+        "of each breast, and high over the hip bones. Her back is bare to the waist, where it narrows to a thong "
+        "between bare buttocks. Black opera gloves and thigh-high stockings cover her arms and legs. Bat wings, "
+        "crimson inside and navy outside, tower over her; a black tail ends in a spade. Dark blonde hair, pointed "
+        "ears, blue eyes, a red heart on her choker, a chained cuff on one ankle."},
   {"Ps0021_020",  // Satan
         "A colossal winged serpent rearing up from a thick, dark navy tail that bends to the ground and runs far "
         "behind it. Its lean, ribbed blue torso holds a small horned demon's face with yellow eyes, a gold point in "
@@ -1595,17 +1619,18 @@ const Model kModels[] = {
         "hand, steel blades jutting between them. Two immensely long, jointed bone-grey spines slant down from its "
         "sides."},
   {"Ps0021_030",  // Sati
-        "A slender goddess veiled in black from head to foot, all but her eyes hidden. A black veil covers her face "
-        "below deep pink-red eyes, fine gold chains looping from it, and a crown of scalloped gold medallions sits "
-        "over her black bob. Her close black gown wraps across her chest under ribbed gold trim and is belted in "
-        "scalloped gold, then splits high at the front to bare her pale thighs over a black high-cut brief, the "
-        "skirts falling in banded tiers to bare feet."},
+        "A slender woman in black from head to foot, her face hidden below pink-red eyes. A black hood covers her "
+        "black bob, a crown of scalloped gold medallions on her brow, and a black veil with looping gold chains "
+        "hangs over her nose and mouth. Her gown wraps across her chest under ribbed gold trim, belted in scalloped "
+        "gold. Below the belt the skirt opens down the whole front over a black high-cut brief, baring the front of "
+        "each thigh from the crotch to just above the knee; loose black trousers cover the rest to gold cuffs at "
+        "her bare feet, and banded tiers fall behind to the floor."},
   {"Ps0021_040",  // ?
         "A tall, lean, muscular figure like an anatomy chart come to life, bright red muscle panels laid over pale "
-        "bone-grey bands, each edged in a crisp white line. Its bald red head is tipped back so the face looks up "
-        "at the sky, a pale grey mask with sharp blue eyes and an open red mouth, a tall curved crest sweeping from "
-        "the crown. Its hands are smooth red mitts, its legs taper to pointed red tips, and in the hollow of its "
-        "belly sits a perfectly round black orb."},
+        "bone-grey bands, each edged in a crisp white line, its groin a smooth red panel with nothing modelled. Its "
+        "bald red head is tipped back so the face looks up at the sky, a pale grey mask with sharp blue eyes and an "
+        "open red mouth, a tall curved crest sweeping from the crown. Its hands are smooth red mitts, its legs "
+        "taper to pointed red tips, and in the hollow of its belly sits a perfectly round black orb."},
   {"Ps0021_050",  // Samael
         "A huge, flat crimson serpent stretched out straight and level as a thrown spear, its long, blade-thin body "
         "of rough red hide slashed with diagonal black stripes and dark purple underneath, tapering to a needle "
@@ -1613,7 +1638,7 @@ const Model kModels[] = {
         "eyes, one large in the middle and smaller ones around it, above a heavy purple jaw. From its shoulders run "
         "long, thin red struts like the bare bones of wings, hooked claws hanging from them."},
   {"Ps0021_060",  // Sarasvati
-        "A goddess with warm brown skin, long black hair, blue eyes and gold-painted lips, a long-necked wooden "
+        "A woman with warm brown skin, long black hair, blue eyes and gold-painted lips, a long-necked wooden "
         "sitar floating upright at her side. A tall golden crown set with blue gems rises to a small golden urn, "
         "ringed behind by a gold halo. She wears a high-necked emerald top edged in gold and black stripes under a "
         "white short-sleeved jacket and overskirt, a sapphire-studded gold belt, and full green trousers gathered "
@@ -1623,7 +1648,7 @@ const Model kModels[] = {
         "feathered. Its narrow, bulb-shaped head is capped by a rounded crest, with two round, fiery orange eyes "
         "and jagged lightning-bolt grooves cut down its face. Two massive wings arch up from its shoulders and "
         "sweep down to long curved points, ribbed underneath in grooved black bands. Two small taloned hands cradle "
-        "a glowing red core at its chest, and below, its body flares into a wide, forked tail."},
+        "a long red oval at its chest, and below, its body flares into a wide, forked tail."},
   {"Ps0021_080",  // Sandalphon
         "A tall angel built like a gleaming golden statue, his polished gold body jointed like armour, his face a "
         "gold mask with bright blue eyes under a silver helmet cut in a sharp, straight-fringed bob. A long, "
@@ -1638,11 +1663,11 @@ const Model kModels[] = {
         "dark red bodysuit with silver rings at wrists and ankles, ending in curly-toed red slippers. In one hand "
         "he hauls a fat burlap sack, stitched shut and banded in black."},
   {"Ps0022_000",  // Siegfried
-        "A tall, lean young warrior with orange-red skin and a hard, muscled build, standing easy with a long "
+        "A tall, lean young man with orange-red skin and a hard, muscled build, standing easy with a long "
         "blue-steel broadsword in his hand and a second blade hanging at his hip. Long, shaggy greenish-blond hair "
         "spills from under a crimson spiked helmet over a face with blue eyes. His sleeveless tunic is covered in "
-        "crimson diamond plates studded with silver, over a high collar of black mail, two black straps crossing "
-        "his chest. A round shield with an embossed silver face rides on his back."},
+        "crimson diamond plates studded with silver, over a high collar of black mail, a black strap hung with "
+        "silver rings slanting across his chest. A round shield with an embossed silver face rides on his back."},
   {"Ps0022_010",  // Shiisaa
         "A stocky lion-dog the size of a pony, all bright yellow body and stout legs planted wide on big "
         "white-clawed paws. Its huge round head grins from ear to ear over rows of square white teeth, with round "
@@ -1650,13 +1675,13 @@ const Model kModels[] = {
         "darkening to red at the tips, frames the face and rises to a tall spike on its crown, and more teal curls "
         "sprout at its legs and in its big swirling tail."},
   {"Ps0022_020",  // Shiva
-        "A lean, muscular god with deep blue skin and four arms, standing tall beside a golden trident taller than "
+        "A lean, muscular man with deep blue skin and four arms, standing tall beside a golden trident taller than "
         "he is. His long black hair is piled into a topknot with a gold finial and a silver crescent moon, and on "
         "his brow three pale stripes cross a vertical third eye above a faint smile. Dark prayer beads hang on his "
         "bare chest, a teal serpent winds around his shoulders and waist, and a fur-edged leopard-skin wrap hangs "
         "over a long crimson sash; he holds a conch and a small drum."},
   {"Ps0022_030",  // Shiki-Ouji
-        "A tall, spindly warrior cut from flat, sharp-cornered planes, as if folded from stiff paper. Its front is "
+        "A tall, spindly figure cut from flat, sharp-cornered planes, as if folded from stiff paper. Its front is "
         "split straight down the middle, one half white and the other black, and its back is blood red and black "
         "with a column of black script painted down it. A great crescent, half black and half white, sweeps up like "
         "horns over a small skull face with a fringe of paper strips for a jaw. Angular plates jut from its "
@@ -1692,7 +1717,7 @@ const Model kModels[] = {
         "tip sits low on its head. The cloak is tied at the neck by a cord ending in two white pom-poms, and a "
         "single white-gloved hand holds up an old iron lantern with a glowing yellow glass."},
   {"Ps0022_090",  // Chi You
-        "A towering war god with bright green skin and six muscular arms, bristling with a weapon in nearly every "
+        "A towering man with bright green skin and six muscular arms, bristling with a weapon in nearly every "
         "hand. His head is a bull's, with long curved black horns, a fanged snout and small blue eyes under a white "
         "helmet with a pink crest. A scalloped mantle of white and pink plates spreads over his shoulders above a "
         "long red quilted tabard marked with a black character on a yellow disc. He wields a spear, a halberd, a "
@@ -1704,18 +1729,19 @@ const Model kModels[] = {
         "bodice laced down the front with curling black scrollwork that is echoed at the cuffs, the full skirt "
         "sweeping to the floor in a wide bell edged in dark trim."},
   {"Ps0023_000",  // Scathach
-        "A pale warrior woman crouching low with her knees spread wide, almost swallowed by an enormous black cloak "
-        "that falls in a vast cone to the ground, open at the front just enough to show her. A tall black hat "
-        "banded with silver crosses shades a ghost-white face with closed eyes, pink lips and a red rose painted on "
-        "one cheek. Green and teal rings circle her throat over a ridged black bustier; a silver Celtic cross hangs "
-        "on her bare belly, and a narrow, high-cut black brief is all that covers her between bare white thighs "
-        "held wide apart."},
+        "A pale woman crouching low with her knees spread wide, almost swallowed by an enormous black cloak that "
+        "falls in a vast cone to the ground, open at the front just enough to show her. A tall black hat with a "
+        "brown band and silver clasps shades a ghost-white face with half-lidded orange eyes, pink lips and a red "
+        "rose painted on one cheek. Green and teal rings circle her throat. A ridged black bustier moulded into "
+        "cones covers her breasts; a silver Celtic cross hangs from it onto her bare belly, bare past the navel to "
+        "a V-shaped black brief between bare white thighs held wide apart."},
   {"Ps0023_010",  // Skadi
-        "A tall, slender goddess, naked from head to foot, her whole body a smooth, featureless silhouette of jet "
-        "black: small breasts, a narrow waist and long bare legs, framed by the open front of her cape. Only her "
-        "red eyes and red lips stand out on her face, and her silver-white hair sweeps up into two tall plumes like "
-        "horns. Two carved gold collar pieces stand on her shoulders like crowns, and from them a vast cape spreads "
-        "to the ground, forest green inside and woven outside in gold and black chevrons."},
+        "A tall, slender woman, naked from head to foot, her whole body a smooth, featureless jet black: small "
+        "breasts with no nipples, a narrow waist, a crotch smooth like a doll's and long bare legs, all in view "
+        "through the open front of her cape. Only her red eyes, ringed in red lines, and red lips stand out on her "
+        "face, and her silver-white hair sweeps up into two tall plumes like horns. Two gold collar pieces stand on "
+        "her shoulders, pleated below and topped with openwork like crowns, and from them a vast cape falls to the "
+        "ground, forest green inside and woven outside in gold and black chevrons."},
   {"Ps0023_020",  // Suzaku
         "A crimson phoenix hanging in the air with its wings flung wide and up, its long neck held high above a "
         "fluffy pink breast. A soft white crest and a spray of pink feathers top its head, with a small golden beak "
@@ -1723,12 +1749,13 @@ const Model kModels[] = {
         "among curling black spikes like thorns. Below, five long streamers hang almost to the ground, blue, white, "
         "black, red and gold, each ending in a feathered eye."},
   {"Ps0023_030",  // ?
-        "A tall, wiry god with dusky purple skin sitting cross-legged in midair, his face lost behind a long, "
+        "A tall, wiry man with dusky purple skin sitting cross-legged in midair, his face hidden behind a long, "
         "straight curtain of silver-white hair that falls to his chest. A towering silver crown of twisted, "
-        "branching spikes rises from his head like dead branches or frozen lightning. A necklace of curved golden "
-        "fangs with a turquoise pendant hangs on his bare, muscled chest, and a long, stiff cape falls behind him, "
-        "charcoal speckled with blood red and swirled with faint patterns. One hand holds out a long black sword "
-        "barbed along its edge like a thorn branch."},
+        "branching spikes rises from his head like dead branches. He is naked, his muscled body smooth at the "
+        "crotch with nothing modelled, a thin red band round one upper arm. A necklace of curved golden fangs "
+        "around a turquoise-studded disc hangs at his throat, and a long, stiff cape, charcoal speckled with blood "
+        "red, falls from one shoulder behind him. One hand holds out a long black sword barbed along its edge like "
+        "a thorn branch."},
   {"Ps0023_040",  // Slime
         "A lumpy mound of green sludge about waist high, slumped on the floor and running down its own sides in "
         "thick ridges and drips like melting wax. Yellow blotches mottle its slick surface, pooling thickest over "
@@ -1736,11 +1763,11 @@ const Model kModels[] = {
         "deep sockets near the top, and below them gapes a wide black mouth with a heavy, sagging lower lip. It has "
         "no limbs at all."},
   {"Ps0023_050",  // Surt
-        "A towering, gaunt giant with charcoal-grey skin wound all over in ragged dark red bands, like stripes of "
+        "A towering, gaunt giant with charcoal-grey skin striped all over in ragged dark red bands, like streaks of "
         "embers across his body. His long, narrow head rises straight up into a flat-topped column like a tall fez, "
         "with narrow glowing yellow eyes under a heavy scowl, a hooked nose and a small stub of beard on his chin. "
-        "His body is lean but hard with muscle, long-armed and barefoot, and in one hand he grips a very long, thin "
-        "dark red sword with an orange and black patterned hilt."},
+        "He is naked, lean but hard with muscle, long-armed and barefoot, his crotch smooth with nothing modelled. "
+        "In one hand he grips a very long, thin dark red sword with an orange and black patterned hilt."},
   {"Ps0024_000",  // Qitian Dasheng
         "A wiry old ape in the robes of a court sage, riding a puffy white swirl of cloud with a long red staff "
         "capped in gold nearby. His wrinkled brown face is split by a wide grin of clenched teeth, with blue eyes, "
@@ -1754,26 +1781,25 @@ const Model kModels[] = {
         "green whiskers trailing from the snout, yellow-orange eyes under a scowling brow and a gaping red mouth of "
         "fangs. Big hooked tan talons spread at either side of its face."},
   {"Ps0024_020",  // Setanta
-        "A young warrior, a boy with a neat black bowl cut and grey-blue eyes looking out over a long sky-blue "
-        "tartan scarf, crossed with green and pink lines, wound up over his nose and hanging down his chest. He "
-        "wears quilted white padded armour with big puffed shoulders and a polished steel breastplate, a belt hung "
-        "with two carved wooden medallions and fringed tassels, blue tartan sleeves and breeches, tall white "
+        "A boy with a neat black bowl cut and grey-blue eyes looking out over a long sky-blue tartan scarf, crossed "
+        "with green and pink lines, wound up over his nose. Its two ends hang down his chest to his waist, each "
+        "finished with a carved wooden medallion and a fringe of tassels. He wears quilted white padded armour with "
+        "big puffed shoulders and a polished steel breastplate, blue tartan sleeves and breeches, tall white "
         "quilted boots and a plain brown cape. He carries a long steel-tipped spear and a pair of slender wooden "
         "staves."},
   {"Ps0024_030",  // Seth
         "A huge, sleek black dragon hunched forward with its long neck bent low, so its narrow head hangs down and "
         "looks up from beneath vast wings held high and wide like a canopy. Its whole body is dark charcoal with a "
-        "faint purple sheen, the wings' leading edges studded with small hooked claws. The head bristles with a "
-        "crown of backswept spikes, with small green eyes and a mouth lined in red. Its lean body crouches on "
-        "clawed hind legs, and a long, whip-like tail trails far behind, ridged its whole length with jagged "
-        "spines."},
+        "faint purple sheen, the wings' leading edges studded with small hooked claws, and smaller spiked fins jut "
+        "from its flanks. The head bristles with a crown of backswept spikes, with small green eyes and a mouth "
+        "lined in red. Its lean body hovers with clawed hind legs bent beneath it, and a long, whip-like tail "
+        "trails far behind, ridged its whole length with jagged spines."},
   {"Ps0025_000",  // Zouchouten
-        "A broad-shouldered temple guardian with green skin, standing square in steel-blue armour beside a tall "
-        "golden trident that towers over him. His face is set in a scowl, heavy brows drawn down over pale eyes and "
-        "a thin moustache drooping at the corners, his black hair tied up in a topknot under a small blue crown. "
-        "Rounded black plates cover his chest, his blue shoulder guards are moulded into snarling beast faces, and "
-        "a thick white rope sash is knotted over layered black lamellar skirts, with white sleeves and blue "
-        "leggings."},
+        "A broad-shouldered man with green skin, standing square in steel-blue armour beside a tall golden trident "
+        "that towers over him. His face is set in a scowl, heavy brows drawn down over pale eyes and a thin "
+        "moustache drooping at the corners, his black hair tied up in a topknot under a small blue crown. Rounded "
+        "black plates cover his chest, his blue shoulder guards are moulded into snarling beast faces, and a thick "
+        "white rope sash is knotted over layered black lamellar skirts, with white sleeves and blue leggings."},
   {"Ps0025_010",  // Throne
         "A slender figure standing inside a great stone wheel. Its deep navy hood frames a dark brown face, smooth "
         "and mask-like, with faintly glowing red eyes, and its robe of glossy dark blue falls in a layered cape "
@@ -1781,20 +1807,20 @@ const Model kModels[] = {
         "taller than a person, six spokes meeting at a hub behind its back and six round amber lamps glowing around "
         "the rim."},
   {"Ps0031_000",  // Dakini
-        "A slender, golden-skinned goddess with a curved silver sword in each hand, lithe and lightly dressed. Her "
-        "crown is a row of tiny pale skull-faced heads under golden domed finials, flanked by fin-shaped golden "
-        "plates, over black hair in a bun; her red-lidded eyes are painted with blue stripes beneath, with a red "
-        "mark on her brow and great gold disc earrings. A cropped green top barely covers her breasts and leaves "
-        "her belly bare, and a dusky pink wrap skirt hangs low on her hips, small skulls at her belt. Red beads "
-        "loop her throat, arms and ankles."},
+        "A slender, golden-skinned woman with a curved silver sword in each hand. Her crown is a row of five small "
+        "skull-faced heads under golden domed finials, flanked by fin-shaped golden plates, over black hair in a "
+        "bun; her red-lidded eyes are painted with blue stripes beneath, with a red mark on her brow and gold disc "
+        "earrings. A sleeveless green top covers her breasts and ends just below them, leaving her belly bare to a "
+        "knee-length dusky pink skirt low on her hips, slit at the front over a cream underlayer, two more skull "
+        "heads at her hips. Red beads loop her throat, arms, skirt and ankles."},
   {"Ps0031_010",  // ?
         "A skeleton in monk's robes sitting cross-legged on the ground, nothing showing of it but a grinning skull "
-        "and bony hands. A tall, pointed ochre hat bound with a green band and two silver discs towers over the "
+        "and bony hands. A tall, pointed ochre hat bound with a green band and three silver discs towers over the "
         "skull, long green cloths hanging down beside the face. His voluminous gold-ochre robe spreads out at the "
         "sleeves into great flaring wings, over a green under-robe crossed with a dark lattice. In his hands he "
         "holds out a string of red prayer beads and a small golden ritual bell."},
   {"Ps0031_020",  // Take-Mikazuchi
-        "A lean young god with reddish-brown skin, standing straight in plain white, a long black scabbard thrust "
+        "A lean young man with reddish-brown skin, standing straight in plain white, a long black scabbard thrust "
         "through his belt and a golden sword lying at his feet. His black hair is looped into two bunches at the "
         "sides of his head in the ancient style, tied with a blue headband above narrowed amber eyes and a "
         "tight-lipped frown. Teal curved jewels hang from his ears and on a necklace of dark beads. His white tunic "
@@ -1802,10 +1828,11 @@ const Model kModels[] = {
         "panel."},
   {"Ps0031_030",  // Take-Minakata
         "A hulking figure with no arms, standing with his head hung forward, his chest bound tight in a crisscross "
-        "harness of thick hemp rope. His green ogre's face is craggy and scowling, with small tusks and one glowing "
-        "red eye, two pale horns curving forward from his temples, and black hair tied in loops at the sides. Dark "
-        "round guards cap the stumps of his shoulders. He wears a white tunic and trousers, a navy striped sash, "
-        "red cords below the knee and dark shin guards, his green feet bare."},
+        "harness of thick hemp rope. His green ogre's face is craggy and scowling, with small tusks jutting up from "
+        "the lower jaw, and two pale horns curve down from his hairline across his glowing red eyes. His black hair "
+        "is tied in loops at the sides, curved gold jewels hanging from his ears on red cords. Dark round guards "
+        "cap the stumps of his shoulders. He wears a white tunic and trousers, a navy striped sash, red cords below "
+        "the knee and dark shin guards, his green feet bare."},
   {"Ps0031_040",  // Tam Lin
         "A tall, slim knight with an elfin face, long straight silver-white hair falling past his shoulders and "
         "blue eyes, a teal circlet set with a diamond-shaped gem on his brow and a small ring in one pointed ear. "
@@ -1819,34 +1846,39 @@ const Model kModels[] = {
         "before it, the jewelled guard at its fist. Around the hem of its robe sprout slender teal stalks topped "
         "with little purple caps."},
   {"Ps0034_000",  // Dionysus
-        "A lithe young god painted from head to toe in a swirl of green, blue, yellow and orange waves that runs "
-        "unbroken over his face, a blue band across his mouth and nose like a mask. A shock of spiky silver-white "
-        "hair crowns long, wavy brown locks. Under the paint he wears only a thin white thong, white gloves and "
-        "boots, and a crimson cloth thrown over one shoulder spills far past his feet. A twisted wooden staff "
-        "topped with a silver pine cone hangs across him on a cord."},
+        "A lithe young man painted from head to toe in a swirl of green, blue, yellow and orange waves that runs "
+        "over his face, a blue band across his mouth and nose like a mask. Spiky silver-white hair crowns long, "
+        "wavy brown locks. He wears only a tiny white thong, its strings high over his hips, a small smooth pouch "
+        "at the front and a narrow strip between his bare, painted buttocks, plus white gloves and boots. A crimson "
+        "cloth thrown over one shoulder spills far past his feet, and a twisted wooden staff topped with a silver "
+        "pine cone hangs across him on a cord."},
   {"Ps0034_010",  // Titania
-        "A tall, slender fairy queen standing barefoot and still, long wavy golden hair falling to her waist and a "
-        "pink lily tucked behind one pointed ear. She has teal eyes and soft pink lips above a green choker. Her "
-        "forest-green gown has a low scoop neck, a pointed shoulder capelet and long sleeves, its wide bell skirt "
-        "worked with golden zigzags like running flames, and a thin chain rings one ankle. Four tall, translucent "
-        "wings of pale lilac and blue, veined like a dragonfly's, rise behind her."},
+        "A tall, slender fairy woman standing barefoot, long wavy golden hair falling over her shoulders to her "
+        "waist and a pink lily tucked behind one pointed ear. She has teal eyes and soft pink lips above a green "
+        "choker. Her forest-green gown has a low scoop neck that shows the top of her cleavage, a pointed shoulder "
+        "capelet and long sleeves, its wide bell skirt reaching mid-calf and worked with golden zigzags like "
+        "running flames, and a thin chain rings one ankle. Four tall, translucent wings of pale lilac and blue, "
+        "veined like a dragonfly's, rise behind her."},
   {"Ps0034_020",  // Decarabia
-        "A five-pointed star about the height of a person, almost flat, with a single great eye at its centre. Its "
-        "front is a mottled rusty orange-red, smooth and gently domed, while its back is cold blue-grey stone, "
-        "ridged in lines that run out along each point. The eye is violet with a white gleam, rimmed in black, and "
-        "short black stalks tipped with dots sprout around its lower edge like lashes."},
+        "A five-pointed star about the height of a person, with a single great eye at its centre. Its front is a "
+        "mottled rusty orange-red and nearly flat, a faint crease running out along each point, while its back is "
+        "cold blue-grey stone rising to a low peak at the centre, ridged in lines that run out along each point. "
+        "The eye is violet with a white gleam, rimmed in black, and short black stalks tipped with dots sprout "
+        "around its lower edge like lashes."},
   {"Ps0035_000",  // Thoth
         "A lean white baboon sitting on top of a huge closed book stood on its end, knees bent over its front edge "
-        "and black feet hanging down its cover, a long thin tail held straight out behind. His black, long-muzzled "
-        "face juts from a vast round ruff of white fur, chin raised, yellow eyes narrowed and teeth bared, and a "
-        "golden disc rests in a golden crescent moon on his crown. A broad Egyptian collar of teal and black, "
-        "dotted with gold diamonds, covers his chest, and the book bears hieroglyphs and a painted eye."},
+        "and feet hanging down its cover, a long thin tail held straight out behind. His black, long-muzzled face "
+        "juts from a vast round ruff of white fur, chin raised, yellow eyes narrowed and teeth bared, and a golden "
+        "disc rests in a golden crescent moon on his crown. A broad Egyptian collar of teal and black, dotted with "
+        "gold diamonds, covers his chest; from behind, two swollen pink pads show on his bare rump. The book bears "
+        "hieroglyphs and a painted eye."},
   {"Ps0035_010",  // Thor
-        "A towering, heavily muscled giant with deep brown skin banded with black knotwork tattoos on his arms and "
-        "thighs. His head is shut inside a gold helmet with a spiked crest and a closed faceplate, two glowing blue "
-        "eye slits in it, and long black hair falls from beneath it over his chest. A gold breastplate of "
-        "overlapping scales covers his torso above white briefs, thick white cuffs wrap his forearms and shins, and "
-        "a white cowl and black-lined cloak hang from his shoulders. One fist holds a heavy, blocky grey hammer."},
+        "A towering, muscled giant with deep brown skin banded with black knotwork tattoos on his arms and thighs. "
+        "His head is shut inside a gold helmet with a spiked crest and a closed faceplate with glowing blue eye "
+        "slits, and long black hair falls from beneath it down his chest. A gold vest of overlapping scales covers "
+        "his chest and belly, leaving his shoulders and arms bare, and ends at white briefs cut high over the hips, "
+        "his thighs bare below. White cuffs wrap his forearms and boot tops, and a white cowl and black-lined cloak "
+        "hang from his shoulders. One fist holds a heavy, blocky grey hammer."},
   {"Ps0035_020",  // Dominion
         "A tall, slender angel standing very straight, pale and long-faced, with a wild mane of dark blue hair and "
         "green eyes. A ring of white parchment marked in dotted script circles behind his head and streams out to "
@@ -1873,10 +1905,11 @@ const Model kModels[] = {
         "his shoulders and streams away. He holds a golden spear trailing a red tassel."},
   {"Ps0041_020",  // Narcissus
         "A slender, pale young man standing barefoot in a tuft of bright green grass among nodding white daffodils, "
-        "and more of the same flowers growing straight out of the crown of his head on green stems. Long, wavy "
-        "golden hair spills to his waist and falls across one blue eye. He is naked except for a length of deep "
-        "crimson silk wrapped low around his hips, its long end streaming out behind him. His face is soft and "
-        "tilted down, eyes lowered."},
+        "more of the same flowers growing straight out of the crown of his head on green stems. Long, wavy golden "
+        "hair spills past his waist and falls across one blue eye, locks hanging down either side of his chest. He "
+        "is naked but for a length of deep crimson silk wrapped low around his hips like a very short skirt, "
+        "covering his crotch and buttocks to the tops of his thighs, its long end streaming out behind him. His "
+        "chest is smooth, no nipples drawn. His face is tilted down, eyes lowered."},
   {"Ps0042_000",  // Nidhoggr
         "An immensely long, low worm lying flat along the ground, a smooth tube of pale teal hide veined with "
         "jagged violet lines that tapers behind it to a needle-thin tail. It has no eyes: its blunt front end is a "
@@ -1896,10 +1929,11 @@ const Model kModels[] = {
         "a red apron in front, and he grips a long black staff."},
   {"Ps0044_010",  // Nekomata
         "A tall, lean cat woman with long legs and a narrow waist, sheathed from neck to feet in a skin-tight black "
-        "bodysuit, ribbed across the chest, that shows every line of her figure. Over it she wears a cropped, "
-        "shaggy jacket of white fur, and her fingers end in black claws. Long, sleek brown hair falls between "
-        "pointed black cat ears; slitted golden eyes look out over a black mask striped with white whiskers and "
-        "showing two small fangs. A long, thin grey tail hangs behind her."},
+        "bodysuit, ribbed across the chest, that follows every line of her figure, smooth with no nipples or other "
+        "detail modelled. Over it she wears a cropped, shaggy jacket of white fur, and her fingers end in black "
+        "claws. Long, sleek brown hair falls over one shoulder and down her back between pointed black cat ears; "
+        "slitted golden eyes look out over a black mask striped with white whiskers and showing two small fangs. A "
+        "long, thin grey tail hangs to the ground behind her."},
   {"Ps0044_020",  // Nebiros
         "A gaunt, tall figure swallowed by a voluminous red hooded cloak that falls around him in a great diamond. "
         "Under the hood his face is painted as a skull, white with purple hollows, one eye rimmed in red, a gold "
@@ -1916,10 +1950,11 @@ const Model kModels[] = {
         "A hulking, pot-bellied brute with smooth blue skin veined in purple, thick limbs and a huge round gut, his "
         "mouth gaping in a fanged roar under glaring red eyes and pointed ears. A wild black mane spills down his "
         "back from under a tiger-striped headband, and a necklace of small skulls and teeth rings his thick neck. A "
-        "tiger pelt is slung over one shoulder and wrapped around his belly, the beast's own head, blue-eyed and "
-        "snarling, riding on his shoulder beside his face. He carries a long black club headed with a spiked skull."},
+        "tiger pelt slung over one shoulder wraps his belly and hips to mid-thigh, leaving the other side of his "
+        "chest bare, its nipple modelled, the beast's own head, blue-eyed and snarling, riding on his shoulder "
+        "beside his face. He carries a long black club headed with a spiked skull."},
   {"Ps0051_010",  // Parvati
-        "A tall, slender goddess standing barefoot, with rose-pink hair coiled into two round buns like lotus buds "
+        "A tall, slender woman standing barefoot, with rose-pink hair coiled into two round buns like lotus buds "
         "and a long tail down her back. Magenta eyes and pink lips sit under a gold tiara with a blue jewel, a "
         "lavender veil sprinkled with gold falling from a small white cap over her shoulders. A fitted pink top "
         "hugs her bust above a broad gold collar; below a pink and gold sash she wears loose saffron trousers under "
@@ -1927,34 +1962,38 @@ const Model kModels[] = {
   {"Ps0051_020",  // High Pixie
         "A slender, grown-up fairy standing tall and straight, a spiky crest of icy blue hair standing straight up "
         "above pointed ears, silver hoop earrings, pale blue eyes and plum lips. Her outfit is half armour: a "
-        "riveted steel breastplate and collar over a purple leotard cut high at the hips, dark charcoal leggings, "
-        "long purple gloves and chunky purple boots. Four tall, pointed wings rise from her bare back, translucent "
+        "riveted steel collar and a breastplate moulded into two cups over her breasts, worn over a sleeveless "
+        "purple leotard cut high at the hips, with dark charcoal leggings, long purple gloves and chunky purple "
+        "boots. Her shoulders and upper back are bare. Four tall, pointed wings rise from her back, translucent "
         "turquoise and sea green."},
   {"Ps0051_030",  // Pazuzu
         "A tall, lean demon with a man's tan, sinewy body and the head of a snarling lion, four great tawny wings "
         "spread from his back, two reaching high above his head and two sweeping low past his knees. His blue eyes "
         "are narrowed and teeth bared inside a shaggy mane and beard of silvery white, and a crest of curved cream "
-        "and gold plates rises over his skull like a helmet's comb. A jagged stripe of rust-red feathers runs down "
-        "his bare chest to his loins, and his hands and bird-like feet end in claws."},
+        "and gold plates rises over his skull like a helmet's comb. He is naked: a jagged stripe of rust-red "
+        "feathers runs down his bare chest and belly and spreads into a patch over his crotch, with nothing "
+        "modelled there, and his hands and bird-like feet end in claws."},
   {"Ps0051_040",  // Hanuman
-        "A wiry monkey king, standing tall and bare-chested with his mouth wide open in a fanged roar, green eyes "
-        "glaring above a long white beard. A tall golden helmet shaped like a temple spire sits on his head, a red "
-        "jewel on its brow, and a broad golden collar of pointed wings set with teal gems spreads over his "
+        "A wiry, monkey-faced man, standing tall and bare-chested with his mouth wide open in a fanged roar, green "
+        "eyes glaring above a long white beard. A tall golden helmet shaped like a temple spire sits on his head, a "
+        "red jewel on its brow, and a broad golden collar of pointed wings set with teal gems spreads over his "
         "shoulders. Gold bands circle his arms and ankles. Below a red sash hangs a green apron worked with a "
         "golden swirl, flanked by long white streamers, and his long tail hangs to the ground. He holds a curved "
         "scimitar."},
   {"Ps0051_050",  // Baphomet
-        "A sooty black goat-headed idol sitting cross-legged in the air, shaggy goat legs crossed at the shins and "
-        "hooves tucked under, two vast wings of dark brown-black feathers spread wide behind it. Its long goat's "
-        "face glows with red eyes under two pairs of great ridged horns curling back and out around a pointed "
-        "crest. A lank black mane falls over a woman's breasts capped in glossy black, a white cloth wraps its "
-        "hips, and at its belly sits a golden staff wound with twin serpents around a green orb."},
+        "A sooty black goat-headed figure sitting cross-legged in the air, shaggy goat legs crossed at the shins "
+        "and hooves tucked under, two vast wings of dark brown-black feathers spread wide behind it. Its long "
+        "goat's face glows with red eyes under two pairs of great ridged horns curling back and out around a "
+        "pointed crest. A lank black mane hangs down the middle of its chest between a woman's bare breasts, each "
+        "capped at the front in a smooth, glossy black dome, nothing else modelled. A white cloth wraps its hips "
+        "like loose shorts, and at its belly sits a golden staff wound with twin serpents around a green orb."},
   {"Ps0051_060",  // Hariti
-        "A tall, ghostly woman drifting upright in a long hooded robe of dusky rose-red, the hood rising to two "
-        "small points like a cat's ears. Her face is porcelain pale, with blood-red eyes, red lips and a lock of "
-        "dark hair across her brow. The robe clings to her slim figure and breasts before opening into enormous "
-        "trailing sleeves and a ragged hem, slit at the front over a bare leg. Far beneath her bare feet, on a long "
-        "purple cord, dangles a tightly swaddled bundle of gold brocade, a hooded baby."},
+        "A tall, pale woman drifting upright in a long hooded robe of dusky rose-red, the hood rising to two small "
+        "points like a cat's ears. Her face is pale, with blood-red eyes, red lips and a lock of dark hair across "
+        "her brow. The robe clings to her slim figure and the smooth shape of her breasts, then opens into enormous "
+        "trailing sleeves and a ragged hem, slit up the front to her upper thighs over bare legs. Just below her "
+        "bare feet hangs a swaddled, hooded bundle of gold brocade, a dark opening where a baby's face would be, "
+        "tied with a purple cord that trails far beneath it."},
   {"Ps0051_070",  // Barong
         "A long, low lion-beast in the style of a Balinese temple mask, built like a huge shaggy dog under a "
         "curtain of coarse cream-white hair that falls to the ground on every side, sturdy blue legs and paws "
@@ -1971,23 +2010,24 @@ const Model kModels[] = {
         "in gold, a black octopus sprawled across it."},
   {"Ps0052_000",  // Pixie
         "A tiny fairy, small enough to sit on a shoulder, with a bob of auburn hair curling at her cheeks, big "
-        "rose-pink eyes, pointed ears and a small smile. She wears a simple high-necked royal blue leotard with "
-        "long blue gloves and thigh-high blue boots, each topped with a black crisscross band that matches her "
-        "choker. Two pairs of gauzy wings sprout from her back, sky-blue and teal marbled like water, their tips "
-        "curling into pale green tendrils."},
+        "rose-pink eyes, pointed ears and a small smile. She wears a sleeveless, high-necked royal blue leotard "
+        "that leaves her shoulders and upper back bare, cut high over the hips in front and narrowing behind so the "
+        "lower curves of her buttocks show. Long blue gloves and thigh-high blue boots leave her upper thighs bare, "
+        "each topped with a black crisscross band that matches her choker. Two pairs of gauzy wings sprout from her "
+        "back, sky-blue and teal marbled like water, their tips curling into pale green tendrils."},
   {"Ps0052_010",  // Pisaca
-        "A gaunt, starved figure with a thin woman's frame, standing on tiptoe on long, wasted legs, its skin "
-        "leathery rust-brown and crossed with dark cracks like dried bark. Its head is a smooth, faceless bulb from "
-        "which a long, thin stalk juts straight out to each side, each tipped with a single yellow eye. Where its "
-        "face and chest should be, a huge mouth splits the body open from throat to belly, dark purple inside and "
-        "lined down both edges with rows of curved ivory fangs. Long, spidery arms end in dark claws."},
+        "A gaunt, starved figure with a thin woman's frame, naked and standing on tiptoe on long, wasted legs, its "
+        "skin leathery rust-brown and crossed with dark cracks like dried bark. Its head is a smooth, faceless bulb "
+        "from which a long, thin stalk juts straight out to each side, each tipped with a single yellow eye. Where "
+        "its face and chest should be, a huge mouth splits the body open from throat to groin, dark purple inside "
+        "and lined down both edges with rows of curved ivory fangs; nothing else is modelled, and its buttocks are "
+        "bare behind. Long, spidery arms end in dark claws."},
   {"Ps0052_020",  // Bishamonten
-        "A broad, solid guardian god planted squarely on both feet, deep red skin, gold eyes and a scowl under "
-        "heavy brows, a thick black moustache curling at the tips. His black hair is pulled into a topknot capped "
-        "with a small gold crest. He wears ornate olive-gold armour: a high flared collar, a studded breastplate, "
-        "shoulder guards shaped like snarling lion heads, a scaled skirt and plated shins, with white sleeves and a "
-        "thick white sash knotted at his waist. One red hand holds a small golden pagoda, the other a long golden "
-        "rod."},
+        "A broad, solid man planted squarely on both feet, deep red skin, gold eyes and a scowl under heavy brows, "
+        "a thick black moustache curling at the tips. His black hair is pulled into a topknot capped with a small "
+        "gold crest. He wears ornate olive-gold armour: a high flared collar, a studded breastplate, shoulder "
+        "guards shaped like snarling lion heads, a scaled skirt and plated shins, with white sleeves and a thick "
+        "white sash knotted at his waist. One red hand holds a small golden pagoda, the other a long golden rod."},
   {"Ps0052_030",  // Byakko
         "A colossal white tiger in mid-stride, head carried low beneath high, hunched shoulders, its snowy coat "
         "striped in crisp black. Ice-blue eyes glare from a broad scowling face, and its mouth hangs open in a "
@@ -1995,11 +2035,12 @@ const Model kModels[] = {
         "flames, and more flame-shaped tufts flare around its legs above heavy paws. Its tail is very long and "
         "thin, stretching out straight behind it to a pointed tip like a spear's."},
   {"Ps0053_000",  // Fortuna
-        "A tall, long-legged goddess standing barefoot, her waist replaced by a silver spoked wheel like a "
-        "chariot's. Long wavy hair of deep royal blue falls from under a small white hood, with amber eyes and a "
-        "half-smile. A white high-necked halter clings to her full bust and bares her shoulders and arms, and a "
-        "short wrapped brown skirt sits low on her hips above long bare legs. Two long scarves loop around her in "
-        "great arcs, one twisted brown and one gauzy white."},
+        "A tall, long-legged woman standing barefoot, her waist replaced by a silver spoked wheel like a chariot's, "
+        "open between the spokes. Long wavy hair of deep royal blue falls from under a small white hood, with amber "
+        "eyes and a half-smile. A white high-necked halter, moulded smooth over her full breasts and ending just "
+        "under them, bares her shoulders and arms. Below the wheel a short wrapped brown skirt over a dark red "
+        "lining sits on her hips, ending at the tops of her thighs above long bare legs. Two long scarves loop "
+        "around her in great arcs, one twisted brown and one gauzy white."},
   {"Ps0053_010",  // Forneus
         "A huge, flat fish-demon gliding low over the ground, part manta ray and part shark, its body spreading "
         "into vast thin fins that sweep far out to either side, a tall shark's dorsal fin rising behind and a "
@@ -2007,11 +2048,11 @@ const Model kModels[] = {
         "a squat stony head with narrow teal eyes, curved black horns and a silver crown set with green gems, while "
         "at the front edge of the body two small purple eyes sit above a wide mouth of jagged teeth."},
   {"Ps0053_020",  // Futsunushi
-        "A lean, sinewy sword god standing straight and bare-chested, grey-green skin, glaring magenta eyes and a "
-        "deep frown. Long straight violet hair falls past his shoulders from under a white headband marked with a "
-        "black and white yin-yang, and a leather cord at his throat holds a curved purple jewel. Grey bandages bind "
-        "his forearms, waist, loins and thighs. Beside him stands a tall flat rack of swords, dozens of slim "
-        "verdigris-green blades upright side by side like a fence."},
+        "A lean, sinewy man standing straight and bare-chested, grey-green skin, glaring magenta eyes and a deep "
+        "frown. Long straight violet hair falls past his shoulders from under a white headband marked with a black "
+        "and white yin-yang, and a leather cord at his throat holds a curved purple jewel. Grey bandages bind his "
+        "forearms, waist, loins and thighs, leaving his shins and feet bare. Behind him stands a tall flat rack of "
+        "swords, dozens of slim verdigris-green blades upright side by side like a fence."},
   {"Ps0053_030",  // Flauros
         "A tall, lean leopard demon with no head above its shoulders: its scarlet leopard's face is set low in its "
         "chest, ice-blue eyes glaring over white jowls and bared fangs flanked by gold tusks. Its body is red fur "
@@ -2019,7 +2060,7 @@ const Model kModels[] = {
         "covers its torso, its collar rising behind into two tall black columns, and between them stands a black "
         "and gold pillar topped by a tiny grinning blue demon face. Black gauntlets end in long gold claws."},
   {"Ps0053_040",  // Principality
-        "A tall angel dressed like a crusader prince, standing upright, two great wings of olive and green feathers "
+        "A tall angel dressed in crusader armour, standing upright, two great wings of olive and green feathers "
         "rising behind him. His pale face is still, golden eyes looking out from under a silver helmet crowned with "
         "long spikes that burst outward like rays. A chainmail hood falls to his shoulders under a short teal "
         "capelet; he wears a royal blue tunic and a green surcoat hung with gold medallions over a long pale robe, "
@@ -2036,7 +2077,8 @@ const Model kModels[] = {
         "bursting from its shoulders and back, splayed in every direction, the topmost pair flung up high with "
         "fingers spread. Its head is a lumpy dome scattered with round, glassy blue eyes, and three gaping mouths "
         "full of big human teeth open on its face and sides. The main mouth is gagged: a gold chain runs through it "
-        "and a heavy brass padlock is jammed between its teeth."},
+        "and a heavy brass padlock is jammed between its teeth. It is naked, its groin smooth with nothing "
+        "modelled."},
   {"Ps0054_020",  // Berith
         "An armoured knight on a blood-red warhorse. The rider is sealed head to toe in dark slate-teal plate: a "
         "visored helmet topped with a spike and flared crests, golden eyes glinting through the slit, rounded "
@@ -2061,16 +2103,15 @@ const Model kModels[] = {
         "A squat, brawny demon standing hunched with his head thrust forward and long arms hanging, deep purple "
         "skin, tall ridged horns curving up from his brow, pointed ears and a hooked nose over a wide grin of "
         "jagged teeth. Small red eyes glare from under a heavy scowl, and a scruffy grey beard spills over a black "
-        "spiked collar. His hands and lower legs are tan like worn leather gloves and boots, ending in purple "
-        "claws, and a thin tail tipped with an arrowhead trails behind him. Right behind him stands his throne, a "
-        "gleaming toilet with its lid raised."},
+        "spiked collar. He is naked, his groin smooth with nothing modelled. His hands and lower legs are tan like "
+        "worn leather gloves and boots, ending in purple claws, and a thin tail tipped with an arrowhead trails "
+        "behind him. Right behind him stands a gleaming white toilet, its lid raised."},
   {"Ps0055_000",  // Houou
-        "A long-legged crimson bird with its broad wings flung wide, built like a pheasant. From its head rises a "
-        "tall golden plume rolled into spirals, like a flame frozen in metal. A spiky red crest rings a small gold "
-        "beak and a bright blue eye, and a shaggy ruff of jade-green feathers covers its neck and breast. Its wings "
-        "are slate blue in front, edged in red, and solid red behind; one very long, thin olive-gold tail trails "
-        "far behind it, and gold legs end in hooked talons. It holds itself tall and upright, the golden plume "
-        "raised like a torch."},
+        "A long-legged crimson bird with its broad wings flung wide, built like a pheasant and leaning forward. "
+        "From its head rises a tall golden plume rolled into spirals, like a flame frozen in metal. A spiky red "
+        "crest rings a small gold beak and a bright blue eye, and a shaggy ruff of jade-green feathers covers its "
+        "neck and breast. Its wings are slate blue in front, edged in red, and solid red behind. A short red tail "
+        "and one very long, thin olive-gold tail trail far behind it, and gold legs end in hooked talons."},
   {"Ps0055_010",  // Horus
         "A great golden falcon in mid-swoop, wings raised high in a wide V and both feet thrust forward, talons "
         "open. Every feather is gold, from deep amber on its body to pale straw at the wing tips, and a long fanned "
@@ -2085,65 +2126,68 @@ const Model kModels[] = {
         "covered in dozens of open blue eyes looking every way at once."},
   {"Ps0061_000",  // Mara
         "A huge green phallus leaning forward out of a brass war chariot, plainly a penis with a body. Its ribbed, "
-        "veined shaft rises to a smooth, hooded dome of a head, and just under the rim gapes a wide, wet pink mouth "
-        "with a tongue lolling out. Long tapering green spines fan up and back from it like quills, and small "
-        "clawed limbs reach out at its sides. The chariot is gleaming brass, a grinning skull on its front, coiled "
-        "springs, big spoked wheels and curved silver blades jutting ahead."},
+        "veined shaft rises to a smooth, hooded dome of a head with a slit down its front, and just under the rim "
+        "gapes a wide, wet pink mouth with a tongue lolling out. Long tapering green spines fan up and back from it "
+        "like quills, and small clawed limbs reach out at its sides. The chariot is gleaming brass, a grinning "
+        "skull on its front, coiled springs, big spoked wheels and curved silver blades jutting ahead."},
   {"Ps0061_010",  // ?
         "A pale woman with a bare white skull for a face, standing above a seven-headed red beast. The skull grins "
-        "from under a blood-red veil that hangs like a cloak, a gold band across her brow. Her low-cut red bodice "
-        "with puffed sleeves bares pale cleavage over billowing purple striped bloomers; long purple gloves reach "
-        "her elbows, and one hand holds out a golden goblet. Beneath her crouches the beast, red and spotted with "
-        "black diamonds, bat wings spread, seven snarling horned heads each in a small gold crown."},
+        "from under a blood-red veil that hangs down her back like a cloak, a gold band across her brow. Her "
+        "low-cut red bodice with puffed sleeves bares the top of her pale cleavage, and below it billowing purple "
+        "striped bloomers end at mid-thigh, her legs and feet bare but for jewelled anklets. Long purple gloves "
+        "reach her elbows, and one hand holds out a golden goblet. Beneath her crouches the beast, red and spotted "
+        "with black diamonds, bat wings spread, seven snarling horned heads each in a small gold crown."},
   {"Ps0061_020",  // Masakado
-        "A samurai lord standing stiff and square in heavy court robes, his face half lost in hair. A huge, "
+        "A man standing stiff and square in heavy samurai court robes, his face half lost in hair. A huge, "
         "wind-tossed mane of deep blue sweeps over one eye, and the face beneath is chalk white, painted "
         "kabuki-style with red streaks around glaring yellow eyes. His robes are burnished gold printed with thin "
         "rings, boxy at the shoulders over full white sleeves; a white panel at his waist bears a black crest of "
-        "small circles around a larger one, and a long sword in a brown scabbard hangs at his side."},
+        "small circles around a larger one, and a long sword in a brown scabbard lies at his feet."},
   {"Ps0061_030",  // Mada
         "A burly four-armed demon standing before a great turquoise wheel, its head a tall, narrow purple dome like "
         "a mitre. Rows of orange flame strokes climb the dome, and near its base square teeth are bared in a "
-        "grimace, framed by fat turquoise curls like tusks and whiskers. Its chest is purple, its thick arms and "
-        "legs black, dotted white and banded with white stripes; turquoise discs ring its wrists above clawed "
-        "hands, and a flared turquoise frill circles its waist like a skirt."},
+        "grimace, framed by fat turquoise curls like tusks and whiskers. Its belly is purple streaked with orange, "
+        "its chest, thick arms and legs black, dotted white and banded with white stripes; turquoise discs ring its "
+        "wrists above clawed hands, and a flared turquoise frill circles its waist like a skirt."},
   {"Ps0061_040",  // Matador
-        "A skeleton bullfighter standing tall and narrow-hipped, a slim curved sword in one bony hand and a red "
-        "cape hung from a rod in the other. A grinning white skull looks out from under a teal tricorn hat edged in "
-        "gold braid. His suit of lights is a short teal jacket crusted with gold embroidery, big gold shoulder "
-        "pads, rows of gold ornaments set with red jewels down the front, a white cravat pinned with a red stone, a "
-        "red sash, tight white trousers striped in gold and tall teal boots."},
+        "A skeleton bullfighter standing tall and narrow-hipped, a slim curved sword in one white-gloved hand and a "
+        "red cape hung from a rod in the other. A grinning white skull looks out from under a teal tricorn hat "
+        "edged in gold braid. His suit of lights is a short teal jacket crusted with gold embroidery, big gold "
+        "shoulder pads, rows of gold ornaments set with red jewels down the front, a white cravat pinned with a red "
+        "stone, a red sash, tight white trousers striped in gold and tall teal boots."},
   {"Ps0062_000",  // Michael
-        "A tall, broad-shouldered warrior angel standing straight and barefoot, a long iron spear held level at his "
-        "side. His skin is a fiery orange-red, his dark slate hair swept back from a square-jawed face with "
-        "narrowed yellow-green eyes. A gold breastplate moulded to every muscle of his chest sits under ornate gold "
-        "shoulder guards, with gold bands at wrists and ankles, and a long white skirt bordered in gold diamonds "
-        "falls to his shins, slit up one leg. Huge wings arch up over his head, tan feathers in front and blazing "
-        "orange behind."},
+        "A tall, broad-shouldered angel standing straight and barefoot, a long iron spear held level at his side. "
+        "His skin is a fiery orange-red, his dark slate hair swept back from a square-jawed face with narrowed "
+        "yellow-green eyes. A gold breastplate moulded to every muscle of his chest sits under ornate gold shoulder "
+        "guards, with gold bands at wrists and ankles, and a long white skirt bordered in gold diamonds falls to "
+        "his shins, slit up one side to the hip so that leg is bare. Huge wings arch up over his head, tan feathers "
+        "in front and orange behind."},
   {"Ps0062_010",  // Mishaguji
         "A thin, chalk-white figure with a human body and no face, its head tipped back. The head is a smooth, "
         "ridged dome like a grub's, a single thin slit of a mouth across its tip, with black hair hanging beneath "
-        "it to the shoulders. A scaly mustard-yellow plate runs down its chest and belly, red stripes edge its arms "
-        "and sides, and its forearms and shins turn pink, veined white, ending in clawed hands and feet. A long "
-        "ridged tail tapers behind it, and it carries a rough, pinkish spear."},
+        "it to the shoulders. It is naked: a scaly mustard-yellow plate runs down its chest and belly to a groin "
+        "that is smooth with nothing modelled. Red stripes edge its arms and sides, and its forearms and shins turn "
+        "pink, veined white, ending in clawed hands and feet. A long ridged tail tapers behind it, and it carries a "
+        "rough, pinkish spear."},
   {"Ps0062_020",  // Mitra
-        "A lean, crimson-skinned man with the head of a lion, bound from ankles to shoulders in the coils of a "
-        "great snake. His lion's face is red, with blue eyes, a thick, curling dark brown mane and a full beard. "
-        "The snake, banded orange and black, winds around him again and again, and its dark head rears straight up "
+        "A lean, crimson-skinned man with the head of a lion, naked and wound from chest to ankles in the coils of "
+        "a great snake. His lion's face is red, with blue eyes, a thick, curling dark brown mane and a full beard. "
+        "The snake, banded orange and black, winds around him again and again, his smooth crotch and bare buttocks "
+        "showing between the coils with nothing modelled, then climbs his back so its dark head rears straight up "
         "behind his own, a red tongue out above his crown. Two pairs of translucent rose-red feathered wings rise "
         "from his back, and a hooked dark sickle hangs in each hand."},
   {"Ps0062_030",  // Mithras
         "A slim young man rising bare-chested from a great black boulder, sunk in it to the waist. His skin is pale "
         "lavender-grey, his face fine-featured with red eyes, and long golden hair tumbles past his chest in heavy "
-        "corkscrew ringlets under a small crested gold helmet. The boulder is rough and pitted, carved all over "
-        "with golden zodiac signs, and a smooth pink crystal wedge opens in its front where his body meets the "
-        "stone."},
+        "corkscrew ringlets under a small crested gold helmet. A gold guard caps one upper arm, and one hand holds "
+        "a slim blade. The boulder is rough and pitted, carved all over with golden zodiac signs, and a smooth pink "
+        "crystal wedge opens in its front and back where his body meets the stone."},
   {"Ps0064_000",  // Metatron
-        "A towering archangel with skin and armour like silver and marble, standing perfectly straight beneath two "
+        "A towering angel with skin and armour like silver and marble, standing perfectly straight beneath two "
         "great wings. His skin is metallic grey, his golden hair swept back in waves, his face set with green eyes "
         "and a gold mark on the brow. Silver plate scrolled with gold covers his arms and legs; a white robe drapes "
-        "from one shoulder, and a long white tabard falls to his shins, a tall gold cross down its front and "
-        "ribbons trailing from a knotted sash. His pale grey wings rise high, their tips ending in dark round "
+        "from one shoulder, and a long white tabard falls to his shins, a tall gold cross down its front and back "
+        "and ribbons trailing from a knotted sash. His pale grey wings rise high, their tips ending in dark round "
         "knobs."},
   {"Ps0064_010",  // Melchizedek
         "A tall armoured angel with no face at all, standing square and stiff. His head is a smooth gold helmet, "
@@ -2171,14 +2215,15 @@ const Model kModels[] = {
         "netted with bright red veins, ending in clawed hands."},
   {"Ps0071_000",  // Yakshini
         "A tall, slender demoness with violet skin, bare-breasted, a curved sabre held low in each hand. Long, "
-        "straight black hair pours down her front, barely covering her breasts, and leaves her flat belly bare. Her "
-        "face is sharp, with pointed ears, bright blue eyes and two small fangs, under a spiky gold headdress set "
-        "with red jewels from which two long gold horns sweep up. Gold bands ring her arms and ankles, and her only "
-        "clothing is a short red and white wave-patterned skirt hung with gold discs."},
+        "straight black hair falls down her front beside her breasts, not over them; the breasts are smooth, with "
+        "no nipples modelled, and her flat belly shows a navel. Her face is sharp, with pointed ears, bright blue "
+        "eyes and two small fangs, under a spiky gold headdress set with red jewels from which two long gold horns "
+        "sweep up. Gold bands ring her upper arms, wrists and ankles, her feet are bare, and her only clothing is a "
+        "short white skirt with red waves, hung with gold discs."},
   {"Ps0071_010",  // Yatagarasu
         "A big blue-black crow standing upright on three legs, wings spread wide. Its feathers are glossy and dark, "
         "sleek on its body and broad on its wings, with a long, tapering tail sweeping to the ground behind it. A "
-        "heavy curved beak of dull grey horn juts from its face, and small red eyes glare out under a frowning "
+        "heavy curved beak of dull grey horn juts from its face, and small red eyes sit under a heavy, lowered "
         "brow. Around its neck a black cord hangs a cluster of three fat red comma-shaped jewels against its "
         "breast, and its three scaly legs end in hooked claws."},
   {"Ps0071_020",  // Yamata-no-Orochi
@@ -2200,13 +2245,13 @@ const Model kModels[] = {
         "spirals like painted designs. Its head is blunt and rounded, a deep purple, with two small round gold eyes "
         "set wide apart."},
   {"Ps0081_000",  // Rakshasa
-        "A lean, sinewy demon warrior, his muscled body a deep reddish pink wrapped in spiralling pale pink bands, "
+        "A lean, sinewy demon, his muscled body a deep reddish pink wrapped in spiralling pale pink bands, "
         "like ribbons from neck to ankles. His face is a hard, helmet-like mask: a ridged brow striped in pale "
         "pink, pointed ears and a downturned mouth, with two long, thin red horns sweeping up high above it like "
         "antennae. Long straight black hair falls past his shoulders. A broad black sash with a round gold boss "
         "cinches his waist, black panels hanging in front, and a thin straight sword rests in each hand."},
   {"Ps0081_010",  // Lakshmi
-        "A slim goddess floating on pointed toes, a ribbon of sheer golden silk arching high over her head and "
+        "A slim woman floating on pointed toes, a ribbon of sheer golden silk arching high over her head and "
         "trailing out to both sides. Her honey-blonde hair is sculpted into rolled curls under a small silver tiara "
         "with a blue jewel, and her face has pale turquoise eyes, teal lips and a gold mark on her brow. A wide "
         "silver collar and red beads circle her neck above a short pale blue top that bares her midriff, under an "
@@ -2218,60 +2263,65 @@ const Model kModels[] = {
         "framed by a big golden bob with a lilac puff at each side, and a braided gold band rings her head and "
         "loops up into a handle like a basket's. A long, thin measuring rod floats level at her waist."},
   {"Ps0081_030",  // Raphael
-        "A tall archangel standing straight, a long sword with a gold hilt in one hand. His skin is pale lavender, "
-        "his spiky golden hair swept high and back, his sharp face set with narrow green eyes looking straight "
-        "ahead. He wears close-fitting royal blue armour with a ribbed high collar, rounded shoulder plates and "
-        "greaves, a white sash across his chest from a gold clasp at one shoulder, and a long white tabard marked "
-        "with gold crosses. Big wings spread from his back, pale blue-grey in front and deep violet behind."},
+        "A tall angel standing straight, a long sword with a gold hilt in one hand. His skin is pale lavender, his "
+        "spiky golden hair swept high and back, his sharp face set with narrow green eyes looking straight ahead. "
+        "He wears close-fitting royal blue armour with a ribbed high collar, rounded shoulder plates and greaves, a "
+        "white sash across his chest from a gold clasp at one shoulder, and a long white tabard marked with gold "
+        "crosses. Big wings spread from his back, pale blue-grey in front and deep violet behind."},
   {"Ps0081_040",  // Lamia
         "A woman above the hips and a serpent below, her body rising from a red snake's tail many times her own "
-        "height. From the waist up she is slender and bare-breasted, long, wavy blue-black hair falling over her "
-        "shoulders and partly across her breasts, with pointed ears, blue eyes and a faint smile. A gold collar "
-        "with a blue pendant circles her throat, and gold bands ring her arms. The tail is scaled in rich red with "
-        "dark swirls along its back and a ridged brown belly, tapering to a fine point."},
+        "height. From the waist up she is slender and bare-breasted, her small breasts smooth with no nipples "
+        "modelled; long, wavy blue-black hair falls over her shoulders and down beside them to her ribs. She has "
+        "pointed ears, blue eyes and a slight smile. A gold collar with blue jewels circles her throat, and gold "
+        "bands ring her upper arms and wrists. The tail is scaled in rich red with dark swirls along its back and a "
+        "ridged brown belly, tapering to a fine point."},
   {"Ps0081_050",  // Rangda
-        "A witch-queen buried in a vast, spiky black mane that bursts around her head and pours down behind her to "
-        "the ground. Her face is red, with bulging blue eyes, curved white tusks and a bundle of green sticks "
-        "clenched in her teeth. Her bare breasts are painted pink with black swirls under a gold collar, and her "
-        "long red arms end in enormous, needle-thin claws. At her waist hangs a gold demon mask with red eyes, "
-        "dropping a long striped panel like a tongue, flanked by strings of black and red lanterns ending in gold "
-        "hooks."},
+        "A red-skinned woman buried in a vast, spiky black mane that bursts around her head and pours down behind "
+        "her past her waist. Her face has bulging blue eyes, curved white tusks and a bundle of green sticks "
+        "clenched in her teeth. Her round bare breasts are painted pink, each ringed by a black swirl, with no "
+        "nipples modelled, under a gold collar. Her long red arms end in enormous, needle-thin claws. At her waist "
+        "hangs a gold demon mask with red eyes, dropping a long red, yellow and black chequered panel like a "
+        "tongue, flanked by strings of black and red lanterns ending in gold hooks."},
   {"Ps0082_000",  // Leanan Sidhe
-        "A tall, gaunt, bloodlessly pale woman in a long, clinging violet-black gown. Its stiff collar flares up "
-        "behind her neck, its neckline plunges in a narrow V almost to her navel, baring the inner curves of her "
-        "breasts, and a slit runs up one leg. Straight blonde hair, held back by a dark band, falls in one sheet "
-        "down her back and past her heels. Her face is sharp and pale, with pointed ears, red eyes and dark red "
-        "lips in a half-smile, and small silver trinkets glint in her hands."},
+        "A tall, slender, pale woman in a long, clinging, sleeveless violet-black gown. Its stiff collar flares up "
+        "behind her neck, and its neckline plunges in a narrow V to just below her breasts, baring their inner "
+        "curves and the middle of her chest; its edges cover the rest. A slit runs up the skirt to the knee, and "
+        "her feet are bare. Straight blonde hair, held back by a dark band, falls down her back past her heels to "
+        "the floor. Her face is sharp, with pointed ears, red eyes and dark red lips. She holds a thin silver rod "
+        "and a small silver ring on a handle."},
   {"Ps0082_010",  // Lilith
-        "A slender, chalk-white woman almost naked, a huge brown python draped around her neck and hanging down her "
-        "body past her knees, its head resting at her belly with a red tongue out. Her only covering is grey and "
-        "black snakeskin wound round her in strips: a band across her breasts, a scaled collar, a patch over her "
-        "crotch, coils down her arms and legs, and a patch over one side of her face. Her black hair is swept up "
-        "and back in a sleek crest, her eyes gold with slit pupils above dark lips."},
+        "A slender, chalk-white woman, a huge brown python draped around her neck and hanging past her knees, its "
+        "head resting low on her belly just above her crotch, red tongue out. Her only covering is grey and black "
+        "snakeskin wound round her in strips: a band across the lower half of her breasts that covers the nipples "
+        "and leaves the upper curves bare, a scaled collar, a patch over her crotch and buttocks, coils down her "
+        "arms and legs, and a patch over one side of her face. Her black hair is swept up and back in a sleek "
+        "crest, her eyes gold above dark lips."},
   {"Ps0082_020",  // Lilim
-        "A lithe, long-legged demon woman standing, with smooth tan skin, sleek black hair to her shoulders, "
-        "pointed ears, blue eyes and full pink lips in a small smile. A tiny cropped white jacket with a high "
-        "zipped collar hangs open over her bare chest, barely covering her breasts, above low white hot pants with "
-        "a broad belt and a round silver buckle. White gloves, bare legs and feet, and a small dark tattoo on one "
-        "thigh. Plum-red bat wings spread from her back, and a thin tail ends in an arrowhead."},
+        "A lithe demon woman with smooth tan skin, black hair to her shoulders, pointed ears, blue eyes and full "
+        "pink lips. A tiny cropped white jacket with short sleeves is zipped only at its high collar and hangs "
+        "open: its edges cover the outer half of each breast, leaving the inner curves and the middle of her chest "
+        "bare, and it ends at her ribs. Her belly is bare above low white hot pants with a broad belt and a round "
+        "silver buckle. White gloves, bare legs and feet, a dark tattoo on one thigh. Plum-red bat wings spread "
+        "from her back, and a thin tail ends in an arrowhead."},
   {"Ps0083_000",  // Lucifer
-        "A towering fallen angel hanging in the air, legs together and feet pointed down, clawed hands splayed "
+        "A towering winged figure hanging in the air, legs together and feet pointed down, clawed hands splayed "
         "inside a great spread of six bat wings. His body is dark blue-green and ribbed with sinew, and long, "
         "ridged ivory horns curl up from his brow like a ram's. Wild golden hair falls about a scowling face with "
         "red eyes. The wings fan out in three pairs, dark teal outside and blood red within, veined like flesh, "
-        "their joints hooked into claws. Long ribbons of pale grey cloth wind loosely round his body and drift "
-        "above his head."},
+        "their joints hooked into claws. He is naked but for long ribbons of pale grey cloth that wind loosely "
+        "round him, one across his groin, and drift above his head; no genitals show."},
   {"Ps0083_010",  // Helel
         "A slender, naked angel standing at the centre of six great white wings, three pairs fanning out on every "
-        "side, softly tinged with lilac. His skin is pale and ashen, his face fine and androgynous with glowing "
-        "gold eyes, and long golden hair falls straight past his waist. Two thick, ridged grey horns curve out and "
-        "up from his head like a ram's, the only dark thing about him. A long ribbon of pale lavender-silver cloth "
-        "spirals loosely round his body from chest to ankles and streams up above his head."},
+        "side, softly tinged with lilac. His skin is pale and ashen, his chest flat and smooth, his face fine and "
+        "androgynous with gold eyes, and long golden hair falls straight past his waist. Two thick, ridged grey "
+        "horns curve out and up from his head like a ram's. A long ribbon of pale lavender-silver cloth spirals "
+        "loosely round his body from chest to ankles, crossing his groin, which is smooth with no genitals, and "
+        "streams up above his head."},
   {"Ps0084_000",  // Legion
         "A floating ball of fused crimson flesh about the size of a person, made of bald, bulging heads crushed "
-        "together, every face screaming, mouths stretched wide over rows of square teeth, brows knotted and small "
-        "yellow eyes glaring. Veins and folds ripple across the purplish-red skin. Thick, ringed tendrils like fat "
-        "worms reach out all round it, ending in pointed, diamond-shaped tips, more of them crawl over its surface "
+        "together, every face screaming, mouths stretched wide over rows of square teeth, brows knotted over small "
+        "yellow eyes. Veins and folds ripple across the purplish-red skin. Thick, ringed tendrils like fat worms "
+        "reach out all round it, ending in pointed, diamond-shaped tips, more of them crawl over its surface "
         "between the faces, and a few hang down beneath it like dangling legs."},
   {"Ps0085_000",  // Loa
         "A giant human skull hanging in the air with a snake wound through it. The skull is pale bone with a few "
@@ -2283,9 +2333,9 @@ const Model kModels[] = {
         "A tall, slim figure in a skin-tight dark purple suit, huge purple-black bat wings rising behind him and "
         "curling over at the tips. His face is split down the middle, one half pale sea-green and the other dark "
         "brown with a green slash across the cheek; his eyes are closed, the corners of his lips turned up in a "
-        "small smile. Long, straight blond hair falls in a curtain past his shoulders. Square silver clasps fasten "
-        "the suit down his chest, silver rings stack up his neck, and his boots curl up at the toes like a "
-        "jester's."},
+        "small smile. Straight blond hair falls to his shoulders behind, and two long locks hang down his front to "
+        "his ankles. Square silver clasps fasten the suit down his chest, silver rings stack up his neck, and his "
+        "boots curl up at the toes like a jester's."},
   {"Ps1001_010",  // Orpheus
         "A lean mechanical bard fused to a great lyre: its pale green arms curl up behind his shoulders to a "
         "shell-shaped crest above his head, and its blue strings run down his back. Ash-white hair falls over a "
@@ -2299,12 +2349,12 @@ const Model kModels[] = {
         "throat. His body is glossy red plating piped in gold, a gold-rimmed porthole in his belly; his legs are "
         "stiff grey pillars, like a marionette's."},
   {"Ps1001_020",  // Io
-        "A slender, slate-grey girl riding inside a huge bull's skull of polished ivory and black, sitting low in a "
-        "padded orange seat set into its brow with her knees drawn up. Her eyes are closed, black tears streaking "
-        "down from them, and her golden hair is braided up into a tall plume that curls above her head like a "
-        "flame. She wears a loose salmon-pink blouse with fluttering sleeves and a gold choker. The skull is part "
-        "machine, bolted and panelled in black, with two towering ridged horns and painted eyes ringed in black "
-        "lashes."},
+        "A slender, slate-grey girl riding inside a huge bull's skull of ivory and black, sitting low in a padded "
+        "orange seat set into its brow with her knees drawn up. Her eyes are closed, black tears streaking down "
+        "from them, and her golden hair is braided up into a tall plume that curls above her head like a flame. She "
+        "wears a loose salmon-pink blouse with fluttering sleeves and a gold choker; chains loop across her lap, "
+        "and one runs straight out behind the skull. The skull is part machine, bolted and panelled in black, with "
+        "two towering ridged horns and painted eyes ringed in black lashes."},
   {"Ps1001_030",  // Hermes
         "A slim, dark figure hanging upright in the air, toes pointed down, between two great golden wings that are "
         "not feathered but cut from metal into sweeping, lacy openwork studded with rivets. Its face is hidden "
@@ -2315,8 +2365,8 @@ const Model kModels[] = {
         "A hulking, top-heavy giant with vast shoulders and bulging arms, his tiny head sunk so deep into his "
         "collar that only a blank pale face with two round, empty eyes peers out under a heavy blond fringe. Long "
         "golden hair pours down his back to his thighs. His pale teal bodysuit is criss-crossed with stitched cream "
-        "straps, a vest of square silver plates armours his chest, and plated belts ring his hips and legs. His "
-        "hands are red, one forearm is a huge grey syringe ending in a needle, and his legs taper to thin red "
+        "straps, a vest of square silver plates armours his chest, and plated belts ring his hips and legs. One "
+        "hand is red, the other forearm a huge grey syringe ending in a needle, and his legs taper to thin red "
         "points."},
   {"Ps1001_050",  // Penthesilea
         "A tall, slim woman, her face sealed inside a smooth teal-grey knight's helm with only a narrow eye slit, a "
@@ -2329,14 +2379,15 @@ const Model kModels[] = {
         "A woman rising from an enormous ball gown, its skirt a vast glossy dome of deep blue and teal, mottled "
         "like a night sky and netted in gold filigree spreading from a sunburst at its front. Rose-pink silk drapes "
         "the dome and pours out behind into a long train. Above it rise a slim pink corset, a black off-shoulder "
-        "top and long pink sleeves with frilled cuffs. Bandages wrap her whole head, leaving only a smooth "
+        "top and long pink sleeves frilled at the shoulder. Bandages wrap her whole head, leaving only a smooth "
         "blood-red face with parted lips, and a wild mane of ash-blonde hair streams out to both sides."},
   {"Ps1001_070",  // Palladion
-        "A tall goddess who seems carved from teal stone, gown, skin and face all one colour, her long skirt "
-        "sweeping out in great rippling folds that swirl behind her. Her face is blank and still between two long "
-        "braids. A teal helmet traced in gold rises to a tall red horsehair crest, a black spearhead jutting "
-        "straight up through its middle. A golden mantle of fish-scale plates covers her shoulders, a round sun "
-        "face at its centre, a gold sash binds her waist, and wide fluted sleeves hang from her arms."},
+        "A tall woman all in one teal like carved stone, gown, skin and face alike, her long skirt sweeping out in "
+        "great rippling folds that swirl behind her. Her face is blank and still between two long braids. A teal "
+        "helmet traced in gold, a small gold figure on its front, rises to a tall red horsehair crest, a black "
+        "spearhead jutting straight up through its middle. A golden mantle of fish-scale plates covers her "
+        "shoulders, a round sun face at its centre, a gold sash binds her waist, and wide fluted sleeves hang from "
+        "her arms."},
   {"Ps1001_080",  // Nemesis
         "A tall, skeletal machine of dark slate-blue armour, angular and bony, its head a pointed spire and its "
         "legs tapering to two long stilt-like spikes. Two round orange eyes stare from its broad chest plate either "
@@ -2372,11 +2423,11 @@ const Model kModels[] = {
         "his ridged stomach, and a grey hood and scarf wrap his head and throat. Golden hair falls across a smooth "
         "white mask cracked down one side, one red eye showing. He holds a long black rod banded in grey."},
   {"Ps1002_020",  // ?
-        "A winged goddess in gold, black and enamel, her body ending at the waist in a gold spindle point so that "
-        "she hovers, all wings and headdress. Two tall black horns curve up from her brow to cradle a great glossy "
-        "red sun disc. Her face is pale and still under a white headdress, eyes ringed in violet, her slim black "
-        "body laced with gold. Red and blue feathers cap her shoulders, a gold ring stands at each side, and her "
-        "arms sweep out into long wings enamelled red and blue, edged in ivory."},
+        "A winged woman in gold, black and enamel, her body ending at the waist in a gold spindle point so that she "
+        "hovers, all wings and headdress. Two tall black horns curve up from her brow to cradle a great glossy red "
+        "sun disc. Her face is pale and still under a white headdress, eyes ringed in violet, her slim black body "
+        "laced with gold. Red and blue feathers cap her shoulders, a gold ring stands at each side, and her arms "
+        "sweep out into long wings enamelled red and blue, edged in ivory."},
   {"Ps1002_030",  // ?
         "A slim, upright figure in glossy red, framed by two huge golden wings of riveted openwork, pierced and "
         "lacy as filigree, curving up around it like a gilded frame. Its head is a white beaked helmet with a black "
@@ -2385,30 +2436,30 @@ const Model kModels[] = {
         "with red gauntlets and silver shoulder plates, and from one shoulder a third, blade-like wing juts "
         "straight back."},
   {"Ps1002_040",  // ?
-        "A towering emperor standing with his bare black feet on a small globe of the Earth. A tall white hood "
-        "crowned with a silver laurel wreath frames a black face with glowing red eyes; a white scarf is knotted at "
-        "his throat over a red-lined white cape. His chest opens like a lit shrine: in a glowing red niche sits a "
-        "small dark man on a throne, legs crossed and chin on hand. Dark, muscular arms banded in silver jut from "
-        "stacked shoulder plates, white scales skirt his waist, and a plain sword lies beside him."},
+        "A towering figure in white standing with his bare black feet on a small globe of the Earth. A tall white "
+        "hood crowned with a silver laurel wreath frames a black face with glowing red eyes; a white scarf is "
+        "knotted at his throat over a red-lined white cape. His chest opens like a lit shrine: in a glowing red "
+        "niche sits a small dark man on a throne, legs crossed and chin on hand. Dark, muscular arms banded in "
+        "silver jut from stacked shoulder plates, white scales skirt his waist, and a plain sword lies beside him."},
   {"Ps1002_050",  // ?
-        "A warrior queen in navy and gold, all hard edges and bristling spikes. A bright red mask covers her eyes "
-        "and hair, gold ram-like curls at each ear, above a pale face and closed lips. Her high-collared navy coat "
-        "opens on a white cravat and a gold-ribbed navy corset that pinches her waist and moulds riveted cups over "
-        "her breasts. Saw-toothed gold plates and steel spikes flare from her shoulders and hips, a stone lion's "
-        "face snarls at her belt, and a full navy skirt puffs out above long green boots. A needle-thin rapier lies "
-        "at her feet."},
+        "A woman in navy and gold. A bright red mask covers her eyes and hair, gold ram-like curls at each ear, "
+        "above a pale face and closed lips. Her high-collared navy coat opens on a white cravat and a gold-ribbed "
+        "navy corset that pinches her waist and moulds riveted cups over her breasts. Saw-toothed gold plates and "
+        "steel spikes flare from her shoulders and hips, and a grey stone beast's face bares its fangs at her belt. "
+        "A full navy skirt puffs out over a white petticoat above long, heeled dark green boots. A long, thin "
+        "segmented whip lies straight on the floor at her feet, twice her height."},
   {"Ps1002_060",  // Juno
-        "A towering queen rising from an enormous dome of a skirt, glossy deep blue netted in gold scrollwork that "
+        "A towering woman rising from an enormous dome of a skirt, glossy deep blue netted in gold scrollwork that "
         "blooms into petals around a red panel, crimson silk draped over it and sweeping behind into a long train. "
         "Above a slim red corset, a black off-shoulder top and long red sleeves, her face is a white mask set with "
         "a cluster of orange almond-shaped eyes, framed by a frilled red and white bonnet and pale blue hair. "
         "Behind her shoulders spreads a broad fan of charcoal wings edged in red and set with peacock eyes in teal, "
         "blue and orange."},
   {"Ps1002_070",  // ?
-        "A war goddess almost hidden behind a huge round shield of royal blue and gold, ringed with gold waves and "
-        "worked with a face of red eyes and a downturned mouth. The shield rides on a long blue-and-gold lance, a "
-        "gold spearhead at its tip and a round mirror at its other end. Above the rim show her blue-grey eyes, "
-        "still face and long brown braids under a gold Greek helmet topped by a tiny sphinx and a tall red crest, a "
+        "A woman almost hidden behind a huge round shield of royal blue and gold, ringed with gold waves and worked "
+        "with a face of red eyes and a downturned mouth. The shield rides on a long blue-and-gold lance, a gold "
+        "spearhead at its tip and a round mirror at its other end. Above the rim show her blue-grey eyes, still "
+        "face and long brown braids under a gold Greek helmet topped by a tiny sphinx and a tall red crest, a "
         "golden mantle of fish scales on her shoulders. Below, a white gown billows in deep folds where legs would "
         "be."},
   {"Ps1002_080",  // ?
@@ -2419,7 +2470,7 @@ const Model kModels[] = {
         "with no face; long thin arms hang from the spheres to clawed black hands, and its legs taper into orange "
         "spikes."},
   {"Ps1005_010",  // Thanatos
-        "A tall, gaunt reaper whose wings are coffins: eight black caskets fan out from its back like great "
+        "A tall, gaunt figure whose wings are coffins: eight black caskets fan out from its back like great "
         "feathers, chained together, each lid inlaid in blue with a pale carved figure lying shrouded. Its face is "
         "a white skull-like mask drawn into a sharp beak, a jagged grin of dark teeth beneath. A long, "
         "high-collared navy greatcoat studded with silver rivets flares around stick-thin legs of bone-white plate "
@@ -2439,11 +2490,11 @@ const Model kModels[] = {
         "in green prongs."},
   {"Ps2001_030",  // Medea
         "A tall, very slender woman, long-limbed and narrow-waisted, her body sheathed in matte black that clings "
-        "to her breasts and hips, her arms and long legs glossy blood red, licked with gold flames at shoulders and "
-        "thighs. A thin gold line runs from her throat down between her breasts to a gold heart ornament at her "
-        "belly. Her face is hidden by a pale bone mask with curled ram's horns and narrow, glaring red eyes, and "
-        "ropy straw-gold dreadlocks fall to her thighs. A wavy black dagger and a small gold chalice lie at her "
-        "pointed feet."},
+        "to her breasts and hips; the breasts are smooth, with no nipples modelled. Her arms and long legs are "
+        "glossy blood red, licked with gold flames at shoulders and thighs. A thin gold line runs from her throat "
+        "down between her breasts to a gold heart ornament just above her crotch. Her face is hidden by a pale bone "
+        "mask with curled ram's horns and narrow red eyes, and ropy straw-gold dreadlocks fall to her thighs. A "
+        "wavy black dagger and a small gold chalice lie at her pointed feet."},
   {"Ps5001_010",  // Arsène
         "A tall, lean devil dressed as a gentleman, standing between two enormous wings of glossy black feathers "
         "with a violet sheen, spread wider than he is tall. A towering black top hat crowns a black and red mask "
@@ -2451,8 +2502,8 @@ const Model kModels[] = {
         "throat beneath a fine gold chain. His fitted blood-red tailcoat opens on a black laced waistcoat, and red "
         "sleeves end in long black claws. His legs run into high red boots with black spurred heels like talons."},
   {"Ps5001_020",  // Captain Kidd
-        "A skeleton pirate captain standing on the deck of a small black galleon that he rides like a raft, its "
-        "hull broadside beneath his boots. A black tricorn hat edged in gold and marked with a skull and crossbones "
+        "A skeleton pirate standing on the deck of a small black galleon that he rides like a raft, its hull "
+        "broadside beneath his boots. A black tricorn hat edged in gold and marked with a skull and crossbones "
         "shades a grinning white skull with one glowing red eye. Two broad cutlasses cross in an X at his collar, "
         "framing his face, and grey belts cross his chest over a tight blue jacket with gold frogging, chains "
         "hanging from them to two anchors. His arms end in chunky black cannons with gold muzzles, and a tattered "
@@ -2465,19 +2516,19 @@ const Model kModels[] = {
         "a wide-brimmed black hat and a sweeping black cape flare out behind him. In one big hand he holds a slim "
         "silver rapier."},
   {"Ps5001_040",  // Carmen
-        "A tall, curvaceous woman in a flamenco gown of tiered ruffles striped red, black and coral, the skirt "
-        "swirling out to one side as if caught mid-turn over red high heels. Her rose-heaped bodice plunges almost "
-        "to the waist, baring the inner curves of her full pink breasts. Her pink face hides behind a dark speckled "
-        "masquerade mask, a cigarette at her lips, black hair piled into two drill-curled buns. From her lacy black "
-        "gloves run thorny green vines, leashes to two small men in black suits with big pink hearts for heads and "
-        "heart-shaped eyes."},
+        "A curvaceous pink-skinned woman in a flamenco gown of tiered ruffles striped red, black and coral, the "
+        "skirt swirling out to one side over red high heels. Its laced red and black corset opens in a deep V from "
+        "her shoulders to just below her breasts, leaving her full breasts bare, smooth with no nipples modelled; a "
+        "band of red roses rings her waist. Her face hides behind a dark speckled masquerade mask, a cigarette at "
+        "her lips, black hair in two drill-curled bunches. From her lacy black gloves run thorny green vines, "
+        "leashes to two small men in black suits with big pink hearts for heads."},
   {"Ps5001_050",  // Goemon
-        "A kabuki outlaw posed on a tall black and gold wooden clog, his robe's enormous winged sleeves spread wide "
-        "like a stage curtain. A huge rope of twisted navy and white rises in two loops over his shoulders, and a "
-        "dark purple cap tops a white kabuki face streaked with red and teal. The black sleeves are trimmed in teal "
-        "and lined with pink leopard print, over a red cross-wrapped front, a black and white diamond-patterned "
-        "undergarment and a yellow chequered sash knotted with red cord. He holds out a long white pipe painted "
-        "with gold flowers."},
+        "A figure in kabuki costume posed on a tall black and gold wooden clog, his robe's enormous winged sleeves "
+        "spread wide like a stage curtain. A huge rope of twisted navy and white rises in two loops over his "
+        "shoulders, and a dark purple cap tops a white kabuki face streaked with red and teal. The black sleeves "
+        "are trimmed in teal and lined with pink leopard print, over a red cross-wrapped front, a black and white "
+        "diamond-patterned undergarment and a yellow chequered sash knotted with red cord. He holds out a long "
+        "white pipe painted with gold flowers."},
   {"Ps5001_060",  // Johanna
         "A heavy armoured motorcycle with no rider, low, long and broad. Its body is polished pale silver-blue "
         "steel in sharp, curving plates with fin-like flares, bulging side panels sweeping back over deep chrome "
@@ -2485,25 +2536,25 @@ const Model kModels[] = {
         "of deep royal blue, swept back like a helmet's plume or a head of hair, with long silver handlebars "
         "spreading from behind it above a low black seat."},
   {"Ps5001_070",  // Milady
-        "A noblewoman who is almost all ballgown and has no head. Above a slim black corset that pushes up her "
-        "breasts, between puffed sleeves striped pink and red, rises only a stiff white fan-shaped collar with a "
-        "teal ribbon at the throat and nothing inside it. The face is on the skirt instead: its vast hot-magenta "
-        "bell is painted with shut, lashed eyes and smiling gold lips among gold lilies and vines, hemmed in pink "
-        "ruffles and gold fringe and swagged with wine-red drapes. A small dagger hangs at her breast."},
+        "A woman who is almost all ballgown and has no head. Above a slim black corset moulded over her breasts, "
+        "between puffed sleeves striped pink and red, rises only a stiff white fan-shaped collar with a teal ribbon "
+        "at the throat and nothing inside it. The face is on the skirt instead: its vast hot-magenta bell is "
+        "painted with shut, lashed eyes and smiling gold lips among gold lilies and vines, hemmed in pink ruffles "
+        "and gold fringe and swagged with wine-red drapes. A pink frill shaped like a heart rings the corset's "
+        "point, and a small dagger hangs from it."},
   {"Ps5001_080",  // Robin Hood
-        "A broad, heavily muscled hero in sculpted white and silver armour trimmed in gold, half outlaw archer and "
-        "half comic-book superhero. A blue heart-shaped plate on his chest bears a bold gold and red emblem of two "
-        "letters, R and H, above moulded abdominal plates, a red studded belt and a short fringed skirt. Gold "
-        "epaulettes tipped with red spikes cap his shoulders, and his black helmet rises to a red crest between two "
-        "swept gold wings. A long cape speckled blue and white streams behind him, and he carries a long golden "
-        "arrow like a lance."},
+        "A broad, heavily muscled figure in sculpted white and silver armour trimmed in gold. A blue heart-shaped "
+        "plate on his chest bears a bold gold and red emblem of two letters, R and H, above moulded abdominal "
+        "plates, a red studded belt and a short fringed skirt. Gold epaulettes tipped with red spikes cap his "
+        "shoulders, and his black helmet rises to a red crest between two swept gold wings. A long cape speckled "
+        "blue and white streams behind him, and he carries a long golden arrow like a lance."},
   {"Ps5001_090",  // Cendrillon
-        "A tall, slender fairy-tale princess in armour of cut glass, her long, slender legs sheathed in faceted "
-        "royal and sky-blue crystal tapering to sharp gold points for feet. Her bodice is ice-blue crystal around a "
-        "violet gem, her arms black and traced with cyan swirls. A black face with glowing cyan eyes and pink lips "
-        "peeks from a blue hood under a gold visored helmet, crowned with a big pale cyan bow whose tails flare "
-        "like little wings. Gold filigree rises behind her neck and flares at her hips, and a sheer white cape "
-        "hangs behind like a petticoat."},
+        "A tall, slender woman in armour of cut glass, her long, slender legs sheathed in faceted royal and "
+        "sky-blue crystal tapering to sharp gold points for feet. Her bodice is ice-blue crystal around a violet "
+        "gem, her arms black and traced with cyan swirls. A black face with glowing cyan eyes and pink lips peeks "
+        "from a blue hood under a gold visored helmet, crowned with a big pale cyan bow whose tails flare like "
+        "little wings. Gold filigree rises behind her neck and flares at her hips, and a sheer white cape hangs "
+        "behind like a petticoat."},
   {"Ps5002_010",  // Satanael
         "A towering winged figure amid six huge, ragged black bat wings, lined with dark feathers and barbed in "
         "gold, spread around him in tiers far wider than he is tall. His lean body is armoured in black and ash "
@@ -2512,12 +2563,12 @@ const Model kModels[] = {
         "golden horns sweeping sideways. One clawed hand holds a long, needle-thin dark weapon with a gilded grip. "
         "He hangs in the air, wings spread."},
   {"Ps5002_020",  // Seiten Taisei
-        "A stocky, muscular monkey king standing on a round black storm cloud curled with spiral puffs, a yellow "
-        "and red eye at one end, a dark wisp trailing from the other. His skin is black, his opera-style armour "
-        "bright red, teal and gold, wrapped in crossed silver chains, over baggy red trousers. A thick red scarf "
-        "bunches under his white monkey face, which wears green goggles, and a huge sunburst of golden spikes "
+        "A stocky, muscular monkey-faced man standing on a round black storm cloud curled with spiral puffs, a "
+        "yellow and red eye at one end, a dark wisp trailing from the other. His skin is black, his opera-style "
+        "armour bright red, teal and gold, wrapped in crossed silver chains, over baggy red trousers. A thick red "
+        "scarf bunches under his white monkey face, which wears green goggles, and a huge sunburst of golden spikes "
         "bursts up and back from his head. Golden streamers fly from his shoulders, and he carries a long red and "
-        "black staff capped in gold. He stands with his feet planted wide."},
+        "black staff capped in gold."},
   {"Ps5002_030",  // Mercurius
         "A slim, long-legged figure in a skin-tight royal-blue jumpsuit quilted like scales, zipped down the front "
         "to a gold circle-and-cross symbol at the chest. A blue hood frames a black face mask crowned with two "
@@ -2526,65 +2577,66 @@ const Model kModels[] = {
         "down from his shoulders to his heels like a long coat. Beside him floats a tall gold staff twined in "
         "spirals and topped with small wings."},
   {"Ps5002_040",  // Hecate
-        "A gaunt witch queen with no legs: her body narrows to a slim black stem that flares into a pedestal on the "
-        "floor, like a candlestick. A tall cape of bat-like wings, red veined with black, hangs from her shoulders "
-        "to a scalloped hem tipped with silver claws. Her small red face is crowned by huge black antler-like "
-        "horns, and in their curve sit two enormous cat's eyes of blue and orange with slit pupils. Silver spikes "
-        "guard her chest, and from a ring in each hand a long chain runs to a small fanged blue demon head."},
+        "A gaunt woman's figure with no legs: her body narrows to a slim black stem that flares into a pedestal on "
+        "the floor, like a candlestick. A tall cape of bat-like wings, red veined with black, hangs from her "
+        "shoulders to a scalloped hem tipped with silver claws. Her small red face is crowned by huge black "
+        "antler-like horns, and in their curve sit two enormous cat's eyes of blue and orange with slit pupils. "
+        "Silver spikes guard her chest, and from a ring in each hand a long chain runs to a small fanged blue demon "
+        "head."},
   {"Ps5002_050",  // Kamu Susano-o
-        "A brawny god with bright blue skin covered in dark red tribal tattoos, a wild mane of white spikes "
+        "A brawny man with bright blue skin covered in dark red tribal tattoos, a wild mane of white spikes "
         "bursting up around a gold mask with red eyes and two tall gold horns. A long red-and-gold patterned scarf "
         "wraps his throat and streams far out across both shoulders like a banner in the wind. A collar of jagged "
         "gilded plates rings his waist above a flared, studded skirt of black armour, loose black trousers and "
         "gold-cuffed boots. A huge, blocky black broadsword is slung diagonally across his hips, and he holds a "
         "slender black blade of linked segments."},
   {"Ps5002_060",  // Anat
-        "A war goddess built from a motorcycle, standing tall beside a second, riderless machine just like her. Her "
-        "body is polished silver-blue steel panels, chrome pistons and black machinery, a wheel set at her back and "
-        "her legs ending in gold claws. Her face is a blood-red woman's head between two great curving golden "
+        "A woman's figure built from a motorcycle, standing tall beside a second, riderless machine just like her. "
+        "Her body is polished silver-blue steel panels, chrome pistons and black machinery, a wheel set at her back "
+        "and her legs ending in gold claws. Her face is a blood-red woman's head between two great curving golden "
         "horns, a deep blue crest sweeping back like hair. A grinning red skull sits on her chest over a gold "
         "collar, and gold blades bristle from her shoulders and hands. Beside her the motorcycle raises the same "
         "blue crest."},
   {"Ps5002_070",  // Astarte
-        "A slender, voluptuous goddess with deep black skin rising waist-up from the crown of a gigantic floating "
-        "skull, her arms angled down at her sides. She wears only gold: coiled gold cups over her full breasts, a "
-        "choker and stacked bangles, her long black hair streaming behind her under a huge golden crescent moon. "
-        "The skull is enormous and bubble-round, printed all over with bright pink, purple and orange flowers, with "
-        "big round green and yellow eyes under blue lashes, ringed at the jaw by sweeping gold bands and tapering "
-        "to a black arrow-tipped spike."},
+        "A slender, voluptuous woman with deep black skin rising waist-up from the crown of a gigantic floating "
+        "skull, her arms angled down at her sides. She wears only gold: coiled gold cups over her full breasts, "
+        "covering the nipples, a choker and stacked bangles, her long black hair streaming behind her under a huge "
+        "golden crescent moon. The skull is enormous and bubble-round, printed all over with bright pink, purple "
+        "and orange flowers, with big round green and yellow eyes under blue lashes, ringed at the jaw by sweeping "
+        "gold bands and tapering to a black arrow-tipped spike."},
   {"Ps5002_080",  // Loki
-        "A tall, slender god covered head to toe in black and white stripes that swirl in clashing chevrons over a "
-        "lean, armoured body. His head is a smooth black mask with a thin red mouth, crowned with two curling "
+        "A tall, slender figure covered head to toe in black and white stripes that swirl in clashing chevrons over "
+        "a lean, armoured body. His head is a smooth black mask with a thin red mouth, crowned with two curling "
         "striped horns, and from it pour long, thick black braids tipped in red that hang to his knees. Thin gold "
         "chains loop across his chest, and he stands on gold high-heeled points. Beside him hangs a long "
         "greatsword, its blade blazing red-orange like a tongue of fire, its hilt black and jagged."},
   {"Ps5002_090",  // Vanadis
-        "A tall, slender warrior goddess in deep scarlet, a great ring of dark brown and black feathers spreading "
-        "from her hips and sweeping down like folded wings around long red-stockinged legs that end in sharp black "
-        "points. A black hood hangs like a veil to her shoulders, and from it rise two tall, curved scarlet horns "
-        "like a helmet's crest, framing a dark face with small golden eyes above a white ruff. Her fitted red "
-        "bodice is laced with gold scrollwork and black heart-like patterns over her breasts, and a collar of red "
-        "scales flares at her waist."},
+        "A tall, slender woman in deep scarlet, a great ring of dark brown and black feathers spreading from her "
+        "hips and sweeping down like folded wings around long red-stockinged legs that end in sharp black points. A "
+        "black hood hangs like a veil to her shoulders, and from it rise two tall, curved scarlet horns like a "
+        "helmet's crest, framing a dark face with small golden eyes above a white ruff. Her fitted red bodice is "
+        "laced with gold scrollwork and black heart-like patterns over her breasts, and a collar of red scales "
+        "flares at her waist."},
   {"Ps5003_010",  // Izanagi
-        "A tall, lean warrior standing straight and still in a long black greatcoat with a stand-up collar, its "
+        "A tall, lean man standing straight and still in a long black greatcoat with a stand-up collar, its "
         "skirts falling to his shins, lined with blood red and fastened down a grey front with a silver zip and "
         "rows of buckles. His face is a smooth silver mask with narrow yellow eyes above a pale cloth, under a "
         "white headband with two short horn-like points, its long white tails streaming behind. Gold crests sit on "
         "his shoulders, black gloves end his sleeves, and grey-armoured legs taper to spikes. He grips a long, "
         "straight black sword with a white-bound hilt."},
   {"Ps5003_020",  // Magatsu-Izanagi
-        "A tall, lean warrior in a long greatcoat of mottled blood red, its skirts falling to his shins over a "
+        "A tall, lean man in a long greatcoat of mottled blood red, its skirts falling to his shins over a "
         "black front fastened with rows of red buckles. His face is a dark red mask with narrow glowing yellow "
         "eyes, a red cloth hanging beneath it in drips, under a black band with two short horn-like points, its "
         "long black tails streaming behind. Black stripes run down his red sleeves to clawed red hands, and "
         "red-armoured legs taper to spikes. He grips a long, straight black sword edged in blood red."},
   {"Ps5003_030",  // Kaguya
-        "A slim moon princess standing upright between two vast, flat wings spread level from her shoulders like "
-        "the panels of a folding screen: glossy black framed in red, drawn with neon swirls of pink, yellow, green "
-        "and cyan around red and white target discs, edged in rainbow bands. She wears a tight orange-red leotard "
-        "cut high at the hips and thigh-high red stockings banded in gold, like a bunny girl's costume. Her face is "
-        "smooth and black, a green gem at her throat, under a gold headdress with two pale rabbit-ear plumes, "
-        "magenta strands streaming behind. Cream ribbons curl around her, and she looks straight ahead."},
+        "A slim woman standing upright between two vast, flat wings spread level from her shoulders like the panels "
+        "of a folding screen: glossy black framed in red, drawn with neon swirls of pink, yellow, green and cyan "
+        "around red and white target discs, edged in rainbow bands. She wears a tight orange-red leotard cut high "
+        "at the hips and thigh-high red stockings banded in gold, like a bunny girl's costume. Her face is smooth "
+        "and black, a green gem at her throat, under a gold headdress with two pale rabbit-ear plumes, magenta "
+        "strands streaming behind. Cream ribbons curl around her, and she looks straight ahead."},
 };
 const Use kPersonas[] = {
   {0, "Ps1001_010"}, {1, "Ps1001_020"}, {2, "Ps1002_020"}, {3, "Ps1001_030"}, {4, "Ps1002_030"}, {5, "Ps1001_040"},

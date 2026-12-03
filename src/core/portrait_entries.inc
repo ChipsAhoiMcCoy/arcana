@@ -39,25 +39,27 @@ const Outfit kOutfits[] = {
   {2, 102, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
            "big brown eyes and small silver studs in her ears. Chunky dark-framed sunglasses with smoky lenses are "
            "pushed up on top of her head like a hairband. She wears a pale pink triangle bikini top edged in teal, "
-           "its thin teal halter strings tied behind her neck; the top sits low, at the bottom of the picture, and "
-           "there is no choker at her throat. Her lips rest closed."},
+           "its thin teal strings running up from the cups and tied behind her neck. The cups cover her breasts; "
+           "her shoulders, arms, collarbones and upper chest are bare, and there is no choker at her throat. Her "
+           "lips rest closed."},
   {2, 106, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
            "big brown eyes and small silver studs in her ears. A black headband holds a tall white frill of "
            "scalloped, eyelet-punched lace upright on her head. Her maid's dress is charcoal black with puffed "
            "shoulders, a rounded white bib down the front fastened by four round black buttons, and a tall, sharply "
-           "pointed white collar standing up under her chin; no choker today. Her lips are closed."},
+           "pointed white collar standing up under her chin; no choker. Her lips are closed."},
   {2, 154, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
-           "big brown eyes and small silver studs in her ears. She is wrapped in a dusty pink bath towel tucked "
-           "straight across her chest, her shoulders, arms and collarbones bare, as at a hot spring. No choker or "
-           "other trimmings today, only the studs. Her lips are closed, her eyes on you."},
+           "big brown eyes and small silver studs in her ears. She is wrapped in a dusty pink bath towel, its top "
+           "edge running straight across her chest just above her breasts and tucked in at one side; her neck, "
+           "collarbones, shoulders and arms are bare. She wears no choker, only the studs. Her lips are closed, her "
+           "eyes on you."},
   {2, 155, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
            "big brown eyes and small silver studs in her ears. She wears an inn's robes: a white cotton yukata "
            "crossed snugly at the neck, printed with a chain of grey rings linked by dark dots, and over it a loose "
-           "slate-blue jacket with wide sleeves, worn open. No choker tonight."},
+           "slate-blue jacket with wide sleeves, worn open. No choker."},
   {2, 156, "A slim teenage girl with chin-length light brown hair flicking out at the ends, a side-swept fringe, "
            "big brown eyes and small silver studs in her ears. Her summer festival yukata is a bold pink and white "
            "checkerboard, crossed neatly at the neck and scattered with little five-petalled flowers in yellow, "
-           "pink and orange-red on slender green stems, a glimpse of tan sash at her back. No choker tonight, and "
+           "pink and orange-red on slender green stems, a glimpse of tan sash at her back. No choker, and "
            "her lips are closed."},
   {2, 157, "A slim teenage girl with chin-length light brown hair, a side-swept fringe and big brown eyes. Above "
            "her left ear sits a cluster of pink and white silk blossoms, strands of little pink and silver petals "
@@ -114,9 +116,9 @@ const Outfit kOutfits[] = {
   {3, 155, "A lanky teenage boy with a long face, close-cropped dark hair, grey eyes and a scruffy little goatee, "
            "his slate-blue baseball cap with its white knotwork emblem still pulled on forward. He wears an inn's "
            "robes: a white cotton yukata printed with a chain of grey rings, crossed loosely and low so a long V of "
-           "bare chest shows, under a slate-indigo jacket worn open. No chain shows tonight."},
+           "bare chest shows, under a slate-indigo jacket worn open. No chain shows."},
   {3, 202, "A lanky teenage boy with a long face, close-cropped dark hair, grey eyes and a scruffy little goatee, "
-           "his slate-blue baseball cap with its white knotwork emblem pulled on forward. No blazer today, only a "
+           "his slate-blue baseball cap with its white knotwork emblem pulled on forward. No blazer, only a "
            "blue-grey collared shirt, rumpled and open at the neck with its long collar standing up, a red armband "
            "around his upper arm. His silver chain with its small square tag set with red and green studs hangs at "
            "his throat."},
@@ -155,9 +157,9 @@ const Outfit kOutfits[] = {
            "with a ribbed neckband, printed on the chest in grey with small lettering reading SCUBA DIVING above a "
            "large bold SOS. No jewellery."},
   {4, 154, "A lean, athletic teenage boy with short, spiky silver-grey hair, grey eyes under straight brows, a firm "
-           "jaw and a white plaster stuck at an angle above one eyebrow. He is shirtless, as at a bath or hot "
-           "spring, his neck, shoulders and upper chest bare, with nothing else worn, no towel and no jewellery "
-           "showing. The plaster stays on his brow."},
+           "jaw and a white plaster stuck at an angle above one eyebrow. He is shirtless, his neck, shoulders and "
+           "chest bare to the bottom of the picture, his collarbones standing out and faint lines marking the "
+           "muscles of his chest. No towel and no jewellery show."},
   {4, 155, "A lean, athletic teenage boy with short, spiky silver-grey hair, grey eyes under straight brows, a firm "
            "jaw and a white plaster stuck at an angle above one eyebrow. He wears an inn's robes: a white cotton "
            "yukata printed with a chain of grey rings, crossed loosely so a V of bare chest shows, under a "
@@ -174,56 +176,57 @@ const Outfit kOutfits[] = {
   {5, 2, "A tall teenage girl with long, heavy crimson hair falling past her shoulders in deep waves, one curl "
          "flicking outward, and a long fringe sweeping down over her left eye, her visible right eye red and "
          "heavy-lidded. Soft coral lips. She wears a white school blouse with a high, close collar, full puffed "
-         "sleeves and fine pleats, a large red ribbon bow at the throat with its wide tails falling down her chest, "
-         "every pleat and fold in place."},
+         "sleeves and fine pleats, a large red ribbon bow at the throat, its wide tails falling down over her chest "
+         "to the bottom of the picture."},
   {5, 5, "A tall teenage girl with long, heavy crimson hair falling past her shoulders in deep waves, one curl "
          "flicking outward, and a long fringe sweeping down over her left eye, her visible right eye red and "
          "heavy-lidded, her lips soft coral. She wears a sleeveless white turtleneck in a fine vertical rib knit, "
-         "its tall neck folded over, cut in deep at the armholes so her shoulders and arms are bare. No print, no "
-         "trim, no jewellery: only the red hair against the white."},
-  {5, 6, "A tall young woman with long, heavy crimson hair falling in loose waves past her shoulders, one curl "
+         "its tall neck folded over, cut in deep at the armholes so her shoulders and arms are bare. It has no "
+         "print or trim, and she wears no jewellery."},
+  {5, 6, "A tall teenage girl with long, heavy crimson hair falling in loose waves past her shoulders, one curl "
          "flicking out at the side, and a long fringe that sweeps down over her left eye and hides it. Her one "
          "visible eye is red under a level brow, her lips coral and closed. She wears a black leather "
          "double-breasted coat with wide lapels and silver snap studs, its collar turned up, over a cream shirt "
          "whose tall, stiff collar stands folded around her throat like a scarf."},
-  {5, 51, "A tall young woman with long, heavy crimson hair falling in loose waves past her shoulders, one curl "
+  {5, 51, "A tall teenage girl with long, heavy crimson hair falling in loose waves past her shoulders, one curl "
           "flicking out at the side, and a long fringe sweeping over her left eye. Her visible eye is red and "
           "level, her coral lips closed and unsmiling. Her school uniform is a white blouse with a high collar and "
           "full, puffed sleeves, a large red bow tied at the throat with its wide loops and tails spilling down her "
           "chest, and a red armband with lettering on her upper arm."},
-  {5, 52, "A tall young woman with long, heavy crimson hair falling in loose waves past her shoulders, one curl "
+  {5, 52, "A tall teenage girl with long, heavy crimson hair falling in loose waves past her shoulders, one curl "
           "flicking out at the side, and a long fringe over her left eye. Her visible eye is red and narrowed a "
           "little, her coral lips just parted. Over her white puffed-sleeve blouse and its big red bow she wears a "
           "hard black vest with a tall stand-up collar and a thick strap over one shoulder fastened by a brass "
           "stud."},
-  {5, 102, "A tall young woman with long, heavy crimson hair tumbling in loose waves over her bare shoulders, one "
+  {5, 102, "A tall teenage girl with long, heavy crimson hair tumbling in loose waves over her bare shoulders, one "
            "curl flicking out at the side, and a long fringe over her left eye. Her visible eye is red, her coral "
-           "lips softly closed. At the beach she wears a plain white halter bikini top, its soft cups gathered into "
-           "a small knot at the centre and sitting low, and a large red hibiscus with a long golden stamen is "
-           "pinned at one strap, the only bright colour on her."},
-  {5, 154, "A tall young woman with her crimson hair pinned up high at the back of her head, falling from there in "
+           "lips softly closed. She wears a plain white halter bikini top on thin strings that run up over her "
+           "collarbones and tie behind her neck. Its two triangle cups cover her breasts and are gathered into a "
+           "small knot between them; her shoulders, arms, collarbones and the middle of her upper chest are bare. A "
+           "large red hibiscus with a long golden stamen is pinned at one strap."},
+  {5, 154, "A tall teenage girl with her crimson hair pinned up high at the back of her head, falling from there in "
            "big loose curls, the long fringe still sweeping over her left eye and a few strands loose at her cheeks "
-           "and nape. Her visible eye is red and half-lidded, her coral lips slightly parted. At the hot spring she "
-           "is wrapped in a dusty pink bath towel tucked straight across her chest, her neck, shoulders and arms "
-           "bare above it."},
-  {5, 155, "A tall young woman with her crimson hair pinned up high at the back of her head and falling in big "
+           "and nape. Her visible eye is red and half-lidded, her coral lips slightly parted. She is wrapped in a "
+           "dusty pink bath towel, its fluffy top edge running straight across her chest just above her breasts; "
+           "her neck, collarbones, shoulders and arms are bare above it."},
+  {5, 155, "A tall teenage girl with her crimson hair pinned up high at the back of her head and falling in big "
            "loose curls, the long fringe still over her left eye and a few strands loose at her cheeks. Her visible "
            "eye is red and half-lidded, her coral lips slightly parted. She wears an inn's white cotton yukata "
            "crossed neatly at the neck, printed with a chain of grey rings joined by dark dots, under a loose, "
            "wide-sleeved slate-blue jacket worn open."},
-  {5, 156, "A tall young woman with her crimson hair pinned up high at the back of her head and falling in big "
+  {5, 156, "A tall teenage girl with her crimson hair pinned up high at the back of her head and falling in big "
            "loose curls, the long fringe over her left eye and stray strands at her cheeks. Her visible eye is red "
            "and half-lidded, her coral lips just parted. Her festival yukata is white cotton with fine paired pink "
            "stripes, printed with sprays of slender green leaves and hanging strands of purple and pink bell "
            "flowers, pink petals drifting among them, crossed neatly at the neck, with a green sash showing at her "
            "back."},
-  {5, 157, "A tall young woman with her crimson hair swept up and pinned high, crowned with a large white silk "
+  {5, 157, "A tall teenage girl with her crimson hair swept up and pinned high, crowned with a large white silk "
            "flower ringed by looped gold cords, two red camellias beneath it and a gold tassel hanging behind her "
            "ear, her long fringe still over her left eye. Her visible eye is red and half-lidded, her coral lips "
            "slightly parted. Her New Year kimono is deep green silk with a large red camellia blooming across one "
            "shoulder and scattered orange dots, its collar layered in red over a gold-patterned band, with a gold "
            "brocade sash at her back."},
-  {5, 159, "A tall young woman with her crimson hair pinned up high at the back of her head and falling in big "
+  {5, 159, "A tall teenage girl with her crimson hair pinned up high at the back of her head and falling in big "
            "loose curls, the long fringe still over her left eye and strands loose at her cheeks. Her visible eye "
            "is red and half-lidded, her coral lips slightly parted. She wears a long-sleeved white turtleneck "
            "sweater in a fine vertical rib, and over it a plain dark brown bib apron on olive straps edged with "
@@ -254,13 +257,14 @@ const Outfit kOutfits[] = {
           "dark fingerless gloves."},
   {6, 102, "A slight teenage girl with a short teal bob, its choppy fringe cut straight and high on her forehead "
            "and its jagged ends curling in at her jaw. Her large grey eyes look out under the fringe, her small "
-           "mouth closed. At the beach she wears a plain mint-teal swimsuit top whose front is cut straight across, "
-           "a fairly high, flat edge without print or trim, held up by thin white halter strings that tie in a "
-           "loose bow behind her neck, her shoulders and arms bare."},
+           "mouth closed. She wears a plain mint-teal swimsuit top without print or trim, its top edge cut straight "
+           "across her chest a hand's width below her collarbones, held up by thin white halter strings that rise "
+           "from its corners and tie in a loose bow behind her neck. Her shoulders, arms, collarbones and upper "
+           "chest are bare."},
   {6, 154, "A slight teenage girl with a short teal bob, its choppy fringe cut straight and high on her forehead "
            "and its jagged ends curling in at her jaw. Her large grey eyes look out under the fringe, her small "
-           "mouth closed. At the hot spring she is wrapped in a dusty pink terry-cloth towel tucked straight across "
-           "her chest, her shoulders and arms bare above it."},
+           "mouth closed. She is wrapped in a dusty pink terry-cloth towel, its top edge running straight across "
+           "her chest just above her breasts; her neck, collarbones, shoulders and arms are bare above it."},
   {6, 155, "A slight teenage girl with a short teal bob, its choppy fringe cut straight and high on her forehead "
            "and its jagged ends curling in at her jaw. Her large grey eyes look out under the fringe, her small "
            "mouth closed. She wears an inn's white cotton yukata crossed at the neck, printed with a chain of grey "
@@ -567,16 +571,16 @@ const Outfit kOutfits[] = {
            "wears a grey-green suit jacket with notched lapels over a crisp white shirt with a pointed collar and a "
            "plain dark red tie in a neat knot."},
   {114, 6, "An elderly, heavyset man, completely bald, his tanned skin deeply creased across the brow, around the "
-           "eyes and down the jowls, with large ears and loose folds at his throat. His grey eyes glare up and away "
+           "eyes and down the jowls, with large ears and loose folds at his throat. His grey eyes look up and away "
            "under a hard frown, his lips pulled back to show clenched teeth. He wears dark charcoal monk's robes "
-           "crossed over white under-layers, a broad pale band running over one shoulder and knotted low on his "
-           "chest. In one thick hand, heavy with gold rings, he holds up a fat brown cigar with an ashy, "
-           "smouldering tip."},
+           "crossed over white under-layers, a broad pale band hanging around his neck and down both sides of his "
+           "chest, knotted low at the front. In one thick hand, heavy with gold rings, he holds up a fat brown "
+           "cigar with an ashy, smouldering tip."},
   {114, 901, "An elderly, heavyset man, completely bald, his tanned skin deeply creased across the brow, around the "
              "eyes and down the jowls, with large ears and loose folds at his throat. His grey eyes look up and "
              "away under a heavy frown, his mouth set in a grimace that shows his teeth. He wears dark charcoal "
-             "monk's robes crossed over white under-layers, a broad pale band running over one shoulder and knotted "
-             "low on his chest. No cigar or ringed hand is in view here."},
+             "monk's robes crossed over white under-layers, a broad pale band hanging around his neck and down both "
+             "sides of his chest, knotted low at the front. No cigar or ringed hand is in view here."},
   {115, 6, "An athletic teenage boy with lightly tanned skin, short spiky dark grey hair cropped close at the "
            "sides, thick dark brows and grey eyes. His eyes glance off to one side and a small, lopsided half-smile "
            "tugs at his mouth. He wears a light teal zip-up hoodie with the hood down around his neck, a silver "
@@ -597,7 +601,7 @@ const Outfit kOutfits[] = {
            "teeth, and he gazes upward. He wears a loose long-sleeved shirt in bold vertical stripes of slate blue "
            "and pale grey, its pointed collar standing up and its top buttons undone so it falls open over his bony "
            "collarbones."},
-  {201, 6, "A short, hunched, wizened old man. His nose comes first: impossibly long, straight and pointed, jutting "
+  {201, 6, "A short, hunched, wizened old man. His nose comes first: extremely long, straight and pointed, jutting "
            "out like a spike. His bald tan dome is fringed by wild, wispy white hair, with long pointed ears and "
            "thick, dark, curling brows drawn down in a scowl. Huge bulging eyes, bloodshot around tiny pupils, "
            "stare out above a wide grin full of teeth. He wears a black suit with a white shirt and dark tie, and "
@@ -632,22 +636,24 @@ const Outfit kOutfits[] = {
              "stand-up collar that bares her shoulders, a large round emblem of navy and sky-blue rings, and long "
              "blue gloves."},
   {211, 6, "A gaunt, bare-chested man with long, wavy silver-grey hair parted in the middle and falling past his "
-           "shoulders and down his chest, held by a thin dark metal circlet across his brow. He has sunken cheeks, "
-           "stubble along his jaw and pale yellow eyes under heavy lids and lifted brows, his lips just parted over "
-           "his teeth. Purple tattoos cover his shoulders: on his right, a crowned serpent coiled around a spiky "
-           "sun with a pink spiral at its heart; on his left, a tangle of figures half hidden by his hair. His lean "
-           "chest is bare to below the collarbones, the hair spilling over it."},
+           "shoulders, held by a thin dark metal circlet across his brow. He has sunken cheeks, stubble along his "
+           "jaw and pale yellow eyes under heavy lids and lifted brows, his lips just parted over his teeth. Purple "
+           "tattoos cover his shoulders: on his right, a crowned serpent curving round a spiky sun with a pink "
+           "spiral centre; on his left, figures half hidden by his hair. Nothing covers his chest, bare to the "
+           "bottom of the picture; his hair falls over his shoulders and beside his chest, not over its middle."},
   {212, 6, "A lean young man with pale skin and straight, glossy dark blue hair cut in a jaw-length bob, its long "
            "fringe falling across one side of his face. Glasses with black rectangular frames and orange-tinted "
            "lenses sit over dark eyes that slide sideways, above a flat, tight-lipped mouth. His bright green "
-           "jacket is zipped all the way up into a tall stand collar that covers his chin, two light grey stripes "
-           "running down beside the zip, with black buckled harness straps over both shoulders and a black band "
-           "around one upper arm."},
+           "jacket is zipped all the way up into a tall stand collar that hides his neck up to his jaw, two light "
+           "grey stripes running down beside the zip, with black buckled harness straps over both shoulders and a "
+           "black band around one upper arm."},
   {213, 6, "A pale teenage girl. Long, straight red hair with blunt bangs falls down her back and over her "
-           "shoulders, white ribbons laced through it. Her grey eyes sit under heavy lids rimmed with spiky lashes "
-           "and soft purple shadow, her lips closed in a small pout. A frilly white headdress with a black band "
-           "studded in silver diamonds crowns her head, pierced through by a long silver pin shaped like a sword. "
-           "Her white frilled dress has a ruffled neckline and a high ruffled collar tied with a bow."},
+           "shoulders, white ribbons criss-crossed down the two locks framing her face. Her grey eyes sit under "
+           "heavy lids rimmed with spiky lashes and soft purple shadow, her lips closed in a small pout. A frilly "
+           "white headdress with a black band studded in silver diamonds crowns her head, pierced by a long silver "
+           "sword-shaped pin. A ruffled white collar tied with a bow circles her throat; her white dress, with "
+           "puffed sleeves, has a square, ruffled neckline trimmed in black, baring her collarbones and upper chest "
+           "to just above her bust."},
   {213, 201, "A pale, slender teenage girl. Very long, straight red hair with blunt bangs cut across her brows "
              "falls loose over her shoulders and down past the edge of the picture. Her grey eyes sit under heavy "
              "lids rimmed with spiky dark lashes and a trace of purple shadow, her pale pink lips closed in a small "
@@ -655,9 +661,10 @@ const Outfit kOutfits[] = {
              "loose and without trim. No headdress, ribbons or jewellery remain."},
   {221, 2, "A slender teenage boy with fair skin and dark grey-black hair swept back from his forehead, a few "
            "strands springing up on top and the ends flicking out at his nape. He has bright blue eyes, a small "
-           "black beauty mark under one eye, and his lips are parted in a smile. He wears a white button-front "
-           "shirt with small dark square buttons under his open dark school jacket, and a long, soft pale-yellow "
-           "scarf, edged in a dark outline, wrapped high around his neck and hanging down the front."},
+           "black beauty mark under one eye, and his lips are parted in a smile. He wears a white button-front top "
+           "with small dark square buttons, broad dark grey bands running down it from each shoulder, and a long, "
+           "soft pale-yellow scarf, edged in a dark outline, wrapped high around his neck and hanging down the "
+           "front."},
   {221, 154, "A slender teenage boy with fair skin and dark grey-black hair swept back from his forehead, a few "
              "strands springing up on top and the ends flicking out at his nape. He has bright blue eyes, a small "
              "black beauty mark under one eye, and his lips are parted in a smile. He is bare-chested and "
@@ -686,7 +693,8 @@ const Outfit kOutfits[] = {
            "ponytail tied high at the back and the rest hanging to her shoulders. Her brown eyes are framed by "
            "thick lashes, and her glossy lips are parted. She wears an oversized cream hooded jacket hanging open, "
            "its hood bunched behind her neck, a grey-blue lining showing and a round snap on each front edge, over "
-           "a pink scoop-neck top, with a small silver heart pendant on a thin chain at her collarbone."},
+           "a pink scoop-neck top whose neckline leaves her collarbones bare, a small silver heart pendant on a "
+           "thin chain resting just below them."},
   {224, 6, "A middle-aged man with pale skin and short dark grey hair swept across his forehead to one side. A "
            "black eyepatch covers his right eye, its thin strap cutting diagonally up across his brow and into his "
            "hair; his other eye, grey, glances sideways under a frowning brow, and his mouth is set in a thin line. "
@@ -704,8 +712,8 @@ const Outfit kOutfits[] = {
   {254, 5, "A little girl with fair skin, red eyes and red hair with a side-swept fringe, the rest worn in long, "
            "springy ringlets hanging on both sides of her head. Her small mouth rests in a faint smile, and she "
            "looks straight out. She wears a white long-sleeved blouse with fine vertical pleats down the front, "
-           "small round white buttons and a high stand collar, and a large red bow tied at her throat, fastened at "
-           "its centre by a gold-framed oval brooch set with a dark green stone."},
+           "small round white buttons and a high stand collar, and a large red bow tied at her throat, a "
+           "gold-framed oval brooch set with a dark green stone pinned at the collar just above it."},
   {1081, 6, "A lanky man with pale skin, messy, spiky dark hair, thick black rectangular glasses and heavy stubble "
             "on his chin and jaw, a red pencil tucked behind his left ear. His brows lift in a slant and his mouth "
             "hangs slightly open. He wears a rumpled white lab coat hanging open over a mustard-yellow T-shirt with "
@@ -756,10 +764,11 @@ const Outfit kOutfits[] = {
             "orange suit jacket with notched lapels and round buttons over a white top, with a pale yellow silk "
             "scarf tied loosely at her throat, its ends fluttering to one side."},
   {1586, 6, "A woman with fair skin and long, wavy black hair swept back from her forehead and gathered loosely "
-            "behind her, a few strands curling down by her face. Thin metal-framed glasses sit low on her nose, and "
-            "her green eyes peer at you over them under lowered lids, her peach lips curved in a smile. Her "
-            "figure-hugging white top is cut in a Chinese style, with a high mandarin collar and a diagonal opening "
-            "piped in green, and it clings to her full bust. A thin rigid gold hoop rests loosely around her neck."},
+            "behind her, a few strands curling down by her face. Thin metal-framed glasses sit low on her nose; her "
+            "green eyes peer at you over them under lowered lids, her peach lips curved in a smile. Her white "
+            "Chinese-style top has a high mandarin collar and a diagonal front flap piped in green. It covers her "
+            "from the throat down but fits skin-tight over her full breasts, outlining their round shape, the cloth "
+            "smooth over them. A thin rigid gold hoop rests loosely around her neck."},
 };
 const Pose kPoses[] = {
   {1, 0, 'A', "Your head tilts to one side and turns slightly away, your visible eye looking out from under the "
@@ -1045,7 +1054,7 @@ const Pose kPoses[] = {
   {224, 6, 'A', "He faces you with his head turned slightly to his right, his single eye turned to you sidelong "
     "under a frowning brow."},
   {252, 1, 'A', "He stands turned slightly, his head tilted to one side, looking at you."},
-  {253, 1, 'A', "She faces you with her head tilted slightly to her left, looking you in the eye."},
+  {253, 1, 'A', "She faces you with her head tilted slightly to her right, looking you in the eye."},
   {254, 5, 'A', "She faces you with her shoulders square and her head level."},
   {1081, 6, 'A', "He rubs the side of his neck with his right hand, head tilted."},
   {1082, 6, 'A', "His body turns to his left while his head tilts toward you, looking at you."},
@@ -1060,6 +1069,5 @@ const Pose kPoses[] = {
   {1581, 6, 'A', "She faces you with her head tilted slightly to her right, looking at you."},
   {1582, 6, 'A', "She faces you with her head tilted slightly to her right, looking at you with a small smile."},
   {1583, 6, 'A', "Her arms are folded at her waist and her head tilts to her right, smiling at you."},
-  {1586, 6, 'A', "She faces you with her head tilted to her right, looking over the top of her glasses with a "
-    "smile."},
+  {1586, 6, 'A', "She faces you with her head tilted to her left, looking over the top of her glasses with a smile."},
 };

@@ -1,3 +1,3 @@
 #scene LS_BtlPc07FirstSummon
 #wait
-0.100	21.787	00.mp3	Aigis stands with her rifle arm lowered at her side, a girl built of white and gold plates, blond hair under a gold headband, round panels where her ears should be. She looks straight ahead, blue eyes unblinking. Then she closes them and bows her head a little, her other hand open, calm and serene, as blue sparks gather about her and she calls Palladion from within herself.
+0.100	18.850	00.mp3	Aigis stands with her rifle arm lowered at her side, a girl built of white and gold plates, blond hair under a gold headband, round panels where her ears should be. She looks straight ahead, blue eyes unblinking. Then she closes them and bows her head a little, her other hand open, as blue sparks gather about her.

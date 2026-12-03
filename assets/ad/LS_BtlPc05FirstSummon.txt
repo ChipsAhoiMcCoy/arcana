@@ -1,3 +1,3 @@
 #scene LS_BtlPc05FirstSummon
 #wait
-0.100	21.099	00.mp3	Mitsuru stands tall and sets her Evoker to her temple, her other arm folded across her waist, her long red hair falling over one shoulder. Chin lifted, she closes her eyes with a calm, faint smile, the composure of someone who has done this a hundred times, then opens them, cold and certain, as blue sparks rise and she calls Penthesilea.
+0.100	18.287	00.mp3	Mitsuru stands tall in her school uniform and a dark cape, her long red hair falling behind one shoulder, and presses her Evoker to her temple with a gloved hand. Her chin lifts and she closes her eyes, a faint smile on her lips, then opens them, lips pressed together, as blue sparks rise around her.
