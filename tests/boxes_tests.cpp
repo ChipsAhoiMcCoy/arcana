@@ -88,6 +88,21 @@ TEST_CASE("box_meets_body: a turned box") {
   CHECK_FALSE(box_meets_body(quarter, Vec3{161, 0, 0}, 100, 100));
 }
 
+TEST_CASE("sphere_meets_body: Yukari's talk sphere on the July beach") {
+  // Measured 2026-12-04: a 60 cm sphere at her feet (z -130), the hero's capsule 26.5 round and 85 half high, and
+  // her own body keeping his middle 74 cm off. Her prompt was up at these heights and not at the others.
+  const Vec3 c{0, 0, -130};
+  CHECK(sphere_meets_body(c, 60, Vec3{74, 0, -29}, 26.5f, 85));
+  CHECK(sphere_meets_body(c, 60, Vec3{74, 0, -38}, 26.5f, 85));
+  CHECK_FALSE(sphere_meets_body(c, 60, Vec3{74, 0, -25}, 26.5f, 85));   // the sand above her: where the walk stopped
+  CHECK_FALSE(sphere_meets_body(c, 60, Vec3{79, 0, -17}, 26.5f, 85));
+  // His lower end level with her feet (middle 58.5 above), the reach is the two radii; `into` asks for that much overlap.
+  CHECK(sphere_meets_body(c, 60, Vec3{86, 0, -71.5f}, 26.5f, 85));
+  CHECK_FALSE(sphere_meets_body(c, 60, Vec3{86, 0, -71.5f}, 26.5f, 85, 5));
+  CHECK_FALSE(sphere_meets_body(c, 60, Vec3{87, 0, -71.5f}, 26.5f, 85));
+  CHECK(sphere_meets_body(c, 60, Vec3{0, 0, -50}, 26.5f, 85));   // standing in it
+}
+
 TEST_CASE("turned_about: the strike's box swung round the hero") {
   // The box 84 ahead of a hero at (100, 200) facing east (yaw 0).
   Box b{Vec3{184, 200, 10}, Vec3{90, 60, 50}, 0};

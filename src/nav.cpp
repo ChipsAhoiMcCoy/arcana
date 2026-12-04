@@ -57,6 +57,7 @@ struct Walk {
   bool body = false;
   int body_replans = 0;
   bool body_tried = false;    // a navmesh walk blocked on the way asked the body for a way once
+  bool reach_tried = false;   // blocked against a sphere's owner, the side its trigger is reached from was looked for
   bool use = false;           // press Space at the target once its prompt is up (walk_to's use)
   ULONGLONG native_at = 0;    // direct movement began to be tried on this walk (while it is not known to work)
   ULONGLONG touch_at = 0;     // the hero came to a stop with his body in the target's box (see tick)
@@ -293,8 +294,18 @@ static FVector box_aim(const Box& b, const FVector& me) {
 // Circling it a sixth of a turn at a time from the side first bumped missed both gaps every time. The ways in are
 // asked of the engine instead: the hero's own body swept toward the trigger from every side.
 FVector centre(const Goal& g) { return g.has_box ? world::fvec(g.box.center) : g.at; }
-// Arrived = inside the trigger box; a target without one = close to its location.
-static bool reaches(const Goal& g, const FVector& p) { return g.has_box ? inside(g.box, p, -5.0f) : flat(g.at, p) < kArrive; }
+// Standing at `p`, the hero is in the trigger as the game's overlap has it. A sphere (a person's talk trigger, a Tartarus
+// device) meets his capsule in space, 5 cm in: its square with the box's height leeway called him there from the sand
+// above Yukari on the July beach, her prompt never up (her 60 cm sphere sits at her feet, her body keeps him 74 cm off,
+// and he stood 2 cm too high, 2026-12-04). A box holds his middle, 5 cm in.
+static bool in_trigger(const Box& b, const FVector& p) {
+  if (b.sphere <= 0.0f) return inside(b, p, -5.0f);
+  float radius, half;
+  hero_body(radius, half);
+  return core::sphere_meets_body(b.center, b.sphere, world::vec3(p), radius, half, 5.0f);
+}
+// Arrived = inside the trigger; a target without one = close to its location.
+static bool reaches(const Goal& g, const FVector& p) { return g.has_box ? in_trigger(g.box, p) : flat(g.at, p) < kArrive; }
 
 void hero_body(float& radius, float& half) {
   radius = 26.5f; half = 85.0f;
@@ -425,7 +436,7 @@ struct BodyPlanner {
     FVector c = centre(g);
     // A trigger can sit inside the thing (a bookshelf's is in the shelf): the plan ends where the body touches its
     // side, and the walk presses on into it (its prompt coming up is arriving).
-    auto arrived = [&](core::Vec2 p) { FVector at{p.x, p.y, me.z}; return reaches(g, at) || (g.has_box && inside(g.box, at, radius + 10.0f)); };
+    auto arrived = [&](core::Vec2 p) { FVector at{p.x, p.y, me.z}; return reaches(g, at) || (g.has_box && g.box.sphere <= 0.0f && inside(g.box, at, radius + 10.0f)); };
     while (spare_i < 2) {
       float spare = kSpares[spare_i];
       std::vector<ue::UObject*> people;
@@ -616,6 +627,48 @@ static bool body_clear(const FVector& a, const FVector& b, const FVector& me, fl
   world::Hit hit = sweep_body(a, b, me, radius, half, people);
   return !hit.hit && !walks_into(a, b, people) && !crosses_exit(a, b, radius);
 }
+
+// Blocked against the person whose sphere trigger the walk wants (`me` touching them, `t`): the side of them the
+// trigger is reached from. Their body holds the hero off at the distance he stands now, and the sphere sits at their
+// feet, so on a slope the sides above them are out of its reach: Yukari on the July beach was reached only from
+// below, and the walk pressed in from above until it said "Stuck" (2026-12-04). Every 5 degrees round at this distance,
+// the nearest turn first: the hero standing on the ground there must meet the sphere, and the straight line in from
+// 1.5 m out must be clear of walls and of anyone else. `out` is that standing point 1.5 m out.
+static bool sphere_side(const Box& box, ue::UObject* t, const FVector& me, FVector& out) {
+  float radius, half;
+  hero_body(radius, half);
+  const core::Vec3 c = box.center;
+  const float d = flat(world::fvec(c), me) + 2.0f;
+  if (d > box.sphere + radius + 40.0f) return false;   // something else stopped him
+  const float here = std::atan2(me.y - c.y, me.x - c.x);
+  for (int k = 0; k <= 36; ++k) {
+    for (int sign : {1, -1}) {
+      if (k == 0 && sign < 0) continue;
+      const float a = here + sign * k * 5.0f * 3.14159265f / 180.0f;
+      const float ca = std::cos(a), sa = std::sin(a);
+      std::vector<ue::UObject*> people;
+      world::Hit floor = world::line(FVector{c.x + d * ca, c.y + d * sa, c.z + 250.0f}, FVector{c.x + d * ca, c.y + d * sa, c.z - 250.0f}, "Pawn", &people);
+      if (!floor.hit) continue;
+      const FVector at{c.x + d * ca, c.y + d * sa, floor.location.z + half};
+      if (!core::sphere_meets_body(c, box.sphere, world::vec3(at), radius, half, 5.0f)) continue;
+      const FVector stand{c.x + 150.0f * ca, c.y + 150.0f * sa, at.z};
+      people.clear();
+      if (sweep_body(stand, at, at, radius, half, people).hit) continue;
+      if (std::any_of(people.begin(), people.end(), [&](ue::UObject* p) { return p != t; })) continue;
+      FVector on{};
+      if (!world::project_to_nav(stand, 100.0f, on)) continue;
+      bool partial = false;
+      auto p = world::find_path(world::path_start(me), on, &partial);
+      if (p.empty() || partial) continue;
+      log::writef("nav: {} is reached from {:.0f} deg round (standing at z {:.0f}); in from ({:.0f}, {:.0f})", g_w.name,
+                  sign * k * 5.0f, at.z, stand.x, stand.y);
+      out = stand;
+      return true;
+    }
+  }
+  log::writef("nav: no side of {} reaches its trigger", g_w.name);
+  return false;
+}
 // Somebody stands in the next stretch toward the waypoint.
 static bool person_ahead(const FVector& me, const FVector& wp, const FVector& goal) {
   float d = flat(me, wp);
@@ -784,7 +837,7 @@ void tick() {
     // is 1.3 x 1.4 m): arrived = inside the box; anything else = close to the location.
     Box box;
     bool has_box = trigger_box(t, box);
-    bool arrived = has_box ? inside(box, me, -5.0f) : flat(goal, me) < kArrive;
+    bool arrived = has_box ? in_trigger(box, me) : flat(goal, me) < kArrive;
     // A stairway's slab is reached once the game has moved the hero to the floor it sets (walking into it does): the
     // box's height leeway reached through floors. The Strip Mall's east slab down to 1F hangs under the 2F walkway,
     // and the walk "arrived" on 2F standing over it (2026-11-28).
@@ -793,7 +846,8 @@ void tick() {
     // A box mostly inside the wall (the radiator and the mirror in the hero's room, 2026-11-14): the wall stops his
     // middle 2 to 5 cm short of it, though his body is in it. Stopped there for a moment is arriving: turned to it, the
     // game's prompt comes up (pressed still against the wall, he never turned, and the walk said "Stuck").
-    if (!arrived && has_box && !stair_part) {
+    // A sphere's overlap is measured with his whole body already: no wall leeway.
+    if (!arrived && has_box && !stair_part && box.sphere <= 0.0f) {
       float radius, half;
       hero_body(radius, half);
       FVector v{};
@@ -1004,6 +1058,17 @@ void tick() {
         // side, 2026-10-28): come in through the next way in the engine's sweeps found.
         if (!there && flat(goal, me) < 600.0f) {
           log::writef("nav: blocked at ({:.0f}, {:.0f})", me.x, me.y);
+          // Against a person whose sphere he is not in: round to the side it is reached from, then straight in.
+          if (has_box && box.sphere > 0.0f && !g_w.reach_tried) {
+            g_w.reach_tried = true;
+            if (sphere_side(box, t, me, g_w.detour)) {
+              g_w.detour_on = true;
+              g_w.direct = false;
+              refresh_path(me);
+              restart_progress(me, now);
+              return;
+            }
+          }
           if (!g_w.planned) plan();
           if (next_entry()) return;
           // No way in the sweeps found from round about: the body's own way from here (Junpei's desk in 2-F, where

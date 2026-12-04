@@ -10,7 +10,9 @@ constexpr float kPi = 3.14159265f;
 
 struct Vec3 { float x = 0, y = 0, z = 0; };
 // A box as it stands in the world: its centre, its half sizes along its own axes, and its yaw.
-struct Box { Vec3 center, extent; float yaw = 0; };
+// `sphere`: a sphere trigger's radius (Tartarus devices, people), 0 for a real box; its box is then the square inside
+// it, for the ground-plane measures.
+struct Box { Vec3 center, extent; float yaw = 0; float sphere = 0; };
 
 float flat(const Vec3& a, const Vec3& b);    // the distance on the ground plane
 float dist3(const Vec3& a, const Vec3& b);   // the distance in space
@@ -27,6 +29,11 @@ bool box_holds(const Box& b, const Vec3& p, float grow_xy, float grow_z);
 // within `radius`, and their heights overlap. The capsule's rounded ends are taken as flat (a cylinder), a few
 // centimetres generous at the box's top and bottom corners only.
 bool box_meets_body(const Box& b, const Vec3& p, float radius, float half_height);
+// A standing body (the capsule above, with its rounded ends) reaches `into` cm into a sphere: the distance from the
+// sphere's centre to the capsule's inner segment is under `sphere_radius + radius - into`. A sphere trigger overlaps
+// the hero this way, height included: a person's sits at their feet, and on a slope the hero standing above them
+// stays out of it however close he gets.
+bool sphere_meets_body(const Vec3& center, float sphere_radius, const Vec3& p, float radius, float half_height, float into = 0.0f);
 // The box swung round `pivot` (on the ground plane) until its yaw is `yaw`: where a box that rides in front of a
 // character would stand if he turned to face `yaw`.
 Box turned_about(const Box& b, const Vec3& pivot, float yaw);

@@ -432,10 +432,12 @@ bool trigger_box(UObject* t, core::Box& b) {
   if (!box && !sphere) return false;
   if (box) {
     read_box(hc, b);   // a trigger counts however thin it is
+    b.sphere = 0;
   } else {
     auto vcall = [&](const char* fn) { Params p(find_function(class_of(hc), fn)); call(hc, p); return p; };
     b.center = vec3(vcall("K2_GetComponentLocation").ret<FVector>());
-    float r = vcall("GetScaledSphereRadius").ret<float>() * 0.7f;   // the square inside the circle
+    b.sphere = vcall("GetScaledSphereRadius").ret<float>();   // its scale's smallest axis, as the overlap takes it
+    float r = b.sphere * 0.7f;   // the square inside the circle
     b.extent = core::Vec3{r, r, r};
     b.yaw = 0;
   }

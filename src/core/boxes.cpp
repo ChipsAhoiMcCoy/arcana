@@ -38,6 +38,14 @@ bool box_meets_body(const Box& b, const Vec3& p, float radius, float half_height
   return ox * ox + oy * oy <= radius * radius;
 }
 
+bool sphere_meets_body(const Vec3& center, float sphere_radius, const Vec3& p, float radius, float half_height, float into) {
+  // The capsule's inner segment runs `half_height - radius` above and below its middle; its point nearest the centre.
+  float seg = std::fmax(0.0f, half_height - radius);
+  float z = std::fmin(std::fmax(center.z, p.z - seg), p.z + seg);
+  float reach = sphere_radius + radius - into;
+  return reach > 0.0f && dist3(center, Vec3{p.x, p.y, z}) < reach;
+}
+
 bool boxes_meet(const Box& a, const Box& b) {
   if (std::fabs(a.center.z - b.center.z) > a.extent.z + b.extent.z) return false;
   const float ya = a.yaw * kPi / 180.0f, yb = b.yaw * kPi / 180.0f;
