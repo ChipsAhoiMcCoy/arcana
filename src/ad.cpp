@@ -481,15 +481,18 @@ bool g_box_go = false;       // Enter, Space or A taken while it is up (game thr
 bool g_box_pad = true;       // A was down at the last frame (only a fresh press counts)
 bool g_box_ended = false;    // its narrator finished (the end cue was given)
 bool g_box_spoke = false;    // the screen reader reported it speaking (its end cue waits for it to go quiet)
-// Read by the screen reader, Auto goes on from the box when the game's Auto would turn an unvoiced page of the same
-// length: max(2 s, 0.125 s a character), from when the page is shown (the end-of-page handler, exe+0x1231a50:
-// spaces and punctuation count, line breaks do not). No screen reader says when it is done (NVDA cannot), and the
-// game's own unvoiced pages give the reader that long too (the user's call, 2026-12-03). 0: not read yet.
+// Read by the screen reader, Auto goes on from the box after a wait shaped like the game's Auto on an unvoiced page
+// (the end-of-page handler, exe+0x1231a50: max(2 s, 0.125 s a character), spaces and punctuation counted, line breaks
+// not) but at a screen reader's pace, 0.06 s a character. The game's own rate (8 characters a second, measured live
+// 2026-12-04: 9.1 s on a 72-character page) held a 141-character description 17.6 s, about twice as long as NVDA took
+// to read it, and the user took the silence for Auto being stuck; they chose this faster rate (2026-12-04) over
+// following NVDA's end. No screen reader says when it is done (NVDA cannot). 0: not read yet.
 uint64_t g_box_auto_ms = 0;
+constexpr double kBoxAutoMinS = 2.0, kBoxAutoPerCharS = 0.06;
 uint64_t auto_wait_ms(const std::string& utf8) {
   size_t chars = 0;
   for (unsigned char ch : utf8) if ((ch & 0xC0) != 0x80 && ch != 0x0A && ch != 0x0D) ++chars;
-  return (uint64_t)(std::max(2.0, chars * 0.125) * 1000.0);
+  return (uint64_t)(std::max(kBoxAutoMinS, chars * kBoxAutoPerCharS) * 1000.0);
 }
 bool g_releasing = false;    // the box closed and asked the source to play: until it reports so, the pause is ours
 // The scene's clock when the box's first frame saw it held (-1 until then). The box holds the scene still, so a clock

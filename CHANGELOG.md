@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- With the game's Auto on and your screen reader reading a 3D scene's descriptions, a description box now goes on after about the time a screen reader takes to read it (2 seconds, or 0.06 seconds per character for a longer one). It used to wait as long as the game's Auto waits on a page without a voice, an eighth of a second per character, so a long description sat in silence for several seconds after it was read, which sounded as if Auto had stopped.
+
 ### Fixed
 
 - A question with choices right after it (a shopkeeper's "Will that be all?" as you leave) no longer says "Next" (or plays the end sound) just before the choices come up.

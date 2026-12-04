@@ -787,6 +787,16 @@ bool install() {
   dev::route("/msg", [](const dev::Request&, int&) {
     return dev::on_game([] { return raw_dump(); });
   }, "message windows: proc items, pages, speakers, choices");
+  dev::route("/msg/auto", [](const dev::Request& r, int&) {
+    // ?on=0|1 sets the game's Auto (UMsgManager +0x34), as Shift does: Shift needs the game focused
+    const uint32_t on = dev::arg_int(r, "on", 1) ? 1 : 0;
+    return dev::on_game([on] {
+      UObject* m = manager();
+      if (!m) return std::string("no message manager\n");
+      guarded([&] { *(uint32_t*)((uint8_t*)m + 0x34) = on; });
+      return std::format("auto {}\n", on);
+    });
+  }, "?on=0|1 the game's Auto");
   dev::route("/msg/tokens", [](const dev::Request& r, int&) {
     // /msg/tokens?page=0x.. the lines of a page (page+0x28 -> +0x48 first line; line +0x40 next line, +0x28 first
     // token; token: inline UTF-8 text at +0, next token at +0x28) with each token's first 0x60 bytes
