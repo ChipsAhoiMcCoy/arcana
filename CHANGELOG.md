@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- A question with choices right after it (a shopkeeper's "Will that be all?" as you leave) no longer says "Next" (or plays the end sound) just before the choices come up.
+
 ## 0.10.0
 
 ### Added

@@ -549,13 +549,23 @@ static bool narrating() {
   audio::Narration n = audio::narration();
   return n.active && !n.paused && !n.ended;
 }
+// A question with a choice list after it waits for no key: the list comes up once the page is shown. Its page says
+// so: FCurrentBmdPage +0x40 bit 2, which MsgMessage's update (FUN_141259370, state 10, the key wait) takes as "go on
+// by itself" (the shops' "Will that be all?", 0xA; the pages that wait for the key, 0x9; seen 2026-12-03). "Next"
+// fell there half a second before the list.
+static bool choice_follows(void* page) {
+  uint32_t flags = 0;
+  guarded([&] { flags = *(uint32_t*)((uint8_t*)page + 0x40); });
+  return (flags & 2) != 0;
+}
 static void end_cue_tick(const Tick& tk, uint32_t autov) {
   if (!g_wait_page) return;
   int sp = speech::speaking();
   if (sp == 1) g_wait_spoke = true;
   bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
   bool reading_done = !g_wait_speech || sp == -1 || (g_wait_spoke && sp == 0);
-  if (!tk.wait_showing || tk.choosing || autov) g_wait_page = nullptr;   // a choice list waits for its answer; Auto goes on by itself
+  // A choice list waits for its answer (and its question for the list); Auto goes on by itself.
+  if (!tk.wait_showing || tk.choosing || autov || choice_follows(g_wait_page)) g_wait_page = nullptr;
   // Nor over a scene's description: "Next" fell on "Two Shadows close in from behind" (2026-11-15); it waits for the
   // narrator as it waits for the voice.
   else if (!voice::playing() && !narrating() && (next || reading_done)) {
