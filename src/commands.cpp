@@ -2,6 +2,7 @@
 // punctuation on the right of the keyboard and F1.
 #include "commands.h"
 #include "area.h"
+#include "ad.h"
 #include "audio.h"
 #include "core/sonar_cues.h"
 #include "core/strings.h"
@@ -57,6 +58,8 @@ static void review() {
   // A screen open over a conversation (the rank card and its poem, the log) is what is in front: it answers first.
   auto* s = screens::current();
   bool over = s && s->over_messages();
+  // A scene description's box is modal over the scene (and over a battle line it came up on): it is what is read.
+  if (!over && ad::repeat_box()) return;
   if (msg::current().open && !over) { msg::repeat(); return; }
   if (s) { std::string d = s->describe(); if (!d.empty()) { speech::speak(d, true); return; } }
   if (msg::current().open) { msg::repeat(); return; }
@@ -73,7 +76,8 @@ static void screen_keys() {
   // A System notice, or a page a screen opened itself (a dictionary term), has no log, Auto or fast-forward; a System
   // question is answered yes or no.
   bool own = screens::current() && screens::current()->own_messages();
-  if (m.blocking && !over) k = m.kind == "Tutorial" ? strings::kTutorialKeys() : !m.choices.empty() ? strings::kChooseKeys()
+  if (ad::box_up() && !over) k = strings::kSpaceContinues();
+  else if (m.blocking && !over) k = m.kind == "Tutorial" ? strings::kTutorialKeys() : !m.choices.empty() ? strings::kChooseKeys()
                     : m.kind == "System" && core::is_question(m.text) ? strings::kYesNoHint()
                     : m.kind == "System" || own ? strings::kSpaceContinues() : strings::kDialogueKeys();
   else if (screens::current()) {

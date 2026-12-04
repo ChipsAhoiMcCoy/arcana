@@ -57,6 +57,8 @@ That folder covers what Prism itself uses: simdutf (Apache-2.0), Moderncom (MIT)
 
 About the LGPL file in that folder: Prism includes NVDA controller client RPC definitions that were originally LGPL-2.1. Prism's NOTICE states the Prism project received permission to license those files, and what is generated from them, under MPL-2.0, and that the LGPL file remains for attribution. It is included here unchanged for the same reason. Arcana also loads `prism.dll` as a separate file that you can replace.
 
+Arcana also builds its own small NVDA client, so it can tell when NVDA has finished saying an audio description. It is built from the same two NVDA controller definition files (`nvdaController.idl` and `.acf`), copied unchanged from Prism's source into `third_party/nvda-controller`, under the same MPL-2.0 terms. Your copy of Arcana includes the client that MIDL generates from them, compiled into `arcana.dll`.
+
 ## Steam Audio
 
 Steam Audio provides the 3D sound for headphones, by Valve Corporation: https://github.com/ValveSoftware/steam-audio

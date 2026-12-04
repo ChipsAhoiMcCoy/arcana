@@ -20,6 +20,9 @@ struct Clock {
 // A description's box holds the movie or scene paused (or has just let it go): the pause is the mod's, not the
 // player's (the movie screen says nothing of it).
 bool holding();
+bool box_up();       // a scene description's box is up (it waits for Enter, Space or A)
+// The review key on a box: its description said again, by the screen reader or the narrator. False: no box up.
+bool repeat_box();
 // The playing movie's or scene's clock.
 Clock clock();
 void tick();                                   // every frame: follow the movie, play its descriptions

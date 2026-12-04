@@ -19,6 +19,12 @@ void stop();
 // stops speech only on a speech engine (SAPI, OneCore): a screen reader does that itself.
 void player_pressed(bool keyboard);
 uint64_t count();      // lines spoken so far (a reader can tell whether anything else spoke since its last line)
+// A line whose end the caller waits for (an audio description box under Auto, its end cue): said as speak() says
+// it, and followed. With NVDA the mod's own client says it (nvda_follow: NVDA reports the end of a line it was handed
+// that way, not its speech in general); another backend is asked whether it is speaking.
+void speak_followed(std::string_view utf8, bool interrupt);
+// The last speak_followed line: 1 still being said, 0 said (or cut), -1 the backend cannot tell (or muted).
+int followed();
 int speaking();         // 1 speaking, 0 quiet, -1 the backend cannot tell (or muted)
 const char* backend_name();
 void set_muted(bool m);  // muted: nothing reaches the backend, but history still records

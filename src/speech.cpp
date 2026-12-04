@@ -1,5 +1,6 @@
 // Altered from Grim Dark (GD Access) by Austin Hicks; zlib, see LICENSES/. This is not the original software.
 #include "speech.h"
+#include "nvda_follow.h"
 #include "paths.h"
 #include <atomic>
 #include "log.h"
@@ -46,6 +47,7 @@ bool init() {
   PrismBackendId id = prism_registry_id(g_ctx, prism_backend_name(g_backend));
   g_engine = id == PRISM_BACKEND_SAPI || id == PRISM_BACKEND_ONE_CORE;
   log::writef("speech: using backend '{}'{}{}", backend_name(), g_engine ? " (a speech engine: keys stop speech)" : "", g_muted ? " (muted)" : "");
+  if (id == PRISM_BACKEND_NVDA) nvda_follow::start();
   return true;
 }
 
@@ -53,13 +55,28 @@ const char* backend_name() { return g_backend ? prism_backend_name(g_backend) : 
 
 static std::atomic<uint64_t> g_count{0};
 uint64_t count() { return g_count; }
-void speak(std::string_view utf8, bool interrupt) {
+static bool g_followed_nvda = false;   // the last followed line went through nvda_follow
+static bool g_followed_spoke = false;  // another backend reported it under way (it is said once it then goes quiet)
+static int speaking_locked() {
+  bool on = false;
+  if (!g_backend || g_muted || prism_backend_is_speaking(g_backend, &on) != PRISM_OK) return -1;
+  return on ? 1 : 0;
+}
+static void speak_impl(std::string_view utf8, bool interrupt, bool follow) {
   ++g_count;
   std::string s = core::speakable(core::tidy_joins(utf8));   // a line of "..." alone names its marks   // no ".," where the mod joined a position or a description on
   log::writef("[speak{}] {}", interrupt ? "!" : "", s);
   history().push(s);
   std::lock_guard lk(g_mu);
+  if (follow) { g_followed_nvda = false; g_followed_spoke = false; }
   if (!g_backend || g_muted) return;
+  if (follow && nvda_follow::active()) {
+    std::wstring w(MultiByteToWideChar(CP_UTF8, 0, s.data(), (int)s.size(), nullptr, 0), L' ');
+    MultiByteToWideChar(CP_UTF8, 0, s.data(), (int)s.size(), w.data(), (int)w.size());
+    nvda_follow::speak(w, interrupt);
+    g_followed_nvda = true;
+    return;
+  }
   // The call runs on the game thread (a screen reader's RPC): its worst time shows in /health, a slow one in the log.
   LARGE_INTEGER t0, t1, f;
   QueryPerformanceCounter(&t0);
@@ -70,6 +87,15 @@ void speak(std::string_view utf8, bool interrupt) {
   g_speak_us_max = (std::max)(g_speak_us_max, us);
   if (us > 8000) log::writef("speech: the backend took {} ms", us / 1000);
   if (e != PRISM_OK) log::writef("speech: speak failed: {}", (int)e);
+}
+void speak(std::string_view utf8, bool interrupt) { speak_impl(utf8, interrupt, false); }
+void speak_followed(std::string_view utf8, bool interrupt) { speak_impl(utf8, interrupt, true); }
+int followed() {
+  std::lock_guard lk(g_mu);
+  if (g_followed_nvda) return nvda_follow::state();
+  const int sp = speaking_locked();
+  if (sp == 1) g_followed_spoke = true;
+  return sp == -1 ? -1 : (sp == 0 && g_followed_spoke) ? 0 : 1;
 }
 void speak_parts(const std::vector<std::string>& parts, bool interrupt) {
   bool first = true;
@@ -109,9 +135,7 @@ void player_pressed(bool keyboard) {
 }
 int speaking() {
   std::lock_guard lk(g_mu);
-  bool on = false;
-  if (!g_backend || g_muted || prism_backend_is_speaking(g_backend, &on) != PRISM_OK) return -1;
-  return on ? 1 : 0;
+  return speaking_locked();
 }
 void set_muted(bool m) { g_muted = m; }
 bool muted() { return g_muted; }
@@ -119,6 +143,7 @@ bool muted() { return g_muted; }
 LineRing& history() { static LineRing r(500); return r; }
 
 void shutdown() {
+  nvda_follow::stop();   // before the lock: a line being said returns as it is cut
   std::lock_guard lk(g_mu);
   if (g_backend) { prism_backend_free(g_backend); g_backend = nullptr; }
   if (g_ctx) { prism_shutdown(g_ctx); g_ctx = nullptr; }

@@ -52,9 +52,30 @@ target_link_libraries(p3core_tests PRIVATE p3core)
 
 # --- the mod DLL ---
 file(GLOB P3A_SOURCES CONFIGURE_DEPENDS src/*.cpp src/ue/*.cpp src/screens/*.cpp)
+# NVDA's controller interface (third_party/nvda-controller): MIDL makes the client stub src/nvda_follow.cpp calls.
+find_program(P3A_MIDL NAMES midl.exe
+  PATHS "$ENV{WindowsSdkVerBinPath}/x64" "$ENV{WindowsSdkBinPath}/x64" "$ENV{ProgramFiles\(x86\)}/Windows Kits/10/bin/$ENV{WindowsSDKVersion}x64"
+  REQUIRED)
+set(NVDA_IDL ${CMAKE_SOURCE_DIR}/third_party/nvda-controller)
+set(NVDA_GEN ${CMAKE_BINARY_DIR}/generated)
+file(MAKE_DIRECTORY ${NVDA_GEN})
+add_custom_command(
+  OUTPUT ${NVDA_GEN}/nvda_controller.h ${NVDA_GEN}/nvda_controller.c
+  COMMAND ${P3A_MIDL} /nologo /env x64 /client stub /cstub ${NVDA_GEN}/nvda_controller.c
+          /header ${NVDA_GEN}/nvda_controller.h /server none /prefix all nvdaCtl_
+          /acf ${NVDA_IDL}/nvdaController.acf ${NVDA_IDL}/nvdaController.idl
+  DEPENDS ${NVDA_IDL}/nvdaController.idl ${NVDA_IDL}/nvdaController.acf
+  COMMENT "MIDL: NVDA controller client"
+  VERBATIM)
+add_library(nvda_controller STATIC ${NVDA_GEN}/nvda_controller.c)
+target_include_directories(nvda_controller PUBLIC ${NVDA_GEN})
+get_target_property(NVDA_OPTIONS nvda_controller COMPILE_OPTIONS)
+list(REMOVE_ITEM NVDA_OPTIONS /W4)
+set_target_properties(nvda_controller PROPERTIES COMPILE_OPTIONS "${NVDA_OPTIONS};/W0")
+target_link_libraries(nvda_controller PUBLIC rpcrt4)
 add_library(arcana SHARED ${P3A_SOURCES})
 target_include_directories(arcana PRIVATE src ${PRISM_SDK}/include ${STEAMAUDIO_SDK}/include third_party/miniaudio)
-target_link_libraries(arcana PRIVATE p3core detours ${PRISM_LIB} ${PHONON_LIB} user32 ws2_32 ole32 delayimp gdi32 winhttp bcrypt)
+target_link_libraries(arcana PRIVATE p3core detours nvda_controller ${PRISM_LIB} ${PHONON_LIB} user32 ws2_32 ole32 delayimp gdi32 winhttp bcrypt)
 # The release's version (tools/package.py passes it): the updater asks GitHub for a newer one. Unset in a dev build,
 # which never checks.
 set(P3A_VERSION "" CACHE STRING "Release version built into the mod (empty: a dev build)")

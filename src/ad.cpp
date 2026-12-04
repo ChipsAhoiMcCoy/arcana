@@ -481,7 +481,6 @@ int g_box = -1;              // the cue whose box is up, else -1
 bool g_box_go = false;       // Enter, Space or A taken while it is up (game thread: the window procedure runs there)
 bool g_box_pad = true;       // A was down at the last frame (only a fresh press counts)
 bool g_box_ended = false;    // its narrator finished (the end cue was given)
-bool g_box_spoke = false;    // the screen reader reported it speaking (Auto waits for it to go quiet)
 bool g_releasing = false;    // the box closed and asked the source to play: until it reports so, the pause is ours
 // The scene's clock when the box's first frame saw it held (-1 until then). The box holds the scene still, so a clock
 // that has run on past it is the game's own skip (Tab or Menu in a fusion's animation: the sequence jumps to the new
@@ -569,7 +568,6 @@ void open_box(int cue) {
   g_box = cue;
   g_box_go = false;
   g_box_ended = false;
-  g_box_spoke = false;
   g_box_time = -1;
   g_box_pad = pad_a() != 0;   // an A still down from the last message is not this box's press
   // Over a battle line's window that waits for the player, the press that goes on is the window's too: it reaches
@@ -598,6 +596,23 @@ void close_box(bool resume, bool cut = true) {
 }  // namespace
 
 bool holding() { return g_box >= 0 || g_releasing; }
+bool box_up() { return g_box >= 0; }
+
+bool repeat_box() {
+  std::shared_ptr<Scene> s = g_scene;
+  if (g_box < 0 || !s || g_box >= (int)s->texts.size()) return false;
+  if (g_mode == settings::DescReader || !s->pcm[g_box]) {
+    speech::speak_followed(s->texts[g_box], true);   // under Auto the box waits for this reading in turn
+  } else {
+    // The narrator says it again from its start; Auto waits for this clip (its id) to end.
+    speech::stop();
+    audio::narrate_stop();
+    g_voice_id = audio::narrate(s->pcm[g_box]);
+    g_cur = g_box;
+  }
+  log::writef("ad: {} cue {} box repeated", s->key, g_box);
+  return true;
+}
 
 void unload() {
   // a box still up lets its scene go (the game thread: it calls the game), and the keys stop coming here
@@ -796,12 +811,17 @@ bool tick_scene() {
       const bool a = pad_a() != 0;
       if (a && !g_box_pad) g_box_go = true;
       g_box_pad = a;
+      const bool pressed = g_box_go;
+      // A box put up before its cue (a Theurgy's, at its load) has nothing of its own said yet: the line followed is
+      // still an earlier one.
+      const bool started = g_sched.state(g_box) != sched::State::Pending;
       bool by_auto = false;
       if (!g_box_go && msg::auto_on()) {   // Auto: on once it is said
         if (reader) {
-          const int sp = speech::speaking();
-          if (sp == 1) g_box_spoke = true;
-          by_auto = sp == -1 || (sp == 0 && g_box_spoke);
+          // The screen reader's line followed to its end (speech::followed: NVDA through its own client), as Auto
+          // waits for a page's voice. Auto went on at once while NVDA still read, and the next line cut it (the
+          // user's report, 2026-12-03). A backend that cannot tell at all goes on at once.
+          by_auto = started && speech::followed() <= 0;
         } else {
           by_auto = !ours || n.ended;
         }
@@ -814,6 +834,8 @@ bool tick_scene() {
       if (g_box_go) {
         log::writef("ad: {} cue {} box closed at {:.2f}{}", s->key, g_box, c.time, by_auto ? " (Auto)" : "");
         mark_heard(*s, g_box);   // the player went on from it (or Auto did): heard, even if cut short
+        // A press cuts the reading, as it cuts a message window's (msg::player_pressed); the narrator stops in close_box.
+        if (pressed && reader) speech::stop();
         close_box(true);
         screens::cursor_sound(9);   // what a message window plays as Enter turns its page (measured 2026-11-17)
         sc.paused = false;   // it plays from this frame
@@ -830,9 +852,9 @@ bool tick_scene() {
           const bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
           bool said = false;
           if (reader) {
-            const int sp = speech::speaking();
-            if (sp == 1) g_box_spoke = true;
-            said = next || sp == -1 || (sp == 0 && g_box_spoke);
+            // Once the reader has said it (speech::followed), "Next" too: queued at once, it could reach NVDA ahead of
+            // the description, which its own client sends from another thread.
+            said = started && speech::followed() <= 0;
           } else {
             said = ours && n.ended;
           }
@@ -850,7 +872,8 @@ bool tick_scene() {
     if (reader) {   // nothing of ours sounds: nothing to pause or stop
       if (a.act == sched::Act::Play) {
         if (wait) open_box(a.cue);
-        speech::speak(s->texts[a.cue], false);
+        if (wait) speech::speak_followed(s->texts[a.cue], false);   // its end is waited for (Auto, the end cue)
+        else speech::speak(s->texts[a.cue], false);
         g_runs[a.cue] = Run{c.time, 0, 0};
         log::writef("ad: {} cue {} read at {:.2f} (due {:.2f}){}: {}", s->key, a.cue, c.time, s->cues[a.cue].at, wait ? ", box" : "", s->texts[a.cue]);
       }
