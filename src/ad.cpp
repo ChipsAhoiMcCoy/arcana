@@ -472,15 +472,25 @@ void stop_all() {
 // window's page turn makes (cue 9 of exe+0x1286af0, heard as the player pressed through a conversation) and
 // plays the source again. A press while the narrator still speaks cuts it, as a press skips a voiced line. The press
 // never reaches the game (keys::set_prompt, input::set_swallow_prompt). With the game's Auto on it goes on by itself
-// once the description is said, as Auto turns a page once its voice ends: the narrator's clip at its end, the screen
-// reader once it reports quiet (one that cannot tell, NVDA, at once: the game's own unvoiced pages under Auto do not
-// wait for it either); no end cue then. Fast-forward, a skip, the source ending or
+// once the description is said, as Auto turns a page: the narrator's clip at its end (a voiced page), the screen
+// reader's reading after the time the game gives an unvoiced page of its length (g_box_auto_ms); no end cue then. Fast-forward, a skip, the source ending or
 // the setting turned off closes it. The schedule sees the held source as playing (Clock::held): the cue's narrator
 // plays out and nothing further starts until the box closes.
 int g_box = -1;              // the cue whose box is up, else -1
 bool g_box_go = false;       // Enter, Space or A taken while it is up (game thread: the window procedure runs there)
 bool g_box_pad = true;       // A was down at the last frame (only a fresh press counts)
 bool g_box_ended = false;    // its narrator finished (the end cue was given)
+bool g_box_spoke = false;    // the screen reader reported it speaking (its end cue waits for it to go quiet)
+// Read by the screen reader, Auto goes on from the box when the game's Auto would turn an unvoiced page of the same
+// length: max(2 s, 0.125 s a character), from when the page is shown (the end-of-page handler, exe+0x1231a50:
+// spaces and punctuation count, line breaks do not). No screen reader says when it is done (NVDA cannot), and the
+// game's own unvoiced pages give the reader that long too (the user's call, 2026-12-03). 0: not read yet.
+uint64_t g_box_auto_ms = 0;
+uint64_t auto_wait_ms(const std::string& utf8) {
+  size_t chars = 0;
+  for (unsigned char ch : utf8) if ((ch & 0xC0) != 0x80 && ch != 0x0A && ch != 0x0D) ++chars;
+  return (uint64_t)(std::max(2.0, chars * 0.125) * 1000.0);
+}
 bool g_releasing = false;    // the box closed and asked the source to play: until it reports so, the pause is ours
 // The scene's clock when the box's first frame saw it held (-1 until then). The box holds the scene still, so a clock
 // that has run on past it is the game's own skip (Tab or Menu in a fusion's animation: the sequence jumps to the new
@@ -568,6 +578,8 @@ void open_box(int cue) {
   g_box = cue;
   g_box_go = false;
   g_box_ended = false;
+  g_box_spoke = false;
+  g_box_auto_ms = 0;
   g_box_time = -1;
   g_box_pad = pad_a() != 0;   // an A still down from the last message is not this box's press
   // Over a battle line's window that waits for the player, the press that goes on is the window's too: it reaches
@@ -602,7 +614,8 @@ bool repeat_box() {
   std::shared_ptr<Scene> s = g_scene;
   if (g_box < 0 || !s || g_box >= (int)s->texts.size()) return false;
   if (g_mode == settings::DescReader || !s->pcm[g_box]) {
-    speech::speak_followed(s->texts[g_box], true);   // under Auto the box waits for this reading in turn
+    speech::speak(s->texts[g_box], true);
+    g_box_auto_ms = GetTickCount64() + auto_wait_ms(s->texts[g_box]);   // Auto gives the reading again its time
   } else {
     // The narrator says it again from its start; Auto waits for this clip (its id) to end.
     speech::stop();
@@ -812,17 +825,13 @@ bool tick_scene() {
       if (a && !g_box_pad) g_box_go = true;
       g_box_pad = a;
       const bool pressed = g_box_go;
-      // A box put up before its cue (a Theurgy's, at its load) has nothing of its own said yet: the line followed is
-      // still an earlier one.
+      // A box put up before its cue (a Theurgy's, at its load) has nothing of its own said yet: no Auto, no end cue.
       const bool started = g_sched.state(g_box) != sched::State::Pending;
       bool by_auto = false;
       if (!g_box_go && msg::auto_on()) {   // Auto: on once it is said
         if (reader) {
-          // The screen reader's line followed to its end (speech::followed: NVDA through its own client), as Auto
-          // waits for a page's voice. Auto went on at once while NVDA still read, and the next line cut it (the
-          // user's report, 2026-12-03). A backend that cannot tell at all goes on at once.
-          by_auto = started && speech::followed() <= 0;
-        } else {
+          by_auto = started && g_box_auto_ms && GetTickCount64() >= g_box_auto_ms;   // the game's unvoiced page time
+        } else {   // the narrator: as Auto turns a voiced page, once its voice ends
           by_auto = !ours || n.ended;
         }
         g_box_go = by_auto;
@@ -852,9 +861,9 @@ bool tick_scene() {
           const bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
           bool said = false;
           if (reader) {
-            // Once the reader has said it (speech::followed), "Next" too: queued at once, it could reach NVDA ahead of
-            // the description, which its own client sends from another thread.
-            said = started && speech::followed() <= 0;
+            const int sp = speech::speaking();
+            if (sp == 1) g_box_spoke = true;
+            said = started && (next || sp == -1 || (sp == 0 && g_box_spoke));
           } else {
             said = ours && n.ended;
           }
@@ -872,8 +881,8 @@ bool tick_scene() {
     if (reader) {   // nothing of ours sounds: nothing to pause or stop
       if (a.act == sched::Act::Play) {
         if (wait) open_box(a.cue);
-        if (wait) speech::speak_followed(s->texts[a.cue], false);   // its end is waited for (Auto, the end cue)
-        else speech::speak(s->texts[a.cue], false);
+        speech::speak(s->texts[a.cue], false);
+        if (wait) g_box_auto_ms = GetTickCount64() + auto_wait_ms(s->texts[a.cue]);
         g_runs[a.cue] = Run{c.time, 0, 0};
         log::writef("ad: {} cue {} read at {:.2f} (due {:.2f}){}: {}", s->key, a.cue, c.time, s->cues[a.cue].at, wait ? ", box" : "", s->texts[a.cue]);
       }
