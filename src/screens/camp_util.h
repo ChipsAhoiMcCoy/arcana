@@ -120,4 +120,9 @@ inline social::Link link_of(const std::vector<social::Link>& all, int arcana) {
 
 // A character's Theurgy personality, what fills their gauge (theurgy.cpp); empty when the text is not there.
 std::string theurgy_personality(int who);
+// The Combat Characteristic a hangout gave the character (a skill 901-922 among the unit's own skills, as the Theurgy
+// list's FUN_141526e40 picks it), or 0 (theurgy.cpp).
+int theurgy_characteristic(int who);
+// "Characteristic: Buff Boost. <its help>", or empty when the character has none.
+std::string characteristic_line(int skill);
 }  // namespace p3a::screens

@@ -349,10 +349,12 @@ class CampStatsPage : public MenuScreen, private CampStatsUi {
         b.pop_context();
       }
     };
-    // Theurgy: each one the member knows (its description the detail), then what fills their gauge.
+    // Theurgy: each one the member knows (its description the detail), then what fills their gauge, then the Combat
+    // Characteristic a hangout gave them (the game shows it under Theurgy, on its personality page).
     auto theurgy_section = [&] {
       auto ids = theurgies(who);
-      if (ids.empty()) return;
+      int ch = theurgy_characteristic(who);
+      if (ids.empty() && !ch) return;
       b.set_region(k + ".theurgy");
       b.push_context(strings::kTheurgy.c_str());
       for (size_t i = 0; i < ids.size(); ++i) {
@@ -366,6 +368,8 @@ class CampStatsPage : public MenuScreen, private CampStatsUi {
         std::string l = std::format("{}: {}", strings::kTheurgyGauge, t);
         b.add_item(ui::ControlId::structural(k + ".gauge"), item([l] { return l; }));
       }
+      if (std::string c = characteristic_line(ch); !c.empty())
+        b.add_item(ui::ControlId::structural(k + ".characteristic"), item([c] { return c; }));
       b.pop_context();
     };
     const uint8_t* e = party::persona_entry(who);
