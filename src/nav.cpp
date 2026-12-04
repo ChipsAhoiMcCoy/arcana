@@ -116,7 +116,7 @@ static void release() { hold(0, 0); }
 Drive g_drive = Drive::Auto;   // dev: /nav?drive= (Drive: nav_internal.h)
 int g_native = 0;              // direct movement: 0 not seen yet, 1 the hero moves by it, -1 ignored
 static bool native_on() { return g_drive == Drive::Native || (g_drive == Drive::Auto && g_native >= 0); }
-static bool body_clear(const FVector& a, const FVector& b, const FVector& me, float radius, float half);
+static bool body_clear(const FVector& a, const FVector& b, const FVector& me, float radius, float half, const FVector* goal = nullptr);
 
 static void steer_keys(const FVector& me, const FVector& wp) {
   // 8-way chord toward the waypoint, by the way the movement keys walk (world::move_yaw).
@@ -622,10 +622,11 @@ static bool exit_ahead(const FVector& me, const FVector& wp) {
 }
 
 // The body can go a -> b: nothing solid on the way, nobody to walk into and no other exit. `me` gives the height.
-static bool body_clear(const FVector& a, const FVector& b, const FVector& me, float radius, float half) {
+// `goal`: the person the walk is going to does not count as in the way (walks_into).
+static bool body_clear(const FVector& a, const FVector& b, const FVector& me, float radius, float half, const FVector* goal) {
   std::vector<ue::UObject*> people;
   world::Hit hit = sweep_body(a, b, me, radius, half, people);
-  return !hit.hit && !walks_into(a, b, people) && !crosses_exit(a, b, radius);
+  return !hit.hit && !walks_into(a, b, people, goal) && !crosses_exit(a, b, radius);
 }
 
 // Blocked against the person whose sphere trigger the walk wants (`me` touching them, `t`): the side of them the
@@ -669,21 +670,58 @@ static bool sphere_side(const Box& box, ue::UObject* t, const FVector& me, FVect
   log::writef("nav: no side of {} reaches its trigger", g_w.name);
   return false;
 }
-// Somebody stands in the next stretch toward the waypoint.
-static bool person_ahead(const FVector& me, const FVector& wp, const FVector& goal) {
+// Somebody stands in the next stretch toward the waypoint. `who`: the people met there.
+static bool person_ahead(const FVector& me, const FVector& wp, const FVector& goal, std::vector<ue::UObject*>& who) {
   float d = flat(me, wp);
   if (d < 1.0f) return false;
   float radius, half;
   hero_body(radius, half);
   float k = std::min(d, 150.0f) / d;
   FVector to{me.x + (wp.x - me.x) * k, me.y + (wp.y - me.y) * k, me.z};
-  std::vector<ue::UObject*> people;
-  sweep_body(me, to, me, radius, half, people);
-  return !people.empty() && walks_into(me, to, people, &goal);
+  who.clear();
+  sweep_body(me, to, me, radius, half, who);
+  return !who.empty() && walks_into(me, to, who, &goal);
 }
-// A point to one side that the body can step to and walk on from toward the waypoint: the smallest turn off the
-// line first, either side, then further out. `skip` passes over that many that would do (the ones tried already).
-static bool find_sidestep(const FVector& me, const FVector& wp, int skip, FVector& out, bool back = false) {
+// The way on from `s` is clear for its first 2.5 m: the navmesh path from there to where the walk is going (`dest`),
+// which is the way the walk takes once the step is done, not the line to the waypoint seen from before it. Yukari and
+// Fuuka stand side by side across the July beach's navmesh: each step round them was clear toward the old waypoint,
+// and the path from it led straight back into them; the walk to Akihiko went round three steps for 27 s (2026-12-04).
+// The people stepped round (`avoid`) are looked for further, 6 m along it: from a step 2.5 m clear the path bent back
+// round a corner that hugs Yukari. No navmesh path (a target off it): the line toward `wp`, as before.
+static bool onward_clear(const FVector& s, const FVector& wp, const FVector& dest, const FVector& me, float radius, float half,
+                         const std::vector<ue::UObject*>& avoid) {
+  std::vector<FVector> pts = world::find_path(world::path_start(s), dest);
+  if (pts.empty()) pts.push_back(wp);
+  constexpr float kNear = 250.0f;
+  const float span = avoid.empty() ? kNear : 600.0f;
+  float done = 0.0f;
+  FVector a = s;
+  for (const FVector& q : pts) {
+    FVector b{q.x, q.y, me.z};
+    float d = flat(a, b);
+    if (d < 1.0f) continue;
+    if (done + d > span) b = FVector{a.x + (b.x - a.x) * (span - done) / d, a.y + (b.y - a.y) * (span - done) / d, me.z};
+    if (done < kNear) {
+      // The first stretch, as span as kNear: clear of everything.
+      float k = std::min(1.0f, (kNear - done) / d);
+      FVector m{a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, me.z};
+      if (!body_clear(a, m, me, radius, half, &dest)) return false;
+    }
+    std::vector<ue::UObject*> people;
+    sweep_body(a, b, me, radius, half, people);
+    std::erase_if(people, [&](ue::UObject* p) { return std::find(avoid.begin(), avoid.end(), p) == avoid.end(); });
+    if (walks_into(a, b, people, &dest)) return false;
+    done += std::min(d, span - done);
+    a = b;
+    if (done >= span) break;
+  }
+  return true;
+}
+// A point to one side that the body can step to and walk on from toward `dest` (see onward_clear): the smallest turn
+// off the line to the waypoint first, either side, then further out. `skip` passes over that many that would do (the
+// ones tried already).
+static bool find_sidestep(const FVector& me, const FVector& wp, const FVector& dest, int skip, FVector& out, bool back = false,
+                          const std::vector<ue::UObject*>& avoid = {}) {
   float radius, half;
   hero_body(radius, half);
   float heading = std::atan2(wp.y - me.y, wp.x - me.x);
@@ -698,10 +736,8 @@ static bool find_sidestep(const FVector& me, const FVector& wp, int skip, FVecto
       if (!world::project_to_nav(FVector{me.x + r * std::cos(a), me.y + r * std::sin(a), me.z - half}, 40.0f, on)) continue;
       FVector s{on.x, on.y, me.z};
       if (flat(s, me) < 60.0f || !body_clear(me, s, me, radius, half)) continue;
-      float d = flat(s, wp);
-      if (d < 30.0f) continue;
-      float k = std::min(d, 250.0f) / d;
-      if (!body_clear(s, FVector{s.x + (wp.x - s.x) * k, s.y + (wp.y - s.y) * k, me.z}, me, radius, half)) continue;
+      if (flat(s, wp) < 30.0f) continue;
+      if (!onward_clear(s, wp, dest, me, radius, half, avoid)) continue;
       if (skip-- > 0) continue;
       out = s;
       return true;
@@ -1011,14 +1047,16 @@ void tick() {
     }
     // Somebody in the way is stepped round before the hero walks into them.
     FVector on_path = wp;
-    if (!g_w.body && !g_w.side_on && !g_w.direct && person_ahead(me, wp, goal) && find_sidestep(me, wp, 0, g_w.side)) {
+    const FVector dest = g_w.detour_on ? g_w.detour : goal;   // where the navmesh path leads (refresh_path)
+    std::vector<ue::UObject*> ahead;
+    if (!g_w.body && !g_w.side_on && !g_w.direct && person_ahead(me, wp, goal, ahead) && find_sidestep(me, wp, dest, 0, g_w.side, false, ahead)) {
       g_w.side_on = true;
       log::writef("nav: someone in the way at ({:.0f}, {:.0f}), round via ({:.0f}, {:.0f})", me.x, me.y, g_w.side.x, g_w.side.y);
     }
     // Another exit ahead (see refresh_exits): round it, a few steps a walk; with no way round, stop short of it.
     if (!g_w.body && !g_w.direct && exit_ahead(me, g_w.side_on ? g_w.side : wp)) {
       g_w.side_on = false;
-      if (g_w.exit_steps < 8 && find_sidestep(me, wp, 0, g_w.side)) {
+      if (g_w.exit_steps < 8 && find_sidestep(me, wp, dest, 0, g_w.side)) {
         ++g_w.exit_steps;
         ++g_w.sides;
         g_w.side_on = true;
@@ -1107,7 +1145,7 @@ void tick() {
           float left = flat(goal, me);
           if (left < g_w.side_best - 50.0f) { g_w.side_best = left; g_w.side_tries = 0; }
           g_w.side_on = false;
-          if (g_w.side_tries < 3 && find_sidestep(me, on_path, g_w.side_tries, g_w.side, true)) {
+          if (g_w.side_tries < 3 && find_sidestep(me, on_path, dest, g_w.side_tries, g_w.side, true)) {
             ++g_w.side_tries;
             ++g_w.sides;
             g_w.side_on = true;

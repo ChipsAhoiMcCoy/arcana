@@ -7,6 +7,7 @@
 - A question with choices right after it (a shopkeeper's "Will that be all?" as you leave) no longer says "Next" (or plays the end sound) just before the choices come up.
 - Walking to someone or something while standing right beside an exit you are not going to (the dorm's front door, say) no longer says "Stuck, stopping" at once, whichever way the walk wanted to go. It now walks off, and still keeps out of that exit.
 - Walking to someone standing on a slope (Yukari on the beach, say) no longer stops just out of reach of talking to them. The walk now goes round to the side they can be talked to from, and stops once their Talk prompt is up.
+- Walking past two people standing side by side (Yukari and Fuuka on the beach, say) no longer circles round them for half a minute. The walk now steps round them once, on the side its way really goes on from.
 
 ## 0.10.0
 
