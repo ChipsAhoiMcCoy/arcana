@@ -5,6 +5,7 @@
 ### Fixed
 
 - A question with choices right after it (a shopkeeper's "Will that be all?" as you leave) no longer says "Next" (or plays the end sound) just before the choices come up.
+- Walking to someone or something while standing right beside an exit you are not going to (the dorm's front door, say) no longer says "Stuck, stopping" at once, whichever way the walk wanted to go. It now walks off, and still keeps out of that exit.
 
 ## 0.10.0
 

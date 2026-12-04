@@ -578,16 +578,25 @@ static void refresh_exits(const FVector& me, ULONGLONG now) {
     if (p.kind == poi::Kind::Exit && p.body.has && !(p.obj == g_w.target) && !core::box_holds(p.body.box, world::vec3(me), 0.0f, 150.0f))
       g_w.exits.push_back(p.body.box);
 }
-// The body going a -> b would touch one of them (radius and a little more round his middle).
+// The body going a -> b would touch one of them (radius and a little more round his middle). An exit already that
+// close at `a` counts only where the way comes closer to it than `a` is: standing beside the dorm's Front Entrance
+// (its prompt up, outside its box), every way, the one straight away from it too, touched it at its first point, and
+// the walk to Akihiko 7 m off said "Stuck" seven times over (the player's game, 2026-12-03).
 static bool crosses_exit(const FVector& a, const FVector& b, float radius) {
   if (g_w.exits.empty()) return false;
+  core::Vec3 from = world::vec3(a);
   float len = flat(a, b);
   int steps = std::max(1, static_cast<int>(len / 20.0f));
-  for (int i = 0; i <= steps; ++i) {
-    float k = static_cast<float>(i) / steps;
-    core::Vec3 p = world::vec3(FVector{a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k});
-    for (const core::Box& box : g_w.exits)
-      if (core::box_holds(box, p, radius + 15.0f, 150.0f)) return true;
+  for (const core::Box& box : g_w.exits) {
+    float grow = radius + 15.0f;
+    bool beside = core::box_holds(box, from, grow, 150.0f);
+    float start = core::flat(core::box_nearest(box, from), from);
+    for (int i = beside ? 1 : 0; i <= steps; ++i) {
+      float k = static_cast<float>(i) / steps;
+      core::Vec3 p = world::vec3(FVector{a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k});
+      if (!core::box_holds(box, p, grow, 150.0f)) continue;
+      if (!beside || core::flat(core::box_nearest(box, p), p) < start - 1.0f) return true;
+    }
   }
   return false;
 }
