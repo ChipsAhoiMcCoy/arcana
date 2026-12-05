@@ -565,7 +565,11 @@ static void end_cue_tick(const Tick& tk, uint32_t autov) {
   bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
   bool reading_done = !g_wait_speech || sp == -1 || (g_wait_spoke && sp == 0);
   // A choice list waits for its answer (and its question for the list); Auto goes on by itself.
-  if (!tk.wait_showing || tk.choosing || autov || choice_follows(g_wait_page)) g_wait_page = nullptr;
+  if (!tk.wait_showing || tk.choosing || autov) g_wait_page = nullptr;
+  else if (choice_follows(g_wait_page)) {
+    log::writef("msg: page goes on by itself: no end cue");
+    g_wait_page = nullptr;
+  }
   // Nor over a scene's description: "Next" fell on "Two Shadows close in from behind" (2026-11-15); it waits for the
   // narrator as it waits for the voice.
   else if (!voice::playing() && !narrating() && (next || reading_done)) {
@@ -718,7 +722,9 @@ static std::string raw_dump() {
       void* page = *(void**)((uint8_t*)item + 0x28);
       void* spk = *(void**)((uint8_t*)item + 0x30);
       UObject* win = get<UObject*>(item, "mpMsgProcWindow");
-      out += std::format("  window={} status={}\n  page={} '{}'\n  speaker={} '{}'\n", full_name(win), win ? *((uint8_t*)win + 0x88) : -1, page, page_string(page), spk, page_string(spk));
+      uint32_t pflags = 0;
+      if (page) guarded([&] { pflags = *(uint32_t*)((uint8_t*)page + 0x40); });
+      out += std::format("  window={} status={}\n  page={} flags={:#x} '{}'\n  speaker={} '{}'\n", full_name(win), win ? *((uint8_t*)win + 0x88) : -1, page, pflags, page_string(page), spk, page_string(spk));
     }
     if (sel) {
       out += std::format("  sel index={} count={}\n", *(uint32_t*)((uint8_t*)sel + 0x40), *(uint32_t*)((uint8_t*)sel + 0x48));
