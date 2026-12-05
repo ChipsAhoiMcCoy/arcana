@@ -8,8 +8,11 @@
 
 - Many animated movies say more. Their descriptions used to stay clear of every line the movie marks for subtitles, even where the English subtitle is empty: a laugh, a gasp, a cheer, a name called out. Now only a line with English subtitle text is kept clear, the same lines a deaf player is given; the rest still plays under the narrator, a little quieter. With that room, 18 movies gain about 50 descriptions in all (the island trip's beach goes from four to eight), and many existing ones are fuller or better placed. The movie with the recorded message now leaves every subtitled line of it clear: three short descriptions that ran over its words are gone.
 
+- A skill card now reads its skill the way the battle and Skill menus do, with what it costs: Maragi's card says "Deals weak Fire damage to all foes. 8 SP" where it used to give the card's shorter line, which leaves out how strong the skill is. This is in the Item menu, shops and other item lists, and on a skill card in Shuffle Time.
+
 ### Fixed
 
+- When a Persona's eight skill slots are full and you choose one to forget, each slot now says what its skill does, after its cost and slot number. It used to say only the skill's name.
 - A Theurgy's description no longer silences the battle. While it was up, the game's music and sounds were paused along with the held Theurgy. The Theurgy now waits before it starts instead: the battle's music plays on under the description, and the Theurgy's cries, effects and music all begin together when you press Enter, in step with the picture.
 - "New mail" is no longer said where the game won't let you open your mail (in the command room before an operation, say). It is said once you can open it.
 - A question with choices right after it (a shopkeeper's "Will that be all?" as you leave) no longer says "Next" (or plays the end sound) just before the choices come up.

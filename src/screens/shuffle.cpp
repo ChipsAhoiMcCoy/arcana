@@ -21,6 +21,7 @@
 #include "screens/persona_status.h"
 #include "core/battle_text.h"
 #include "core/strings.h"
+#include "items.h"
 #include "log.h"
 #include "msg.h"
 #include "persona.h"
@@ -56,7 +57,7 @@ UObject* shuffle_ui() {
 // cursor with it).
 class ShuffleScreen : public MenuScreen {
   using Param = std::array<uint8_t, 12>;   // FAppPropsCardParam
-  struct Card { Param param{}; std::string effect, face; int owned = -1; bool read = false; };
+  struct Card { Param param{}; std::string effect, face; int owned = -1, skill = 0; bool read = false; };   // skill: a skill card's
   std::vector<Card> cards_;
   WeakObj deal_;              // the deal the cards belong to
   bool listed_ = false;       // every card read once: the row is up
@@ -183,7 +184,14 @@ class ShuffleScreen : public MenuScreen {
       cards_[next].face = face(ui, next, param(ui, next));
       cards_[next].read = true;
       cards_[next].owned = -1;
-      if (card_call(ui, "GetItemNumSelectCard", next) >= 0) cards_[next].owned = card_call(ui, "GetHaveItemNumBySelectCard", next);
+      cards_[next].skill = 0;
+      // An item card (GetItemNumSelectCard: the card's item id, FUN_1410103a0) says how many you own; a skill card
+      // (the Sword's, "Obtain the Maragi Skill Card") also what its skill does, as the Skill menus read it.
+      if (int item = card_call(ui, "GetItemNumSelectCard", next); item >= 0) {
+        cards_[next].owned = card_call(ui, "GetHaveItemNumBySelectCard", next);
+        cards_[next].skill = items::card_skill(item);
+        log::writef("shuffle: card {} item {:#x} skill {}", next, item, cards_[next].skill);
+      }
       return;
     }
     // No page yet. The game's own states say whether one is coming (BP_BtlShuffleUI AnimeUpdateSelectCardInfo):
@@ -456,6 +464,7 @@ class ShuffleScreen : public MenuScreen {
       if (ui && taken(ui, i)) continue;   // a card taken stays drawn, face up
       auto v = game_item(row_, i, [this, i] { return label(i); }, [this, i] { return label(i); });
       v->announcements[0].live = true;   // a card the game changed is said again once read
+      buffer_with(v, [this, i] { return i < (int)cards_.size() && cards_[i].skill ? persona::skill_help(cards_[i].skill) : std::string(); });
       b.add_item(slot("cards", i), v);
     }
     b.end_row();

@@ -9,6 +9,7 @@
 #include "hooks.h"
 #include "log.h"
 #include "party.h"
+#include "persona.h"
 #include "seh.h"
 #include "watch.h"
 #include <windows.h>
@@ -20,6 +21,7 @@ using namespace ue;
 
 static std::map<std::string, Info> g_cache;
 static std::map<int, std::string> g_names;   // by item id
+static std::map<int, int> g_teaches;         // a skill card's id -> the battle skill it teaches (its row's skillId)
 static WeakObj g_loaded;   // the DatItem g_cache was read from
 
 // The categories, in UDatItem's order. name: its stats list is Table<name>, its names Table<name>Name, its help file
@@ -48,6 +50,7 @@ static void load() {
   g_loaded = WeakObj::of(dat);
   g_cache.clear();
   g_names.clear();
+  g_teaches.clear();
   for (const Category& cat : kCategories) {
     const char* c = cat.name;
     const int code = cat.code, bag = cat.bag;
@@ -68,10 +71,12 @@ static void load() {
       int oBonus[5] = {-1, -1, -1, -1, -1};
       if (gear) { oBonus[0] = off("Strength"); oBonus[1] = off("Magic"); oBonus[2] = off("Endurance"); oBonus[3] = off("Agility"); oBonus[4] = off("Luck"); }
       int oAttr = off("AttrID");
+      int oTeach = code == 7 ? off("skillId") : -1;   // FSkillcardItemList.skillId
       for (int i = 0; i < rows.num && i < ns->num; ++i) {
         std::string n = to_utf8(ns->data[i]);
         if (n.empty() || n == "Unused") continue;
         if (!g_names.count(code << 12 | i)) g_names[code << 12 | i] = n;
+        if (oTeach >= 0 && !g_teaches.count(code << 12 | i)) g_teaches[code << 12 | i] = *(uint16_t*)(rows.at(i) + oTeach);
         if (g_cache.count(n)) continue;
         uint8_t* r = rows.at(i);
         Info in;
@@ -137,11 +142,25 @@ std::string effect(const Info& in) {
     if (in.bonus[k]) e += (e.empty() ? "" : ", ") + strings::fmt(strings::kStatBonusFmt, strings::kStatNames[k].c_str(), in.bonus[k]);
   return e.empty() ? e : ", " + strings::fmt(strings::kItemEffectFmt, e);
 }
+int card_skill(int id) {
+  if ((id >> 12) != 7) return 0;
+  load();
+  auto it = g_teaches.find(id);
+  return it == g_teaches.end() ? 0 : it->second;
+}
+
 // The game's help line for an item: BMD_Item<category>Help, dialog = the id's index (the drink 0x4033, Nastea, is
 // BMD_ItemCommonHelp dialog 0x33, as the shops draw it; 2026-11-01). The hero's own gear names him through a token
 // (function 4 2: "For Makoto.", "Fits Makoto.", "The attire Makoto wears"), filled in here as the game draws it;
 // unused rows are Japanese. Empty when unknown.
 std::string help(int id) {
+  // A skill card's own line is short ("Skill Card that bestows Agi: Fire damage to 1 foe."): it is the skill's line
+  // from the battle and Skill menus instead ("Deals weak Fire damage to 1 foe."), then its cost or "passive", so a
+  // card reads as the skill reads everywhere else (the user's call, 2026-12-04).
+  if (int sk = card_skill(id)) {
+    std::string h = persona::skill_help(sk), tag = persona::skill_tag(sk);
+    if (!h.empty()) return tag.empty() ? h : h + ", " + tag;
+  }
   int code = id >> 12, i = id & 0xFFF;
   const char* category = nullptr;
   for (const Category& cat : kCategories) if (cat.code == code) category = cat.name;

@@ -93,12 +93,17 @@ class SkillLearnScreen : public MenuScreen {
     int n = p ? *(int32_t*)(p + 0x354) : 0;
     return n > 0 && n <= 8 && i >= 0 && i < n ? (int)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0;
   }
-  std::string slot_text(int i) {
+  // The skill shown in slot i: the page's own list, else the entry's; 0 for an empty slot.
+  int shown_sid(int i) {
     const uint8_t* e = persona::shown_status();
     auto* p = (uint8_t*)ps_.get();
-    if (!e || !p) return {};
+    if (!e || !p || i < 0 || i >= 8) return 0;
     int n = *(int32_t*)(p + 0x354);
-    int sid = n > 0 && n <= 8 ? (i < n ? (int)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0) : *(uint16_t*)(e + 0xC + i * 2);
+    return n > 0 && n <= 8 ? (i < n ? (int)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0) : *(uint16_t*)(e + 0xC + i * 2);
+  }
+  std::string slot_text(int i) {
+    if (!persona::shown_status() || !ps_.get()) return {};
+    int sid = shown_sid(i);
     if (!sid) return strings::kEmptySlot.c_str();
     std::string s = persona::skill_name(sid), cost = persona::skill_tag(sid);
     return cost.empty() ? s : s + ", " + cost;
@@ -309,6 +314,7 @@ class SkillLearnScreen : public MenuScreen {
     if (card(p) && *(int32_t*)((uint8_t*)p + 0x458) > 0) {
       int next = *(uint16_t*)((uint8_t*)p + 0x358);
       auto v = game_item(slots_, 9, [next] { return std::format("{}: {}", strings::kNextSkill, persona::skill_name(next)); });
+      buffer_with(v, [next] { return persona::skill_help(next); });
       v->speaks_own_position = true;
       b.add_item(slot("slots", 9), v);
     }
@@ -331,8 +337,10 @@ class SkillLearnScreen : public MenuScreen {
       b.start_row("slots");
       for (int c = 0; c < 2; ++c) {
         int i = c * 4 + r;
-        // Its place among the eight, not within its row of two.
+        // Its place among the eight, not within its row of two; then what the skill there does, as every other
+        // skill list reads it (the skill a new one would replace: it said only its name, 2026-12-04).
         auto v = game_item(slots_, i, [this, i] { return std::format("{}, {} {}", slot_text(i), strings::kSlot, strings::of(i + 1, 8)); });
+        buffer_with(v, [this, i] { int sid = shown_sid(i); return sid ? persona::skill_help(sid) : std::string(); });
         v->speaks_own_position = true;
         b.add_item(slot("slots", i), v);
       }
