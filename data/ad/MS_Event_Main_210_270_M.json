@@ -2,6 +2,7 @@
  "movie": "MS_Event_Main_210_270_M",
  "title": "The tower fades",
  "cues": [
+  {"at": 0.20, "text": "Under the green sky, the team stands among bare trees beside a domed building, looking around, and Fuuka gazes up."},
   {"at": 14.90, "text": "Tartarus's dark walls rise past, stairways winding up its sides."},
   {"at": 18.00, "text": "A yellow moon hangs over its spire in the green sky."},
   {"at": 20.60, "text": "Light bursts from the moon in a wide ring, and the sky turns night blue."},
@@ -12,6 +13,7 @@
   {"at": 34.70, "text": "Akihiko looks on, a plaster on his brow."},
   {"at": 36.80, "text": "The dark tower stands against the night sky, above the trees."},
   {"at": 46.60, "text": "A ring of light glows at the tower's top, and light pours down its sides."},
+  {"at": 50.50, "text": "Aigis and Junpei look up."},
   {"at": 53.80, "text": "Night. The pillared school entrance stands empty between bare trees."},
   {"at": 56.70, "text": "Then you stand alone before its doors."},
   {"at": 58.40, "text": "Aigis's armoured legs step forward on the paving."},

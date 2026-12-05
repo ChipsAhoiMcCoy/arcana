@@ -4,5 +4,7 @@
 0.050	3.124	00.mp3	A packed school auditorium, red-and-white bunting along its walls.
 3.400	4.126	01.mp3	On stage, Mitsuru reads her speech at the microphone, as rows of students listen.
 16.680	1.354	02.mp3	Yukari listens from her seat.
-63.850	3.471	03.mp3	Mitsuru turns from the microphone and leaps down off the stage to the floor.
-80.500	1.328	04.mp3	They run off into white light.
+45.000	1.278	03.mp3	Yukari smiles faintly.
+48.300	2.329	04.mp3	A door at the back opens on Ken and Koromaru.
+63.850	3.471	05.mp3	Mitsuru turns from the microphone and leaps down off the stage to the floor.
+80.500	1.328	06.mp3	They run off into white light.

@@ -22,7 +22,7 @@
 103.100	1.389	18.mp3	Lightning runs down her legs.
 106.700	1.153	19.mp3	She drops to her knees.
 108.200	2.609	20.mp3	Her axe clatters down. The glow in her mask dies.
-114.800	0.865	21.mp3	Her mask lifts.
-119.600	2.722	22.mp3	Beneath it, a girl's face: short dark hair, red eyes.
-122.750	1.116	23.mp3	Your eyes dim to gray.
+114.800	1.631	21.mp3	Unmasked: short dark hair, red eyes.
+119.600	2.804	22.mp3	You stare at her, lips parted, steam rising beside you.
+122.750	1.116	23.mp3	Your eyes dim to grey.
 124.600	2.121	24.mp3	The room tints red, then tilts and spins.

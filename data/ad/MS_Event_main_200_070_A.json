@@ -3,21 +3,26 @@
  "title": "Chidori and Junpei",
  "cues": [
   {"at": 0.10, "text": "From high above, Chidori, in a white frilled dress, cradles Junpei, her glowing hand on the blood over his heart."},
-  {"at": 5.0, "text": "Her Persona, a pale blue figure trailing ribbons, rises behind her."},
+  {"at": 5.00, "text": "Her Persona, a pale blue figure trailing ribbons, rises behind her."},
   {"at": 8.70, "text": "Fuuka clasps her hands as gold sparks burst around Chidori and light pours into him."},
   {"at": 13.20, "text": "Yukari, Mitsuru, Koromaru, Ken and Akihiko look on as sparks drift past."},
+  {"at": 17.30, "text": "Junpei's eyes open; he looks up at her."},
   {"at": 41.50, "text": "Chidori shuts her eyes and sways."},
   {"at": 45.50, "text": "Junpei kneels with Chidori collapsed in his arms as the team crowds around."},
   {"at": 49.40, "text": "He hugs her tight."},
   {"at": 70.25, "text": "Her eyes drift shut against his shoulder."},
+  {"at": 76.55, "text": "His eyes widen."},
+  {"at": 102.75, "text": "Chidori smiles, then closes her eyes."},
   {"at": 118.50, "text": "Junpei's eyes fill with tears, a green moon behind him."},
-  {"at": 134.55, "text": "Her hand hangs limp."},
+  {"at": 132.65, "text": "Her hand slides from his cheek and drops, hanging limp."},
   {"at": 141.20, "text": "He bows his head, grinning, then looks up with wet eyes."},
   {"at": 144.55, "text": "Under a green moon, he cradles her."},
   {"at": 151.25, "text": "The team bows their heads."},
   {"at": 152.85, "text": "From above, he holds her close."},
   {"at": 154.60, "text": "A memory: Chidori on a sunlit bench among flowers, a sketchbook in her hands."},
   {"at": 158.50, "text": "In a hospital gown, she smiles."},
-  {"at": 172.25, "text": "A green crescent moon glows through the clouds."}
+  {"at": 163.50, "text": "A tear falls from his bowed face."},
+  {"at": 165.90, "text": "From high above, the team stands in a ring around them on the paving stones."},
+  {"at": 170.00, "text": "A green crescent moon glows through the clouds, the rest of its disc dim."}
  ]
 }

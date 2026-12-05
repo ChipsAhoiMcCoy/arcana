@@ -23,9 +23,9 @@
   {"at": 103.1, "text": "Lightning runs down her legs."},
   {"at": 106.7, "text": "She drops to her knees."},
   {"at": 108.2, "text": "Her axe clatters down. The glow in her mask dies."},
-  {"at": 114.8, "text": "Her mask lifts."},
-  {"at": 119.6, "text": "Beneath it, a girl's face: short dark hair, red eyes."},
-  {"at": 122.75, "text": "Your eyes dim to gray."},
+  {"at": 114.8, "text": "Unmasked: short dark hair, red eyes."},
+  {"at": 119.6, "text": "You stare at her, lips parted, steam rising beside you."},
+  {"at": 122.75, "text": "Your eyes dim to grey."},
   {"at": 124.6, "text": "The room tints red, then tilts and spins."}
  ]
 }

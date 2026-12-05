@@ -4,7 +4,8 @@
  "cues": [
   {"at": 0.50, "text": "A beam joins Tartarus's peak to a vast disc above, and a ring of green light bursts outward."},
   {"at": 4.80, "text": "The team lies scattered on the round summit, ringed by winged pillars."},
-  {"at": 8.00, "text": "Yukari strains on all fours beside you."},
+  {"at": 8.00, "text": "Yukari strains on all fours beside you, then you push yourself up, stand and step past her."},
+  {"at": 23.70, "text": "You walk past Mitsuru, Ken and Koromaru."},
   {"at": 26.25, "text": "Your shoes cross the glowing floor, then you float up toward the red eye."},
   {"at": 52.30, "text": "You float up through darkness, past the eye's red rim and silver plates."},
   {"at": 56.60, "text": "In the dark, you stand with light rising on your face, and blue streaks rush past as you look up."},

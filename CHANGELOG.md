@@ -6,7 +6,7 @@
 
 - With the game's Auto on and your screen reader reading a 3D scene's descriptions, a description box now goes on after about the time a screen reader takes to read it (2 seconds, or 0.06 seconds per character for a longer one). It used to wait as long as the game's Auto waits on a page without a voice, an eighth of a second per character, so a long description sat in silence for several seconds after it was read, which sounded as if Auto had stopped.
 
-- The summer island trip's movies say more. The ferry and the beach were held to a few descriptions because every laugh and wordless reaction counted as dialogue the narrator must not talk over; a description may now run over a laugh or a gasp (never over words), so the ferry gains one more and the beach goes from four to seven. The movie with the recorded message now leaves every line of it clear: three short descriptions that ran over its words are gone.
+- The summer island trip's movies say more. The ferry and the beach were held to a few descriptions because every laugh and wordless reaction counted as dialogue the narrator must not talk over; a description may now run over a laugh or a gasp (never over words), so the ferry gains one more and the beach goes from four to six. Each such moment was listened to first: a line with no English subtitle is often spoken words all the same, and those stay clear. The movie with the recorded message now leaves every line of it clear: three short descriptions that ran over its words are gone. Nine later story movies gain descriptions the same way (22 more in all, and many existing ones fuller or better placed); a few moved off the end of a spoken line.
 
 ### Fixed
 

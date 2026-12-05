@@ -18,5 +18,5 @@
 134.400	4.109	14.mp3	Her Persona rises over her: a giant in glowing blue armour, its lance crackling with lightning.
 154.900	2.506	15.mp3	Her Persona charges down the road lance first, lightning trailing.
 157.900	2.718	16.mp3	Ryoji stands his ground before it, and light blazes up where they meet.
-164.700	1.460	17.mp3	A blazing white sphere swells.
+164.650	3.238	17.mp3	A blazing white sphere swallows her Persona and sweeps over Aigis.
 168.150	3.410	18.mp3	Aigis stands smoking on the bridge, one eye and her chest glowing red.
