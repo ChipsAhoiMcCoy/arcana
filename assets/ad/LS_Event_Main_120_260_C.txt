@@ -1,6 +1,6 @@
 #scene LS_Event_Main_120_260_C
-0.050	9.498	00.mp3	The Shadows are gone. In the entrance hall, Fuuka stands with the Evoker clasped in her hands and Natsuki on her knees beside her, as her Persona fades away.
-4.350	1.864	01.mp3	You and the others walk over to them.
-7.700	1.753	02.mp3	Fuuka turns around to Natsuki.
-11.520	6.915	03.mp3	Fuuka's eyes close and she collapses to the floor. You and Akihiko kneel beside her, and Natsuki crawls to her side.
-22.700	4.831	04.mp3	Natsuki kneels beside Fuuka, sitting back on her heels with her head bowed, crying.
+0.050	0.000	-	The Shadows are gone. In the entrance hall, Fuuka stands with the Evoker clasped in her hands and Natsuki on her knees beside her, as her Persona fades away.
+4.350	0.000	-	You and the others walk over to them.
+7.700	0.000	-	Fuuka turns around to Natsuki.
+11.520	0.000	-	Fuuka's eyes close and she collapses to the floor. You and Akihiko kneel beside her, and Natsuki crawls to her side.
+22.700	0.000	-	Natsuki kneels beside Fuuka, sitting back on her heels with her head bowed, crying.

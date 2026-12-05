@@ -1,2 +1,2 @@
 #scene LS_BtlEvent701_999
-0.100	4.186	00.mp3	The Shadow flings out her arms and breaks apart into black flakes and paper.
+0.100	0.000	-	The Shadow flings out her arms and breaks apart into black flakes and paper.

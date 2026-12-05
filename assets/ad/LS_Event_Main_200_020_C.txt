@@ -1,2 +1,2 @@
 #scene LS_Event_Main_200_020_C
-0.000	2.580	00.mp3	Your room in the dorm. You lie asleep in bed.
+0.000	0.000	-	Your room in the dorm. You lie asleep in bed.

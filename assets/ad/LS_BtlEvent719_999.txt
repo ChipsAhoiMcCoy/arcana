@@ -1,2 +1,2 @@
 #scene LS_BtlEvent719_999
-0.100	3.775	00.mp3	The Shadow is gone. Takaya stands apart from you and Shinjiro.
+0.100	0.000	-	The Shadow is gone, leaving a dark stain. Takaya stands apart from you and Shinjiro.

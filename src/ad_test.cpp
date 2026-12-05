@@ -9,6 +9,7 @@
 #include "ue/ue.h"
 #include <windows.h>
 #include <cstdio>
+#include <cstring>
 #include <format>
 
 namespace p3a::ad {
@@ -335,6 +336,7 @@ std::string selftest(const std::string& filter) {
       double at = 0, dur = 0;
       char file[64] = {};
       if (sscanf(line, "%lf\t%lf\t%63[^\t]", &at, &dur, file) < 3) continue;
+      if (strcmp(file, "-") == 0) continue;   // a 3D scene's description: text for the screen reader, no clip
       std::vector<float> v;
       ++clips;
       bool ok = audio::decode_mono(data_dir() + key + "\\" + file, v);

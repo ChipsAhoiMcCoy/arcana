@@ -1,7 +1,7 @@
 #scene LS_Event_Main_200_050_B
-0.050	5.070	00.mp3	Chidori staggers and sinks to the ground. Junpei runs to her and kneels at her side.
-10.700	4.905	01.mp3	At the top of the steps, Takaya and Jin walk into view and stand looking down at you all.
-19.350	3.614	02.mp3	Junpei gets to his feet beside Chidori and faces Takaya.
-24.350	4.211	03.mp3	Takaya draws a revolver from his waistband and levels it at Junpei.
-25.050	1.031	04.mp3	Takaya fires.
-27.350	4.236	05.mp3	Junpei sways, drops to his knees beside Chidori and falls face down.
+0.050	0.000	-	Chidori staggers and sinks to the ground. Junpei runs to her and kneels at her side.
+10.700	0.000	-	At the top of the steps, Takaya and Jin walk into view and stand looking down at you all.
+19.350	0.000	-	Junpei gets to his feet beside Chidori and faces Takaya.
+24.350	0.000	-	Takaya draws a revolver from his waistband and levels it at Junpei.
+25.050	0.000	-	Takaya fires.
+27.350	0.000	-	Junpei sways, drops to his knees beside Chidori and falls face down.

@@ -1,2 +1,2 @@
 #scene LS_BtlEvent708_600
-0.100	4.469	00.mp3	Sparks run along the hanging giant's chains; the praying statues rise again.
+0.100	0.000	-	Sparks run along the hanging giant's chains; the praying statues rise again.

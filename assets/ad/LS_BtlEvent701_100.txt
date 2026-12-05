@@ -1,2 +1,2 @@
 #scene LS_BtlEvent701_100
-1.900	3.334	00.mp3	The Shadow touches her lips. Sparks stream past the window.
+1.900	0.000	-	The Shadow touches her lips. Sparks stream past the window.

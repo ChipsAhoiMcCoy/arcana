@@ -510,9 +510,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	O leitor de tela lê as legendas dos vídeos e das cenas conforme aparecem. Elas ficam no registro de qualquer forma.
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	O que aparece na tela nos vídeos animados da história é descrito entre as falas: pela voz de um narrador, ou lido pelo leitor de tela.
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	O que aparece na tela nas cenas da história feitas no motor 3D do jogo é descrito entre as falas. Suprimir descrições repetidas: uma descrição que você já ouviu não é lida de novo, então uma cena que se repete, um turno de trabalho ou uma refeição, é descrita só da primeira vez.
-Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader.	Quem lê as descrições das cenas 3D: a voz de um narrador, ou o seu leitor de tela.
-The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines.	O narrador das cenas 3D da história lê 25, 50 ou 75 por cento mais rápido, no mesmo tom. Desativado, na velocidade normal. Os vídeos animados mantêm a velocidade normal: suas descrições são cronometradas entre as falas.
-How loud the narrator of movies and scenes is.	O volume do narrador dos vídeos e das cenas.
+How loud the narrator of the animated movies is.	O volume do narrador dos vídeos animados.
 Lists the mod's keys, to change them.	Lista as teclas do mod, para mudá-las.
 Read all keys	Ler todas as teclas
 Reads every mod key at once.	Lê todas as teclas do mod de uma vez.
@@ -609,11 +607,6 @@ When a line ends	Quando uma fala termina
 Read subtitles	Ler legendas
 Movies	Vídeos
 3D scenes	Cenas 3D
-3D scenes read by	Cenas 3D lidas por
-Faster narrator in 3D scenes	Narrador mais rápido nas cenas 3D
-25 percent	25 por cento
-50 percent	50 por cento
-75 percent	75 por cento
 suppress repeated descriptions	suprimir descrições repetidas
 narrator's voice	voz do narrador
 screen reader	leitor de tela

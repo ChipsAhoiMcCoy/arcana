@@ -1,3 +1,3 @@
 #scene LS_BtlPc08FirstSummon
 #wait
-0.100	14.943	00.mp3	Ken, small beside the others, holds his Evoker upright in both hands before his face, its muzzle pressed to his forehead. His eyes squeeze shut and his teeth show in a strained grin as blue light gathers on him. Then he opens his eyes.
+0.100	0.000	-	Ken, small beside the others, holds his Evoker upright in both hands before his face, its muzzle pressed to his forehead. His eyes squeeze shut and his teeth show in a strained grin as blue light gathers on him. Then he opens his eyes.

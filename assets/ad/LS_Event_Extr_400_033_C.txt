@@ -1,5 +1,5 @@
 #scene LS_Event_Extr_400_033_C
-0.000	5.131	00.mp3	You walk Koromaru into Naganaki Shrine. He stops short and growls at someone ahead.
-4.030	5.188	01.mp3	Takaya steps out toward you. You take a fighting stance, Koromaru bristling beside you.
-8.170	6.513	02.mp3	Takaya turns his back and walks off up the shrine path. You lower your guard, and Koromaru turns and looks up at you.
-15.200	2.826	03.mp3	You set off after Takaya, Koromaru following.
+0.000	0.000	-	You walk Koromaru into Naganaki Shrine. He stops short and growls at someone ahead.
+4.030	0.000	-	Takaya steps out toward you. You take a fighting stance, Koromaru bristling beside you.
+8.170	0.000	-	Takaya turns his back and walks off up the shrine path. You lower your guard, and Koromaru turns and looks up at you.
+15.200	0.000	-	You set off after Takaya, Koromaru following.

@@ -1,5 +1,5 @@
 #scene LS_Event_Extr_400_080_C
-0.000	3.814	00.mp3	In a back alley, a man in a suit stands waiting. You walk up to him.
-4.530	4.714	01.mp3	You walk past him, deeper into the alley, to where Takaya waits beside some bins.
-14.000	6.622	02.mp3	Takaya draws a revolver from his belt and turns it over in his hand as he talks, then tucks it back into his belt.
-32.700	4.128	03.mp3	Takaya walks past you and away, the revolver tucked back in his belt.
+0.000	0.000	-	In a back alley, a man in a suit stands waiting. You walk up to him.
+4.530	0.000	-	You walk past him, deeper into the alley, to where Takaya waits beside some bins.
+14.000	0.000	-	Takaya draws a revolver from his belt and turns it over in his hand as he talks, then tucks it back into his belt.
+32.700	0.000	-	Takaya walks past you and away, the revolver tucked back in his belt.

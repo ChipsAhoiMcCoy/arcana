@@ -1,2 +1,2 @@
 #scene LS_BtlEvent707_300
-0.100	3.660	00.mp3	The caged woman sinks to the ground and slumps inside her cage.
+0.100	0.000	-	The caged woman sinks to the ground and slumps inside her cage.

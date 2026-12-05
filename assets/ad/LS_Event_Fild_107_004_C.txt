@@ -1,2 +1,2 @@
 #scene LS_Event_Fild_107_004_C
-0.200	3.678	00.mp3	The girl from the pier runs on ahead of you again, deeper into the woods.
+0.200	0.000	-	The girl from the pier runs on ahead of you again, deeper into the woods.

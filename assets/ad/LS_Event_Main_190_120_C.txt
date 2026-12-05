@@ -1,4 +1,4 @@
 #scene LS_Event_Main_190_120_C
-0.050	10.022	00.mp3	In the dorm lounge, you sit on the sofas with Akihiko, Yukari, Junpei, Fuuka, Ken and Koromaru. Akihiko sits in an armchair with his arms folded.
-21.550	4.503	01.mp3	The meeting breaks up. Yukari gets up and walks off, and Fuuka goes after her.
-25.850	4.323	02.mp3	Yukari stops and turns around. Fuuka catches up and hands her something.
+0.050	0.000	-	In the dorm lounge, you sit on the sofas with Akihiko, Yukari, Junpei, Fuuka, Ken and Koromaru. Akihiko sits in an armchair with his arms folded.
+21.550	0.000	-	The meeting breaks up. Yukari gets up and walks off, and Fuuka goes after her.
+25.850	0.000	-	Yukari stops and turns around. Fuuka catches up and hands her something.

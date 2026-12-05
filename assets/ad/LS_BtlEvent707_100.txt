@@ -1,2 +1,2 @@
 #scene LS_BtlEvent707_100
-0.100	3.938	00.mp3	The caged woman flings a rose; petals and light ring the metal beast.
+0.100	0.000	-	The caged woman flings a rose; petals and light ring the metal beast.

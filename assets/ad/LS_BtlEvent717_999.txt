@@ -1,2 +1,2 @@
 #scene LS_BtlEvent717_999
-0.100	5.327	00.mp3	Flames burst over Jin's chest. He drops his briefcase, kneels, and falls face down.
+0.100	0.000	-	Flames burst over Jin's chest. He drops his briefcase, kneels, and falls face down.

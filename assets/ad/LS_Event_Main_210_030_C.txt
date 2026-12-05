@@ -1,2 +1,2 @@
 #scene LS_Event_Main_210_030_C
-0.030	6.252	00.mp3	Naganaki Shrine. You stand together with the others among the New Year crowd, the girls still in their kimonos.
+0.030	0.000	-	Naganaki Shrine. You stand together with the others among the New Year crowd, the girls still in their kimonos.

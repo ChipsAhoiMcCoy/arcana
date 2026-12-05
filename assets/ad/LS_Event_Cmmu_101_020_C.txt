@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_101_020_C
-0.000	4.077	00.mp3	At Hagakure Ramen, you and Kenji eat side by side at the counter.
+0.000	0.000	-	At Hagakure Ramen, you and Kenji eat side by side at the counter.

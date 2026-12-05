@@ -1,5 +1,5 @@
 #scene LS_Event_Main_190_330_C
-1.170	8.114	00.mp3	You sit on a long bench with Akihiko, Ryoji and Junpei, bags at your feet, while other students wait around you. A teacher walks past.
-12.000	3.409	01.mp3	Yukari, Fuuka and Aigis walk up and stop in front of the bench.
-16.670	6.753	02.mp3	The three girls look at the four of you without a word. Then Yukari turns and walks away, and Fuuka and Aigis follow her.
-28.030	7.063	03.mp3	You and the others straighten up on the bench. Mitsuru walks past with her eyes closed, never looking at you, and keeps going.
+1.170	0.000	-	You sit on a long bench with Akihiko, Ryoji and Junpei, bags at your feet, while other students wait around you. A teacher walks past.
+12.000	0.000	-	Yukari, Fuuka and Aigis walk up and stop in front of the bench.
+16.670	0.000	-	The three girls look at the four of you without a word. Then Yukari turns and walks away, and Fuuka and Aigis follow her.
+28.030	0.000	-	You and the others straighten up on the bench. Mitsuru walks past with her eyes closed, never looking at you, and keeps going.

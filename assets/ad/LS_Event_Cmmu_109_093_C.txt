@@ -1,4 +1,4 @@
 #scene LS_Event_Cmmu_109_093_C
-0.000	4.750	00.mp3	You and Chihiro walk into the student council room, where Mitsuru stands waiting for you.
-25.500	6.634	01.mp3	Chihiro spins around and runs out of the room, leaving her bag on the floor. Mitsuru reaches a hand out after her.
-45.800	6.634	02.mp3	Chihiro spins around and runs out of the room, leaving her bag on the floor. Mitsuru reaches a hand out after her.
+0.000	0.000	-	You and Chihiro walk into the student council room, where Mitsuru stands waiting for you.
+25.500	0.000	-	Chihiro spins around and runs out of the room, leaving her bag on the floor. Mitsuru reaches a hand out after her.
+45.800	0.000	-	Chihiro spins around and runs out of the room, leaving her bag on the floor. Mitsuru reaches a hand out after her.

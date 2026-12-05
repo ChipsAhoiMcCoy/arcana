@@ -1,2 +1,2 @@
 #scene LS_BtlEvent702_900
-0.100	4.505	00.mp3	The king Shadow sways, then pitches forward and lies face down beside his sword.
+0.100	0.000	-	The king Shadow sways, then pitches forward and lies face down beside his sword.

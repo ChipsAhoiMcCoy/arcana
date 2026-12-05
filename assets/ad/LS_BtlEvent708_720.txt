@@ -1,2 +1,2 @@
 #scene LS_BtlEvent708_720
-0.100	2.757	00.mp3	The hanging giant jolts in blue sparks and sways.
+0.100	0.000	-	The hanging giant jolts in blue sparks and sways.

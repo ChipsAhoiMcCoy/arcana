@@ -1,4 +1,4 @@
 #scene LS_Event_Extr_400_027_C
-0.000	3.866	00.mp3	The Shadow is gone. You lower your guard and face Takaya on the bridge.
-3.500	4.320	01.mp3	Takaya walks past you and stops with his back to you. You walk up behind him.
-20.030	6.623	02.mp3	Takaya walks off along the bridge. Mitsuru rides up on a motorcycle, stops beside you and takes off her helmet.
+0.000	0.000	-	The Shadow is gone. You lower your guard and face Takaya on the bridge.
+3.500	0.000	-	Takaya walks past you and stops with his back to you. You walk up behind him.
+20.030	0.000	-	Takaya walks off along the bridge. Mitsuru rides up on a motorcycle, stops beside you and takes off her helmet.

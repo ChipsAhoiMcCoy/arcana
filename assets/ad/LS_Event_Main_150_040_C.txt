@@ -1,2 +1,2 @@
 #scene LS_Event_Main_150_040_C
-0.050	1.948	00.mp3	You are asleep in bed in your dorm room.
+0.050	0.000	-	You are asleep in bed in your dorm room.

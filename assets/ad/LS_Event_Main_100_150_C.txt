@@ -1,4 +1,4 @@
 #scene LS_Event_Main_100_150_C
-0.000	7.092	00.mp3	The dorm lounge. Mitsuru sits on the sofa reading a book. Akihiko, a bandage on his brow, walks up behind her.
-5.720	2.251	01.mp3	Akihiko walks off toward the front door.
-9.170	3.952	02.mp3	The door shuts behind him. Mitsuru closes her eyes, disappointed.
+0.000	0.000	-	The dorm lounge. Mitsuru sits on the sofa reading a book. Akihiko, a bandage on his brow, walks up behind her.
+5.720	0.000	-	Akihiko walks off toward the front door.
+9.170	0.000	-	The door shuts behind him. Mitsuru closes her eyes, disappointed.

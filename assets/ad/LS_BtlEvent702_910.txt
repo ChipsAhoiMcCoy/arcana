@@ -1,2 +1,2 @@
 #scene LS_BtlEvent702_910
-0.100	3.935	00.mp3	The queen Shadow staggers, flings out her arms, and sprawls face down.
+0.100	0.000	-	The queen Shadow staggers, flings out her arms, and sprawls face down.

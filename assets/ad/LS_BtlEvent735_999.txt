@@ -1,2 +1,2 @@
 #scene LS_BtlEvent735_999
-0.100	3.717	00.mp3	The Shadow is gone. Beside Yukari, you push up onto one knee.
+0.100	0.000	-	The Shadow is gone. Beside Yukari, you push up onto one knee.

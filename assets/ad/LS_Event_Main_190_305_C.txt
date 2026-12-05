@@ -1,3 +1,3 @@
 #scene LS_Event_Main_190_305_C
-0.000	4.023	00.mp3	Back inside the Godaigo Inn, you and Akihiko walk along a corridor.
-3.500	4.529	01.mp3	Something hits the floor with a thud nearby. You and Akihiko turn toward the sound.
+0.000	0.000	-	Back inside the Godaigo Inn, you and Akihiko walk along a corridor.
+3.500	0.000	-	Something hits the floor with a thud nearby. You and Akihiko turn toward the sound.

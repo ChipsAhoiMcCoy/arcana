@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_007_010_C
-0.000	5.656	00.mp3	Naganaki Shrine. You and Aigis walk up to the foot of the stone steps and stop side by side.
+0.000	0.000	-	Naganaki Shrine. You and Aigis walk up to the foot of the stone steps and stop side by side.

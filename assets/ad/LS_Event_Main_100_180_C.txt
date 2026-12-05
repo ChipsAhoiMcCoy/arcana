@@ -1,2 +1,2 @@
 #scene LS_Event_Main_100_180_C
-0.000	10.468	00.mp3	A back alley by the station. Young people stand around in twos and threes, talking. A man in a suit sits slumped on some steps, head down, a radio beside him.
+0.000	0.000	-	A back alley by the station. Young people stand around in twos and threes, talking. A man in a suit sits slumped on some steps, head down, a radio beside him.

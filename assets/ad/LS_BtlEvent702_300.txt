@@ -1,3 +1,3 @@
 #scene LS_BtlEvent702_300
 #wait
-1.000	18.203	00.mp3	Inside the glowing dome of her Persona's skirt, Fuuka lowers her clasped hands and looks down at her open palms, lips parted. She wears a white cardigan over a teal turtleneck and a dark skirt, her short teal hair framing her face. Beside her, Natsuki still crouches, clutching her head in both hands.
+1.000	0.000	-	Inside the glowing dome of her Persona's skirt, Fuuka lowers her clasped hands and looks down at her open palms, lips parted. She wears a white cardigan over a teal turtleneck and a dark skirt, her short teal hair framing her face. Beside her, Natsuki still crouches, clutching her head in both hands.

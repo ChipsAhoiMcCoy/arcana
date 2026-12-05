@@ -1,2 +1,2 @@
 #scene LS_BtlEvent702_930
-0.100	4.826	00.mp3	The king Shadow topples beside the fallen queen, and both crumble into black flakes.
+0.100	0.000	-	The king Shadow topples beside the fallen queen, and both crumble into black flakes.

@@ -1,4 +1,4 @@
 #scene LS_Event_Main_200_030_C
-0.000	10.037	00.mp3	The command room on the dorm's fourth floor. Fuuka's Persona looms over the room with Fuuka inside it, and you run in with the others and Koromaru to gather around her.
-20.170	2.160	01.mp3	Junpei turns and runs out of the room.
-24.000	3.076	02.mp3	The door shuts behind him. The others turn to look at you.
+0.000	0.000	-	The command room on the dorm's fourth floor. Fuuka's Persona looms over the room with Fuuka inside it, and you run in with the others and Koromaru to gather around her.
+20.170	0.000	-	Junpei turns and runs out of the room.
+24.000	0.000	-	The door shuts behind him. The others turn to look at you.

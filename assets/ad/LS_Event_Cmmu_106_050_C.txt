@@ -1,4 +1,4 @@
 #scene LS_Event_Cmmu_106_050_C
-0.000	6.957	00.mp3	On the school's sports field, laid out with cones, you and Yuko watch the children run. A girl sprints over to Yuko.
-21.600	2.825	01.mp3	Yuko strides over to the boys, and you follow her.
-30.700	1.929	02.mp3	The two boys run back off together.
+0.000	0.000	-	On the school's sports field, laid out with cones, you and Yuko watch the children run. A girl sprints over to Yuko.
+21.600	0.000	-	Yuko strides over to the boys, and you follow her.
+30.700	0.000	-	The two boys run back off together.

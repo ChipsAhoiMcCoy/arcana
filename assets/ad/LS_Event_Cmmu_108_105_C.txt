@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_108_105_C
-1.200	4.239	00.mp3	On the school rooftop, Keisuke holds out a letter. You step over and take it.
+1.200	0.000	-	On the school rooftop, Keisuke holds out a letter. You step over and take it.

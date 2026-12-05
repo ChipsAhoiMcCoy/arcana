@@ -1,6 +1,6 @@
 #scene LS_Event_Cmmu_010_025_C
-0.030	7.575	00.mp3	Outside the dorm, at the foot of its front steps. You and Shinjiro walk up just as Mitsuru steps over to meet you, her bag in hand.
-25.170	2.012	01.mp3	Akihiko walks up to the three of you.
-33.330	4.686	02.mp3	Shinjiro turns away and goes up the steps into the dorm; the door shuts behind him.
-38.500	4.963	03.mp3	Mitsuru turns and hurries into the dorm after him, leaving you and Akihiko outside.
-52.500	4.371	04.mp3	You turn and walk past Akihiko into the dorm, leaving him standing outside.
+0.030	0.000	-	Outside the dorm, at the foot of its front steps. You and Shinjiro walk up just as Mitsuru steps over to meet you, her bag in hand.
+25.170	0.000	-	Akihiko walks up to the three of you.
+33.330	0.000	-	Shinjiro turns away and goes up the steps into the dorm; the door shuts behind him.
+38.500	0.000	-	Mitsuru turns and hurries into the dorm after him, leaving you and Akihiko outside.
+52.500	0.000	-	You turn and walk past Akihiko into the dorm, leaving him standing outside.

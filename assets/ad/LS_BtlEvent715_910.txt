@@ -1,2 +1,2 @@
 #scene LS_BtlEvent715_910
-0.100	4.621	00.mp3	Jin sways, drops his briefcase and grenade, and falls face down on the road.
+0.100	0.000	-	Jin sways, drops his briefcase and grenade, and falls face down on the road.

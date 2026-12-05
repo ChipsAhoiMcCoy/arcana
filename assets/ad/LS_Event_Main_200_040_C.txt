@@ -1,6 +1,6 @@
 #scene LS_Event_Main_200_040_C
-0.050	5.868	00.mp3	At the foot of Tartarus, Chidori stands on the steps with her back turned. Junpei runs up behind her.
-6.550	2.660	01.mp3	Chidori turns around to face Junpei, scowling.
-11.550	7.035	02.mp3	Chidori whirls and flings a hatchet on a long chain at Junpei. It lashes past him, and she draws it back into her hand.
-14.850	4.024	03.mp3	You and the others run up behind Junpei and take your battle stances.
-18.200	1.928	04.mp3	Chidori puts an Evoker to her head.
+0.050	0.000	-	At the foot of Tartarus, Chidori stands on the steps with her back turned. Junpei runs up behind her.
+6.550	0.000	-	Chidori turns around to face Junpei, scowling.
+11.550	0.000	-	Chidori whirls and flings a hatchet on a long chain at Junpei. It lashes past him, and she draws it back into her hand.
+14.850	0.000	-	You and the others run up behind Junpei and take your battle stances.
+18.200	0.000	-	Chidori puts an Evoker to her head.

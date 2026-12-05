@@ -1,4 +1,4 @@
 #scene LS_Event_Cmmu_105_080_C
-0.000	6.495	00.mp3	On the athletic field, you and Yuko stand with Kazushi and a few teammates; another sits on a bench nearby.
-1.200	3.861	01.mp3	Kazushi turns around as the track team advisor strides up to him.
-11.050	5.438	02.mp3	With the advisor gone, Kazushi walks off. Yuko frowns after him, then comes over to you.
+0.000	0.000	-	On the athletic field, you and Yuko stand with Kazushi and a few teammates; another sits on a bench nearby.
+1.200	0.000	-	Kazushi turns around as the track team advisor strides up to him.
+11.050	0.000	-	With the advisor gone, Kazushi walks off. Yuko frowns after him, then comes over to you.

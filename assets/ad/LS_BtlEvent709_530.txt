@@ -1,2 +1,2 @@
 #scene LS_BtlEvent709_530
-0.100	2.702	00.mp3	The Avatar's wings blaze red with glowing eyes.
+0.100	0.000	-	The Avatar's wings blaze red with glowing eyes.

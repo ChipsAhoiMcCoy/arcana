@@ -9,7 +9,7 @@ enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles,
-          AudioDescription, TheurgyDescription, SceneDescription, SceneVoice, SceneSpeed,
+          AudioDescription, TheurgyDescription, SceneDescription,
           MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
           MenuSpeed, Language, CheckUpdates, Count };
 int get(Id id);   // the value: 0/1, meters, percent, milliseconds or a choice's index
@@ -20,15 +20,14 @@ enum Voiced { VoicedRead, VoicedName, VoicedSilent };
 enum EndSound { EndNext, EndPage, EndMessage, EndCursor, EndOff };
 // SonarScope: which points of interest the sonar sounds for.
 enum Scope { ScopeAll, ScopeCategory, ScopeSelected };
-// AudioDescription (the animated movies), TheurgyDescription (a Theurgy's scene in battle) and SceneVoice (story scenes in the 3D engine): how a description is given,
-// by the narrator's recorded voice or as text to the screen reader (ad.cpp). SceneVoice offers no DescOff: that is
-// SceneDescription's.
+// AudioDescription (the animated movies): how a description is given, by the narrator's recorded voice or as text to
+// the screen reader (ad.cpp). A scene in the 3D engine (a story scene, a battle's scene, a Theurgy) is always read by the
+// screen reader since 2026-12-05 (the user's call: the narrator only for the animated movies); TheurgyDescription is on
+// or off, SceneDescription on, once or off.
 enum Description { DescOff, DescAudio, DescReader };
 // SceneDescription: whether the 3D scenes are described, and SceneOnce: a description already heard is not read
 // again (core/heard_cues, ad.cpp).
 enum SceneMode { SceneOff, SceneOn, SceneOnce };
-// SceneSpeed: how much faster the narrator reads a 3D scene's descriptions (0 off, then 25, 50, 75 percent; ad.cpp).
-inline double scene_speed_factor(int v) { return 1.0 + 0.25 * v; }
 // WallTones: when the tones play (walltones::set_mode). A saved 1 from the old on/off toggle is WallMoving.
 enum WallMode { WallOff, WallMoving, WallContinuous };
 void set(Id id, int value);   // applies it (wall tones, volume) and saves

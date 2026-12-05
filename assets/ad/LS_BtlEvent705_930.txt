@@ -1,2 +1,2 @@
 #scene LS_BtlEvent705_930
-0.100	4.038	00.mp3	The winged turret drops beside the hull; both crumble into black flakes.
+0.100	0.000	-	The winged turret drops beside the hull; both crumble into black flakes.

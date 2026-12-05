@@ -1,4 +1,4 @@
 #scene LS_Event_Cmmu_103_020_C
-0.030	5.089	00.mp3	You come back to Bookworms. Bunkichi smiles when he sees you, with Mitsuko beside him.
-15.550	2.632	01.mp3	Mitsuko hands you two pieces of melon bread.
-21.550	5.641	02.mp3	Mitsuko's face falls and she lowers her eyes. A moment later, Bunkichi's smile fades too.
+0.030	0.000	-	You come back to Bookworms. Bunkichi smiles when he sees you, with Mitsuko beside him.
+15.550	0.000	-	Mitsuko hands you two pieces of melon bread.
+21.550	0.000	-	Mitsuko's face falls and she lowers her eyes. A moment later, Bunkichi's smile fades too.

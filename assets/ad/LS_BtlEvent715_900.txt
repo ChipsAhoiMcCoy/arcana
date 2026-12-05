@@ -1,2 +1,2 @@
 #scene LS_BtlEvent715_900
-0.100	4.232	00.mp3	Takaya staggers, flings his arms wide and falls back onto the roadway.
+0.100	0.000	-	Takaya staggers, flings his arms wide and falls back onto the roadway.

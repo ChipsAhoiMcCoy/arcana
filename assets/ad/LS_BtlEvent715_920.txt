@@ -1,2 +1,2 @@
 #scene LS_BtlEvent715_920
-0.100	4.958	00.mp3	Takaya staggers, flings his arms wide and falls back on the road, beside Jin.
+0.100	0.000	-	Takaya staggers, flings his arms wide and falls back on the road, beside Jin.

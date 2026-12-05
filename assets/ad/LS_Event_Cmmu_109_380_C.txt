@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_109_380_C
-0.000	5.186	00.mp3	At a café in Paulownia Mall, you sit across a table from Chihiro. She looks downcast.
+0.000	0.000	-	At a café in Paulownia Mall, you sit across a table from Chihiro. She looks downcast.

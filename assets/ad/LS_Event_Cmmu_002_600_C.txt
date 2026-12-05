@@ -1,4 +1,4 @@
 #scene LS_Event_Cmmu_002_600_C
-0.050	5.805	00.mp3	The movie theater lobby. You and Yukari stand by the snack counter, Yukari with her bag in hand.
-3.050	5.368	01.mp3	In the screening room, you and Yukari sit side by side among the audience, watching the film.
-8.850	3.989	02.mp3	Afterwards, you and Yukari stand at the snack counter in the lobby again.
+0.050	0.000	-	The movie theater lobby. You and Yukari stand by the snack counter, Yukari with her bag in hand.
+3.050	0.000	-	In the screening room, you and Yukari sit side by side among the audience, watching the film.
+8.850	0.000	-	Afterwards, you and Yukari stand at the snack counter in the lobby again.

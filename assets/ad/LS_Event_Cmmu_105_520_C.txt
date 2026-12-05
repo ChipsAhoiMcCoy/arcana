@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_105_520_C
-0.000	8.048	00.mp3	The school athletic field. You stand beside the track as runners sprint past, Kazushi among them, while Yuko watches from the side.
+0.000	0.000	-	The school athletic field. You stand beside the track as runners sprint past, Kazushi among them, while Yuko watches from the side.

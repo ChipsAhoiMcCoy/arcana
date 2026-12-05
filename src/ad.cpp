@@ -17,15 +17,15 @@
 // A 3D scene's description once heard (its box closed by Enter or Auto, or its narration played to its end) is
 // recorded in seen-descriptions.txt beside the settings (core/heard_cues); with SceneDescription on "suppress repeated
 // descriptions" a scene is loaded without the ones heard. Movies are not recorded.
-// SceneSpeed: a 3D scene's narrator reads faster. Its clips are sped up as they are decoded (core/time_stretch keeps
-// the pitch) and its cues' lengths shortened to match; a movie's clips keep their speed (they are timed to its gaps).
+// A scene in the 3D engine (a story scene, a battle's scene, a Theurgy) is read by the screen reader only, since
+// 2026-12-05 (the user's call: the narrator's voice is for the animated movies alone). Its assets/ad/<key>.txt has no
+// clips ("-" for the clip, 0 for the length).
 #include "ad.h"
 #include "ad_internal.h"
 #include "event_skip.h"
 #include "audio.h"
 #include "core/ad_schedule.h"
 #include "core/heard_cues.h"
-#include "core/time_stretch.h"
 #include "mod.h"
 #include "core/strings.h"
 #include "core/lang.h"
@@ -73,7 +73,6 @@ bool g_was_playing = false;
 std::string g_key;                  // the movie we last set up for (with or without descriptions)
 int g_mode = settings::DescOff;     // how its descriptions are given (settings::Description)
 bool g_once = false;                // it was loaded without the descriptions already heard (settings::SceneOnce)
-int g_speed = 0;                    // its narrator's speed-up (settings::SceneSpeed; 0 for a movie)
 float g_base_volume = -1, g_volume = -1;
 double g_opening = 0;               // a 3D scene's opening ends (scene seconds): no description starts before it
 // All of the above is the game thread's: the dev routes read it through dev::on_game.
@@ -341,9 +340,8 @@ void mark_heard(const Scene& s, int cue) {
 }
 
 // decode false: the descriptions go to the screen reader, as text; no clip is decoded.
-// scene: a 3D scene (its cues get heard ids); once: the cues already heard are left out; speed > 1: the clips are
-// sped up by it, their pitch kept, and the cues' lengths with them.
-std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scene, bool once, double speed) {
+// scene: a 3D scene (its cues get heard ids); once: the cues already heard are left out.
+std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scene, bool once) {
   FILE* f = fopen((data_dir() + key + ".txt").c_str(), "rb");
   if (!f) return nullptr;
   auto s = std::make_shared<Scene>();
@@ -367,7 +365,7 @@ std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scen
       if (once && heard().heard(key, text)) { ++s->left_out; continue; }   // heard before: left out
       s->heard_ids.push_back(std::move(id));
     }
-    s->cues.push_back({at, speed > 1 ? dur / speed : dur});
+    s->cues.push_back({at, dur});
     s->files.push_back(file);
     s->texts.push_back(decode ? text : core::lang::tr(std::string_view(text)));   // read by the screen reader: in the mod's language
   }
@@ -382,13 +380,10 @@ std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scen
     if (it->scene->ready) { it->thread.join(); it = list.erase(it); }
     else ++it;
   }
-  list.push_back(Decoder{std::thread([s, speed] {
+  list.push_back(Decoder{std::thread([s] {
     for (size_t i = 0; i < s->files.size() && !g_unloading; ++i) {
       auto v = std::make_shared<std::vector<float>>();
-      if (audio::decode_mono(data_dir() + s->key + "\\" + s->files[i], *v)) {
-        if (speed > 1) *v = core::time_stretch(*v, audio::sample_rate(), speed);
-        s->pcm[i] = std::move(v);
-      }
+      if (audio::decode_mono(data_dir() + s->key + "\\" + s->files[i], *v)) s->pcm[i] = std::move(v);
       else ++s->failed;
     }
     s->ready = true;
@@ -781,25 +776,23 @@ bool tick_scene() {
   Clock c = clock();
   bool playing = c.playing;
   if (!playing && !g_was_playing && g_sched.playing() < 0) return false;   // nothing on, nothing finishing
-  // Movies and scenes each have their setting: off, the narrator's voice, or the screen reader. A description
-  // finishing after its movie keeps the mode it started in.
-  // A 3D scene: SceneDescription says whether (and whether once), SceneVoice by whom.
+  // A movie has its setting: off, the narrator's voice, or the screen reader. A scene in the 3D engine is read by the
+  // screen reader, or not described. A description finishing after its movie keeps the mode it started in.
+  // A 3D scene: SceneDescription says whether (and whether once).
   int mode = g_mode;
   bool once = g_once;
-  int speed = g_speed;
-  if (playing && !c.event) { mode = settings::get(settings::AudioDescription); once = false; speed = 0; }
+  if (playing && !c.event) { mode = settings::get(settings::AudioDescription); once = false; }
   if (playing && c.event && !c.theurgy) {
     const int scene = settings::get(settings::SceneDescription);
-    mode = scene == settings::SceneOff ? settings::DescOff : settings::get(settings::SceneVoice);
+    mode = scene == settings::SceneOff ? settings::DescOff : settings::DescReader;
     once = scene == settings::SceneOnce;
-    speed = mode == settings::DescAudio ? settings::get(settings::SceneSpeed) : 0;
   }
   // A Theurgy is not recorded as heard: its box comes every time it is used. Its own setting since 2026-11-29 (the
   // user's call: off without turning the movies' off).
-  if (playing && c.theurgy) { mode = settings::get(settings::TheurgyDescription); once = false; speed = 0; }
+  if (playing && c.theurgy) { mode = settings::on(settings::TheurgyDescription) ? settings::DescReader : settings::DescOff; once = false; }
   // The narrator speaks English only: in another language the descriptions are read by the screen reader, translated
   // (the user's call, 2026-11-23: no generated voices).
-  if (mode == settings::DescAudio && !core::lang::english()) { mode = settings::DescReader; speed = 0; }
+  if (mode == settings::DescAudio && !core::lang::english()) mode = settings::DescReader;
   if (!playing || !c.paused) g_releasing = false;
   if (mode == settings::DescOff) {
     if (g_gate == Gate::Asked) g_gate = Gate::Open;   // a Theurgy undescribed is not held
@@ -807,7 +800,7 @@ bool tick_scene() {
     if (g_was_playing) { stop_all(); g_was_playing = false; g_scene.reset(); g_key.clear(); }
     return false;
   }
-  if (playing && (!g_was_playing || g_key != key_of(c.movie) || mode != g_mode || once != g_once || speed != g_speed)) {
+  if (playing && (!g_was_playing || g_key != key_of(c.movie) || mode != g_mode || once != g_once)) {
     // a movie starts (or the source changed under a running player, or the setting changed): load its
     // descriptions, if it has any
     close_box(g_key == key_of(c.movie));
@@ -817,8 +810,7 @@ bool tick_scene() {
     g_theurgy = c.theurgy;
     g_mode = mode;
     g_once = once;
-    g_speed = speed;
-    auto s = load_scene(g_key, mode == settings::DescAudio, c.event && !c.theurgy, once, settings::scene_speed_factor(speed));
+    auto s = load_scene(g_key, mode == settings::DescAudio, c.event && !c.theurgy, once);
     g_scene = s;
     // a battle scene's description is said to its end when the scene ends under it (the fight goes on)
     g_sched.load(s ? s->cues : std::vector<sched::Cue>{}, c.battle);
@@ -838,9 +830,8 @@ bool tick_scene() {
       log::writef("ad: {} opens at {:.2f} (music {:.2f}, fade in done {:.2f}, first line {:.2f})", g_key, o.end, o.music,
                   o.fade, o.first_line);
     }
-    log::writef("ad: {} {} ({}), {} descriptions{}{}", c.battle ? "battle scene" : c.event ? "scene" : "movie", c.movie, key_of(c.movie), s ? s->cues.size() : 0,
-                s && s->left_out ? std::format(", {} heard before left out", s->left_out) : std::string(),
-                speed ? std::format(", narrator x{:.2f}", settings::scene_speed_factor(speed)) : std::string());
+    log::writef("ad: {} {} ({}), {} descriptions{}", c.battle ? "battle scene" : c.event ? "scene" : "movie", c.movie, key_of(c.movie), s ? s->cues.size() : 0,
+                s && s->left_out ? std::format(", {} heard before left out", s->left_out) : std::string());
   }
   // A Theurgy held before it started waits for its box, or goes at once when it has none (no description, not
   // one that waits).

@@ -1,2 +1,2 @@
 #scene LS_BtlEvent708_710
-0.100	2.833	00.mp3	A statue lies shattered; the hanging giant jolts.
+0.100	0.000	-	A statue lies shattered; the hanging giant jolts.

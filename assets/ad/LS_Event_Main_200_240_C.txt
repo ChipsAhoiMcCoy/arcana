@@ -1,4 +1,4 @@
 #scene LS_Event_Main_200_240_C
-1.700	5.851	00.mp3	The dorm lounge. Ryoji sits on a sofa with the others; you, Mitsuru and Aigis stand nearby.
-6.550	4.715	01.mp3	Ryoji gets up and walks a few steps away from the group, then turns back toward Fuuka.
-16.200	4.728	02.mp3	Ryoji walks out of the lounge as the others watch him go. Then everyone turns to you.
+1.700	0.000	-	The dorm lounge. Ryoji sits on a sofa with the others; you, Mitsuru and Aigis stand nearby.
+6.550	0.000	-	Ryoji gets up and walks a few steps away from the group, then turns back toward Fuuka.
+16.200	0.000	-	Ryoji walks out of the lounge as the others watch him go. Then everyone turns to you.

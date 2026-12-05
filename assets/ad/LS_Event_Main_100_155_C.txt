@@ -1,2 +1,2 @@
 #scene LS_Event_Main_100_155_C
-0.000	13.156	00.mp3	The Iwatodai strip mall, busy with shoppers and students. You walk along it with your bag. Outside a burger shop, Junpei stands chatting with a classmate who sits on a bench. You watch them a moment, then turn and walk on.
+0.000	0.000	-	The Iwatodai strip mall, busy with shoppers and students. You walk along it with your bag. Outside a burger shop, Junpei stands chatting with a classmate who sits on a bench. You watch them a moment, then turn and walk on.

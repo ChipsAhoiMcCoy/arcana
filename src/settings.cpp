@@ -120,23 +120,19 @@ static const Def kDefs[Count] = {
    {strings::kEndNext, strings::kEndPage, strings::kEndMessage, strings::kEndCursor, strings::kOff}},
   // the screen reader reads a cutscene's subtitles (msg.cpp)
   {"subtitles", strings::kSetSubtitles, CatDialogue, strings::kHelpSubtitles, Unit::Toggle, {0, 1}, 0},
-  // the descriptions of the animated story movies and of the story scenes in the 3D engine (ad.cpp): the narrator's
-  // voice or the screen reader. A saved 1 from the old on/off toggle is DescAudio.
+  // the descriptions of the animated story movies (ad.cpp): the narrator's voice or the screen reader. A saved 1 from
+  // the old on/off toggle is DescAudio.
   {"audio_description", strings::kSetAudioDescription, CatDescription, strings::kHelpAudioDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
    {strings::kOff, strings::kDescAudio, strings::kDescReader}},
-  // a Theurgy's scene in battle (ad.cpp), apart from the movies (the user's call, 2026-11-29). A file from before this row
-  // takes the Movies value, which Theurgies followed until then (load()).
-  {"theurgy_description", strings::kSetTheurgyDescription, CatDescription, strings::kHelpTheurgyDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
-   {strings::kOff, strings::kDescAudio, strings::kDescReader}},
-  // the 3D scenes: described, described once (a description heard is not read again), or not; and by whom. The saved
-  // scene_description=2 of the old row (Off / narrator / screen reader) meant the screen reader: load() moves it.
+  // a Theurgy's scene in battle (ad.cpp), apart from the movies (the user's call, 2026-11-29), read by the screen reader
+  // (2026-12-05). A file from before this row takes the Movies value, which Theurgies followed until then (load()); the
+  // narrator's 1 of the old Off / narrator / screen reader row is on, its 2 (not offered) the default, on.
+  {"theurgy_description", strings::kSetTheurgyDescription, CatDescription, strings::kHelpTheurgyDescription, Unit::Toggle, {0, 1}, 1},
+  // the 3D scenes: described, described once (a description heard is not read again), or not; always by the screen
+  // reader. The saved scene_description=2 of the old row (Off / narrator / screen reader) meant the screen reader:
+  // load() moves it.
   {"scene_description", strings::kSetSceneDescription, CatDescription, strings::kHelpSceneDescription, Unit::Choice, {SceneOff, SceneOnce, SceneOn}, SceneOn,
    {strings::kOff, strings::kOn, strings::kSceneOnce}},
-  {"scene_voice", strings::kSetSceneVoice, CatDescription, strings::kHelpSceneVoice, Unit::Choice, {DescAudio, DescReader}, DescAudio,
-   {strings::kOff, strings::kDescAudio, strings::kDescReader}},
-  // the narrator of 3D scenes reads faster, its pitch kept (core/time_stretch, ad.cpp); movies keep their timing
-  {"scene_speed", strings::kSetSceneSpeed, CatDescription, strings::kHelpSceneSpeed, Unit::Choice, {0, 1, 2, 3}, 0,
-   {strings::kOff, strings::kFaster25, strings::kFaster50, strings::kFaster75}},
   {"master_volume", strings::kSetMasterVolume, CatVolume, strings::kHelpMasterVolume, Unit::Percent, kPercents, 100},
   {"sonar_volume", strings::kSetSonarVolume, CatVolume, strings::kHelpSonarVolume, Unit::Percent, kPercents, 50},     // the Sonar bus
   {"wall_volume", strings::kSetWallVolume, CatVolume, strings::kHelpWallVolume, Unit::Percent, kPercents, 50},
@@ -200,19 +196,20 @@ static void load() {
       if (core::parse_setting(line, key, v)) saved.emplace_back(key, v);
     }
     fclose(f);
-    // a file from before scene_voice: its scene_description=2 was the screen reader, not "suppress repeated"
+    // a file from before scene_voice (2026-11-18): its scene_description=2 was the screen reader, not "suppress
+    // repeated". Such a file has no theurgy_description (2026-11-29) either; every file since has (scene_voice is gone
+    // since 2026-12-05).
     const bool voice_saved = std::ranges::any_of(saved, [](const auto& kv) { return kv.first == "scene_voice"; });
     const bool theurgy_saved = std::ranges::any_of(saved, [](const auto& kv) { return kv.first == "theurgy_description"; });
     for (auto [key, v] : saved) {
-      if (key == "scene_description" && v == DescReader && !voice_saved) {
+      if (key == "scene_description" && v == 2 && !voice_saved && !theurgy_saved) {
         g_value[SceneDescription] = SceneOn;
-        g_value[SceneVoice] = DescReader;
         continue;
       }
       for (int i = 0; i < Count; ++i)   // a value the option does not offer (a hand edit) keeps the default
         if (key == kDefs[i].key && std::ranges::find(kDefs[i].values, v) != kDefs[i].values.end()) g_value[i] = v;
     }
-    if (!theurgy_saved) g_value[TheurgyDescription] = g_value[AudioDescription];
+    if (!theurgy_saved) g_value[TheurgyDescription] = g_value[AudioDescription] != DescOff;
   }
   for (int i = 0; i < Count; ++i) apply((Id)i);
 }
@@ -225,7 +222,7 @@ static std::string label(Id id) {
     case Unit::Percent: return strings::count(v, strings::kPercent);
     case Unit::Choice:
       // another language than English has no narrator: its descriptions go to the screen reader (ad.cpp)
-      if (!core::lang::english() && (((id == AudioDescription || id == TheurgyDescription) && v == DescAudio) || id == SceneVoice)) return strings::kDescReader.c_str();
+      if (!core::lang::english() && id == AudioDescription && v == DescAudio) return strings::kDescReader.c_str();
       return v >= 0 && v < (int)kDefs[id].labels.size() ? std::string(kDefs[id].labels[v].c_str()) : std::to_string(v);
     default: return std::to_string(v);
   }

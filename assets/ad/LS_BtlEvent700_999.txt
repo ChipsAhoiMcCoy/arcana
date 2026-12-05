@@ -1,2 +1,2 @@
 #scene LS_BtlEvent700_999
-0.100	3.274	00.mp3	You stand on the rooftop, sword lowered. The fight is over.
+0.100	0.000	-	You stand on the rooftop, sword lowered. The fight is over.

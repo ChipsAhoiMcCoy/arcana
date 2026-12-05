@@ -1,5 +1,5 @@
 #scene LS_Event_Cmmu_221_040_C
-0.000	8.103	00.mp3	In the music room, Ryoji sits alone at the grand piano, turned away from the keys with his hands resting on his knee. You walk over to him.
-18.000	3.154	01.mp3	Ryoji turns to the keys and plays, his eyes closed.
-44.330	3.804	02.mp3	Fuuka comes in through the door with her school bag, and you turn toward her.
-47.330	6.216	03.mp3	You look back at the piano. The bench is empty: Ryoji is gone. Fuuka walks over to stand beside you.
+0.000	0.000	-	In the music room, Ryoji sits alone at the grand piano, turned away from the keys with his hands resting on his knee. You walk over to him.
+18.000	0.000	-	Ryoji turns to the keys and plays, his eyes closed.
+44.330	0.000	-	Fuuka comes in through the door with her school bag, and you turn toward her.
+47.330	0.000	-	You look back at the piano. The bench is empty: Ryoji is gone. Fuuka walks over to stand beside you.

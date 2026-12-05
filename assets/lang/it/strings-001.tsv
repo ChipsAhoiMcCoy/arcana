@@ -510,9 +510,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Lo screen reader legge i sottotitoli di filmati e scene d'intermezzo man mano che appaiono. Sono comunque nel registro.
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	Ciò che appare sullo schermo nei filmati animati della storia viene descritto tra le battute di dialogo: dalla voce di un narratore, o letto dallo screen reader.
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	Ciò che appare sullo schermo nelle scene della storia riprodotte nel motore 3D del gioco viene descritto tra le battute. Evita le descrizioni ripetute: una descrizione già sentita non viene letta di nuovo, così una scena che si ripete, un turno di lavoro o un pasto, è descritta solo la prima volta.
-Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader.	Chi legge le descrizioni delle scene 3D: la voce di un narratore, o il tuo screen reader.
-The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines.	Il narratore delle scene 3D della storia legge il 25, il 50 o il 75 percento più veloce, con la stessa intonazione. Disattivato, alla sua velocità normale. I filmati animati mantengono la velocità normale: le loro descrizioni sono sincronizzate tra le battute.
-How loud the narrator of movies and scenes is.	Quanto è forte il narratore di filmati e scene.
+How loud the narrator of the animated movies is.	Quanto è forte il narratore dei filmati animati.
 Lists the mod's keys, to change them.	Elenca i tasti della mod, per cambiarli.
 Read all keys	Leggi tutti i tasti
 Reads every mod key at once.	Legge tutti i tasti della mod in una volta.
@@ -609,11 +607,6 @@ When a line ends	Quando una battuta finisce
 Read subtitles	Leggi i sottotitoli
 Movies	Filmati
 3D scenes	Scene 3D
-3D scenes read by	Scene 3D lette da
-Faster narrator in 3D scenes	Narratore più veloce nelle scene 3D
-25 percent	25 percento
-50 percent	50 percento
-75 percent	75 percento
 suppress repeated descriptions	evita le descrizioni ripetute
 narrator's voice	voce del narratore
 screen reader	screen reader

@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_002_710_C
-0.170	5.809	00.mp3	In the dorm lounge, you and Yukari sit side by side in front of the TV, watching a DVD.
+0.170	0.000	-	In the dorm lounge, you and Yukari sit side by side in front of the TV, watching a DVD.

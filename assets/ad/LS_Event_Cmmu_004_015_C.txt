@@ -1,10 +1,10 @@
 #scene LS_Event_Cmmu_004_015_C
-0.000	9.016	00.mp3	In a back street of the Iwatodai strip mall, four men crowd around the two girls from before. You and Akihiko walk up a little way off and stop to watch.
-7.670	3.854	01.mp3	Akihiko frowns and walks straight over to the group, and you follow him.
-14.840	3.016	02.mp3	The men turn on Akihiko, and the two girls run off.
-20.500	8.837	03.mp3	One of the men swings a fist at Akihiko. Akihiko slips it without effort. The biggest of them, a hard-faced man, steps up beside him.
-31.330	7.255	04.mp3	Later, you and Akihiko stand outside a row of shops in the strip mall with two police officers. Akihiko looks troubled.
-36.000	4.716	05.mp3	Another policeman walks over to the group. The other two officers nod and walk away.
-54.670	3.044	06.mp3	Officer Kurosawa turns and walks off down the street.
-61.000	1.575	07.mp3	Akihiko runs off ahead.
-67.500	2.931	08.mp3	Akihiko sets off at a run, and you run after him.
+0.000	0.000	-	In a back street of the Iwatodai strip mall, four men crowd around the two girls from before. You and Akihiko walk up a little way off and stop to watch.
+7.670	0.000	-	Akihiko frowns and walks straight over to the group, and you follow him.
+14.840	0.000	-	The men turn on Akihiko, and the two girls run off.
+20.500	0.000	-	One of the men swings a fist at Akihiko. Akihiko slips it without effort. The biggest of them, a hard-faced man, steps up beside him.
+31.330	0.000	-	Later, you and Akihiko stand outside a row of shops in the strip mall with two police officers. Akihiko looks troubled.
+36.000	0.000	-	Another policeman walks over to the group. The other two officers nod and walk away.
+54.670	0.000	-	Officer Kurosawa turns and walks off down the street.
+61.000	0.000	-	Akihiko runs off ahead.
+67.500	0.000	-	Akihiko sets off at a run, and you run after him.

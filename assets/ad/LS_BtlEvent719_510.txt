@@ -1,2 +1,2 @@
 #scene LS_BtlEvent719_510
-0.100	1.722	00.mp3	Takaya flings his arms wide.
+0.100	0.000	-	Takaya flings his arms wide, head thrown back.

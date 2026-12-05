@@ -1,2 +1,2 @@
 #scene LS_BtlEvent706_999
-0.100	4.840	00.mp3	Lightning bursts around the Shadow, and its body of cables crumbles into black flakes.
+0.100	0.000	-	Lightning bursts around the Shadow, and its body of cables crumbles into black flakes.

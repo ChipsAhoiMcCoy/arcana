@@ -1,6 +1,6 @@
 #scene LS_Event_Cmmu_003_030_C
-0.050	7.452	00.mp3	Port Island Station. You and Junpei walk up together with your school bags and stop near a flower shop at the foot of a staircase.
-3.050	5.839	01.mp3	Junpei walks over to the flower shop and you follow him. A woman in an apron stands among the flowers.
-16.050	6.179	02.mp3	Junpei spins around and hurries away from the shop. You turn and follow him out across the station plaza.
-30.400	3.576	03.mp3	You and Junpei sit side by side on a bench in the plaza.
-39.500	4.199	04.mp3	Junpei gets up and walks off across the plaza. You stay sitting on the bench.
+0.050	0.000	-	Port Island Station. You and Junpei walk up together with your school bags and stop near a flower shop at the foot of a staircase.
+3.050	0.000	-	Junpei walks over to the flower shop and you follow him. A woman in an apron stands among the flowers.
+16.050	0.000	-	Junpei spins around and hurries away from the shop. You turn and follow him out across the station plaza.
+30.400	0.000	-	You and Junpei sit side by side on a bench in the plaza.
+39.500	0.000	-	Junpei gets up and walks off across the plaza. You stay sitting on the bench.

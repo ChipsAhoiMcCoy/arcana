@@ -1,2 +1,2 @@
 #scene LS_BtlEvent708_700
-0.100	2.417	00.mp3	Sparks crackle; the hanging giant sways.
+0.100	0.000	-	Sparks crackle; the hanging giant sways.

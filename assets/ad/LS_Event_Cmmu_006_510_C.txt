@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_006_510_C
-0.000	5.625	00.mp3	You and Fuuka sit side by side on a curved bench on the school rooftop, your bags at your feet.
+0.000	0.000	-	You and Fuuka sit side by side on a curved bench on the school rooftop, your bags at your feet.

@@ -510,9 +510,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	螢幕閱讀器會在影片與過場動畫的字幕出現時朗讀。無論如何，字幕都會記錄在紀錄中。
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	動畫劇情影片的畫面內容，會在對白之間描述：由旁白語音說出，或由螢幕閱讀器朗讀。
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	在遊戲 3D 引擎中演出的劇情場景，畫面內容會在台詞之間描述。不重複描述：已經聽過的描述不會再讀一次，因此重複出現的場景，例如打工或用餐，只在第一次描述。
-Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader.	由誰朗讀 3D 場景的描述：旁白語音，或你的螢幕閱讀器。
-The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines.	3D 劇情場景的旁白會加快 25%、50% 或 75%，音高不變。關閉時為正常速度。動畫影片維持正常速度：它們的描述是配合台詞的間隔安排的。
-How loud the narrator of movies and scenes is.	影片與場景旁白的音量。
+How loud the narrator of the animated movies is.	動畫影片旁白的音量。
 Lists the mod's keys, to change them.	列出模組的按鍵，以便變更。
 Read all keys	朗讀所有按鍵
 Reads every mod key at once.	一次朗讀所有模組按鍵。
@@ -609,11 +607,6 @@ When a line ends	台詞結束時
 Read subtitles	朗讀字幕
 Movies	影片
 3D scenes	3D 場景
-3D scenes read by	3D 場景的朗讀者
-Faster narrator in 3D scenes	3D 場景旁白加速
-25 percent	25%
-50 percent	50%
-75 percent	75%
 suppress repeated descriptions	不重複描述
 narrator's voice	旁白語音
 screen reader	螢幕閱讀器

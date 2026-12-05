@@ -1,2 +1,2 @@
 #scene LS_Event_Cmmu_105_095_C
-0.000	7.064	00.mp3	Hagakure Ramen. You sit beside Kazushi at the counter, among a few other customers. Kazushi looks downcast.
+0.000	0.000	-	Hagakure Ramen. You sit beside Kazushi at the counter, among a few other customers. Kazushi looks downcast.

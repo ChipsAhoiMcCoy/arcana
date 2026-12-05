@@ -1,2 +1,2 @@
 #scene LS_BtlEvent707_900
-0.100	3.313	00.mp3	Petals burst from the metal beast; it drops and lies still.
+0.100	0.000	-	Petals burst from the metal beast; it drops and lies still.

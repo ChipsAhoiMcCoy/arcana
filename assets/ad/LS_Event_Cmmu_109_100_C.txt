@@ -1,5 +1,5 @@
 #scene LS_Event_Cmmu_109_100_C
-0.000	7.264	00.mp3	At Chihiro's home, in her room, you sit with her on cushions on the floor, Chihiro kneeling with her hands folded in her lap.
-4.100	3.010	01.mp3	Chihiro holds out a book, and you lean over and take it.
-7.500	5.795	02.mp3	You get up to leave and start toward the door. Chihiro looks up, startled, and scrambles to her feet.
-20.500	4.293	03.mp3	You turn back, walk over to Chihiro and draw her close. She looks startled.
+0.000	0.000	-	At Chihiro's home, in her room, you sit with her on cushions on the floor, Chihiro kneeling with her hands folded in her lap.
+4.100	0.000	-	Chihiro holds out a book, and you lean over and take it.
+7.500	0.000	-	You get up to leave and start toward the door. Chihiro looks up, startled, and scrambles to her feet.
+20.500	0.000	-	You turn back, walk over to Chihiro and draw her close. She looks startled.

@@ -510,9 +510,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	ムービーやカットシーンの字幕を、表示されたときにスクリーンリーダーで読み上げます。どちらの設定でもログには残ります。
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	アニメのストーリームービーで、画面の様子をセリフの合間に解説します。ナレーターの声か、スクリーンリーダーで読み上げます。
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	ゲームの3Dで再生されるストーリーシーンで、画面の様子をセリフの合間に解説します。繰り返しの解説を省く：一度聞いた解説は読まないので、アルバイトや食事のように繰り返されるシーンは初回だけ解説されます。
-Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader.	3Dシーンの解説を読む声：ナレーターの声か、スクリーンリーダーか。
-The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines.	3Dストーリーシーンのナレーターを25、50、75パーセント速く読ませます。声の高さは同じです。オフなら通常の速さです。アニメのムービーは通常の速さのままです。解説がセリフの合間に合わせてあるためです。
-How loud the narrator of movies and scenes is.	ムービーとシーンのナレーターの音量。
+How loud the narrator of the animated movies is.	アニメムービーのナレーターの音量。
 Lists the mod's keys, to change them.	MODのキーの一覧。変更できます。
 Read all keys	すべてのキーを読み上げる
 Reads every mod key at once.	MODのキーをまとめて読み上げます。
@@ -609,11 +607,6 @@ When a line ends	セリフが終わったとき
 Read subtitles	字幕を読み上げる
 Movies	ムービー
 3D scenes	3Dシーン
-3D scenes read by	3Dシーンを読む声
-Faster narrator in 3D scenes	3Dシーンのナレーターを速く
-25 percent	25パーセント
-50 percent	50パーセント
-75 percent	75パーセント
 suppress repeated descriptions	繰り返しの解説を省く
 narrator's voice	ナレーターの声
 screen reader	スクリーンリーダー

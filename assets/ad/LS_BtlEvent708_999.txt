@@ -1,2 +1,2 @@
 #scene LS_BtlEvent708_999
-0.100	4.592	00.mp3	The giant tears free, crashes onto the roadway and crumbles into black flakes.
+0.100	0.000	-	The giant tears free, crashes onto the roadway and crumbles into black flakes.

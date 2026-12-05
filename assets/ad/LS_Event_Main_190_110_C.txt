@@ -1,2 +1,2 @@
 #scene LS_Event_Main_190_110_C
-0.100	4.351	00.mp3	In class, you sit at your desk near Yukari and Junpei. You take out your phone.
+0.100	0.000	-	In class, you sit at your desk near Yukari and Junpei. You take out your phone.

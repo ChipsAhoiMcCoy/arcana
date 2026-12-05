@@ -510,9 +510,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	영상과 컷신의 자막이 나올 때 화면 낭독기가 읽습니다. 어느 쪽이든 로그에는 남습니다.
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	애니메이션 스토리 영상에서 화면에 보이는 것을 대사 사이에 해설합니다: 내레이터 음성으로, 또는 화면 낭독기로.
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	게임의 3D 엔진으로 재생되는 스토리 장면에서 화면에 보이는 것을 대사 사이에 해설합니다. 반복 해설 생략: 이미 들은 해설은 다시 읽지 않으므로, 아르바이트나 식사처럼 반복되는 장면은 처음에만 해설합니다.
-Who reads the descriptions of 3D scenes: a narrator's voice, or your screen reader.	3D 장면의 해설을 누가 읽을지: 내레이터 음성, 또는 화면 낭독기.
-The narrator of 3D story scenes reads 25, 50 or 75 percent faster, at the same pitch. Off, at its normal speed. The animated movies keep the normal speed: their descriptions are timed between the lines.	3D 스토리 장면의 내레이터가 같은 음높이로 25, 50, 75퍼센트 빠르게 읽습니다. 끄면 보통 속도입니다. 애니메이션 영상은 해설이 대사 사이에 맞춰져 있어 보통 속도를 유지합니다.
-How loud the narrator of movies and scenes is.	영상과 장면 내레이터의 음량.
+How loud the narrator of the animated movies is.	애니메이션 영상 내레이터의 음량.
 Lists the mod's keys, to change them.	모드 키 목록을 열어 키를 바꿉니다.
 Read all keys	모든 키 읽기
 Reads every mod key at once.	모든 모드 키를 한 번에 읽습니다.
@@ -609,11 +607,6 @@ When a line ends	대사가 끝날 때
 Read subtitles	자막 읽기
 Movies	영상
 3D scenes	3D 장면
-3D scenes read by	3D 장면 낭독
-Faster narrator in 3D scenes	3D 장면 내레이터 속도 높이기
-25 percent	25퍼센트
-50 percent	50퍼센트
-75 percent	75퍼센트
 suppress repeated descriptions	반복 해설 생략
 narrator's voice	내레이터 음성
 screen reader	화면 낭독기

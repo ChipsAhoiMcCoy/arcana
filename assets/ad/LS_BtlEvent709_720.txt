@@ -1,2 +1,2 @@
 #scene LS_BtlEvent709_720
-0.100	5.510	00.mp3	The Nyx Avatar soars toward the moon, rushes down before you and wrenches its sword from the floor.
+0.100	0.000	-	The Nyx Avatar soars toward the moon, rushes down before you and wrenches its sword from the floor.

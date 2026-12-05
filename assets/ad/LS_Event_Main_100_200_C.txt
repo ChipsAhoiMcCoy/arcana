@@ -1,2 +1,2 @@
 #scene LS_Event_Main_100_200_C
-0.000	10.143	00.mp3	The room with the monitors. Mitsuru and Yukari sit at the console, Ikutsuki standing beside them. The big screen shows you, asleep in your bed under a checked blanket.
+0.000	0.000	-	The room with the monitors. Mitsuru and Yukari sit at the console, Ikutsuki standing beside them. The big screen shows you, asleep in your bed under a checked blanket.

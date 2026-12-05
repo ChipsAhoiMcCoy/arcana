@@ -1,5 +1,5 @@
 #scene LS_Event_Cmmu_109_653_C
-0.000	8.702	00.mp3	In Paulownia Mall's Fountain Square, decorated for Christmas, you and Chihiro walk in side by side among the shoppers, both carrying your bags.
-11.330	4.044	01.mp3	You and Chihiro walk on to look around, and stop together by the fountain.
-16.670	3.443	02.mp3	Chihiro holds out a small handmade gift to you, and you take it.
-23.200	4.420	03.mp3	Chihiro steps in close to your side and stands there, her hands clasped on her bag.
+0.000	0.000	-	In Paulownia Mall's Fountain Square, decorated for Christmas, you and Chihiro walk in side by side among the shoppers, both carrying your bags.
+11.330	0.000	-	You and Chihiro walk on to look around, and stop together by the fountain.
+16.670	0.000	-	Chihiro holds out a small handmade gift to you, and you take it.
+23.200	0.000	-	Chihiro steps in close to your side and stands there, her hands clasped on her bag.
