@@ -28,5 +28,5 @@
 152.700	1.466	24.mp3	His tears drip onto the ground.
 155.000	2.629	25.mp3	He lifts his head, mouth wide open, eyes squeezed shut.
 158.400	2.444	26.mp3	Koromaru raises his head and howls at the sky.
-161.900	2.652	27.mp3	A huge green moon hangs between the dark buildings.
-168.500	3.079	28.mp3	Its glow fades; the moon turns pale in a starry blue sky.
+161.900	4.800	27.mp3	Above the alley, a huge green moon hangs between dark buildings, in a sky scattered with stars.
+168.500	3.357	28.mp3	Its green glow fades; the moon turns pale, the sky deep blue.

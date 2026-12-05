@@ -4,9 +4,13 @@
  "cues": [
   {"at": 9.2, "text": "Metis's mask glows red."},
   {"at": 13.7, "text": "Metis, in a black bodysuit and butterfly mask, erupts in pink light, wings spreading."},
+  {"at": 18.7, "text": "You stare. Metis stands by a pitted wall, axe lowered."},
   {"at": 21.75, "text": "She swings the axe. You slam into the wall."},
-  {"at": 27.65, "text": "Her mask blazes white."},
-  {"at": 31.8, "text": "You wince, one eye shut. Metis faces Junpei, Ken and Mitsuru."},
+  {"at": 24.85, "text": "You slump against the counter, arms up. Fuuka gapes."},
+  {"at": 27.95, "text": "Metis's mask blazes white. Junpei, Ken and Mitsuru look on."},
+  {"at": 31.8, "text": "You wince, one eye shut. Metis stands among them."},
+  {"at": 35.1, "text": "She lunges at Ken. He flinches, hands up."},
+  {"at": 51.5, "text": "By the stairs, Fuuka starts forward."},
   {"at": 53.55, "text": "Junpei and Koromaru charge."},
   {"at": 55.5, "text": "Metis holds Ken by the throat against the wall."},
   {"at": 58.3, "text": "In white light, a blue-haired boy walks away."},
@@ -15,7 +19,8 @@
   {"at": 71.0, "text": "A helmeted, green-haired face cracks and shatters."},
   {"at": 74.0, "text": "You stand, arms spread, in a column of blue rings. A white figure rises."},
   {"at": 78.9, "text": "Mechanical legs. A face: white hair, a red glowing eye, a pink scarf."},
-  {"at": 83.6, "text": "You stand calmly before it, blue and white."},
+  {"at": 83.6, "text": "You stand in front of it, your face still."},
+  {"at": 86.7, "text": "Metis's mask flares red."},
   {"at": 91.8, "text": "Metis staggers back from Ken. You turn toward her."},
   {"at": 95.4, "text": "The Persona looms over you, drawing back a gloved fist."},
   {"at": 99.0, "text": "Lightning crackles over Metis."},
@@ -23,9 +28,11 @@
   {"at": 103.1, "text": "Lightning runs down her legs."},
   {"at": 106.7, "text": "She drops to her knees."},
   {"at": 108.2, "text": "Her axe clatters down. The glow in her mask dies."},
-  {"at": 114.8, "text": "Unmasked: short dark hair, red eyes."},
+  {"at": 111.65, "text": "Junpei and Mitsuru stare."},
+  {"at": 113.6, "text": "Steam rises around her. Her mask has lifted off a girl's face: short dark hair, red eyes."},
   {"at": 119.6, "text": "You stare at her, lips parted, steam rising beside you."},
   {"at": 122.75, "text": "Your eyes dim to grey."},
-  {"at": 124.6, "text": "The room tints red, then tilts and spins."}
+  {"at": 124.65, "text": "Junpei and Mitsuru stand in the wreckage; the room turns red."},
+  {"at": 128.6, "text": "The room lies sideways, then goes black."}
  ]
 }

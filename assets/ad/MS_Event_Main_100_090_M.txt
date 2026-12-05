@@ -4,5 +4,5 @@
 0.100	2.531	00.mp3	Morning. A red and white monorail runs along its elevated track.
 31.000	3.789	01.mp3	Out the window, sunlit open sea, and a long bridge running to an island city.
 36.000	2.840	02.mp3	From above, students walk a brick path; you walk beside Yukari.
-39.200	1.803	03.mp3	Cherry trees bloom pink along the way.
+39.200	4.197	03.mp3	Cherry trees bloom pink. A girl with a ponytail runs past, and Yukari smiles, eyes closed.
 44.300	3.005	04.mp3	Yukari glances back, then walks ahead through the school gates.

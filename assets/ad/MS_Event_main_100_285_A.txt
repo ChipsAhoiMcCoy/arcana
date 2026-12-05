@@ -32,20 +32,21 @@
 135.800	4.447	28.mp3	You double over, clutching your head, the gun still in hand; the striped boy flashes past.
 140.600	1.667	29.mp3	Mitsuru, Ikutsuki and Akihiko stare.
 142.700	2.131	30.mp3	Orpheus clutches its head and arches back.
-150.700	3.993	31.mp3	Red light beams out of Orpheus's head, and a pale hand tears up through its scarf.
-154.900	5.124	32.mp3	Orpheus bursts apart. In its place, a tall figure in a long black coat spreads its arms, its white mask full of fangs.
-160.700	3.264	33.mp3	Coffins carved with robed figures hang behind it on chains, like wings.
-164.300	3.049	34.mp3	Yukari stares up; Mitsuru and Akihiko watch, and Ikutsuki's lips part.
-168.100	4.356	35.mp3	The masked figure tilts its head, whips a chain and lunges, coffins fanning out around it.
-172.700	3.038	36.mp3	It dives at the Shadow, and a blade of light shears through its arms.
-176.400	3.188	37.mp3	Tangled among the black arms, the figure seizes one and wrenches it.
-179.900	2.974	38.mp3	It swings a long thin blade, and a slash of red light splits the blue mask.
-183.400	3.224	39.mp3	A severed black arm writhes on the tiles; beyond it, Yukari sits up, watching.
-187.300	2.337	40.mp3	The cracked mask melts into a black puddle, its red glow dying.
-190.400	4.654	41.mp3	Against the moon, the masked figure grips a torn black arm in both hands, chains looped around it.
-195.300	2.697	42.mp3	It squeezes, and dark blood sprays over its white gloves.
-198.200	1.495	43.mp3	Yukari stares, tears in her eyes.
-200.000	1.993	44.mp3	The glow fades from your eyes, and you smile.
-202.400	3.273	45.mp3	The coffin-winged shape fades in over you, then rises against the moon.
-206.700	2.889	46.mp3	It shrinks back into Orpheus, floating before the giant moon.
-210.200	3.056	47.mp3	A lyre frames its head, its long black legs hanging below.
+145.500	4.708	31.mp3	Below, you hunch over the tiles, then throw your head back, eyes blazing blue, mouth wide open.
+150.700	3.993	32.mp3	Red light beams out of Orpheus's head, and a pale hand tears up through its scarf.
+154.900	5.124	33.mp3	Orpheus bursts apart. In its place, a tall figure in a long black coat spreads its arms, its white mask full of fangs.
+160.700	3.264	34.mp3	Coffins carved with robed figures hang behind it on chains, like wings.
+164.300	3.049	35.mp3	Yukari stares up; Mitsuru and Akihiko watch, and Ikutsuki's lips part.
+168.100	4.356	36.mp3	The masked figure tilts its head, whips a chain and lunges, coffins fanning out around it.
+172.700	3.038	37.mp3	It dives at the Shadow, and a blade of light shears through its arms.
+176.400	3.188	38.mp3	Tangled among the black arms, the figure seizes one and wrenches it.
+179.900	2.974	39.mp3	It swings a long thin blade, and a slash of red light splits the blue mask.
+183.400	3.224	40.mp3	A severed black arm writhes on the tiles; beyond it, Yukari sits up, watching.
+187.300	2.337	41.mp3	The cracked mask melts into a black puddle, its red glow dying.
+190.400	4.654	42.mp3	Against the moon, the masked figure grips a torn black arm in both hands, chains looped around it.
+195.300	2.697	43.mp3	It squeezes, and dark blood sprays over its white gloves.
+198.200	1.495	44.mp3	Yukari stares, tears in her eyes.
+200.000	1.993	45.mp3	The glow fades from your eyes, and you smile.
+202.400	3.273	46.mp3	The coffin-winged shape fades in over you, then rises against the moon.
+206.700	2.889	47.mp3	It shrinks back into Orpheus, floating before the giant moon.
+210.200	3.056	48.mp3	A lyre frames its head, its long black legs hanging below.

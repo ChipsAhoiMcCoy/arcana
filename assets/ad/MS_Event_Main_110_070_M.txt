@@ -7,10 +7,12 @@
 9.000	2.377	03.mp3	You stand with them, beside Mitsuru, arms folded.
 11.700	1.992	04.mp3	The lamps go dark; everything turns green.
 14.000	3.718	05.mp3	On the school's wall, the arched windows warp, split and multiply into rows.
-18.000	3.922	06.mp3	The building stretches up into the green sky, arches, balconies and columns piling ever higher.
-25.400	4.155	07.mp3	Giant stepped blocks fold outward around a glowing light, and a clock face splits in two.
-29.800	1.328	08.mp3	Curved ribs arch overhead.
-32.500	1.462	09.mp3	Mitsuru glances back over her shoulder.
-34.300	0.935	10.mp3	The tower climbs.
-39.600	4.919	11.mp3	Tier on tier, studded with glowing clock faces, it rises past the clouds to a crescent moon.
-45.050	0.930	12.mp3	Mitsuru looks up.
+18.000	4.975	06.mp3	The building stretches up into the green sky, arches, balconies and columns piling ever higher.
+23.300	1.190	07.mp3	Junpei gapes up at it.
+25.400	4.155	08.mp3	Giant stepped blocks fold outward around a glowing light, and a clock face splits in two.
+29.800	1.328	09.mp3	Curved ribs arch overhead.
+32.500	1.462	10.mp3	Mitsuru glances back over her shoulder.
+34.300	2.937	11.mp3	The tower climbs, glowing blue clock faces jutting from it.
+37.600	2.457	12.mp3	At the gate, the five of you watch it tower over the school.
+41.000	2.872	13.mp3	Tier on tier, it rises past the clouds to a crescent moon.
+45.500	0.930	14.mp3	Mitsuru looks up.

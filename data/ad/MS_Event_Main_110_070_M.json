@@ -31,6 +31,10 @@
    "text": "The building stretches up into the green sky, arches, balconies and columns piling ever higher."
   },
   {
+   "at": 23.3,
+   "text": "Junpei gapes up at it."
+  },
+  {
    "at": 25.4,
    "text": "Giant stepped blocks fold outward around a glowing light, and a clock face splits in two."
   },
@@ -44,14 +48,18 @@
   },
   {
    "at": 34.3,
-   "text": "The tower climbs."
+   "text": "The tower climbs, glowing blue clock faces jutting from it."
   },
   {
-   "at": 39.6,
-   "text": "Tier on tier, studded with glowing clock faces, it rises past the clouds to a crescent moon."
+   "at": 37.6,
+   "text": "At the gate, the five of you watch it tower over the school."
   },
   {
-   "at": 45.05,
+   "at": 41.0,
+   "text": "Tier on tier, it rises past the clouds to a crescent moon."
+  },
+  {
+   "at": 45.5,
    "text": "Mitsuru looks up."
   }
  ]

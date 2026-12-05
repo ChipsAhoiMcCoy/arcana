@@ -2,3 +2,4 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_140_210_M_Movi_VP9.MS_Event_Main_140_210_M_Movi_VP9
 #id 9
 0.100	2.087	00.mp3	A projector beams red light over the group on sofas.
+8.650	0.978	01.mp3	Yukari stares.

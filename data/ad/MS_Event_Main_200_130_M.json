@@ -14,12 +14,17 @@
   {"at": 72.30, "text": "Its skull mask looms out of the smoke, chains hanging from the cloak."},
   {"at": 75.10, "text": "Aigis leaps, arm outstretched, and dives at it again."},
   {"at": 97.20, "text": "A figure of blue light rises past the railing; a beam shoots up from the bridge."},
-  {"at": 115.85, "text": "Blue light bursts from Aigis's chest and hurls her back."},
-  {"at": 118.40, "text": "She falls through the green air and lands crouched, light flaking off her."},
-  {"at": 134.40, "text": "Her Persona rises over her: a giant in glowing blue armour, its lance crackling with lightning."},
+  {"at": 114.00, "text": "In the giant's place, you glow."},
+  {"at": 116.00, "text": "Blue light bursts from Aigis's chest; she falls and lands crouched, light flaking off her."},
+  {"at": 132.85, "text": "Aigis arches back, arms out."},
+  {"at": 134.75, "text": "Her Persona rises over her: a giant in glowing blue armour, its lance crackling with lightning."},
   {"at": 154.90, "text": "Her Persona charges down the road lance first, lightning trailing."},
   {"at": 157.90, "text": "Ryoji stands his ground before it, and light blazes up where they meet."},
-  {"at": 164.65, "text": "A blazing white sphere swallows her Persona and sweeps over Aigis."},
-  {"at": 168.15, "text": "Aigis stands smoking on the bridge, one eye and her chest glowing red."}
+  {"at": 163.50, "text": "Ryoji raises a hand."},
+  {"at": 165.05, "text": "A blazing white sphere swallows her Persona and sweeps over Aigis."},
+  {"at": 168.55, "text": "Aigis stands smoking on the bridge, one eye and her chest glowing red."},
+  {"at": 172.25, "text": "Lightning crackles over her body."},
+  {"at": 191.70, "text": "Red warnings fill her view."},
+  {"at": 196.00, "text": "Ryoji, tagged UNKNOWN."}
  ]
 }

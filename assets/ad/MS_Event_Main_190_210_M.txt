@@ -5,5 +5,6 @@
 2.600	1.661	01.mp3	The board lists trains to Shin-Osaka.
 4.600	1.820	02.mp3	Escalators climb a vast hall of steel lattice.
 6.900	1.282	03.mp3	Students on a giant staircase.
-29.500	2.926	04.mp3	Yukari, in a pink cardigan and red bow, looks back.
-32.700	3.555	05.mp3	She smiles faintly. Aigis, Mitsuru and Fuuka wait among the students.
+28.000	4.226	04.mp3	Among the students, Yukari, in a pink cardigan and red bow, turns and looks back.
+32.700	3.111	05.mp3	She smiles faintly. Aigis, Mitsuru and Fuuka wait nearby.
+40.700	0.934	06.mp3	Mitsuru smiles.
