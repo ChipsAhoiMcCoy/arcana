@@ -3,8 +3,9 @@
  "title": "Ferry to the island",
  "cues": [
   {"at": 0.2, "text": "From high above, a white ferry crosses a bright blue sea, trailing a wake."},
-  {"at": 24.0, "text": "Akihiko checks his watch. Mitsuru, arms folded."},
-  {"at": 29.0, "text": "Yukari grips the rail in a pink camisole, the wind blowing her hair."},
-  {"at": 32.8, "text": "The ferry heads on toward a hilly green island."}
+  {"at": 9.4, "text": "Junpei, in a cap and black tank top, leans over the rail toward a hilly island."},
+  {"at": 24.0, "text": "On deck, Akihiko checks his watch; Mitsuru, in a white top, folds her arms."},
+  {"at": 28.65, "text": "Yukari grips the rail in a pink camisole, the wind blowing her hair."},
+  {"at": 32.5, "text": "The ferry sails on toward a long, hilly island."}
  ]
 }

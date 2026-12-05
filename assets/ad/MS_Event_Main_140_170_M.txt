@@ -1,7 +1,10 @@
 #file Movie_VP9/Anim/MS_Event_Main_140_170_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_140_170_M_Movi_VP9.MS_Event_Main_140_170_M_Movi_VP9
 #id 8
-2.800	4.156	00.mp3	Yukari walks out of the trees onto the sand in a pink bikini top and denim shorts.
-7.300	2.797	01.mp3	Shirtless Junpei hugs a swim ring by you and Akihiko.
-10.300	1.678	02.mp3	Yukari, sunglasses up in her hair.
-58.660	1.708	03.mp3	Mitsuru, in a white bikini and sarong.
+0.100	2.900	00.mp3	A sunny beach. You stand shirtless beside Junpei, who holds a swim ring.
+3.400	3.559	01.mp3	Yukari walks out of the trees in a pink bikini top and denim shorts.
+7.300	4.122	02.mp3	Akihiko steps up in a white T-shirt. Sunglasses sit up in Yukari's hair.
+25.700	1.348	03.mp3	Yukari sticks her tongue out.
+42.850	1.726	04.mp3	Fuuka, in a teal bikini and skirt.
+50.350	1.550	05.mp3	Junpei holds the ring overhead.
+58.660	1.708	06.mp3	Mitsuru, in a white bikini and sarong.

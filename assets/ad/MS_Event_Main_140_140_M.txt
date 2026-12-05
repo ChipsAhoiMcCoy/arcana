@@ -2,6 +2,7 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_140_140_M_Movi_VP9.MS_Event_Main_140_140_M_Movi_VP9
 #id 7
 0.200	3.543	00.mp3	From high above, a white ferry crosses a bright blue sea, trailing a wake.
-24.000	2.202	01.mp3	Akihiko checks his watch. Mitsuru, arms folded.
-29.000	3.391	02.mp3	Yukari grips the rail in a pink camisole, the wind blowing her hair.
-32.800	2.121	03.mp3	The ferry heads on toward a hilly green island.
+9.400	3.934	01.mp3	Junpei, in a cap and black tank top, leans over the rail toward a hilly island.
+24.000	4.318	02.mp3	On deck, Akihiko checks his watch; Mitsuru, in a white top, folds her arms.
+28.650	3.391	03.mp3	Yukari grips the rail in a pink camisole, the wind blowing her hair.
+32.500	2.311	04.mp3	The ferry sails on toward a long, hilly island.
