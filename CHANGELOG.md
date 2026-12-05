@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.1
 
 ### Changed
 
@@ -8,7 +8,7 @@
 
 - Many animated movies say more. Their descriptions used to stay clear of every line the movie marks for subtitles, even where the English subtitle is empty: a laugh, a gasp, a cheer, a name called out. Now only a line with English subtitle text is kept clear, the same lines a deaf player is given; the rest still plays under the narrator, a little quieter. With that room, 18 movies gain about 50 descriptions in all (the island trip's beach goes from four to eight), and many existing ones are fuller or better placed. The movie with the recorded message now leaves every subtitled line of it clear: three short descriptions that ran over its words are gone.
 
-- Descriptions of scenes played in the game's 3D engine (story scenes, a battle's own scenes, Theurgies) are read by your screen reader only. The narrator's voice is kept for the animated movies, whose descriptions are timed between spoken lines. "3D scenes read by" and "Faster narrator in 3D scenes" are gone from the mod settings, and Theurgies is now on or off. The mod's download is about 130 MB smaller.
+- Descriptions of scenes played in the game's 3D engine (story scenes, a battle's own scenes, Theurgies) are read by your screen reader only. The narrator's voice is kept for the animated movies, whose descriptions are timed between spoken lines. The thousands of narrated 3D scene clips were too many to check by ear one by one, so mispronounced or badly read lines slipped through, and they made up most of the mod's size. "3D scenes read by" and "Faster narrator in 3D scenes" are gone from the mod settings, and Theurgies is now on or off. The mod's download is about 130 MB smaller.
 
 - The movie narrator says names and a few words better. "Boy" came out close to "bore" or "buy"; it is now "boy". Akihiko, Ikutsuki and a few other names the narrator read as English words now sound closer to Japanese, and Fuuka is "Foo-ka" again, not "Fook-a".
 
