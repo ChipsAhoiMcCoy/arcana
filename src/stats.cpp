@@ -190,9 +190,15 @@ int unread_mail() {
 // once the player walks the field again. The game delivers most mail as a new field loads, before the hero can move
 // and before the place is said ("New mail" came first, then the area, 2026-11-30): on an arrival the area's line says
 // it (poi arrival_tick takes it), otherwise it is said alone once the player is in control.
+// Where the game refuses its mail key (Fld_Utility_Main_Proc returns while BIT 43 + 0x40000000 is off: the command
+// room before July's operation, key-free events) the news waits until the mail can be opened (2026-12-04).
+static bool mail_usable() {
+  bool on = false;
+  return ue::known_build() && guarded([&] { on = screens::game_bit(0x40000000 + 43); }) && on;
+}
 static int g_mail_pending = 0;
 bool take_new_mail() {
-  if (g_mail_pending <= 0) return false;
+  if (g_mail_pending <= 0 || !mail_usable()) return false;
   g_mail_pending = 0;
   return true;
 }
@@ -203,7 +209,7 @@ static void mail_tick(bool load) {
   if (prev >= 0 && n > prev) g_mail_pending += n - prev;
   if (n < g_mail_pending) g_mail_pending = n;   // opened meanwhile
   prev = n;
-  if (g_mail_pending > 0 && !screens::current() && world::in_control() && !poi::arrival_pending()) {
+  if (g_mail_pending > 0 && !screens::current() && world::in_control() && !poi::arrival_pending() && mail_usable()) {
     speech::speak(std::string(strings::kNewMail), false);
     g_mail_pending = 0;
   }

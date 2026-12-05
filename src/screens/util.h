@@ -78,6 +78,15 @@ inline int top_of(uint8_t* lc) { return *(int32_t*)(lc + 0x28); }   // the ListC
 // The game's global work object (exe+0x122ac90: flags, counts, the save list at +0x2ff30) and its UI layer (+0x308A0).
 inline uint8_t* game_work() { return fn<uint8_t* (*)()>(0x122ac90)(); }
 inline void* ui_layer() { return *(void**)(game_work() + 0x308A0); }
+// A flowscript BIT (BIT_CHK, exe+0x122a080): the id's top nibble picks the section (word arrays at +0x4264, +0x43E4,
+// +0x4564, +0x47E4, +0x4824, +0x4864), the rest is the bit.
+inline bool game_bit(uint32_t id) {
+  static constexpr int kSection[] = {0x4264, 0x43E4, 0x4564, 0x47E4, 0x4824, 0x4864};
+  uint32_t s = id >> 28, b = id & 0xFFFFFFF;
+  uint8_t* g = game_work();
+  if (!g || s >= 6) return false;
+  return (((uint32_t*)(g + kSection[s]))[b >> 5] >> (b & 31)) & 1;
+}
 // Whether a menu's open timer has run its opening: `elapsed` (the menu's own float, seconds) against the frame count
 // the game asks of the UI layer `layer` (exe+0x12e13b0), at `fps` frames a second (30; the tutorial list counts 20).
 // What the game's confirm waits for.
