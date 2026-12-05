@@ -152,6 +152,9 @@ UFunction* find_function(UClass* c, std::string_view name);   // walks supers
 UObject* first_child(UStruct* s);   // UField chain (functions) of this struct only
 UObject* next_field(UObject* f);
 uint16_t params_size(UFunction* f);
+// A native UFunction's exec thunk (UFunction::Func, +0xD8): what a Blueprint's call to it runs. Hook it with
+// hooks::attach to see (and change the result of) calls from script, which never pass ProcessEvent.
+void* native_exec(UFunction* f);
 void process_event(UObject* o, UFunction* f, void* params);
 std::string describe_function(UFunction* f);
 

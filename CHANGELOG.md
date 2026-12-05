@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- A Theurgy's description no longer silences the battle. While it was up, the game's music and sounds were paused along with the held Theurgy. The Theurgy now waits before it starts instead: the battle's music plays on under the description, and the Theurgy's cries, effects and music all begin together when you press Enter, in step with the picture.
 - "New mail" is no longer said where the game won't let you open your mail (in the command room before an operation, say). It is said once you can open it.
 - A question with choices right after it (a shopkeeper's "Will that be all?" as you leave) no longer says "Next" (or plays the end sound) just before the choices come up.
 - Walking to someone or something while standing right beside an exit you are not going to (the dorm's front door, say) no longer says "Stuck, stopping" at once, whichever way the walk wanted to go. It now walks off, and still keeps out of that exit.

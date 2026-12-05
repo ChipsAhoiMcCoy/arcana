@@ -17,7 +17,7 @@ constexpr int kObjFlags = 0x08, kObjIndex = 0x0C, kObjClass = 0x10, kObjName = 0
 constexpr int kFieldNext = 0x28;
 constexpr int kStructSuper = 0x40, kStructChildren = 0x48, kStructChildProps = 0x50, kStructSize = 0x58;
 constexpr int kClassCastFlags = 0xD0, kClassCDO = 0x118;
-constexpr int kFuncFlags = 0xB0, kFuncParmsSize = 0xB6;
+constexpr int kFuncFlags = 0xB0, kFuncParmsSize = 0xB6, kFuncExec = 0xD8;
 constexpr int kFFieldClass = 0x08, kFFieldNext = 0x20, kFFieldName = 0x28;
 constexpr int kPropElemSize = 0x3C, kPropOffset = 0x4C, kPropExtra = 0x78;
 constexpr int kEnumNames = 0x40;
@@ -498,6 +498,7 @@ UFunction* find_function(UClass* c, std::string_view name) {
   });
 }
 uint16_t params_size(UFunction* f) { return f ? rd<uint16_t>(f, off::kFuncParmsSize) : 0; }
+void* native_exec(UFunction* f) { return f ? rd<void*>(f, off::kFuncExec) : nullptr; }
 static uint32_t function_flags(UFunction* f) { return f ? rd<uint32_t>(f, off::kFuncFlags) : 0; }
 std::string describe_function(UFunction* f) {
   if (!f) return "null";

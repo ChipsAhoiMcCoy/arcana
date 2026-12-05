@@ -11,8 +11,8 @@
 // narrator, and the movie's own volume (Mana SetVolume) dips under a description. Every cue's end is logged
 // ("ad: <key> cue N done|cut ... played P of T s") and kept for /ad/status: the in-game tests read those.
 // Each description in a story scene played in the engine is a box like a message window: it pauses the scene and waits
-// for Enter (see "the description box" below). A Theurgy is held the same way on its first frame: one description of
-// the whole of it, then Enter, then it plays (2026-12-02). What moves on its own is never stopped: the animated movies'
+// for Enter (see "the description box" below). A Theurgy is described before it starts: one description of the whole
+// of it, then Enter, then it plays (2026-12-02; held before its start since 2026-12-04, see "the gate"). What moves on its own is never stopped: the animated movies'
 // descriptions are timed to fit between their lines, and a battle's own scene is played over (see tick).
 // A 3D scene's description once heard (its box closed by Enter or Auto, or its narration played to its end) is
 // recorded in seen-descriptions.txt beside the settings (core/heard_cues); with SceneDescription on "suppress repeated
@@ -511,13 +511,73 @@ float g_rate = 1.0f;          // a held battle scene's play rate before the box 
 bool g_box_over_msg = false;  // the box came up over a battle line's window that waits for the player (see tick)
 bool g_theurgy = false;       // the scene loaded is a Theurgy's
 
+// ---- a Theurgy held before it starts ----
+// BP_BtlHumanBase starts a Theurgy once TheurgiaController.MainCharacter.SyncModelsForEvent() (ABtlActor, native: the
+// models for the scene are in) returns true, asking again every 1/60 s until it does; then PlayTheurgia plays the
+// picture and sound sequences, the cry (PlayVoiceTheurgia) and the Theurgy's music (SetBGMTheurgiaMode) in one frame.
+// That is the only call of it in the game's blueprints. The box comes up at that wait: while it is up the call answers
+// false, so nothing of the Theurgy has started and the battle's own sound plays on. (The box used to hold the Theurgy's
+// first frame and pause the SE, voice and music categories under it: the user found the silence unacceptable,
+// 2026-12-04.) Asked: the game asked and is held until the tick has decided; Held: its box is up; Open: the next
+// call lets it go; Started: let go, its sequence not seen playing yet (the clock still reports it at 0, so the scene
+// is not loaded again).
+enum class Gate { Idle, Asked, Held, Open, Started };
+Gate g_gate = Gate::Idle;
+std::string g_gate_key;       // the Theurgy's scene key (its sequence, as battle_seq_key names it)
+ue::WeakObj g_gate_ctl;       // its BP_BtlTheurgiaController_C
+using Exec = void (*)(UObject*, void*, void*);
+Exec g_sync_exec = nullptr;   // ABtlActor's SyncModelsForEvent exec thunk (hooked)
+
+int theurgy_ctl_id() { static int id = watch::want("BP_BtlTheurgiaController_C"); return id; }
+
+// The controller whose MainCharacter is `chara`, and its scene's key (empty: no sequence loaded, not ours to hold).
+std::string theurgy_key_of(UObject* chara, UObject** ctl) {
+  for (UObject* c : watch::all(theurgy_ctl_id())) {
+    if (get<UObject*>(c, "MainCharacter") != chara) continue;
+    UObject* seq = get<UObject*>(c, "SeqToPlay");
+    if (ctl) *ctl = c;
+    return seq && is_live(seq) ? battle_seq_key(seq) : std::string();
+  }
+  return {};
+}
+
+void sync_models_hook(UObject* ctx, void* stack, void* result) {
+  g_sync_exec(ctx, stack, result);
+  if (!result || !*(bool*)result || g_unloading) return;
+  switch (g_gate) {
+    case Gate::Idle: {
+      UObject* ctl = nullptr;
+      std::string k = theurgy_key_of(ctx, &ctl);
+      if (k.empty() || !is_theurgy_key(k)) { log::writef("ad: a Theurgy starts with no scene known ({})", k); return; }
+      g_gate = Gate::Asked;
+      g_gate_key = k;
+      g_gate_ctl = ue::WeakObj::of(ctl);
+      log::writef("ad: Theurgy {} waits for its description", k);
+      *(bool*)result = false;
+      return;
+    }
+    case Gate::Asked:
+    case Gate::Held: *(bool*)result = false; return;
+    case Gate::Open: g_gate = Gate::Started; log::writef("ad: Theurgy {} plays", g_gate_key); return;
+    case Gate::Started: return;
+  }
+}
+
+void install_theurgy_gate() {
+  if (g_sync_exec) return;
+  UFunction* f = find_function(find_class("BtlActor"), "SyncModelsForEvent");
+  g_sync_exec = (Exec)native_exec(f);
+  if (g_sync_exec) hooks::attach((void**)&g_sync_exec, (void*)&sync_models_hook, "BtlActor.SyncModelsForEvent");
+  log::writef("ad: Theurgy gate {}", g_sync_exec ? "on" : "missing (a Theurgy's box holds its first frame)");
+}
+
 // A held battle scene's sounds that are already playing. The rate hold stops a sequence's keys, not a CRI cue one of
 // them started, and a Theurgy's cry is not in its sequences at all: BP_BtlTheurgiaController calls
 // PlayVoiceTheurgia in the frame it plays them, so the cry played on under the box and ran ahead of the picture (the
 // user's report, 2026-12-03). The box pauses the CRI categories they play in (AtomCategory.PauseByName) and lets them
-// go with the scene. A Theurgy's music is its own too (BGM); a boss entrance's music plays on, as it does under a
-// story scene's held line. SYSTEM (the box's own cues) is never paused.
-constexpr const char16_t* kHeldCategories[] = {u"SE", u"VOICE_EVENT", u"VOICE_BATTLE", u"BGM"};
+// go with the scene. The music plays on, as it does under a story scene's held line: a Theurgy is held before it
+// starts (the gate), and only one the gate missed is held here. SYSTEM (the box's own cues) is never paused.
+constexpr const char16_t* kHeldCategories[] = {u"SE", u"VOICE_EVENT", u"VOICE_BATTLE"};
 int g_cats_held = 0;   // how many of kHeldCategories the box paused (0: none)
 
 void hold_categories(int n) {
@@ -531,7 +591,7 @@ void hold_categories(int n) {
       p.set<uint8_t>("bPause", want ? 1 : 0);
     });
   }
-  log::writef("ad: scene sound {}", n ? (n == 4 ? "paused with its music" : "paused") : "goes on");
+  log::writef("ad: scene sound {}", n ? "paused" : "goes on");
   g_cats_held = n;
 }
 
@@ -568,7 +628,7 @@ void hold_source(bool on) {
   if (on) {
     if (r > kHeldRate * 2) { g_rate = r; set_rate(ev, kHeldRate); }
     if (sound && call_ret<float>(sound, "GetPlayRate", 1.0f) > kHeldRate * 2) set_rate(sound, kHeldRate);
-    hold_categories(g_theurgy ? 4 : 3);
+    hold_categories(3);
   } else {
     hold_categories(0);
     const float back = g_rate > kHeldRate * 2 ? g_rate : 1.0f;
@@ -603,6 +663,7 @@ void close_box(bool resume, bool cut = true) {
   if (cut && g_cur >= 0) audio::narrate_stop();   // gone on before the narrator finished: the cue is logged cut
   if (resume) { hold_source(false); g_releasing = true; }
   hold_categories(0);   // the scene may have gone under the box: its sounds are never left paused
+  if (g_gate == Gate::Asked || g_gate == Gate::Held) g_gate = Gate::Open;   // a Theurgy held before it started goes
   input::set_swallow_prompt(0);
   g_box = -1;
   g_box_go = false;
@@ -653,6 +714,18 @@ Clock clock() {
     UObject* actor = nullptr;
     bool battle = false;
     UObject* ev = playing_event(&actor, &battle);
+    // A Theurgy held before it starts (the gate) is its scene at 0, paused until let go. Its sequence playing, or its
+    // controller gone, ends the gate.
+    if (g_gate != Gate::Idle) {
+      UObject* seq = ev && battle ? get<UObject*>(ev, "Sequence") : nullptr;
+      if ((seq && is_live(seq) && battle_seq_key(seq) == g_gate_key) || !g_gate_ctl.valid()) g_gate = Gate::Idle;
+      else if (!ev) {
+        c.playing = c.event = c.battle = c.theurgy = true;
+        c.movie = g_gate_key;
+        c.paused = g_gate == Gate::Asked || g_gate == Gate::Held;
+        return c;
+      }
+    }
     // Fast-forward runs a scene at four times its pace: no description is played over it (one playing stops; the
     // schedule skips what it passes). It is the same scene: reporting it as stopped reloaded the scene at each
     // toggle (2026-11-16, 110_210 in a player's log).
@@ -729,6 +802,7 @@ bool tick_scene() {
   if (mode == settings::DescAudio && !core::lang::english()) { mode = settings::DescReader; speed = 0; }
   if (!playing || !c.paused) g_releasing = false;
   if (mode == settings::DescOff) {
+    if (g_gate == Gate::Asked) g_gate = Gate::Open;   // a Theurgy undescribed is not held
     close_box(playing);
     if (g_was_playing) { stop_all(); g_was_playing = false; g_scene.reset(); g_key.clear(); }
     return false;
@@ -750,8 +824,8 @@ bool tick_scene() {
     g_sched.load(s ? s->cues : std::vector<sched::Cue>{}, c.battle);
     g_runs.assign(g_sched.size(), Run{});
     g_seen.assign(g_sched.size(), sched::State::Pending);
-    // A Theurgy that waits is held from its first frame, before its clip has decoded: its box is up at once (its cue
-    // plays into it as soon as it is ready; see the box below).
+    // A Theurgy that waits is held before it starts (the gate), before its clip has decoded: its box is up at once
+    // (its cue plays into it as soon as it is ready; see the box below).
     if (c.theurgy && s && s->wait && !s->cues.empty()) open_box(0);
     g_base_volume = m ? call_ret<float>(m, "GetVolume", 1.0f) : 1.0f;
     g_volume = g_base_volume;
@@ -767,6 +841,12 @@ bool tick_scene() {
     log::writef("ad: {} {} ({}), {} descriptions{}{}", c.battle ? "battle scene" : c.event ? "scene" : "movie", c.movie, key_of(c.movie), s ? s->cues.size() : 0,
                 s && s->left_out ? std::format(", {} heard before left out", s->left_out) : std::string(),
                 speed ? std::format(", narrator x{:.2f}", settings::scene_speed_factor(speed)) : std::string());
+  }
+  // A Theurgy held before it started waits for its box, or goes at once when it has none (no description, not
+  // one that waits).
+  if (g_gate == Gate::Asked) {
+    g_gate = g_box >= 0 ? Gate::Held : Gate::Open;
+    log::writef("ad: Theurgy {} {}", g_gate_key, g_gate == Gate::Held ? "held for its box" : "has no box: plays");
   }
   g_was_playing = playing;
   std::shared_ptr<Scene> s = g_scene;
@@ -787,7 +867,7 @@ bool tick_scene() {
   // A battle scene marked "#wait" (Scene::wait) is held like a story scene: a boss's entrance, a big reveal, a first
   // summon, posed moments whose look the description sells in full (the user's call, 2026-11-26). A Theurgy too, since
   // 2026-12-02 (the user's call: the description read in full, then Enter, then the Theurgy plays): its one description
-  // is at its first frame, and the box holds its picture and its sound sequence (hold_source) until Enter.
+  // is at its first frame, and the gate keeps the Theurgy from starting until Enter (the battle's music plays on).
   const bool wait = (scene3d && (!c.battle || s->wait)) || (c.theurgy && s->wait);
   const bool over = scene3d && !wait;
   sched::Clock sc{playing, c.paused, c.time, c.fast};
@@ -927,6 +1007,7 @@ bool tick_scene() {
 }  // namespace
 
 void register_routes() {
+  install_theurgy_gate();
   keys::set_prompt([](uint32_t vk, bool repeat) {
     if (g_box >= 0 && g_battle && vk == VK_TAB) return true;   // no battle menu behind a held battle scene (open_box)
     if (g_box < 0 || (vk != VK_RETURN && vk != VK_SPACE)) return false;
