@@ -6,24 +6,24 @@
 9.650	4.358	02.mp3	Blood sprays. Shinjiro hugs Ken, a bloody hole torn in his back, blood running from his gritted teeth.
 14.600	3.707	03.mp3	Ken stares over his shoulder, eyes wide, drops of blood floating around them.
 18.600	2.275	04.mp3	Ken's gloved hand rises by the ragged wound.
-21.300	2.724	05.mp3	Takaya, yellow-eyed, aims again and tips the barrel up.
-26.420	2.907	06.mp3	Takaya lets the gun hang: shirtless, arms tattooed, in torn jeans.
+21.300	2.758	05.mp3	Takaya, yellow-eyed, aims again and tips the barrel up.
+26.420	2.880	06.mp3	Takaya lets the gun hang: shirtless, arms tattooed, in torn jeans.
 37.100	2.894	07.mp3	Ken's blood-smeared fingers hover before his wide, wet eyes.
 41.300	1.597	08.mp3	The others run in past the pillars.
-50.400	4.283	09.mp3	Takaya closes his eyes, turns, and walks off into the dark between shafts of light.
-64.200	2.908	10.mp3	Akihiko holds Shinjiro across his lap; Fuuka kneels behind Ken.
+50.400	4.222	09.mp3	Takaya closes his eyes, turns, and walks off into the dark between shafts of light.
+64.200	2.765	10.mp3	Akihiko holds Shinjiro across his lap; Fuuka kneels behind Ken.
 67.500	1.915	11.mp3	Koromaru noses Shinjiro's limp, gloved hand.
-69.800	4.035	12.mp3	Fuuka grips Ken's shoulders as Shinjiro's head turns toward him, blood at his mouth.
+69.800	4.054	12.mp3	Fuuka grips Ken's shoulders as Shinjiro's head turns toward him, blood at his mouth.
 97.200	1.039	13.mp3	His head tips back.
 106.000	1.978	14.mp3	His eyes sink half closed, lips parted.
 112.650	1.521	15.mp3	Mitsuru looks down, eyes wet.
-114.450	3.282	16.mp3	Shinjiro's gloved hand rests on Koromaru's head as Akihiko grips his arm.
-118.400	1.480	17.mp3	Akihiko holds him close.
-126.950	1.606	18.mp3	Akihiko grips his hand tight.
-132.350	3.120	19.mp3	Eyes shut, blood at his mouth; Akihiko clenches his fist.
-136.600	4.220	20.mp3	The team looks on: you and Aigis, Fuuka crying, Koromaru, Yukari, Junpei, Mitsuru, Akihiko.
-141.600	3.239	21.mp3	Shinjiro's head slumps on Akihiko's arm; he does not move.
-145.100	3.554	22.mp3	Tears run down Ken's face; Fuuka stands behind him, hands clasped.
+114.450	3.218	16.mp3	Shinjiro's gloved hand rests on Koromaru's head as Akihiko grips his arm.
+118.400	1.387	17.mp3	Akihiko holds him close.
+126.950	1.417	18.mp3	Akihiko grips his hand tight.
+132.350	2.949	19.mp3	Eyes shut, blood at his mouth; Akihiko clenches his fist.
+136.600	4.135	20.mp3	The team looks on: you and Aigis, Fuuka crying, Koromaru, Yukari, Junpei, Mitsuru, Akihiko.
+141.600	2.983	21.mp3	Shinjiro's head slumps on Akihiko's arm; he does not move.
+145.100	3.640	22.mp3	Tears run down Ken's face; Fuuka stands behind him, hands clasped.
 149.400	2.502	23.mp3	He drops to his hands and knees, fists on the stones.
 152.700	1.466	24.mp3	His tears drip onto the ground.
 155.000	2.629	25.mp3	He lifts his head, mouth wide open, eyes squeezed shut.

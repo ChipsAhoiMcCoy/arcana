@@ -8,6 +8,8 @@
 
 - Many animated movies say more. Their descriptions used to stay clear of every line the movie marks for subtitles, even where the English subtitle is empty: a laugh, a gasp, a cheer, a name called out. Now only a line with English subtitle text is kept clear, the same lines a deaf player is given; the rest still plays under the narrator, a little quieter. With that room, 18 movies gain about 50 descriptions in all (the island trip's beach goes from four to eight), and many existing ones are fuller or better placed. The movie with the recorded message now leaves every subtitled line of it clear: three short descriptions that ran over its words are gone.
 
+- The audio description narrator says names and a few words better. "Boy" came out close to "bore" or "buy"; it is now "boy", and so are "voice", "point" and the other "oy" words. Fuuka is "Foo-ka" again, not "Fook-a", and Bebe is "Bay-bay", no longer heard as "the best". About 30 Japanese names the narrator read as English words now sound closer to Japanese: Akihiko, Iwatodai, Gekkoukan, Ikutsuki and Naganaki Shrine among them, and most classmates', teachers' and shopkeepers' names. About a quarter of the narrated clips are recorded again.
+
 - A skill card now reads its skill the way the battle and Skill menus do, with what it costs: Maragi's card says "Deals weak Fire damage to all foes. 8 SP" where it used to give the card's shorter line, which leaves out how strong the skill is. This is in the Item menu, shops and other item lists, and on a skill card in Shuffle Time.
 
 ### Fixed

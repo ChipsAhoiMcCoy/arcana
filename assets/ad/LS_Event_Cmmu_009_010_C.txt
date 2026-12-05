@@ -3,4 +3,4 @@
 11.670	7.715	01.mp3	An old man in a flat cap, a full plastic shopping bag in each hand, walks slowly up the street and stops in front of Koromaru.
 26.000	4.541	02.mp3	The old man sits down on the steps beside you and sets his two bags at his feet.
 45.000	4.744	03.mp3	You get up from the steps and go to the old man, who stands bent over beside his bags.
-49.330	10.142	04.mp3	Later, back in front of the dorm, Koromaru trots beside you. Fuuka and Aigis, school bags in hand, come over to meet you both, and you crouch down beside Koromaru.
+49.330	10.122	04.mp3	Later, back in front of the dorm, Koromaru trots beside you. Fuuka and Aigis, school bags in hand, come over to meet you both, and you crouch down beside Koromaru.

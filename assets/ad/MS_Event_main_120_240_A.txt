@@ -1,15 +1,15 @@
 #file Movie_VP9/Event/MS_Event_main_120_240_A_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_120_240_A_Movi_VP9.MS_Event_main_120_240_A_Movi_VP9
 #id 67
-0.000	3.321	00.mp3	Fuuka raises a blue pistol to her temple, her finger on the trigger. Her eyes close.
+0.000	3.340	00.mp3	Fuuka raises a blue pistol to her temple, her finger on the trigger. Her eyes close.
 3.600	1.387	01.mp3	Light bursts up behind the caped Shadow.
 5.300	1.427	02.mp3	Natsuki gasps, then clutches her head.
 7.000	1.874	03.mp3	The others stare, Junpei open-mouthed.
-10.150	4.130	04.mp3	A blue whirlwind tears through the hall; Akihiko, Mitsuru, Junpei, Yukari and you brace against it.
+10.150	4.084	04.mp3	A blue whirlwind tears through the hall; Akihiko, Mitsuru, Junpei, Yukari and you brace against it.
 14.800	3.923	05.mp3	Inside it, a pale figure with a bandaged head and a red visor blasts light from a spread hand.
 19.000	3.609	06.mp3	The red-caped Shadow crashes down, its sword falling from a limp black arm.
 23.300	2.248	07.mp3	Natsuki holds her head, crying, then looks up.
 26.000	1.097	08.mp3	You look up into the light.
 27.600	4.240	09.mp3	Atop a glass dome, a tall pale woman spreads her long-gloved arms, a red visor over her eyes.
-32.200	4.669	10.mp3	Her upper chest is bare above a pink bodice that dips to show cleavage; inside the dome stand Fuuka and Natsuki.
-37.600	3.556	11.mp3	Light ripples over Fuuka's hair and face, and her eyes open, glowing blue.
+32.200	4.713	10.mp3	Her upper chest is bare above a pink bodice that dips to show cleavage; inside the dome stand Fuuka and Natsuki.
+37.600	3.605	11.mp3	Light ripples over Fuuka's hair and face, and her eyes open, glowing blue.

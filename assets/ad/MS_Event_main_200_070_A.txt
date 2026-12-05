@@ -1,24 +1,24 @@
 #file Movie_VP9/Event/MS_Event_main_200_070_A_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_200_070_A_Movi_VP9.MS_Event_main_200_070_A_Movi_VP9
 #id 63
-0.100	4.290	00.mp3	From high above, Chidori, in a white frilled dress, cradles Junpei, her glowing hand on the blood over his heart.
+0.100	4.264	00.mp3	From high above, Chidori, in a white frilled dress, cradles Junpei, her glowing hand on the blood over his heart.
 5.000	3.460	01.mp3	Her Persona, a pale blue figure trailing ribbons, rises behind her.
-8.700	4.252	02.mp3	Fuuka clasps her hands as gold sparks burst around Chidori and light pours into him.
-13.200	3.531	03.mp3	Yukari, Mitsuru, Koromaru, Ken and Akihiko look on as sparks drift past.
+8.700	4.270	02.mp3	Fuuka clasps her hands as gold sparks burst around Chidori and light pours into him.
+13.200	3.487	03.mp3	Yukari, Mitsuru, Koromaru, Ken and Akihiko look on as sparks drift past.
 17.300	1.909	04.mp3	Junpei's eyes open; he looks up at her.
-41.500	1.589	05.mp3	Chidori shuts her eyes and sways.
-45.500	3.067	06.mp3	Junpei kneels with Chidori collapsed in his arms as the team crowds around.
+41.500	1.545	05.mp3	Chidori shuts her eyes and sways.
+45.500	3.106	06.mp3	Junpei kneels with Chidori collapsed in his arms as the team crowds around.
 49.400	0.873	07.mp3	He hugs her tight.
 70.250	1.775	08.mp3	Her eyes drift shut against his shoulder.
 76.550	0.932	09.mp3	His eyes widen.
-102.750	2.043	10.mp3	Chidori smiles, then closes her eyes.
+102.750	2.014	10.mp3	Chidori smiles, then closes her eyes.
 118.500	2.768	11.mp3	Junpei's eyes fill with tears, a green moon behind him.
 132.650	2.546	12.mp3	Her hand slides from his cheek and drops, hanging limp.
 141.200	2.627	13.mp3	He bows his head, grinning, then looks up with wet eyes.
 144.550	1.651	14.mp3	Under a green moon, he cradles her.
 151.250	1.208	15.mp3	The team bows their heads.
 152.850	1.423	16.mp3	From above, he holds her close.
-154.600	3.309	17.mp3	A memory: Chidori on a sunlit bench among flowers, a sketchbook in her hands.
+154.600	3.534	17.mp3	A memory: Chidori on a sunlit bench among flowers, a sketchbook in her hands.
 158.500	1.607	18.mp3	In a hospital gown, she smiles.
 163.500	1.590	19.mp3	A tear falls from his bowed face.
 165.900	3.519	20.mp3	From high above, the team stands in a ring around them on the paving stones.

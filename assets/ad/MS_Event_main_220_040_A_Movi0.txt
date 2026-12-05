@@ -3,7 +3,7 @@
 #id 64
 0.300	5.583	00.mp3	Cherry trees in full bloom fill a school courtyard, petals drifting past a stone gatepost topped with a ball.
 6.600	5.113	01.mp3	From below, the iron gate's scrolled ironwork rises against blossoms, blue sky and the school building.
-12.000	6.194	02.mp3	A white hand with jointed fingers and dark fingertips reaches up into the sky among the falling petals, then closes.
+12.000	6.173	02.mp3	A white hand with jointed fingers and dark fingertips reaches up into the sky among the falling petals, then closes.
 19.600	5.761	03.mp3	Aigis stands at the rooftop railing, one arm raised, wind turbines turning behind her. She closes her eyes.
 30.400	5.875	04.mp3	Eyes closed, she lets her raised hand sway in the breeze, then opens her eyes and slowly lowers her arm to her side.
 45.350	1.981	05.mp3	She smiles faintly, your head in her lap.
@@ -30,6 +30,6 @@
 308.900	5.640	26.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
 317.000	2.184	27.mp3	Light floods a stairwell through the doors at the top.
 320.600	2.641	28.mp3	On the wide rooftop, Aigis looks back over her shoulder.
-324.200	8.034	29.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
+324.200	7.926	29.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
 333.400	3.095	30.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
 338.300	1.526	31.mp3	Light washes everything to white.

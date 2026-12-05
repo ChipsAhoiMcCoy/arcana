@@ -3,12 +3,12 @@
 #id 74
 2.250	0.949	00.mp3	You, among the stars.
 5.500	1.241	01.mp3	The team floats behind you.
-7.200	2.562	02.mp3	A boy with blue hair over one eye grips his collar.
+7.200	2.433	02.mp3	A boy with blue hair over one eye grips his collar.
 10.300	1.773	03.mp3	He reaches into a blazing white sphere.
 18.300	4.039	04.mp3	A mass of grasping black hands shrinks to a speck, then a tiny figure in a doorway.
 23.400	3.145	05.mp3	A naked stone figure, arms spread, wrapped in barbed wire.
 27.000	4.036	06.mp3	Painted eyes cover the golden door. The team stands before it, hand in hand.
 35.200	1.739	07.mp3	Shafts of light fall on the stone figure.
 37.500	1.527	08.mp3	Barbed wire crosses its chest.
-40.000	3.173	09.mp3	The stone face is the blue-haired boy's, eyes closed, head bowed.
+40.000	3.152	09.mp3	The stone face is the blue-haired boy's, eyes closed, head bowed.
 43.700	1.200	10.mp3	The light dims to black.

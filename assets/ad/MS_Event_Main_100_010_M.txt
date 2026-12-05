@@ -1,7 +1,7 @@
 #file Movie_VP9/Anim/MS_Event_Main_100_010_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_100_010_M_Movi_VP9.MS_Event_Main_100_010_M_Movi_VP9
 #id 0
-0.300	6.259	00.mp3	On a sunlit seaside promenade by the bay, a blue-haired boy in a black uniform walks to the railing and sits on a bench.
+0.300	6.345	00.mp3	On a sunlit seaside promenade by the bay, a blue-haired boy in a black uniform walks to the railing and sits on a bench.
 6.900	1.714	01.mp3	He slips white headphones over his ears.
 9.500	4.760	02.mp3	His silver music player says HELLO!, then scrolls past Burn My Dread to Full Moon Full Life.
 15.400	8.368	03.mp3	In stark blue and white, he walks down a back alley of pipes and air-conditioner fans, hands in his pockets, then stops and looks up at the buildings towering over him.
@@ -11,18 +11,18 @@
 35.500	3.822	07.mp3	In a bedroom mirror, a dark-haired girl in a pink cardigan paints her lips red.
 40.200	4.272	08.mp3	A young man in a black cap strolls down some steps and waves, the glass behind him cracked.
 44.700	2.733	09.mp3	A red-haired woman in a helmet races a motorcycle down a highway.
-48.000	4.275	10.mp3	On a train sit a silver-haired boy in a red vest, a man in a beanie and a small boy.
+48.000	4.105	10.mp3	On a train sit a silver-haired boy in a red vest, a man in a beanie and a small boy.
 52.600	2.164	11.mp3	Under a green sky, a tower glows by giant clocks.
-55.200	3.615	12.mp3	A boy on a sofa puts a gun to his head and fires; a blue giant bursts out in shards.
+55.200	4.161	12.mp3	A boy on a sofa puts a gun to his head and fires; a blue giant bursts out in shards.
 59.600	1.632	13.mp3	A man bows by a contract that burns away.
 61.700	2.184	14.mp3	A woman in blue cradles a red spider lily.
 64.500	3.874	15.mp3	A girl with a bow fires a gun at her head; the capped young man fires at his and swings a sword.
-68.900	4.084	16.mp3	A silver-haired boy raises his fists, and a long-haired woman lunges with a rapier.
+68.900	4.126	16.mp3	A silver-haired boy raises his fists, and a long-haired woman lunges with a rapier.
 73.250	1.732	17.mp3	A girl in headphones floats in a glass sphere.
 75.300	3.650	18.mp3	Red shrine gates rise over stone stairs; a white dog sits at the top.
 79.200	2.996	19.mp3	On a rooftop by a wind turbine, a girl stands at the railing.
 82.400	2.873	20.mp3	A striped sleeve reaches toward a long-haired figure at a wall of monitors.
-85.900	3.494	21.mp3	The blue-haired boy drifts past a yellow moon, and a winged figure fills it.
+85.900	3.469	21.mp3	The blue-haired boy drifts past a yellow moon, and a winged figure fills it.
 89.800	3.733	22.mp3	The moon thins and drips red into a pool, where a figure hangs upside down.
 94.000	4.892	23.mp3	A red-haired girl with a machine body kneels on a bridge under a red sky, tarot cards circling her.
 99.100	1.962	24.mp3	A blonde girl's mechanical eye closes.

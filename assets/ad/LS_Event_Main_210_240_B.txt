@@ -2,4 +2,4 @@
 0.100	5.364	00.mp3	The Velvet Room. Igor sits at his table, hands folded, Elizabeth standing beside him.
 10.650	11.327	01.mp3	A sphere of energy swells in the air above Igor's table, shooting out rays until it fills the room. When it fades, a card spins in the air before you, ringed by swirling bands.
 19.750	3.532	02.mp3	The card bursts apart, and the burst swallows the whole room again.
-23.550	13.424	03.mp3	Above the room's doors, the hands of a clock spin wildly, then slow and stop at twelve. The great doors slide open onto an empty, featureless void, with Igor at his table and Elizabeth beside him in front of it.
+23.550	13.296	03.mp3	Above the room's doors, the hands of a clock spin wildly, then slow and stop at twelve. The great doors slide open onto an empty, featureless void, with Igor at his table and Elizabeth beside him in front of it.

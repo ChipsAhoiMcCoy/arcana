@@ -4,7 +4,7 @@
 0.200	3.182	00.mp3	From above: you and the team stand on the floor of a golden chamber.
 4.700	2.845	01.mp3	A dark silhouette rises, head hanging, hair over its face.
 11.300	1.210	02.mp3	A black hand reaches out.
-13.000	3.742	03.mp3	A figure with the blue-haired boy's face and uniform, its eyes glowing red.
+13.000	3.718	03.mp3	A figure with the blue-haired boy's face and uniform, its eyes glowing red.
 17.450	2.288	04.mp3	Its face drains to a pale blue, like a mask.
 21.700	2.386	05.mp3	Its shoe and sleeve crumble into glowing blue dust.
 24.800	2.989	06.mp3	The dust streams off its shoulder and becomes a blue butterfly.
@@ -15,7 +15,7 @@
 41.800	1.196	11.mp3	You stretch your hand toward it.
 49.000	4.603	12.mp3	The figure rises into the golden air as a cloud of blue light and butterflies, and fades.
 54.700	2.231	13.mp3	Koromaru, Junpei, Ken and Fuuka look up.
-58.200	1.692	14.mp3	Yukari, Mitsuru, Akihiko.
+58.200	1.614	14.mp3	Yukari, Mitsuru, Akihiko.
 60.400	0.855	15.mp3	You lower your hand.
 63.300	1.812	16.mp3	A blue butterfly flutters up past you.
 65.600	3.593	17.mp3	It drifts off into the golden haze, smaller and smaller, until it is gone.

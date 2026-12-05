@@ -2,7 +2,7 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_110_070_M_Movi_VP9.MS_Event_Main_110_070_M_Movi_VP9
 #id 3
 0.050	2.062	00.mp3	Night. A red flip phone reads 23:59.
-2.700	3.748	01.mp3	At the school gate stand Akihiko, Yukari and Junpei, red armbands on their sleeves.
+2.700	3.935	01.mp3	At the school gate stand Akihiko, Yukari and Junpei, red armbands on their sleeves.
 7.000	1.695	02.mp3	Beyond the gate's bars, the school lies dark.
 9.000	2.377	03.mp3	You stand with them, beside Mitsuru, arms folded.
 11.700	1.992	04.mp3	The lamps go dark; everything turns green.

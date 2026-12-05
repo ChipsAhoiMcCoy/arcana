@@ -6,8 +6,8 @@
 8.600	1.863	02.mp3	The moon becomes frames on a strip of film.
 17.900	2.740	03.mp3	Your eye, then your face. You stand in a vast red hall.
 21.500	2.983	04.mp3	A masked fighter slashes. Ken blocks with his spear overhead.
-25.200	1.544	05.mp3	Akihiko raises his fists.
-27.200	2.283	06.mp3	You kick. Akihiko blocks with his forearms.
+25.200	1.448	05.mp3	Akihiko raises his fists.
+27.200	2.133	06.mp3	You kick. Akihiko blocks with his forearms.
 30.600	2.064	07.mp3	Sweat on his brow, he peers over his fists.
 33.300	2.509	08.mp3	You vault over him upside down and land behind him.
 37.000	2.935	09.mp3	You thrust both arms out, fingertips aimed like gun barrels.
@@ -15,7 +15,7 @@
 44.400	2.146	11.mp3	Ken spins his spear and drops into a crouch.
 47.100	4.697	12.mp3	The masked fighter: black bodysuit, red and gold plated skirt, S.E.E.S. armband.
 52.450	1.402	13.mp3	Her mask is butterfly-shaped.
-54.400	1.022	14.mp3	Fuuka, in a headset.
+54.400	1.097	14.mp3	Fuuka, in a headset.
 55.800	1.745	15.mp3	Ken presses an Evoker to his brow.
-57.900	2.591	16.mp3	So does Akihiko. Everything shatters like glass.
+57.900	2.416	16.mp3	So does Akihiko. Everything shatters like glass.
 86.800	1.199	17.mp3	The key fades to black.

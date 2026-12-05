@@ -3,7 +3,7 @@
 #id 13
 0.400	3.676	00.mp3	Under a green sky, Aigis stands on a bridge; her ear rotors spin and glow red.
 4.600	3.413	01.mp3	Blue wings of light burst from her back as a green ring glows at her feet.
-8.400	2.900	02.mp3	Down the road stands Ryoji, his long yellow scarf lifting in the wind.
+8.400	3.234	02.mp3	Down the road stands Ryoji, his long yellow scarf lifting in the wind.
 12.000	1.695	03.mp3	Her eye opens wide, a falling figure in it.
 14.200	5.489	04.mp3	In grey, Aigis plunges headfirst past the bridge cables and slams into a ragged black cloak, sparks bursting against rings of light.
 60.100	1.980	05.mp3	Sparks fly as Aigis is thrown back from a wall of light.
@@ -18,10 +18,10 @@
 132.850	1.664	14.mp3	Aigis arches back, arms out.
 134.750	3.875	15.mp3	Her Persona rises over her: a giant in glowing blue armour, its lance crackling with lightning.
 154.900	2.506	16.mp3	Her Persona charges down the road lance first, lightning trailing.
-157.900	2.718	17.mp3	Ryoji stands his ground before it, and light blazes up where they meet.
-163.500	1.253	18.mp3	Ryoji raises a hand.
+157.900	3.099	17.mp3	Ryoji stands his ground before it, and light blazes up where they meet.
+163.500	1.148	18.mp3	Ryoji raises a hand.
 165.050	3.238	19.mp3	A blazing white sphere swallows her Persona and sweeps over Aigis.
 168.550	3.410	20.mp3	Aigis stands smoking on the bridge, one eye and her chest glowing red.
 172.250	1.540	21.mp3	Lightning crackles over her body.
 191.700	1.220	22.mp3	Red warnings fill her view.
-196.000	1.092	23.mp3	Ryoji, tagged UNKNOWN.
+196.000	1.191	23.mp3	Ryoji, tagged UNKNOWN.

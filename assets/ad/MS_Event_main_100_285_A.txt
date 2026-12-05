@@ -15,28 +15,28 @@
 52.900	2.999	11.mp3	A huge black hand slams down on the tiles, Yukari lying still beyond it.
 56.400	1.073	12.mp3	Your face stays calm.
 57.900	1.421	13.mp3	A control room full of screens.
-64.250	3.360	14.mp3	Mitsuru and Akihiko rise and turn to go, past Ikutsuki, his arms crossed.
+64.250	3.296	14.mp3	Mitsuru and Akihiko rise and turn to go, past Ikutsuki, his arms crossed.
 68.300	3.122	15.mp3	On a screen, through static, you stand by a brick wall, head lowered.
-72.000	4.065	16.mp3	The gun lies by your shoes. A flash: a small boy in a striped shirt, on white.
+72.000	4.040	16.mp3	The gun lies by your shoes. A flash: a small boy in a striped shirt, on white.
 76.500	1.267	17.mp3	Your hand picks up the gun.
 78.200	1.776	18.mp3	Blue streaks of light rush into your eye.
-80.600	2.407	19.mp3	White. The striped boy fades in, his eyes blue.
+80.600	2.363	19.mp3	White. The striped boy fades in, his eyes blue.
 85.800	1.905	20.mp3	By a door, you lift the gun to your temple.
 88.600	2.194	21.mp3	You close your eye; the corner of your mouth lifts.
 96.000	3.593	22.mp3	Your eyes blaze blue, and shards of light burst out the other side of your head.
 100.000	2.900	23.mp3	Gun raised, you smile as light swirls up around you in a pillar.
-120.300	4.465	24.mp3	Orpheus hovers above you against the moon: a pale, jointed figure with a lyre at its back.
+120.300	4.383	24.mp3	Orpheus hovers above you against the moon: a pale, jointed figure with a lyre at its back.
 125.000	2.618	25.mp3	White hair over one glowing red eye, a red scarf over its mouth.
 128.200	2.028	26.mp3	Yukari pushes herself up off the ground.
 132.500	3.042	27.mp3	Eyes glowing, you stand with the gun raised, Orpheus behind you.
-135.800	4.447	28.mp3	You double over, clutching your head, the gun still in hand; the striped boy flashes past.
-140.600	1.667	29.mp3	Mitsuru, Ikutsuki and Akihiko stare.
+135.800	4.384	28.mp3	You double over, clutching your head, the gun still in hand; the striped boy flashes past.
+140.600	1.882	29.mp3	Mitsuru, Ikutsuki and Akihiko stare.
 142.700	2.131	30.mp3	Orpheus clutches its head and arches back.
 145.500	4.708	31.mp3	Below, you hunch over the tiles, then throw your head back, eyes blazing blue, mouth wide open.
 150.700	3.993	32.mp3	Red light beams out of Orpheus's head, and a pale hand tears up through its scarf.
 154.900	5.124	33.mp3	Orpheus bursts apart. In its place, a tall figure in a long black coat spreads its arms, its white mask full of fangs.
 160.700	3.264	34.mp3	Coffins carved with robed figures hang behind it on chains, like wings.
-164.300	3.049	35.mp3	Yukari stares up; Mitsuru and Akihiko watch, and Ikutsuki's lips part.
+164.300	3.093	35.mp3	Yukari stares up; Mitsuru and Akihiko watch, and Ikutsuki's lips part.
 168.100	4.356	36.mp3	The masked figure tilts its head, whips a chain and lunges, coffins fanning out around it.
 172.700	3.038	37.mp3	It dives at the Shadow, and a blade of light shears through its arms.
 176.400	3.188	38.mp3	Tangled among the black arms, the figure seizes one and wrenches it.

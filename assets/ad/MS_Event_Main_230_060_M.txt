@@ -2,7 +2,7 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_230_060_M_Movi_VP9.MS_Event_Main_230_060_M_Movi_VP9
 #id 18
 0.050	2.686	00.mp3	The gatepost sign reads, in Japanese: Graduation Ceremony.
-3.400	3.051	01.mp3	Akihiko, in a red vest, stands among classmates, bag on his shoulder.
+3.400	3.105	01.mp3	Akihiko, in a red vest, stands among classmates, bag on his shoulder.
 6.900	2.894	02.mp3	Mitsuru stands under the blossoms, a red bow at her throat.
 10.100	3.931	03.mp3	In a karaoke room under a mirror ball, Yukari sings, one hand held out.
 14.500	2.747	04.mp3	Junpei lounges on the sofa, phone to his ear, grinning.

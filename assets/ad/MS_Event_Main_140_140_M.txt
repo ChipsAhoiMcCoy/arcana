@@ -3,6 +3,6 @@
 #id 7
 0.200	3.543	00.mp3	From high above, a white ferry crosses a bright blue sea, trailing a wake.
 9.400	3.934	01.mp3	Junpei, in a cap and black tank top, leans over the rail toward a hilly island.
-24.000	4.318	02.mp3	On deck, Akihiko checks his watch; Mitsuru, in a white top, folds her arms.
+24.000	4.041	02.mp3	On deck, Akihiko checks his watch; Mitsuru, in a white top, folds her arms.
 28.650	3.391	03.mp3	Yukari grips the rail in a pink camisole, the wind blowing her hair.
 32.500	2.311	04.mp3	The ferry sails on toward a long, hilly island.

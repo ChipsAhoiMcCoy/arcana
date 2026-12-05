@@ -7,6 +7,6 @@
 26.250	5.640	03.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
 34.330	2.184	04.mp3	Light floods a stairwell through the doors at the top.
 37.930	2.641	05.mp3	On the wide rooftop, Aigis looks back over her shoulder.
-41.530	8.034	06.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
+41.530	7.926	06.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
 50.730	3.095	07.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
 55.630	1.526	08.mp3	Light washes everything to white.
