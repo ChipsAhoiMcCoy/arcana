@@ -1287,8 +1287,8 @@ const Model kModels[] = {
   {"Human_Astrea361",  // 361
         "A white Shiba Inu standing four-square, a short knife clamped crosswise in his jaws. He has pricked "
         "pointed ears, two grey brow spots above red eyes, grey shading over his back and a thick curled tail. A "
-        "heavy grey metal collar with a glowing blue glass dome and a small white wing rings his neck over a cream "
-        "vest and a black padded harness with brass buckles, a small brass tag hanging at his chest. A red armband "
+        "heavy grey metal collar with a glowing blue glass dome rings his neck over a cream vest and a black padded "
+        "harness with brass buckles, a small white wing at its back and a small brass tag hanging at his chest. A red armband "
         "with black lettering and stripes circles one foreleg."},
   {"Human_Astrea570",  // 570-579, 590-599
         "A slim young man standing turned a little aside, one red-gloved hand loose at his side and a short knife "
