@@ -14,6 +14,10 @@
 
 ### Fixed
 
+- Episode Aigis: floors of its dungeon are named as the game's banner shows them, the block's name and the basement counted from the block's door ("basement 1"), where they read as "floor" and the dungeon's own count.
+- Episode Aigis: its dorm and Paulownia Mall are named on arrival and by the status key (they read as an unknown area).
+- Auto-walk: a target standing just in front of another exit (a person before a door) is reached; the walk side-stepped between the two until "Stuck".
+- A thing behind a closed door is left out of the lists even where the walkable floor ends at the door, rather than being listed as close by.
 - A boss whose HP the game puts back after your hits (a story fight that holds the boss at a mark until its next scene) no longer reads as "19 damage, 29 damage, healed 48, 48 damage in all": the damage comes first, then the boss's name with "healed 48", since the healing is not your doing. A single hit there is no longer said twice.
 - Episode Aigis: where the game hides the date ("?/?"), the status key and the date announcements now say "Date unknown" instead of a date the game does not show. Its dates never add a moon or a full-moon countdown, since the game shows neither there.
 - Episode Aigis: help texts (skills, Personas, items, Theurgies, Shuffle Time, requests) are read from its own message files. They came from the main story's copies.

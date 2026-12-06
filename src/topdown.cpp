@@ -17,6 +17,7 @@
 #include "topdown.h"
 #include "audio.h"
 #include "floors.h"
+#include "core/area_text.h"
 #include "core/strings.h"
 #include "core/units.h"
 #include "dat.h"
@@ -126,7 +127,8 @@ void part_tick() {
   const int part = field_part();
   float turn = 0;
   for (const RoomTurn& t : kRoomTurns)
-    if (t.major == g_field_major && t.minor == g_field_minor && (t.part == part || t.part < 0)) turn = t.turn;
+    // Episode Aigis' mall (123_101) is Paulownia Mall's field with its parts (core::area::canonical).
+    if (t.major == core::area::canonical(g_field_major) && t.minor == g_field_minor && (t.part == part || t.part < 0)) turn = t.turn;
   if (part != g_part) log::writef("topdown: field part {}", part);
   g_part = part;
   if (turn == g_turn) return;

@@ -234,6 +234,10 @@ static Verdict work_out(UObject* thing, const FVector& me, const FVector& at, st
   FVector beside{};
   if (path.empty() && world::project_to_nav(at, 300.0f, beside)) path = world::find_path(world::path_start(me), beside, &partial);
   if (report) *report += std::format("path: {} point(s){}\n", path.size(), partial ? " (partial)" : "");
+  // A partial path stops where the navmesh reaching it ends: a closed door's own blocking can split the navmesh there
+  // (the arena's return device stands 13 m behind its shortcut door, no navmesh joins the two sides, 2026-12-06). The
+  // rest of the way, straight from that end to the thing, is asked about too.
+  if (partial && !path.empty()) path.push_back(at);
   Verdict v;
   if (!door_on(path, at, report)) return v;
   if (other_side(thing, me, at, v.via, report)) { v.has_via = true; return v; }

@@ -22,6 +22,9 @@ int january(int month, int day) {
   return day >= 15 ? 2 : 1;
 }
 
+// Episode Aigis rebuilds two fields under its own ids: the dorm (122) and Paulownia Mall (123).
+int canonical(int major) { return major == 122 ? 102 : major == 123 ? 103 : major; }
+
 namespace {
 struct Entry {
   int major = 0, minor = 0;      // field ids; 0 = matched by name
@@ -49,9 +52,6 @@ struct Storeys { int major, minor; float tops[5]; };
 const Storeys kStoreys[] = {
 #include "core/area_storeys.inc"
 };
-
-// Episode Aigis rebuilds two fields under its own ids: the dorm (122) and Paulownia Mall (123).
-int canonical(int major) { return major == 122 ? 102 : major == 123 ? 103 : major; }
 
 const Entry* find(const Scene& s) {
   const Entry* any_floor = nullptr;

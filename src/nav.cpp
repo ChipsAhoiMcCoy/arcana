@@ -419,6 +419,8 @@ static bool on_floor(const std::vector<FVector>& pts, const FVector& me, float h
 // (2026-11-23). The walk stands while it plans, a slice a frame, each asking at most kSweepsPerFrame moves (a sweep
 // is about 1.3 us).
 constexpr int kSweepsPerFrame = 2500;
+static bool crosses_exit(const FVector& a, const FVector& b, float radius);
+static void refresh_exits(const FVector& me, ULONGLONG now);
 struct BodyPlanner {
   Goal g;
   FVector me;
@@ -448,7 +450,11 @@ struct BodyPlanner {
     while (spare_i < 2) {
       float spare = kSpares[spare_i];
       std::vector<ue::UObject*> people;
-      auto clear = [&](core::Vec2 a, core::Vec2 b) { return !world::sweep(FVector{a.x, a.y, z}, FVector{b.x, b.y, z}, radius + spare, h, past_people ? &people : nullptr).hit; };
+      // A move into another exit's trigger is not clear either: the walk would take that exit (refresh_exits).
+      auto clear = [&](core::Vec2 a, core::Vec2 b) {
+        FVector fa{a.x, a.y, z}, fb{b.x, b.y, z};
+        return !crosses_exit(fa, fb, radius) && !world::sweep(fa, fb, radius + spare, h, past_people ? &people : nullptr).hit;
+      };
       if (!s) s = std::make_unique<core::BodySearch>(core::Vec2{me.x, me.y}, core::Vec2{c.x, c.y}, 10.0f, yaw, 12000, reach);
       LARGE_INTEGER t0, t1, f;
       QueryPerformanceCounter(&t0);
@@ -571,6 +577,7 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
   if (!refresh_path(me)) { finish("refused: no path"); speech::speak(strings::kNoPath.c_str(), true); return; }
   // The body's own way is planned over the next frames, the hero standing meanwhile (see BodyPlanner).
   if (plan_body) {
+    refresh_exits(me, GetTickCount64());   // the plan keeps out of the other exits from its first leg
     g_w.planner = std::make_shared<BodyPlanner>(goal_of(t), me, false);
     g_w.plan_for = way == doors::Way::in_room ? Walk::PlanFor::StartRoom : Walk::PlanFor::Start;
   }
@@ -1084,14 +1091,24 @@ void tick() {
       log::writef("nav: someone in the way at ({:.0f}, {:.0f}), round via ({:.0f}, {:.0f})", me.x, me.y, g_w.side.x, g_w.side.y);
     }
     // Another exit ahead (see refresh_exits): round it, a few steps a walk; with no way round, stop short of it.
+    // Close to the target, the exit stands beside it: the body's own way in, which keeps out of every other exit
+    // (BodyPlanner). Elizabeth stands in front of the Velvet Room's door in Episode Aigis' hub: the navmesh path ends
+    // in the door's trigger, and side steps round it bounced between her and the door until "Stuck" (2026-12-06).
     if (!g_w.body && !g_w.direct && exit_ahead(me, g_w.side_on ? g_w.side : wp)) {
       g_w.side_on = false;
+      if (flat(goal, me) < 500.0f && to_body()) {
+        log::writef("nav: another exit beside {} at ({:.0f}, {:.0f}): the body's own way in", g_w.name, me.x, me.y);
+        return;
+      }
       if (g_w.exit_steps < 8 && find_sidestep(me, wp, dest, 0, g_w.side)) {
         ++g_w.exit_steps;
         ++g_w.sides;
         g_w.side_on = true;
         restart_progress(me, now);
         log::writef("nav: another exit in the way at ({:.0f}, {:.0f}), round via ({:.0f}, {:.0f})", me.x, me.y, g_w.side.x, g_w.side.y);
+      } else if (to_body()) {
+        log::writef("nav: no way round another exit at ({:.0f}, {:.0f}): the body's own way", me.x, me.y);
+        return;
       } else {
         log::writef("nav: stopped short of another exit at ({:.0f}, {:.0f})", me.x, me.y);
         finish("stuck (another exit in the way)");

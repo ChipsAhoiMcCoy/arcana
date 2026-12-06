@@ -6,13 +6,20 @@
 //  - The place banner (bottom left on arrival: "Lounge", "Hallway", "Thebel") is AUIAccessInfoDraw's: its task state
 //    +0x294, its text the FString at +0x968 (2026-11-03; a DT_FldPlaceName row, finer than the hit-name table's
 //    area), +0xA10 set when it shows a floor number and that number at +0xA14 (drawn as a sprite).
-//  - AFldDungeonControlActor: +0x2A0 the dungeon (299 = Tartarus), +0x2A4 the floor.
+//  - In Episode Aigis' dungeons the banner's number is a basement ("<block> B1"): the field is a dungeon (+0xE85,
+//    FUN_1411ae110) and the story is Episode Aigis, so the draw (FUN_14141ff30) takes its other number sprite and lays
+//    it out per block (+0xA18 the block, 1 the first; +0x10D0 the blocks' layouts). +0xA14 counts from the block's
+//    door (FUN_14a8b5d00 fills +0xA00..+0xA18 from GetFieldNowPlaceNameParam), not the dungeon's floor.
+//  - AFldDungeonControlActor: +0x2A0 the dungeon (299 = Tartarus, 499 = Episode Aigis' Abyss of Time), +0x2A4 the
+//    floor (the dungeon's own count: Abyss floor 2 is the first block's B1).
+#include "core/area_text.h"
 #include "core/lang.h"
 #include "poi_internal.h"
 #include "floors.h"
 #include "core/strings.h"
 #include "core/text_clean.h"
 #include "core/units.h"
+#include "dat.h"
 #include "gametext.h"
 #include "seh.h"
 #include "ue/scan.h"
@@ -29,6 +36,7 @@ using namespace ue;
 
 static std::string g_banner;   // the place banner's text
 static int g_banner_floor = 0;  // its floor number, 0 when it shows none
+static bool g_banner_basement = false;   // the number is a basement (Episode Aigis' dungeons: "<block> B1")
 static bool g_banner_moving = false;   // between places: the banner is not the new place's yet
 static void banner_tick() {
   static const int id = watch::want("UIAccessInfoDraw");
@@ -55,10 +63,13 @@ static void banner_tick() {
   if (g_banner_moving) { g_banner.clear(); g_banner_floor = 0; }
   if (st != 2 && st != 3) return;
   // +0xA10 set: the banner shows a floor number, +0xA14 (the dorm's 2F and 3F read 2 and 3).
+  bool basement = false;
   guarded([&] {
     b = core::clean_text(to_utf8(*(FString*)(a + 0x968)));
     if (*(int32_t*)(a + 0xA10)) floor = *(int32_t*)(a + 0xA14);
+    basement = *(uint8_t*)(a + 0xE85) != 0;
   });
+  basement = basement && dat::astrea();
   if (!core::has_words(b)) return;
   // A place the game's name table has no row for gets its placeholder, "場所不明" ("unknown place") in every language
   // (FUN_1411adef0's default, the UTF-16 string at exe+0x42B7538, this build's): no name, the table's alone is said
@@ -71,6 +82,7 @@ static void banner_tick() {
   if (!placeholder.empty() && b == placeholder) { g_banner.clear(); g_banner_floor = 0; return; }
   g_banner = b;
   g_banner_floor = floor > 0 && floor < 100 ? floor : 0;
+  g_banner_basement = basement;
 }
 bool area_ids(int& major, int& minor) {
   std::map<std::pair<int, int>, int> votes;
@@ -90,14 +102,21 @@ bool area_ids(int& major, int& minor) {
 
 int banner_floor() { return g_banner_floor; }
 
-int tartarus_floor() {
+// The dungeon floor the hero is on and its dungeon (299 Tartarus, 499 the Abyss of Time), else 0. Tartarus 264 is its
+// tutorial floor's design id; the Abyss runs to 154 (its arena), its tutorial floor is 202 (a design id too).
+static int dungeon_floor(int& dungeon) {
   static const int dcid = watch::want("FldDungeonControlActor");
   UObject* dc = watch::get(dcid);
+  dungeon = 0;
   if (!dc || !ue::known_build()) return 0;   // this build's offsets
-  int32_t dungeon = 0, floor = 0;
-  guarded([&] { int32_t* f = (int32_t*)((uint8_t*)dc + 0x2A0); dungeon = f[0]; floor = f[1]; });
-  return dungeon == 299 && floor >= 1 && floor < 264 ? floor : 0;
+  int32_t d = 0, floor = 0;
+  guarded([&] { int32_t* f = (int32_t*)((uint8_t*)dc + 0x2A0); d = f[0]; floor = f[1]; });
+  if (d != 299 && d != 499) return 0;
+  dungeon = d;
+  return floor >= 1 && floor < 264 ? floor : 0;
 }
+
+int tartarus_floor() { int dungeon = 0; return dungeon_floor(dungeon); }
 
 static std::string area_name_now();
 // A shop or another screen with its own small set (the weapon shop's LV_F103_119, which no table names) hides the
@@ -118,12 +137,15 @@ std::string area_name() {
 
 // The banner's number: a floor ("Hotel Hallway 2F"), but a depth in meters in the August full moon's underground base
 // (field 305: "Underground 33M", its exits "17m Underground"), said there as "Underground, 33 meters".
+// In Episode Aigis' dungeons a basement ("<block> B1"), counted from the block's door.
 static std::string banner_level(int major) {
+  if (g_banner_basement) return strings::fmt(strings::kBasementN, g_banner_floor);
   return major == 305 ? core::meters((float)g_banner_floor) : std::format("{} {}", strings::kFloor, g_banner_floor);
 }
 
+// Episode Aigis' dorm and mall (122, 123) have no rows of their own: the base fields' rows name them.
 std::string area_name_of(int major, int minor) {
-  std::string row = std::format("KIN_{:03}{:03}00", major - 100, minor);
+  std::string row = std::format("KIN_{:03}{:03}00", core::area::canonical(major) - 100, minor);
   for (const char* table : {"DT_FldDailyHitName", "DT_FldDungeonHitName"}) {
     UObject* t = gametext::table(table);
     if (uint8_t* r = t ? datatable_find(t, row) : nullptr) {
@@ -138,7 +160,7 @@ static std::string area_name_now() {
   banner_tick();
   int major = 0, minor = 0;
   if (area_ids(major, minor)) {
-    std::string row = std::format("KIN_{:03}{:03}00", major - 100, minor);
+    std::string row = std::format("KIN_{:03}{:03}00", core::area::canonical(major) - 100, minor);
     for (const char* table : {"DT_FldDailyHitName", "DT_FldDungeonHitName"}) {
       UObject* t = gametext::table(table);
       if (uint8_t* r = t ? datatable_find(t, row) : nullptr) {
@@ -155,8 +177,10 @@ static std::string area_name_now() {
   // Places the tables do not name (Tartarus): the game's own area banner, bottom left (FontDrawEx, y ~910); the
   // floor number beside it is a sprite: AFldDungeonControlActor +0x2A0 is the dungeon (299 = Tartarus) and +0x2A4
   // the floor (2 and 3 on 2F and 3F, 2026-10-27; the tutorial floor read 264, its design id).
-  int floor = tartarus_floor();
-  bool tartarus = floor > 0;
+  // The Abyss of Time (499) is named by its banner alone: the block and its basement (banner_level).
+  int dungeon = 0;
+  int floor = dungeon_floor(dungeon);
+  bool tartarus = floor > 0 && dungeon == 299;
   if (g_banner.empty() && !tartarus) return strings::kUnknownArea.c_str();
   // On a floor the last banner can still be the entrance's ("Tartarus: Entrance, floor 2", 2026-10-28): the
   // floor's own banner (the block, "Thebel") comes a moment after the floor is announced.

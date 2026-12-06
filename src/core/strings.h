@@ -821,6 +821,7 @@ inline constexpr Tr kNothingToReview{"No menu or message to read"};
 inline constexpr Tr kNoAreaDescription{"No description for this place:"};
 inline constexpr Tr kNoPortraitDescription{"No description for this portrait:"};
 inline constexpr Tr kFloor{"floor"};
+inline constexpr Tr kBasementN{"basement {0}"};   // the banner's "B3": a floor counted down from an Abyss block's door
 inline constexpr Tr kTartarus{"Tartarus"};
 inline constexpr Tr kUnknownArea{"Unknown area"};
 // Velvet Room (the menus are pictures: the mod's own words)
