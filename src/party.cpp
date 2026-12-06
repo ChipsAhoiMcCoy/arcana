@@ -170,6 +170,9 @@ void tick() {
   // hero in the field outside a scene: Auto-Recover in Tartarus, the entrance clock, an item.
   static const int battle = watch::want("BtlCoreComponent");
   bool usual = watch::get(battle) || screens::current() || screens::loading();
+  // No hero and no battle (the title, a save loading): the party's units are not the game's yet. The game's max HP
+  // routine faulted on them at Episode Aigis's title (P3R.exe+0x1201aa3, 2026-12-06); nothing is news there anyway.
+  if (!world::player() && !watch::get(battle)) { prev.clear(); return; }
   bool story = !world::player() || world::scene_playing();
   auto cur = members();
   // A game over is not news either: with the hero down the game stands the fallen allies up at 1 HP for the retry,
