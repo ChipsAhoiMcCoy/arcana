@@ -565,6 +565,13 @@ def flow_load(slot):
     t0 = time.time()
     armed = False
     want = int(slot)
+    # Episode Aigis' saves are SaveData1001..1015 (the game adds 1000 while AstreaFuncLib.IsUsingAstreaSavedata):
+    # slot 1003 is its list's slot 3. They are reached as a player does: the title menu's Change Episode, then its
+    # own Load Game (setting the Astrea flags before the title had loaded and skipping to the list crashed the game).
+    astrea = want > 1000
+    episode = False   # past Change Episode
+    if astrea:
+        want -= 1000
     while time.time() - t0 < 240:
         if http("/world").startswith("player=BP"):
             print(f"reached the field in {time.time() - t0:.0f} s")
@@ -573,7 +580,7 @@ def flow_load(slot):
         m = http("/msg")
         lines = scr.splitlines()
         if not armed and "title" in (lines[0] if lines else ""):
-            r = http("/title/skip?to=load", check=False)
+            r = http("/title/skip?to=menu" if astrea else "/title/skip?to=load", check=False)
             armed = r.startswith("armed") or "already past" in r
             if armed:
                 print("title skip:", r.splitlines()[0])
@@ -582,12 +589,20 @@ def flow_load(slot):
             # Space for other notices (Enter left them up: the update's song notice, 2026-10-28)
             http("/key?k=c&ms=120" if "online features" in m else "/key?k=space&ms=120")
         elif "screen=movie" in scr:
-            http("/key?k=tab&ms=120")   # the title's idle opening movie
+            # the title's idle opening movie (Tab); Change Episode's opening says "Press any button to skip" and
+            # ignores Tab (it played its whole 110 s)
+            http("/key?k=space&ms=120" if "Press any button" in scr else "/key?k=tab&ms=120")
         elif "Title screen" in scr or "Press any" in scr:
-            if not armed:
+            if not armed or astrea:
                 http("/key?k=space&ms=120")   # Enter did not pass the press-wait screen (2026-10-28)
         elif "Title menu" in scr:
-            http("/key?k=space&ms=120" if len(lines) > 1 and "Load Game" in lines[1] else "/key?k=down&ms=120")   # Enter stopped confirming (2026-10-28)
+            item = lines[1] if len(lines) > 1 else ""
+            if astrea and not episode:
+                if "Change Episode" in item:
+                    episode = True
+                http("/key?k=space&ms=120" if "Change Episode" in item else "/key?k=down&ms=120")
+            else:
+                http("/key?k=space&ms=120" if "Load Game" in item else "/key?k=down&ms=120")   # Enter stopped confirming (2026-10-28)
         elif "save_load" in scr:
             cur = re.search(r"Slot (\d+)\b", lines[1] if len(lines) > 1 else "")
             if cur:
