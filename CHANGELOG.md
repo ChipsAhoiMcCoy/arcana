@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Episode Aigis: the party status, HP and SP news, the camp's Stats page and the battle's Persona details now know its party and its leader. They found no party at all, because its two newest members were outside the range of characters the mod read.
+- Episode Aigis: its 3D scenes no longer get descriptions written for main-story scenes that share their internal name (the Velvet Room's fusions, a few dungeon moments). Those descriptions told of other scenes; Episode Aigis's own are being written.
+
 - Walking to something in a part of the map no walkway joins to yours now says "No path" at once. A Monad Passage in Tartarus is in sections joined only by its doors: from its lower corridor, the treasure chests and the other Proceed Onward are in a section above, with nothing between. The walk used to go as near as it could and then push into the wall until it said "Stuck, stopping". The sonar's route sound already called these unreachable; the walk now agrees with it. Things off the walkable floor that you can still reach, such as stairs and shops up a staircase, are walked to as before.
 
 ## 0.10.1

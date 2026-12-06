@@ -84,7 +84,7 @@ int arcana(int id) { const uint8_t* r = record(id); return r ? r[2] : 0; }   // 
 int base_level(int id) { const uint8_t* r = record(id); return r ? r[3] : 0; }
 
 static uint8_t* hero_personas() {
-  uint8_t* u = party::unit_work(1);
+  uint8_t* u = party::unit_work(party::leader());
   return u ? u + 0x48 : nullptr;
 }
 
@@ -106,7 +106,7 @@ std::vector<Owned> stock() {
 }
 
 int unit_level(int unit_id) {
-  uint8_t* u = unit_id == 1 ? party::unit_work(unit_id) : nullptr;   // the other members keep their level elsewhere (+0x1C reads 1 for them)
+  uint8_t* u = unit_id == party::leader() ? party::unit_work(unit_id) : nullptr;   // the other members keep their level elsewhere (+0x1C reads 1 for them)
   if (!u) return 0;
   int lv = 0;
   guarded([&] { lv = *(int16_t*)(u + 0x1C); });

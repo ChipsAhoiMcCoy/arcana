@@ -163,7 +163,7 @@ class BattleResultScreen : public MenuScreen {
   static const uint8_t* live_entry(int id) {
     for (auto& o : persona::stock())
       if (o.id == id) return persona::stock_entry(o.slot);
-    for (int unit = 2; unit <= 10; ++unit)
+    for (int unit = 2; unit <= 12; ++unit)
       if (const uint8_t* e = party::persona_entry(unit); e && *(uint16_t*)(e + 2) == id) return e;
     return nullptr;
   }

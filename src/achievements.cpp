@@ -10,6 +10,7 @@
 #include "devserver.h"
 #include "hooks.h"
 #include "log.h"
+#include "mod.h"
 #include "speech.h"
 #include "ue/scan.h"
 #include "ue/ue.h"
@@ -50,6 +51,12 @@ static std::mutex g_mu;
 static std::vector<std::string> g_pending;   // asked for while locked: said once Steam has them
 
 static void request_hook(void* self, const char* name, float progress, char flag) {
+  // A dev launch (P3A_NOFOCUS) never passes one on: dev games play scenes and battles out of order, and an unlock
+  // would land on the player's real Steam account.
+  if (env_flag(L"P3A_NOFOCUS")) {
+    log::writef("achievements: {} asked for ({}), dropped (dev game)", name ? name : "?", progress);
+    return;
+  }
   if (name && progress >= 100.f) {
     std::string n = name;
     int was = unlocked(steam(), n);

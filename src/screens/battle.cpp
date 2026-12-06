@@ -57,7 +57,7 @@ static void remember_personas(int unit_id) {
     memcpy(p.skills.data(), sk, sizeof p.skills);
     g_start_personas[pid] = p;
   };
-  if (unit_id == 1) { for (auto& o : persona::stock()) keep(o.id, o.level, o.stats, o.skills); return; }
+  if (unit_id == party::leader()) { for (auto& o : persona::stock()) keep(o.id, o.level, o.stats, o.skills); return; }
   if (const uint8_t* e = party::persona_entry(unit_id))
     if (int pid = *(uint16_t*)(e + 2)) keep(pid, *(uint16_t*)(e + 4), e + 0x1C, (const uint16_t*)(e + 0xC));
 }

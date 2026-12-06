@@ -221,7 +221,7 @@ static std::string member_combat(int who) {
   std::string out;
   uint8_t* u = party::unit_work(who);
   int next = -1;
-  if (who == 1 && u) {
+  if (who == party::leader() && u) {
     static const int table_id = watch::want("DatPlayerLevelUpTable", true);
     TableRows rows = table_rows(dat::find(table_id, "DatPlayerLevelupDataAsset"));
     int level = *(int16_t*)(u + 0x1C), off = rows ? offset_of(rows.row, "Exp") : -1;
@@ -373,7 +373,7 @@ class CampStatsPage : public MenuScreen, private CampStatsUi {
       b.pop_context();
     };
     const uint8_t* e = party::persona_entry(who);
-    if (who == 1) {   // the hero's equipped Persona from the stock
+    if (who == party::leader()) {   // the hero's (Aigis's in Episode Aigis) equipped Persona from the stock
       int eq = persona::equipped();
       for (auto& o : persona::stock()) if (o.slot == eq) persona_sections(o.id, o.level, persona::stock_entry(o.slot), [&o](int i) { return (int)o.skills[i]; });
     } else if (e && *(uint16_t*)(e + 2)) {

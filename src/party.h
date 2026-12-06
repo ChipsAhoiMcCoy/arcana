@@ -14,14 +14,15 @@ std::vector<int> ids();                // the active party's character ids, lead
 bool member(int id, Member& out);
 const uint8_t* persona_entry(int id);  // the member's equipped Persona entry (FDatUnitPersonaEntry), or null
 uint8_t* global_work();                // the UGlobalWork object (the save data), or null
-uint8_t* unit_work(int id);            // its FDatUnitWork for character id 1..10 (+0x1B0 + 0x2B4 * id), or null
+uint8_t* unit_work(int id);            // its FDatUnitWork for character id 1..12 (+0x1B0 + 0x2B4 * id), or null
+int leader();                          // the story's hero: 1, or 12 (Aigis) in Episode Aigis
 // GlobalWorkBpLib, the save data's function library: one of its static functions by name ("GWorkGetMoney"), run with
 // its int32 "Index" parameter set when `index` is given. Read the results from the returned block; its `fn` is null
 // (nothing was called) when the function is absent.
 ue::Params gwork(const char* fn);
 ue::Params gwork(const char* fn, int index);
 bool flag(int id);                     // a story flag (GlobalWorkBpLib.GWorkFlagChkValue); false for id 0
-bool joined(int id);                   // the character has joined S.E.E.S. (flag 0x3FFFFFFF + id; the hero always)
+bool joined(int id);                   // the character has joined S.E.E.S. (flag 0x3FFFFFFF + id; the leader always)
 int navigator();                       // the navigator's character id: Fuuka (6) once she has joined, else Mitsuru (5)
 std::string line(const Member& m, bool level = true);   // "Yukari, level 2, HP 74 of 80, SP 61 of 65"
 std::string summary();                 // every member's line

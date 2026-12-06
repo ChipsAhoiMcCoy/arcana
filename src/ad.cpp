@@ -132,9 +132,10 @@ bool is_theurgy_key(std::string_view k) {
   if (k.ends_with("_Astrea")) k.remove_suffix(7);
   return (k.starts_with("LS_Btl_Theurgia_") || k.starts_with("LS_Btl_MixRaid")) && !k.ends_with("_Sound");
 }
-// A battle sequence's key: its name. Episode Aigis has scenes of its own under the base game's names (its
-// LS_Btl_MixRaidA is /Game/Astrea/Battle/Theurgia/PC12/, the base game's /Game/Xrd777/.../Pc01/): those get "_Astrea".
-std::string battle_seq_key(UObject* seq) {
+// A sequence's key: its name. Episode Aigis has scenes of its own under the base game's names (its
+// LS_Btl_MixRaidA is /Game/Astrea/Battle/Theurgia/PC12/, the base game's /Game/Xrd777/.../Pc01/; 55 of its 3D scenes,
+// such as LS_Event_Qest_600_110, share a base game name too): every /Game/Astrea/ sequence gets "_Astrea".
+std::string seq_key(UObject* seq) {
   std::string k = name_of(seq);
   if (path_name(seq).starts_with("/Game/Astrea/")) k += "_Astrea";
   return k;
@@ -153,7 +154,7 @@ UObject* playing_event(UObject** actor, bool* battle = nullptr) {
     UObject* seq = get<UObject*>(p, "Sequence");
     if (!seq || !is_live(seq)) continue;
     // a Theurgy's is followed whether described or not (/ad/clock times it for capture)
-    if (const std::string k = battle_seq_key(seq); !is_battle_key(k) && !is_theurgy_key(k)) continue;
+    if (const std::string k = seq_key(seq); !is_battle_key(k) && !is_theurgy_key(k)) continue;
     if (call_ret<bool>(p, "IsPlaying") || call_ret<bool>(p, "IsPaused")) {
       if (actor) *actor = a;
       if (battle) *battle = true;
@@ -518,7 +519,7 @@ bool g_theurgy = false;       // the scene loaded is a Theurgy's
 // is not loaded again).
 enum class Gate { Idle, Asked, Held, Open, Started };
 Gate g_gate = Gate::Idle;
-std::string g_gate_key;       // the Theurgy's scene key (its sequence, as battle_seq_key names it)
+std::string g_gate_key;       // the Theurgy's scene key (its sequence, as seq_key names it)
 ue::WeakObj g_gate_ctl;       // its BP_BtlTheurgiaController_C
 using Exec = void (*)(UObject*, void*, void*);
 Exec g_sync_exec = nullptr;   // ABtlActor's SyncModelsForEvent exec thunk (hooked)
@@ -531,7 +532,7 @@ std::string theurgy_key_of(UObject* chara, UObject** ctl) {
     if (get<UObject*>(c, "MainCharacter") != chara) continue;
     UObject* seq = get<UObject*>(c, "SeqToPlay");
     if (ctl) *ctl = c;
-    return seq && is_live(seq) ? battle_seq_key(seq) : std::string();
+    return seq && is_live(seq) ? seq_key(seq) : std::string();
   }
   return {};
 }
@@ -713,7 +714,7 @@ Clock clock() {
     // controller gone, ends the gate.
     if (g_gate != Gate::Idle) {
       UObject* seq = ev && battle ? get<UObject*>(ev, "Sequence") : nullptr;
-      if ((seq && is_live(seq) && battle_seq_key(seq) == g_gate_key) || !g_gate_ctl.valid()) g_gate = Gate::Idle;
+      if ((seq && is_live(seq) && seq_key(seq) == g_gate_key) || !g_gate_ctl.valid()) g_gate = Gate::Idle;
       else if (!ev) {
         c.playing = c.event = c.battle = c.theurgy = true;
         c.movie = g_gate_key;
@@ -735,7 +736,7 @@ Clock clock() {
     // Link levels name their actor after another scene (009_055's is LS_Event_Cmmu_009_053_C, the _600s' a _610) or
     // with a _2 (the _717/_737 hangouts), and their descriptions never played.
     UObject* seq = get<UObject*>(ev, "Sequence");
-    c.movie = seq && is_live(seq) ? (battle ? battle_seq_key(seq) : name_of(seq)) : name_of(actor);
+    c.movie = seq && is_live(seq) ? seq_key(seq) : seq_key(actor);
     c.theurgy = battle && is_theurgy_key(c.movie);
     c.time = event_seconds(ev);
     return c;

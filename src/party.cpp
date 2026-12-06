@@ -1,12 +1,14 @@
-// UGlobalWork +0x1B0: FDatUnitWork[11] (0x2B4 each, by character id): +0x8 ID, +0xC HP, +0x10 SP, +0x1C level,
-// +0x20 EXP (p3rpc.nativetypes). Maximum HP and SP are computed, not stored: BtlDataBaseComponent.GetUnitMaxHP/SP's
-// natives load the battle unit's FDatUnitWork (+0x328) and tail-call the routines that compute them from a unit
-// work; those are found through the UFunctions' Func pointers (UFunction +0xD8), so a patch that moves them keeps
-// working. The hero's entered first name is UTF-8 at UGlobalWork +0xC728 (measured 2026-10-28).
+// UGlobalWork +0x1B0: FDatUnitWork[13] (0x2B4 each, by character id 0..12, 11 and 12 Episode Aigis's; the next
+// block starts at +0x24D4): +0x8 ID, +0xC HP, +0x10 SP, +0x1C level, +0x20 EXP (p3rpc.nativetypes). Maximum HP
+// and SP are computed, not stored: BtlDataBaseComponent.GetUnitMaxHP/SP's natives load the battle unit's
+// FDatUnitWork (+0x328) and tail-call the routines that compute them from a unit work; those are found through
+// the UFunctions' Func pointers (UFunction +0xD8), so a patch that moves them keeps working. The hero's
+// entered first name is UTF-8 at UGlobalWork +0xC728 (measured 2026-10-28).
 #include "party.h"
 #include "core/strings.h"
 #include "dat.h"
 #include "devserver.h"
+#include "hooks.h"
 #include "log.h"
 #include "screens/screen.h"
 #include "speech.h"
@@ -37,7 +39,18 @@ Params gwork(const char* fn, int index) {
 
 uint8_t* unit_work(int id) {
   uint8_t* g = global_work();
-  return g && id >= 1 && id <= 10 ? g + 0x1B0 + 0x2B4 * id : nullptr;
+  return g && id >= 1 && id <= 12 ? g + 0x1B0 + 0x2B4 * id : nullptr;   // 11 Metis, 12 Aigis (Episode Aigis)
+}
+
+// The story's hero: AstreaFuncLib.GetCurrentEpisodeHero (12, Aigis, in Episode Aigis; else 1), once a frame.
+int leader() {
+  static uint64_t frame = ~0ull;
+  static int id = 1;
+  if (hooks::frame() == frame) return id;
+  frame = hooks::frame();
+  Params p = call_static("AstreaFuncLib", "GetCurrentEpisodeHero");
+  int v = p.fn ? p.ret<int32_t>() : 1;
+  return id = v >= 1 && v <= 12 ? v : 1;
 }
 
 // A GetUnitMax* exec thunk calls the native `mov rcx, [rdx+0x328]; jmp <routine>`: follow it to the routine.
@@ -87,7 +100,7 @@ bool member(int id, Member& m) {
     // The hero's level is the unit's own; the others' is their Persona's (what the max HP routine reads too):
     // FDatUnitPersona at +0x48, u16 equipped index, entries of 0x30 from +4 with the level at +4.
     m.level = *(int16_t*)(u + 0x1C);
-    if (id != 1) { uint16_t eq = *(uint16_t*)(u + 0x48); m.level = eq < 12 ? *(uint16_t*)(u + 0x48 + 4 + 0x30 * eq + 4) : 0; }
+    if (id != leader()) { uint16_t eq = *(uint16_t*)(u + 0x48); m.level = eq < 12 ? *(uint16_t*)(u + 0x48 + 4 + 0x30 * eq + 4) : 0; }
     m.exp = *(int32_t*)(u + 0x20);
     m.max_hp = g_max_hp ? g_max_hp(u) : 0;
     m.max_sp = g_max_sp ? g_max_sp(u) : 0;
@@ -162,8 +175,9 @@ void tick() {
   // A game over is not news either: with the hero down the game stands the fallen allies up at 1 HP for the retry,
   // and the battle is already gone ("Yukari, HP 1 of 94" before the poem, 2026-11-10).
   bool wiped = false;
-  for (auto& m : cur) if (m.id == 1 && m.hp == 0) wiped = true;
-  for (auto& p : prev) if (p.id == 1 && p.hp == 0) wiped = true;
+  const int hero = leader();
+  for (auto& m : cur) if (m.id == hero && m.hp == 0) wiped = true;
+  for (auto& p : prev) if (p.id == hero && p.hp == 0) wiped = true;
   bool quiet = usual || story || wiped;
   if (!quiet)
     for (auto& m : cur)
@@ -224,13 +238,18 @@ void install() {
       std::string s = summary() + std::format("\nsupport panel: state {}, party line {}\nids:", panel_state(), !support_panel_line().empty());
       for (int id : ids()) s += std::format(" {}", id);
       // The unit's address: /ue/poke?addr=..&off=0xC (HP) or 0x10 (SP) sets a member's HP or SP for a test.
-      for (int id = 1; id <= 10; ++id)
+      for (int id = 1; id <= 12; ++id)
         s += std::format("\n{} {}{} unit={}", id, name(id), joined(id) ? "" : " (not joined)", (void*)unit_work(id));
       return s + "\n";
     });
   }, "the party: level, HP and SP of each member, its ids, every character id's name, who has not joined, its unit address");
 }
-bool joined(int id) { return id == 1 || (id >= 2 && id <= 10 && flag(0x3FFFFFFF + id)); }
+// Episode Aigis: Metis (11) has no join flag of her own (flag 0x3FFFFFFF + 11 is another flag).
+bool joined(int id) {
+  if (id == leader()) return true;
+  if (id >= 2 && id <= 10) return flag(0x3FFFFFFF + id);
+  return id == 11 && dat::astrea();
+}
 // The game keeps no navigator id: Mitsuru navigates until Fuuka joins (p3rpc.slplus reads the same flags).
 int navigator() { return joined(6) ? 6 : 5; }
 bool flag(int id) {
