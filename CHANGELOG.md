@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- Episode Aigis: on a floor of its dungeon, F1 names Auto-Recover and the navigator's support skills for "the dungeon", not for Tartarus.
 - Episode Aigis: floors of its dungeon are named as the game's banner shows them, the block's name and the basement counted from the block's door ("basement 1"), where they read as "floor" and the dungeon's own count.
 - Episode Aigis: its dorm and Paulownia Mall are named on arrival and by the status key (they read as an unknown area).
 - Auto-walk: a target standing just in front of another exit (a person before a door) is reached; the walk side-stepped between the two until "Stuck".

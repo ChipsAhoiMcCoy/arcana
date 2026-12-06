@@ -512,6 +512,9 @@ inline constexpr Hint kFieldKeys{"Field keys: Space checks and talks, Tab menu, 
 // Dungeon 24 to 29). "N Navi" alone left players asking what it does (2026-11-15).
 inline constexpr Hint kTartarusKeys{"In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.",
                                     "In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route."};
+// The same keys on a floor of Episode Aigis' dungeon (the Abyss of Time is not Tartarus).
+inline constexpr Hint kDungeonKeys{"In the dungeon: Y Auto-Recover, N the navigator's support skills, such as Escape Route.",
+                                   "In the dungeon: RB Auto-Recover, View the navigator's support skills, such as Escape Route."};
 // The help keys (F1 = this screen's keys, Shift+F1 = the mod's own keys, F2 its settings; on a controller, the mod
 // layer's Menu, and View for the settings, whose last row reads the keys).
 // Every {name} is a binding's key now (keys::fill): the player may have moved it.

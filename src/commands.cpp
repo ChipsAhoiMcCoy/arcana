@@ -14,6 +14,7 @@
 #include "settings.h"
 #include "poi.h"
 #include "calendar.h"
+#include "dat.h"
 #include "screens/screen.h"
 #include "screens/battle.h"
 #include "screens/battle_state.h"
@@ -91,7 +92,8 @@ static void screen_keys() {
   }
   else if (ue::UObject* btl = screens::battle_core(); btl && ue::call_ret<bool>(btl, "CheckRequestRushMode")) k = strings::kRushRunningKeys();
   else if (world::player()) {
-    k = std::string(strings::kFieldKeys()) + " " + (poi::tartarus_floor() > 0 ? std::string(strings::kTartarusKeys()) + " " : std::string());
+    if (poi::tartarus_floor() > 0) k = std::string(strings::kFieldKeys()) + " " + (dat::astrea() ? strings::kDungeonKeys() : strings::kTartarusKeys()) + " ";
+    else k = std::string(strings::kFieldKeys()) + " ";
     // In town with Network Functions on (flag 0x40000068) and past its tutorial's lock (0x4000002D), N (View) shows
     // what other players did today (screens/net_voice.cpp).
     if (poi::tartarus_floor() == 0 && party::flag(0x40000068) && !party::flag(0x4000002D)) k += std::string(strings::kNetActionKey()) + " ";
