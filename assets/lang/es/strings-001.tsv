@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Arriba y abajo recorren las líneas, RT y LT saltan entre secciones, LB y RB cambian de objetivo, B cierra.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Las flechas izquierda y derecha eligen un objetivo, Espacio confirma, Q lo analiza, Escape vuelve.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Izquierda y derecha eligen un objetivo, A confirma, LB lo analiza, B vuelve.
-Left and right arrows choose, Space uses it, Escape back.	Las flechas izquierda y derecha eligen, Espacio la usa, Escape vuelve.
-Left and right choose, A uses it, B back.	Izquierda y derecha eligen, A la usa, B vuelve.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Las flechas izquierda y derecha eligen, Espacio la usa, F personalidad, Escape vuelve.
+Left and right choose, A uses it, X personality, B back.	Izquierda y derecha eligen, A la usa, X personalidad, B vuelve.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Las flechas izquierda y derecha eligen quién toma el turno, Espacio se lo pasa, F estadísticas de la Persona, Escape vuelve.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Izquierda y derecha eligen quién toma el turno, A se lo pasa, X estadísticas de la Persona, B vuelve.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Las flechas arriba y abajo recorren a todos, Espacio analiza a un enemigo o abre el estado de un miembro, Escape vuelve.

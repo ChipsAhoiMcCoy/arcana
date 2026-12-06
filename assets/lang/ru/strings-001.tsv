@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Вверх и вниз листают строки, RT и LT переходят между разделами, LB и RB меняют цель, B закрывает.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Стрелки влево и вправо выбирают цель, Пробел подтверждает, Q анализирует её, Esc возвращает назад.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Влево и вправо выбирают цель, A подтверждает, LB анализирует её, B возвращает назад.
-Left and right arrows choose, Space uses it, Escape back.	Стрелки влево и вправо выбирают, Пробел использует, Esc возвращает назад.
-Left and right choose, A uses it, B back.	Влево и вправо выбирают, A использует, B возвращает назад.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Стрелки влево и вправо выбирают, Пробел использует, F показывает характер, Esc возвращает назад.
+Left and right choose, A uses it, X personality, B back.	Влево и вправо выбирают, A использует, X показывает характер, B возвращает назад.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Стрелки влево и вправо выбирают, кому передать ход, Пробел передаёт его, F показывает характеристики Персоны, Esc возвращает назад.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Влево и вправо выбирают, кому передать ход, A передаёт его, X показывает характеристики Персоны, B возвращает назад.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Стрелки вверх и вниз перебирают всех, Пробел анализирует врага или открывает статус участника отряда, Esc возвращает назад.

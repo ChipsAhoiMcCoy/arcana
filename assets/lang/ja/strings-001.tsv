@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	上下で項目を移動、RTとLTで区切りを移動、LBとRBで対象を変更、Bで閉じます。
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	左右の矢印キーで対象を選び、スペースで決定、Qでアナライズ、Escで戻ります。
 Left and right choose a target, A confirms, LB analyzes it, B back.	左右で対象を選び、Aで決定、LBでアナライズ、Bで戻ります。
-Left and right arrows choose, Space uses it, Escape back.	左右の矢印キーで選択、スペースで使用、Escで戻ります。
-Left and right choose, A uses it, B back.	左右で選択、Aで使用、Bで戻ります。
+Left and right arrows choose, Space uses it, F personality, Escape back.	左右の矢印キーで選択、スペースで使用、Fで性格、Escで戻ります。
+Left and right choose, A uses it, X personality, B back.	左右で選択、Aで使用、Xで性格、Bで戻ります。
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	左右の矢印キーでターンを渡す相手を選び、スペースで渡す、Fでペルソナステータス、Escで戻ります。
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	左右でターンを渡す相手を選び、Aで渡す、Xでペルソナステータス、Bで戻ります。
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	上下の矢印キーで全員を確認、スペースで敵をアナライズ、または仲間のステータスを開く、Escで戻ります。

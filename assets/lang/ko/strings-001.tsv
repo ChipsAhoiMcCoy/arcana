@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	위아래로 항목 이동, RT와 LT 섹션 이동, LB와 RB 대상 변경, B 닫기.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	좌우 방향키로 대상 선택, 스페이스 결정, Q 애널라이즈, Escape 돌아가기.
 Left and right choose a target, A confirms, LB analyzes it, B back.	좌우로 대상 선택, A 결정, LB 애널라이즈, B 돌아가기.
-Left and right arrows choose, Space uses it, Escape back.	좌우 방향키 선택, 스페이스 사용, Escape 돌아가기.
-Left and right choose, A uses it, B back.	좌우 선택, A 사용, B 돌아가기.
+Left and right arrows choose, Space uses it, F personality, Escape back.	좌우 방향키 선택, 스페이스 사용, F 성격, Escape 돌아가기.
+Left and right choose, A uses it, X personality, B back.	좌우 선택, A 사용, X 성격, B 돌아가기.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	좌우 방향키로 턴을 넘길 동료 선택, 스페이스 턴 넘기기, F 페르소나 스테이터스, Escape 돌아가기.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	좌우로 턴을 넘길 동료 선택, A 턴 넘기기, X 페르소나 스테이터스, B 돌아가기.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	위아래 방향키로 모두를 차례로 확인, 스페이스로 적은 애널라이즈, 동료는 스테이터스 열기, Escape 돌아가기.

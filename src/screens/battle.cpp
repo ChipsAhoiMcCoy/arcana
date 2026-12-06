@@ -527,6 +527,9 @@ class BattleScreen : public Screen {
     for (auto& line : h.after) speech::speak(line, false);
   }
   void say_hit_damage(const Hits& h) {
+    // A single hit the game showed as a portion (its unit in PotionPatamMap) whose rest never came: said already. It
+    // was said twice ("28 damage, 28 damage") when the game put a scripted boss's HP back after it, 2026-12-06.
+    if (h.count < 2 && h.said > 0 && h.pending <= 0) return;
     if (h.count < 2) say_damage(h, h.total);
     else if (h.said > 0 && h.pending > 0)
       speech::speak(h.chosen ? strings::fmt(strings::kDamageThenTotalFmt, h.pending, h.total)
@@ -633,7 +636,13 @@ class BattleScreen : public Screen {
               hits_.push_back({key, cur.name, -d, 1, chosen, -d});
             } else {
               std::string s = d < 0 ? std::format("{} {}", -d, strings::kDamage) : std::format("{} {}", strings::kHealed, d);
-              speech::speak(chosen ? s : std::format("{} {}", cur.name, s), false);
+              // An enemy's HP rising is never the player's own doing, even on the target they chose (a drain, or a
+              // scripted boss whose HP the game puts back up to its next event's mark after the hits: Episode Aigis's
+              // encounter 1201 at 80, 50 and 10 percent read "19 damage, 29 damage, healed 48, 48 damage in all",
+              // 2026-12-06): it is named, and said after the damage of the hits it follows.
+              std::string line = chosen && !(d > 0 && cur.enemy) ? s : std::format("{} {}", cur.name, s);
+              if (Hits* h = d > 0 ? hit_on(key) : nullptr) h->after.push_back(line);
+              else speech::speak(line, false);
             }
           }
         }

@@ -21,6 +21,9 @@ namespace p3a::ue { struct UObject; }
 namespace p3a::screens {
 // The live Shuffle Time actor (cards dealt), or null (shuffle.cpp).
 ue::UObject* shuffle_ui();
+// The Major Arcana taken since the exploration began, in the order taken ("Fool, Justice"; empty for none): the cards of
+// the Arcana Burst gauge, whose effects (Episode Aigis: "until you stop exploring") last after Shuffle Time ends.
+std::string held_major_arcana();
 // The victory screen's UI (the result phase's ABtlResultUIBase) and its EBtlResultState (-1 without one); Shuffle Time
 // comes before it, so a result state of 1 or more ends the deal (battle_result.cpp).
 ue::UObject* result_ui();

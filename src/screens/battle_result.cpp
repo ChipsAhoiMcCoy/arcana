@@ -13,6 +13,9 @@
 // The level-ups slide in by themselves: the focus goes to them, said after what is being said.
 // A press goes on (InputButton): taken only while isAvailableKeyHelpButton is on and isStarttingKeyhelpOut off (the OK
 // key help is up); one made before that is held until the game takes it, so each page is said as soon as it is up.
+// Unreflected (Episode Aigis): ABtlResultUIBase +0x300 the Major Arcana notice's table row (exe 0x14425d170, 12 rows
+// of 0xC: the flag that makes the card dealable, the flag set once told, the tutorial id, the BMD_MajorArcana dialog),
+// +0x2F9 the tutorial opened.
 #include "screens/menu.h"
 #include "screens/util.h"
 #include "screens/next_cue.h"
@@ -21,6 +24,7 @@
 #include "screens/persona_status.h"
 #include "core/battle_text.h"
 #include "core/strings.h"
+#include "dat.h"
 #include "items.h"
 #include "log.h"
 #include "input.h"
@@ -280,7 +284,19 @@ class BattleResultScreen : public MenuScreen {
   // up! Satan" came twice, 2026-11-12).
   bool announce_entry() override { return state_ == 7 ? persona_ != 0 : !page_.empty(); }
   // The hero's stock-up notices ("Update Stockup": two windows, then ResultStockType back to 0 and the key help).
-  bool window_coming() override { UObject* ui = result_ui(); return ui && get<uint8_t>(ui, "ResultStockType") != 0; }
+  // Episode Aigis's Major Arcana notice ("The Magician Major Arcana card has been added to Shuffle Time.") and the
+  // tutorial after it: the summary (state 1) opens the notice once CalcOpenMajorArcanaMsgInfo found an entry (+0x300,
+  // the row of the exe's table of flag pairs; 0 when none came), then, after its own delay, the card's tutorial
+  // (OpenMajorArcanaTutorialAstrea); only after both does it put up its OK key help (EndTutorial -> AppearKeyHelp).
+  // Between the two windows the page was said again (2026-12-06).
+  static bool arcana_notice_coming(UObject* ui) {
+    if (!ue::known_build() || !dat::astrea() || result_state(ui) != 1 || get_bool(ui, "isAvailableKeyHelpButton")) return false;
+    return *(void**)((uint8_t*)ui + 0x300) != nullptr;
+  }
+  bool window_coming() override {
+    UObject* ui = result_ui();
+    return ui && (get<uint8_t>(ui, "ResultStockType") != 0 || arcana_notice_coming(ui));
+  }
   void on_enter() override {
     screens::set_keys(state_ == 7 ? strings::kLevelUpKeys : strings::kResultKeys);
   }

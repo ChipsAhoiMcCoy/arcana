@@ -24,7 +24,9 @@
 #include "items.h"
 #include "log.h"
 #include "msg.h"
+#include "party.h"
 #include "persona.h"
+#include <algorithm>
 #include <array>
 #include <cstring>
 #include <format>
@@ -38,6 +40,21 @@ UObject* shuffle_ui() {
   for (UObject* u : watch::all(id))
     if (get<int32_t>(u, "ShowCardsMax") > 0) return u;
   return nullptr;
+}
+
+// The gauge's cards outside Shuffle Time: UGlobalWork +0x10946 + arcana (1..21) holds each Major Arcana's place in the
+// order taken (0: not taken), as GetHaveMajorArcana (FUN_14100ff20) lays them out; the day's clean-up
+// (BTL_SHUFFLE_CLEAN_FLAG_ALL) zeroes the 22 bytes.
+std::string held_major_arcana() {
+  uint8_t* g = ue::known_build() ? party::global_work() : nullptr;
+  if (!g) return {};
+  std::vector<std::pair<int, int>> got;   // (order, arcana)
+  for (int a = 1; a <= 21 && a < (int)std::size(strings::kArcana); ++a)
+    if (uint8_t n = g[0x10946 + a]) got.push_back({n, a});
+  std::sort(got.begin(), got.end());
+  std::string s;
+  for (auto& [n, a] : got) s += (s.empty() ? "" : ", ") + std::string(strings::kArcana[a]);
+  return s;
 }
 
 // The cards as a row (left and right here, A and D in the game). Every card's effect is read before the row is shown:

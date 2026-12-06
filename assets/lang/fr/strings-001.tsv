@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Haut et bas pour parcourir les lignes, RT et LT sautent d'une section à l'autre, LB et RB changent de cible, B ferme.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Flèches gauche et droite pour choisir une cible, Espace valide, Q l'analyse, Échap retour.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Gauche et droite pour choisir une cible, A valide, LB l'analyse, B retour.
-Left and right arrows choose, Space uses it, Escape back.	Flèches gauche et droite pour choisir, Espace l'utilise, Échap retour.
-Left and right choose, A uses it, B back.	Gauche et droite pour choisir, A l'utilise, B retour.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Flèches gauche et droite pour choisir, Espace l'utilise, F personnalité, Échap retour.
+Left and right choose, A uses it, X personality, B back.	Gauche et droite pour choisir, A l'utilise, X personnalité, B retour.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Flèches gauche et droite pour choisir à qui passer le tour, Espace le passe, F statistiques du Persona, Échap retour.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Gauche et droite pour choisir à qui passer le tour, A le passe, X statistiques du Persona, B retour.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Flèches haut et bas pour parcourir tout le monde, Espace analyse un ennemi ou ouvre le statut d'un membre, Échap retour.

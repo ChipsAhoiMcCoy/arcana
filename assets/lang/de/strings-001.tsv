@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Hoch und runter gehen durch die Zeilen, RT und LT springen zwischen Abschnitten, LB und RB wechseln das Ziel, B schließt.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Pfeiltasten links und rechts wählen ein Ziel, Leertaste bestätigt, Q analysiert es, Escape zurück.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Links und rechts wählen ein Ziel, A bestätigt, LB analysiert es, B zurück.
-Left and right arrows choose, Space uses it, Escape back.	Pfeiltasten links und rechts wählen, Leertaste setzt es ein, Escape zurück.
-Left and right choose, A uses it, B back.	Links und rechts wählen, A setzt es ein, B zurück.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Pfeiltasten links und rechts wählen, Leertaste setzt es ein, F Persönlichkeit, Escape zurück.
+Left and right choose, A uses it, X personality, B back.	Links und rechts wählen, A setzt es ein, X Persönlichkeit, B zurück.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Pfeiltasten links und rechts wählen, wer den Zug bekommt, Leertaste übergibt ihn, F Persona-Werte, Escape zurück.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Links und rechts wählen, wer den Zug bekommt, A übergibt ihn, X Persona-Werte, B zurück.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Pfeiltasten hoch und runter gehen durch alle, Leertaste analysiert einen Gegner oder öffnet den Status eines Mitglieds, Escape zurück.

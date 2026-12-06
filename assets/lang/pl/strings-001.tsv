@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Góra i dół przechodzą przez wiersze, RT i LT przeskakują między sekcjami, LB i RB zmieniają cel, B zamyka.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Strzałki w lewo i w prawo wybierają cel, Spacja zatwierdza, Q go analizuje, Escape wraca.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Lewo i prawo wybierają cel, A zatwierdza, LB go analizuje, B wraca.
-Left and right arrows choose, Space uses it, Escape back.	Strzałki w lewo i w prawo wybierają, Spacja używa, Escape wraca.
-Left and right choose, A uses it, B back.	Lewo i prawo wybierają, A używa, B wraca.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Strzałki w lewo i w prawo wybierają, Spacja używa, F osobowość, Escape wraca.
+Left and right choose, A uses it, X personality, B back.	Lewo i prawo wybierają, A używa, X osobowość, B wraca.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Strzałki w lewo i w prawo wybierają, kto przejmie turę, Spacja ją przekazuje, F statystyki Persony, Escape wraca.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Lewo i prawo wybierają, kto przejmie turę, A ją przekazuje, X statystyki Persony, B wraca.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Strzałki w górę i w dół przechodzą przez wszystkich, Spacja analizuje wroga lub otwiera status członka drużyny, Escape wraca.

@@ -45,6 +45,10 @@ static void where_am_i() {
     if (int d = calendar::days_to_full_moon(now.total); d > 0) date += ", " + strings::fmt(strings::kFullMoonIn, strings::count(d, strings::kDayOne, strings::kDays));
   }
   std::vector<std::string> parts{date, area};
+  // On a dungeon floor, the Major Arcana taken since the exploration began (the Arcana Burst gauge, drawn only in Shuffle
+  // Time): their effects last until the exploration ends.
+  if (std::string held = poi::tartarus_floor() > 0 ? screens::held_major_arcana() : std::string(); !held.empty())
+    parts.push_back(std::format("{}: {}", strings::kArcanaBurst, held));
   if (int m = stats::money(); m >= 0) parts.push_back(strings::count(m, strings::kYen));
   // Mail not yet opened: the field's mail icon (Ctrl opens it).
   if (int u = stats::unread_mail(); u > 0) parts.push_back(strings::count(u, strings::kUnreadMailOne, strings::kUnreadMails));

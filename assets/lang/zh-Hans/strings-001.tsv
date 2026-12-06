@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	上下浏览各行，RT 和 LT 在各部分间跳转，LB 和 RB 切换目标，B 关闭。
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	左右方向键选择目标，空格键确认，Q 分析，Esc 返回。
 Left and right choose a target, A confirms, LB analyzes it, B back.	左右选择目标，A 确认，LB 分析，B 返回。
-Left and right arrows choose, Space uses it, Escape back.	左右方向键选择，空格键使用，Esc 返回。
-Left and right choose, A uses it, B back.	左右选择，A 使用，B 返回。
+Left and right arrows choose, Space uses it, F personality, Escape back.	左右方向键选择，空格键使用，F 性格，Esc 返回。
+Left and right choose, A uses it, X personality, B back.	左右选择，A 使用，X 性格，B 返回。
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	左右方向键选择接手回合的人，空格键交接，F 人格面具能力值，Esc 返回。
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	左右选择接手回合的人，A 交接，X 人格面具能力值，B 返回。
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	上下方向键浏览所有人，空格键分析敌人或打开同伴的状态，Esc 返回。

@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Cima e baixo percorrem as linhas, RT e LT pulam entre seções, LB e RB mudam o alvo, B fecha.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Setas para a esquerda e para a direita escolhem um alvo, Espaço confirma, Q o analisa, Esc volta.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Esquerda e direita escolhem um alvo, A confirma, LB o analisa, B volta.
-Left and right arrows choose, Space uses it, Escape back.	Setas para a esquerda e para a direita escolhem, Espaço usa, Esc volta.
-Left and right choose, A uses it, B back.	Esquerda e direita escolhem, A usa, B volta.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Setas para a esquerda e para a direita escolhem, Espaço usa, F personalidade, Esc volta.
+Left and right choose, A uses it, X personality, B back.	Esquerda e direita escolhem, A usa, X personalidade, B volta.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Setas para a esquerda e para a direita escolhem quem recebe o turno, Espaço o passa, F atributos da Persona, Esc volta.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Esquerda e direita escolhem quem recebe o turno, A o passa, X atributos da Persona, B volta.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Setas para cima e para baixo percorrem todos, Espaço analisa um inimigo ou abre o status de um membro, Esc volta.

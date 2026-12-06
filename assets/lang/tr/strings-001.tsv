@@ -305,8 +305,8 @@ Up and down arrows go through the lines, Tab and Shift Tab jump between sections
 Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Yukarı ve aşağı satırlarda gezer, RT ve LT bölümler arasında atlar, LB ve RB hedef değiştirir, B kapatır.
 Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Sol ve sağ ok tuşları bir hedef seçer, Boşluk onaylar, Q onu analiz eder, Escape geri.
 Left and right choose a target, A confirms, LB analyzes it, B back.	Sol ve sağ bir hedef seçer, A onaylar, LB onu analiz eder, B geri.
-Left and right arrows choose, Space uses it, Escape back.	Sol ve sağ ok tuşları seçer, Boşluk onu kullanır, Escape geri.
-Left and right choose, A uses it, B back.	Sol ve sağ seçer, A onu kullanır, B geri.
+Left and right arrows choose, Space uses it, F personality, Escape back.	Sol ve sağ ok tuşları seçer, Boşluk onu kullanır, F kişilik, Escape geri.
+Left and right choose, A uses it, X personality, B back.	Sol ve sağ seçer, A onu kullanır, X kişilik, B geri.
 Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Sol ve sağ ok tuşları sırayı kimin alacağını seçer, Boşluk sırayı devreder, F Persona istatistikleri, Escape geri.
 Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Sol ve sağ sırayı kimin alacağını seçer, A sırayı devreder, X Persona istatistikleri, B geri.
 Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Yukarı ve aşağı ok tuşları herkeste gezer, Boşluk bir düşmanı analiz eder ya da bir üyenin durumunu açar, Escape geri.

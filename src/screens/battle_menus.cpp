@@ -21,6 +21,7 @@
 #include "screens/util.h"
 #include "screens/battle_state.h"
 #include "screens/battle_words.h"
+#include "screens/camp_util.h"
 #include "core/look_text.h"
 #include "core/strings.h"
 #include "items.h"
@@ -322,6 +323,22 @@ class BattleTheurgy : public BattleList {
   }
   const char* id() const override { return "battle_theurgy"; }
   std::string title() override { return strings::kTheurgy.c_str(); }
+  // F (the pad's X) opens the member's Personality page over the list (OpenDetail): their gauge condition (the
+  // game's GetTheurgiaFlavorBMD, BMD_TheurgiaFlavorText by character id) and their Combat Characteristic, said as
+  // the camp's Theurgy list says them. The list takes no moves meanwhile (ready); C or F closes it.
+  bool detail() { UObject* l = list_.get(); return l && get_bool(l, "OpenDetail"); }
+  int detail_said_ = 0;
+  void on_enter() override { screens::set_keys([this] { return std::string(detail() ? strings::kCBack() : strings::kTheurgyKeys()); }); }
+  void on_tick() override {
+    if (!detail()) { detail_said_ = 0; return; }
+    int who = w_.unit_int("GetUnitID", acting_member());
+    if (who <= 0 || detail_said_ == who) return;
+    detail_said_ = who;
+    std::string t = theurgy_personality(who);
+    if (!t.empty()) t = std::format("{}: {}", strings::kTheurgyGauge, t);
+    if (std::string c = characteristic_line(theurgy_characteristic(who)); !c.empty()) t += (t.empty() ? "" : " ") + c;
+    if (!t.empty()) say(t, true);
+  }
   void build(ui::GraphBuilder& b) override {
     UObject* l = list_.get();
     auto* ids = l ? field<TArray<int32_t>>(l, "ItemList") : nullptr;
