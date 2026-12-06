@@ -124,6 +124,11 @@ static std::string area_name_now();
 std::string area_name() {
   static std::string last;
   std::string a = area_name_now();
+  // A battle keeps the field's hero but loads its own stage: a place named by its banner alone (Episode Aigis'
+  // floors) read "Unknown area" on the status key at the battle's results (2026-12-06). The battle is where the hero
+  // last stood.
+  static const int battle = watch::want("BtlCoreComponent");
+  if (a == strings::kUnknownArea && !last.empty() && watch::get(battle)) return last;
   if (world::player()) { if (a != strings::kUnknownArea) last = a; return a; }
   if (a != strings::kUnknownArea || last.empty()) return a;
   // Only while a field's set is loaded (none at the title: the last place is another game's). The shop's set has no
