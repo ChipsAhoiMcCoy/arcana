@@ -1297,7 +1297,7 @@ const Model kModels[] = {
         "ankles, its tails split at the back and its sleeves ending in wide turned-back cuffs, over a dark buttoned "
         "waistcoat with a white pocket square. Dark trousers and pointed boots."},
   {"Human_Astrea357",  // 357
-        "A slender android girl in a wide fighting stance, a long gold war hammer raised over one shoulder, its "
+        "A slender android girl in a wide fighting stance, a long gold axe raised over one shoulder, its "
         "head a squat gold cross. Her short blue-black bob is held by a gold band whose butterfly visor, red panes "
         "set in gold lattice, is folded down over her face to the chin, a round disc pierced by a long gold spike "
         "at each ear. Her body is seamless dark grey, with white joints showing at the wrists and knees. A spiked "
