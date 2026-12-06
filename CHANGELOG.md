@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Walking to something in a part of the map no walkway joins to yours now says "No path" at once. A Monad Passage in Tartarus is in sections joined only by its doors: from its lower corridor, the treasure chests and the other Proceed Onward are in a section above, with nothing between. The walk used to go as near as it could and then push into the wall until it said "Stuck, stopping". The sonar's route sound already called these unreachable; the walk now agrees with it. Things off the walkable floor that you can still reach, such as stairs and shops up a staircase, are walked to as before.
+
 ## 0.10.1
 
 ### Changed

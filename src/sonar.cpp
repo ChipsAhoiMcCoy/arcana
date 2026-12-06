@@ -10,6 +10,7 @@
 #include "floors.h"
 #include "input.h"
 #include "log.h"
+#include "nav.h"
 #include "speech.h"
 #include "world.h"
 #include <windows.h>
@@ -231,8 +232,7 @@ void silence() { g_field.reset(); g_sources.clear(); g_scan_at = 0; }
 // path no longer than the straight line * 1.2 + 1 m to a thing in sight is straight; anything else goes round. The
 // mod's own ways of reaching things count as they do for the walk (nav.cpp): a closed door between is unreachable, the
 // body's way round a room's furniture (or to something near with no navmesh path) is a path.
-constexpr float kRouteReachCm = 300.0f;      // the path's end to the thing (poi.cpp's walkable: a thing is listed so)
-constexpr float kRouteFloorCm = 250.0f;      // the path's end to the thing in height: more, it never got to that floor
+constexpr float kRouteFloorCm = 250.0f;      // in height: more is another floor (nav::path_ends_at's own leeway)
 constexpr float kRouteDirectRatio = 1.2f;    // Grim Dark's kRouteDirectRatio
 constexpr float kRouteDirectSlackCm = 100.0f;   // Grim Dark's kRouteDirectSlack (1 unit)
 constexpr float kRouteBodyCm = 2500.0f;      // nav.cpp's kBodyReach: the walk finds its own way this near
@@ -272,9 +272,7 @@ const char* route_kind(const poi::Poi& p, const FVector& me) {
   // hit's box floats over the floor, off the navmesh. Tartarus' stairs, teleporter and Gatekeeper pinged
   // "unreachable" from past 25 m, and the walk went there (Arqa 28F, 2026-11-25). The end test below decides.
   if (path.empty()) return close_by ? "path" : "unreachable";
-  const FVector& end = path.back();
-  const bool in_box = boxed && core::box_holds(box, world::vec3(end), 50.0f, 400.0f);
-  if (!in_box && (flat_cm(end, at) > kRouteReachCm || std::fabs(end.z - at.z) > kRouteFloorCm)) return close_by ? "path" : "unreachable";
+  if (!nav::path_ends_at(path, t, at)) return close_by ? "path" : "unreachable";   // the walk's own test
   float len = 0;
   FVector prev = me;
   for (const FVector& q : path) { len += flat_cm(prev, q); prev = q; }

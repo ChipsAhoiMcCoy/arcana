@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <vector>
 #include "ue/ue.h"
 
 namespace p3a::nav {
@@ -12,6 +13,9 @@ void stop(bool announce = true);
 bool walking();
 void tick();   // game thread
 std::string status();
+// A navmesh path (from world::find_path) ends at the thing at `at`: in its trigger box, with the leeway a box floating
+// off the navmesh needs, or within 3 m of it on its floor. The walk and the sonar's route ping judge a path alike.
+bool path_ends_at(const std::vector<ue::FVector>& path, ue::UObject* thing, const ue::FVector& at);
 void install();
 void unload();   // the mod is being unloaded: let go of the walk's keys (any thread)
 }  // namespace p3a::nav

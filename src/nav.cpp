@@ -304,6 +304,14 @@ static bool in_trigger(const Box& b, const FVector& p) {
   hero_body(radius, half);
   return core::sphere_meets_body(b.center, b.sphere, world::vec3(p), radius, half, 5.0f);
 }
+bool path_ends_at(const std::vector<FVector>& path, ue::UObject* thing, const FVector& at) {
+  if (path.empty()) return false;
+  const FVector& end = path.back();
+  // A trigger box is reached anywhere in it (with its leeway: a stairway's floats over the steps, off the navmesh).
+  if (Box b{}; thing && trigger_box(thing, b) && core::box_holds(b, world::vec3(end), 50.0f, 400.0f)) return true;
+  return flat(end, at) <= 300.0f && std::fabs(end.z - at.z) <= 250.0f;
+}
+
 // Arrived = inside the trigger; a target without one = close to its location.
 static bool reaches(const Goal& g, const FVector& p) { return g.has_box ? in_trigger(g.box, p) : flat(g.at, p) < kArrive; }
 
@@ -536,6 +544,28 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
     Goal g = goal_of(t);
     bool under = !path.empty() && (g.has_box ? core::box_holds(g.box, world::vec3(path.back()), 50.0f, 400.0f) : flat(path.back(), at) < kArrive);
     plan_body = path.empty() || (partial && !under);
+  } else if (t) {
+    // Farther off, in a part of the map no navmesh joins to this one: the navmesh's path is partial and stops at the
+    // nearest point of the hero's own part. Walked, it led to that point and on straight at the thing, into the wall
+    // between, until "Stuck": Monad Passage on Yabbashah 91 is in sections joined only by its doors, and the chests
+    // and the other Proceed Onward are 8 m above the lower corridor, with nothing between (the player's game,
+    // 2026-12-06). The sonar's ping calls those unreachable (sonar.cpp route_kind); the walk says so too. No path at
+    // all is not this: a thing off the navmesh is still headed for (refresh_path).
+    FVector at = world::actor_location(t), beside{};
+    Box box{};
+    const bool boxed = trigger_box(t, box);
+    bool partial = false;
+    auto path = world::find_path(world::path_start(me), at, &partial);
+    if (path.empty() && world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f))
+      path = world::find_path(world::path_start(me), beside, &partial);
+    if (partial && !path_ends_at(path, t, at)) {
+      const FVector& end = path.back();
+      log::writef("nav: {} is cut off from here: the navmesh path stops at ({:.0f}, {:.0f}, {:.0f}), {:.0f} m short", name, end.x, end.y,
+                  end.z, flat(end, at) / 100.0f);
+      finish("refused: cut off");
+      speech::speak(strings::kNoPath.c_str(), true);
+      return;
+    }
   }
   g_w.use = use;
   if (!refresh_path(me)) { finish("refused: no path"); speech::speak(strings::kNoPath.c_str(), true); return; }
