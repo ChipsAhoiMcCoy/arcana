@@ -159,6 +159,8 @@ TEST_CASE("check_kind: shops, doors and things by their name's row") {
   CHECK(check_kind(2) == CheckKind::Shop);          // Ramen Shop
   CHECK(check_kind(3101002) == CheckKind::Shop);
   CHECK(check_kind(1) == CheckKind::Door);          // Classroom Door
+  CHECK(check_kind(10009050) == CheckKind::Shop);   // Vermillion Clock (Episode Aigis)
+  CHECK(check_kind(10009000) == CheckKind::Thing);  // Clock
   CHECK(check_kind(0) == CheckKind::Thing);
   CHECK(check_kind(-1) == CheckKind::Thing);
 }

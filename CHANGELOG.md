@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+### Changed
+
+- A floor's guardian is called Gatekeeper in the Shadows list. It was called a plain Shadow.
+- Episode Aigis: the Vermillion Clock is listed with the shops: it trades for skill cards.
+
 ### Fixed
 
+- Episode Aigis: on its dungeon's floors the points of interest work as they do in Tartarus. Exits and a floor's guardian are listed from anywhere on the floor, a block's last door and the arena's entrance are listed as exits (they were things), and a boss you meet by walking into its chamber is listed as a Large Shadow until it is beaten.
+- Episode Aigis: Aigis attacks from range, and the mod now knows it. A Shadow's sight warning counts her shots (a Shadow notices a shot that lands near it, or her from farther while she shoots), and the strike-reach ring sounds when the Shadow she has locked on to is within her shot's reach. It used to sound only within arm's reach, so a shot from several meters started a battle with no warning.
 - Episode Aigis: the party status, HP and SP news, the camp's Stats page and the battle's Persona details now know its party and its leader. They found no party at all, because its two newest members were outside the range of characters the mod read.
 - Episode Aigis: its 3D scenes no longer get descriptions written for main-story scenes that share their internal name (the Velvet Room's fusions, a few dungeon moments). Those descriptions told of other scenes; Episode Aigis's own are being written.
 

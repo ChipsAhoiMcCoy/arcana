@@ -187,6 +187,9 @@ const char* shadow_name(UObject* actor, UObject* comp) {
   std::string cn = name_of(class_of(actor));
   auto is = [&](const char* type, const char* cls) { return t.empty() ? cn.find(cls) != std::string::npos : t == type; };
   if (is("Death", "FldEmDeath")) return strings::kPoiReaper;
+  // A floor's guardian (BP_FldEmUnique_*). Episode Aigis' roam their floors with no box to walk into (BP_FldEmUnique_400
+  // on floor 9, "Defeat the enemies in your way", was listed as a plain Shadow, 2026-12-06).
+  if (t == "Gatekeeper") return strings::kPoiGatekeeper;
   if (is("Rare", "FldEmRare")) return strings::kPoiShadowRare;
   if (is("Strong", "FldEmStrong")) return strings::kPoiShadowStrong;
   return strings::kPoiShadow;

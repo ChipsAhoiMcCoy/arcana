@@ -13,7 +13,11 @@
 //    its kind and mood: Normal, anger, Confusion, fear, upset, Rare; each an FFldEnemy*Param whose search params sit
 //    at +0x04 NormalSearch, +0x0C PlayerNearSearch, +0x14 PlayerDashSearch, each {Range cm, Angle deg, the whole
 //    cone}): NormalSearch, PlayerNearSearch, and PlayerDashSearch while the hero dashes (moving, with bEnableDash or
-//    bEnableAssault set on his FldPlayerComp). PlayerShootSerach (Episode Aigis' shots) is not modelled.
+//    bEnableAssault set on his FldPlayerComp). In Episode Aigis (AstreaFuncLib.IsPlayingAstrea), while the hero
+//    attacks from range, dashes into an attack or assaults (FldPlayerDungeonComp IsUsingLongRangeAttack /
+//    IsUsingDashAttack / IsUsingAssaultAttack), also PlayerShootSerach (+0x24) and any of her shots' hit points
+//    (LongRangeAttackHitArray) within that cone's range of the Shadow; every block but Rare's (FUN_141120500,
+//    FUN_14111fe80, FUN_1411201c0 test it; the Rare one, FUN_1410ffa60, does not).
 //  - Instant: the roaming states run the test every frame, and a pass goes straight to the noticing state (the
 //    exclamation mark) without testing again; there is no meter that fills.
 // Only a wandering Shadow tests its sight: its behaviour object (FldEnemyNormalComp +0x388) at step 4 (on the move) or
@@ -33,6 +37,7 @@
 #include "audio.h"
 #include "core/sight_cone.h"
 #include "core/strings.h"
+#include "dat.h"
 #include "devserver.h"
 #include "log.h"
 #include "party.h"
@@ -77,6 +82,8 @@ float g_range_dev = 0;      // cm; 0: the setting
 bool g_hidden = false;
 int g_hidden_by = -1;
 bool g_dashing = false;
+bool g_shooting = false;      // Episode Aigis: the hero is attacking from range, dashing or assaulting
+std::vector<Vec3> g_shots;    // where her shots hit, while she is
 std::string g_blind;          // why no Shadow can see the hero now, or empty
 int g_traces = 0;
 // The tick's cost while a Shadow is near enough to trace for (dev: /sight; ?reset=1 starts over).
@@ -145,6 +152,7 @@ struct Eye {
   std::vector<SightCone> cones;
   const char* block = "";
   bool hunting = false, marked = false;
+  bool shot_near = false;   // one of the hero's shots hit within its PlayerShootSerach range
   int step = -1;   // its behaviour's step (see behaviour_step)
   float step_s = 0;   // the seconds it has been at that step
   bool skip = false; const char* why = "";
@@ -176,7 +184,7 @@ const char* block_of(UObject* comp) {
   }
 }
 
-std::vector<Eye> eyes(bool dashing, bool jamming) {
+std::vector<Eye> eyes(bool dashing, bool jamming, bool shooting, const std::vector<Vec3>& shots) {
   std::vector<Eye> out;
   for (const shadow::Holder& h : shadow::enemy_holders()) {
     if (!h.actor || !h.comp) continue;
@@ -214,6 +222,11 @@ std::vector<Eye> eyes(bool dashing, bool jamming) {
       cone(0x04);                 // NormalSearch
       cone(0x0C);                 // PlayerNearSearch
       if (dashing) cone(0x14);    // PlayerDashSearch
+      if (shooting && std::string_view(e.block) != "Rare") {
+        cone(0x24);               // PlayerShootSerach
+        const float shot_range = reinterpret_cast<const float*>(blk + 0x24)[0];
+        for (const Vec3& p : shots) if (core::dist3(p, e.at) <= shot_range) e.shot_near = true;
+      }
     });
     if (!ok) { e.skip = true; e.why = "unreadable"; }
     out.push_back(std::move(e));
@@ -237,6 +250,8 @@ bool in_sight(const Eye& e, const Vec3& p) {
   for (const SightCone& c : e.cones) if (core::cone_holds(c, p)) return true;
   return false;
 }
+// The game's whole test for the hero: inside a cone, or (shooting) a shot hit near the Shadow; the line clear too.
+bool would_notice(const Eye& e, const Vec3& me) { return in_sight(e, me) || e.shot_near; }
 
 // Where a Shadow's zone is nearest the hero, walls counted. `how`: "clear" (the cones' own nearest point, seen),
 // "walls" (a fan of traced rays), "" (none).
@@ -309,15 +324,15 @@ void log_prediction(const std::vector<Eye>& all, const std::vector<bool>& seen_n
     if ((w.step == 4 || w.step == 5) && e.step == 6) {
       // A Shadow that steps (or turns) into sight and notices him in the same frame was never seen unmarked by the
       // mod, which reads the world before the game's frame: the hero inside its sight now, the line clear, agrees.
-      const bool same_frame = w.seen_ago > kMatchFrames && in_sight(e, me) && sees(e, me);
+      const bool same_frame = w.seen_ago > kMatchFrames && would_notice(e, me) && sees(e, me);
       if (w.seen_ago <= kMatchFrames || same_frame) {
         ++g_match;
         log::writef("sight: #{} noticed the hero at {:.1f} m, as the mod said {} ({} block)", e.index, dist / 100.0f,
                     same_frame ? std::string("in the frame it came into sight") : std::format("{} tick(s) before", w.seen_ago), e.block);
       } else {
         ++g_missed;
-        log::writef("sight: MISSED #{} noticed the hero at {:.1f} m, the mod saw no sight (last {} ticks ago; {} block, dashing {}, in a cone now {})", e.index,
-                    dist / 100.0f, w.seen_ago, e.block, g_dashing, in_sight(e, me));
+        log::writef("sight: MISSED #{} noticed the hero at {:.1f} m, the mod saw no sight (last {} ticks ago; {} block, dashing {}, shooting {}, in a cone now {})",
+                    e.index, dist / 100.0f, w.seen_ago, e.block, g_dashing, g_shooting, would_notice(e, me));
       }
     }
     if (w.seen_run >= kFalseFrames && !w.alarm_counted && !e.hunting) {
@@ -408,7 +423,16 @@ static void tick_body() {
     const float* speed = field<float>(hc, "SpeedData");
     if (moving && speed && speed[2] > speed[1] && std::hypot(vel.x, vel.y) > (speed[1] + speed[2]) * 0.5f) g_dashing = true;
   });
-  std::vector<Eye> all = eyes(g_dashing, jamming);
+  g_shooting = false;
+  g_shots.clear();
+  if (hc && dat::astrea())
+    guarded([&] {
+      g_shooting = get_bool(hc, "IsUsingLongRangeAttack") || get_bool(hc, "IsUsingDashAttack") || get_bool(hc, "IsUsingAssaultAttack");
+      auto* hits = field<TArray<FVector>>(hc, "LongRangeAttackHitArray");
+      if (g_shooting && hits && hits->data && hits->num > 0 && hits->num < 64)
+        for (int i = 0; i < hits->num; ++i) g_shots.push_back(Vec3{hits->data[i].x, hits->data[i].y, hits->data[i].z});
+    });
+  std::vector<Eye> all = eyes(g_dashing, jamming, g_shooting, g_shots);
   if (all.empty()) { quiet_all(); g_shadows.clear(); g_blind.clear(); return; }   // not on a Tartarus floor
   g_blind = unseen ? "not searched by enemies" : party::flag(kReaperBit) ? "the Reaper is on the floor" : "";
   std::vector<bool> seen_now(all.size(), false);
@@ -427,7 +451,7 @@ static void tick_body() {
     Zone z;
     bool has_zone = false;
     if (counts && dist <= reach_of(e) + range) {
-      inside = in_sight(e, me);
+      inside = would_notice(e, me);
       if (inside) {
         clear = sees(e, me);
         if (clear) seen_now[i] = true;
@@ -495,8 +519,8 @@ void install() {
     if (dev::has(r, "reset")) { g_match = g_missed = g_false = 0; g_busy_us = g_max_us = 0; g_busy_ticks = g_max_traces = 0; }
     if (dev::has(r, "demo")) { int w = (int)dev::arg_num(r, "demo", 0); return dev::on_game([w] { demo(w); return std::string("ok\n"); }); }
     return dev::on_game([] {
-      std::string s = std::format("range={:.0f} cm dashing={} blind={} hidden={}{} traces={} gain={:.2f} bed={:.2f} tone={:.2f} spread={:.2f}\n",
-                                  g_range_dev > 0 ? g_range_dev : settings::get(settings::SightRange) * 100.0f, g_dashing,
+      std::string s = std::format("range={:.0f} cm dashing={} shooting={} ({} hits) blind={} hidden={}{} traces={} gain={:.2f} bed={:.2f} tone={:.2f} spread={:.2f}\n",
+                                  g_range_dev > 0 ? g_range_dev : settings::get(settings::SightRange) * 100.0f, g_dashing, g_shooting, g_shots.size(),
                                   g_blind.empty() ? "-" : g_blind, g_hidden, g_hidden ? std::format(" (#{})", g_hidden_by) : "", g_traces, g_gain, g_bed_gain,
                                   g_bed_tone, g_bed_spread);
       for (auto& [key, slot] : g_slot) {

@@ -160,13 +160,14 @@ CheckKind check_kind(int name_index) {
   // Pharmacy, Kenneth Arnold, Game Parade, Screen Shot, Ticket Booth, Café, Mahjong Parlor Red Hawk, Que Sera Sera,
   // Wilduck Burger, Azuki Arai Sweets, Hagakure Ramen, Wakatsu Kitchen, Net Café, Umiushi Beef Bowls, Bookworms,
   // Souvenir Sweets, Kyoto Souvenirs, Kyoto Crafts, Hamburger Shop, Used Bookstore, Takoyaki Vendor, Mystery Vending
-  // Machine, Mayoido, Octopia
+  // Machine, Mayoido, Octopia; Episode Aigis' Vermillion Clock (10009050: it duplicates Skill Cards for Twilight
+  // Fragments, BF_FldHit_AbyssOfTime_VermilionClock)
   static constexpr int kShops[] = {
     2, 2102003, 3101002, 3101003, 3101004, 3101005, 3101006, 3101007, 3101008, 3101009, 4101001, 4101003, 4101008,
     4101010, 4102001, 4102002, 5101001, 5102101, 5102201, 5102202, 5102203, 5102204, 5102205, 5102206, 5102505,
     8101105, 8101106, 8101109, 8101202, 10001006, 10002000, 10002007, 10002009, 10002010, 10003018, 10003019,
     10006001, 10006002, 10006004, 10006005, 10006006, 10006007, 10006008, 10006010, 10007001, 10007002, 10007003,
-    10007004, 10007006, 10007007, 10007008, 10007010,
+    10007004, 10007006, 10007007, 10007008, 10007010, 10009050,
   };
   // A room's door you check to go in (or find locked): classrooms, offices, restrooms, the dorm's bedrooms, the
   // school's stairs (a Check hit, HIT_SECOND_FLOOR_STAIRS). The rows named

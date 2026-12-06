@@ -177,8 +177,9 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
   bool dungeon = hero && name_of(class_of(hero)).find("DUNGEON") != std::string::npos;
   // The Dark Hour's hero is the dungeon one everywhere, the 4/9 dorm included: only Tartarus (fields 2xx, its floors
   // name none) goes without the floor filter. The dorm's Dark Hour lounge listed every floor's doors ("Your Room,
-  // 5 meters" from the lounge, 2026-11-24).
-  if (int ma = 0, mi = 0; dungeon && area_ids(ma, mi) && (ma < 200 || ma >= 300)) dungeon = false;
+  // 5 meters" from the lounge, 2026-11-24). Episode Aigis' dungeon is fields 4xx (the game's own test,
+  // AstreaFuncLib.IsAbyssOfTimeField: 400-499): its fixed floors (402-409) name theirs, the generated ones none.
+  if (int ma = 0, mi = 0; dungeon && area_ids(ma, mi) && !(ma >= 200 && ma < 300) && !(ma >= 400 && ma < 500)) dungeon = false;
   // Whether the unnamed triggers are listed (below) is one answer for every caller: it goes by what the list's own
   // range holds, not by `radius`. The sonar reads 10 m around the player, found nothing else that near, and sounded
   // a trigger the list (60 m, a chest and the stairs in it) did not have (a Tartarus floor, 2026-11-11).
@@ -336,6 +337,14 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
       add(a, Kind::Person, nm, false, true);
       continue;
     }
+    // Episode Aigis' Monad depths (field 499, 170): each chamber's boss fight starts when the hero walks into an
+    // iconless box (BP_DHIT_BOX_DeepMonadBoss_01..05, overlap BP_FldHit_AbyssOfTime_DeepMonadDoor_Play_H2..H6: the
+    // script asks whether to fight, then starts the battle), off once that chamber is beaten
+    // (FLD_TAR_MONAD_DEFEAT_ALL_ENEMY_0n_ASTREA). Listed as the full moons' boxes are.
+    if (icon == "None" && overlap.starts_with("BP_FldHit_AbyssOfTime_DeepMonadDoor_Play_H")) {
+      if (!flag_prop_on(a, "mOffFlagName_")) add(a, Kind::Event, strings::kPoiLargeShadow.c_str(), false, true);
+      continue;
+    }
     if (icon == "None") continue;
     // A box whose script does nothing (the 4/9 dorm escape's "Head Upstairs", at the stairs down: walked to and
     // checked, nothing happened, 2026-11-24).
@@ -360,6 +369,10 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
       // The other unnamed boxes were never checked against their flags: a finished one is left out now.
       std::string bp = name_of(get<UObject*>(a, "mOverlapBluePrint_"));
       if (bp == "BP_FldHit_Tartarus_GateKeeper_C") add(a, Kind::Event, strings::kPoiGatekeeper.c_str(), false, true);
+      // Episode Aigis' rooms behind a sealed door (BP_DFD_*): walking into this box asks whether to fight the room's
+      // powerful Shadow (BF_FldHit_Tartarus_FBD_Enemy, a serial encounter), off once it is beaten
+      // (FLD_TAR_FBD_ENEMY_DEFEAT, checked above). UNTESTED live: no such room was met on the floors tried.
+      else if (bp == "BP_FldHit_Tartarus_FBD_Encount_C") add(a, Kind::Event, strings::kPoiLargeShadow.c_str(), false, true);
       // A full moon's boss: the box on the way to it (the Moonlight Bridge's, 13 m up the bridge, was not listed
       // while the party stood nearby, 2026-11-24). It goes once the fight is won (the field changes).
       else if (core::boss_trigger(bp)) add(a, Kind::Event, strings::kPoiLargeShadow.c_str());
@@ -415,7 +428,11 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // Tartarus' doors are ways onward under the plain Check icon: the Monad door on a floor ("Enter Door", row
     // 10009006; seen on Adamah floors 231 and 243, 2026-11-11), and in the passage "Exit Door", "Proceed Onward" and
     // the way back (10009007-10009009, 10009012; all three seen listed on Adamah floor 255, 2026-11-11).
-    else if (int idx = get<int32_t>(a, "mNameIndex_", -1); ((idx >= 10009006 && idx <= 10009009) || idx == 10009012) && !nm.empty()) add(a, Kind::Exit, nm, false, dungeon);
+    // Episode Aigis' fixed floors are left the same way: a block's last floor by its end door (row 10009032, "???" until
+    // the story names it), the arena's floor by "Arena Entrance" (10009034); both Check-icon hits of the plain kind.
+    else if (int idx = get<int32_t>(a, "mNameIndex_", -1);
+             ((idx >= 10009006 && idx <= 10009009) || idx == 10009012 || idx == 10009032 || idx == 10009034) && !nm.empty())
+      add(a, Kind::Exit, nm, false, dungeon);
     else if (fragment_spot(a)) add(a, Kind::Fragment, strings::kPoiFragment.c_str());
     // A named thing a fragment lies by (the school's sword-and-staff statue): its own name, the fragment said after it
     // ("..., Twilight Fragment") and the fragment's sound, until it is picked up; then a plain thing again.

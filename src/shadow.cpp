@@ -12,7 +12,7 @@
 //    breakable's Box. So the strike connects the moment any of the Shadow's body touches the box. Measured on floor 5
 //    (2026-11-10): centre 84 cm ahead of the hero, extent 90 x 60 x 50, so with the body it reaches 2.7 m ahead and
 //    1.6 m to each side. The box is read live, so whatever sizes it is followed. With a long-range strike the target
-//    is LockOnActor instead (UNTESTED; see long_range).
+//    is LockOnActor instead (Episode Aigis' shots; see long_range).
 //  - UFldEnemyComp.AttackArea: the Shadow's own AFldCharArea, its box 2 x 3.8 m from 1.3 to 3.3 m in front of it
 //    (BP_FldEmNormalBase), overlapping the Player channel alone: where it can go for the hero. Only logged.
 //  - AFldOperator.EncountType: how the next battle starts (EFldOperatorEncountType: 1 the strike with the Shadow facing
@@ -23,6 +23,7 @@
 #include "core/boxes.h"
 #include "core/sonar_cues.h"
 #include "core/strings.h"
+#include "dat.h"
 #include "devserver.h"
 #include "flow.h"
 #include "hooks.h"
@@ -123,8 +124,13 @@ bool strike_box(UObject* dc, Box& b) {
 // (FUN_141124420) sets it for the standing, walking and running swings too, and takes the long-range way only with a
 // LockOnActor (and, it seems, only in Episode Aigis). Read alone, it stood the ring and the strike assist down on every
 // ordinary swing (the user's log, 2026-11-15: "no strike box to aim with", the ring gone as the swing began).
+// In Episode Aigis the hero's dungeon comp picks a target every frame (FUN_14112f370, IsPlayingAstrea only: a roaming
+// Shadow in front with a clear line, up to about 12 m; not a Gatekeeper) and keeps it in LockOnActor between swings,
+// and a swing begun with one is a shot at it (FUN_141124420): read at rest, that target is in reach. Seen on floor 11
+// (2026-12-06): the lock-on held a Normal Shadow from 12 m in; a strike from 9 m behind one hit it and began the battle
+// (the ring had not sounded: the box alone reached 5 m).
 bool long_range(UObject* dc) {
-  return dc && get_bool(dc, "IsUsingLongRangeAttack") && get<UObject*>(dc, "LockOnActor") != nullptr;
+  return dc && get<UObject*>(dc, "LockOnActor") != nullptr && (get_bool(dc, "IsUsingLongRangeAttack") || dat::astrea());
 }
 // A Shadow's body as the box meets it: its capsule (radius, half height), else a slim guess.
 void body_of(UObject* shadow, float& radius, float& half_height) {
