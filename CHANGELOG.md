@@ -20,6 +20,7 @@
 
 ### Fixed
 
+- The ending's credits: the review key no longer reads the layout codes at their start ("Start, 20, 1"), the credits stop being reported once they end, and on a later playthrough, where Enter pauses them and Tab skips them, the pause is announced.
 - The description key on a boss whose battle moves into a new form (Elizabeth, and some of Episode Aigis's) reads its look in every form; it went silent after the first.
 - Episode Aigis: on a floor of its dungeon, F1 names Auto-Recover and the navigator's support skills for "the dungeon", not for Tartarus.
 - Episode Aigis: floors of its dungeon are named as the game's banner shows them, the block's name and the basement counted from the block's door ("basement 1"), where they read as "floor" and the dungeon's own count.
