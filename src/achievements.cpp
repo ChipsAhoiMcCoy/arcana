@@ -91,8 +91,44 @@ void tick() {
   }
 }
 
+// A second wall for dev games, at Steam itself: ISteamUserStats::SetAchievement and StoreStats do nothing there, so
+// no unlock reaches the player's account even by a path that skips the request above (the game's online layer, a
+// call the hook was not in for). The flat exports are `mov rax,[rcx]; jmp [rax+disp]`: disp names the vtable slot of
+// the steamclient function both the flat API and the engine's C++ calls reach; that function is detoured.
+using StatsSet_t = bool (*)(void*, const char*);
+using StatsStore_t = bool (*)(void*);
+static StatsSet_t g_set = nullptr;
+static StatsStore_t g_store = nullptr;
+static bool set_hook(void*, const char* name) {
+  log::writef("achievements: Steam SetAchievement {} refused (dev game)", name ? name : "?");
+  return true;
+}
+static bool store_hook(void*) { return true; }
+static void* vtable_target(HMODULE m, const char* flat, void* obj) {
+  auto* p = (const uint8_t*)GetProcAddress(m, flat);
+  if (!p || !obj) return nullptr;
+  for (int i = 0; i < 24; ++i) {
+    int disp = -1;
+    if (p[i] == 0xFF && p[i + 1] == 0x60) disp = p[i + 2];                       // jmp [rax+disp8]
+    else if (p[i] == 0xFF && p[i + 1] == 0xA0) disp = *(const int32_t*)(p + i + 2);   // jmp [rax+disp32]
+    if (disp >= 0 && disp % 8 == 0) return (*(void***)obj)[disp / 8];
+  }
+  return nullptr;
+}
+static void guard_steam() {
+  HMODULE m = GetModuleHandleW(L"steam_api64.dll");
+  Steam s = steam();
+  void* us = s.stats ? s.stats() : nullptr;
+  g_set = (StatsSet_t)vtable_target(m, "SteamAPI_ISteamUserStats_SetAchievement", us);
+  g_store = (StatsStore_t)vtable_target(m, "SteamAPI_ISteamUserStats_StoreStats", us);
+  bool ok = g_set && g_store && hooks::attach((void**)&g_set, (void*)&set_hook, "Steam SetAchievement (dev)") &&
+            hooks::attach((void**)&g_store, (void*)&store_hook, "Steam StoreStats (dev)");
+  log::writef("achievements: Steam-level guard {}", ok ? "on" : "NOT on (no Steam user stats)");
+}
+
 void install() {
   if (!ue::known_build()) return;   // this build's address
+  if (env_flag(L"P3A_NOFOCUS")) guard_steam();
   g_request = (Request_t)(scan::exe_base() + 0x12aa8a0);
   hooks::attach((void**)&g_request, (void*)&request_hook, "achievement request");
   // Dev: what Steam says of one (?name=ACH_SEES_JOIN): unlocked or not, its name and description. Reads only.
