@@ -1,0 +1,6 @@
+#scene LS_Event_Main_300_040_C_Astrea
+1.900	0.000	-	Your room in the dormitory. You sit in a reclined chair built into a tall machine with glowing green panels. Green ammunition boxes with belts of bullets stand on the floor, and racks of dark clothes hang behind a curtain.
+7.400	0.000	-	You stand beside the chair. A glowing blue butterfly flutters in front of you, trailing sparks.
+10.350	0.000	-	It drifts toward the curtain, circles back and settles on your hand, then fades away.
+24.050	0.000	-	The door opens and Fuuka rushes in.
+29.050	0.000	-	Fuuka turns and runs out; you run after her.

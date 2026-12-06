@@ -1,0 +1,5 @@
+#scene LS_Event_Main_320_040_C_Astrea
+0.050	0.000	-	Across the arena circle, Akihiko is doubled over with a hand at his head, and Ken sits slumped on the floor. You, Metis and Fuuka stand watching.
+3.700	0.000	-	A red haze rises around them. Dark red clouds dotted with glowing red points swallow Akihiko and Ken, then break into red sparks that drift upwards, and both of them are gone. Exclamation marks flash over you and Fuuka. By the gates, red flames burst from the tops of two tall torch stands wound with pale spiral bands, one on either side, and keep burning.
+23.400	0.000	-	You turn away from Metis.
+29.700	0.000	-	You turn and walk off across the arena, straight past Metis. Metis turns and walks after you. Fuuka stays where she is.

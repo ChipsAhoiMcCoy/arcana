@@ -1,0 +1,5 @@
+#scene LS_Event_Main_300_080_B_Astrea
+0.100	0.000	-	A large clock face with gold hands spins on a wall of iron grillwork, bands of white light sliding past behind the grille. Then you sit in a high-backed purple chair in a small room walled in blue quilted padding, eyes closed, hands in your lap, a blue door beside you.
+11.850	0.000	-	Across a round table draped in blue sits an old man with a long pointed nose, white hair at the sides of a bald head, a black suit, and white-gloved hands folded under his chin. Beside him is a young woman with short silver hair and a blue cap, in a blue dress with round buttons, holding a thick book.
+27.400	0.000	-	The room flashes into a colour negative with a huge clock face over it, as in the dormitory, then snaps back.
+30.400	0.000	-	Elizabeth, eyes closed over her open book, glows in a ring of blue light. A sparkling point of light flies from her to you.

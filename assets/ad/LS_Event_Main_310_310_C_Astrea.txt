@@ -1,0 +1,4 @@
+#scene LS_Event_Main_310_310_C_Astrea
+0.050	0.000	-	Everyone walks out onto another black-and-gold circular floor and stops, looking round. Sand stretches away beyond its edge, and at one side a wall of huge interlocking gold gears rises into the haze.
+25.830	0.000	-	Everyone turns toward the head of the floor, where another tall arched gold door stands between gold pillars, a tall pane of white light in each leaf, a torch burning on a tall pole at either side. You stand closest to it.
+37.170	0.000	-	Everyone nods. You turn and step up to the door, the others watching from behind, and raise a hand to it. Light flares from the door until the whole hall is white.

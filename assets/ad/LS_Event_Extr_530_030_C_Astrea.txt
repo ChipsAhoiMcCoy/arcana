@@ -1,0 +1,5 @@
+#scene LS_Event_Extr_530_030_C_Astrea
+0.030	0.000	-	The dorm lounge. You and Junpei sit side by side on a red sofa, watching a fight on the TV.
+1.670	0.000	-	Akihiko walks into the lounge and sits down in the armchair beside the sofa, arms folded.
+30.000	0.000	-	Akihiko gets up from the armchair and walks off, leaving you and Junpei on the sofa.
+34.000	0.000	-	Sweat drops appear beside your head and Junpei's.

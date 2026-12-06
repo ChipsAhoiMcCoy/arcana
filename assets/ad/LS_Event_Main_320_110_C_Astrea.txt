@@ -1,0 +1,4 @@
+#scene LS_Event_Main_320_110_C_Astrea
+0.050	0.000	-	Darkness strewn with small points of light on every side, beneath your feet as well as above. You and the others stand close together in the middle of it.
+11.000	0.000	-	Akihiko swings one arm round, rolling his shoulder.
+19.670	0.000	-	A wash of magenta and violet light sweeps over everyone and fades. Exclamation marks flash above every head; everyone turns the same way and drops into a fighting stance.

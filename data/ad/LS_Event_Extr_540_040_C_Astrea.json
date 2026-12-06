@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_540_040_C_Astrea",
+ "title": "Reading with Akihiko",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "In the dorm, you and Akihiko sit on red cushioned seats at a low table, each reading a book: yours white, his red."
+  },
+  {
+   "at": 2.0,
+   "text": "Later, both books lie closed on the table. Akihiko sits facing you, hands on his knees."
+  },
+  {
+   "at": 12.17,
+   "text": "Akihiko folds his arms and closes his eyes."
+  }
+ ]
+}

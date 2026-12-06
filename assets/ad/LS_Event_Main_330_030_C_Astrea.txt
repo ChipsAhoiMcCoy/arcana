@@ -1,0 +1,12 @@
+#scene LS_Event_Main_330_030_C_Astrea
+0.030	0.000	-	The dorm lounge. Everyone is asleep around the low table, the white sheet still laid over it: you slumped forward over the arm of an armchair, head on your arms; Ken, Junpei and Akihiko on the far sofa, heads hanging; Mitsuru bent double in an armchair; Yukari draped over the arm of the near sofa; Fuuka slumped in an armchair at the right; Koromaru lying on the floor.
+10.670	0.000	-	Koromaru, Mitsuru, Akihiko and Fuuka sit up and look around.
+13.500	0.000	-	Fuuka gets up from her armchair, an exclamation mark over her head.
+17.000	0.000	-	Akihiko gets up and walks quickly off out of sight toward the front door, and Koromaru runs after him.
+22.850	0.000	-	Koromaru runs back in. Ken, Junpei and Yukari stir and sit up.
+28.000	0.000	-	Akihiko walks back in, and Junpei, Yukari and Ken get to their feet.
+32.500	0.000	-	Fuuka flips open her phone and looks at it.
+37.700	0.000	-	Yukari walks over to your armchair, bends over you and puts a hand on your shoulder. You stay slumped over the arm of the chair.
+43.850	0.000	-	Fuuka hurries over to stand beside Yukari.
+46.330	0.000	-	Yukari straightens up and turns to Mitsuru, and Fuuka turns to her too.
+49.400	0.000	-	Mitsuru gets to her feet.

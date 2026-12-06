@@ -4,7 +4,7 @@ Arcana is an alpha. This is what is missing and what has not been tested. If you
 
 ## Not covered
 
-- Audio description covers every animated movie, the 3D story scenes of the main story (the main story, every Social Link, outings, requests, field and Tartarus moments) and the story battles' own scenes (boss entrances and falls, Persona first summons) and every Theurgy. Episode Aigis's 3D scenes are not described yet; its movies are.
+- Audio description covers every animated movie, the 3D story scenes of the main story (the main story, every Social Link, outings, requests, field and Tartarus moments) and the story battles' own scenes (boss entrances and falls, Persona first summons) and every Theurgy. Episode Aigis has its movies, its 3D story scenes, its dungeon's scenes, its bosses' entrances and its Theurgies described. Left out there for now: the party's short reaction shots in its later battles, a few battle moments that did not come up while capturing, and a few dungeon scenes that could not be played on their own to be captured.
 
 ## Never tried in the running game
 
@@ -12,7 +12,7 @@ Arcana is an alpha. This is what is missing and what has not been tested. If you
 
 ## Tested less than the rest
 
-- Episode Aigis has not been played through. Its movies, area descriptions and Theurgy list have been checked.
+- Episode Aigis has not been played through at a player's pace. Its opening was played and its later parts were reached with test shortcuts and saves: the hub, the calendar, the dungeon's floors, battles and menus were checked there. Its staff roll and clear save were not reached.
 - The end of the game (the final battles, the epilogue, credits, clear save and New Game Plus) was played once with test shortcuts, not at a player's pace.
 - No full late-game playthrough: menus were tested on saves from various points. Monad was entered once through its door to check the list and the walk; the Abyss of Time was visited only to check area descriptions.
 - Audio description was checked by automated timing and transcript checks, and the 3D scenes' descriptions against screenshots of each scene, not by a person watching every movie and scene.

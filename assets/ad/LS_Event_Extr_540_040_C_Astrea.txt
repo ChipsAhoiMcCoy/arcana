@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_540_040_C_Astrea
+0.030	0.000	-	In the dorm, you and Akihiko sit on red cushioned seats at a low table, each reading a book: yours white, his red.
+2.000	0.000	-	Later, both books lie closed on the table. Akihiko sits facing you, hands on his knees.
+12.170	0.000	-	Akihiko folds his arms and closes his eyes.

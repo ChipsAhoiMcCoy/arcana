@@ -1,0 +1,14 @@
+{
+ "movie": "LS_Event_Extr_540_060_C_Astrea",
+ "title": "Fuuka's workout",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dorm lounge. Fuuka stands bent over beside an armchair, hands braced on her knees and head hanging, while you stand a few steps away."
+  },
+  {
+   "at": 9.4,
+   "text": "Fuuka straightens up and turns to face you."
+  }
+ ]
+}

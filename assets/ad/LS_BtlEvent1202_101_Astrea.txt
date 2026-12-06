@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_101_Astrea
+0.100	0.000	-	Akihiko bends forward, a hand on his knee, brows drawn.

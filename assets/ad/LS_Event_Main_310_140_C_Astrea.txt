@@ -1,0 +1,3 @@
+#scene LS_Event_Main_310_140_C_Astrea
+0.050	0.000	-	White light fades, and everyone stands once more on the black-and-gold floor of the hall of gold, in a loose line with Metis and you at one end.
+20.550	0.000	-	You and Metis go on talking between yourselves at the end of the line, small burst marks popping above your heads. Ken turns to look at you.

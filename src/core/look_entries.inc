@@ -2477,8 +2477,8 @@ const Model kModels[] = {
         "like a little tower rises from a ring of cream roses on a fluted white bodice, and below a second band of "
         "roses the wide white skirt falls in gathered swags. Atop the tower perches a narrow crimson head with "
         "small hollow eyes, spreading two vast butterfly wings of glowing red stained glass, veined dark crimson, "
-        "curling into spirals above and dripping into long thin trails below. Two drifting grey ribbons stand in "
-        "for arms."},
+        "curling into spirals above and dripping into long thin trails below. Two long white arms in opera gloves "
+        "float free at its sides, joined to nothing."},
   {"Ps1002_010",  // Messiah
         "A lean, pale figure before a towering slate-grey cross, its upright rising far above his head and its base "
         "spreading into great downswept wings of grey feathers, a white gloved hand lifted palm up at each wing's "

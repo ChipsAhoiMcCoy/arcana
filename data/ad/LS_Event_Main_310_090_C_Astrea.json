@@ -1,0 +1,38 @@
+{
+ "movie": "LS_Event_Main_310_090_C_Astrea",
+ "title": "Ken's statement",
+ "cues": [
+  {
+   "at": 0.05,
+   "text": "A small police office, the whole picture tinted sepia. A little boy with short brown hair, in a striped cream sweater vest with a high knitted collar over orange sleeves and shorts, sits on a red chair by a bookcase, head bowed, hands between his knees. A middle-aged officer in glasses and a peaked cap stands behind the counter, facing a younger officer on the near side of it."
+  },
+  {
+   "at": 1.4,
+   "text": "The younger officer turns and walks away. Then the older officer sits at a cluttered desk, facing the boy, who now sits on a red office chair across from him, eyes lowered."
+  },
+  {
+   "at": 15.4,
+   "text": "Ken jumps up from his chair and stands with his hands on the desk."
+  },
+  {
+   "at": 23.4,
+   "text": "The officer gets up and heads for the door, and Ken runs after him."
+  },
+  {
+   "at": 27.05,
+   "text": "The officer bends down and rests his hands on Ken's shoulders."
+  },
+  {
+   "at": 31.4,
+   "text": "He lets go and walks out, and the door closes behind him. Ken stands alone between the desks."
+  },
+  {
+   "at": 35.55,
+   "text": "Ken hangs his head, hands clasped in front of him."
+  },
+  {
+   "at": 36.55,
+   "text": "He lifts his head, eyes narrowed."
+  }
+ ]
+}

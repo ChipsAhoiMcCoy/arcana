@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_590_010_C_Astrea",
+ "title": "A new door",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "In the Abyss of Time, you walk out onto the sand at the foot of the long staircase. Koromaru stands a little way off, crouched low."
+  },
+  {
+   "at": 2.47,
+   "text": "A door stands on the sand: a tall arched double door of carved gold, set into a jagged mound of black crystal edged in red. A glowing red line of linked rings runs down its middle, with white shapes like wings spreading from it on either side."
+  },
+  {
+   "at": 9.33,
+   "text": "Everyone has gathered in front of the door, Koromaru among them, you and Metis nearest it."
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+#scene LS_Event_Main_310_050_C_Astrea
+0.050	0.000	-	The fountain plaza of Paulownia Mall. Everyone stands in their battle gear before an arched door crowned with gold scrollwork, at the foot of a wide staircase, beside a small police box with a bicycle parked outside. Exclamation marks flash above every head, and Koromaru runs out a few steps across the paving.
+13.700	0.000	-	A young woman with a shoulder bag and a young man in a dark shirt walk past, staring at the group as they go, she with a hand to her chest. A police officer in a dark blue uniform and peaked cap walks up to everyone.
+35.550	0.000	-	Kurosawa has walked back into the police box. Mitsuru walks over to its window and looks inside, then turns back to the others.
+42.850	0.000	-	Metis stands alone by the rim of the fountain, apart from the group.
+45.400	0.000	-	You walk over and stop beside Metis, a question mark popping above your head.
+64.900	0.000	-	Metis turns and walks off along the curve of the fountain, in front of the others, and stops a little way past them. Koromaru turns to watch her.

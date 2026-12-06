@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_590_010_C_Astrea
+0.030	0.000	-	In the Abyss of Time, you walk out onto the sand at the foot of the long staircase. Koromaru stands a little way off, crouched low.
+2.470	0.000	-	A door stands on the sand: a tall arched double door of carved gold, set into a jagged mound of black crystal edged in red. A glowing red line of linked rings runs down its middle, with white shapes like wings spreading from it on either side.
+9.330	0.000	-	Everyone has gathered in front of the door, Koromaru among them, you and Metis nearest it.

@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_204_Astrea
+0.100	0.000	-	Koromaru stands ready, Junpei lying face down behind him.

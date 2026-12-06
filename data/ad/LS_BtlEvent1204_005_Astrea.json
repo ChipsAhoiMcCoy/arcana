@@ -1,0 +1,10 @@
+{
+ "movie": "LS_BtlEvent1204_005_Astrea",
+ "title": "Mitsuru readies her rapier",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "Mitsuru brushes her hair aside, flourishes her rapier, then lowers it."
+  }
+ ]
+}

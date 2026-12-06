@@ -1,0 +1,9 @@
+#scene LS_Event_Main_310_090_C_Astrea
+0.050	0.000	-	A small police office, the whole picture tinted sepia. A little boy with short brown hair, in a striped cream sweater vest with a high knitted collar over orange sleeves and shorts, sits on a red chair by a bookcase, head bowed, hands between his knees. A middle-aged officer in glasses and a peaked cap stands behind the counter, facing a younger officer on the near side of it.
+1.400	0.000	-	The younger officer turns and walks away. Then the older officer sits at a cluttered desk, facing the boy, who now sits on a red office chair across from him, eyes lowered.
+15.400	0.000	-	Ken jumps up from his chair and stands with his hands on the desk.
+23.400	0.000	-	The officer gets up and heads for the door, and Ken runs after him.
+27.050	0.000	-	The officer bends down and rests his hands on Ken's shoulders.
+31.400	0.000	-	He lets go and walks out, and the door closes behind him. Ken stands alone between the desks.
+35.550	0.000	-	Ken hangs his head, hands clasped in front of him.
+36.550	0.000	-	He lifts his head, eyes narrowed.

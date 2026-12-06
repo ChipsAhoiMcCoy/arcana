@@ -1,0 +1,3 @@
+#scene LS_Event_Extr_550_010_C_Astrea
+0.030	0.000	-	The Desert of Doors in the Abyss of Time. Everyone walks across the sand together, but Akihiko slows and stops, and the rest of you walk on out of sight. Koromaru turns back, walks over to Akihiko and sits facing him.
+10.330	0.000	-	Akihiko folds his arms. Later, he and Koromaru walk up beside a door with blue light flickering at its foot, just the two of them, and stop, Akihiko with a hand on his hip.

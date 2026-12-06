@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_202_Astrea
+0.100	0.000	-	Ken winces, one eye shut, his spear held low.

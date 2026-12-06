@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_006_Astrea
+0.100	0.000	-	You lower your gaze and briefly close your eyes, arms at your sides.

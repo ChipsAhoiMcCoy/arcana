@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_540_090_C_Astrea
+0.030	0.000	-	The dorm lounge. Fuuka and Mitsuru stand talking by the bookcases as you walk in with Koromaru.
+11.600	0.000	-	Koromaru lowers his head, ears back.
+35.200	0.000	-	Later, a metal bowl of dog food sits on the floor. You crouch beside it while Koromaru stands at the bowl, and Fuuka and Mitsuru look on.

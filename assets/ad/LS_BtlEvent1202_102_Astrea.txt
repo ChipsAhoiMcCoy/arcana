@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_102_Astrea
+0.100	0.000	-	Akihiko bends over, a hand braced on his knee.

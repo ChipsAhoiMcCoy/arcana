@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_046_C_Astrea",
+ "title": "Koromaru at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Koromaru stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 5.0,
+   "text": "Koromaru turns away from you and trots off past the display tables, out of sight."
+  },
+  {
+   "at": 9.83,
+   "text": "Later, Koromaru trots back to you, mouth open."
+  }
+ ]
+}

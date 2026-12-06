@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_042_C_Astrea",
+ "title": "Junpei at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Junpei stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 8.83,
+   "text": "Junpei turns away from you and walks off past the display tables, out of sight."
+  },
+  {
+   "at": 13.67,
+   "text": "Later, Junpei walks back to you."
+  }
+ ]
+}

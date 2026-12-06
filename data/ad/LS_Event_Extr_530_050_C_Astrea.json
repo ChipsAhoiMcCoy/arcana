@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_530_050_C_Astrea",
+ "title": "Ken and Junpei's game",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dorm lounge. You and Mitsuru sit side by side on a red sofa."
+  },
+  {
+   "at": 10.67,
+   "text": "Across the room, Ken sits at a desk in front of a computer, and Junpei stands over his chair, raising a fist. Mitsuru walks over to them, and you follow."
+  },
+  {
+   "at": 55.9,
+   "text": "Sweat drops appear above Junpei and Ken."
+  }
+ ]
+}

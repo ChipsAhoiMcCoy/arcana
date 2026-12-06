@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_004_Astrea
+0.100	0.000	-	Akihiko lowers his arms, then brings his gloved fists up into a guard.

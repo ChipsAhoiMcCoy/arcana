@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_204_Astrea
+0.100	0.000	-	Yukari stands ready, Mitsuru lying face down behind her.

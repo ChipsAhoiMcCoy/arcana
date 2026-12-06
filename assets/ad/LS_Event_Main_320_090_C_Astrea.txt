@@ -1,0 +1,4 @@
+#scene LS_Event_Main_320_090_C_Astrea
+0.050	0.000	-	The Desert of Doors. Everyone walks out from the foot of the long staircase onto the sand, among the cream-coloured doors.
+5.300	0.000	-	A huge arched door of gold stands on the sand, far taller than anyone, its face carved with a crescent moon, a ring of zigzag rays and long straight lines fanning across it. Black smoke clings round its foot and stains the sand around it. Everyone stands before it, looking up.
+10.670	0.000	-	Everyone nods, turns away from the door and walks off across the sand. You turn last, and Metis follows you.

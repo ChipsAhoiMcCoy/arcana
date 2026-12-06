@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_540_110_C_Astrea",
+ "title": "Profile exchange",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "In the dorm, you and Metis sit side by side at a long wooden table by a drinks vending machine, each writing with a pen on a pink printed sheet. A small pink-and-white binder lies on the table between you."
+  },
+  {
+   "at": 25.67,
+   "text": "Later, the table is cleared. Metis sits turned toward you, holding a small pink-edged binder in both hands."
+  },
+  {
+   "at": 28.2,
+   "text": "Metis presses the binder to her chest with both hands."
+  }
+ ]
+}

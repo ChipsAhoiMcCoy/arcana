@@ -1,0 +1,10 @@
+#scene LS_Event_Main_330_040_C_Astrea
+0.030	0.000	-	Your room in the dormitory. You lie back in the reclined chair built into the tall machine of glowing green panels, not moving. Fuuka stands at a console beside it, and the others crowd round: Ken, Koromaru sitting on the floor, Yukari, Junpei, Akihiko, and Mitsuru holding a phone to her ear.
+11.170	0.000	-	Exclamation marks flash over the others standing round you. Fuuka turns from the console to face Yukari.
+18.170	0.000	-	Yukari goes to your chair and crouches beside it, looking at you.
+21.170	0.000	-	You stir and turn your head toward Yukari.
+21.830	0.000	-	Exclamation marks flash over the others, and Koromaru gets to his feet.
+28.860	0.000	-	You sit up, swing your legs down and get out of the chair to stand beside it.
+38.670	0.000	-	Junpei stretches both arms high over his head.
+48.500	0.000	-	Exclamation marks flash over the others. Mitsuru draws a silver Evoker from the holster at her thigh and holds it up.
+52.330	0.000	-	Everyone nods with a smile, you included.

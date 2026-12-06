@@ -1,0 +1,3 @@
+#scene LS_Event_Main_320_035_C_Astrea
+0.030	0.000	-	In the arena, you lie on your back on the floor, and Fuuka kneels at your head, bent over you. Metis lies face down nearby, arms flung out. Across the circle, Akihiko and Ken stand looking at you.
+4.500	0.000	-	Akihiko turns his back on you and walks off toward the gates, and Ken follows him. Everything fades to black.

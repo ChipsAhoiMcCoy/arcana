@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_005_Astrea
+0.100	0.000	-	Koromaru crouches low, the knife in his jaws, then stands ready.

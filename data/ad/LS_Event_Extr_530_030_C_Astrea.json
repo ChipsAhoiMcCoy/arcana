@@ -1,0 +1,22 @@
+{
+ "movie": "LS_Event_Extr_530_030_C_Astrea",
+ "title": "Fight videos with Junpei",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dorm lounge. You and Junpei sit side by side on a red sofa, watching a fight on the TV."
+  },
+  {
+   "at": 1.67,
+   "text": "Akihiko walks into the lounge and sits down in the armchair beside the sofa, arms folded."
+  },
+  {
+   "at": 30.0,
+   "text": "Akihiko gets up from the armchair and walks off, leaving you and Junpei on the sofa."
+  },
+  {
+   "at": 34.0,
+   "text": "Sweat drops appear beside your head and Junpei's."
+  }
+ ]
+}

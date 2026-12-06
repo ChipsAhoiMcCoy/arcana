@@ -1,0 +1,4 @@
+#scene LS_Event_Main_320_050_C_Astrea
+0.050	0.000	-	The arena again. You, Metis and Fuuka walk in through the light of the far gates, which close behind you, and out across the floor. Junpei waits in the arena, a sword slung across his back, with Koromaru beside him.
+8.700	0.000	-	Junpei turns to look at the two torch stands by the gates, still burning with red flames.
+26.050	0.000	-	Junpei drops into a fighting stance, Koromaru crouched low beside him.

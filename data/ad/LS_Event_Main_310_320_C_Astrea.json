@@ -1,0 +1,42 @@
+{
+ "movie": "LS_Event_Main_310_320_C_Astrea",
+ "title": "Aigis's memory",
+ "cues": [
+  {
+   "at": 0.05,
+   "text": "Darkness all round, light falling from above in a single pool. You sit alone in it, without your armour, your white jointed body bare, knees drawn up, arms wrapped round them and head bowed."
+  },
+  {
+   "at": 3.0,
+   "text": "In another pool of light a little way off, a blue-haired boy in a dark school uniform stands with his back to you."
+  },
+  {
+   "at": 6.67,
+   "text": "You push yourself up onto one knee and a hand, leaning toward him."
+  },
+  {
+   "at": 10.3,
+   "text": "You run toward him, one hand reaching out, but he only grows smaller in the dark ahead."
+  },
+  {
+   "at": 15.33,
+   "text": "You stumble and fall flat on your face."
+  },
+  {
+   "at": 20.67,
+   "text": "The blue-haired boy fades into the dark. You push yourself up to your knees, then slowly get to your feet and stand alone in your light, head lowered."
+  },
+  {
+   "at": 29.67,
+   "text": "You sink down to the floor and sit, legs bent out to either side, head hanging."
+  },
+  {
+   "at": 32.33,
+   "text": "A point of light appears high in the dark and swells into a blazing white star, its glare spreading across the floor round you."
+  },
+  {
+   "at": 36.33,
+   "text": "Metis stands beside you, a dark shape against the glare, as the white swallows everything."
+  }
+ ]
+}

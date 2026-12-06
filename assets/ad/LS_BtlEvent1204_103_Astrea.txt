@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_103_Astrea
+0.100	0.000	-	Mitsuru faces you and Metis, her rapier held out low.

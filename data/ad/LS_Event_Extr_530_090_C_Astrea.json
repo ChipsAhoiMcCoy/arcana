@@ -1,0 +1,38 @@
+{
+ "movie": "LS_Event_Extr_530_090_C_Astrea",
+ "title": "Koromaru settles an argument",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "In the dorm, near the foot of the stairs, you crouch on the floor watching Koromaru, who lies chewing a bone."
+  },
+  {
+   "at": 3.17,
+   "text": "Koromaru lifts his head and gets to his feet, the bone left on the floor."
+  },
+  {
+   "at": 5.4,
+   "text": "Koromaru runs off."
+  },
+  {
+   "at": 7.33,
+   "text": "The lounge. Akihiko and Metis stand facing each other, red anger marks flashing above their heads, while Junpei stands by the sofa. You and Koromaru come over."
+  },
+  {
+   "at": 22.17,
+   "text": "Koromaru walks out between Akihiko and Metis."
+  },
+  {
+   "at": 25.03,
+   "text": "Exclamation marks pop above Akihiko, Metis and Junpei."
+  },
+  {
+   "at": 27.83,
+   "text": "Akihiko and Metis turn away from each other and walk off."
+  },
+  {
+   "at": 40.0,
+   "text": "Junpei slumps forward, head hanging, and a sweat drop appears beside your head."
+  }
+ ]
+}

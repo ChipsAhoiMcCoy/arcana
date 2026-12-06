@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_201_Astrea
+0.100	0.000	-	Ken brings his spear upright and grips it in both hands.

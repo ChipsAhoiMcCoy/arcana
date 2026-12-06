@@ -1,0 +1,26 @@
+{
+ "movie": "LS_Event_Main_330_010_C_Astrea",
+ "title": "A key of light",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dormitory lobby. You stand by the front doors, a tall double door of dark wood with long gold handles, facing everyone: Ken, Koromaru, Akihiko, Yukari, Mitsuru, Junpei and Fuuka."
+  },
+  {
+   "at": 2.17,
+   "text": "You nod, turn your back on everyone and take a step toward the doors, then turn back round to face Junpei."
+  },
+  {
+   "at": 12.4,
+   "text": "You hold out a hand, palm up. A ring of purple light closes around it, and a small gold key appears in your palm, glowing."
+  },
+  {
+   "at": 20.2,
+   "text": "A glowing blue butterfly flutters down over your head, trailing sparks, and vanishes. You lower your hand."
+  },
+  {
+   "at": 24.0,
+   "text": "You turn to the doors and put a hand to one of them. It opens a crack, white light pours through, and the light floods the lobby until everything is white."
+  }
+ ]
+}

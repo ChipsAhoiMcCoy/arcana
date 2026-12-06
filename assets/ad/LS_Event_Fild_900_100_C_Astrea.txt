@@ -1,0 +1,2 @@
+#scene LS_Event_Fild_900_100_C_Astrea
+0.100	0.000	-	Elizabeth stands holding a large book in her blue-gloved hands. You walk up to her.

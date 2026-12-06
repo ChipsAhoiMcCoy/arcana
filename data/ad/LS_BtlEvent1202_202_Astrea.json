@@ -1,0 +1,10 @@
+{
+ "movie": "LS_BtlEvent1202_202_Astrea",
+ "title": "Ken is hit",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "Ken winces, one eye shut, his spear held low."
+  }
+ ]
+}

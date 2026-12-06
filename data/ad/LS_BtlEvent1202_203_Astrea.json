@@ -1,0 +1,10 @@
+{
+ "movie": "LS_BtlEvent1202_203_Astrea",
+ "title": "Ken presses on",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "Ken faces you and Metis across the arena, spear lowered."
+  }
+ ]
+}

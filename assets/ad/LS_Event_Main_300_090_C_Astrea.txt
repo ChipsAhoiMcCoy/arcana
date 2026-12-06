@@ -1,0 +1,7 @@
+#scene LS_Event_Main_300_090_C_Astrea
+0.300	0.000	-	In the lounge you sit on the sofa, head bowed. Yukari stands beside it with her arms folded; Mitsuru, Junpei and Fuuka stand across the room with Koromaru.
+19.200	0.000	-	You get up and look yourself over: a silver visor band across your forehead, a grey armoured vest with rows of pouches strapped over your chest, and a boxy pack on your back.
+33.700	0.000	-	Everyone walks to the lobby. Metis sits on a wooden chair by the cracked wall, heavy chains wrapped round her body and arms, her mask down. Akihiko, in a white coat and red scarf, stands beside her and Ken on her other side, each holding an Evoker at his side.
+45.400	0.000	-	Metis's head nods forward; small letter Zs float above it.
+52.100	0.000	-	Metis's mask folds up into her headpiece, baring her face: red eyes under a short blue-black bob.
+67.400	0.000	-	Metis spreads her arms and the chains burst apart into broken links. Akihiko jumps back as she stands up from the chair.

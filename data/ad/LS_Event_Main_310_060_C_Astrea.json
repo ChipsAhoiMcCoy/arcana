@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Main_310_060_C_Astrea",
+ "title": "A door in the dorm",
+ "cues": [
+  {
+   "at": 0.05,
+   "text": "A gold double door between white-and-gold pillars swings open on a blaze of white light, and you step out of it into a small office with a desk, a computer and a potted tree. An exclamation mark flashes above your head."
+  },
+  {
+   "at": 5.7,
+   "text": "The dormitory lobby: the glowing gold door now stands in the wall behind the front counter, across from the red sofa. Metis steps out of the light after you, eyes wide."
+  },
+  {
+   "at": 12.1,
+   "text": "You and Metis turn back to the door. Junpei strides out of the light, an exclamation mark above his head, and Yukari comes out behind him and stops short."
+  }
+ ]
+}

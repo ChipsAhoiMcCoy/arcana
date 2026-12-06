@@ -1,0 +1,4 @@
+#scene LS_Event_Main_320_150_C_Astrea
+0.050	0.000	-	Among the stars, on a floor of golden cloud, everyone faces the creature towering over them: a gaunt, hunched beast of black flesh with a horned bone skull at each end of its body, both with glowing red eyes.
+7.170	0.000	-	Mitsuru drops into a fighting stance.
+18.000	0.000	-	You drop into a fighting stance, and everyone around you does the same.

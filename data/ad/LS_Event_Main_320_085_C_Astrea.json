@@ -1,0 +1,14 @@
+{
+  "movie": "LS_Event_Main_320_085_C_Astrea",
+  "title": "Back to the gold door",
+  "cues": [
+    {
+      "at": 0.05,
+      "text": "The dormitory, in the small office behind the front counter. Everyone stands crowded among the desks, facing the gold double door between its white-and-gold pillars. You stand at the door, then turn round to face the others."
+    },
+    {
+      "at": 6.0,
+      "text": "Everyone nods. You turn back to the door; a line of white light splits it down the middle and spreads until everything is white."
+    }
+  ]
+}

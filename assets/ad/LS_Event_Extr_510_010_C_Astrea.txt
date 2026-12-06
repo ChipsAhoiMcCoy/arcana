@@ -1,0 +1,2 @@
+#scene LS_Event_Extr_510_010_C_Astrea
+0.030	0.000	-	The dorm lounge. You sit alone on the red sofa as Fuuka walks over to you.

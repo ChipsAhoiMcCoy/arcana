@@ -1,0 +1,2 @@
+#scene LS_Event_Fild_310_240_C_Astrea
+0.030	0.000	-	You run forward and stop short. Then the dark figure runs off into the distance, away from you, and out of sight.

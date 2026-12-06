@@ -1,0 +1,14 @@
+{
+ "movie": "LS_Event_Fild_518_035_C_Astrea",
+ "title": "The tall white clock",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "You walk up to a tall white clock and stop in front of it."
+  },
+  {
+   "at": 8.5,
+   "text": "You raise a hand to the clock, and white light swells until it fills everything."
+  }
+ ]
+}

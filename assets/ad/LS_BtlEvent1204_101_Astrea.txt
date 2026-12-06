@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_101_Astrea
+0.100	0.000	-	Mitsuru stands before the gates, rapier held low at her side.

@@ -1,0 +1,42 @@
+{
+ "movie": "LS_Event_Main_330_040_C_Astrea",
+ "title": "Waking in the chair",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "Your room in the dormitory. You lie back in the reclined chair built into the tall machine of glowing green panels, not moving. Fuuka stands at a console beside it, and the others crowd round: Ken, Koromaru sitting on the floor, Yukari, Junpei, Akihiko, and Mitsuru holding a phone to her ear."
+  },
+  {
+   "at": 11.17,
+   "text": "Exclamation marks flash over the others standing round you. Fuuka turns from the console to face Yukari."
+  },
+  {
+   "at": 18.17,
+   "text": "Yukari goes to your chair and crouches beside it, looking at you."
+  },
+  {
+   "at": 21.17,
+   "text": "You stir and turn your head toward Yukari."
+  },
+  {
+   "at": 21.83,
+   "text": "Exclamation marks flash over the others, and Koromaru gets to his feet."
+  },
+  {
+   "at": 28.86,
+   "text": "You sit up, swing your legs down and get out of the chair to stand beside it."
+  },
+  {
+   "at": 38.67,
+   "text": "Junpei stretches both arms high over his head."
+  },
+  {
+   "at": 48.5,
+   "text": "Exclamation marks flash over the others. Mitsuru draws a silver Evoker from the holster at her thigh and holds it up."
+  },
+  {
+   "at": 52.33,
+   "text": "Everyone nods with a smile, you included."
+  }
+ ]
+}

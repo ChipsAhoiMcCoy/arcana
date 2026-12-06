@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_006_Astrea
+0.100	0.000	-	You cross your arms high, then sweep them down to your sides.

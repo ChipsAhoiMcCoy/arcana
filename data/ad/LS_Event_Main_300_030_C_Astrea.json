@@ -1,0 +1,22 @@
+{
+ "movie": "LS_Event_Main_300_030_C_Astrea",
+ "title": "Sushi in the lounge",
+ "cues": [
+  {
+   "at": 0.7,
+   "text": "In the lounge, two round black trays of sushi sit on the low table. You sit in an armchair, Ken and Junpei on the sofa, Mitsuru and Fuuka in armchairs, with Koromaru beside them."
+  },
+  {
+   "at": 15.4,
+   "text": "The room flashes into a colour negative with a huge clock face of Roman numerals laid over it, smears into a blur, then returns. Everyone starts and gets to their feet."
+  },
+  {
+   "at": 24.4,
+   "text": "Koromaru bares his teeth. Junpei runs to the front door and opens it to look outside."
+  },
+  {
+   "at": 46.1,
+   "text": "You give a small bow and walk out past the sofa. Mitsuru takes out her phone."
+  }
+ ]
+}

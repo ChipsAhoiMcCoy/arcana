@@ -1,0 +1,22 @@
+{
+ "movie": "LS_Event_Qest_600_140_C_Astrea",
+ "title": "Fusing five Personas",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The Velvet Room. Five Persona cards lie face up on the blue table before Igor."
+  },
+  {
+   "at": 0.6,
+   "text": "Igor passes a white-gloved hand over the cards. Wisps of blue light swirl over them as they stand upright before his wide grin, then they fly up and hang in a ring in the air above his chair, Elizabeth standing beside it with her book."
+  },
+  {
+   "at": 15.6,
+   "text": "A beam of light shoots into your head as you sit in your chair before the blue door, and bursts out behind you in glittering shards."
+  },
+  {
+   "at": 19.15,
+   "text": "In a white flash, the new Persona appears before a clock face set in a wall of iron grillwork, then shrinks into a single glowing card."
+  }
+ ]
+}

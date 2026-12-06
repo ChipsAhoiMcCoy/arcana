@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_200_Astrea
+0.100	0.000	-	Koromaru rears up and topples onto his side.

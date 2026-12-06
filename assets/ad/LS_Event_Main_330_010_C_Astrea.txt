@@ -1,0 +1,6 @@
+#scene LS_Event_Main_330_010_C_Astrea
+0.030	0.000	-	The dormitory lobby. You stand by the front doors, a tall double door of dark wood with long gold handles, facing everyone: Ken, Koromaru, Akihiko, Yukari, Mitsuru, Junpei and Fuuka.
+2.170	0.000	-	You nod, turn your back on everyone and take a step toward the doors, then turn back round to face Junpei.
+12.400	0.000	-	You hold out a hand, palm up. A ring of purple light closes around it, and a small gold key appears in your palm, glowing.
+20.200	0.000	-	A glowing blue butterfly flutters down over your head, trailing sparks, and vanishes. You lower your hand.
+24.000	0.000	-	You turn to the doors and put a hand to one of them. It opens a crack, white light pours through, and the light floods the lobby until everything is white.

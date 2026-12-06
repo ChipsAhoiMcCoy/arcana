@@ -1,0 +1,2 @@
+#scene LS_Event_Main_320_160_C_Astrea
+0.050	0.000	-	Among the stars, the creature is gone. Everyone straightens up out of their fighting stances.

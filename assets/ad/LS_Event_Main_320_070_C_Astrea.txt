@@ -1,0 +1,4 @@
+#scene LS_Event_Main_320_070_C_Astrea
+0.050	0.000	-	The arena again. The gates close behind you as you, Metis and Fuuka walk out across the floor and stop.
+4.000	0.000	-	Yukari and Mitsuru stand waiting across the arena. They walk toward you and stop, facing you.
+24.670	0.000	-	Yukari and Mitsuru drop into fighting stances, and you, Fuuka and Metis do the same.

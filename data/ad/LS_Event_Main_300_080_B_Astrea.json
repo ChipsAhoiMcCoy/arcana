@@ -1,0 +1,22 @@
+{
+  "movie": "LS_Event_Main_300_080_B_Astrea",
+  "title": "The Velvet Room",
+  "cues": [
+    {
+      "at": 0.1,
+      "text": "A large clock face with gold hands spins on a wall of iron grillwork, bands of white light sliding past behind the grille. Then you sit in a high-backed purple chair in a small room walled in blue quilted padding, eyes closed, hands in your lap, a blue door beside you."
+    },
+    {
+      "at": 11.85,
+      "text": "Across a round table draped in blue sits an old man with a long pointed nose, white hair at the sides of a bald head, a black suit, and white-gloved hands folded under his chin. Beside him is a young woman with short silver hair and a blue cap, in a blue dress with round buttons, holding a thick book."
+    },
+    {
+      "at": 27.4,
+      "text": "The room flashes into a colour negative with a huge clock face over it, as in the dormitory, then snaps back."
+    },
+    {
+      "at": 30.4,
+      "text": "Elizabeth, eyes closed over her open book, glows in a ring of blue light. A sparkling point of light flies from her to you."
+    }
+  ]
+}

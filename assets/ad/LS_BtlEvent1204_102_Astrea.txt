@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_102_Astrea
+0.100	0.000	-	Mitsuru faces you, her rapier angled toward the floor.

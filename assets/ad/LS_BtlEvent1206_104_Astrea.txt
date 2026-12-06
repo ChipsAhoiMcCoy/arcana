@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1206_104_Astrea
+0.100	0.000	-	The creature hunches low, skulls dipping, black flakes peeling off, then rises.

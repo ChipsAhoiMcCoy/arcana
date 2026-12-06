@@ -1,0 +1,6 @@
+#scene LS_Event_Extr_530_020_C_Astrea
+0.030	0.000	-	The dorm lounge. You and Yukari sit side by side on a red sofa, talking, when Junpei walks over.
+6.830	0.000	-	Junpei stops beside the sofa and holds up a DVD case.
+17.000	0.000	-	Junpei now sits in an armchair at the low table, with you and Yukari on the sofa.
+22.330	0.000	-	Later, the three of you sit as before, the DVD case lying on the low table.
+39.330	0.000	-	Junpei slumps forward in his chair, head hanging.

@@ -1,0 +1,8 @@
+#scene LS_Event_Main_320_010_B_Astrea
+0.050	0.000	-	The dormitory lobby, by the cracked wall. Lines of glowing gold light run through cracks across the floor, past broken chains and a toppled, splintered wooden chair. Metis walks along the wall, Yukari and Junpei close behind her.
+4.200	0.000	-	Everyone has gathered there with their weapons. The glowing cracks branch out between their feet and meet in a ring of light rising from the floor.
+15.100	0.000	-	In the lounge, everyone sits round the low table, a white sheet laid over it. Junpei and Fuuka sit on the near sofa, Mitsuru in an armchair with her arms folded, and Ken, head bowed and hands between his knees, beside Akihiko, arms folded, on the far sofa. You sit in an armchair on the right with Metis standing beside you, and Koromaru sits on the floor at the end of the table. Yukari stands apart behind them by the front counter. The gold door glows in the wall behind the counter, and glowing cracks run along the edges of the floor.
+37.550	0.000	-	Junpei gets up from the sofa.
+53.200	0.000	-	Mitsuru nods and gets up from her armchair.
+67.500	0.000	-	You get up from your armchair beside Metis. Everyone is now on their feet except Fuuka, still seated on the near sofa.
+84.200	0.000	-	Metis turns away from the group and walks a few steps off on her own.

@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_043_C_Astrea",
+ "title": "Akihiko at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Akihiko stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 9.67,
+   "text": "Akihiko turns away from you and walks off past the display tables, out of sight."
+  },
+  {
+   "at": 14.17,
+   "text": "Later, Akihiko walks back to you."
+  }
+ ]
+}

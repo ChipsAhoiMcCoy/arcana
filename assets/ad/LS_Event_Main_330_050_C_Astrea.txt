@@ -1,0 +1,8 @@
+#scene LS_Event_Main_330_050_C_Astrea
+0.030	0.000	-	The dorm lounge. You sit in an armchair with Koromaru beside you, Ken on the sofa across the table; Mitsuru, a phone at her ear, and Yukari sit on the far sofa, Akihiko in an armchair, and Fuuka stands by the front counter with a bag over her shoulder.
+10.200	0.000	-	Junpei staggers in, dragging a silver suitcase, a big pack on his back and a bag in his hand, and sets them down by the sofa, bent over.
+18.700	0.000	-	Mitsuru gets up and walks across the lounge toward the front door, and you rise from your armchair.
+22.350	0.000	-	Mitsuru turns round to face you.
+28.500	0.000	-	Exclamation marks flash over the others.
+31.350	0.000	-	Mitsuru turns away and walks to the front door. After a brief fade, a man in a dark suit stands just inside the door, and everyone is on their feet.
+46.000	0.000	-	You turn to the others and clasp your hands at your chest, smiling.

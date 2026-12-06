@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1201_002_Astrea
+0.100	0.000	-	Metis holds her axe upright, facing you across the floor.

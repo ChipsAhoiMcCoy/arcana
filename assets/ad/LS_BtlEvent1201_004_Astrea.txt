@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1201_004_Astrea
+0.100	0.000	-	You raise your arms toward Metis; she lowers her axe level, crouching.

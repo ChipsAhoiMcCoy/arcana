@@ -1,0 +1,30 @@
+{
+ "movie": "LS_Event_Main_300_100_C_Astrea",
+ "title": "The Abyss of Time",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "A vast plain of pale orange sand under a white haze, the sand marked in wide rings. Cream-coloured doors framed in gold scrollwork stand upright here and there on their own, with no walls around them. You all come down a long brown staircase and walk out onto the sand, you and Metis in front, the others behind."
+  },
+  {
+   "at": 52.0,
+   "text": "Metis turns to face everyone, her mask folded up and her face bare. She presses a hand to her chest, then closes her eyes and lowers her head."
+  },
+  {
+   "at": 89.4,
+   "text": "You step out from the group and walk up to Metis."
+  },
+  {
+   "at": 115.1,
+   "text": "Everyone nods. The others turn and walk off towards the staircase, and you follow a few steps behind them, leaving Metis standing on her own on the sand."
+  },
+  {
+   "at": 121.2,
+   "text": "You stop and turn round to face Metis."
+  },
+  {
+   "at": 127.2,
+   "text": "Metis smiles, and you nod to her."
+  }
+ ]
+}

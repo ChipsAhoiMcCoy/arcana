@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1206_102_Astrea
+0.100	0.000	-	White streaks whirl round a huge red eye-like orb before the creature.

@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1207_999_Astrea
+0.100	0.000	-	The masked young man kneels on one knee, head bowed.

@@ -1,0 +1,3 @@
+#scene LS_BtlEvent1202_000_Astrea
+#wait
+0.100	0.000	-	The arena under its dark arches, lines of orange light glowing across the floor. Akihiko stands with his feet apart and his spiked gloves raised at his chest, glancing down at his fists. A few steps away Ken stands with his head bowed, his long black coat open over an orange hoodie, his spear trailing at his side, its blade low near the floor; he closes his eyes for a moment. The two of them wait apart in front of the dark gates with the glowing gold sun disc. Facing them, Metis swings her axe up over her shoulder and braces, and you stand to her left.

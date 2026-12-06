@@ -1,0 +1,7 @@
+#scene LS_Event_Main_310_170_C_Astrea
+0.050	0.000	-	White light clears on the fountain plaza of Paulownia Mall at night. Junpei, in a navy padded jacket with a fur collar, jeans and his cap, walks up to a bench by the fountain and drops onto it, elbows on his knees, head hanging.
+6.700	0.000	-	A white dog trots across the plaza and stops a few steps from the bench.
+9.350	0.000	-	The dog comes up to Junpei, tongue out, and he reaches down and rubs its head.
+14.350	0.000	-	Two boys walk up to the bench, one in a bright blue jacket and dark trousers, the other in a dark jacket with a fur collar and jeans.
+29.850	0.000	-	The two boys turn and walk off across the plaza. Junpei, on his feet, watches them go, then sits back down on the bench beside the dog.
+36.850	0.000	-	The dog lowers its head.

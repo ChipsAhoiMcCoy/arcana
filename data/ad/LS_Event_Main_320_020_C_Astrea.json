@@ -1,0 +1,14 @@
+{
+ "movie": "LS_Event_Main_320_020_C_Astrea",
+ "title": "The gold door",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "You and Metis walk out onto a terrace of white marble. A red carpet runs up wide steps to a towering double door of gold carved with swirls, a glowing sun disc set above it, between two huge fluted columns. Bronze posts topped with candelabras stand along the carpet, and green treetops stretch away beyond the terrace."
+  },
+  {
+   "at": 24.4,
+   "text": "Metis turns her back on you, walks a little way up the carpet towards the door and stops."
+  }
+ ]
+}

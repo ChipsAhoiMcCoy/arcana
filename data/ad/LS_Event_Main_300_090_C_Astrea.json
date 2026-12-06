@@ -1,0 +1,30 @@
+{
+  "movie": "LS_Event_Main_300_090_C_Astrea",
+  "title": "The prisoner in the lobby",
+  "cues": [
+    {
+      "at": 0.3,
+      "text": "In the lounge you sit on the sofa, head bowed. Yukari stands beside it with her arms folded; Mitsuru, Junpei and Fuuka stand across the room with Koromaru."
+    },
+    {
+      "at": 19.2,
+      "text": "You get up and look yourself over: a silver visor band across your forehead, a grey armoured vest with rows of pouches strapped over your chest, and a boxy pack on your back."
+    },
+    {
+      "at": 33.7,
+      "text": "Everyone walks to the lobby. Metis sits on a wooden chair by the cracked wall, heavy chains wrapped round her body and arms, her mask down. Akihiko, in a white coat and red scarf, stands beside her and Ken on her other side, each holding an Evoker at his side."
+    },
+    {
+      "at": 45.4,
+      "text": "Metis's head nods forward; small letter Zs float above it."
+    },
+    {
+      "at": 52.1,
+      "text": "Metis's mask folds up into her headpiece, baring her face: red eyes under a short blue-black bob."
+    },
+    {
+      "at": 67.4,
+      "text": "Metis spreads her arms and the chains burst apart into broken links. Akihiko jumps back as she stands up from the chair."
+    }
+  ]
+}

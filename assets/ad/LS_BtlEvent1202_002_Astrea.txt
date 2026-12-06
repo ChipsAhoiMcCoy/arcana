@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_002_Astrea
+0.100	0.000	-	Akihiko sinks to his knees and falls on his back.

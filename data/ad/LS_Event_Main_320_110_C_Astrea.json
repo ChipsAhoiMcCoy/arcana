@@ -1,0 +1,18 @@
+{
+  "movie": "LS_Event_Main_320_110_C_Astrea",
+  "title": "Among the stars",
+  "cues": [
+    {
+      "at": 0.05,
+      "text": "Darkness strewn with small points of light on every side, beneath your feet as well as above. You and the others stand close together in the middle of it."
+    },
+    {
+      "at": 11.0,
+      "text": "Akihiko swings one arm round, rolling his shoulder."
+    },
+    {
+      "at": 19.67,
+      "text": "A wash of magenta and violet light sweeps over everyone and fades. Exclamation marks flash above every head; everyone turns the same way and drops into a fighting stance."
+    }
+  ]
+}

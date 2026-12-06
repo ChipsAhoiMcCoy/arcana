@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_004_Astrea
+0.100	0.000	-	Yukari flings out her free hand, then raises her bow before her.

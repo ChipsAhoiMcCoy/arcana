@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1206_100_Astrea
+0.100	0.000	-	A huge red eye-like orb glows before the creature.

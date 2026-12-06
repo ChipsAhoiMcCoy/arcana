@@ -1,0 +1,2 @@
+#scene LS_Event_Fild_516_007_C_Astrea
+0.030	0.000	-	You run forward and stop with your arm raised and aimed ahead, your teammates running up behind you with weapons out.

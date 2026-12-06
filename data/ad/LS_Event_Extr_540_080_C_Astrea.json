@@ -1,0 +1,14 @@
+{
+ "movie": "LS_Event_Extr_540_080_C_Astrea",
+ "title": "Ken mends a book",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "In the dorm, you and Ken sit side by side on a long red bench by a low table. Ken bends over a small book in his hands, turning it and flexing it open."
+  },
+  {
+   "at": 8.83,
+   "text": "Later, the book lies closed on the low table in front of you both."
+  }
+ ]
+}

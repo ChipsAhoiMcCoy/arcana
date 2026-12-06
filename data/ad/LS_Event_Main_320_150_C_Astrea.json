@@ -1,0 +1,18 @@
+{
+  "movie": "LS_Event_Main_320_150_C_Astrea",
+  "title": "The creature",
+  "cues": [
+    {
+      "at": 0.05,
+      "text": "Among the stars, on a floor of golden cloud, everyone faces the creature towering over them: a gaunt, hunched beast of black flesh with a horned bone skull at each end of its body, both with glowing red eyes."
+    },
+    {
+      "at": 7.17,
+      "text": "Mitsuru drops into a fighting stance."
+    },
+    {
+      "at": 18.0,
+      "text": "You drop into a fighting stance, and everyone around you does the same."
+    }
+  ]
+}

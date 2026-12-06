@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_540_020_C_Astrea
+0.030	0.000	-	In the dorm, you and Yukari sit side by side on a long red bench by a low table with a lace cloth, each reading a book.
+8.670	0.000	-	Later, you sit alone on the bench. Yukari stands at a tall glass-fronted bookcase, her back to you.
+12.500	0.000	-	Yukari turns round to face you.

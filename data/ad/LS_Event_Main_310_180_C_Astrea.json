@@ -1,0 +1,22 @@
+{
+ "movie": "LS_Event_Main_310_180_C_Astrea",
+ "title": "Junpei and Koromaru",
+ "cues": [
+  {
+   "at": 0.05,
+   "text": "White light fades, and everyone stands again on the black-and-gold floor of the hall of gold. Junpei rubs the back of his head."
+  },
+  {
+   "at": 3.2,
+   "text": "Koromaru trots over to Junpei, and Junpei crouches down beside him and rubs his head."
+  },
+  {
+   "at": 12.7,
+   "text": "The others smile and chat among themselves, and Koromaru sits down on the floor."
+  },
+  {
+   "at": 18.7,
+   "text": "You and Metis stand facing each other, a little way from the others."
+  }
+ ]
+}

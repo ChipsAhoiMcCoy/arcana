@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Main_300_020_C_Astrea",
+ "title": "The last day at the dorm",
+ "cues": [
+  {
+   "at": 2.6,
+   "text": "The dorm's command room. Fuuka stands at a tall curtained window with a phone held to her ear."
+  },
+  {
+   "at": 16.1,
+   "text": "Fuuka closes the phone, sighs, and walks over to sit on the long red sofa. Mitsuru sits in an armchair, Ken on the sofa, Junpei on a low stool, and Koromaru sits on the floor. On the low table lie a closed silver case, Evokers laid out in rows, and a collar set with blue orbs."
+  },
+  {
+   "at": 38.9,
+   "text": "The door opens and you walk in. You lean over the table and lay one more Evoker beside the others."
+  }
+ ]
+}

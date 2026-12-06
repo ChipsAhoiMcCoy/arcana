@@ -1,0 +1,10 @@
+{
+ "movie": "LS_BtlEvent1202_005_Astrea",
+ "title": "Ken ready",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "Ken spins his spear overhead, then swings it down and holds it low."
+  }
+ ]
+}

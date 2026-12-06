@@ -1,0 +1,12 @@
+#scene LS_Event_Main_320_080_B_Astrea
+0.050	0.000	-	Across the arena circle, Mitsuru kneels on one knee and Yukari sits on the floor, a quiver of arrows on her back. You, Fuuka and Metis stand watching from in front of the gates. A red haze rises around the two of them; dark red clouds dotted with glowing red points swallow them, then break into red sparks, and Mitsuru and Yukari are gone. Behind you, red flames burst from the tops of the two tall torch stands wound with pale spiral bands on either side of the gates. You, Fuuka and Metis turn round to face them, and Fuuka walks up close to you.
+16.670	0.000	-	Fuuka takes your hand in hers. A burst of pink and white light sparkles between your joined hands, and exclamation marks flash above you, Fuuka and Metis.
+24.300	0.000	-	A star of pink and white light flares in the red flame on top of each torch stand round the arena, one after another. Beams of light shoot from the torches and meet high above the arena in a violet star, which blazes until everything is white. When the white fades, you, Fuuka and Metis stand before the gates, and a glowing pink ball wrapped in rings of blue and white light drifts down from above the gates to you and fades into your hand.
+41.500	0.000	-	The flames on the torch stands go out one by one. Then a pink point of light glows above the arena floor and swells into a white blaze inside a ring of blue light. When it fades, Junpei, Koromaru, Yukari, Mitsuru, Ken and Akihiko stand in a row on the floor, and exclamation marks flash above their heads. You, Fuuka and Metis stand a little way off.
+59.920	0.000	-	You and Fuuka run over to them, Metis following at a walk, and everyone gathers in a loose circle.
+66.000	0.000	-	Yukari sinks to the floor and sits there, her hands pressed to her face.
+73.500	0.000	-	Mitsuru walks over to Yukari and kneels on the floor in front of her.
+84.830	0.000	-	Mitsuru leans in and hugs Yukari.
+88.000	0.000	-	You crouch down where you stand, facing Yukari.
+113.330	0.000	-	Metis smiles and walks over to stand at your side.
+126.170	0.000	-	Yukari gets to her feet.

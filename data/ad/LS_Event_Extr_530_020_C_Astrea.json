@@ -1,0 +1,26 @@
+{
+ "movie": "LS_Event_Extr_530_020_C_Astrea",
+ "title": "A foreign drama with Junpei and Yukari",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dorm lounge. You and Yukari sit side by side on a red sofa, talking, when Junpei walks over."
+  },
+  {
+   "at": 6.83,
+   "text": "Junpei stops beside the sofa and holds up a DVD case."
+  },
+  {
+   "at": 17.0,
+   "text": "Junpei now sits in an armchair at the low table, with you and Yukari on the sofa."
+  },
+  {
+   "at": 22.33,
+   "text": "Later, the three of you sit as before, the DVD case lying on the low table."
+  },
+  {
+   "at": 39.33,
+   "text": "Junpei slumps forward in his chair, head hanging."
+  }
+ ]
+}

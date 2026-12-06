@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_202_Astrea
+0.100	0.000	-	Koromaru braces, brows drawn down, teeth clenched on the knife.

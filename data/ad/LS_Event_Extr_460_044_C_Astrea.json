@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_044_C_Astrea",
+ "title": "Mitsuru at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Mitsuru stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 7.17,
+   "text": "Mitsuru turns away from you and walks off past the display tables, out of sight."
+  },
+  {
+   "at": 12.17,
+   "text": "Later, Mitsuru walks back to you."
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+#scene LS_Event_Extr_540_030_C_Astrea
+0.030	0.000	-	The dorm kitchen. Wisps of black smoke rise from a frying pan on the stove. You stand at the counter with Junpei, who has a hand on his hip.
+23.830	0.000	-	Junpei turns to the stove and leans over the pan. Later, you and Junpei sit side by side on the lounge sofa, a plate and spoon each on the low table in front of you.

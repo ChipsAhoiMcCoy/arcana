@@ -1,0 +1,3 @@
+#scene LS_BtlEvent1201_000_Astrea
+#wait
+0.100	0.000	-	A long, dim hall with dark panelled walls lined by thin gold posts, a green floor patched with pale tiles, and churning red clouds overhead where a ceiling would be. A tall arched window at the far end glows red behind dark lattice. Metis stands in front of it in a wide fighting stance, knees bent, her gold axe raised over one shoulder in both hands, the red-and-gold butterfly visor down over her face, the slate-grey feather blades of her skirt fanned round her legs. You step out across the floor to face her. She holds still, the axe's cross-shaped head high above her.

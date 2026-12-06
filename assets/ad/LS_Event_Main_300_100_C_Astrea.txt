@@ -1,0 +1,7 @@
+#scene LS_Event_Main_300_100_C_Astrea
+0.100	0.000	-	A vast plain of pale orange sand under a white haze, the sand marked in wide rings. Cream-coloured doors framed in gold scrollwork stand upright here and there on their own, with no walls around them. You all come down a long brown staircase and walk out onto the sand, you and Metis in front, the others behind.
+52.000	0.000	-	Metis turns to face everyone, her mask folded up and her face bare. She presses a hand to her chest, then closes her eyes and lowers her head.
+89.400	0.000	-	You step out from the group and walk up to Metis.
+115.100	0.000	-	Everyone nods. The others turn and walk off towards the staircase, and you follow a few steps behind them, leaving Metis standing on her own on the sand.
+121.200	0.000	-	You stop and turn round to face Metis.
+127.200	0.000	-	Metis smiles, and you nod to her.

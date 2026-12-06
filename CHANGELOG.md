@@ -9,6 +9,7 @@
 
 ### Added
 
+- Episode Aigis: audio descriptions for its 3D scenes: the story scenes, the hangouts, the dungeon's scenes and its battle scenes. Story scenes and a boss's entrance wait in the description box until you press Enter, as in the main story; the quick moments inside a battle are read over the fight. Its Theurgies are described from real battles.
 - Episode Aigis: the people and bosses you fight there have looks for the description key, as Shadows do.
 - The status key (Slash) on a floor of Tartarus or of Episode Aigis' dungeon names the Major Arcana cards you have taken in Shuffle Time since you went in ("Arcana Burst: Fool, Justice"). The game shows them only as icons in Shuffle Time's Arcana Burst gauge, and in Episode Aigis several of their effects last until you stop exploring.
 - In a battle's Theurgy list, F (X on a controller) opens the member's Personality page, and the mod now reads it: what fills their Theurgy gauge and their Combat Characteristic. It used to go silent.
@@ -37,7 +38,7 @@
 - Episode Aigis: Aigis attacks from range, and the mod now knows it. A Shadow's sight warning counts her shots (a Shadow notices a shot that lands near it, or her from farther while she shoots), and the strike-reach ring sounds when the Shadow she has locked on to is within her shot's reach. It used to sound only within arm's reach, so a shot from several meters started a battle with no warning.
 - Episode Aigis: after a battle that adds a Major Arcana card to Shuffle Time, the victory screen no longer reads its page again between the card's notice and the tutorial that follows it.
 - Episode Aigis: the party status, HP and SP news, the camp's Stats page and the battle's Persona details now know its party and its leader. They found no party at all, because its two newest members were outside the range of characters the mod read.
-- Episode Aigis: its 3D scenes no longer get descriptions written for main-story scenes that share their internal name (the Velvet Room's fusions, a few dungeon moments). Those descriptions told of other scenes; Episode Aigis's own are being written.
+- Episode Aigis: its 3D scenes no longer get descriptions written for main-story scenes that share their internal name (the Velvet Room's fusions, a few dungeon moments). Those descriptions told of other scenes; Episode Aigis's own replace them.
 
 - Walking to something in a part of the map no walkway joins to yours now says "No path" at once. A Monad Passage in Tartarus is in sections joined only by its doors: from its lower corridor, the treasure chests and the other Proceed Onward are in a section above, with nothing between. The walk used to go as near as it could and then push into the wall until it said "Stuck, stopping". The sonar's route sound already called these unreachable; the walk now agrees with it. Things off the walkable floor that you can still reach, such as stairs and shops up a staircase, are walked to as before.
 

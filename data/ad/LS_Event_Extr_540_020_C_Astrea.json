@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_540_020_C_Astrea",
+ "title": "Reading with Yukari",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "In the dorm, you and Yukari sit side by side on a long red bench by a low table with a lace cloth, each reading a book."
+  },
+  {
+   "at": 8.67,
+   "text": "Later, you sit alone on the bench. Yukari stands at a tall glass-fronted bookcase, her back to you."
+  },
+  {
+   "at": 12.5,
+   "text": "Yukari turns round to face you."
+  }
+ ]
+}

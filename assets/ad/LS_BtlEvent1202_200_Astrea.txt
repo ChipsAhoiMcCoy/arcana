@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_200_Astrea
+0.100	0.000	-	Ken sinks to his knees and falls face down.

@@ -1,0 +1,2 @@
+#scene LS_Event_Fild_310_120_C_Astrea
+2.700	0.000	-	The dark figure runs off into the distance, away from you, and out of sight.

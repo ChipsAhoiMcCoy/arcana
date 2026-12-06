@@ -1,0 +1,4 @@
+#scene LS_Event_Main_310_350_C_Astrea
+0.050	0.000	-	The young man is gone. Everyone stands in a wide circle on the black-and-gold floor of the hall of gold, Koromaru sitting among them and Metis at one edge, sand stretching away beyond the floor.
+19.500	0.000	-	A small sparkling light kindles in everyone's hands, yours too, and one at Koromaru's chest, each flickering pink, green and gold. Metis's hands stay empty. Everyone lifts their hands and looks down at the light.
+47.330	0.000	-	Mitsuru nods. Metis walks off across the floor, and everyone turns and follows her, Koromaru trotting alongside, out toward the sand.

@@ -1,0 +1,3 @@
+#scene LS_Event_Extr_540_060_C_Astrea
+0.030	0.000	-	The dorm lounge. Fuuka stands bent over beside an armchair, hands braced on her knees and head hanging, while you stand a few steps away.
+9.400	0.000	-	Fuuka straightens up and turns to face you.

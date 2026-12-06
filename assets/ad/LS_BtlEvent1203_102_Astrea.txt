@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_102_Astrea
+0.100	0.000	-	Junpei swings his sword about and raises it high.

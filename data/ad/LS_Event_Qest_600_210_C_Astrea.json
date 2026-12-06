@@ -1,0 +1,30 @@
+{
+ "movie": "LS_Event_Qest_600_210_C_Astrea",
+ "title": "A fusion accident",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The Velvet Room. Two Persona cards lie face up on the blue table before Igor."
+  },
+  {
+   "at": 0.6,
+   "text": "Igor passes a white-gloved hand over the cards. Wisps of blue light swirl over them as they stand upright before his wide grin, then they fly up and hang side by side in the air above his chair, Elizabeth standing beside it with her book."
+  },
+  {
+   "at": 15.5,
+   "text": "The two cards streak down toward you as you sit in your chair before the blue door, an exclamation mark above your head, and strike your forehead in a burst of yellow sparks. You topple backward out of the chair, legs flying up."
+  },
+  {
+   "at": 19.3,
+   "text": "The two cards flutter down to the floor. Then streaks of blue light and glittering shards sweep up through the dark."
+  },
+  {
+   "at": 24.6,
+   "text": "Igor sits in his chair with his gloved hands pressed together, grinning. Beside him, Elizabeth closes her eyes and raises a hand to the brim of her blue cap, then her eyes open wide."
+  },
+  {
+   "at": 30.9,
+   "text": "In a white flash, the new Persona appears before a clock face set in a wall of iron grillwork, then shrinks into a single glowing card."
+  }
+ ]
+}

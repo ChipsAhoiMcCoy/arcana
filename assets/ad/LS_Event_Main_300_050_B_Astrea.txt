@@ -1,0 +1,4 @@
+#scene LS_Event_Main_300_050_B_Astrea
+0.600	0.000	-	You and Fuuka run into the lobby. Junpei and Ken sit on the floor by the wall, Mitsuru kneels clutching her shoulder, and Koromaru crouches with his teeth bared. The walls are pitted with cracked impact marks.
+3.400	0.000	-	The intruder, her back to you, turns to face you: a slender girl-shaped machine with a smooth dark grey body like a doll's, jointed at the shoulders and elbows, one arm sleeved in white. A red-and-gold mask shaped like butterfly wings covers her face below short blue-black hair, with a gold band and a red disc at each ear. Red panels in a gold lattice ring her hips over a skirt of long dark blue plates shaped like feathers. She holds an axe on a long bronze shaft with a gold cross-shaped head and a spike at each end. Heavy chains lie on the floor around her feet.
+25.550	0.000	-	Metis whirls the axe overhead and levels it at you.

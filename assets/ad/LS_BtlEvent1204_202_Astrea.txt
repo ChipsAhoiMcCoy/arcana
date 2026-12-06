@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_202_Astrea
+0.100	0.000	-	Yukari stands by the gates, bow held slanted at her side.

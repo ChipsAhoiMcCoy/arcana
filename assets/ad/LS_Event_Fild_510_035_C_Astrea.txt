@@ -1,0 +1,7 @@
+#scene LS_Event_Fild_510_035_C_Astrea
+0.330	0.000	-	A golden Shadow shaped like a giant hand scuttles along on its fingertips, an egg-shaped head with a teal mask rising from its wrist above a red bow tie. It hurries across the far end of the room and slips out of sight around a corner.
+90.000	0.000	-	You and your teammates run after it, weapons in hand.
+116.670	0.000	-	Ahead, a green chest sits on a yellow cloth draped over a heap, more green chests lying open at its foot, a shaft of pale light rising from it.
+120.000	0.000	-	Ahead stands a treasure chest.
+123.330	0.000	-	Ahead stands a treasure chest.
+126.670	0.000	-	Ahead stands a treasure chest.

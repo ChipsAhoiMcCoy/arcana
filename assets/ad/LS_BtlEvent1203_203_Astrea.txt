@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_203_Astrea
+0.100	0.000	-	Koromaru faces you and Metis across the arena, tail curled high.

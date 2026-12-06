@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1202_104_Astrea
+0.100	0.000	-	Akihiko raises his fists; Ken lies face down behind him.

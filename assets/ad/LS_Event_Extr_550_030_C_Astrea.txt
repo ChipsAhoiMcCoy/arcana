@@ -1,0 +1,2 @@
+#scene LS_Event_Extr_550_030_C_Astrea
+0.030	0.000	-	The Desert of Doors in the Abyss of Time. Everyone walks across the sand together. Fuuka stops, and you and Metis stop and turn back to her, while the others walk on.

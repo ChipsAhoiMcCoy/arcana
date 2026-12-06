@@ -1,0 +1,14 @@
+{
+ "movie": "LS_Event_Main_310_040_C_Astrea",
+ "title": "The first gate",
+ "cues": [
+  {
+   "at": 0.1,
+   "text": "A hall of gold. A tall arched double door of gold stands between gold pillars, a tall pane of white light in each leaf, a torch burning on a tall pole at either side. The floor is laid with a huge black-and-gold circular pattern. You walk up to the door, the others gathering behind you."
+  },
+  {
+   "at": 27.05,
+   "text": "Metis stands at the doors, facing them, one hand raised toward them. A line of white light splits the doors down the middle and spreads until the whole hall is white."
+  }
+ ]
+}

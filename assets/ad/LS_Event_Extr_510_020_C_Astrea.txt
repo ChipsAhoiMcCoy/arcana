@@ -1,0 +1,5 @@
+#scene LS_Event_Extr_510_020_C_Astrea
+0.030	0.000	-	Paulownia Mall, at the foot of a wide staircase. You walk forward a few steps and stop, looking around, a question mark popping above your head.
+8.100	0.000	-	Metis comes running up over the tiled floor, hops, and twirls to a stop in front of you, arms held out, smiling. She wears a school uniform: a dark blazer with a red bow and a round red-and-white badge on the chest, and a knee-length dark pleated skirt, her black jointed legs in brown loafers.
+16.500	0.000	-	Metis lifts a hand to her mouth.
+37.830	0.000	-	Later, by the fountain in Paulownia Mall, you stand facing Metis, now in the same school uniform as hers: dark blazer, red bow and pleated skirt, with black knee socks and brown loafers on your white jointed legs. Metis smiles, eyes closed.

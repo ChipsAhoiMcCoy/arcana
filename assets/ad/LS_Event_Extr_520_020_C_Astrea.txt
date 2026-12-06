@@ -1,0 +1,2 @@
+#scene LS_Event_Extr_520_020_C_Astrea
+0.030	0.000	-	In the dorm, you walk a few steps and stop, and Fuuka walks over to you.

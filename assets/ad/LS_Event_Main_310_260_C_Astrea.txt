@@ -1,0 +1,5 @@
+#scene LS_Event_Main_310_260_C_Astrea
+0.050	0.000	-	White light fades, and everyone stands again in a wide circle on the black-and-gold floor of the hall of gold.
+18.330	0.000	-	You go on talking it over with the others, small burst marks popping above one head after another, while Metis stands silent at the edge of the circle.
+29.330	0.000	-	Metis lowers her eyes. Koromaru walks over to her and sits down at her feet.
+44.000	0.000	-	A red-and-gold mask closes over Metis's face, hiding it, and she turns half away from the others.

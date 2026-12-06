@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_460_043_C_Astrea
+0.030	0.000	-	At Be Blue V in Paulownia Mall, Akihiko stands facing you among the jewellery display tables.
+9.670	0.000	-	Akihiko turns away from you and walks off past the display tables, out of sight.
+14.170	0.000	-	Later, Akihiko walks back to you.

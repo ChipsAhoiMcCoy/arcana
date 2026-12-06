@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_041_C_Astrea",
+ "title": "Yukari at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Yukari stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 11.17,
+   "text": "Yukari turns away from you, raising one hand over her shoulder, and walks off past the display tables, out of sight."
+  },
+  {
+   "at": 17.67,
+   "text": "Later, Yukari walks back to you."
+  }
+ ]
+}

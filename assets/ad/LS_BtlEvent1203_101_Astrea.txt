@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_101_Astrea
+0.100	0.000	-	Junpei stands before the gates, sword in hand.

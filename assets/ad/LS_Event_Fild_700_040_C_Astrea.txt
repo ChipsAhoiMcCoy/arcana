@@ -1,0 +1,4 @@
+#scene LS_Event_Fild_700_040_C_Astrea
+0.100	0.000	-	You and the others run in. Huge red chandeliers shaped like rings hang on chains nearby. The masked young man runs along the top of one, leaps off, shoots a thin red line from his hand and swings on it far out through the air.
+11.300	0.000	-	He drops and lands in a crouch, one red-gloved hand on the floor, then straightens up and stands facing you and the others from across the floor, his long black coat hanging to his ankles.
+18.800	0.000	-	Blue flames swirl up around him. He presses a red-gloved hand to his mask, blue fire flaring from it, and a towering figure rises behind him: red armour studded with gold, long clawed fingers, great black wings and a tall black hat. A burst of blue-white light breaks over them both.

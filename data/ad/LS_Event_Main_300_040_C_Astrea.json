@@ -1,0 +1,26 @@
+{
+  "movie": "LS_Event_Main_300_040_C_Astrea",
+  "title": "The blue butterfly",
+  "cues": [
+    {
+      "at": 1.9,
+      "text": "Your room in the dormitory. You sit in a reclined chair built into a tall machine with glowing green panels. Green ammunition boxes with belts of bullets stand on the floor, and racks of dark clothes hang behind a curtain."
+    },
+    {
+      "at": 7.4,
+      "text": "You stand beside the chair. A glowing blue butterfly flutters in front of you, trailing sparks."
+    },
+    {
+      "at": 10.35,
+      "text": "It drifts toward the curtain, circles back and settles on your hand, then fades away."
+    },
+    {
+      "at": 24.05,
+      "text": "The door opens and Fuuka rushes in."
+    },
+    {
+      "at": 29.05,
+      "text": "Fuuka turns and runs out; you run after her."
+    }
+  ]
+}

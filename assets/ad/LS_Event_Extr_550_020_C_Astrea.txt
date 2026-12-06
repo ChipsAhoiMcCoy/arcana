@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_550_020_C_Astrea
+0.030	0.000	-	The Desert of Doors in the Abyss of Time. Everyone walks across the sand together, but Junpei slows and stops, left standing alone with a tangled scribble above his head.
+4.670	0.000	-	Junpei folds his arms. Mitsuru turns back and walks over to stand facing him near the foot of a long staircase, while the rest of you go on ahead.
+21.830	0.000	-	Mitsuru folds her arms.

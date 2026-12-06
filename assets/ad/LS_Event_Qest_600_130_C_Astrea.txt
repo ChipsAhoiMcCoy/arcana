@@ -1,0 +1,5 @@
+#scene LS_Event_Qest_600_130_C_Astrea
+0.030	0.000	-	The Velvet Room. Four Persona cards lie face up on the blue table before Igor.
+0.600	0.000	-	Igor passes a white-gloved hand over the cards. Wisps of blue light swirl over them as they stand upright before his wide grin, then they fly up and hang in a diamond in the air above his chair, Elizabeth standing beside it with her book.
+14.500	0.000	-	A beam of light shoots into your head as you sit in your chair before the blue door, and bursts out behind you in glittering shards.
+17.800	0.000	-	In a white flash, the new Persona appears before a clock face set in a wall of iron grillwork, then shrinks into a single glowing card.

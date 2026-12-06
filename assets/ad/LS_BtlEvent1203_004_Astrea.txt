@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_004_Astrea
+0.100	0.000	-	Junpei twirls his sword one-handed, then raises it in both hands.

@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1204_203_Astrea
+0.100	0.000	-	Yukari faces you and Metis across the arena, bow lowered.

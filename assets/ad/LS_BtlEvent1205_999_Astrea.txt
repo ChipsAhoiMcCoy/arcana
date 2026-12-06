@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1205_999_Astrea
+0.100	0.000	-	The young man sinks to one knee and falls face down beside his sword.

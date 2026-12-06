@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_460_049_C_Astrea
+0.030	0.000	-	At Be Blue V in Paulownia Mall, Metis stands facing you among the jewellery display tables.
+5.500	0.000	-	Metis turns away from you and walks off past the display tables, out of sight.
+10.330	0.000	-	Later, Metis walks back to you.

@@ -1,0 +1,3 @@
+#scene LS_Event_Main_320_085_C_Astrea
+0.050	0.000	-	The dormitory, in the small office behind the front counter. Everyone stands crowded among the desks, facing the gold double door between its white-and-gold pillars. You stand at the door, then turn round to face the others.
+6.000	0.000	-	Everyone nods. You turn back to the door; a line of white light splits it down the middle and spreads until everything is white.

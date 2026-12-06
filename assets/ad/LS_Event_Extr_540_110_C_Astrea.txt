@@ -1,0 +1,4 @@
+#scene LS_Event_Extr_540_110_C_Astrea
+0.030	0.000	-	In the dorm, you and Metis sit side by side at a long wooden table by a drinks vending machine, each writing with a pen on a pink printed sheet. A small pink-and-white binder lies on the table between you.
+25.670	0.000	-	Later, the table is cleared. Metis sits turned toward you, holding a small pink-edged binder in both hands.
+28.200	0.000	-	Metis presses the binder to her chest with both hands.

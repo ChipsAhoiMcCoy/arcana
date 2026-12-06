@@ -1,0 +1,2 @@
+#scene LS_Event_Extr_520_015_C_Astrea
+2.500	0.000	-	Your room in the dorm. You stand in front of a tall machine with glowing green panels, green ammunition boxes stacked on the floor nearby, and Fuuka stands beside you at a keyboard on a stand.

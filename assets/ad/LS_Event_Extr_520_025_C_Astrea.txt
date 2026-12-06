@@ -1,0 +1,2 @@
+#scene LS_Event_Extr_520_025_C_Astrea
+1.500	0.000	-	Your room in the dorm. You stand at the tall machine with glowing green panels, and Fuuka, beside its keyboard, nods with a smile.

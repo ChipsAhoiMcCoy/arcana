@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_047_C_Astrea",
+ "title": "Ken at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Ken stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 6.33,
+   "text": "Ken turns away from you and walks off past the display tables, out of sight."
+  },
+  {
+   "at": 11.5,
+   "text": "Later, Ken walks back to you."
+  }
+ ]
+}

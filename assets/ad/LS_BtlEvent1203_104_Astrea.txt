@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_104_Astrea
+0.100	0.000	-	Junpei looks over at Koromaru lying on his side.

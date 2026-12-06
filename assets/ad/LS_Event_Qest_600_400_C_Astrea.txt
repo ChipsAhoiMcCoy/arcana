@@ -1,0 +1,2 @@
+#scene LS_Event_Qest_600_400_C_Astrea
+0.000	0.000	-	The Velvet Room. You sit in a high-backed chair facing Igor across a round table draped in blue, his gloved hands pressed together before his face; Elizabeth stands beside his chair with a book in her hands.

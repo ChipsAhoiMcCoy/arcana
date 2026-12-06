@@ -1,0 +1,14 @@
+{
+ "movie": "LS_Event_Extr_540_050_C_Astrea",
+ "title": "Koromaru's scent game",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dorm lounge. Mitsuru sits on a sofa with a cup of tea and you sit near her, while Koromaru trots back and forth across the room."
+  },
+  {
+   "at": 34.0,
+   "text": "Koromaru trots back with a rubber ball."
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_530_110_C_Astrea",
+ "title": "Ken's coffee",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "The dorm kitchen. Ken stands at the counter by the sink, pouring hot water from a slim kettle into a coffee dripper, while you and Metis stand behind him watching."
+  },
+  {
+   "at": 3.2,
+   "text": "Later, you, Metis and Ken sit in a row at a long wooden counter on the dorm's ground floor. Metis and Ken each have a cup of coffee on the counter in front of them, and you hold yours in both hands."
+  },
+  {
+   "at": 18.0,
+   "text": "You hand your cup to Metis. She raises it to her lips and sips, eyes closed."
+  }
+ ]
+}

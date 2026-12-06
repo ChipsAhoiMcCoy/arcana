@@ -1,0 +1,3 @@
+#scene LS_Event_Main_320_020_C_Astrea
+0.100	0.000	-	You and Metis walk out onto a terrace of white marble. A red carpet runs up wide steps to a towering double door of gold carved with swirls, a glowing sun disc set above it, between two huge fluted columns. Bronze posts topped with candelabras stand along the carpet, and green treetops stretch away beyond the terrace.
+24.400	0.000	-	Metis turns her back on you, walks a little way up the carpet towards the door and stops.

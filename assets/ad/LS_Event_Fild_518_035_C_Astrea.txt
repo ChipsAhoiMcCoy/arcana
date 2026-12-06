@@ -1,0 +1,3 @@
+#scene LS_Event_Fild_518_035_C_Astrea
+0.030	0.000	-	You walk up to a tall white clock and stop in front of it.
+8.500	0.000	-	You raise a hand to the clock, and white light swells until it fills everything.

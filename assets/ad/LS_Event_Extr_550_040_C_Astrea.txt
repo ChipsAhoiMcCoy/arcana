@@ -1,0 +1,3 @@
+#scene LS_Event_Extr_550_040_C_Astrea
+0.030	0.000	-	The Desert of Doors in the Abyss of Time. Everyone walks off across the sand except Ken, who stays standing where he is. Yukari stops, turns round and faces him.
+15.000	0.000	-	Ken runs off past Yukari after the others. She turns to watch him go and is left standing alone.

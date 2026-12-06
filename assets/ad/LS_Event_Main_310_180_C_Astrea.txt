@@ -1,0 +1,5 @@
+#scene LS_Event_Main_310_180_C_Astrea
+0.050	0.000	-	White light fades, and everyone stands again on the black-and-gold floor of the hall of gold. Junpei rubs the back of his head.
+3.200	0.000	-	Koromaru trots over to Junpei, and Junpei crouches down beside him and rubs his head.
+12.700	0.000	-	The others smile and chat among themselves, and Koromaru sits down on the floor.
+18.700	0.000	-	You and Metis stand facing each other, a little way from the others.

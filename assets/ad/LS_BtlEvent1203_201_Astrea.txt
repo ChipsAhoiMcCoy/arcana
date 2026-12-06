@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_201_Astrea
+0.100	0.000	-	Koromaru faces you before the gates, knife in his jaws.

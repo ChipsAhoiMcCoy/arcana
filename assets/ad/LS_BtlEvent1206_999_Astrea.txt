@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1206_999_Astrea
+0.100	0.000	-	Black flakes tear from the creature. It rears up, crashes down full length and bursts into a cloud of black flakes that scatters round you and the others.

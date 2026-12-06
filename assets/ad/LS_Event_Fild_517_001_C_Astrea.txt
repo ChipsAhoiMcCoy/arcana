@@ -1,0 +1,2 @@
+#scene LS_Event_Fild_517_001_C_Astrea
+0.670	0.000	-	You hold up a hand, your teammates standing behind you with weapons ready.

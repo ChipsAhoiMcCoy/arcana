@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1201_999_Astrea
+0.100	0.000	-	Metis staggers, drops to her knees and sinks to the floor, head bowed.

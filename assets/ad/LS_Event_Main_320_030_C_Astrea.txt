@@ -1,0 +1,7 @@
+#scene LS_Event_Main_320_030_C_Astrea
+0.100	0.000	-	The carved door opens on a crack of red light, white light pours out, and you walk forward through the glare along a red carpet.
+5.700	0.000	-	A vast round arena open to a sky of churning red clouds. Tiers of dark arches ring it, the upper arches glowing red, and a black iron railing runs round the edge of the floor. Lines of orange light mark a great circle on the dusty floor. Across it stand dark ornate gates with a glowing gold sun disc at their centre and a lamp on either side. You walk out into the middle, and Metis comes up and stops at your side.
+17.100	0.000	-	A line of red light splits the far gates, and exclamation marks flash above you and Metis. Akihiko walks out of white light with Ken behind him, and exclamation marks flash above them too. They walk into the arena and stand across the circle, facing you.
+32.200	0.000	-	Fuuka runs up and stops a few steps to the left of you and Metis.
+43.000	0.000	-	Fuuka hurries in beside Metis and turns to face Akihiko.
+51.850	0.000	-	Akihiko and Ken raise their fists, and Metis steps forward and drops into a fighting stance.

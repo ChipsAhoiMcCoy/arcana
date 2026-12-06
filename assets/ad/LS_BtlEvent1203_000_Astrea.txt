@@ -1,0 +1,3 @@
+#scene LS_BtlEvent1203_000_Astrea
+#wait
+0.100	0.000	-	Lines of orange light glow across the arena floor under the dark arches and iron railing. Koromaru stands side-on in the middle of it, a short knife clamped crosswise in his jaws and a red S.E.E.S. armband round one foreleg. Junpei stands a few paces from him in his blue cap, the black jacket knotted round his waist. He reaches over his shoulder, draws the big sword from the scabbard on his back and raises it high in both hands, feet planted wide. The two of them wait in front of the dark gates with the glowing gold sun disc. Facing them, Metis swings her axe up over her shoulder and braces, and you stand to her left.

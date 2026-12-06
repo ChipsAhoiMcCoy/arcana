@@ -1,0 +1,3 @@
+#scene LS_BtlEvent1205_000_Astrea
+#wait
+0.100	0.000	-	Across a wide floor of gold sand, the young man stands alone before a raised ledge set with black-patterned tiles, a wall of yellow haze streaked with dark smoke rising behind him. He is grey from head to foot: dark hair falling over one eye, the other glowing red, a school jacket hanging open, a band round one sleeve, a long straight sword hanging from one hand, its point near the ground. You and the others spread out facing him, weapons ready. He lifts one forearm across his face, only the red eye showing above it, then lowers his hand to his chest, clenched in a fist.

@@ -1,0 +1,3 @@
+#scene LS_Event_Main_310_100_C_Astrea
+0.050	0.000	-	White light fades, and everyone stands again in the hall of gold, on the raised platform between the two burning torches. Metis walks a few steps into the middle of the group.
+35.550	0.000	-	Yukari turns her back on the others and walks a few steps away.

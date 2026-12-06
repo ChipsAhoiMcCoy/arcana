@@ -1,0 +1,3 @@
+#scene LS_Event_Main_310_005_C_Astrea
+0.050	0.000	-	Back in the dormitory, by the wall cracked in the fight, everyone stands in a circle geared up for battle. Mitsuru wears a black coat over a skirt, belts at her waist; Akihiko a red vest and gloves; Yukari her school uniform with a strap across her chest; Fuuka a short grey cape; Junpei a sword slung over his shoulder and a jacket tied round his waist; Ken a dark coat over an orange hood; Koromaru a grey padded harness. Red armbands show on their sleeves. Metis stands beside you in her dark bodysuit.
+3.900	0.000	-	Metis lifts a hand to a red armband on her upper arm, printed with black letters, and her eyes close in a small smile.

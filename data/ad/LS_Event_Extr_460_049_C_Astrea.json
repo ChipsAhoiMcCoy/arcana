@@ -1,0 +1,18 @@
+{
+ "movie": "LS_Event_Extr_460_049_C_Astrea",
+ "title": "Metis at Be Blue V",
+ "cues": [
+  {
+   "at": 0.03,
+   "text": "At Be Blue V in Paulownia Mall, Metis stands facing you among the jewellery display tables."
+  },
+  {
+   "at": 5.5,
+   "text": "Metis turns away from you and walks off past the display tables, out of sight."
+  },
+  {
+   "at": 10.33,
+   "text": "Later, Metis walks back to you."
+  }
+ ]
+}

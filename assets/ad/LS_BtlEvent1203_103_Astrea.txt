@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1203_103_Astrea
+0.100	0.000	-	Junpei swings his sword out, then raises it, facing you.
