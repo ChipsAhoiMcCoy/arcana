@@ -7,6 +7,7 @@
 #include "bmdfile.h"
 #include "core/strings.h"
 #include "core/text_clean.h"
+#include "dat.h"
 #include "log.h"
 #include "msg.h"
 #include "speech.h"
@@ -163,18 +164,22 @@ class TitleMenuScreen : public MenuScreen {
 
 // New Game -> difficulty. ADifficultySelectionActor: cursor +0x424 (0 Peaceful .. 4 Merciless), previous +0x43c
 // (measured 2026-10-27). The descriptions are BMD_CampSystem's dialogs 40..44 (SYS_DIFFICULTY_INFO_SAFE .. _LUNA),
-// all laid out when the screen opens; the labels are sprites (strings::kDifficulties).
+// all laid out when the screen opens; Episode Aigis's are BMD_CampSystemExt's 1..5 (_SAFE .. _HEAR: its top difficulty
+// is Heartless). The labels are sprites: their names are DT_SystemTextName rows 2000..2004 (game::difficulty_name).
 class DifficultyScreen : public MenuScreen {
   Finder actor_{"DifficultySelectionActor"};
   Mirror& list_ = mirror("difficulty", [this] { UObject* a = actor_.get(); return a ? *(int*)((uint8_t*)a + 0x424) : -1; });
   uint8_t* sel() { UObject* a = actor_.get(); return a ? (uint8_t*)a + 0x3D0 : nullptr; }
   // The page the game laid out, else the file's text.
   std::string description(int c) {
-    if (const void* buf = bmdfile::buffer("BMD_CampSystem"))
-      for (auto& p : msg::pages_of(buf)) if (p.dialog == 40 + c && p.page == 0) return p.text;
-    auto f = bmdfile::load("BMD_CampSystem");
-    if (!f || !f->ok || 40 + c >= (int)f->dialogs.size() || f->dialogs[40 + c].pages.empty()) return {};
-    return bmdfile::text(f->dialogs[40 + c].pages[0]);
+    const bool aigis = dat::astrea();
+    const char* file = aigis ? "BMD_CampSystemExt" : "BMD_CampSystem";
+    const int d = (aigis ? 1 : 40) + c;
+    if (const void* buf = bmdfile::buffer(file))
+      for (auto& p : msg::pages_of(buf)) if (p.dialog == d && p.page == 0) return p.text;
+    auto f = bmdfile::load(file);
+    if (!f || !f->ok || d >= (int)f->dialogs.size() || f->dialogs[d].pages.empty()) return {};
+    return bmdfile::text(f->dialogs[d].pages[0]);
   }
  public:
   DifficultyScreen() {
@@ -199,7 +204,7 @@ class DifficultyScreen : public MenuScreen {
   void build(ui::GraphBuilder& b) override {
     b.begin_stop("difficulty");
     for (int i = 0; i < 5; ++i) {
-      std::string label = strings::kDifficulties[i].c_str();
+      std::string label = difficulty_name(i);
       // On a move, only the part that differs: every description ends with the same "Your choice of difficulty..."
       auto v = game_item(list_, i, [label] { return label; }, [this, i] { return description(i); });
       describe_with(v, [this, i] { return core::first_sentence(description(i)); });

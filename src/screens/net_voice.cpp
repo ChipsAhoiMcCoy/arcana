@@ -75,7 +75,7 @@ class NetMenu : public MenuScreen {
   bool title_every_entry() override { return true; }
   std::string title() override {
     calendar::Now n = calendar::now();
-    std::string date = n.valid ? core::date_text(n.month, n.day, n.weekday, false, {}) : std::string();
+    std::string date = n.valid && !n.unknown ? core::date_text(n.month, n.day, n.weekday, false, {}) : std::string();
     return date.empty() ? std::string(base_title()) : std::string(base_title()) + ", " + date;
   }
   void on_enter() override {

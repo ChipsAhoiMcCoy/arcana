@@ -3,6 +3,8 @@
 #include "ue/scan.h"
 #include "watch.h"
 #include "core/list_window.h"
+#include "core/strings.h"
+#include "gametext.h"
 #include <windows.h>
 #include <string>
 
@@ -42,6 +44,14 @@ inline ListCursor cursor_at(void* base, int off) { return ListCursor(base ? *(vo
 
 // A game sound cue (exe+0x1286af0, BtlSEPlay's too): 0 = the cursor sound every list's move plays.
 inline void cursor_sound(int cue = 0) { ((void (*)(int))(scan::exe_base() + 0x1286af0))(cue); }
+// A difficulty's name as the game draws it (0 Peaceful .. 4): DT_SystemTextName rows 2000..2004 of the story running
+// (Episode Aigis's 4 is Heartless, the main story's Merciless), in the game's language; the mod's word while the table
+// is not loaded.
+inline std::string difficulty_name(int i) {
+  if (i < 0 || i >= (int)std::size(strings::kDifficulties)) return {};
+  std::string s = gametext::system_text(2000 + i);
+  return s.empty() ? std::string(strings::kDifficulties[i].c_str()) : s;
+}
 
 // Whether the screen is faded out: the game's fade at the end of a fade-out (exe+0x1090af0, what its menus wait on
 // before they close after a choice that leaves the place: FUN_14135b890 state 0xF). A menu still on its list then

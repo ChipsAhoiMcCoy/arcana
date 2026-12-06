@@ -9,6 +9,12 @@
 
 ### Fixed
 
+- Episode Aigis: where the game hides the date ("?/?"), the status key and the date announcements now say "Date unknown" instead of a date the game does not show. Its dates never add a moon or a full-moon countdown, since the game shows neither there.
+- Episode Aigis: help texts (skills, Personas, items, Theurgies, Shuffle Time, requests) are read from its own message files. They came from the main story's copies.
+- Episode Aigis: tutorial pictures have descriptions of their own. Most share a main-story picture's file name and were given that picture's description.
+- Episode Aigis: a game over reads its own poem.
+- Episode Aigis: in the Velvet Room's Compendium, X switches between its own Compendium and the one carried over from the main story, which the game tells apart only by colour. The carried-over one is now named when you switch to it, and the key help mentions the switch.
+- Save rows read Episode Aigis's name without a stray space after it, and the difficulty on a save row or in the New Game list is the game's own name in its language (Episode Aigis's highest is Heartless).
 - Episode Aigis: on its dungeon's floors the points of interest work as they do in Tartarus. Exits and a floor's guardian are listed from anywhere on the floor, a block's last door and the arena's entrance are listed as exits (they were things), and a boss you meet by walking into its chamber is listed as a Large Shadow until it is beaten.
 - Episode Aigis: Aigis attacks from range, and the mod now knows it. A Shadow's sight warning counts her shots (a Shadow notices a shot that lands near it, or her from farther while she shoots), and the strike-reach ring sounds when the Shadow she has locked on to is within her shot's reach. It used to sound only within arm's reach, so a shot from several meters started a battle with no warning.
 - Episode Aigis: the party status, HP and SP news, the camp's Stats page and the battle's Persona details now know its party and its leader. They found no party at all, because its two newest members were outside the range of characters the mod read.

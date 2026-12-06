@@ -14,6 +14,9 @@
 //     FDatPersonaDataRecord copy: +0x4A the Arcana; +0x98 the base level, +0x90 the compendium's order (FUN_1415655c0). The list cursor is the ListCursor at +0x84 for all four; a write is followed by the draw's exe+0x1586b50(draw, top, row) (steps 3
 //     and 4) or +0x40A = 1 (12 and 13), as the game's own move does. The method list: ListCursor +0x48.
 //   UICompleteBook (+0x34: 1 list, 2 status page): rows +0x48 (count +0x50, 0xA8: +0x88 registered, +0x94 price,
+//     Episode Aigis: two books, its own and the one carried over from the main story; X (pad slot 13 / key slot 0x1b,
+//     FUN_1415777d0, only with BIT 0x400001E7 on and 0x40000011 off) flips UGlobalWork +0x30910 (1 its own,
+//     AstreaFuncLib.IsUsingAstreaPersonaBook; the carried-over one has no locks: F returns while it is 0) and rebuilds the list.
 //     sort +0x124: 0 Arcana, 1 level, 2 compendium order, FUN_1415708b0), ListCursor +0x58. UICompleteBookRegist (+0x34: 3 list, 5 status): rows +0x58 (count +0x60,
 //     +0x8A marked), ListCursor +0xA4.
 //   Inheritance (step 6): APersonaStatus +0x470 entries of 8 (skill id u16, +6 chosen), count +0x478, index =
@@ -23,7 +26,9 @@
 #include "screens/persona_status.h"
 #include "seh.h"
 #include "core/strings.h"
+#include "dat.h"
 #include "msg.h"
+#include "party.h"
 #include "persona.h"
 #include "social.h"
 #include "ue/scan.h"
@@ -84,8 +89,8 @@ class VelvetScreen : public MenuScreen {
     int id = *(uint16_t*)(row + 0x1A), level = *(uint16_t*)(row + 0x1C);
     return persona::name(id).empty() ? std::string() : persona::describe(id, level);
   }
-  // The compendium's own answers, for the book of the story running (UGlobalWork +0x4EA4 + id * 0x30, Episode Aigis
-  // +0x12970: flags bit 1 registered, 0x2000 locked): exe+0x121e950(id) 1 when registered (the fusion lists' "!" /
+  // The compendium's own answers, for the book shown (UGlobalWork +0x4EA4 + id * 0x30; Episode Aigis's carried-over book
+  // +0x12970 while +0x30910 is 0: flags bit 1 registered, 0x2000 locked): exe+0x121e950(id) 1 when registered (the fusion lists' "!" /
   // "Unreg." icon is its absence), exe+0x121e8c0(id) 0x2001 when locked (the compendium's lock icon; F toggles it).
   static bool registered(int id) { return ((uint64_t (*)(uint64_t))(scan::exe_base() + 0x121e950))((uint64_t)id) & 1; }
   static bool locked(int id) { return (((uint64_t (*)(uint64_t))(scan::exe_base() + 0x121e8c0))((uint64_t)id) & 0xFFFF) == 0x2001; }
@@ -536,19 +541,24 @@ void VelvetScreen::build_inherit(ui::GraphBuilder& b) {
 void VelvetScreen::build_book(ui::GraphBuilder& b) {
   uint8_t* bk = (uint8_t*)book_.get();
   if (!bk) return;
-  screens::set_keys(strings::kCompendiumKeys);
+  // Episode Aigis's two books (UGlobalWork +0x30910): the carried-over one gets its own title and stop, so the switch
+  // reads its title and first row as a new list.
+  bool aigis = dat::astrea(), carried = false;
+  if (aigis) { Params p = call_static("AstreaFuncLib", "IsUsingAstreaPersonaBook"); carried = p.fn && !p.ret<bool>(); }
+  bool can_switch = aigis && party::flag(0x400001E7) && !party::flag(0x40000011);
+  screens::set_keys(carried ? strings::kCompendiumCarriedKeys : can_switch ? strings::kCompendiumKeysAstrea : strings::kCompendiumKeys);
   auto* rows = (TArray<uint8_t>*)(bk + 0x48);
   // The sort (Q / E, +0x124) and the registered-only filter (Tab) rebuild the list: its count and sort name its rows.
   // The stop is named by the count alone, so a new sort says its own line (a context under the title, once the sort
   // has changed: SortSeen) and the row, as Fusion Search does; a new filter reads the title again.
   int sort = i32(bk, 0x124);
   bool sort_line = sort >= 0 && sort < 3 && book_sort_.show(sort);
-  std::string key = std::format("velvet.book.{}.{}", rows->num, sort);
+  std::string key = std::format("velvet.book.{}.{}.{}", rows->num, sort, (int)carried);
   book_list_.key = key;
-  b.begin_stop(std::format("velvet.book.{}", rows->num));
+  b.begin_stop(std::format("velvet.book.{}.{}", rows->num, (int)carried));
   // The title, then how much of the compendium is filled ("Completed 19%": UIVelvetRoomDraw +0x61C, which
   // FUN_141590690 prints).
-  std::string title = strings::kCompendium.c_str();
+  std::string title = carried ? strings::kCompendiumCarriedOver.c_str() : strings::kCompendium.c_str();
   if (auto* d = (uint8_t*)draw_.get(); d && *(int32_t*)(d + 0x61C) >= 0 && *(int32_t*)(d + 0x61C) <= 100)
     title += " " + strings::fmt(strings::kCompendiumCompleteFmt, *(int32_t*)(d + 0x61C)) + ".";
   // The registered-only filter (Tab: UICompleteBook +0x128, 1 on; measured 2026-11-30, the list went from 124 rows to

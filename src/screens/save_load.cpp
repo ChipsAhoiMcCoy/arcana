@@ -6,6 +6,8 @@
 #include "screens/util.h"
 #include "core/strings.h"
 #include "calendar.h"
+#include "core/text_clean.h"
+#include "dat.h"
 #include "gametext.h"
 #include <format>
 
@@ -83,27 +85,33 @@ class SaveLoadScreen : public MenuScreen {
                      : no == 0 ? std::string(strings::kNetworkSave)
                      : std::format("{} {}", strings::kSlot, no > 0 ? no : i + 1);
     if (!*(bool*)(it + offset_of(st, "bHasData"))) return head + ", " + strings::kEmpty;
+    auto flag = [&](const char* n) { int o = offset_of(st, n); return o >= 0 && *(bool*)(it + o); };
     calendar::Now n;
     n.month = i32("Month"); n.day = i32("Day"); n.weekday = i32("Week"); n.valid = true;
     n.holiday = *(bool*)(it + offset_of(st, "bHoliday"));   // the row's date drawn in the holiday colour
+    // Episode Aigis: a save made where the date is hidden draws "?" sprites for the date, weekday and time of day
+    // (BP_SaveLoadDraw DrawDate / DrawWeek / DrawTimeZone: bIsDateUnknownAstrea and IsPlayingAstrea).
+    n.unknown = flag("bIsDateUnknownAstrea") && dat::astrea();
     // The slot's time of day is DT_SystemTextName row 121 + TimeZone (4 After School, 6 Evening, 8 Late Night;
     // measured 2026-10-27), not ECldTimeZone.
     std::string when = calendar::describe(n);
-    std::string tz = gametext::system_text(121 + i32("TimeZone"));
+    std::string tz = n.unknown ? std::string() : gametext::system_text(121 + i32("TimeZone"));
     if (!tz.empty()) when += ", " + tz;
-    // The row's moon icon (sprite base + MoonAge, the calendar's age: 14 full; 6/8 reads 14, 6/6 12).
-    if (std::string moon = calendar::moon_phase(i32("MoonAge")); !moon.empty()) when += ", " + moon;
+    // The row's moon icon (sprite base + MoonAge, the calendar's age: 14 full; 6/8 reads 14, 6/6 12); none in Episode
+    // Aigis (DrawMoonAge returns while IsPlayingAstrea).
+    if (std::string moon = calendar::shows_moon() ? calendar::moon_phase(i32("MoonAge")) : std::string(); !moon.empty()) when += ", " + moon;
     // The row's difficulty icon (sprite 121 + Diff: EBtlGameDifficulty, 0 Peaceful .. 4 Merciless; slot 9 reads 0
     // and Config says Peaceful). Rewind's days are all this game's: no difficulty there.
     int diff = i32("Diff");
     std::string level_diff = std::format("{} {}", strings::kLevel, i32("PLV"));
+    // Episode Aigis's saves draw 4 as Heartless (GetDifficultSprId): difficulty_name reads the story's own name table.
     if (!head.empty() && diff >= 0 && diff < (int)std::size(strings::kDifficulties))
-      level_diff += ", " + strings::fmt(strings::kDifficultyFmt, strings::kDifficulties[diff].c_str());
+      level_diff += ", " + strings::fmt(strings::kDifficultyFmt, difficulty_name(diff));
     // Rewind's points are all this game's: the day leads, without the player's name.
-    std::string who = head.empty() ? std::string() : head + ": " + str("PlayerName") + ", ";
+    // The name as drawn: Episode Aigis's has an empty last name, a full-width space (U+3000) after "Aigis".
+    std::string who = head.empty() ? std::string() : head + ": " + core::clean_text(str("PlayerName")) + ", ";
     // A finished game's save (bIsGoodEnd / bIsBadEnd, Episode Aigis' two): its row shows "CLEAR DATA, START A NEW
     // GAME" and the play time, no date, level or place (seen on the save made after the credits, 2026-11-11).
-    auto flag = [&](const char* n) { int o = offset_of(st, n); return o >= 0 && *(bool*)(it + o); };
     if (flag("bIsGoodEnd") || flag("bIsBadEnd") || flag("bIsAstreaClear") || flag("bIsAstreaManiacsClear"))
       return std::format("{}{}, {} {} {}", who, strings::kClearData, strings::kPlayTime,
                          strings::count(i32("PTimeHour"), strings::kHour, strings::kHoursAnd),

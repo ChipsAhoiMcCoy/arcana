@@ -18,6 +18,7 @@
 #include "screens/util.h"
 #include "screens/next_cue.h"
 #include "bmdfile.h"
+#include "dat.h"
 #include "input.h"
 #include "menuspeed.h"
 #include "msg.h"
@@ -91,9 +92,10 @@ class RankUpScreen : public Screen {
     rank_ = rank; arcana_ = arcana;
   }
   // The game over poem: "Game Over" and the poem's four lines from the event's own message file (dialogs 1 and 0),
-  // which the game shows as pictures, one line after another, before its list of what to do.
+  // which the game shows as pictures, one line after another, before its list of what to do. Episode Aigis's game over
+  // is event 500 010 with a poem of its own (its dialog 1 is empty: "Game Over" is the mod's).
   static std::string game_over() {
-    auto f = bmdfile::load("BMD_Scr_Event_Extr_300_010_C");
+    auto f = bmdfile::load(dat::astrea() ? "BMD_Scr_Event_Extr_500_010_C" : "BMD_Scr_Event_Extr_300_010_C");
     auto dialog = [&](size_t i) {
       std::string out;
       if (!f || !f->ok || i >= f->dialogs.size() || f->dialogs[i].kind != 0) return out;

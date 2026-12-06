@@ -851,6 +851,8 @@ inline constexpr Tr kCompendiumRegisteredOnly{"Registered only"};   // its Tab f
 inline constexpr Tr kCompendiumAll{"All Personas"};                 // the filter off again
 inline constexpr Tr kCompendium{"Compendium. Select a Persona."};
 inline constexpr Tr kRegister{"Who shall you register?"};
+// Episode Aigis: the compendium carried over from the main story (X switches to it; the game marks it only by colour).
+inline constexpr Tr kCompendiumCarriedOver{"Carried-over Compendium. Select a Persona."};
 inline constexpr Tr kRegisterThis{"Register this Persona?"};
 inline constexpr Tr kSummonThis{"Summon this Persona?"};
 inline constexpr Hint kStatusConfirmKeys{"Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.", "A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back."};
@@ -858,6 +860,8 @@ inline constexpr Hint kRegisterKeys{"Up and down arrows choose, Space opens its 
 inline constexpr Hint kCompendiumPageKeys{"Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.", "A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back."};
 inline constexpr Hint kLevelUpKeys{"Tab and Shift Tab jump between sections, Space continues.", "RT and LT jump between sections, A continues."};
 inline constexpr Hint kCompendiumKeys{"Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.", "Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back."};
+inline constexpr Hint kCompendiumKeysAstrea{"Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, X switches compendium, Escape back.", "Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, RT switches compendium, B back."};
+inline constexpr Hint kCompendiumCarriedKeys{"Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, X switches compendium, Escape back.", "Up and down choose, A opens its page, LB and RB sort, Y registered only, RT switches compendium, B back."};
 inline constexpr Tr kFusionGives{"makes"};
 inline constexpr Tr kFusionImpossible{"cannot fuse"};
 inline constexpr Tr kAboveYourLevel{"above your level"};
@@ -1219,6 +1223,8 @@ inline constexpr Tr kMonths[13] = {"", "January", "February", "March", "April", 
                                             "August", "September", "October", "November", "December"};
 inline constexpr Tr kHoliday{"holiday"};
 // Where am I: the days left to the next full moon (the date's "LIMIT" countdown).
+// Episode Aigis hides the date in places (the field's date reads "?/?", its time of day "Indeterminate").
+inline constexpr Tr kDateUnknown{"Date unknown"};
 inline constexpr Tr kFullMoonIn{"full moon in {0}"};
 inline constexpr Tr kDayOne{"day"};
 inline constexpr Tr kDays{"days"};

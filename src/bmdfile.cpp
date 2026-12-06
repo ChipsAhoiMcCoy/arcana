@@ -1,5 +1,6 @@
 #include "bmdfile.h"
 #include "core/text_clean.h"
+#include "dat.h"
 #include "devserver.h"
 #include "hooks.h"
 #include "party.h"
@@ -28,20 +29,20 @@ std::shared_ptr<const core::bmd::File> load(UObject* a) {
   return f;
 }
 
-std::shared_ptr<const core::bmd::File> load(const char* name) {
+// A message file by name: Episode Aigis ships its own copy of many under /Game/Astrea/ (BMD_SkillHelp, BMD_PersonaHelp,
+// BMD_Item*Help, BMD_TheurgiaFlavorText, BMD_BtlShuffleMsg ...), same object name, and both stay loaded once it has
+// run: the running story's copy, as the game's own loaders choose it (dat::find).
+static UObject* named(const char* name) {
   static int assets = watch::want("BmdAsset", true);   // no GObjects scan per call
-  for (UObject* a : watch::all(assets)) if (name_of(a) == name) return load(a);
-  return nullptr;
+  return dat::find(assets, name);
 }
 
+std::shared_ptr<const core::bmd::File> load(const char* name) { return load(named(name)); }
+
 const void* buffer(const char* name) {
-  static int assets = watch::want("BmdAsset", true);
-  for (UObject* a : watch::all(assets))
-    if (name_of(a) == name) {
-      auto* buf = field<TArray<uint8_t>>(a, "mBuf");
-      return buf && buf->num > 0 ? buf->data : nullptr;
-    }
-  return nullptr;
+  UObject* a = named(name);
+  auto* buf = a ? field<TArray<uint8_t>>(a, "mBuf") : nullptr;
+  return buf && buf->num > 0 ? buf->data : nullptr;
 }
 
 std::string text(const core::bmd::Page& p, bool lines) {

@@ -40,7 +40,7 @@ static void where_am_i() {
   // (2026-11-24: on 7/7 and 7/8 the date said nothing of either).
   calendar::Now now = calendar::now();
   std::string date = calendar::describe(now);
-  if (!date.empty()) {
+  if (!date.empty() && !now.unknown && calendar::shows_moon()) {
     if (std::string m = calendar::moon_mark(now.moon); !m.empty()) date += ", " + m;
     if (int d = calendar::days_to_full_moon(now.total); d > 0) date += ", " + strings::fmt(strings::kFullMoonIn, strings::count(d, strings::kDayOne, strings::kDays));
   }

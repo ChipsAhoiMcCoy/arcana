@@ -13,6 +13,7 @@
 #include "core/poi_text.h"
 #include "core/speech_text.h"
 #include "core/text_clean.h"
+#include "core/dat_pick.h"
 #include "core/tutorial_text.h"
 #include "watch.h"
 #include "core/strings.h"
@@ -385,13 +386,16 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   int tut_page = -1, tut_pages = 0;
   // A tutorial's picture (its window draws one texture, loaded while it shows: T_UI_Tutorial_<kind>_<n>, seen
   // 2026-11-30) is described after the page that first shows it (core/tutorial_entries.inc). Found among the live
-  // textures, newest first, only as a page is read: never per frame.
+  // textures, newest first, only as a page is read: never per frame. Episode Aigis has its own pictures under
+  // /Game/Astrea/ (and /Game/L10N/<lang>/Astrea/), most of them with a main-story picture's name: keyed
+  // <name>_Astrea, so the main story's description is never read for one.
   auto tutorial_picture = [&](std::string& line) {
     static const int textures = watch::want("Texture2D", true);
     auto all = watch::all(textures);
     for (auto it = all.rbegin(); it != all.rend(); ++it) {
       std::string n = name_of(*it);
       if (!n.starts_with("T_UI_Tutorial_")) continue;
+      if (core::astrea_package(path_name(*it))) n += "_Astrea";
       if (n != s.tut_picture) {
         s.tut_picture = n;
         if (std::string d = core::tutorial::picture(n); !d.empty()) line += " " + d;

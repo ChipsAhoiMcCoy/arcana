@@ -1,5 +1,7 @@
 #include "calendar.h"
 #include "core/calendar_text.h"
+#include "core/strings.h"
+#include "dat.h"
 #include "devserver.h"
 #include "gametext.h"
 #include "msg.h"
@@ -30,8 +32,15 @@ Now now() {
   n.moon = call_ret<int32_t>(l, "GetNowMoonAge", n.moon);
   n.total = call_ret<int32_t>(l, "GetNowTotalDay", n.total);
   n.valid = n.month >= 1 && n.month <= 12 && n.day >= 1;
+  // AstreaFuncLib.IsDateUnknown (FUN_140fca350): Episode Aigis running and BIT 0x50000190 or 0x50000191 on (0x50000191
+  // is on in the mall, 123_101's init script; the dorm's turns it off).
+  if (dat::astrea()) { Params u = call_static("AstreaFuncLib", "IsDateUnknown"); n.unknown = u.fn && u.ret<bool>(); }
   return n;
 }
+
+// Episode Aigis's dates have no moon: its save rows draw none (BP_SaveLoadDraw.DrawMoonAge returns while
+// IsPlayingAstrea) and the field's date shows no moon or countdown, as there are no full moon operations to count to.
+bool shows_moon() { return !dat::astrea(); }
 
 std::string moon_phase(int age) { return core::moon_phase(age); }
 std::string moon_mark(int age) { return core::moon_mark(age); }
@@ -46,6 +55,7 @@ int days_to_full_moon(int total_day) {
 
 std::string describe(const Now& n) {
   if (!n.valid) return {};
+  if (n.unknown) return strings::kDateUnknown.c_str();
   return core::date_text(n.month, n.day, n.weekday, n.holiday, gametext::time_zone(n.time_zone, n.holiday));
 }
 
@@ -96,7 +106,7 @@ void tick() {
   if (!n.valid) return;
   bool first = said_day < 0;
   if (n.total == said_day && n.time_zone == said_tz) return;
-  std::string s = n.total == said_day ? gametext::time_zone(n.time_zone, n.holiday) : describe(n);
+  std::string s = n.total == said_day && !n.unknown ? gametext::time_zone(n.time_zone, n.holiday) : describe(n);
   said_day = n.total; said_tz = n.time_zone;
   if (!first && !s.empty()) speech::speak(s, false);
 }
