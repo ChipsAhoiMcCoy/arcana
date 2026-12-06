@@ -229,17 +229,24 @@ inline constexpr Tr kVictory{"Victory"};
 inline constexpr Tr kEscaped{"Escaped"};              // the results page after the party got away
 inline constexpr Tr kEnemiesFled{"The enemies fled"};  // the results page after every enemy ran
 inline constexpr Tr kExp{"EXP"};
+// The victory screen's EXP heading when the EXP holds a bonus (BtlResultViewData isBonusExpArcana / isBonusExpTheurgia).
+inline constexpr Tr kExpBonusArcana{"with the Arcana bonus"};
+inline constexpr Tr kExpBonusTheurgy{"with the Theurgy bonus"};
+inline constexpr Tr kExpBonusBoth{"with the Arcana and Theurgy bonuses"};
+inline constexpr Tr kNoItemsObtained{"No items obtained"};
 inline constexpr Tr kYen{"yen"};
 // Before a script's price question ("Buy / Don't buy"): "Price 2980 yen, you have 4800 yen".
 inline constexpr Tr kPrice{"Price"};
 inline constexpr Tr kLevelUp{"Level up!"};
-// EBtlDataBadStatus 0..13
+// EBtlDataBadStatus 0..13 (9 Orgia Mode, 10 its Overheat)
 inline constexpr Tr kBadStatus[] = {"is dizzy", "is charmed", "is distressed", "is confused", "is afraid", "is enraged", "is frozen", "is shocked",
-                                            "is poisoned", "", "", "", "", "is down"};
-// An ailment ending (EBtlDataBadStatus 0..8, 13 an enemy's Down; empty = not said).
+                                            "is poisoned", "enters Orgia Mode", "overheats", "", "", "is down"};
+// An ailment ending (EBtlDataBadStatus 0..10, 13 an enemy's Down; empty = not said).
 inline constexpr Tr kBadStatusEnds[] = {"is no longer dizzy", "is no longer charmed", "is no longer distressed", "is no longer confused",
                                         "is no longer afraid", "is no longer enraged", "is no longer frozen", "is no longer shocked",
-                                        "is no longer poisoned", "", "", "", "", "gets back up"};
+                                        "is no longer poisoned", "leaves Orgia Mode", "is no longer overheated", "", "", "gets back up"};
+// A retry after a Game Over ("I can't die yet"): the game restores every member's HP and SP and cures their ailments.
+inline constexpr Tr kPartyRestored{"Party fully restored"};
 // A unit's ailments as they stand (EBtlDataBadStatus; empty = not said): on focus and in the details.
 inline constexpr Tr kAilments[] = {"Dizzy", "Charmed", "Distressed", "Confused", "Afraid", "Enraged", "Frozen", "Shocked",
                                             "Poisoned", "Orgia Mode", "Overheated", "Time bomb", "", "Down"};

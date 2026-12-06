@@ -74,7 +74,7 @@ std::string held_major_arcana() {
 // cursor with it).
 class ShuffleScreen : public MenuScreen {
   using Param = std::array<uint8_t, 12>;   // FAppPropsCardParam
-  struct Card { Param param{}; std::string effect, face; int owned = -1, skill = 0; bool read = false; };   // skill: a skill card's
+  struct Card { Param param{}; std::string effect, face; int owned = -1, skill = 0; bool read = false, fresh = false; };   // skill: a skill card's
   std::vector<Card> cards_;
   WeakObj deal_;              // the deal the cards belong to
   bool listed_ = false;       // every card read once: the row is up
@@ -202,6 +202,10 @@ class ShuffleScreen : public MenuScreen {
       cards_[next].read = true;
       cards_[next].owned = -1;
       cards_[next].skill = 0;
+      // The "NEW" drawn over a Persona card (BP_BtlShuffleUI "AnimeUpdate Card New String"): CheckNewCard (exe
+      // FUN_14100bf70), a Persona card of the deal whose Persona you neither carry nor have registered.
+      Params nw = bonus(ui) ? Params(nullptr) : card_fn(ui, "CheckNewCard", next);
+      cards_[next].fresh = nw.fn && nw.ret<bool>();
       // An item card (GetItemNumSelectCard: the card's item id, FUN_1410103a0) says how many you own; a skill card
       // (the Sword's, "Obtain the Maragi Skill Card") also what its skill does, as the Skill menus read it.
       if (int item = card_call(ui, "GetItemNumSelectCard", next); item >= 0) {
@@ -252,7 +256,8 @@ class ShuffleScreen : public MenuScreen {
   std::string label(int i) {
     if (i < 0 || i >= (int)cards_.size()) return {};
     std::string s = cards_[i].effect.empty() ? std::format("{} {}", strings::kCard, i + 1) : cards_[i].effect;
-    if (!cards_[i].face.empty()) s = std::format("{}: {}", cards_[i].face, s);
+    if (!cards_[i].face.empty()) s = std::format("{}{}: {}", cards_[i].face, cards_[i].fresh ? std::format(", {}", strings::kNew) : "", s);
+    else if (cards_[i].fresh) s = std::format("{}: {}", strings::kNew, s);
     if (cards_[i].owned >= 0) s += std::format(", {} {}", strings::kOwned, cards_[i].owned);
     return s;
   }

@@ -122,10 +122,11 @@ class BattleScreen : public Screen {
     one_more_panel_ = WeakObj::of(p);
     if (!get_bool(p, "IsEnemy")) one_more_ = true;
   }
-  // EBtlDataBadStatus bits the game tracks per unit: 0 dizzy, 1 charm .. 8 poison, 13 down (GetBadStatus).
+  // EBtlDataBadStatus bits the game tracks per unit: 0 dizzy, 1 charm .. 8 poison, 9 Orgia Mode, 10 its Overheat,
+  // 13 down (GetBadStatus).
   uint32_t status_of(UObject* u) {
     uint32_t bits = 0;
-    for (int t : {0, 1, 2, 3, 4, 5, 6, 7, 8, 13})
+    for (int t : {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13})
       if (w_.has_ailment(u, t)) bits |= 1u << t;
     return bits;
   }
@@ -406,6 +407,7 @@ class BattleScreen : public Screen {
     if (!resisted_.empty() && (st != 0 || !(WeakObj::of(action_now) == resisted_by_))) say_resisted();
     resisted_by_ = WeakObj::of(action_now);
     watch_commands(st, action_now);
+    watch_attack(st, action_now);
     watch_banner(action_now);
     watch_help(core);
     if (!(WeakObj::of(action_now) == popped_by_)) { popped_.clear(); popped_by_ = WeakObj::of(action_now); }
@@ -430,6 +432,21 @@ class BattleScreen : public Screen {
     if (st == 0 && action_now && !(WeakObj::of(action_now) == picked_)) picked_ = {};
     if (st != 0) commanded_ = WeakObj::of(acting_member());
     else if (action_now && !(WeakObj::of(action_now) == commanded_)) commanded_ = {};
+  }
+  // A plain attack has no banner (GetActionType 1): a member's attack the player did not give on the wheel (Orgia
+  // Mode's own turns, a member on orders) read as the target's damage alone, nobody saying who struck ("Maya 20
+  // damage" under Orgia Mode, 2026-12-06). It is said under the member's name, as their skills are. Rush
+  // is the player's own order to everyone and stays as it was.
+  WeakObj attack_named_;   // the action whose attack was named
+  void watch_attack(int st, UObject* action_now) {
+    if (st != 0 || !action_now) { attack_named_ = {}; return; }
+    WeakObj a = WeakObj::of(action_now);
+    if (a == attack_named_ || a == commanded_ || rush_) return;
+    auto u = units_.find(a.key());
+    if (u == units_.end() || u->second.enemy || call_ret<uint8_t>(action_now, "GetActionType") != 1) return;
+    attack_named_ = a;
+    flush_hits();   // the last action's repeated hits, before this one's name
+    speech::speak(std::format("{}: {}", u->second.name, strings::kWheelCommands[0]), false);
   }
   // The action banner: a panel not said yet (above), with its words.
   void watch_banner(UObject* action_now) {
@@ -570,6 +587,8 @@ class BattleScreen : public Screen {
   // banner and nothing else; ESCAPE_FAILUR and ESCAPE_IMPOSS are the party's), but one that acts again with another
   // action is still here and fights on: it is no longer counted as fled.
   std::set<WeakObj::Key> fled_;
+  bool retrying_ = false;   // a retry's restoring is under way (watch_units)
+  WeakObj retry_phase_;     // the Game Over phase whose retry that is
   bool paid_cost(UObject* u, UObject* action_now, int d) {
     if (!action_now || u != action_now || d >= 0 || WeakObj::of(u) == paid_) return false;
     if (call_ret<uint8_t>(action_now, "GetActionType") != 2) return false;
@@ -598,6 +617,20 @@ class BattleScreen : public Screen {
     // The game clears every ailment once the last enemy is gone: not one wearing off ("Junpei is no longer poisoned"
     // just before Victory, 2026-11-30).
     bool foes_left = std::any_of(units_.begin(), units_.end(), [](auto& kv) { return kv.second.enemy && kv.second.hp > 0; });
+    // A retry after a Game Over ("I can't die yet") restores every member's HP and SP and cures their ailments, which
+    // the game shows as nothing but the gauges filling. It read as one "healed" line per member (2026-12-06): one line
+    // for the party instead. BP_BtlPhaseDead takes the choice (BtlCore.AffectRetry, then CheckDecideRetry true), then
+    // BP_BtlMainConductor "On Retry Battle" starts a new BP_BtlPhaseFighting (IsRetryStart), which goes straight to the
+    // next turn; the HP comes back across that hand-over (polled live: CheckDecideRetry true for 4 s, the heals in the
+    // frame the new phase began). The retry lasts from the choice until the party's HP comes back (all of it in one
+    // frame) or the next turn opens.
+    UObject* phase = get<UObject*>(core, "CurrentPhase");
+    bool dead = phase && is_a(phase, "BP_BtlPhaseDead_C");
+    if (dead && call_ret<bool>(core, "CheckDecideRetry")) {
+      if (!(WeakObj::of(phase) == retry_phase_)) { retry_phase_ = WeakObj::of(phase); retrying_ = true; }
+    } else if (!dead && st != 0) retrying_ = false;
+    bool retry = retrying_;
+    bool restored = false;
     for (const char* list : {"PlayerList", "EnemyList"}) {
       auto* a = field<TArray<UObject*>>(core, list);
       for (int i = 0; a && i < a->num; ++i) {
@@ -624,6 +657,7 @@ class BattleScreen : public Screen {
           int d = cur.hp - it->second.hp;
           Hits* again = d < 0 && st == 0 && action_now && WeakObj::of(action_now) == hits_by_ ? hit_on(key) : nullptr;
           if (paid_cost(u, action_now, d)) {}   // the skill's own HP cost: the skill list already said it
+          else if (retry && !cur.enemy && d > 0) restored = true;
           else if (cur.hp == 0 && cur.enemy) { drop_hits(key); if (!fled_.count(key)) defeated.push_back(cur.name); }
           else if (cur.hp == 0) { drop_hits(key); speech::speak(std::format("{} {}", cur.name, strings::kKnockedOut), false); }
           else if (again) { again->total -= d; again->pending -= d; ++again->count; }   // said once its popup is up
@@ -664,6 +698,8 @@ class BattleScreen : public Screen {
           // too ("gets back up", the user's call, 2026-11-29); a party member's is not.
           uint32_t lost = cur.hp > 0 && it->second.hp > 0 && foes_left ? it->second.status & ~cur.status : 0;
           if (!cur.enemy) lost &= ~(1u << 13);
+          if (retry && !cur.enemy) lost = 0;   // the retry's cure: the party line says it
+          if (cur.status & (1u << 10)) lost &= ~(1u << 9);   // Orgia Mode ending in its Overheat: "overheats" says it
           for (int t = 0; t <= 13; ++t)
             if ((lost & (1u << t)) && *strings::kBadStatusEnds[t].c_str())
               speech::speak(std::format("{} {}", cur.name, strings::kBadStatusEnds[t]), false);
@@ -674,6 +710,10 @@ class BattleScreen : public Screen {
     for (auto& [k, u] : units_)
       if (u.enemy && u.hp > 0 && !next.count(k) && !fled_.count(k)) { drop_hits(k); defeated.push_back(u.name); }
     units_.swap(next);
+    if (retry && restored) {
+      retrying_ = false;
+      speech::speak(strings::kPartyRestored.c_str(), false);
+    }
     std::erase_if(won_enemies_, [&](const WeakObj::Key& k) { return !units_.count(k); });   // gone with the battle
     std::erase_if(fled_, [&](const WeakObj::Key& k) { return !units_.count(k); });
     // Enemies falling together (an All-Out Attack) in one line: "2 Cowardly Maya defeated", not the same line twice.

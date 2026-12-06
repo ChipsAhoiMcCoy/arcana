@@ -11,6 +11,10 @@
 
 - The status key (Slash) on a floor of Tartarus or of Episode Aigis' dungeon names the Major Arcana cards you have taken in Shuffle Time since you went in ("Arcana Burst: Fool, Justice"). The game shows them only as icons in Shuffle Time's Arcana Burst gauge, and in Episode Aigis several of their effects last until you stop exploring.
 - In a battle's Theurgy list, F (X on a controller) opens the member's Personality page, and the mod now reads it: what fills their Theurgy gauge and their Combat Characteristic. It used to go silent.
+- Orgia Mode and its Overheat are announced as they start and end ("Aigis enters Orgia Mode", "Aigis overheats", "Aigis is no longer overheated"), as ailments are. Only the "can't move" banner was read, and nothing said when the Overheat ended.
+- A plain attack by a member acting on their own (Orgia Mode's turns, a member on orders) is named ("Aigis: Attack"). Only the target's damage was read, so nothing said who struck; skills already said it.
+- The victory screen says when its EXP holds a bonus, as its "EXP & BONUS" heading marks ("with the Theurgy bonus"), and says "No items obtained" when the game shows that.
+- Shuffle Time says "new" on a Persona card the game marks NEW: a Persona you neither carry nor have registered.
 
 ### Fixed
 
@@ -24,6 +28,7 @@
 - Episode Aigis: help texts (skills, Personas, items, Theurgies, Shuffle Time, requests) are read from its own message files. They came from the main story's copies.
 - Episode Aigis: tutorial pictures have descriptions of their own. Most share a main-story picture's file name and were given that picture's description.
 - Episode Aigis: a game over reads its own poem.
+- A retry after a game over ("I can't die yet") says "Party fully restored" once. It read a separate "healed" line for each member.
 - Episode Aigis: in the Velvet Room's Compendium, X switches between its own Compendium and the one carried over from the main story, which the game tells apart only by colour. The carried-over one is now named when you switch to it, and the key help mentions the switch.
 - Save rows read Episode Aigis's name without a stray space after it, and the difficulty on a save row or in the New Game list is the game's own name in its language (Episode Aigis's highest is Heartless).
 - Episode Aigis: on its dungeon's floors the points of interest work as they do in Tartarus. Exits and a floor's guardian are listed from anywhere on the floor, a block's last door and the arena's entrance are listed as exits (they were things), and a boss you meet by walking into its chamber is listed as a Large Shadow until it is beaten.

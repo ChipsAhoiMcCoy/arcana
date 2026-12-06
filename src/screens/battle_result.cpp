@@ -82,6 +82,11 @@ class BattleResultScreen : public MenuScreen {
   std::vector<std::string> top(UObject* ui) {
     UObject* v = view_.get();
     std::vector<std::string> out{std::format("{} {}", v ? get<int64_t>(v, "Exp") : 0, strings::kExp)};
+    // The heading drawn over the EXP (BP_BtlResultUIBase ExpTitleSprNo: 5 "EXP", 6 to 8 "EXP & BONUS") says the EXP
+    // holds a bonus: the view data's isBonusExpArcana (a Major Arcana card's) and isBonusExpTheurgia.
+    bool arcana = v && get_bool(v, "isBonusExpArcana"), theurgy = v && get_bool(v, "isBonusExpTheurgia");
+    if (arcana || theurgy)
+      out[0] += std::format(", {}", arcana && theurgy ? strings::kExpBonusBoth : arcana ? strings::kExpBonusArcana : strings::kExpBonusTheurgy);
     if (int64_t m = v ? get<int64_t>(v, "money") : 0) out.push_back(strings::count(m, strings::kYen));
     int n = 0;
     auto items = array_of(ui, "GetItemParams", 0x18, n);
@@ -94,6 +99,8 @@ class BattleResultScreen : public MenuScreen {
       name = items::labelled(id, name);
       out.push_back(strings::fmt(strings::kGotFmt, num > 1 ? strings::fmt(strings::kCountFmt, name, num) : name));
     }
+    // InitTop shows TopItemNoneSpr ("No Items Obtained") when GetItemParams is empty.
+    if (n == 0 && ui && find_function(class_of(ui), "GetItemParams")) out.push_back(strings::kNoItemsObtained.c_str());
     return out;
   }
   // The members who rose (the hero's own page follows when the hero did). Their new maximums are not known yet: the
