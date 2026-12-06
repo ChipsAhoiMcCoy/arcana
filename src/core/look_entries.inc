@@ -1238,6 +1238,13 @@ const Model kModels[] = {
         "sweep back like scythe blades. Between them stretches a hunched, heavily muscled body of sooty black-brown "
         "flesh, hung with dripping, shredded strands like wet rags, held up on four long, thin limbs that end in "
         "spindly clawed hands. It wears no mask."},
+  {"Human_Astrea358",  // 358
+        "A lean, athletic teenage boy standing light on his feet, fists raised in front of his chest. His short "
+        "silver-grey hair is spiky, his grey eyes steady under straight brows, a white plaster stuck above one "
+        "eyebrow. A red knitted sweater vest with small buttons covers a white long-sleeved shirt, a thin black "
+        "ribbon tie at the collar, and a black holster harness crosses his shoulders, a holster under one arm. "
+        "Black fingerless gloves end in rings of steel spikes over his knuckles. His dark trousers are belted, with "
+        "a small case clipped at the hip."},
   {"Human_Chidori",  // Chidori
         "A pale young woman. Very long red hair with blunt bangs falls to her waist, the locks at each side laced "
         "with criss-crossed white ribbons, under a frilly white headdress pierced by a long silver dagger-shaped "
@@ -1251,17 +1258,71 @@ const Model kModels[] = {
         "dark navy at the sides, set with large round buttons ringed in blue around dark centres like targets. Her "
         "arms are bare from the shoulders to long blue gloves that reach past her elbows, and tall, glossy blue "
         "boots rise over dark stockings. In one gloved hand she holds a thick book bound in gold and brown."},
+  {"Human_Astrea510",  // 510-517
+        "A teenage boy drained of colour, every part of him the same dusky grey as if cut from shadow, standing at "
+        "ease with a long straight sword hanging from one hand, its point near the ground. Soft dark hair falls in "
+        "a long fringe across one side of his face, and his one visible eye glows red. He wears a school blazer "
+        "hanging open over a shirt and thin ribbon tie, a thin cord hanging round his neck, an armband with "
+        "lettering on one sleeve, gloves, a holster belt at his hip and narrow trousers."},
   {"Human_Jin",  // Jin
         "A lean young man. His jaw-length dark blue hair is cut in a bob, its fringe swept across one side of his "
         "face, behind narrow glasses with orange-tinted lenses. He's zipped into a bright green jacket with a tall "
         "collar hiding his chin, crossed by black harness straps at the chest and black bands round the upper arms, "
         "over baggy dark navy trousers and dark trainers. He carries a chunky attache case of ribbed silver metal."},
+  {"Human_Astrea360",  // 360
+        "A lanky teenage boy in a swordsman's stance, a big two-handed sword raised in both hands, its long "
+        "black-wrapped grip and steel cross-guard high beside his head. A slate-blue baseball cap with a white "
+        "emblem sits forward on his close-cropped dark hair, and a scruffy goatee marks his grinning chin. His "
+        "blue-grey shirt has its collar turned up and its sleeves pushed back, a red armband with black lettering "
+        "and stripes on one arm. A white leather strap crosses his chest to the scabbard on his back, a black "
+        "jacket is knotted round his waist over dark trousers with buckled white thigh straps, and blue gloves "
+        "cover his hands."},
+  {"Human_Astrea359",  // 359
+        "A small boy of about ten in a ready stance, a long steel spear held low at his side, its head a broad "
+        "blade crossed by a short bar. His tousled light-brown bob flicks out over his ears above large brown eyes "
+        "and a set mouth. A long black coat hangs open to his knees, big flap pockets at the hips and a red upper "
+        "sleeve marked with lettering, a black and white emblem and black stripes. Under it an orange hoodie is "
+        "zipped over a white shirt and thin black string tie, crossed by a white strap and belt. Black shorts, "
+        "black fingerless gloves, white knee socks and trainers."},
+  {"Human_Astrea361",  // 361
+        "A white Shiba Inu standing four-square, a short knife clamped crosswise in his jaws. He has pricked "
+        "pointed ears, two grey brow spots above red eyes, grey shading over his back and a thick curled tail. A "
+        "heavy grey metal collar with a glowing blue glass dome and a small white wing rings his neck over a cream "
+        "vest and a black padded harness with brass buckles, a small brass tag hanging at his chest. A red armband "
+        "with black lettering and stripes circles one foreleg."},
+  {"Human_Astrea570",  // 570-579, 590-599
+        "A slim young man standing turned a little aside, one red-gloved hand loose at his side and a short knife "
+        "held low in the other. Messy dark hair falls over a white mask that covers his eyes, its edges flaring to "
+        "points at the temples, the eyeholes ringed in black. A black coat with a tall upturned collar falls to his "
+        "ankles, its tails split at the back and its sleeves ending in wide turned-back cuffs, over a dark buttoned "
+        "waistcoat with a white pocket square. Dark trousers and pointed boots."},
+  {"Human_Astrea357",  // 357
+        "A slender android girl in a wide fighting stance, a long gold war hammer raised over one shoulder, its "
+        "head a squat gold cross. Her short blue-black bob is held by a gold band whose butterfly visor, red panes "
+        "set in gold lattice, is folded down over her face to the chin, a round disc pierced by a long gold spike "
+        "at each ear. Her body is seamless dark grey, with white joints showing at the wrists and knees. A spiked "
+        "gold belt holds hip plates of red glass in gold frames over a skirt of long slate-grey blades shaped like "
+        "feathers."},
+  {"Human_Astrea362",  // 362
+        "A tall teenage girl standing straight, a slender rapier held low in one hand, its bowl-shaped guard "
+        "polished bright. Long, heavy crimson hair falls in waves past her shoulders, a long fringe hiding one red "
+        "eye. A white blouse with fine pleats and full puffed sleeves sits under a hard black vest with brass studs "
+        "and a tall collar, a big red bow tied at her throat. A long black skirt flares to her shins below a white "
+        "belt with a holster at the hip. Long black gloves reach her elbows, a grey cape hangs from one shoulder, a "
+        "red armband circles one sleeve, and tall black boots finish it."},
   {"Human_Takaya",  // Takaya
         "A gaunt, bare-chested man. Long, wavy silver-grey hair falls past his shoulders, held off his face by a "
         "thin dark circlet, over sunken cheeks, stubble and yellow eyes. Purple and red tattoos of serpents and "
         "suns wind down both arms from shoulder to wrist. Below his pale, ribby torso he wears faded light-blue "
         "flared jeans, torn across the thighs, on a white studded belt, a revolver tucked into the front of it and "
         "a ragged scrap of blood-red cloth hanging behind one hip, with worn dark sandals."},
+  {"Human_Astrea363",  // 363
+        "A slim teenage girl with a long white bow held low in one hand and a quiver of arrows over her shoulder. "
+        "Her chin-length light brown hair flicks out at the ends, a side-swept fringe above big brown eyes and a "
+        "pale grey choker at her throat. A long black coat hangs open over her, big flap pockets and a red armband "
+        "on one sleeve, above a pleated pink top, a white shirt with a wide pointed collar and a big red bow. A "
+        "white leather strap crosses her chest, a short black skirt ends above a buckled white strap round one "
+        "thigh, and black fingerless gloves cover her hands."},
   {"Ps0001_000",  // Archangel
         "A dark-skinned man in the full kit of a medieval knight, a great pair of crimson feathered wings sweeping "
         "up around him. His round silver helmet has a perforated faceguard, gold trim and a tall spike flying a "
@@ -2751,26 +2812,37 @@ const Use kEnemies[] = {
   {340, "Em0073_003"}, {341, "Em0081_003"}, {342, "Em0081_002"}, {343, "Em0081_001"}, {344, "Em0081_000"},
   {345, "Em0084_000"}, {348, "Em0001_005"}, {349, "Em0001_000"}, {350, "Human_Takaya"}, {351, "Human_Jin"},
   {352, "Human_Chidori"}, {353, "Human_Jin"}, {354, "Human_Takaya"}, {355, "Em0084_000"}, {356, "Human_Takaya"},
-  {364, "Em0601_000"}, {369, "Em0021_000"}, {370, "Em0511_000"}, {371, "Em0021_000"}, {372, "Em0021_000"},
-  {373, "Em0521_000"}, {376, "Em0522_000"}, {380, "Em0531_000"}, {381, "Em0532_000"}, {382, "Em0541_000"},
-  {383, "Em0542_000"}, {384, "Em0543_000"}, {385, "Em0551_000"}, {386, "Em0561_000"}, {387, "Em0562_000"},
-  {388, "Em0571_000"}, {389, "Em0572_000"}, {390, "Em0572_000"}, {391, "Em0572_000"}, {392, "Em0572_000"},
-  {393, "Em0572_000"}, {394, "Em0572_000"}, {395, "Em0572_000"}, {396, "Em0581_000"}, {410, "Em0582_000"},
-  {430, "Em0083_003"}, {431, "Em0061_003"}, {432, "Em0081_002"}, {433, "Em0081_001"}, {434, "Em0081_000"},
-  {435, "Em0104_001"}, {436, "Em0121_003"}, {437, "Em0082_002"}, {438, "Em0122_002"}, {439, "Em0105_003"},
-  {440, "Em0043_003"}, {441, "Em0021_002"}, {442, "Em0011_003"}, {443, "Em0112_002"}, {444, "Em0093_003"},
-  {445, "Em0062_003"}, {446, "Em0113_003"}, {447, "Em0053_003"}, {448, "Em0123_003"}, {449, "Em0122_003"},
-  {450, "Em0033_003"}, {451, "Em0081_003"}, {452, "Em0011_004"}, {453, "Em0011_004"}, {454, "Em0011_004"},
-  {455, "Em0011_004"}, {456, "Em0011_004"}, {457, "Em0011_004"}, {458, "Em0011_004"}, {459, "Em0011_004"},
-  {460, "Em0011_004"}, {461, "Em0011_004"}, {462, "Em0062_004"}, {463, "Em0082_004"}, {464, "Em0001_007"},
-  {465, "Em0123_004"}, {466, "Em0041_004"}, {467, "Em0083_004"}, {468, "Em0063_004"}, {469, "Em0032_004"},
-  {470, "Em0073_004"}, {471, "Em0023_004"}, {472, "Em0121_004"}, {473, "Em0092_004"}, {474, "Em0113_004"},
-  {475, "Em0073_005"}, {476, "Em0052_004"}, {477, "Em0123_005"}, {478, "Em0051_001"}, {479, "Em0053_001"},
-  {480, "Em0042_000"}, {481, "Em0113_002"}, {482, "Em0063_003"}, {483, "Em0104_001"}, {484, "Em0105_003"},
-  {485, "Em0001_004"}, {500, "Human_Elizabeth"}, {520, "Em0023_000"}, {521, "Em0105_000"}, {522, "Em0103_000"},
-  {523, "Em0033_000"}, {524, "Em0092_000"}, {525, "Em0053_001"}, {526, "Em0083_003"}, {527, "Em0031_003"},
-  {528, "Em0123_003"}, {529, "Em0111_002"}, {530, "Em0121_001"}, {531, "Em0013_003"}, {532, "Em0051_003"},
-  {533, "Em0041_003"}, {534, "Em0043_002"}, {535, "Em0112_002"}, {536, "Em0105_003"}, {537, "Em0113_003"},
-  {538, "Em0072_003"}, {539, "Em0023_003"}, {540, "Em0092_003"}, {541, "Em0052_003"}, {542, "Em0104_001"},
-  {543, "Em0042_003"},
+  {357, "Human_Astrea357"}, {358, "Human_Astrea358"}, {359, "Human_Astrea359"}, {360, "Human_Astrea360"}, {361, "Human_Astrea361"},
+  {362, "Human_Astrea362"}, {363, "Human_Astrea363"}, {364, "Em0601_000"}, {369, "Em0021_000"}, {370, "Em0511_000"},
+  {371, "Em0021_000"}, {372, "Em0021_000"}, {373, "Em0521_000"}, {376, "Em0522_000"}, {380, "Em0531_000"},
+  {381, "Em0532_000"}, {382, "Em0541_000"}, {383, "Em0542_000"}, {384, "Em0543_000"}, {385, "Em0551_000"},
+  {386, "Em0561_000"}, {387, "Em0562_000"}, {388, "Em0571_000"}, {389, "Em0572_000"}, {390, "Em0572_000"},
+  {391, "Em0572_000"}, {392, "Em0572_000"}, {393, "Em0572_000"}, {394, "Em0572_000"}, {395, "Em0572_000"},
+  {396, "Em0581_000"}, {410, "Em0582_000"}, {412, "Em0601_000"}, {413, "Em0601_000"}, {414, "Em0601_000"},
+  {415, "Em0601_000"}, {416, "Em0601_000"}, {430, "Em0083_003"}, {431, "Em0061_003"}, {432, "Em0081_002"},
+  {433, "Em0081_001"}, {434, "Em0081_000"}, {435, "Em0104_001"}, {436, "Em0121_003"}, {437, "Em0082_002"},
+  {438, "Em0122_002"}, {439, "Em0105_003"}, {440, "Em0043_003"}, {441, "Em0021_002"}, {442, "Em0011_003"},
+  {443, "Em0112_002"}, {444, "Em0093_003"}, {445, "Em0062_003"}, {446, "Em0113_003"}, {447, "Em0053_003"},
+  {448, "Em0123_003"}, {449, "Em0122_003"}, {450, "Em0033_003"}, {451, "Em0081_003"}, {452, "Em0011_004"},
+  {453, "Em0011_004"}, {454, "Em0011_004"}, {455, "Em0011_004"}, {456, "Em0011_004"}, {457, "Em0011_004"},
+  {458, "Em0011_004"}, {459, "Em0011_004"}, {460, "Em0011_004"}, {461, "Em0011_004"}, {462, "Em0062_004"},
+  {463, "Em0082_004"}, {464, "Em0001_007"}, {465, "Em0123_004"}, {466, "Em0041_004"}, {467, "Em0083_004"},
+  {468, "Em0063_004"}, {469, "Em0032_004"}, {470, "Em0073_004"}, {471, "Em0023_004"}, {472, "Em0121_004"},
+  {473, "Em0092_004"}, {474, "Em0113_004"}, {475, "Em0073_005"}, {476, "Em0052_004"}, {477, "Em0123_005"},
+  {478, "Em0051_001"}, {479, "Em0053_001"}, {480, "Em0042_000"}, {481, "Em0113_002"}, {482, "Em0063_003"},
+  {483, "Em0104_001"}, {484, "Em0105_003"}, {485, "Em0001_004"}, {500, "Human_Elizabeth"}, {501, "Human_Elizabeth"},
+  {502, "Human_Elizabeth"}, {503, "Human_Elizabeth"}, {504, "Human_Elizabeth"}, {505, "Human_Elizabeth"},
+  {506, "Human_Elizabeth"}, {507, "Human_Elizabeth"}, {508, "Human_Elizabeth"}, {509, "Human_Elizabeth"},
+  {510, "Human_Astrea510"}, {511, "Human_Astrea510"}, {512, "Human_Astrea510"}, {513, "Human_Astrea510"},
+  {514, "Human_Astrea510"}, {515, "Human_Astrea510"}, {516, "Human_Astrea510"}, {517, "Human_Astrea510"},
+  {520, "Em0023_000"}, {521, "Em0105_000"}, {522, "Em0103_000"}, {523, "Em0033_000"}, {524, "Em0092_000"},
+  {525, "Em0053_001"}, {526, "Em0083_003"}, {527, "Em0031_003"}, {528, "Em0123_003"}, {529, "Em0111_002"},
+  {530, "Em0121_001"}, {531, "Em0013_003"}, {532, "Em0051_003"}, {533, "Em0041_003"}, {534, "Em0043_002"},
+  {535, "Em0112_002"}, {536, "Em0105_003"}, {537, "Em0113_003"}, {538, "Em0072_003"}, {539, "Em0023_003"},
+  {540, "Em0092_003"}, {541, "Em0052_003"}, {542, "Em0104_001"}, {543, "Em0042_003"}, {570, "Human_Astrea570"},
+  {571, "Human_Astrea570"}, {572, "Human_Astrea570"}, {573, "Human_Astrea570"}, {574, "Human_Astrea570"},
+  {575, "Human_Astrea570"}, {576, "Human_Astrea570"}, {577, "Human_Astrea570"}, {578, "Human_Astrea570"},
+  {579, "Human_Astrea570"}, {590, "Human_Astrea570"}, {591, "Human_Astrea570"}, {592, "Human_Astrea570"},
+  {593, "Human_Astrea570"}, {594, "Human_Astrea570"}, {595, "Human_Astrea570"}, {596, "Human_Astrea570"},
+  {597, "Human_Astrea570"}, {598, "Human_Astrea570"}, {599, "Human_Astrea570"},
 };

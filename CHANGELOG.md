@@ -9,6 +9,7 @@
 
 ### Added
 
+- Episode Aigis: the people and bosses you fight there have looks for the description key, as Shadows do.
 - The status key (Slash) on a floor of Tartarus or of Episode Aigis' dungeon names the Major Arcana cards you have taken in Shuffle Time since you went in ("Arcana Burst: Fool, Justice"). The game shows them only as icons in Shuffle Time's Arcana Burst gauge, and in Episode Aigis several of their effects last until you stop exploring.
 - In a battle's Theurgy list, F (X on a controller) opens the member's Personality page, and the mod now reads it: what fills their Theurgy gauge and their Combat Characteristic. It used to go silent.
 - Orgia Mode and its Overheat are announced as they start and end ("Aigis enters Orgia Mode", "Aigis overheats", "Aigis is no longer overheated"), as ailments are. Only the "can't move" banner was read, and nothing said when the Overheat ended.
@@ -18,6 +19,7 @@
 
 ### Fixed
 
+- The description key on a boss whose battle moves into a new form (Elizabeth, and some of Episode Aigis's) reads its look in every form; it went silent after the first.
 - Episode Aigis: on a floor of its dungeon, F1 names Auto-Recover and the navigator's support skills for "the dungeon", not for Tartarus.
 - Episode Aigis: floors of its dungeon are named as the game's banner shows them, the block's name and the basement counted from the block's door ("basement 1"), where they read as "floor" and the dungeon's own count.
 - Episode Aigis: its dorm and Paulownia Mall are named on arrival and by the status key (they read as an unknown area).
