@@ -6,6 +6,7 @@
 
 - A floor's guardian is called Gatekeeper in the Shadows list. It was called a plain Shadow.
 - Episode Aigis: the Vermillion Clock is listed with the shops: it trades for skill cards.
+- Theurgies follow "Suppress repeated descriptions" (the 3D scenes setting under Audio description): with it chosen, a Theurgy's description is read the first time only, and a Theurgy you have heard described plays at once. It used to wait for its description every time.
 
 ### Added
 

@@ -16,7 +16,7 @@
 // descriptions are timed to fit between their lines, and a battle's own scene is played over (see tick).
 // A 3D scene's description once heard (its box closed by Enter or Auto, or its narration played to its end) is
 // recorded in seen-descriptions.txt beside the settings (core/heard_cues); with SceneDescription on "suppress repeated
-// descriptions" a scene is loaded without the ones heard. Movies are not recorded.
+// descriptions" a scene (a Theurgy's too, since 2026-12-06) is loaded without the ones heard. Movies are not recorded.
 // A scene in the 3D engine (a story scene, a battle's scene, a Theurgy) is read by the screen reader only, since
 // 2026-12-05 (the user's call: the narrator's voice is for the animated movies alone). Its assets/ad/<key>.txt has no
 // clips ("-" for the clip, 0 for the length).
@@ -788,9 +788,13 @@ bool tick_scene() {
     mode = scene == settings::SceneOff ? settings::DescOff : settings::DescReader;
     once = scene == settings::SceneOnce;
   }
-  // A Theurgy is not recorded as heard: its box comes every time it is used. Its own setting since 2026-11-29 (the
-  // user's call: off without turning the movies' off).
-  if (playing && c.theurgy) { mode = settings::on(settings::TheurgyDescription) ? settings::DescReader : settings::DescOff; once = false; }
+  // A Theurgy: its own setting since 2026-11-29 (the user's call: off without turning the movies' off). It is recorded
+  // as heard like a 3D scene, and the 3D scenes' "suppress repeated descriptions" leaves out one heard before (the
+  // user's call, 2026-12-06): it then has no box and plays at once.
+  if (playing && c.theurgy) {
+    mode = settings::on(settings::TheurgyDescription) ? settings::DescReader : settings::DescOff;
+    once = settings::get(settings::SceneDescription) == settings::SceneOnce;
+  }
   // The narrator speaks English only: in another language the descriptions are read by the screen reader, translated
   // (the user's call, 2026-11-23: no generated voices).
   if (mode == settings::DescAudio && !core::lang::english()) mode = settings::DescReader;
@@ -811,7 +815,7 @@ bool tick_scene() {
     g_theurgy = c.theurgy;
     g_mode = mode;
     g_once = once;
-    auto s = load_scene(g_key, mode == settings::DescAudio, c.event && !c.theurgy, once);
+    auto s = load_scene(g_key, mode == settings::DescAudio, c.event, once);
     g_scene = s;
     // a battle scene's description is said to its end when the scene ends under it (the fight goes on)
     g_sched.load(s ? s->cues : std::vector<sched::Cue>{}, c.battle);
