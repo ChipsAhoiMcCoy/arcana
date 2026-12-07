@@ -1,0 +1,2 @@
+#scene LS_Event_Fild_518_002_C_Astrea
+0.530	0.000	-	You hold a glowing blue light to the front of a white chest with a rolled, slatted lid, set on a gilded stand of gears, your teammates waiting behind you. The lid rolls back and a shaft of light rises from inside.

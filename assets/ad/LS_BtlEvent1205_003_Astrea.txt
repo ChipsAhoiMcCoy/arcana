@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1205_003_Astrea
+0.100	0.000	-	Junpei holds his long sword up in both hands, brows drawn, mouth open.

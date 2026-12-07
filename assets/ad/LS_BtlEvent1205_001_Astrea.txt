@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1205_001_Astrea
+0.100	0.000	-	You shield your eyes with one forearm, the other arm thrust out ahead.

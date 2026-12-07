@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1251_000_Astrea
+0.100	0.000	-	Three magenta-masked Shadows claw up out of black pools.

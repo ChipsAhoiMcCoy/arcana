@@ -4,7 +4,7 @@ Arcana is an alpha. This is what is missing and what has not been tested. If you
 
 ## Not covered
 
-- Audio description covers every animated movie, the 3D story scenes of the main story (the main story, every Social Link, outings, requests, field and Tartarus moments) and the story battles' own scenes (boss entrances and falls, Persona first summons) and every Theurgy. Episode Aigis has its movies, its 3D story scenes, its dungeon's scenes, its bosses' entrances and its Theurgies described. Left out there for now: the party's short reaction shots in its later battles, a few battle moments that did not come up while capturing, and a few dungeon scenes that could not be played on their own to be captured.
+- Audio description covers every animated movie, the 3D story scenes of the main story (the main story, every Social Link, outings, requests, field and Tartarus moments) and the story battles' own scenes (boss entrances and falls, Persona first summons) and every Theurgy. Episode Aigis has its movies, its 3D story scenes, its dungeon's scenes, its bosses' entrances and its Theurgies described. Left out: a few battle scenes that no fight in the game plays. One dungeon scene, the floor clock's, is described from the hub clock's identical scene, since no floor clock turned up while capturing.
 
 ## Never tried in the running game
 

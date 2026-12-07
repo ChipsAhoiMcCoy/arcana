@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1206_103_Astrea
+0.100	0.000	-	The creature twists and dips its skulls, black flakes peeling off.

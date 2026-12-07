@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1206_101_Astrea
+0.100	0.000	-	Sparks burst against the creature's belly; it stands unmoved, eyes glowing.

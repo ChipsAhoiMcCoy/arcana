@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1205_002_Astrea
+0.100	0.000	-	Yukari stands with her bow held low, eyes wide, lips parted.

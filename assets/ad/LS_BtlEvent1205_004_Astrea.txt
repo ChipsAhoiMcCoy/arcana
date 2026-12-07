@@ -1,0 +1,2 @@
+#scene LS_BtlEvent1205_004_Astrea
+0.100	0.000	-	Akihiko stands with gloved fists raised, brows drawn, lips pressed together.
