@@ -21,6 +21,7 @@
 ### Fixed
 
 - Episode Aigis: the status key during a battle on a floor of its dungeon (its results screen included) names the floor, not "Unknown area".
+- Episode Aigis: auto-walk to the stairs on its dungeon floors no longer says there is no path when approached head-on, and a walk pressed against a breakable object finds its way around it instead of stopping as stuck.
 - The ending's credits: the review key no longer reads the layout codes at their start ("Start, 20, 1"), the credits stop being reported once they end, and on a later playthrough, where Enter pauses them and Tab skips them, the pause is announced.
 - The description key on a boss whose battle moves into a new form (Elizabeth, and some of Episode Aigis's) reads its look in every form; it went silent after the first.
 - Episode Aigis: on a floor of its dungeon, F1 names Auto-Recover and the navigator's support skills for "the dungeon", not for Tartarus.

@@ -33,6 +33,8 @@ bool sweep_reaches(const Goal& g, const FVector& from, const FVector& me, float 
 std::vector<FVector> find_entries(const Goal& g, const FVector& me, std::string* report = nullptr);
 bool body_plan(const Goal& g, const FVector& me, std::vector<FVector>& out, std::string* report = nullptr, bool past_people = false);
 
+void dev_past_now();             // the walk under way plans its way past what blocks it at once (to_past), to test it
+
 // nav_dev.cpp
 void dev_tick(ULONGLONG now);   // the direct movement experiments, each tick
 void install_dev();             // the /strike and /nav routes

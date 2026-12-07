@@ -57,6 +57,10 @@ struct Walk {
   bool body = false;
   int body_replans = 0;
   bool body_tried = false;    // a navmesh walk blocked on the way asked the body for a way once
+  // Far from the target and blocked by something the navmesh runs through (a dungeon's breakables are not cut out of
+  // it): the body's own way to the navmesh path a few metres on, then the navmesh's way again (see to_past).
+  bool past = false, past_tried = false;
+  bool past_now = false;      // dev (/nav?walk=N&past=1): plan that way at once, to test it
   bool reach_tried = false;   // blocked against a sphere's owner, the side its trigger is reached from was looked for
   bool use = false;           // press Space at the target once its prompt is up (walk_to's use)
   ULONGLONG native_at = 0;    // direct movement began to be tried on this walk (while it is not known to work)
@@ -70,7 +74,7 @@ struct Walk {
   long long plan_us_max = 0;  // the slowest frame of a body plan on this walk
   // A body plan under way (BodyPlanner, run a slice a frame while the hero stands), and what it was asked for.
   std::shared_ptr<BodyPlanner> planner;
-  enum class PlanFor { Start, StartRoom, Blocked, Replan } plan_for = PlanFor::Start;
+  enum class PlanFor { Start, StartRoom, Blocked, Replan, Past } plan_for = PlanFor::Start;
   bool stuck_now = false;     // a plan asked when blocked found nothing: on with the blocked checks at once
   // The other exits about (not the target, not one he stands in), kept out of: see exit_ahead.
   std::vector<core::Box> exits;
@@ -304,11 +308,22 @@ static bool in_trigger(const Box& b, const FVector& p) {
   hero_body(radius, half);
   return core::sphere_meets_body(b.center, b.sphere, world::vec3(p), radius, half, 5.0f);
 }
+// A navmesh path's end is in a trigger: anywhere in its box, with leeway (a stairway's floats over the steps, off the
+// navmesh). A sphere's box is the square inside its circle (world::trigger_box), 30% short of its edge: a dungeon
+// floor's stairs (a 3.5 m sphere) had the path end 3.3 m from its middle, where the hero standing is in it and climbs,
+// and the walk was refused as cut off and pinged unreachable (2026-12-06). The body standing at the end meeting the
+// sphere, with the same 50 cm leeway, counts.
+static bool end_in_trigger(const Box& b, const FVector& end) {
+  if (core::box_holds(b, world::vec3(end), 50.0f, 400.0f)) return true;
+  if (b.sphere <= 0.0f) return false;
+  float radius, half;
+  hero_body(radius, half);
+  return core::sphere_meets_body(b.center, b.sphere + 50.0f, world::vec3(FVector{end.x, end.y, end.z + half}), radius, half);
+}
 bool path_ends_at(const std::vector<FVector>& path, ue::UObject* thing, const FVector& at) {
   if (path.empty()) return false;
   const FVector& end = path.back();
-  // A trigger box is reached anywhere in it (with its leeway: a stairway's floats over the steps, off the navmesh).
-  if (Box b{}; thing && trigger_box(thing, b) && core::box_holds(b, world::vec3(end), 50.0f, 400.0f)) return true;
+  if (Box b{}; thing && trigger_box(thing, b) && end_in_trigger(b, end)) return true;
   return flat(end, at) <= 300.0f && std::fabs(end.z - at.z) <= 250.0f;
 }
 
@@ -326,12 +341,30 @@ static float path_length(const std::vector<FVector>& p) {
   return d;
 }
 
+// A capsule swept a -> b from where it touches something. The walk pressed the hero against a breakable its navmesh
+// path ran through, and every sweep from where he stood began in contact with it ("blocked" at once, in any
+// direction): no side step and no plan of the body's own way, and the walk said "Stuck" (Abyss floors 4, 18, 50, 58,
+// 2026-12-06). A move away from what it touches (the hit's normal, out of it) is swept again from 3 cm out along that
+// normal, up to three times (a corner touches two things); a move into it or along it stays blocked.
+static world::Hit sweep_off_contact(const FVector& a, const FVector& b, float radius, float h, std::vector<ue::UObject*>* people) {
+  world::Hit hit = world::sweep(a, b, radius, h, people);
+  FVector from = a;
+  for (int i = 0; i < 3 && hit.hit && (hit.start_inside || hit.distance < 1.0f); ++i) {
+    float nx = hit.normal.x, ny = hit.normal.y, n = std::hypot(nx, ny);
+    float dx = b.x - from.x, dy = b.y - from.y, d = std::hypot(dx, dy);
+    if (n < 0.1f || d < 4.0f || (dx * nx + dy * ny) / (d * n) < 0.1f) break;
+    from = FVector{from.x + nx / n * 3.0f, from.y + ny / n * 3.0f, from.z};
+    hit = world::sweep(from, b, radius, h, people);
+  }
+  return hit;
+}
+
 // The hero's body swept a -> b at the height he walks at (`me` gives it): lifted off the floor by a step's height,
 // as his own movement steps over a low edge. The characters it meets are looked past and listed in `people`.
 static world::Hit sweep_body(const FVector& a, const FVector& b, const FVector& me, float radius, float half,
                              std::vector<ue::UObject*>& people) {
   float z = me.z + 10.0f, h = std::max(radius + 1.0f, half - 30.0f);
-  return world::sweep(FVector{a.x, a.y, z}, FVector{b.x, b.y, z}, radius, h, &people);
+  return sweep_off_contact(FVector{a.x, a.y, z}, FVector{b.x, b.y, z}, radius, h, &people);
 }
 
 // The body swept from `from` to the target's middle gets far enough to count as arrived. `me` gives the height.
@@ -453,7 +486,7 @@ struct BodyPlanner {
       // A move into another exit's trigger is not clear either: the walk would take that exit (refresh_exits).
       auto clear = [&](core::Vec2 a, core::Vec2 b) {
         FVector fa{a.x, a.y, z}, fb{b.x, b.y, z};
-        return !crosses_exit(fa, fb, radius) && !world::sweep(fa, fb, radius + spare, h, past_people ? &people : nullptr).hit;
+        return !crosses_exit(fa, fb, radius) && !sweep_off_contact(fa, fb, radius + spare, h, past_people ? &people : nullptr).hit;
       };
       if (!s) s = std::make_unique<core::BodySearch>(core::Vec2{me.x, me.y}, core::Vec2{c.x, c.y}, 10.0f, yaw, 12000, reach);
       LARGE_INTEGER t0, t1, f;
@@ -508,6 +541,8 @@ Goal goal_of(ue::UObject* t) {
   return g;
 }
 
+void dev_past_now() { if (g_walking) g_w.past_now = true; }
+
 void walk_to(const WeakObj& target, const std::string& name, bool use) {
   g_use_until = 0;
   static int walks = 0;
@@ -548,7 +583,7 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
     // navmesh, so the path to it is always partial. Taken for "stops short", it sent the walk to the 3F stairs on the
     // body's way out over the stairs down (2026-11-16); the navmesh's path goes round by the landing.
     Goal g = goal_of(t);
-    bool under = !path.empty() && (g.has_box ? core::box_holds(g.box, world::vec3(path.back()), 50.0f, 400.0f) : flat(path.back(), at) < kArrive);
+    bool under = !path.empty() && (g.has_box ? end_in_trigger(g.box, path.back()) : flat(path.back(), at) < kArrive);
     plan_body = path.empty() || (partial && !under);
   } else if (t) {
     // Farther off, in a part of the map no navmesh joins to this one: the navmesh's path is partial and stops at the
@@ -980,12 +1015,43 @@ void tick() {
       restart_progress(me, now);
       return true;
     };
+    // Too far for that, and blocked where no step to the side has a clear way on: the navmesh path runs through
+    // something it was not cut round, so every step's own way on ran back into it. An Abyss floor's breakable, with
+    // the path's first leg straight through it: the hero stood against it, never moved, and the walk said "Stuck"
+    // (Abyss floors 4, 50, 58, 79, 86, 88, 89, 96, 98, 2026-12-06). The body's own way (its sweeps meet the
+    // breakable; the party, who give way, are looked past) to the point 5 m on along the navmesh path, then the
+    // navmesh's way again from there. Once a walk.
+    auto to_past = [&] {
+      if (g_w.body || g_w.past_tried || g_w.path.empty()) return false;
+      g_w.past_tried = true;
+      constexpr float kPastCm = 500.0f;
+      FVector prev{me.x, me.y, me.z}, aim = g_w.path.back();
+      float along = 0.0f;
+      for (const FVector& q : g_w.path) {
+        const float d = flat(prev, q);
+        if (along + d >= kPastCm && d > 1.0f) {
+          const float k = (kPastCm - along) / d;
+          aim = FVector{prev.x + (q.x - prev.x) * k, prev.y + (q.y - prev.y) * k, q.z};
+          break;
+        }
+        along += d;
+        prev = q;
+      }
+      g_w.planner = std::make_shared<BodyPlanner>(Goal{false, {}, FVector{aim.x, aim.y, me.z}}, me, true);
+      g_w.plan_for = Walk::PlanFor::Past;
+      release();
+      restart_progress(me, now);
+      log::writef("nav: blocked at ({:.0f}, {:.0f}) on the navmesh's way, far from {}: the body's way to ({:.0f}, {:.0f})", me.x, me.y,
+                  g_w.name, aim.x, aim.y);
+      return true;
+    };
     auto plan = [&] {
       g_w.planned = true;
       g_w.entries = find_entries(target, me);
       g_w.entry_next = 0;
       log::writef("nav: {} way(s) in to {}", g_w.entries.size(), g_w.name);
     };
+    if (g_w.past_now && !g_w.planner) { g_w.past_now = false; if (to_past()) return; }   // dev: /nav?walk=N&past=1
     // A body plan under way: the hero stands while it runs, a slice a frame; then the walk goes on as it was asked.
     if (g_w.planner) {
       release();
@@ -1011,6 +1077,15 @@ void tick() {
             log::writef("nav: blocked at ({:.0f}, {:.0f}), on by the body's own way", me.x, me.y);
           } else {
             g_w.stuck_now = true;   // still blocked: on with the other ways round, now
+          }
+          break;
+        case Walk::PlanFor::Past:
+          if (found) {
+            g_w.body = g_w.past = true;
+            g_w.path = std::move(pts);
+            g_w.detour_on = g_w.direct = g_w.side_on = false;
+          } else {
+            g_w.stuck_now = true;   // no way past it either: the walk ends stuck
           }
           break;
         case Walk::PlanFor::Replan:
@@ -1061,6 +1136,15 @@ void tick() {
         if (flat(b, me) < 20.0f || along > len - 5.0f) g_w.path.erase(g_w.path.begin());
         else break;
       }
+      // Past what the navmesh runs through (to_past): on by the navmesh's way from here.
+      if (g_w.past && g_w.path.size() <= 1) {
+        g_w.body = g_w.past = false;
+        refresh_path(me);
+        restart_progress(me, now);
+        log::writef("nav: past it at ({:.0f}, {:.0f}), on by the navmesh", me.x, me.y);
+      }
+    }
+    if (g_w.body) {
       if (g_w.path.size() > 1) {
         core::Vec2 w = core::follow(core::Vec2{g_w.path[0].x, g_w.path[0].y}, core::Vec2{g_w.path[1].x, g_w.path[1].y}, core::Vec2{me.x, me.y}, 35.0f);
         wp = FVector{w.x, w.y, me.z};
@@ -1127,7 +1211,7 @@ void tick() {
         bool there = poi::prompt() == g_w.name;
         // A walk between the furniture plans its way again from where it stopped, twice.
         if (!there && g_w.body) {
-          if (g_w.body_replans >= 2) {
+          if (g_w.body_replans >= 2 || g_w.past) {   // on the way past (to_past): no plan to the target from here
             finish("stuck (body plan)");
             stop(false);
             speech::speak(strings::kStuck.c_str(), true);
@@ -1213,6 +1297,7 @@ void tick() {
         // Stuck on the navmesh's way (it can lead out of a room the desks split and into its closed door): the body's
         // own way, once, before giving up.
         if (!there && to_body()) return;
+        if (!there && to_past()) return;
         finish(there ? "arrived (prompt)" : "stuck");
         stop(false);
         if (there) { face(t, me); arrived_at(); } else speech::speak(strings::kStuck.c_str(), true);

@@ -112,14 +112,18 @@ void install_dev() {
   dev::route("/nav", [](const dev::Request& r, int&) {
     if (dev::has(r, "walk")) {
       int obj = (int)dev::arg_int(r, "walk", -1);
-      bool use = dev::has(r, "use");
-      hooks::run_on_game_thread([obj, use] { ue::UObject* o = ue::object_at(obj); if (!o) return;
+      bool use = dev::has(r, "use"), past = dev::arg(r, "past") == "1";
+      hooks::run_on_game_thread([obj, use, past] { ue::UObject* o = ue::object_at(obj);
+        // Only an actor: an index from a list taken before the field reloaded can name anything by now (an AnimMontage
+        // was walked to, and reading its location faulted, 2026-12-06).
+        if (!o || !ue::is_a(o, "Actor")) { log::writef("nav: #{} is not an actor: no walk", obj); return; }
         // The name the points of interest list gives it, as the walk key passes it (arriving compares it with the
         // game's prompt): a person has no hit name, and the object's own name never matched the prompt.
         std::string n;
         for (const poi::Poi& p : poi::scan(30000.0f)) if (p.obj.index == obj) { n = p.name; break; }
         if (n.empty()) n = poi::hit_name(o);
-        walk_to(WeakObj::of(o), n.empty() ? ue::name_of(o) : n, use); });
+        walk_to(WeakObj::of(o), n.empty() ? ue::name_of(o) : n, use);
+        if (past) dev_past_now(); });
     }
     if (dev::has(r, "stop")) hooks::run_on_game_thread([] { stop(true); });
     if (dev::has(r, "sample")) {
@@ -196,7 +200,7 @@ void install_dev() {
       hooks::run_on_game_thread([out, obj, past] {
         ue::UObject* o = ue::object_at(obj);
         FVector me;
-        if (!o || !world::player_location(me)) { *out = "no player or target\n"; return; }
+        if (!o || !ue::is_a(o, "Actor") || !world::player_location(me)) { *out = "no player or target\n"; return; }
         std::string s;
         std::vector<FVector> pts;
         body_plan(goal_of(o), me, pts, &s, past);
@@ -211,7 +215,7 @@ void install_dev() {
       hooks::run_on_game_thread([out, obj] {
         ue::UObject* o = ue::object_at(obj);
         FVector me;
-        if (!o || !world::player_location(me)) { *out = "no player or target\n"; return; }
+        if (!o || !ue::is_a(o, "Actor") || !world::player_location(me)) { *out = "no player or target\n"; return; }
         Goal g;
         g.has_box = trigger_box(o, g.box);
         g.at = world::actor_location(o);
@@ -232,6 +236,6 @@ void install_dev() {
       return *out;
     }
     return status();
-  }, "?walk=objindex [&use=1: press Space there] | ?stop=1 the auto-walk | ?drive=auto|native|keys how it steers | ?plan=objindex the ways in to a target | ?body=objindex the way between the furniture");
+  }, "?walk=objindex [&use=1: press Space there] [&past=1: plan the way past a blocker at once] | ?stop=1 the auto-walk | ?drive=auto|native|keys how it steers | ?plan=objindex the ways in to a target | ?body=objindex the way between the furniture");
 }
 }  // namespace p3a::nav

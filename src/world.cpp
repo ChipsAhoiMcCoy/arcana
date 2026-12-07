@@ -532,7 +532,7 @@ void register_routes() {
     hooks::run_on_game_thread([out, obj, raw] {
       FVector p;
       UObject* t = object_at(obj);
-      if (!player_location(p) || !t) { *out = "no player or target\n"; return; }
+      if (!player_location(p) || !t || !is_a(t, "Actor")) { *out = "no player or target\n"; return; }
       FVector to = actor_location(t);
       bool partial = false;
       auto pts = find_path(raw ? p : path_start(p), to, &partial);
@@ -623,7 +623,7 @@ void register_routes() {
           std::vector<UObject*> people;
           Hit h = sweep(FVector{p.x, p.y, p.z + 10}, FVector{to.x, to.y, to.z + 10}, 20, 40, skip ? &people : nullptr);
           s += std::format("  {}: {} {:.0f} {}{}\n", names[d], h.hit ? "blocked" : "clear", h.hit ? h.distance : range, h.actor ? name_of(h.actor) : "",
-                           h.start_inside ? " (start inside)" : "");
+                           h.start_inside ? std::format(" (start inside, out {:.2f} {:.2f})", h.normal.x, h.normal.y) : std::string());
           for (UObject* a : people) s += std::format("    past {}\n", name_of(a));
         }
       }
