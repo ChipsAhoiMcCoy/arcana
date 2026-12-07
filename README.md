@@ -6,7 +6,7 @@ This is an unofficial fan project, not affiliated with or endorsed by Atlus or S
 
 ## Status
 
-Alpha. Most of the game is covered and much of it tested, but nobody has finished the game with the mod yet. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md), and please report what you find.
+Alpha. Most of the game is covered and much of it tested, Episode Aigis included, but nobody has finished the game with the mod yet. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md), and please report what you find.
 
 The mod is made for the current Steam version of the full game. On anything else (the demo, an older update) it says so when it loads and reads messages and the field but not menus, because their different layout froze the game.
 

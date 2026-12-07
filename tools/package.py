@@ -1,6 +1,6 @@
 """Build the player zip from this checkout, reproducibly: a Release build, then a zip with sorted names and fixed dates.
 
-    python tools/package.py [--version 0.10.1] [--nobuild] [--allow-no-license]
+    python tools/package.py [--version 0.11.0] [--nobuild] [--allow-no-license]
 
 Output: dist/arcana-<version>.zip and a .sha256 file beside it. The script never touches a game folder.
 The version is built into the mod for its updater (src/updater.cpp), which offers a GitHub release only when its zip
@@ -148,12 +148,12 @@ def check(files):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--version", default="0.10.1")
+    ap.add_argument("--version", default="0.11.0")
     ap.add_argument("--nobuild", action="store_true", help="use the existing build/release")
     ap.add_argument("--allow-no-license", action="store_true")
     a = ap.parse_args()
     if not re.fullmatch(r"\d+\.\d+\.\d+", a.version):
-        sys.exit("--version must be three numbers, as the updater reads them (0.10.1)")
+        sys.exit("--version must be three numbers, as the updater reads them (0.11.0)")
     if not a.nobuild:
         build(a.version)
     else:

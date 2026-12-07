@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0
 
 ### Changed
 
@@ -26,7 +26,7 @@
 - Episode Aigis: the status key during a battle on a floor of its dungeon (its results screen included) names the floor, not "Unknown area".
 - Episode Aigis: auto-walk to the stairs on its dungeon floors no longer says there is no path when approached head-on, and a walk pressed against a breakable object finds its way around it instead of stopping as stuck.
 - The ending's credits: the review key no longer reads the layout codes at their start ("Start, 20, 1"), the credits stop being reported once they end, and on a later playthrough, where Enter pauses them and Tab skips them, the pause is announced.
-- The description key on a boss whose battle moves into a new form (Elizabeth, and some of Episode Aigis's) reads its look in every form; it went silent after the first.
+- The description key on a boss whose battle moves into a new form (an optional boss, and some of Episode Aigis's) reads its look in every form; it went silent after the first.
 - Episode Aigis: on a floor of its dungeon, F1 names Auto-Recover and the navigator's support skills for "the dungeon", not for Tartarus.
 - Episode Aigis: floors of its dungeon are named as the game's banner shows them, the block's name and the basement counted from the block's door ("basement 1"), where they read as "floor" and the dungeon's own count.
 - Episode Aigis: its dorm and Paulownia Mall are named on arrival and by the status key (they read as an unknown area).
@@ -45,7 +45,6 @@
 - Episode Aigis: after a battle that adds a Major Arcana card to Shuffle Time, the victory screen no longer reads its page again between the card's notice and the tutorial that follows it.
 - Episode Aigis: the party status, HP and SP news, the camp's Stats page and the battle's Persona details now know its party and its leader. They found no party at all, because its two newest members were outside the range of characters the mod read.
 - Episode Aigis: its 3D scenes no longer get descriptions written for main-story scenes that share their internal name (the Velvet Room's fusions, a few dungeon moments). Those descriptions told of other scenes; Episode Aigis's own replace them.
-
 - Walking to something in a part of the map no walkway joins to yours now says "No path" at once. A Monad Passage in Tartarus is in sections joined only by its doors: from its lower corridor, the treasure chests and the other Proceed Onward are in a section above, with nothing between. The walk used to go as near as it could and then push into the wall until it said "Stuck, stopping". The sonar's route sound already called these unreachable; the walk now agrees with it. Things off the walkable floor that you can still reach, such as stairs and shops up a staircase, are walked to as before.
 
 ## 0.10.1
