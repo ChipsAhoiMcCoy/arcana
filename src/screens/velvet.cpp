@@ -548,24 +548,28 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   bool can_switch = aigis && party::flag(0x400001E7) && !party::flag(0x40000011);
   screens::set_keys(carried ? strings::kCompendiumCarriedKeys : can_switch ? strings::kCompendiumKeysAstrea : strings::kCompendiumKeys);
   auto* rows = (TArray<uint8_t>*)(bk + 0x48);
-  // The sort (Q / E, +0x124) and the registered-only filter (Tab) rebuild the list: its count and sort name its rows.
-  // The stop is named by the count alone, so a new sort says its own line (a context under the title, once the sort
-  // has changed: SortSeen) and the row, as Fusion Search does; a new filter reads the title again.
+  // The sort (Q / E, +0x124) and the registered-only filter (Tab / Y, +0x128) rebuild the list: its count, sort and
+  // filter name its rows, so the focus follows the game's cursor into the new list. The stop is named by the book
+  // alone, so neither reads the title again: each says its own line (a context under the title) and the row, as
+  // Fusion Search's sort does. The sort's line shows once the sort has changed (SortSeen); the filter's while it is on
+  // or once it has changed in this opening, so turning it off says "All Personas".
   int sort = i32(bk, 0x124);
   bool sort_line = sort >= 0 && sort < 3 && book_sort_.show(sort);
-  std::string key = std::format("velvet.book.{}.{}.{}", rows->num, sort, (int)carried);
+  bool filtered = bk[0x128] == 1;
+  if (filtered) book_filtered_ = true;
+  bool filter_line = filtered || book_filtered_;
+  std::string key = std::format("velvet.book.{}.{}.{}.{}", rows->num, sort, (int)filtered, (int)carried);
   book_list_.key = key;
-  b.begin_stop(std::format("velvet.book.{}.{}", rows->num, (int)carried));
+  b.begin_stop(std::format("velvet.book.{}", (int)carried));
   // The title, then how much of the compendium is filled ("Completed 19%": UIVelvetRoomDraw +0x61C, which
   // FUN_141590690 prints).
   std::string title = carried ? strings::kCompendiumCarriedOver.c_str() : strings::kCompendium.c_str();
   if (auto* d = (uint8_t*)draw_.get(); d && *(int32_t*)(d + 0x61C) >= 0 && *(int32_t*)(d + 0x61C) <= 100)
     title += " " + strings::fmt(strings::kCompendiumCompleteFmt, *(int32_t*)(d + 0x61C)) + ".";
-  // The registered-only filter (Tab: UICompleteBook +0x128, 1 on; measured 2026-11-30, the list went from 124 rows to
-  // 4): the title said the same either way. On, the title says so; off again in this opening, it says the list is all.
-  if (bk[0x128] == 1) { title += " " + std::string(strings::kCompendiumRegisteredOnly) + "."; book_filtered_ = true; }
-  else if (book_filtered_) title += " " + std::string(strings::kCompendiumAll) + ".";
   b.push_context(title);
+  // The registered-only filter (Tab / Y: UICompleteBook +0x128, 1 on; measured 2026-11-30, the list went from 124
+  // rows to 4): its line sits above the sort's, so a sort change says the sort alone.
+  if (filter_line) b.push_context(filtered ? std::string(strings::kCompendiumRegisteredOnly) + "." : std::string(strings::kCompendiumAll) + ".");
   if (sort_line) b.push_context(strings::kCompendiumSorts[sort].c_str());
   auto stock = persona::stock();
   for (int i = 0; rows->data && i < rows->num && i < 600; ++i) {
@@ -588,6 +592,7 @@ void VelvetScreen::build_book(ui::GraphBuilder& b) {
   int n = rows->data ? std::min(rows->num, 600) : 0, f = focused_row(key);
   if (f >= 0 && f < n && rows->data[f * kRow + 0x88]) add_walk(b, key, f, n, persona::detail_lines(rows->data + f * kRow + 0x18));
   if (sort_line) b.pop_context();
+  if (filter_line) b.pop_context();
   b.pop_context();
   if (int c = book_list_.cursor(); c >= 0) b.set_start(slot(key, c));
 }

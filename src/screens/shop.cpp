@@ -367,9 +367,12 @@ class ShopScreen : public MenuScreen {
       int mode = modes->data && top >= 0 && top < modes->num ? modes->data[top] : 0;
       // The sell list's category (Q / E; cursor u16 +0x350) is part of its identity: two categories can hold as many.
       int cat = st == 0x14 ? u16(0x350) + u16(0x352) : 0;
-      std::string key = std::format("shop.list.{}.{}.{}.{}", st, member(), cat, rows->num);
+      // The count names the rows (a sale that empties a row rebuilds the list and the focus follows the game's cursor)
+      // but not the stop, so that rebuild says the row alone, not the list's title again.
+      std::string stop = std::format("shop.list.{}.{}.{}", st, member(), cat);
+      std::string key = std::format("{}.{}", stop, rows->num);
       list_.key = key;
-      b.begin_stop(key);
+      b.begin_stop(stop);
       std::string ctx = st == 0x14 ? std::string(strings::kWeaponShopMenu[4]) : st == 0x11 ? std::string(strings::kAntiqueMenu[0]) : mode ? core::shop_mode_name(mode) : std::string();
       if (int who = member(); who && mode >= 1 && mode <= 4) ctx += std::format(", {} {}", strings::kFor, party::name(who));
       // The sell list's category, as its tab title shows it: the ids are a TArray<i32> at +0x340 under the category

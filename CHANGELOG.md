@@ -21,6 +21,8 @@
 
 ### Fixed
 
+- The compendium's registered-only filter (Tab, Y on a controller) says "Registered only" or "All Personas" and the first row, as a new sort does. It read the whole compendium title again, with the filter in the middle of it.
+- A shop's sell list no longer reads its title again when you sell the last of an item: it says the row the cursor lands on.
 - Episode Aigis: the status key during a battle on a floor of its dungeon (its results screen included) names the floor, not "Unknown area".
 - Episode Aigis: auto-walk to the stairs on its dungeon floors no longer says there is no path when approached head-on, and a walk pressed against a breakable object finds its way around it instead of stopping as stuck.
 - The ending's credits: the review key no longer reads the layout codes at their start ("Start, 20, 1"), the credits stop being reported once they end, and on a later playthrough, where Enter pauses them and Tab skips them, the pause is announced.

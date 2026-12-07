@@ -111,7 +111,7 @@ F1 always gives the current screen's keys. These are not described elsewhere her
 - Stats: F (controller: X, Square on PlayStation) adds or removes the focused member: "Junpei joins the party", "Junpei leaves the party". The game allows it only in some places (the dorm, Tartarus's entrance hall, and a few others); elsewhere, such as on Tartarus's floors, it says "The party can't be changed here", and a member who can't join or leave is said so ("Colton can't leave the party"). The change is saved when you close Stats.
 - Camp Persona: H releases a Persona.
 - Quest: X sorts.
-- Compendium: Q and E sort (by Arcana, level or compendium order; a new sort is said), Tab shows registered Personas only, F locks.
+- Compendium: Q and E sort (by Arcana, level or compendium order; a new sort is said), Tab shows registered Personas only (Y on a controller; said as it changes), F locks.
 - Registration: Tab marks, F registers.
 - Fusion Search: Q and E sort (Personas not in the compendium first, by level, or by Arcana; a new sort is said).
 - Shops: Q and E switch member or category, and in a trade list between cards and items.
