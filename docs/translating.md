@@ -5,6 +5,7 @@ looked up, line by line, in a table for the player's language:
 
 - menus, hints and announcements (`src/core/strings.h`),
 - the area descriptions, the dialogue portraits, the looks of Personas and Shadows, the Social Link pictures,
+  the outfits,
 - the audio description of the movies, story scenes and Theurgies (`assets/ad/*.txt`).
 
 In any language but English the audio descriptions are read by the screen reader: the recorded narrator speaks
@@ -54,7 +55,7 @@ Everything is heard through a screen reader, often at speed, by a player who can
 - **Keys.** Keyboard keys keep the names printed on them (Enter, Tab, Shift, Ctrl, Alt, Esc, F1); Space, the arrows,
   Page Up and Page Down as the language usually names them. Controller buttons keep their letters and Xbox names (A, B,
   X, Y, LB, RB, LT, RT, View, Menu); the D-pad and the sticks as the language usually names them.
-- **Descriptions** (areas, portraits, looks, audio description): present tense; the player is "you", in the familiar
+- **Descriptions** (areas, portraits, looks, outfits, audio description): present tense; the player is "you", in the familiar
   form where the language has one. Keep the tone: concrete, saying what is there without opinion (no mood read into
   a face or pose unless the English says it); adult characters described as the English describes them, no more and
   no less.

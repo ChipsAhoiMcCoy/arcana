@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Every outfit has a description: what it looks like, written from the game's own model of that member wearing it, read after the outfit's own line wherever it is listed (Equip, the item list, a shop) and by the description key (Semicolon) on an outfit in the Equip menu, the one worn in the Outfit slot included.
+- The description key works while a newly fused Persona speaks to you, before its page opens: it describes that Persona. It said you were not in a field.
+
+### Changed
+
+- Fuuka's support skills in Tartarus (N) are read first: her line, then the skill under the cursor, then only her SP. The whole party's HP and SP came first and was long to sit through every time; Shift+Apostrophe still reads it.
+
 ## 0.11.0
 
 ### Changed

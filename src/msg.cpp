@@ -509,10 +509,11 @@ static void read_choices(Tick& tk, Seen& s, UObject* sel) {
       if (core::all_filled(ch)) {
         // Under the money panel with a price planned (the TV shop): the price and the wallet first.
         if (idx < ch.size()) {
-          // Under Fuuka's support panel (Tartarus): the party's HP and SP and hers, which the panel shows beside it.
+          // Under Fuuka's support panel (Tartarus): her SP, after the answer, so her skills come first (the whole
+          // party before them was too long, the user, 2026-12-08; Shift+Apostrophe reads it).
           std::string price = stats::price_line(), support = party::support_panel_line();
-          if (!support.empty()) price = price.empty() ? support : price + ". " + support;
-          say_after(price.empty() ? choice_line(ch, idx) : price + ". " + choice_line(ch, idx));
+          std::string line = price.empty() ? choice_line(ch, idx) : price + ". " + choice_line(ch, idx);
+          say_after(support.empty() ? line : line + ". " + support);
         }
         s.sel_obj = list;
       }

@@ -21,10 +21,15 @@
 //     +0x8A marked), ListCursor +0xA4.
 //   Inheritance (step 6): APersonaStatus +0x470 entries of 8 (skill id u16, +6 chosen), count +0x478, index =
 //     +0x484 + +0x488.
+//   The fusion's Persona: UICombine +0x23C, its id +0x23E. FUN_141574cd0 (this = UICombine + 0x28) hands this +0x214
+//     to the animation's request and adds it to the stock (FUN_1412042a0): the Persona that comes out, an accident's
+//     included.
 #include "screens/menu.h"
 #include "screens/util.h"
 #include "screens/persona_status.h"
+#include "screens/velvet.h"
 #include "seh.h"
+#include "core/look_text.h"
 #include "core/strings.h"
 #include "dat.h"
 #include "msg.h"
@@ -39,6 +44,9 @@
 
 namespace p3a::screens {
 using namespace ue;
+
+class VelvetScreen;
+static VelvetScreen* g_velvet = nullptr;   // the one instance (register.cpp), for velvet::fused_persona
 
 class VelvetScreen : public MenuScreen {
   // The lists' row sizes: a Persona row (fusion, the compendium, registration, a recipe's materials), a Special
@@ -199,6 +207,17 @@ class VelvetScreen : public MenuScreen {
       }
       return true;
     };
+  }
+  // The fusion's animation (steps 7 and 8, Igor's cards and then the Persona speaking) until its page opens (9, 10):
+  // the Persona that comes out (the area key while it speaks, 2026-12-08).
+  int fused_persona() {
+    uint8_t* c = cb();
+    int st = step();
+    return scene() == 4 && c && st >= 7 && st <= 10 ? *(uint16_t*)(c + 0x23E) : 0;
+  }
+  std::string appearance() override {
+    if (int id = fused_persona()) return core::look::persona(id);
+    return MenuScreen::appearance();
   }
   const char* id() const override { return "velvet"; }
   int priority() const override { return 19; }
@@ -641,5 +660,13 @@ std::string VelvetScreen::result_bonus() {
   return s;
 }
 
-std::unique_ptr<Screen> make_velvet() { return std::make_unique<VelvetScreen>(); }
+std::unique_ptr<Screen> make_velvet() {
+  auto v = std::make_unique<VelvetScreen>();
+  g_velvet = v.get();
+  return v;
+}
+
+namespace velvet {
+int fused_persona() { return g_velvet ? g_velvet->fused_persona() : 0; }
+}  // namespace velvet
 }  // namespace p3a::screens

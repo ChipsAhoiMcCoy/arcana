@@ -13,7 +13,9 @@ std::string stats(const Info& in);                // ", attack 60, accuracy 95" 
 std::string effect(const Info& in);               // the Effect panel: ", effect +30 HP, Strength +1", empty for none
 std::string name_of(int id);                      // an item's English name by id, empty if unknown
 int owned(const Info& in);                         // how many the player carries, -1 if unknown
-std::string help(int id);                          // its help line (BMD_Item<category>Help; a skill card: its skill's, and cost), empty if unknown
+std::string help(int id);                          // its help line (BMD_Item<category>Help; a skill card: its skill's, and cost), empty if unknown;
+                                                   // an outfit's ends with outfit_look
+std::string outfit_look(int id);                   // what an outfit (Costume item) looks like (core/outfit_text), "" for anything else
 int card_skill(int id);                            // the battle skill a skill card teaches, 0 if the id is not a skill card
 std::string labelled(int id, const std::string& name);   // a skill card's name as one ("Maragi skill card")
 std::string labelled_pickup(const std::string& name);    // a drawn pickup's name, labelled by the ids queued last (game thread)

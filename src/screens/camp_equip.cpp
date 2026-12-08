@@ -143,7 +143,9 @@ class CampEquip : public MenuScreen {
       for (int i = 0; i < 5; ++i) {
         int w = worn(who, i);
         std::string label = std::format("{}: {}", strings::kEquipSlots[i], w >= 0 ? gear_line(w) : std::string(strings::kEmptySlot));
-        b.add_item(slot(key, i), game_item(slot_, i, [label] { return label; }));
+        auto v = game_item(slot_, i, [label] { return label; });
+        if (w >= 0) v->appearance = [w] { return items::outfit_look(w); };   // the area key on the worn outfit
+        b.add_item(slot(key, i), v);
       }
       b.pop_context();
       if (int c = slot_.cursor(); c >= 0) b.set_start(slot(key, c));
@@ -168,7 +170,8 @@ class CampEquip : public MenuScreen {
       // equipped item's while its slot is highlighted in the slot list), so a drawn-page read missed it.
       std::string help = items::help(id);
       auto v = game_item(gear_, i, [label] { return label; });
-      buffer_with(v, [help] { return help; });
+      buffer_with(v, [help] { return help; });   // an outfit's ends with what it looks like (items::outfit_look)
+      v->appearance = [id] { return items::outfit_look(id); };   // the area key: the outfit alone
       b.add_item(slot(key, i), v);
     }
     b.pop_context();

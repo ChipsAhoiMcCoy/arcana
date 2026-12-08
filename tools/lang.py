@@ -130,7 +130,7 @@ def catalogue():
     for s in c_literals(os.path.join(ROOT, "src", "core", "strings.h")):
         if spoken(s):
             add("strings", s)
-    for name in ("area", "look", "portrait", "tutorial"):
+    for name in ("area", "look", "portrait", "outfit", "tutorial"):
         for s in c_literals(os.path.join(ROOT, "src", "core", f"{name}_entries.inc")):
             if spoken(s, 3):
                 add(name + "s", s)

@@ -11,6 +11,7 @@
 #include "msg.h"
 #include "core/area_text.h"
 #include "core/lang.h"
+#include "core/look_text.h"
 #include "core/strings.h"
 #include "devserver.h"
 #include "calendar.h"
@@ -18,6 +19,7 @@
 #include "portrait.h"
 #include "screens/battle_details.h"
 #include "screens/menu.h"
+#include "screens/velvet.h"
 #include "seh.h"
 #include "speech.h"
 #include "ue/scan.h"
@@ -96,10 +98,12 @@ static ca::Scene scene(std::vector<std::string>* levels_out = nullptr) {
 }
 
 // A Persona or Shadow in focus: a battle's target or member (their Persona), a fusion's result, a compendium or
-// fusion list row, any Persona status page (core/look_text: the words). "" when none is in focus.
+// fusion list row, any Persona status page (core/look_text: the words), or the Persona a fusion just made while it
+// speaks (its window is over the Velvet Room, which has no focus then). "" when none is in focus.
 static std::string appearance() {
   if (screens::MenuScreen* m = screens::menu::active())
     if (std::string a = m->appearance(); !a.empty()) return a;
+  if (int id = screens::velvet::fused_persona()) return core::look::persona(id);
   return screens::battle_details::appearance();
 }
 

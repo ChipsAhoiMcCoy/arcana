@@ -3,6 +3,7 @@
 // gives them by item name.
 #include "items.h"
 #include "bmdfile.h"
+#include "core/outfit_text.h"
 #include "core/strings.h"
 #include "devserver.h"
 #include "flow.h"
@@ -168,7 +169,15 @@ std::string help(int id) {
   auto f = bmdfile::load(std::format("BMD_Item{}Help", category).c_str());
   if (!f || !f->ok || i >= (int)f->dialogs.size() || f->dialogs[i].pages.empty()) return {};
   std::string t = bmdfile::text(f->dialogs[i].pages[0]);
-  return t.starts_with("\xE6\x9C\xAA\xE4\xBD\xBF\xE7\x94\xA8") ? std::string() : t;   // "unused" in Japanese
+  if (t.starts_with("\xE6\x9C\xAA\xE4\xBD\xBF\xE7\x94\xA8")) return {};   // "unused" in Japanese
+  // An outfit: what it looks like after its own line, wherever it is listed (Equip, the item list, a shop, a gift
+  // list; the user's call, 2026-12-08).
+  if (std::string look = outfit_look(id); !look.empty()) t += (t.empty() ? "" : " ") + look;
+  return t;
+}
+
+std::string outfit_look(int id) {
+  return id >= 0 && (id >> 12) == 8 ? core::outfit::describe(id & 0xFFF) : std::string();
 }
 
 std::string labelled(int id, const std::string& name) {

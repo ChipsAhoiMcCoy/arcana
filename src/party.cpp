@@ -202,8 +202,8 @@ void tick() {
 }
 
 // The support party panel: Fuuka's support talk in Tartarus (BF_FldSupport_Tactics SUB_FUKA_SKILL) shows every
-// member's HP and SP and her own SP beside her skill list, and the choice list under it says the party (msg.cpp), as
-// the money panel's price. The panel (AUIMiscSupportPartyPanel, one actor in the persistent level that outlives each
+// member's HP and SP and her own SP beside her skill list, and the choice list under it says her SP after its first
+// answer (msg.cpp). The panel (AUIMiscSupportPartyPanel, one actor in the persistent level that outlives each
 // talk) keeps its task state at +0x294: 1 opening, 3 up, 4 closing, 5 closed (seen 2026-11-29). The game opens it
 // with her list (in the frame the list is first read, each time the list comes back) and hides it when the list
 // closes; it alone says when the party is on screen. The script's OPEN_SUPPORT_PARTY_PANEL and
@@ -224,8 +224,14 @@ static void support_tick() {
     g_panel_state = state;
   }
 }
+// Only the navigator's SP, which pays for the skills listed (each with its cost): the whole party before her skills
+// was too long to sit through on every opening (the user, 2026-12-08). Shift+Apostrophe still reads it all.
 std::string support_panel_line() {
-  return !screens::loading() && panel_up(panel_state()) ? summary() : std::string{};
+  if (screens::loading() || !panel_up(panel_state())) return {};
+  int nav = navigator();
+  Member m;
+  if (!joined(nav) || !member(nav, m)) return {};
+  return std::format("{}, {}, {} {}", m.name, strings::kNavigator, strings::kSP, m.max_sp > 0 ? strings::of(m.sp, m.max_sp) : std::to_string(m.sp));
 }
 
 void install() {
