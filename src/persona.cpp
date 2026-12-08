@@ -284,10 +284,25 @@ void install() {
     // /persona the hero's stock | ?id=N one Persona's data
     int id = (int)dev::arg_int(r, "id", -1);
     std::string find = dev::arg(r, "find");
-    bool learn = dev::has(r, "learn"), levelup = dev::has(r, "levelup");
+    bool learn = dev::has(r, "learn"), levelup = dev::has(r, "levelup"), book = dev::has(r, "book");
     int set_slot = (int)dev::arg_int(r, "slot", -1);
     std::string set_skills = dev::arg(r, "skills");
-    return dev::on_game([id, find, learn, levelup, set_slot, set_skills] {
+    return dev::on_game([id, find, learn, levelup, book, set_slot, set_skills] {
+      if (book) {   // ?book=1: the main story's compendium, every registered Persona at its registered level. UGlobalWork
+                    // +0x4EA4 + id * 0x30, an entry like the stock's (+0 flags, bit 1 registered; +2 id, +4 level).
+        uint8_t* gw = party::global_work();
+        if (!gw) return std::string("no save data\n");
+        std::string s;
+        int n = 0;
+        for (int i = 1; i < 600 && record(i); ++i) {
+          const uint8_t* e = gw + 0x4EA4 + i * 0x30;
+          if (!(*(uint16_t*)e & 1)) continue;
+          ++n;
+          s += std::format("{} {}, {}, level {} (base {})\n", i, name(*(uint16_t*)(e + 2)),
+                           social::arcana_name(arcana(i)), *(uint16_t*)(e + 4), base_level(i));
+        }
+        return std::format("{} registered\n", n) + s;
+      }
       if (set_slot >= 0 && !set_skills.empty()) {   // ?slot=N&skills=a,b,..: that stock entry's eight skills (dev)
         auto* e = (uint8_t*)stock_entry(set_slot);
         if (!e) return std::string("no such slot\n");
