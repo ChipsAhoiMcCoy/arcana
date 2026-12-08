@@ -357,6 +357,6 @@ void install() {
       for (auto& o : stock()) s += std::format("  slot {} id {} {}\n", o.slot, o.id, describe(o.id, o.level));
       return s;
     });
-  }, "the hero's Persona stock | ?id=N one Persona | ?learn=1 the equipped one 1 EXP short of its next skill | ?levelup=1 of its next level | ?slot=N&skills=a,b,.. set a stock entry's skills (dev)");
+  }, "the hero's Persona stock | ?book=1 the compendium's registered Personas and levels | ?id=N one Persona | ?learn=1 the equipped one 1 EXP short of its next skill | ?levelup=1 of its next level | ?slot=N&skills=a,b,.. set a stock entry's skills (dev)");
 }
 }  // namespace p3a::persona
