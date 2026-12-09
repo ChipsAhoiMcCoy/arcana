@@ -317,6 +317,9 @@ TEST_CASE("boss_trigger: the boxes on the way to a full moon's boss") {
 TEST_CASE("boss_trigger: named ones too (9/5 Club Escapade, 10/4 station)") {
   CHECK(boss_trigger("BP_FldHitActor_103_101_Shadow_H0_Play_C"));
   CHECK(boss_trigger("BP_FldHitActor_105_102_Shadow_H0_Play_C"));
+  // The first night's walk home starts on the station's box: no fight there then.
+  CHECK_FALSE(boss_trigger("BP_FldHitActor_105_102_Shadow_H0_Play_C", true));
+  CHECK(boss_trigger("BP_FldHitActor_103_101_Shadow_H0_Play_C", true));
 }
 
 TEST_CASE("dead_hit: named boxes whose script does nothing") {

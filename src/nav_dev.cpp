@@ -109,6 +109,62 @@ void install_dev() {
     });
     return *out;
   }, "field strike in Tartarus (dev)");
+  dev::route("/reach", [](const dev::Request& r, int&) {
+    // Every listed thing as the walk's cut-off test sees it from here (walk_to: the navmesh path, its fallback to the
+    // navmesh beside the thing, partial or not, and path_ends_at), with the thing's trigger and where the path stops.
+    const std::string kinds = dev::arg(r, "all") == "1" ? "" : "Exit Event Thing Door Way Fragment";
+    if (dev::has(r, "from")) {
+      // ?from=x,y,z&obj=N: the walk-on test (walks_on_into) from that floor point into the thing's trigger
+      int obj = (int)dev::arg_int(r, "obj", -1);
+      FVector from{};
+      sscanf_s(dev::arg(r, "from").c_str(), "%f,%f,%f", &from.x, &from.y, &from.z);
+      return dev::on_game([obj, from] {
+        ue::UObject* t = ue::object_at(obj);
+        if (!t || !ue::is_a(t, "Actor")) return std::string("no actor\n");
+        std::string why;
+        bool ok = walks_on_into(goal_of(t), from, &why);
+        return std::format("walks on from ({:.0f}, {:.0f}, {:.0f}) into {}: {}{}\n", from.x, from.y, from.z, ue::name_of(t), ok, ok ? "" : " (" + why + ")");
+      });
+    }
+    return dev::on_game([kinds] {
+      FVector me;
+      if (!world::player_location(me)) return std::string("no player\n");
+      std::string s = std::format("from ({:.0f}, {:.0f}, {:.0f})\n", me.x, me.y, me.z);
+      static const char* const kKind[] = {"Exit", "Person", "Shop", "Door", "Thing", "Enemy", "Event", "Fragment", "Way"};
+      for (const poi::Poi& p : poi::scan(30000.0f, true)) {
+        const char* kn = kKind[(int)p.kind];
+        if (!kinds.empty() && kinds.find(kn) == std::string::npos) continue;
+        ue::UObject* t = p.obj.resolve();
+        if (!t) continue;
+        FVector at = world::actor_location(t), beside{};
+        core::Box box{};
+        const bool boxed = trigger_box(t, box);
+        bool partial = false;
+        auto path = world::find_path(world::path_start(me), at, &partial);
+        bool fell_back = false;
+        if (path.empty() && world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f)) {
+          path = world::find_path(world::path_start(me), beside, &partial);
+          fell_back = true;
+        }
+        const bool ends = path_ends_at(path, t, at);
+        s += std::format("#{} [{}] {} {:.0f} m: {} pts{}{} ends_at={}", p.obj.index, kn, p.name, flat(me, at) / 100.0f, path.size(),
+                         partial ? " PARTIAL" : "", fell_back ? " (via navmesh beside)" : "", ends);
+        if (!path.empty())
+          s += std::format(" end ({:.0f}, {:.0f}, {:.0f}) {:.0f} cm flat, dz {:.0f}", path.back().x, path.back().y, path.back().z,
+                           flat(path.back(), at), path.back().z - at.z);
+        s += std::format("  at ({:.0f}, {:.0f}, {:.0f})", at.x, at.y, at.z);
+        if (boxed)
+          s += std::format(" box ({:.0f}, {:.0f}, {:.0f}) ext ({:.0f}, {:.0f}, {:.0f}) sphere {:.0f}", box.center.x, box.center.y, box.center.z,
+                           box.extent.x, box.extent.y, box.extent.z, box.sphere);
+        if (ue::UObject* d = device_of(t)) s += " in " + ue::name_of(ue::class_of(d));
+        // What the route ping says (unreachable: no path, or one ending away from it, beyond 25 m)
+        s += !ends && flat(me, at) >= 2500.0f ? "  UNREACHABLE" : "";
+        if (std::string why; !ends && !path.empty() && !walks_on_into(goal_of(t), path.back(), &why)) s += " (walking on: " + why + ")";
+        s += partial && !ends ? "  CUT OFF\n" : "\n";
+      }
+      return s;
+    });
+  }, "[?all=1] every listed thing (exits, events, things; all=1 people too) as the walk's cut-off test sees it (dev)");
   dev::route("/nav", [](const dev::Request& r, int&) {
     if (dev::has(r, "walk")) {
       int obj = (int)dev::arg_int(r, "walk", -1);

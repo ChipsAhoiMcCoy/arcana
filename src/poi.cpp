@@ -287,6 +287,8 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     if (!guarded([&] { v = world::actor_location(a); })) return true;
     return std::sqrt((v.x - me.x) * (v.x - me.x) + (v.y - me.y) * (v.y - me.y) + (v.z - me.z) * (v.z - me.z)) > list_radius;
   };
+  // The first night's walk from the station to the dorm (core::boss_trigger).
+  const bool opening_walk = flag_on("FLD_NOW_STATION_TO_DORMITORY");
   std::map<UObject*, std::string> chests;   // a chest's hit -> its dungeon object's type
   for (UObject* o : live("FldDungeonObjectActor")) {
     auto* hits = field<TArray<UObject*>>(o, "m_pHitActorList");
@@ -375,7 +377,7 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
       else if (bp == "BP_FldHit_Tartarus_FBD_Encount_C") add(a, Kind::Event, strings::kPoiLargeShadow.c_str(), false, true);
       // A full moon's boss: the box on the way to it (the Moonlight Bridge's, 13 m up the bridge, was not listed
       // while the party stood nearby, 2026-11-24). It goes once the fight is won (the field changes).
-      else if (core::boss_trigger(bp)) add(a, Kind::Event, strings::kPoiLargeShadow.c_str());
+      else if (core::boss_trigger(bp, opening_walk)) add(a, Kind::Event, strings::kPoiLargeShadow.c_str());
       // 5/9's overhead bridge: of its unnamed boxes only this one leads on, into the monorail (CALL_FIELD(302, 102));
       // the others turn the party back. Listed as an exit (it was one of five "Event" boxes, 2026-11-24).
       else if (way_on) add(a, Kind::Exit, strings::kPoiIntoMonorail.c_str(), false, true);
@@ -485,7 +487,8 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // A named spot that starts a full moon's boss fight (9/5's Club Escapade door, 10/4's way to the station plaza:
     // Fuuka's "Are you ready?"): it says so after its name and Events lists it too, as the objective's mark is.
     if (!out.empty() && out.back().obj == WeakObj::of(a) &&
-        (core::boss_trigger(name_of(get<UObject*>(a, "mKeyPushBluePrint_"))) || core::boss_trigger(name_of(get<UObject*>(a, "mOverlapBluePrint_"))))) {
+        (core::boss_trigger(name_of(get<UObject*>(a, "mKeyPushBluePrint_")), opening_walk) ||
+         core::boss_trigger(name_of(get<UObject*>(a, "mOverlapBluePrint_")), opening_walk))) {
       Poi& p = out.back();
       p.objective = true;
       p.state = p.state.empty() ? std::string(strings::kPoiLargeShadow) : p.state + ", " + strings::kPoiLargeShadow.c_str();
@@ -523,7 +526,13 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     const bool walk_into = get<UObject*>(a, "mOverlapBluePrint_") && !get<UObject*>(a, "mKeyPushBluePrint_");
     if (walk_into) {
       const size_t had = out.size();
-      add(a, Kind::Person, npc_name(a), true, true);
+      // Aigis is not named yet: the story calls her a mysterious girl until she introduces herself after the chase.
+      // Her name row (KIN_00021000) is one the game never shows here; the list said "Aigis" (a player's report,
+      // 2026-12-09). The game's own "Girl" (KIN_00012700), in every language.
+      std::string who = npc_name(a);
+      if (get<int32_t>(a, "mMajorID_", -1) == 21)
+        if (std::string girl = kin_name({"DT_FldNpcName"}, 12700); !girl.empty()) who = girl;
+      add(a, Kind::Person, who, true, true);
       if (out.size() > had) {
         Poi& p = out.back();
         p.objective = true;

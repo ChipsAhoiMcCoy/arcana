@@ -31,6 +31,9 @@ Goal goal_of(ue::UObject* t);
 bool sweep_reaches(const Goal& g, const FVector& from, const FVector& me, float radius, float half,
                    std::vector<ue::UObject*>& people);
 std::vector<FVector> find_entries(const Goal& g, const FVector& me, std::string* report = nullptr);
+ue::UObject* device_of(ue::UObject* thing);   // the solid device a hit stands inside (a teleporter), or null
+// From where a navmesh path stops, the hero walks on straight into the goal's trigger over the ground (`why`: what stops him).
+bool walks_on_into(const Goal& g, const FVector& end, std::string* why = nullptr);
 bool body_plan(const Goal& g, const FVector& me, std::vector<FVector>& out, std::string* report = nullptr, bool past_people = false);
 
 void dev_past_now();             // the walk under way plans its way past what blocks it at once (to_past), to test it

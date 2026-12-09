@@ -320,11 +320,39 @@ static bool end_in_trigger(const Box& b, const FVector& end) {
   hero_body(radius, half);
   return core::sphere_meets_body(b.center, b.sphere + 50.0f, world::vec3(FVector{end.x, end.y, end.z + half}), radius, half);
 }
+// The solid device a hit stands inside, when it has one: a Tartarus teleporter's 64 cm trigger (BP_DHIT_BOX) is a child
+// actor of the teleporter (BP_DOBJ_TraDev), between its walls and pillars, with a nav area round it that keeps the
+// navmesh off. Only a dungeon object (FldDungeonObjectActor: a teleporter, a chest): a floor's stairs are children of
+// the whole room piece they stand in (BP_DPART_03_11_01, 32 x 54 m).
+ue::UObject* device_of(ue::UObject* thing) {
+  ue::UObject* d = thing ? ue::call_ret<ue::UObject*>(thing, "GetParentActor") : nullptr;
+  return d && d != thing && ue::is_a(d, "FldDungeonObjectActor") ? d : nullptr;
+}
+// The path ends where the walk gets into the device from: the hero standing at its end runs straight into the trigger,
+// or the walk's own ways in (find_entries) are walked to from there. The navmesh stops round a teleporter 2.1 m from
+// its trigger at Tartarus' entrance and 3.4 m on Tziah 126, past the 3 m allowed below: the path (complete, not
+// partial) was taken for one ending away from it, and the route ping called the teleporter unreachable from anywhere
+// on the floor, and a walk from farther than 25 m was refused as cut off (the player's game, 2026-12-08).
+static bool ends_against_device(ue::UObject* thing, const FVector& end) {
+  if (!device_of(thing)) return false;
+  Goal g = goal_of(thing);
+  // Its ways in stand at most 3.3 m out from its middle (find_entries): a path ending farther off is not at it.
+  if (!g.has_box || flat(end, centre(g)) > 450.0f || std::fabs(end.z - g.box.center.z) > 250.0f) return false;
+  float radius, half;
+  hero_body(radius, half);
+  const FVector stand{end.x, end.y, end.z + half};
+  std::vector<ue::UObject*> people;
+  return sweep_reaches(g, stand, stand, radius, half, people) || !find_entries(g, stand).empty();
+}
+bool walks_on_into(const Goal& g, const FVector& end, std::string* why);
 bool path_ends_at(const std::vector<FVector>& path, ue::UObject* thing, const FVector& at) {
   if (path.empty()) return false;
   const FVector& end = path.back();
   if (Box b{}; thing && trigger_box(thing, b) && end_in_trigger(b, end)) return true;
-  return flat(end, at) <= 300.0f && std::fabs(end.z - at.z) <= 250.0f;
+  if (flat(end, at) <= 300.0f && std::fabs(end.z - at.z) <= 250.0f) return true;
+  if (ends_against_device(thing, end)) return true;
+  // Where the navmesh stops short of the thing and the hero walks on into it (walks_on_into).
+  return thing && walks_on_into(goal_of(thing), end, nullptr);
 }
 
 // Arrived = inside the trigger; a target without one = close to its location.
@@ -373,6 +401,64 @@ bool sweep_reaches(const Goal& g, const FVector& from, const FVector& me, float 
   world::Hit hit = sweep_body(from, centre(g), me, radius, half, people);
   if (hit.start_inside) return false;
   return !hit.hit || reaches(g, FVector{hit.location.x, hit.location.y, me.z});
+}
+
+// ---- where the navmesh stops short ----
+// The navmesh's path can stop short of a thing the hero walks to without trouble, and the walk was refused as cut off
+// ("No path"), the route ping saying unreachable:
+// - Recast searches a fixed pool of nodes, and a missing person's body marks the navmesh round her as an obstacle
+//   (BP_FldMisNPC_*: a capsule scaled 2.5 with NavArea_Obstacle, a cost of 1,000,000 to cross). Standing across the
+//   only way to a floor's stairs, she made the search spend its pool on the rest of the floor: the path stopped 5 m
+//   short, beside her, from 61 m off and from 38 m (a player's log, 2026-12-08). The player walked on, into her (her
+//   rescue started), and up the stairs. A breakable is marked the same way.
+// - A block's last floor (Tziah 144, 172, Harabah 198) has a staircase up the navmesh does not climb: the path stops at
+//   its foot, 2.7 m outside the stairs' 7 m round trigger (the floor sweep, 2026-12-09).
+// So, from where the path stops, the hero walks on in a straight line over the ground as it is: every 25 cm the floor
+// under the line (a line traced down), each rise no more than his movement steps up (MaxStepHeight), no drop deeper
+// than 3 m, and his body swept from each point to the next above that floor, people looked past. In the thing's
+// trigger at some point: the path ends at it. A wall, a ledge, a gap or a climb on the way: it does not. The Monad
+// Passages' sections, 8 m above or below one another, stay cut off.
+constexpr float kWalkOnCm = 1500.0f;   // the farthest the hero is asked to walk on past the navmesh
+static float step_height() {
+  ue::UObject* cmc = ue::get<ue::UObject*>(world::player(), "CharacterMovement");
+  float* h = cmc ? ue::field<float>(cmc, "MaxStepHeight") : nullptr;
+  return h && *h > 5.0f && *h < 100.0f ? *h : 45.0f;
+}
+bool walks_on_into(const Goal& g, const FVector& end, std::string* why) {
+  auto no = [&](std::string w) { if (why) *why = std::move(w); return false; };
+  const FVector c = centre(g);
+  const float len = flat(end, c);
+  if (len > kWalkOnCm) return no("too far");
+  float radius, half;
+  hero_body(radius, half);
+  const float step = step_height(), h = std::max(radius + 1.0f, half - 30.0f);
+  std::vector<ue::UObject*> people;
+  // The floor under the path's end as the hero stands on it: the navmesh lies within a cell's height of it (on steps,
+  // under their edges).
+  world::Hit at_end = world::line(FVector{end.x, end.y, end.z + step + 5.0f}, FVector{end.x, end.y, end.z - 100.0f}, "Pawn", &people);
+  if (!at_end.hit) return no("no floor at the path's end");
+  FVector floor{end.x, end.y, at_end.location.z};
+  if (reaches(g, FVector{floor.x, floor.y, floor.z + half})) return true;
+  const int n = std::max(1, static_cast<int>(len / 25.0f));
+  for (int i = 1; i <= n; ++i) {
+    const float k = static_cast<float>(i) / n;
+    const float x = end.x + (c.x - end.x) * k, y = end.y + (c.y - end.y) * k;
+    // The floor there: down from a step above this one. Something higher than a step (a wall, a ledge) stands in the
+    // line's way from its start, and no floor within 3 m below is a drop.
+    world::Hit fl = world::line(FVector{x, y, floor.z + step + 5.0f}, FVector{x, y, floor.z - 300.0f}, "Pawn", &people);
+    if (!fl.hit || fl.start_inside || fl.distance < 1.0f)
+      return no(std::format("{} at ({:.0f}, {:.0f}): {}", fl.hit ? "a rise past a step" : "no floor within 3 m", x, y,
+                            fl.hit ? ue::name_of(fl.actor) : std::string()));
+    const FVector next{x, y, fl.location.z};
+    // The body from the last point to this one, as sweep_body carries it: lifted over the steps.
+    world::Hit body = sweep_off_contact(FVector{floor.x, floor.y, floor.z + half + 10.0f}, FVector{next.x, next.y, next.z + half + 10.0f},
+                                        radius, h, &people);
+    if (body.hit) return no(std::format("the body meets {} at ({:.0f}, {:.0f}, {:.0f})", body.actor ? ue::name_of(body.actor) : std::string("?"),
+                                        body.location.x, body.location.y, body.location.z));
+    floor = next;
+    if (reaches(g, FVector{floor.x, floor.y, floor.z + half})) return true;
+  }
+  return no("never in the trigger");
 }
 
 // A standing point outside each way in, the shortest walk first. Empty: no side is open (or every side is).
@@ -584,7 +670,10 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
     // body's way out over the stairs down (2026-11-16); the navmesh's path goes round by the landing.
     Goal g = goal_of(t);
     bool under = !path.empty() && (g.has_box ? end_in_trigger(g.box, path.back()) : flat(path.back(), at) < kArrive);
-    plan_body = path.empty() || (partial && !under);
+    // A path that stops where the hero walks straight on into the thing (walks_on_into: up steps the navmesh leaves
+    // out, past a missing person) is walked as it is: the body's own plan keeps level and found nothing up the steps
+    // to a floor's stairs (a player's log, 2026-12-08).
+    plan_body = path.empty() || (partial && !under && !walks_on_into(g, path.back()));
   } else if (t) {
     // Farther off, in a part of the map no navmesh joins to this one: the navmesh's path is partial and stops at the
     // nearest point of the hero's own part. Walked, it led to that point and on straight at the thing, into the wall

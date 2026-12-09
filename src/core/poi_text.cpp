@@ -53,7 +53,7 @@ bool dead_hit(const std::string& overlap_class) {
   return overlap_class == "BP_FldHitActor_102_102_Shadow_H7_Play_C" || overlap_class == "BP_FldHitActor_302_102_H12_Play_C";
 }
 
-bool boss_trigger(const std::string& overlap_class) {
+bool boss_trigger(const std::string& overlap_class, bool opening_walk) {
   static const std::set<std::string> bosses = {
     "BP_FldAreaChange_302_102_H24_Play_C",   // 5/9, the monorail
     "BP_FldHitActor_103_101_Shadow_H0_Play_C",   // 9/5, Club Escapade's door (named: says it after its name)
@@ -63,6 +63,9 @@ bool boss_trigger(const std::string& overlap_class) {
     "BP_FldHitActor_305_101_H17_Play_C",     // 8/6, the base
     "BP_FldHitActor_308_101_H0_Play_C",      // 11/3, the Moonlight Bridge
   };
+  // The new game's first walk starts on the 10/4 box: "Iwatodai Station, Large Shadow" under Events gave away the
+  // October fight (a player's report, 2026-12-09).
+  if (opening_walk && overlap_class == "BP_FldHitActor_105_102_Shadow_H0_Play_C") return false;
   return bosses.count(overlap_class) > 0;
 }
 

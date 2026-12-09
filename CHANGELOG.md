@@ -11,6 +11,13 @@
 
 - Fuuka's support skills in Tartarus (N) are read first: her line, then the skill under the cursor, then only her SP. The whole party's HP and SP came first and was long to sit through every time; Shift+Apostrophe still reads it.
 
+### Fixed
+
+- The new game's first walk no longer lists a later boss fight's marker under Events at Iwatodai Station: the game only uses that spot as the way out during that walk.
+- A story character met before they have introduced themselves is listed as the game names them on screen, not by the name they give later.
+- Auto-walk to a teleporter in Tartarus (the entrance hall's, and the ones on its floors) arrives instead of saying the way is cut off or the sonar calling it unreachable.
+- Auto-walk to a floor's stairs when a missing person stands on or beside them (or anything else the navigation map routes around) walks on up the steps into the stairs instead of stopping short or calling them cut off.
+
 ## 0.11.0
 
 ### Changed

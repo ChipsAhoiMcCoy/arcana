@@ -27,7 +27,9 @@ std::string story_scene(const std::string& actor_name);
 // Whether a walk-in box with no name starts a full moon's boss fight, by its overlap blueprint's class: the box on the
 // way to the large Shadow (BF_FldHit_MoonLightBridge FLDHIT_000: Fuuka's "Are you ready?", then FLD_START_BOSS(8)),
 // one per operation whose script runs FLD_START_BOSS. A named one (the 10/4 station exit) is listed by its name.
-bool boss_trigger(const std::string& overlap_class);
+// opening_walk: FLD_NOW_STATION_TO_DORMITORY is on (the first night's walk from the station to the dorm). The 10/4
+// box stands in the same Dark Hour station and is then only the way out (BF_FldHit_IwatoStationArcade FLDHIT_000).
+bool boss_trigger(const std::string& overlap_class, bool opening_walk = false);
 // Whether a story trigger's walk-in box starts its scene: the H0 box (BP_FldHitActor_299_Jin_H0_Play_C). Its others
 // only turn the party back (Jin's "stoper": "There's no time to look back."; Elizabeth's H1).
 bool story_start(const std::string& overlap_class);
