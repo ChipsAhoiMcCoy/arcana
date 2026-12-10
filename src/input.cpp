@@ -148,6 +148,12 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
       // Here, as the game first reads the press: before anything the press makes the mod or the game say.
       if (st->Gamepad.wButtons & ~g_real_buttons) speech::player_pressed(false);
       g_real_buttons = st->Gamepad.wButtons;
+      // A trigger is analog: pulled past the game's threshold, it is a press too (RT opened Theurgy and its title
+      // queued, as if the game had opened the list by itself: the player's report, 2026-12-09).
+      static bool lt_was = false, rt_was = false;
+      bool lt = st->Gamepad.bLeftTrigger > kTriggerDown, rt = st->Gamepad.bRightTrigger > kTriggerDown;
+      if ((lt && !lt_was) || (rt && !rt_was)) speech::player_input();
+      lt_was = lt; rt_was = rt;
       st->Gamepad.wButtons &= ~(g_swallow | g_swallow_prompt);
     } else {
       g_real_buttons = 0;

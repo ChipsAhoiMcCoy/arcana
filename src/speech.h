@@ -23,6 +23,9 @@ void player_pressed(bool keyboard);
 // said is something the player has not moved past (the level-up line under the Persona stock notice, a description),
 // and the new line follows it (players' reports, 2026-12-09). Focus moves are the player's and interrupt as ever.
 bool moved_on();
+// A press that counts for moved_on without stopping the speech: a trigger (RT opens Theurgy in battle; both held open
+// the mod layer, which must not cut off what is being read).
+void player_input();
 uint64_t count();      // lines spoken so far (a reader can tell whether anything else spoke since its last line)
 int speaking();         // 1 speaking, 0 quiet, -1 the backend cannot tell (or muted)
 const char* backend_name();

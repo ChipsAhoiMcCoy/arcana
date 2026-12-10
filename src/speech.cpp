@@ -106,6 +106,7 @@ std::vector<uint64_t> bench(int n) {
 }
 
 void stop() { std::lock_guard lk(g_mu); if (g_backend && !g_muted) prism_backend_stop(g_backend); }
+void player_input() { ++g_presses; }
 void player_pressed(bool keyboard) {
   ++g_presses;
   if (keyboard && !g_engine) return;
