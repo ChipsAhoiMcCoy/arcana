@@ -285,9 +285,9 @@ class ConfigScreen : public MenuScreen {
       bool fav = dlg.favorite(c);
       int preview = dlg.previewing();
       if (dlg.d && dlg.d == bgm_seen_dialog_) {
-        if (set != bgm_set_) { if (c >= 0) say(bgm_entry(d, c), true); }
-        else if (c >= 0 && c == bgm_seen_row_ && fav != bgm_seen_fav_) say(fav ? strings::kFavorite.c_str() : strings::kBgmUnfavorited.c_str(), true);
-        else if (preview != bgm_seen_preview_) say(preview >= 0 ? strings::kBgmPlaying.c_str() : strings::kBgmStopped.c_str(), true);
+        if (set != bgm_set_) { if (c >= 0) say(bgm_entry(d, c), speech::Player); }
+        else if (c >= 0 && c == bgm_seen_row_ && fav != bgm_seen_fav_) say(fav ? strings::kFavorite.c_str() : strings::kBgmUnfavorited.c_str(), speech::Player);
+        else if (preview != bgm_seen_preview_) say(preview >= 0 ? strings::kBgmPlaying.c_str() : strings::kBgmStopped.c_str(), speech::Player);
       }
       bgm_seen_dialog_ = dlg.d;
       bgm_set_ = set;

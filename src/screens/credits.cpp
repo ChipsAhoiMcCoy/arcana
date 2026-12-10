@@ -97,8 +97,8 @@ class CreditsScreen : public Screen {
   void tick() override {
     if (paused_ < 0 && !keys_known()) return;
     int p = controllable() && paused() ? 1 : 0;
-    if (paused_ < 0) speech::speak(state_line(), true);
-    else if (p != paused_) speech::speak(p ? strings::kCreditsPaused() : strings::kCreditsResumed, true);
+    if (paused_ < 0) speech::speak(state_line(), speech::Game);
+    else if (p != paused_) speech::speak(p ? strings::kCreditsPaused() : strings::kCreditsResumed, speech::Player);
     paused_ = p;
   }
   std::string describe() override {

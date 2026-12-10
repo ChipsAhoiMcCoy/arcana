@@ -341,7 +341,7 @@ constexpr int kCueBuzzer = 8;   // the game's refusal (a list entry that cannot 
 static void start_capture(int i) {
   g_capture = i;
   voice::play_system_sound(voice::CueDecide);
-  speech::speak(std::format("{} {}. {}", strings::kKeysPress, keys::binding_help(i), strings::kKeysPressCancel()), true);
+  speech::speak(std::format("{} {}. {}", strings::kKeysPress, keys::binding_help(i), strings::kKeysPressCancel()), speech::Player);
 }
 
 // ". Next point of interest moves to Period": each listed binding a change moved.
@@ -352,11 +352,11 @@ static std::string moved_text(const std::vector<int>& moved) {
 }
 
 static void reset_one(int i) {
-  if (keys::binding_default(i)) { voice::play_system_sound(kCueBuzzer); speech::speak(std::format("{}, {}", keys::binding_key(i), strings::kKeysAlreadyDefault), true); return; }
+  if (keys::binding_default(i)) { voice::play_system_sound(kCueBuzzer); speech::speak(std::format("{}, {}", keys::binding_key(i), strings::kKeysAlreadyDefault), speech::Player); return; }
   std::vector<int> moved;
   if (keys::reset_binding(i, moved) != keys::Rebind::Done) { voice::play_system_sound(kCueBuzzer); return; }
   voice::play_system_sound(voice::CueOption);
-  speech::speak(std::format("{}, {}{}", keys::binding_key(i), strings::kKeysBackToDefault, moved_text(moved)), true);
+  speech::speak(std::format("{}, {}{}", keys::binding_key(i), strings::kKeysBackToDefault, moved_text(moved)), speech::Player);
 }
 
 struct KeysMenu : ui::Screen {
@@ -370,7 +370,7 @@ struct KeysMenu : ui::Screen {
       auto v = std::make_shared<ui::NodeVtable>();
       v->announcements = {ui::NodeAnnouncement([] { return std::string(strings::kKeysReadAll); }, false, k::kLabel),
                           ui::NodeAnnouncement([] { return std::string(strings::kHelpKeysReadAll); }, false, k::kTooltip)};
-      v->on_activate = [] { voice::play_system_sound(voice::CueDecide); speech::speak(keys::help(), true); };
+      v->on_activate = [] { voice::play_system_sound(voice::CueDecide); speech::speak(keys::help(), speech::Player); };
       b.add_item(ui::ControlId::structural("read_all"), v);
     }
     for (int i : keys::keyboard_bindings()) {
@@ -386,7 +386,7 @@ struct KeysMenu : ui::Screen {
       v->on_activate = [] {
         keys::reset_all();
         voice::play_system_sound(voice::CueOption);
-        speech::speak(strings::kKeysResetDone.c_str(), true);
+        speech::speak(strings::kKeysResetDone.c_str(), speech::Player);
       };
       b.add_item(ui::ControlId::structural("reset_all"), v);
     }
@@ -403,7 +403,7 @@ static void move_sound() {
   voice::play_system_sound(voice::CueCursor);
 }
 static ui::GraphNavigator& nav() {
-  static ui::GraphNavigator n(ui::NavigatorHost{[](std::string_view t, bool interrupt) { speech::speak(t, interrupt); },
+  static ui::GraphNavigator n(ui::NavigatorHost{[](std::string_view t, core::LineSource from, bool protect) { speech::speak(t, from, protect ? speech::Protected : speech::Mark::Plain); },
                                                 [] { move_sound(); },
                                                 [] { return g_open; }, {}, {}, core::place_of});
   return n;
@@ -432,7 +432,7 @@ static void open_keys() {
   nav().screen_closed(&g_keys_menu);   // every visit starts on its first row
   nav().attach(&g_keys_menu);
   nav().settle_silently();
-  speech::speak(strings::kModKeys.c_str(), true);
+  speech::speak(strings::kModKeys.c_str(), speech::Player);
   nav().announce_current();
 }
 
@@ -467,30 +467,30 @@ static void capture_key(uint32_t vk, bool repeat) {
   if (vk == VK_ESCAPE && mods == keys::None) {
     g_capture = -1;
     voice::play_system_sound(voice::CueCancel);
-    speech::speak(std::format("{}, {}", strings::kKeysCancelled, keys::binding_key(i)), true);
+    speech::speak(std::format("{}, {}", strings::kKeysCancelled, keys::binding_key(i)), speech::Player);
     return;
   }
   if (keys::reserved(vk, mods)) {
     voice::play_system_sound(kCueBuzzer);
-    speech::speak(std::format("{} {}", keys::key_label(vk, mods), strings::kKeysReserved), true);
+    speech::speak(std::format("{} {}", keys::key_label(vk, mods), strings::kKeysReserved), speech::Player);
     return;   // still waiting
   }
   std::vector<int> moved;
   switch (keys::rebind(i, vk, mods, moved)) {
     case keys::Rebind::NeedsNoShift:   // still waiting
       voice::play_system_sound(kCueBuzzer);
-      speech::speak(std::format("{} {}", keys::key_label(vk, mods), strings::kKeysNeedsNoShift), true);
+      speech::speak(std::format("{} {}", keys::key_label(vk, mods), strings::kKeysNeedsNoShift), speech::Player);
       return;
     case keys::Rebind::BackKey:
       voice::play_system_sound(kCueBuzzer);
-      speech::speak(std::format("{}. {}", strings::fmt(strings::kGoesBackForFmt, keys::key_label(vk, mods), keys::binding_help(keys::plain_of(vk, mods))), strings::kKeysPressAnother), true);
+      speech::speak(std::format("{}. {}", strings::fmt(strings::kGoesBackForFmt, keys::key_label(vk, mods), keys::binding_help(keys::plain_of(vk, mods))), strings::kKeysPressAnother), speech::Player);
       return;
     case keys::Rebind::Refused: g_capture = -1; voice::play_system_sound(kCueBuzzer); return;
     case keys::Rebind::Done: break;
   }
   g_capture = -1;
   voice::play_system_sound(voice::CueOption);   // the game's Config: a value changed
-  speech::speak(keys::binding_key(i) + moved_text(moved), true);
+  speech::speak(keys::binding_key(i) + moved_text(moved), speech::Player);
 }
 
 static void on_key(uint32_t vk, bool repeat) {
@@ -502,7 +502,7 @@ static void on_key(uint32_t vk, bool repeat) {
     switch (vk) {
       case VK_ESCAPE: case VK_BACK: if (!repeat) close_keys(); return;
       case VK_DELETE: if (!repeat && focused_binding() >= 0) reset_one(focused_binding()); return;
-      case VK_F1: if (!repeat) speech::speak(strings::kModKeysPageKeys(), true); return;
+      case VK_F1: if (!repeat) speech::speak(strings::kModKeysPageKeys(), speech::Player); return;
       case VK_LEFT: case VK_RIGHT: return;
       default: break;
     }
@@ -519,7 +519,7 @@ static void on_key(uint32_t vk, bool repeat) {
     case VK_PRIOR: action(Prev); break;
     case VK_SPACE: case VK_RETURN: if (!repeat) action(Activate); break;
     case VK_ESCAPE: case VK_BACK: if (!repeat) close(); break;
-    case VK_F1: if (!repeat) speech::speak(strings::kModSettingsKeys(), true); break;
+    case VK_F1: if (!repeat) speech::speak(strings::kModSettingsKeys(), speech::Player); break;
     default: break;
   }
 }
@@ -531,7 +531,7 @@ static void on_pad(uint16_t button, bool repeat) {
       const int i = g_capture;
       g_capture = -1;
       voice::play_system_sound(voice::CueCancel);
-      speech::speak(std::format("{}, {}", strings::kKeysCancelled, keys::binding_key(i)), true);
+      speech::speak(std::format("{}, {}", strings::kKeysCancelled, keys::binding_key(i)), speech::Player);
     }
     return;
   }
@@ -540,7 +540,7 @@ static void on_pad(uint16_t button, bool repeat) {
       case XINPUT_GAMEPAD_B: if (!repeat) close_keys(); return;
       case XINPUT_GAMEPAD_BACK: if (!repeat) close(); return;
       case XINPUT_GAMEPAD_X: if (!repeat && focused_binding() >= 0) reset_one(focused_binding()); return;
-      case XINPUT_GAMEPAD_START: if (!repeat) speech::speak(strings::kModKeysPageKeys(), true); return;
+      case XINPUT_GAMEPAD_START: if (!repeat) speech::speak(strings::kModKeysPageKeys(), speech::Player); return;
       case XINPUT_GAMEPAD_DPAD_LEFT: case XINPUT_GAMEPAD_DPAD_RIGHT: return;
       default: break;
     }
@@ -554,7 +554,7 @@ static void on_pad(uint16_t button, bool repeat) {
     case XINPUT_GAMEPAD_LEFT_SHOULDER: action(Prev); break;
     case XINPUT_GAMEPAD_A: if (!repeat) action(Activate); break;
     case XINPUT_GAMEPAD_B: case XINPUT_GAMEPAD_BACK: if (!repeat) close(); break;
-    case XINPUT_GAMEPAD_START: if (!repeat) speech::speak(strings::kModSettingsKeys(), true); break;
+    case XINPUT_GAMEPAD_START: if (!repeat) speech::speak(strings::kModSettingsKeys(), speech::Player); break;
     default: break;
   }
 }
@@ -576,7 +576,7 @@ void open() {
   nav().screen_closed(&g_menu);
   nav().attach(&g_menu);
   nav().settle_silently();   // the focus is read after the title
-  speech::speak(strings::kModSettings.c_str(), true);
+  speech::speak(strings::kModSettings.c_str(), speech::Player);
   nav().announce_current();
 }
 
@@ -589,7 +589,7 @@ void close() {
   keys::set_modal(nullptr, nullptr);
   input::set_modal(false);
   voice::play_system_sound(voice::CueMenuClose);
-  speech::speak(strings::kModSettingsClosed.c_str(), true);
+  speech::speak(strings::kModSettingsClosed.c_str(), speech::Player);
 }
 
 static std::string focused_key() {

@@ -45,7 +45,7 @@ class AddContentScreen : public Screen {
     std::string fresh = all.starts_with(said_) ? all.substr(said_.size()) : all;
     fresh.erase(0, fresh.find_first_not_of(' '));
     said_ = all;
-    speech::speak(fresh, speech::moved_on());
+    speech::speak(fresh, speech::Game);
   }
   std::string describe() override {
     std::string all;
@@ -107,7 +107,7 @@ class DataInheritanceReader : public Screen {
       if (!item.empty()) always += (always.empty() ? "" : ", ") + item;
     }
     said_ = true;
-    speech::speak(list + "." + (always.empty() ? std::string() : " " + strings::fmt(strings::kAlwaysCarriedFmt, always) + "."), false);
+    speech::speak(list + "." + (always.empty() ? std::string() : " " + strings::fmt(strings::kAlwaysCarriedFmt, always) + "."), speech::Follow);
   }
 };
 

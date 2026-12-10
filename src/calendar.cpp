@@ -80,7 +80,7 @@ void tick() {
     if (t != last_type && t == 2) {
       Now n = now();
       if (n.valid) {
-        speech::speak_parts({describe(n), moon_phase(n.moon)}, true);   // the moon its own utterance
+        speech::speak_parts({describe(n), moon_phase(n.moon)}, speech::Game);   // the moon its own utterance
         said_day = n.total; said_tz = n.time_zone;
       }
     } else if (t != last_type && t == 1) {
@@ -90,9 +90,9 @@ void tick() {
       // only "After School", 2026-11-11): then the whole date is said, at the new time of day.
       if (n.valid && said_day >= 0 && n.total != said_day) {
         n.time_zone = to;
-        speech::speak(describe(n), speech::moved_on());
+        speech::speak(describe(n), speech::Game);
         said_tz = to; said_day = n.total;
-      } else if (std::string s = gametext::time_zone(to, n.holiday); !s.empty()) { speech::speak(s, speech::moved_on()); said_tz = to; said_day = n.total; }
+      } else if (std::string s = gametext::time_zone(to, n.holiday); !s.empty()) { speech::speak(s, speech::Game); said_tz = to; said_day = n.total; }
     }
     if (t != last_type && t) next_tz = 0;
     last_type = t;
@@ -108,7 +108,7 @@ void tick() {
   if (n.total == said_day && n.time_zone == said_tz) return;
   std::string s = n.total == said_day && !n.unknown ? gametext::time_zone(n.time_zone, n.holiday) : describe(n);
   said_day = n.total; said_tz = n.time_zone;
-  if (!first && !s.empty()) speech::speak(s, false);
+  if (!first && !s.empty()) speech::speak(s, speech::Callout);
 }
 
 void install() {

@@ -143,7 +143,7 @@ void stop(bool announce) {
   if (was && g_w.outcome.empty()) finish(announce ? "stopped" : "ended");
   g_walking = false;
   release();
-  if (was && announce) speech::speak(strings::kStopped.c_str(), true);
+  if (was && announce) speech::speak(strings::kStopped.c_str(), speech::Player);
 }
 bool walking() { return g_walking; }
 // A walk that ends by using its target: Space is pressed once the game's prompt is up, until this time.
@@ -649,7 +649,7 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
   g_w.started_at = GetTickCount64();
   FVector me;
   static const int battle = watch::want("BtlCoreComponent");
-  if (!world::player_location(me) || watch::get(battle)) { finish("refused: not in the field"); speech::speak(strings::kNotInField.c_str(), true); return; }
+  if (!world::player_location(me) || watch::get(battle)) { finish("refused: not in the field"); speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
   ue::UObject* t = target.resolve();
   // Past a closed door: the navmesh runs on under it, so there is a path, and it ends against the door ("Stuck",
   // the gym hallway, 2026-11-11).
@@ -658,7 +658,7 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
   bool plan_body = false;
   FVector via{};
   doors::Way way = t ? doors::walk_way(t, me, world::actor_location(t), &via) : doors::Way::open;
-  if (way == doors::Way::behind) { finish("refused: behind a door"); speech::speak(strings::kNoPath.c_str(), true); return; }
+  if (way == doors::Way::behind) { finish("refused: behind a door"); speech::speak(strings::kNoPath.c_str(), speech::Player); return; }
   if (way == doors::Way::in_room) {
     plan_body = true;
   } else if (way == doors::Way::other_side) {
@@ -702,12 +702,12 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
       log::writef("nav: {} is cut off from here: the navmesh path stops at ({:.0f}, {:.0f}, {:.0f}), {:.0f} m short", name, end.x, end.y,
                   end.z, flat(end, at) / 100.0f);
       finish("refused: cut off");
-      speech::speak(strings::kNoPath.c_str(), true);
+      speech::speak(strings::kNoPath.c_str(), speech::Player);
       return;
     }
   }
   g_w.use = use;
-  if (!refresh_path(me)) { finish("refused: no path"); speech::speak(strings::kNoPath.c_str(), true); return; }
+  if (!refresh_path(me)) { finish("refused: no path"); speech::speak(strings::kNoPath.c_str(), speech::Player); return; }
   // The body's own way is planned over the next frames, the hero standing meanwhile (see BodyPlanner).
   if (plan_body) {
     refresh_exits(me, GetTickCount64());   // the plan keeps out of the other exits from its first leg
@@ -1021,7 +1021,7 @@ void tick() {
     FVector before = last;
     last = me; g_w.last_valid = true;
     ue::UObject* t = g_w.target.resolve();
-    if (!t) { log::write("nav: stopped, the target is gone"); finish("target gone"); stop(true); return; }
+    if (!t) { log::write("nav: stopped, the target is gone"); finish("target gone"); stop(false); speech::speak(strings::kStopped.c_str(), speech::Game); return; }
     FVector goal = world::actor_location(t);
     // A teleport taken next to the target was the target (stairs); one taken on the way (the path crossed another
     // exit, the back alley's, 2026-10-27) only moved the hero: plan again from there. Where the hero stood before the
@@ -1162,7 +1162,7 @@ void tick() {
       bool found = r == 1;
       switch (g_w.plan_for) {
         case Walk::PlanFor::StartRoom:
-          if (!found) { finish("refused: no way in the room"); stop(false); speech::speak(strings::kNoPathInRoom.c_str(), true); return; }
+          if (!found) { finish("refused: no way in the room"); stop(false); speech::speak(strings::kNoPathInRoom.c_str(), speech::Game); return; }
           [[fallthrough]];
         case Walk::PlanFor::Start:
           if (found) { g_w.body = true; g_w.path = std::move(pts); g_w.side_on = false; }
@@ -1200,7 +1200,7 @@ void tick() {
           if (!found) {
             finish("stuck (no body plan)");
             stop(false);
-            speech::speak(strings::kStuck.c_str(), true);
+            speech::speak(strings::kStuck.c_str(), speech::Game);
             return;
           }
           log::writef("nav: at ({:.0f}, {:.0f}) the plan says arrived, no prompt: round to another side", me.x, me.y);
@@ -1305,7 +1305,7 @@ void tick() {
         log::writef("nav: stopped short of another exit at ({:.0f}, {:.0f})", me.x, me.y);
         finish("stuck (another exit in the way)");
         stop(false);
-        speech::speak(strings::kStuck.c_str(), true);
+        speech::speak(strings::kStuck.c_str(), speech::Game);
         return;
       }
     }
@@ -1322,7 +1322,7 @@ void tick() {
           if (g_w.body_replans >= 2 || g_w.past) {   // on the way past (to_past): no plan to the target from here
             finish("stuck (body plan)");
             stop(false);
-            speech::speak(strings::kStuck.c_str(), true);
+            speech::speak(strings::kStuck.c_str(), speech::Game);
             return;
           }
           g_w.planner = std::make_shared<BodyPlanner>(target, me, false);
@@ -1408,7 +1408,7 @@ void tick() {
         if (!there && to_past()) return;
         finish(there ? "arrived (prompt)" : "stuck");
         stop(false);
-        if (there) { face(t, me); arrived_at(); } else speech::speak(strings::kStuck.c_str(), true);
+        if (there) { face(t, me); arrived_at(); } else speech::speak(strings::kStuck.c_str(), speech::Game);
         return;
       }
       restart_progress(me, now);

@@ -313,7 +313,7 @@ class VelvetScreen : public MenuScreen {
     std::string list;
     for (int i = 0; chosen && chosen->data && i < chosen->num && i < 8; ++i)
       list += (list.empty() ? "" : ", ") + persona::skill_name(chosen->data[i]);
-    if (!list.empty()) say(std::format("{} {}", strings::kInherits, list), false);
+    if (!list.empty()) say(std::format("{} {}", strings::kInherits, list), speech::Follow);
   }
   int chosen_ = -1;   // the inheritance's chosen count last tick: a drop is said ("chosen" is the item's own part)
   bool fusing_ = false;   // the fusion's animation (steps 7 and 8: Igor's cards, then the Persona appears) was said
@@ -351,7 +351,7 @@ class VelvetScreen : public MenuScreen {
     if (!(scene() == 5 && i32(book_.get(), 0x34) == 1)) { book_sort_.reset(); book_filtered_ = false; }
     // The animation runs 20 seconds with nothing to read until the Persona speaks: say it started (Tab skips it).
     if (scene() == 4 && (step() == 7 || step() == 8)) {
-      if (!fusing_) { fusing_ = true; screens::set_keys(strings::kFusingKeys); say(strings::kFusing.c_str(), true); }
+      if (!fusing_) { fusing_ = true; screens::set_keys(strings::kFusingKeys); say(strings::kFusing.c_str(), speech::Game); }
     } else if (scene() == 4 && (step() == 9 || step() == 10)) {
       // The result's page opening (FUN_141574cd0: 10 opens the status page, 9 waits for it, then 11): no keys.
       if (fusing_) { fusing_ = false; screens::set_keys([] { return std::string(); }); }
@@ -362,7 +362,7 @@ class VelvetScreen : public MenuScreen {
     {
       auto* p = (uint8_t*)ps_.get();
       int n = inheriting() && p ? ((TArray<uint16_t>*)(p + 0x510))->num : -1;
-      if (n >= 0 && chosen_ >= 0 && n < chosen_) say(strings::kNotChosen.c_str(), true);
+      if (n >= 0 && chosen_ >= 0 && n < chosen_) say(strings::kNotChosen.c_str(), speech::Player);
       chosen_ = n;
     }
     if (!on_page()) { page_ = 0; result_id_ = 0; return; }

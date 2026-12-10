@@ -189,7 +189,7 @@ void tick() {
           std::string s = m.name;
           if (p.hp != m.hp) s += std::format(", {} {}", strings::kHP, strings::of(m.hp, m.max_hp));
           if (p.sp != m.sp) s += std::format(", {} {}", strings::kSP, strings::of(m.sp, m.max_sp));
-          speech::speak(s, false);
+          speech::speak(s, speech::Callout);
         }
   if (story && !usual && !prev.empty())   // logged: a change the story made, not a battle's
     for (auto& m : cur)

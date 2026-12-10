@@ -67,7 +67,7 @@ class GetItemScreen : public Screen {
     screens::set_keys(strings::kGetItemClose);
     if (screens::returning() && line_ == said_) return;   // back from a window over it: said already
     said_ = line_;
-    speech::speak(line_, speech::moved_on());
+    speech::speak(line_, speech::Game);
     next_.arm();
   }
   void leave() override { if (!active()) next_.disarm(); }
@@ -80,7 +80,7 @@ class GetItemScreen : public Screen {
     if (!said_.empty() && line_.size() > said_.size() + 2 && line_.starts_with(said_ + ", "))
       added = std::string(strings::kGot) + " " + line_.substr(said_.size() + 2);
     said_ = line_;
-    speech::speak(added, false);
+    speech::speak(added, speech::Follow);
   }
   std::string describe() override { return std::format("{}. {}", line_, strings::kGetItemClose()); }
 };

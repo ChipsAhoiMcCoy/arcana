@@ -227,9 +227,9 @@ int close_cues(const Seen& s, const FVector& me) {
       // what was on the hero (2026-11-24, Adamah 232, right after Fuuka's warning).
       std::string kind = poi::shadow_name(s.actor, s.comp);
       if (kind == strings::kPoiShadow.c_str())
-        speech::speak(back_turned ? strings::kShadowBackTurned.c_str() : strings::kShadowFacingYou.c_str(), false);
+        speech::speak(back_turned ? strings::kShadowBackTurned.c_str() : strings::kShadowFacingYou.c_str(), speech::Callout);
       else
-        speech::speak(strings::fmt(back_turned ? strings::kKindBackTurnedFmt : strings::kKindFacingYouFmt, kind), false);
+        speech::speak(strings::fmt(back_turned ? strings::kKindBackTurnedFmt : strings::kKindFacingYouFmt, kind), speech::Callout);
     }
   } else if (s.dist > 600.0f && w.index == told.index) {
     said[0] = said[1] = false;
@@ -290,13 +290,13 @@ void rare_cues(const FVector& me) {
     if (step == 7 && !told) {
       FVector at{};
       if (guarded([&] { at = world::actor_location(h.actor); }) && std::hypot(flat(at, me), at.z - me.z) <= kMindRange) {
-        speech::speak(strings::kRareFleeing.c_str(), false);
+        speech::speak(strings::kRareFleeing.c_str(), speech::Callout);
         log::writef("shadow: rare #{} flees", std::get<0>(key));
         told = true;
       }
     } else if (told && step != 7) {
       if (step == 9 || step == 10) {
-        speech::speak(strings::kRareGotAway.c_str(), false);
+        speech::speak(strings::kRareGotAway.c_str(), speech::Callout);
         log::writef("shadow: rare #{} got away", std::get<0>(key));
       }
       told = false;

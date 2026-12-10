@@ -353,7 +353,7 @@ void scan_pick() {
   const ULONGLONG now = GetTickCount64();
   if (first || now - g_scan_at >= kScanRefreshMs) { g_scan_at = now; g_scan_list = poi::scan(); }   // nearest first
   if (g_scan_list.empty()) {
-    if (first) { speech::speak(strings::kScanNothing.c_str(), true); sonar::stick(nullptr); }
+    if (first) { speech::speak(strings::kScanNothing.c_str(), speech::Player); sonar::stick(nullptr); }
     return;
   }
   const poi::Poi* best = nullptr;
@@ -368,7 +368,7 @@ void scan_pick() {
   g_scan_on = best->obj;
   g_scan_name = best->name;
   // What is there, not which way: the stick says that (the user, 2026-11-13).
-  speech::speak(std::format("{}, {}", best->name, core::meters(best->dist / 100.0f)), true);
+  speech::speak(std::format("{}, {}", best->name, core::meters(best->dist / 100.0f)), speech::Player);
   sonar::stick(best);   // it alone is heard while the stick stays
 }
 
@@ -377,7 +377,7 @@ void scan_tick() {
   const bool go = input::take_stick_trigger() | std::exchange(g_dev_go, false);
   scan_pick();
   if (!go) return;
-  if (!g_scan_held || !g_scan_on.resolve()) { speech::speak(strings::kScanNothing.c_str(), true); return; }
+  if (!g_scan_held || !g_scan_on.resolve()) { speech::speak(strings::kScanNothing.c_str(), speech::Player); return; }
   log::writef("topdown: RT on {}: walking there to use it", g_scan_name);
   nav::walk_to(g_scan_on, g_scan_name, true);
 }

@@ -674,7 +674,7 @@ bool repeat_box() {
   std::shared_ptr<Scene> s = g_scene;
   if (g_box < 0 || !s || g_box >= (int)s->texts.size()) return false;
   if (g_mode == settings::DescReader || !s->pcm[g_box]) {
-    speech::speak(s->texts[g_box], true);
+    speech::speak(s->texts[g_box], speech::Player, speech::Protected);
     g_box_auto_ms = GetTickCount64() + auto_wait_ms(s->texts[g_box]);   // Auto gives the reading again its time
   } else {
     // The narrator says it again from its start; Auto waits for this clip (its id) to end.
@@ -948,7 +948,7 @@ bool tick_scene() {
           }
           if (said) {
             g_box_ended = true;
-            if (next) speech::speak(strings::kNext.c_str(), false);
+            if (next) speech::speak(strings::kNext.c_str(), speech::Follow);
             else voice::play_end_sound();
           }
         }
@@ -960,7 +960,7 @@ bool tick_scene() {
     if (reader) {   // nothing of ours sounds: nothing to pause or stop
       if (a.act == sched::Act::Play) {
         if (wait) open_box(a.cue);
-        speech::speak(s->texts[a.cue], false);
+        speech::speak(s->texts[a.cue], speech::Callout, speech::Protected);
         if (wait) g_box_auto_ms = GetTickCount64() + auto_wait_ms(s->texts[a.cue]);
         g_runs[a.cue] = Run{c.time, 0, 0};
         log::writef("ad: {} cue {} read at {:.2f} (due {:.2f}){}: {}", s->key, a.cue, c.time, s->cues[a.cue].at, wait ? ", box" : "", s->texts[a.cue]);

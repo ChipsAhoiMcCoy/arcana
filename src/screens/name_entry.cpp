@@ -193,7 +193,7 @@ class NameEntryScreen : public MenuScreen {
       case XINPUT_GAMEPAD_START: if (!repeat) { cursor_sound(voice::CueDecide); commit(); } break;
       default: break;
     }
-    if (!line.empty()) speech::speak(line, true);
+    if (!line.empty()) speech::speak(line, speech::Player);
   }
 
  public:
@@ -241,17 +241,17 @@ class NameEntryScreen : public MenuScreen {
       if (pad) open_keyboard();
       std::string line = std::format("{}. {}", field_name(f), t.empty() ? strings::kBlank.c_str() : t);
       if (pad) line = std::format("{}. {}. {}", line, strings::kKeyboardOpen, kb_.key_name());
-      say(line, true);
+      say(line, speech::Player);
     } else if (keys && !kb_open_ && input::pad_in_use()) {
       // A controller picked up while the field was open from the keyboard.
       open_keyboard();
-      say(std::format("{}. {}", strings::kKeyboardOpen, kb_.key_name()), true);
+      say(std::format("{}. {}", strings::kKeyboardOpen, kb_.key_name()), speech::Player);
     } else if (keys) {
       // The echo of typing is spoken directly, here and in on_game_key: the game has the keys, so a menu's guard
       // against saying a line twice would take the second of two equal echoes (a doubled letter, the same character
       // stepped over again) for a repeat.
       std::string t = field_text();
-      if (t != field_.text()) speech::speak(field_.edited(t), true);
+      if (t != field_.text()) speech::speak(field_.edited(t), speech::Player);
     } else if (!ty && typed_) {
       // Committed (the game cleared its flag once it stored the name): the list has the keys again, on the same name.
       log::writef("name_entry: first '{}' last '{}'", name(0), name(1));
@@ -274,7 +274,7 @@ class NameEntryScreen : public MenuScreen {
       case VK_UP: case VK_DOWN: say = field_.pressed(Key::Line); break;
       case VK_BACK: field_.pressed(Key::Backspace); break;
     }
-    if (!say.empty()) speech::speak(say, true);
+    if (!say.empty()) speech::speak(say, speech::Player);
   }
   void build(ui::GraphBuilder& b) override {
     if (cursor() < 0) return;
@@ -283,7 +283,7 @@ class NameEntryScreen : public MenuScreen {
       b.add_item(slot("fields", i), game_item(fields_, i, [this, i] { return std::format("{}, {}", field_name(i), name_or_blank(i)); }));
     b.add_item(slot("done", 0), item([] { return std::string(strings::kNameDone); }, [this] {
       if (both_named()) press_game('H', XINPUT_GAMEPAD_START);
-      else say(strings::kNamesMissing.c_str(), true);
+      else say(strings::kNamesMissing.c_str(), speech::Player);
     }));
     b.set_start(slot("fields", cursor()));
   }

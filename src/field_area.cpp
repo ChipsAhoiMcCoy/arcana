@@ -248,6 +248,6 @@ void arrival_tick() {
   if (floor_only && area_ids(major, minor) && major != 305) a = std::format("{} {}", strings::kFloorTitle, part);
   // Mail the game delivered as the field loaded is said with the place, not before it (stats.cpp mail_tick).
   if (stats::take_new_mail()) a = std::format("{}. {}", a, strings::kNewMail);
-  speech::speak(a, false);
+  speech::speak(a, speech::Callout);
 }
 }  // namespace p3a::poi

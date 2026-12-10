@@ -90,12 +90,12 @@ bool active() {
 void slot(int i, int dir) {
   std::vector<std::string> l;
   guarded([&] { l = step(i, dir); });
-  if (!l.empty()) speech::speak_parts(l, true);
+  if (!l.empty()) speech::speak_parts(l, speech::Player);
 }
 void navigator() {
   std::vector<std::string> l;
   guarded([&] { l = navigator_line(); });
-  if (!l.empty()) speech::speak_parts(l, true);
+  if (!l.empty()) speech::speak_parts(l, speech::Player);
 }
 void install() {
   dev::route("/battle/party", [](const dev::Request& r, int&) {

@@ -231,7 +231,7 @@ class CampQuest : public MenuScreen {
     if (!r) { sort_seen_ = -1; return; }
     int s = i32(r, 0x314);
     if (s != 0 && s != 1) return;
-    if (sort_seen_ >= 0 && s != sort_seen_) say(s ? strings::kSortedByStatus.c_str() : strings::kSortedByNumber.c_str(), true);
+    if (sort_seen_ >= 0 && s != sort_seen_) say(s ? strings::kSortedByStatus.c_str() : strings::kSortedByNumber.c_str(), speech::Player);
     sort_seen_ = s;
   }
   void on_tick() override {
@@ -241,7 +241,7 @@ class CampQuest : public MenuScreen {
     if (i32(r, 0x300) == info_said_) return;
     int shown = -1;
     std::string t = info_text(shown);
-    if (!t.empty()) { info_said_ = shown; say(t, true); }
+    if (!t.empty()) { info_said_ = shown; say(t, speech::Game); }
   }
  public:
   const char* id() const override { return "camp_quest"; }

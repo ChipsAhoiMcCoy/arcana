@@ -77,26 +77,26 @@ static std::vector<Poi> settle(const std::vector<Poi>& all, int delta, bool move
 // list enters it (a bracket key, the controller's layer opening); moving within it says the thing alone (the user,
 // 2026-11-14: the type on every point was in the way). Comma and the number keys never say it: said first it held up
 // the thing itself (a player, 2026-11-18: "exits, door to wherever"; the user: the thing tells what it is).
-static void announce_at(const std::vector<Poi>& list, size_t i, bool with_cat) {
+static void announce_at(const std::vector<Poi>& list, size_t i, bool with_cat, speech::Source from = speech::Player) {
   g_sel = list[i].obj;
   g_sel_poi = list[i];
   // A story beat is named "Event: Jin"; in the Events category it said "Event" twice (Adamah, 2026-11-13).
   Poi said = list[i];
   if (std::string head = std::string(strings::kPoiEvent) + ": "; g_cat == Cat::Events && said.name.starts_with(head)) said.name.erase(0, head.size());
   std::string text = std::format("{}, {}", describe(said), strings::of(i + 1, list.size()));
-  speech::speak(with_cat ? std::format("{}, {}", cat_name(g_cat), text) : text, true);
+  speech::speak(with_cat ? std::format("{}, {}", cat_name(g_cat), text) : text, from);
   sonar::selected(list[i]);   // its sound, from where it is
 }
 
-static void announce_nearest(const std::vector<Poi>& list) {
-  if (list.empty()) { speech::speak(strings::kNothingNearbyFull.c_str(), true); g_sel = {}; return; }
-  announce_at(list, 0, true);
+static void announce_nearest(const std::vector<Poi>& list, speech::Source from = speech::Player) {
+  if (list.empty()) { speech::speak(strings::kNothingNearbyFull.c_str(), from); g_sel = {}; return; }
+  announce_at(list, 0, true, from);
 }
 
 // The list is of the field the player is walking: in a menu, a conversation, a battle or a scene its keys say so.
 static bool in_field() {
   if (world::exploring()) return true;
-  speech::speak(strings::kNotInField.c_str(), true);
+  speech::speak(strings::kNotInField.c_str(), speech::Player);
   return false;
 }
 
@@ -112,7 +112,7 @@ void next(int delta) {
   int i = ((cur + delta) % n + n) % n;
   g_sel = list[i].obj;
   g_sel_poi = list[i];
-  speech::speak(std::format("{}, {}", describe(list[i]), strings::of(i + 1, n)), true);
+  speech::speak(std::format("{}, {}", describe(list[i]), strings::of(i + 1, n)), speech::Player);
   sonar::selected(list[i]);
 }
 
@@ -123,11 +123,13 @@ void next_category(int delta) {
 
 // The controller's layer opening: the selection, where it still is in the list. It selected the nearest every time, so
 // a point chosen, the triggers let go, then A (walk) walked to the nearest instead (Adamah, 2026-11-13).
+// Queued (speech::Callout): opening the layer is not moving on, so a description being read finishes first; the layer's
+// buttons (the next point, the walk) cut it off as any press does.
 void announce_list() {
   auto list = settle(scan(), 1, false);
   for (size_t i = 0; i < list.size(); ++i)
-    if (list[i].obj == g_sel) { announce_at(list, i, true); return; }
-  announce_nearest(list);
+    if (list[i].obj == g_sel) { announce_at(list, i, true, speech::Callout); return; }
+  announce_nearest(list, speech::Callout);
 }
 
 // Comma / Shift+Comma: every point of interest of any kind, nearest first. The first press lands on the nearest (Shift:
@@ -139,7 +141,7 @@ static WeakObj g_comma;   // what Comma last chose
 void cycle_nearest(int dir) {
   if (!in_field()) return;
   auto all = scan();   // nearest first
-  if (all.empty()) { speech::speak(strings::kNothingNearbyFull.c_str(), true); g_sel = {}; return; }
+  if (all.empty()) { speech::speak(strings::kNothingNearbyFull.c_str(), speech::Player); g_sel = {}; return; }
   const int n = (int)all.size();
   int cur = -1;
   if (g_comma == g_sel) for (int i = 0; i < n; ++i) if (all[(size_t)i].obj == g_sel) cur = i;
@@ -157,7 +159,7 @@ void cycle_nearest(int dir) {
 void cycle_category(int cat, int dir) {
   if (!in_field() || cat < 0 || cat >= (int)Cat::Count) return;
   auto list = in_category(scan(), (Cat)cat);
-  if (list.empty()) { speech::speak(strings::fmt(strings::kNoneOfFmt, cat_name((Cat)cat)), true); return; }
+  if (list.empty()) { speech::speak(strings::fmt(strings::kNoneOfFmt, cat_name((Cat)cat)), speech::Player); return; }
   const int n = (int)list.size();
   int cur = -1;
   if (g_cat == (Cat)cat) for (int i = 0; i < n; ++i) if (list[(size_t)i].obj == g_sel) cur = i;

@@ -418,14 +418,14 @@ class ShuffleScreen : public MenuScreen {
     // A Persona card's status page: read it when it comes.
     if (const uint8_t* e = persona_page(ui)) {
       std::string p = persona::status_line(e);
-      if (!p.empty() && p != persona_) { persona_ = p; say(std::format("{}. {}", strings::kPersonaStatus, p), speech::moved_on()); }
+      if (!p.empty() && p != persona_) { persona_ = p; say(std::format("{}. {}", strings::kPersonaStatus, p), speech::Game); }
       return;
     }
     persona_.clear();
     if (overstock(ui) != overstock_) {
       overstock_ = !overstock_;   // the keys follow (on_enter's hint reads overstock_)
       if (overstock_) {
-        say(strings::kPersonaOverstock.c_str(), speech::moved_on());
+        say(strings::kPersonaOverstock.c_str(), speech::Game);
         focus(slot("release", get<int32_t>(ui, "PersonaSelectCoursorIndex")), false);
       }
     }
@@ -451,12 +451,12 @@ class ShuffleScreen : public MenuScreen {
     // Arcana Burst's row has come: its title, then the card under the cursor.
     int k = get<int32_t>(ui, "SelectedCardNum"), left = get<int32_t>(ui, "EnableSelectNum") - k;
     if (!was && bonus_) {
-      say(std::format("{}. {} {}", strings::kArcanaBurst, strings::kChoose, left), speech::moved_on());
+      say(std::format("{}. {} {}", strings::kArcanaBurst, strings::kChoose, left), speech::Game);
       if (int c = row_.cursor(); c >= 0) focus(slot("cards", c), false);
     }
     // A card taken with more still to take, or a pick cancelled (C): how many are left (the game's "Draw 1").
-    else if (k > picked_ && left > 0) say(strings::fmt(strings::kChooseMoreFmt, left), false);
-    else if (k < picked_) say(std::format("{} {}", strings::kChoose, left), false);
+    else if (k > picked_ && left > 0) say(strings::fmt(strings::kChooseMoreFmt, left), speech::Follow);
+    else if (k < picked_) say(std::format("{} {}", strings::kChoose, left), speech::Follow);
     picked_ = k;
   }
   void build(ui::GraphBuilder& b) override {

@@ -16,13 +16,16 @@
 #include "core/graph_announcer.h"
 #include "core/graph_types.h"
 #include "core/key_graph.h"
+#include "core/speech_turns.h"
 #include "core/ui_screen.h"
 #include "core/walk_check.h"
 
 namespace p3a::ui {
 
 struct NavigatorHost {
-  std::function<void(std::string_view text, bool interrupt)> speak;
+  // A line and where it comes from (core::SpeechTurns): a player's move or landing is LineSource::Player, an entry's
+  // landing after its title and a live part that changed by itself Follow; protect marks a line only a real press may cut.
+  std::function<void(std::string_view text, core::LineSource from, bool protect)> speak;
   std::function<void()> hover_sound;        // the sound of a landing (a move, an edge repeat)
   std::function<bool()> focus_mode_active;  // false = the mod does not own the keyboard; stay silent
   std::function<int()> frame_count;         // for the idle-rebuild throttle
@@ -63,8 +66,9 @@ class GraphNavigator {
   void invalidate() { render_due_ = true; }
   // The full readout of a node, as an entry reads it (no prior focus), with this navigator's position wording.
   std::optional<std::string> compose_full(const GraphNode* node) const { return announcer_.compose_full(node); }
-  // Announce the current focus in full (a screen's entry, after its title).
-  void announce_current();
+  // Announce the current focus in full: by default a screen's entry after its title (Follow); a page the game opened
+  // with no title of its own passes LineSource::Game.
+  void announce_current(core::LineSource from = core::LineSource::Follow, bool protect = false);
   // Seat focus without a word (the landing counts as spoken): a screen whose entry something else announces. A quiet
   // focus_node asked for before it is seated here.
   void settle_silently();
@@ -107,7 +111,7 @@ class GraphNavigator {
   bool vtable_adjust(int sign);
   void feedback_after_change();  // speak state_text, rerender, rebaseline the live watch
   void play_hover();
-  void speak(std::string_view text, bool interrupt);
+  void speak(std::string_view text, core::LineSource from, bool protect = false);
   std::optional<std::string> compose_move(const GraphNode* from, const GraphNode* to, bool entry);
   void watch_live(const GraphNode* node);
   void mark_spoken(const GraphNode* node);

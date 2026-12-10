@@ -59,7 +59,7 @@ The game's own controls work as usual. The mod adds:
 
 ### On a controller
 
-Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the field, the selected point of interest (or the nearest of the current category if none is selected). While you hold them the game ignores your buttons:
+Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the field, the selected point of interest (or the nearest of the current category if none is selected), after anything still being read: opening the layer does not cut speech off. While you hold them the game ignores your buttons:
 
 - D-pad left / right: Previous / next category
 - D-pad up / down: Previous (nearer) / next (farther) point of interest

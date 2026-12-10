@@ -213,7 +213,7 @@ void prompt_tick() {
           const std::string tail = std::string(", ") + strings::kObjectiveMarked.c_str();
           if (plain.size() > tail.size() && plain.compare(plain.size() - tail.size(), tail.size(), tail) == 0) plain.resize(plain.size() - tail.size());
           bool is_new = std::find(fresh.begin(), fresh.end(), plain) != fresh.end();
-          speech::speak(std::string(is_new ? strings::kNewObjective : strings::kObjective) + ": " + l.second, false);
+          speech::speak(std::string(is_new ? strings::kNewObjective : strings::kObjective) + ": " + l.second, speech::Callout);
         }
       }
       g_shown = now;
@@ -262,7 +262,7 @@ void prompt_tick() {
   std::string verb = verb_for(label, &prompt_of);
   // A Social Link partner's prompt also shows the link's arcana and rank.
   std::string link = verb == strings::kVerbTalk ? social::partner_rank(label) : std::string();
-  speech::speak((verb.empty() ? label : verb + ": " + label) + (link.empty() ? "" : ", " + link), true);
+  speech::speak((verb.empty() ? label : verb + ": " + label) + (link.empty() ? "" : ", " + link), speech::Game);
 }
 
 // Items picked up in the field (Tartarus chests): "Revival Bead×1" fades in at the left (FontDrawEx, about
@@ -279,7 +279,7 @@ void pickup_tick() {
     std::string name = t.text.substr(0, x), count = t.text.substr(x + 2);
     while (!name.empty() && name.back() == ' ') name.pop_back();
     name = items::labelled_pickup(name);   // "Maragi skill card"
-    speech::speak(strings::fmt(strings::kGotFmt, count == "1" ? name : strings::fmt(strings::kCountFmt, name, count)), false);
+    speech::speak(strings::fmt(strings::kGotFmt, count == "1" ? name : strings::fmt(strings::kCountFmt, name, count)), speech::Callout);
   }
   shown.swap(now_shown);
 }

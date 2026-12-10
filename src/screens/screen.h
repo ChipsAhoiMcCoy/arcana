@@ -7,8 +7,8 @@
 
 namespace p3a::screens {
 // One game screen, modelled from the game's own objects. All methods run on the game thread.
-// Speech rules (from Grim Dark): focus moves interrupt; entering a screen interrupts with its title and the focused
-// item; nothing else interrupts. Positions ("2 of 5") are spoken on every move (the player's choice); the title on
+// Speech rules (from Grim Dark): focus moves interrupt; a screen's title and focused item are a line the game brings
+// (speech::Game: they interrupt when the player opened the screen); the rest queues (speech.h has the one rule). Positions ("2 of 5") are spoken on every move (the player's choice); the title on
 // entry. Key hints only on demand (F1, the player's choice 2026-10-28): a screen names its keys with set_keys.
 class Screen {
  public:

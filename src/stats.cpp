@@ -141,7 +141,7 @@ void tick() {
   if (load || (m >= 0 && m != 0)) zero_spent = 0;
   if (m >= 0 && prev_money >= 0 && m != prev_money && !load && !told) {
     if (m != 0) speech::speak(m > prev_money ? std::format("{} {}", strings::kGot, strings::count(m - prev_money, strings::kYen))
-                                             : std::format("{} {}", strings::kSpent, strings::count(prev_money - m, strings::kYen)), false);
+                                             : std::format("{} {}", strings::kSpent, strings::count(prev_money - m, strings::kYen)), speech::Callout);
     else zero_spent = prev_money;
   }
   if (zero_spent > 0) {
@@ -149,7 +149,7 @@ void tick() {
     const char* id = cur ? cur->id() : "";
     if (!strcmp(id, "title")) zero_spent = 0;
     else if (g_panel || !strcmp(id, "shop") || !strcmp(id, "velvet") || !strcmp(id, "generic_select") || (!cur && world::exploring())) {
-      speech::speak(std::format("{} {}", strings::kSpent, strings::count(zero_spent, strings::kYen)), false);
+      speech::speak(std::format("{} {}", strings::kSpent, strings::count(zero_spent, strings::kYen)), speech::Callout);
       zero_spent = 0;
     }
   }
@@ -160,10 +160,10 @@ void tick() {
     for (int i = 0; i < 3; ++i) {
       if (s.points[i] > prev.points[i]) g_last_up = i;
       if (s.level[i] > prev.level[i])
-        speech::speak(std::format("{}, {}", strings::fmt(strings::kRankUpFmt, strings::kSocialStats[i].c_str(), s.level[i]), rank_name(s, i)), false);
+        speech::speak(std::format("{}, {}", strings::fmt(strings::kRankUpFmt, strings::kSocialStats[i].c_str(), s.level[i]), rank_name(s, i)), speech::Callout);
       else if (s.points[i] > prev.points[i])
         speech::speak(std::format("{}, {}", strings::fmt(strings::kStatUpFmt, strings::kSocialStats[i].c_str()),
-                                  strings::count(s.points[i] - prev.points[i], strings::kPoint, strings::kPoints)), false);
+                                  strings::count(s.points[i] - prev.points[i], strings::kPoint, strings::kPoints)), speech::Callout);
     }
   prev = s;
   have = true;
@@ -210,7 +210,7 @@ static void mail_tick(bool load) {
   if (n < g_mail_pending) g_mail_pending = n;   // opened meanwhile
   prev = n;
   if (g_mail_pending > 0 && !screens::current() && world::in_control() && !poi::arrival_pending() && mail_usable()) {
-    speech::speak(std::string(strings::kNewMail), false);
+    speech::speak(std::string(strings::kNewMail), speech::Callout);
     g_mail_pending = 0;
   }
 }

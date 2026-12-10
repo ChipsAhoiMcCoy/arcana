@@ -117,7 +117,7 @@ static bool wait_for_engine() {
 void init(bool speech_ok) {
   if (!wait_for_engine()) {
     log::write("mod: the engine never came up (unknown build?); staying inert");
-    speech::speak(strings::kNoEngine.c_str(), false);
+    speech::speak(strings::kNoEngine.c_str(), speech::Callout);
     return;
   }
   ue::install_hooks();
@@ -172,8 +172,8 @@ void init(bool speech_ok) {
   }, "?reset=1 the mod tick's cost per reader and per screen since the last reset");
   g_ue_up = true;
   hooks::set_tick_callback(&tick);
-  speech::speak(speech_ok ? strings::kModLoaded.c_str() : strings::kModLoadedNoSpeech.c_str(), false);
-  if (!ue::known_build()) speech::speak(strings::kUnsupportedBuild.c_str(), false);
+  speech::speak(speech_ok ? strings::kModLoaded.c_str() : strings::kModLoadedNoSpeech.c_str(), speech::Callout);
+  if (!ue::known_build()) speech::speak(strings::kUnsupportedBuild.c_str(), speech::Callout);
 }
 void shutdown() {
   if (!g_ue_up) return;

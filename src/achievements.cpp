@@ -87,7 +87,7 @@ void tick() {
     const char* d = us ? s.attr(us, n.c_str(), "desc") : nullptr;
     std::string title = t && *t ? t : n, desc = d ? d : "";
     log::writef("achievements: {} unlocked ({})", n, title);
-    speech::speak(std::format("{}: {}", strings::kAchievementUnlocked, title) + (desc.empty() ? "" : ". " + desc), false);
+    speech::speak(std::format("{}: {}", strings::kAchievementUnlocked, title) + (desc.empty() ? "" : ". " + desc), speech::Callout);
   }
 }
 

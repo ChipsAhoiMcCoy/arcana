@@ -114,7 +114,7 @@ class TheurgyMenu : public MenuScreen {
       obtained_said_ = -(who * 0x10000 + skill);
       std::string s = std::format("{}: {}.", strings::kPersonality, party::name(who));
       if (std::string g = theurgy_personality(who); !g.empty()) s += std::format(" {}: {}", strings::kTheurgyGauge, g);
-      speech::speak(s + " " + c, false);
+      speech::speak(s + " " + c, speech::Callout);
       return;
     }
     if (st < 8 || !a || a->num <= 0) return;
@@ -125,7 +125,7 @@ class TheurgyMenu : public MenuScreen {
     obtained_said_ = id;
     std::string d = persona::skill_help(id);
     // Queued: the scene's own line is not cut off (nothing of the player's moved; no screen was entered).
-    speech::speak(std::format("{}: {}{}", strings::kTheurgyObtained, persona::skill_name(id), d.empty() ? "" : ". " + d), false);
+    speech::speak(std::format("{}: {}{}", strings::kTheurgyObtained, persona::skill_name(id), d.empty() ? "" : ". " + d), speech::Callout);
   }
   std::string title() override { return strings::kTheurgy.c_str(); }
   void on_enter() override { screens::set_keys([this] { return std::string(personality() ? strings::kCBack() : strings::kTheurgyListKeys()); }); }
@@ -138,7 +138,7 @@ class TheurgyMenu : public MenuScreen {
     std::string t = theurgy_personality(who());
     if (!t.empty()) t = std::format("{}: {}", strings::kTheurgyGauge, t);
     if (std::string c = characteristic_line(theurgy_characteristic(who())); !c.empty()) t += (t.empty() ? "" : " ") + c;
-    if (!t.empty()) say(t, true);
+    if (!t.empty()) say(t, speech::Player);
   }
   void build(ui::GraphBuilder& b) override {
     uint8_t* p = u();

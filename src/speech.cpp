@@ -52,14 +52,18 @@ bool init() {
 const char* backend_name() { return g_backend ? prism_backend_name(g_backend) : "(none)"; }
 
 static std::atomic<uint64_t> g_count{0};
-static std::atomic<uint64_t> g_presses{0}, g_presses_spoken{0};   // the player's presses, and their count at the last line
+// The rule for when a line interrupts, and the presses it counts (input and keys call in from the game thread too).
+static std::mutex g_turns_mu;
+static core::SpeechTurns g_turns;
 uint64_t count() { return g_count; }
-bool moved_on() { return g_presses != g_presses_spoken; }
-void speak(std::string_view utf8, bool interrupt) {
+bool moved_on() { std::lock_guard lk(g_turns_mu); return g_turns.moved_on(); }
+void speak(std::string_view utf8, Source from, Mark mark) {
   ++g_count;
-  g_presses_spoken = g_presses.load();
+  core::SpeechVerdict v;
+  { std::lock_guard lk(g_turns_mu); v = g_turns.line(from, mark == Mark::Protected); }
+  bool interrupt = v.interrupt;
   std::string s = core::speakable(core::tidy_joins(utf8));   // a line of "..." alone names its marks   // no ".," where the mod joined a position or a description on
-  log::writef("[speak{}] {}", interrupt ? "!" : "", s);
+  log::writef("[speak{}] {}", v.tag, s);
   history().push(s);
   std::lock_guard lk(g_mu);
   if (!g_backend || g_muted) return;
@@ -74,11 +78,11 @@ void speak(std::string_view utf8, bool interrupt) {
   if (us > 8000) log::writef("speech: the backend took {} ms", us / 1000);
   if (e != PRISM_OK) log::writef("speech: speak failed: {}", (int)e);
 }
-void speak_parts(const std::vector<std::string>& parts, bool interrupt) {
+void speak_parts(const std::vector<std::string>& parts, Source from, Mark mark) {
   bool first = true;
   for (auto& p : parts) {
     if (p.empty()) continue;
-    speak(p, first && interrupt);
+    speak(p, first ? from : Follow, mark);
     first = false;
   }
 }
@@ -106,9 +110,10 @@ std::vector<uint64_t> bench(int n) {
 }
 
 void stop() { std::lock_guard lk(g_mu); if (g_backend && !g_muted) prism_backend_stop(g_backend); }
-void player_input() { ++g_presses; }
+void trigger_pulled(bool other_held) { std::lock_guard lk(g_turns_mu); g_turns.trigger(other_held); }
+void layer_opened() { std::lock_guard lk(g_turns_mu); g_turns.layer_opened(); }
 void player_pressed(bool keyboard) {
-  ++g_presses;
+  { std::lock_guard lk(g_turns_mu); g_turns.press(); }
   if (keyboard && !g_engine) return;
   stop();
 }

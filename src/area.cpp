@@ -109,7 +109,7 @@ static std::string appearance() {
 
 void describe() {
   // A Persona or Shadow in focus: how it looks (2026-11-17), before anything else.
-  if (std::string a = appearance(); !a.empty()) { speech::speak(a, true); return; }
+  if (std::string a = appearance(); !a.empty()) { speech::speak(a, speech::Player); return; }
   // Talking to someone: the character first; pressed again on the same line, the place behind them; again, the
   // character (2026-11-14). A new line or portrait starts over with the character.
   static std::string last_portrait;
@@ -117,16 +117,16 @@ void describe() {
   if (!p.empty()) p += '\x1f' + msg::current().text;
   if (!p.empty() && p != last_portrait) {
     last_portrait = p;
-    speech::speak(p.substr(0, p.find('\x1f')), true);
+    speech::speak(p.substr(0, p.find('\x1f')), speech::Player);
     return;
   }
   last_portrait.clear();
   // A message window over a Persona page (a fusion's level up asking which skill to forget): the page's Persona.
   if (screens::MenuScreen* m = screens::menu::under())
-    if (std::string a = m->appearance(); !a.empty()) { speech::speak(a, true); return; }
-  if (!world::player()) { speech::speak(strings::kNotInField.c_str(), true); return; }
+    if (std::string a = m->appearance(); !a.empty()) { speech::speak(a, speech::Player); return; }
+  if (!world::player()) { speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
   std::string d = ca::describe(scene());
-  speech::speak(d.empty() ? std::string(strings::kNoAreaDescription) + " " + poi::area_name() : d, true);
+  speech::speak(d.empty() ? std::string(strings::kNoAreaDescription) + " " + poi::area_name() : d, speech::Player);
 }
 
 // Field change state (P3R.exe 0x69ce3439, read 2026-11-12). UFldManagerSubsystem +0x48 holds the field manager's

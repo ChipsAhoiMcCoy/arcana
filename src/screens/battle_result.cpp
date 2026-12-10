@@ -54,7 +54,6 @@ class BattleResultScreen : public MenuScreen {
   int state_ = -1;            // the state the page was built for
   int persona_ = 0;           // the Persona whose status page is up (state 7)
   int armed_ = -1;            // a press held for this state
-  bool pressed_ = false;      // the player pressed since the state changed: the next section interrupts
 
   static bool takes_press(UObject* ui) {
     if (result_state(ui) == 7) return true;   // the status pages take the game's own input (the key help stays off)
@@ -242,10 +241,11 @@ class BattleResultScreen : public MenuScreen {
     if (lines.empty()) return;
     int at = 1, total = (int)lines.size();
     for (auto& sec : page_) { at += (int)sec.lines.size(); total += (int)sec.lines.size(); }
-    say(std::format("{}, {}", lines.front(), strings::of(at, total)), pressed_);
+    // Brought by the game, or by the player's press (go_on): speech::Game interrupts only after a press. The level-ups
+    // are protected: a notice the game opens over them (the Persona stock) follows them unless a button was pressed.
+    say(std::format("{}, {}", lines.front(), strings::of(at, total)), speech::Game, key == "top" ? speech::Mark::Plain : speech::Protected);
     page_.push_back({key, std::move(lines)});
     focus_quietly(line_id(key, 0));
-    pressed_ = false;
   }
 
  public:
@@ -271,7 +271,6 @@ class BattleResultScreen : public MenuScreen {
     if (r == 6) return strings::kEnemiesFled.c_str();
     return strings::kVictory.c_str();
   }
-  bool opening_interrupts() override { return false; }
   // Menu animation speed runs while the game is at work on a page: a page sliding in until its OK key help is up, the
   // summary's wait before the level-ups slide in by themselves (SecondChangeToLevup, game time), the presses that take
   // the player past a page, a Persona's status page until its stats are said. A page waiting for its OK runs at the
@@ -312,7 +311,7 @@ class BattleResultScreen : public MenuScreen {
   void on_leave() override {
     if (!active()) {
       forget_battle_start();
-      state_ = -1; persona_ = 0; armed_ = -1; pressed_ = false; page_.clear();
+      state_ = -1; persona_ = 0; armed_ = -1; page_.clear();
       pending_.clear(); finishing_ = false; press_state_ = -1;
       next_.disarm();
     }
@@ -339,7 +338,6 @@ class BattleResultScreen : public MenuScreen {
       state_ = s;
       armed_ = -1;
       persona_ = 0;
-      pressed_ = false;
       press_state_ = -1;
       screens::set_keys(s == 7 ? strings::kLevelUpKeys : strings::kResultKeys);
       next_.disarm();
@@ -367,7 +365,7 @@ class BattleResultScreen : public MenuScreen {
         // Only its name line ("Level up! Pixie, level 8"); the skill learned and the stats that rose are the lines
         // below it.
         focus_quietly(status_name_id(id));
-        say_focus();
+        say_focus(speech::Protected);
         persona_ = id;
         next_.arm();
       }
@@ -396,7 +394,6 @@ class BattleResultScreen : public MenuScreen {
       UObject* u = result_ui();
       if (!u) return;
       speech::stop();   // a pad's press stops nothing by itself: the rest of the page is not read into what comes next
-      pressed_ = true;
       int s = result_state(u);
       // The summary and its level-ups: the next part at once, or the page's end (on_tick takes the game there).
       if (s >= 1 && s <= 3) {

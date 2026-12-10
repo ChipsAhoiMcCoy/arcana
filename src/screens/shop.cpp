@@ -310,7 +310,7 @@ class ShopScreen : public MenuScreen {
       int i = u16(0x2F8) + u16(0x2FA), who = member();
       int id = rows->data && i >= 0 && i < rows->num ? *(uint16_t*)(rows->data + i * 0x28 + 4) : 0;
       int key = (who << 16) | id;
-      if (who && id && key != compare_) { compare_ = key; speech::speak(compare_line(who, id), true); }
+      if (who && id && key != compare_) { compare_ = key; speech::speak(compare_line(who, id), speech::Player); }
     } else {
       compare_ = -1;
     }
@@ -330,7 +330,7 @@ class ShopScreen : public MenuScreen {
     }
     // Not through the menu's no-repeat guard: the game has the keys here, so nothing tells the guard of a press, and
     // a number gone back to (2, 3, 2) is said again. The keys are F1's (keys(): kHowMany).
-    speech::speak(qty_ < 0 ? std::format("{} {}", strings::kHowManyWords, line) : line, true);
+    speech::speak(qty_ < 0 ? std::format("{} {}", strings::kHowManyWords, line) : line, speech::Player);
     qty_ = q;
   }
   void build(ui::GraphBuilder& b) override {

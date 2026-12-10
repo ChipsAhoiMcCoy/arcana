@@ -198,7 +198,7 @@ class CampCalendar : public MenuScreen {
     uint8_t* a = actor();
     if (!a || i32(a, 0x2A8) != 1) { plans_said_.clear(); return; }
     std::string p = job_card();
-    if (!p.empty() && p != plans_said_) { plans_said_ = p; say(p, true); }
+    if (!p.empty() && p != plans_said_) { plans_said_ = p; say(p, speech::Game); }
   }
   // Today's absolute day (GetNowTotalDay counts as the cursor does), read on entry: the date holds while it is open.
   int today_ = -1;

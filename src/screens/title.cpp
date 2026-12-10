@@ -87,16 +87,17 @@ class TitleScreen : public Screen {
       cursor_ = -1;
       notice_pressed_ = false;
       if (st == "Caution" || st == "PhotosensitiveCaution") voice::play_system_sound(voice::CueWindowOpen);
-      if (st == "Caution") { screens::set_keys(strings::kPressAnyKey); speech::speak(strings::kTitleCaution.c_str(), true); }
-      else if (st == "PhotosensitiveCaution") { screens::set_keys(strings::kPressAnyKey); speech::speak(strings::kTitlePhotosensitive.c_str(), true); }
+      if (st == "Caution") { screens::set_keys(strings::kPressAnyKey); speech::speak(strings::kTitleCaution.c_str(), speech::Game); }
+      else if (st == "PhotosensitiveCaution") { screens::set_keys(strings::kPressAnyKey); speech::speak(strings::kTitlePhotosensitive.c_str(), speech::Game); }
     }
     if (st == "Caution" || st == "PhotosensitiveCaution") hold_notice(s, st == "Caution", g_title_actor().get(), notice_pressed_);
     // The logos before the opening movie (about 13 s with nothing else on screen): UTitleStateLogo +0x44 is the one
     // shown, 0 Atlus, 1 P-Studio, 2 Unreal Engine, 3 fading out (measured 2026-10-28). cursor_ holds the last read.
-    // Only the first interrupts: a description still running when the next logo comes is finished, not cut.
+    // Each comes by itself (speech::Game): the first cuts the notice the player pressed past, a later one follows the
+    // description still running.
     if (st == "Logo" || st == "Logo_Astrea") {
       int l = *(int*)((uint8_t*)s + 0x44);
-      if (l != cursor_ && l >= 0 && l < 3) speech::speak(strings::kTitleLogos[l].c_str(), l == 0);
+      if (l != cursor_ && l >= 0 && l < 3) speech::speak(strings::kTitleLogos[l].c_str(), speech::Game);
       cursor_ = l;
     }
     // "Press any button" waits until a press counts: the state plays the banner's animation 1.75 s in (+0x4c set) and
@@ -106,7 +107,7 @@ class TitleScreen : public Screen {
     if ((st == "PressWait" || st == "PressWait_Astrea") && cursor_ < 0 && *((uint8_t*)s + 0x4c) &&
         *((uint8_t*)g_title_actor().get() + 0x3da)) {
       screens::set_keys(strings::kPressAnyKey);
-      speech::speak(st == "PressWait" ? strings::kTitlePressAny.c_str() : strings::kTitlePressAnyAstrea.c_str(), true);   // _Astrea: Episode Aigis
+      speech::speak(st == "PressWait" ? strings::kTitlePressAny.c_str() : strings::kTitlePressAnyAstrea.c_str(), speech::Game);   // _Astrea: Episode Aigis
       cursor_ = 1;
     }
   }

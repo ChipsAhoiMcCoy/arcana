@@ -91,7 +91,7 @@ struct TwoStops : ui::Screen {
 
 TEST_CASE("navigator walk: every node, moves within a stop, flags") {
   TwoStops s;
-  ui::GraphNavigator nav{ui::NavigatorHost{[](std::string_view, bool) {}, {}, [] { return true; }, [] { return 0; },
+  ui::GraphNavigator nav{ui::NavigatorHost{[](std::string_view, p3a::core::LineSource, bool) {}, {}, [] { return true; }, [] { return 0; },
                                            {}, [](int i, int n) { return std::to_string(i) + " of " + std::to_string(n); }}};
   nav.attach(&s);
   nav.ensure_focus();

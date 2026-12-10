@@ -44,7 +44,7 @@ class CampItem : public MenuScreen {
       if (auto it = stats_seen_.find(key); it != stats_seen_.end())
         for (int i = 0; i < 5; ++i)
           if (t[i] > it->second[i])
-            say(std::format("{}: {} {}, {}", persona::name(id), strings::kStatNames[i], t[i], strings::fmt(strings::kUpByFmt, t[i] - it->second[i])), true);
+            say(std::format("{}: {} {}, {}", persona::name(id), strings::kStatNames[i], t[i], strings::fmt(strings::kUpByFmt, t[i] - it->second[i])), speech::Game);
       now[key] = t;
     }
     stats_seen_.swap(now);

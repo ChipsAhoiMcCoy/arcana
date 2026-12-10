@@ -33,7 +33,7 @@ class MovieScreen : public Screen {
     UObject* m = mana();
     if (!m) return;
     int p = ask(m, "IsPaused") && !ad::holding() ? 1 : 0;   // a description's box is not the player's pause
-    if (paused_ >= 0 && p != paused_) speech::speak(p ? strings::kMoviePaused() : strings::kMovieResumed, true);
+    if (paused_ >= 0 && p != paused_) speech::speak(p ? strings::kMoviePaused() : strings::kMovieResumed, speech::Player);
     paused_ = p;
   }
   // The opening movie is skipped by a press, not Tab, and Enter skips rather than pauses it (seen live, 2026-10-29).

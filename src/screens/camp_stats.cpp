@@ -134,7 +134,7 @@ class CampStats : public MenuScreen, private CampStatsUi {
     party_ = std::move(now);
     if (!line.empty()) {
       log::writef("stats: party key {}: {}", pressed ? "pressed" : "-", line);
-      say(line, true);
+      say(line, speech::Player);
     }
   }
   // A member on the party list: their line, their Persona, then its stats, skills with costs and affinities.
@@ -291,7 +291,7 @@ class CampStatsPage : public MenuScreen, private CampStatsUi {
     if (who) shown_ = who;
     // The keyboard's X: the game's Persona status view over the page (the same lines): said, so the press is heard.
     int st = status_on();
-    if (status_ >= 0 && st != status_) say(st ? std::string(strings::kPersonaStatus.c_str()) : title(), true);
+    if (status_ >= 0 && st != status_) say(st ? std::string(strings::kPersonaStatus.c_str()) : title(), speech::Player);
     status_ = st;
   }
   void build(ui::GraphBuilder& b) override {

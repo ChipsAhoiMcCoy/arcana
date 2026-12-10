@@ -233,13 +233,13 @@ class SkillLearnScreen : public MenuScreen {
     std::string line = change_line(change);
     if (line.empty()) return;   // not filled yet: asked again next tick
     change_said_ = WeakObj::of(change);
-    speech::speak(line, false);
+    speech::speak(line, speech::Follow);
   }
   void on_tick() override {
     UObject* p = ps_.get();
     const uint8_t* e = persona::shown_status();
     if (!p || !e) return;
-    if (int id = *(uint16_t*)(e + 2); id && id != shown_) { shown_ = id; say(persona::describe(id, *(uint16_t*)(e + 4)), speech::moved_on()); }
+    if (int id = *(uint16_t*)(e + 2); id && id != shown_) { shown_ = id; say(persona::describe(id, *(uint16_t*)(e + 4)), speech::Game); }
     // The treatment: Space on a slot swaps at once (no question) and the cursor goes back to the list, where the
     // replaced skill now waits: said when the slot holds the chosen skill ("Learned Garu, in place of Pulinpa").
     if (remembering(p)) {
@@ -247,7 +247,7 @@ class SkillLearnScreen : public MenuScreen {
       if (c >= 0 && c < 8) { relearn_ = new_skill(p); relearn_slot_ = c; relearn_old_ = slot_sid(c); }
       else if (relearn_) {
         if (slot_sid(relearn_slot_) == relearn_ && relearn_old_ != relearn_)
-          say(strings::fmt(strings::kRelearnedFmt, persona::skill_name(relearn_), persona::skill_name(relearn_old_)), true);
+          say(strings::fmt(strings::kRelearnedFmt, persona::skill_name(relearn_), persona::skill_name(relearn_old_)), speech::Player);
         relearn_ = 0;
       }
     }
@@ -261,7 +261,7 @@ class SkillLearnScreen : public MenuScreen {
     if (skill_ && new_skill(p) == 0) {
       screens::set_keys(strings::kCBack);
       if (!(full_ && (last_cursor_ == 9 || last_cursor_ == 10))) {
-        say(std::format("{} {}", strings::kLearned, persona::skill_name(skill_)), speech::moved_on());
+        say(std::format("{} {}", strings::kLearned, persona::skill_name(skill_)), speech::Game, speech::Protected);
         g_learned = true;
       }
       skill_ = 0;

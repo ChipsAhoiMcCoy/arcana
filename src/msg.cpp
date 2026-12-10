@@ -154,18 +154,16 @@ static std::string g_last_who;   // the last named speaker in this session: a wi
 static bool may_be_voiced(const std::string& kind) {
   return settings::get(settings::VoicedLines) != settings::VoicedRead && kind != "System" && kind != "Tutorial" && kind != "Select";
 }
-// A scene's description (a story cut-in, a full-screen picture) was read since the last dialogue line: that line
-// queues after it. A page the player did not bring (a notice the game opens by itself, the Persona stock notice over
-// the hero's level up) queues too: speech::moved_on.
-static bool g_after_cutin = false;
+// A scene's description (a story cut-in, a full-screen picture) queues behind what is being said and is protected: the
+// dialogue page after it follows it unless the player pressed a button or key since. Every page is a line the game
+// brings (speech::Game): one the player did not bring (a notice the game opens by itself, the Persona stock notice over
+// the hero's level up, a page Auto turned) follows what is being said.
 void say_description(const char* text) {
   if (!text || world::scene_fast()) return;   // fast-forward reads no dialogue either
-  speech::speak(text, false);
-  g_after_cutin = true;
+  speech::speak(text, speech::Callout, speech::Protected);
 }
-static bool may_interrupt() { return !std::exchange(g_after_cutin, false) && speech::moved_on(); }
 static void voiced(const Pending& p) {
-  if (settings::get(settings::VoicedLines) == settings::VoicedName && !p.who.empty()) speech::speak(p.who, may_interrupt());
+  if (settings::get(settings::VoicedLines) == settings::VoicedName && !p.who.empty()) speech::speak(p.who, speech::Game);
 }
 // Fast-forward (Tab, or Menu on a controller) in story scenes: AtlEvtSubsystem.IsHighSpeed. While it is on the
 // scene's sequence runs four times faster (WorldSettings.MatineeTimeDilation 4; found 2026-10-29 by copying every
@@ -173,9 +171,8 @@ static void voiced(const Pending& p) {
 // While it is on, dialogue pages go by several a second: each would cut off the one before, so they go to the log
 // unspoken. The last one held is read if it still shows when fast-forward ends, and before a choice list that stops it.
 static bool g_ffwd = false;
-// Auto (UMsgManager +0x34) turns pages on a timer for unvoiced lines: one page interrupting the last could cut a line
-// off before the screen reader finished it, so while Auto is on dialogue pages queue instead.
-static bool g_auto = false;
+// Auto (UMsgManager +0x34) turns pages on a timer for unvoiced lines: such a page came without a press, so it follows
+// the last one (speech::Game) and never cuts it off before the screen reader finished it.
 static std::string g_ffwd_line, g_ffwd_text;
 
 // cue: the window waits for a key after this page (dialogue and thoughts; not system notices, tutorials or the
@@ -261,7 +258,7 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
   if (!may_be_voiced(kind) || !cue_declared || unvoiced || field_read ||
       too_short_for(cue_declared, !who.empty() && line.rfind(who + ": ", 0) == 0 ? line.substr(who.size() + 2) : line)) {
     g_pending.active = false;
-    speech::speak(line, may_interrupt() && !g_auto);
+    speech::speak(line, speech::Game);
     if (cue) wait_for_key(page, true);
     return;
   }
@@ -271,8 +268,8 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
 }
 // Speech that follows the page (its choice list): after the line, or alone if the line is voiced.
 static void say_after(const std::string& line) {
-  if (!g_ffwd_line.empty()) { speech::speak(g_ffwd_line, true); g_ffwd_line.clear(); }   // the question it answers
-  speech::speak(line, false);
+  if (!g_ffwd_line.empty()) { speech::speak(g_ffwd_line, speech::Game); g_ffwd_line.clear(); }   // the question it answers
+  speech::speak(line, speech::Follow);
 }
 static void pending_tick() {
   Pending& p = g_pending;
@@ -458,7 +455,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
         std::string line = tut_pages > tut_page && tut_pages < 64 ? core::position(t, (size_t)tut_page + 1, (size_t)tut_pages) : t;
         tutorial_picture(line);
         ++g_pages_spoken;
-        speech::speak(line, true);
+        speech::speak(line, speech::Player);
         mark_said(line);
         s.spoken = t;
         s.said.insert(no_digits(t));
@@ -563,7 +560,7 @@ static bool announce_toggle(Toggle& t, uint32_t now, bool talking, const char* o
   if (changed) {
     bool heard = talking && t.window && theirs;
     log::writef("msg: {}{}", change(t.was, now), heard ? "" : " (no window)");
-    if (heard) speech::speak(now ? on : off, false);
+    if (heard) speech::speak(now ? on : off, speech::Callout);
     t.was = now;
   }
   t.window = talking;
@@ -602,7 +599,7 @@ static void end_cue_tick(const Tick& tk, uint32_t autov) {
   // Nor over a scene's description: "Next" fell on "Two Shadows close in from behind" (2026-11-15); it waits for the
   // narrator as it waits for the voice.
   else if (!voice::playing() && !narrating() && (next || reading_done)) {
-    if (next) speech::speak(strings::kNext.c_str(), false);
+    if (next) speech::speak(strings::kNext.c_str(), speech::Follow);
     else voice::play_end_sound();
     g_wait_page = nullptr;
   }
@@ -614,7 +611,6 @@ void tick() {
   UObject* m = manager();
   if (!m) return;
   g_ffwd = world::scene_fast();
-  guarded([&] { g_auto = *(uint32_t*)((uint8_t*)m + 0x34) != 0; });
   auto* procs = field<TArray<UObject*>>(m, "ProcList");
   if (!procs) return;
   static const int battle = watch::want("BtlCoreComponent");
@@ -671,7 +667,7 @@ void tick() {
   if (announce_toggle(g_ffwd_said, g_ffwd ? 1 : 0, talking, strings::kFastForwardOn, strings::kFastForwardOff,
                       [](uint32_t, uint32_t now) { return std::string(now ? "fast-forward on" : "fast-forward off"); },
                       !g_ffwd_ours)) {
-    if (!g_ffwd && !g_ffwd_line.empty() && cur.open && cur.text == g_ffwd_text) speech::speak(g_ffwd_line, false);
+    if (!g_ffwd && !g_ffwd_line.empty() && cur.open && cur.text == g_ffwd_text) speech::speak(g_ffwd_line, speech::Callout);
     if (!g_ffwd) g_ffwd_line.clear();
   }
   g_sel = WeakObj::of(tk.sel_now);
@@ -729,10 +725,10 @@ std::string with_who_asked(const std::string& line, const std::string& game_text
 
 void repeat() {
   Current c = current();
-  if (!c.open) { speech::speak(strings::kNoMessage.c_str(), true); return; }
+  if (!c.open) { speech::speak(strings::kNoMessage.c_str(), speech::Player); return; }
   std::string line = with_who_asked(spoken_line(c.speaker, c.text), c.text);
   if (c.choice >= 0 && c.choice < (int)c.choices.size()) line += ". " + choice_line(c.choices, c.choice);
-  speech::speak(line, true);
+  speech::speak(line, speech::Player);
 }
 std::string status() { return std::format("msg: bmd2str={} gmalloc={} free_slot={} pages_spoken={} speaking={} wait_page={}", renderer(), (void*)g_gmalloc, g_free_slot, g_pages_spoken, speech::speaking(), g_wait_page); }
 

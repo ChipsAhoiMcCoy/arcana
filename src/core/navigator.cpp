@@ -7,8 +7,8 @@ namespace p3a::ui {
 
 GraphNavigator::GraphNavigator(NavigatorHost host) : host_(std::move(host)), announcer_(host_.position_text, host_.heading_known) {}
 
-void GraphNavigator::speak(std::string_view text, bool interrupt) {
-  if (!text.empty() && host_.speak) host_.speak(text, interrupt);
+void GraphNavigator::speak(std::string_view text, core::LineSource from, bool protect) {
+  if (!text.empty() && host_.speak) host_.speak(text, from, protect);
 }
 
 // Screens declare fresh from live state on every render (immediate mode).
@@ -95,7 +95,7 @@ void GraphNavigator::ensure_focus() {
     // Queued (not interrupting): landings follow the screen name / preceding feedback. A requested interrupting
     // landing (the game moved its own cursor) reads as a move.
     if (!host_.focus_mode_active || host_.focus_mode_active()) {
-      if (auto t = compose_move(last_spoken_node(), node, !last_spoken_key_)) speak(*t, interrupt);
+      if (auto t = compose_move(last_spoken_node(), node, !last_spoken_key_)) speak(*t, interrupt ? core::LineSource::Player : core::LineSource::Follow);
     }
     mark_spoken(node);
   }
@@ -118,17 +118,17 @@ void GraphNavigator::watch_live(const GraphNode* node) {
     if (live_values_[i] != v) {
       live_values_[i] = v;
       // A value the player just changed (left / right on a setting) answers at once; other live parts queue.
-      if (v && !v->empty() && (!host_.focus_mode_active || host_.focus_mode_active())) speak(*v, anns[i].kind == announcement_kinds::kValue);
+      if (v && !v->empty() && (!host_.focus_mode_active || host_.focus_mode_active())) speak(*v, anns[i].kind == announcement_kinds::kValue ? core::LineSource::Player : core::LineSource::Follow);
     }
   }
 }
 
-void GraphNavigator::announce_current() {
+void GraphNavigator::announce_current(core::LineSource from, bool protect) {
   if (!graph_) return;
   if (!graph_->rerender()) return;
   const GraphNode* node = graph_->current_node();
   if (!node) return;
-  if (auto t = compose_move(nullptr, node, true)) speak(*t, false);
+  if (auto t = compose_move(nullptr, node, true)) speak(*t, from, protect);
   mark_spoken(node);
 }
 
@@ -202,7 +202,7 @@ void GraphNavigator::repeat_focused() {
   const GraphNode* node = graph_ ? graph_->current_node() : nullptr;
   if (!node) return;
   play_hover();
-  if (auto t = announcer_.leaf_text(node)) speak(*t, true);
+  if (auto t = announcer_.leaf_text(node)) speak(*t, core::LineSource::Player);
   mark_spoken(node);
 }
 
@@ -238,7 +238,7 @@ bool GraphNavigator::land_on_stop(const Key& stop_key) {
 void GraphNavigator::land(const GraphNode* to, const GraphNode* from) {
   if (!to) return;
   play_hover();
-  if (auto t = compose_move(from, to, false)) speak(*t, true);
+  if (auto t = compose_move(from, to, false)) speak(*t, core::LineSource::Player);
   mark_spoken(to);
 }
 
@@ -270,7 +270,7 @@ bool GraphNavigator::section_jump(int dir) {
 void GraphNavigator::feedback_after_change() {
   const GraphNode* node = graph_->current_node();
   if (!node || !node->vtable || !node->vtable->state_text) return;
-  speak(node->vtable->state_text(), true);
+  speak(node->vtable->state_text(), core::LineSource::Player);
   graph_->rerender();
   live_key_.reset();
 }

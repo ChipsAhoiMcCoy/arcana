@@ -300,19 +300,19 @@ void tick() {
     evs.swap(g_events);
     proxy.swap(g_proxy_result);
   }
-  if (proxy.starts_with("installed ")) speech::speak(strings::fmt(strings::kUpdateInstalledFmt, proxy.substr(10)), false);
-  else if (proxy.starts_with("failed")) speech::speak(strings::kUpdateInstallFailed.c_str(), false);
+  if (proxy.starts_with("installed ")) speech::speak(strings::fmt(strings::kUpdateInstalledFmt, proxy.substr(10)), speech::Callout);
+  else if (proxy.starts_with("failed")) speech::speak(strings::kUpdateInstallFailed.c_str(), speech::Callout);
   for (Ev e : evs) {
     switch (e) {
       case Ev::StartupFound: {
         std::string v;
         { std::lock_guard l(g_m); v = g_rel.version; }
         std::string line = keys::fill(strings::kUpdateAnnounceFmt());
-        speech::speak(std::vformat(line, std::make_format_args(v)), false);
+        speech::speak(std::vformat(line, std::make_format_args(v)), speech::Callout);
         fs::write_small(announced_file(), "announced=" + v + "\n");
         break;
       }
-      case Ev::CheckDone: case Ev::Downloaded: case Ev::DownloadFailed: speech::speak(status_line(), false); break;
+      case Ev::CheckDone: case Ev::Downloaded: case Ev::DownloadFailed: speech::speak(status_line(), speech::Callout); break;
     }
   }
 }
@@ -347,15 +347,15 @@ void activate() {
       set_state(St::Checking);   // before the worker can finish
       if (!start([] { check_job(false); })) { set_state(st); return; }
       voice::play_system_sound(voice::CueDecide);
-      speech::speak(strings::kUpdateChecking.c_str(), true);
+      speech::speak(strings::kUpdateChecking.c_str(), speech::Player);
       return;
     case St::Available: case St::FailNetwork: case St::FailChecksum: case St::FailWrite: case St::FailUnpack:
       set_state(St::Downloading);
       if (!start([] { download_job(); })) { set_state(st); return; }
       voice::play_system_sound(voice::CueDecide);
-      speech::speak(strings::fmt(strings::kUpdateDownloadStartFmt, v), true);
+      speech::speak(strings::fmt(strings::kUpdateDownloadStartFmt, v), speech::Player);
       return;
-    default: speech::speak(status_line(), true); return;
+    default: speech::speak(status_line(), speech::Player); return;
   }
 }
 
@@ -374,6 +374,6 @@ void read_notes() {
   { std::lock_guard l(g_m); notes = g_rel.notes; }
   std::string text = core::release_notes_text(notes);
   voice::play_system_sound(voice::CueDecide);
-  speech::speak(text.empty() ? std::string(strings::kUpdateNoNotes.c_str()) : text, true);
+  speech::speak(text.empty() ? std::string(strings::kUpdateNoNotes.c_str()) : text, speech::Player);
 }
 }  // namespace p3a::updater

@@ -203,7 +203,7 @@ class MailScreen : public MenuScreen {
       for (auto* part : {&m.sender, &m.title, &m.body}) if (!part->empty()) s += (s.empty() ? "" : ". ") + *part;
       // Opened from the list, whose row just said the sender and title: the body alone. Opened straight (the
       // morning's text) or with no body: the whole mail. The review key reads it whole either way.
-      say(listed_ && !m.body.empty() ? m.body : s, true); said_ = s; reading_ = true;
+      say(listed_ && !m.body.empty() ? m.body : s, speech::Game); said_ = s; reading_ = true;
       return;
     }
     if (!reading) listed_ = true;

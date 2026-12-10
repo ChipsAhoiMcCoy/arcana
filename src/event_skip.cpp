@@ -41,10 +41,10 @@ void tick() {
   int state = 0; bool can = false;
   const bool live = read(state, can);
   const bool now = live && state == kPrompt && can;
-  if (now && !was) speech::speak(strings::kSkipPrompt(), true);
+  if (now && !was) speech::speak(strings::kSkipPrompt(), speech::Player);
   // Gone with the scene still skippable: cancelled, the scene plays on. Gone because it was skipped (or the scene
   // ended): what comes next speaks for itself.
-  else if (!now && was && live && can) speech::speak(strings::kSkipResumed.c_str(), true);
+  else if (!now && was && live && can) speech::speak(strings::kSkipResumed.c_str(), speech::Player);
   was = now;
 }
 }  // namespace p3a::event_skip

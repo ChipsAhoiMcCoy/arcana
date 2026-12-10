@@ -172,7 +172,7 @@ class BattleScreen : public Screen {
         if (popups_seen_.count(key)) continue;
         int total = 0;
         for (int i = digits->num - 1; i >= 0; --i) total = total * 10 + digits->data[i];
-        speech::speak(strings::fmt(strings::kDamageInAllFmt, total), false);
+        speech::speak(strings::fmt(strings::kDamageInAllFmt, total), speech::Callout);
         continue;
       }
       auto key = WeakObj::of(o).key();
@@ -184,7 +184,7 @@ class BattleScreen : public Screen {
       const char* word = strings::kHitWords[type - 5];
       bool chosen = st == 0 && action_now && commanded_.resolve() == action_now && attacked(action_now) == u;
       if (type == 7 && ailment_skill(action_now)) { resisted_[WeakObj::of(u).key()] = {w_.unit_name(u), chosen}; continue; }
-      speech::speak(chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, w_.unit_name(u)), false);
+      speech::speak(chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, w_.unit_name(u)), speech::Callout);
     }
     popups_seen_.swap(live);
   }
@@ -205,7 +205,7 @@ class BattleScreen : public Screen {
   void say_resisted() {
     for (auto& [k, r] : resisted_) {
       const char* word = strings::kHitWords[2];
-      speech::speak(r.chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, r.name), false);
+      speech::speak(r.chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, r.name), speech::Callout);
     }
     resisted_.clear();
   }
@@ -376,7 +376,7 @@ class BattleScreen : public Screen {
           text = std::format("{}: {}", who, text);
       log::writef("battle: banner {}{} (genus {}, ID {}, flags {})", name, from_file ? " (from the file)" : "",
                   get<int32_t>(h, "genus"), get<int32_t>(h, "ID"), get<int32_t>(h, "flags"));
-      speech::speak(text, false);
+      speech::speak(text, speech::Callout);
       help_last_ = key;
       help_last_text_ = text;
     }
@@ -385,7 +385,7 @@ class BattleScreen : public Screen {
       refused_seen_ = n;
       if (live.count(help_last_) && !help_last_text_.empty()) {
         log::writef("battle: banner again (a refused confirm)");
-        speech::speak(help_last_text_, true);
+        speech::speak(help_last_text_, speech::Player);
       }
     }
     std::erase_if(helps_said_, [&](const WeakObj::Key& k) { return !live.count(k); });
@@ -393,7 +393,7 @@ class BattleScreen : public Screen {
   void say_banner(UObject* actor, const std::string& b) {
     if (actor && WeakObj::of(actor) == picked_) { picked_ = {}; return; }
     std::string who = actor ? w_.unit_name(actor) : "";
-    speech::speak(who.empty() ? b : std::format("{}: {}", who, b), false);
+    speech::speak(who.empty() ? b : std::format("{}: {}", who, b), speech::Callout);
   }
   // Everything that happened since the last tick, in the order it is said: Rush, the action's banner, what each hit
   // was, then every unit's HP and ailments and who fell.
@@ -421,7 +421,7 @@ class BattleScreen : public Screen {
   void watch_rush(UObject* core) {
     if (bool rush = call_ret<bool>(core, "CheckRequestRushMode"); rush != rush_) {
       rush_ = rush;
-      speech::speak(rush ? strings::kRushOn.c_str() : strings::kRushOff.c_str(), rush);
+      speech::speak(rush ? strings::kRushOn.c_str() : strings::kRushOff.c_str(), rush ? speech::Player : speech::Callout);
     }
   }
   // Whose action is the player's own (picked_, commanded_): set while the wheel or one of its lists is up, dropped
@@ -446,7 +446,7 @@ class BattleScreen : public Screen {
     if (u == units_.end() || u->second.enemy || call_ret<uint8_t>(action_now, "GetActionType") != 1) return;
     attack_named_ = a;
     flush_hits();   // the last action's repeated hits, before this one's name
-    speech::speak(std::format("{}: {}", u->second.name, strings::kWheelCommands[0]), false);
+    speech::speak(std::format("{}: {}", u->second.name, strings::kWheelCommands[0]), speech::Callout);
   }
   // The action banner: a panel not said yet (above), with its words.
   void watch_banner(UObject* action_now) {
@@ -485,8 +485,8 @@ class BattleScreen : public Screen {
     advantage_of_ = w;
     auto* param = field<uint8_t>(core, "EncountParameter");
     int pre = param && get<int32_t>(core, "EncountIndex") == 0 ? param[4] : 0;
-    if (pre == 2) speech::speak(strings::kAdvantageParty.c_str(), false);
-    else if (pre == 1) speech::speak(strings::kAdvantageEnemy.c_str(), false);
+    if (pre == 2) speech::speak(strings::kAdvantageParty.c_str(), speech::Callout);
+    else if (pre == 1) speech::speak(strings::kAdvantageEnemy.c_str(), speech::Callout);
   }
   // A physical skill takes its HP cost from the one using it as it lands: that drop is the price the player read on
   // the skill's row, not damage (the user's call, 2026-11-16). Only the acting unit's own drop by exactly its skill's
@@ -535,13 +535,13 @@ class BattleScreen : public Screen {
   void drop_hits(const WeakObj::Key& k) { std::erase_if(hits_, [&](const Hits& h) { return h.key == k; }); }
   void say_damage(const Hits& h, int n) {
     std::string one = std::format("{} {}", n, strings::kDamage);
-    speech::speak(h.chosen ? one : std::format("{} {}", h.name, one), false);
+    speech::speak(h.chosen ? one : std::format("{} {}", h.name, one), speech::Callout);
   }
   // The unit's last hit: the plain line for a single hit, the hit and the total after hits already said, the total
   // alone when none was (no popups).
   void say_hit(const Hits& h) {
     say_hit_damage(h);
-    for (auto& line : h.after) speech::speak(line, false);
+    for (auto& line : h.after) speech::speak(line, speech::Callout);
   }
   void say_hit_damage(const Hits& h) {
     // A single hit the game showed as a portion (its unit in PotionPatamMap) whose rest never came: said already. It
@@ -550,9 +550,9 @@ class BattleScreen : public Screen {
     if (h.count < 2) say_damage(h, h.total);
     else if (h.said > 0 && h.pending > 0)
       speech::speak(h.chosen ? strings::fmt(strings::kDamageThenTotalFmt, h.pending, h.total)
-                             : strings::fmt(strings::kNamedDamageThenTotalFmt, h.name, h.pending, h.total), false);
+                             : strings::fmt(strings::kNamedDamageThenTotalFmt, h.name, h.pending, h.total), speech::Callout);
     else speech::speak(h.chosen ? strings::fmt(strings::kDamageInAllFmt, h.total)
-                                : strings::fmt(strings::kNamedDamageInAllFmt, h.name, h.total), false);
+                                : strings::fmt(strings::kNamedDamageInAllFmt, h.name, h.total), speech::Callout);
   }
   // The units whose hit has been shown: a portion is said now, a last hit with its total; a popup that came before
   // its hit's HP waits for it.
@@ -659,7 +659,7 @@ class BattleScreen : public Screen {
           if (paid_cost(u, action_now, d)) {}   // the skill's own HP cost: the skill list already said it
           else if (retry && !cur.enemy && d > 0) restored = true;
           else if (cur.hp == 0 && cur.enemy) { drop_hits(key); if (!fled_.count(key)) defeated.push_back(cur.name); }
-          else if (cur.hp == 0) { drop_hits(key); speech::speak(std::format("{} {}", cur.name, strings::kKnockedOut), false); }
+          else if (cur.hp == 0) { drop_hits(key); speech::speak(std::format("{} {}", cur.name, strings::kKnockedOut), speech::Callout); }
           else if (again) { again->total -= d; again->pending -= d; ++again->count; }   // said once its popup is up
           else {
             // The player's own choice of this one unit: the number alone. Anything else names who it landed on (an
@@ -676,7 +676,7 @@ class BattleScreen : public Screen {
               // 2026-12-06): it is named, and said after the damage of the hits it follows.
               std::string line = chosen && !(d > 0 && cur.enemy) ? s : std::format("{} {}", cur.name, s);
               if (Hits* h = d > 0 ? hit_on(key) : nullptr) h->after.push_back(line);
-              else speech::speak(line, false);
+              else speech::speak(line, speech::Callout);
             }
           }
         }
@@ -690,7 +690,7 @@ class BattleScreen : public Screen {
                 resisted_.erase(r);
               }
               if (Hits* h = hit_on(key)) h->after.push_back(line);   // after the damage that brought it
-              else speech::speak(line, false);
+              else speech::speak(line, speech::Callout);
               if (t == 13 && cur.enemy) downed_since_turn_ = true;
             }
           // An ailment ending on a unit still standing, by name (the game's own banner, BADSTATUS_REC, names no one
@@ -702,7 +702,7 @@ class BattleScreen : public Screen {
           if (cur.status & (1u << 10)) lost &= ~(1u << 9);   // Orgia Mode ending in its Overheat: "overheats" says it
           for (int t = 0; t <= 13; ++t)
             if ((lost & (1u << t)) && *strings::kBadStatusEnds[t].c_str())
-              speech::speak(std::format("{} {}", cur.name, strings::kBadStatusEnds[t]), false);
+              speech::speak(std::format("{} {}", cur.name, strings::kBadStatusEnds[t]), speech::Callout);
         }
         next[key] = cur;
       }
@@ -712,16 +712,16 @@ class BattleScreen : public Screen {
     units_.swap(next);
     if (retry && restored) {
       retrying_ = false;
-      speech::speak(strings::kPartyRestored.c_str(), false);
+      speech::speak(strings::kPartyRestored.c_str(), speech::Callout);
     }
     std::erase_if(won_enemies_, [&](const WeakObj::Key& k) { return !units_.count(k); });   // gone with the battle
     std::erase_if(fled_, [&](const WeakObj::Key& k) { return !units_.count(k); });
     // Enemies falling together (an All-Out Attack) in one line: "2 Cowardly Maya defeated", not the same line twice.
-    if (!defeated.empty()) speech::speak(core::defeated_line(defeated), false);
+    if (!defeated.empty()) speech::speak(core::defeated_line(defeated), speech::Callout);
     if (!joined.empty()) {
       std::string names;
       for (auto& n : joined) names += (names.empty() ? "" : ", ") + n;
-      speech::speak(strings::fmt(strings::kJoinsBattleFmt, names), false);
+      speech::speak(strings::fmt(strings::kJoinsBattleFmt, names), speech::Callout);
     }
   }
 
@@ -748,7 +748,7 @@ class BattleScreen : public Screen {
       if (!open(kCmds[i])) locked += (locked.empty() ? "" : ", ") + std::string(strings::kWheelCommands[i]);
     if (!locked.empty()) s += std::format(". {} {}", locked, strings::kUnavailable);
     if (countdown_on_) s += std::format(". {} {}", core::countdown_text(countdown_was_, false), strings::kTimeLeft);
-    speech::speak(s, false);   // queued after what just happened
+    speech::speak(s, speech::Callout);   // queued after what just happened
   }
 
   // A battle's countdown (BP_BtlCountdown_C, the core's Countdown once a script ran BTL_COUNTDOWN_START; the
@@ -764,26 +764,26 @@ class BattleScreen : public Screen {
     if (!c || (!cut && !(get_bool(c, "IsPlay") && t > 0))) {
       // Run out (not stopped by a won battle, which leaves time on it): the screen shows 0:00 and the battle is lost
       // at the turn's end; the last mark said was "10 seconds left" (2026-11-24).
-      if (countdown_on_ && c && !cut && t <= 0) speech::speak(strings::kTimeUp.c_str(), false);
+      if (countdown_on_ && c && !cut && t <= 0) speech::speak(strings::kTimeUp.c_str(), speech::Callout);
       countdown_on_ = countdown_cut_ = false;
       return;
     }
     if (!countdown_on_) {
       countdown_on_ = true;
       countdown_was_ = t;
-      speech::speak(std::format("{} {}", strings::kTimeLeftStart, core::countdown_text(t, true)), false);
+      speech::speak(std::format("{} {}", strings::kTimeLeftStart, core::countdown_text(t, true)), speech::Callout);
       return;
     }
     if (cut) {
       if (countdown_cut_) return;
       countdown_cut_ = true;
       countdown_was_ = get<float>(c, "AnimationEndTime");
-      speech::speak(std::format("{} {}", core::countdown_text(countdown_was_, true), strings::kTimeLeft), false);
+      speech::speak(std::format("{} {}", core::countdown_text(countdown_was_, true), strings::kTimeLeft), speech::Callout);
       return;
     }
     countdown_cut_ = false;
     if (int mark = core::countdown_mark(countdown_was_, t); mark >= 0)
-      speech::speak(std::format("{} {}", core::countdown_text((float)mark, true), strings::kTimeLeft), false);
+      speech::speak(std::format("{} {}", core::countdown_text((float)mark, true), strings::kTimeLeft), speech::Callout);
     countdown_was_ = t;
   }
 
@@ -812,7 +812,7 @@ class BattleScreen : public Screen {
     if (shift_pending_) {
       UObject* top = top_.get();
       if (!a || a != last_actor_.resolve()) shift_pending_ = false;
-      else if (top && get<float>(top, "Shift") > 0.5f) { shift_pending_ = false; speech::speak(strings::kShiftAvailableWords.c_str(), false); }
+      else if (top && get<float>(top, "Shift") > 0.5f) { shift_pending_ = false; speech::speak(strings::kShiftAvailableWords.c_str(), speech::Callout); }
     }
     // The turn's target and its place are read from the turn's list. The line said before it was built had no "1 of 2"
     // on a battle's first turn, and the list appearing under it swallowed the player's first move (2026-11-05).
@@ -828,7 +828,7 @@ class BattleScreen : public Screen {
       // stays 1 between turns too, 2026-10-28: only said with the 1 More).
       UObject* top = top_.get();
       bool shift = top && get<float>(top, "Shift") > 0.5f;
-      if (again) speech::speak(shift ? std::format("{} {}", strings::kOneMore, strings::kShiftAvailableWords) : std::string(strings::kOneMore), false);
+      if (again) speech::speak(shift ? std::format("{} {}", strings::kOneMore, strings::kShiftAvailableWords) : std::string(strings::kOneMore), speech::Callout);
       shift_pending_ = again && !shift;
       downed_since_turn_ = false;
       one_more_ = false;
@@ -839,12 +839,12 @@ class BattleScreen : public Screen {
       // The player moved the target: said at once, with its place (two of the same Shadow at the same health read
       // alike otherwise).
       target_ = WeakObj::of(t);
-      speech::speak(target_line(t), true);
+      speech::speak(target_line(t), speech::Player);
     }
     else if (t && target_pressed && screens::current() == this && !msg::current().blocking && !input::modal()) {
       // The last enemy left: the game's cursor has nowhere to go, so the press is answered with who it is still on.
       auto* l = wheel_enemies();
-      if (l && l->num == 1) speech::speak(target_line(t), true);   // interrupting, like a menu's end (say_end)
+      if (l && l->num == 1) speech::speak(target_line(t), speech::Player);   // interrupting, like a menu's end (say_end)
     }
   }
   // ---- no wrapping (the players' call, 2026-11-09): the game's own target cursors go round (the wheel's "Target
@@ -873,7 +873,7 @@ class BattleScreen : public Screen {
   std::string analyze_line(UObject* t) { return w_.analyze_name(t); }
   void say_end(int st, UObject* t) {
     // Interrupting, like a menu's end: each press says it afresh instead of queueing the name (the user's call, 2026-11-09).
-    if (t) speech::speak(st == 1 ? target_line(t) : analyze_line(t), true);
+    if (t) speech::speak(st == 1 ? target_line(t) : analyze_line(t), speech::Player);
   }
   bool end_key(uint32_t vk, bool repeat) {
     if (!mine()) return false;
@@ -940,7 +940,7 @@ class BattleScreen : public Screen {
       assist_opened() = st == 2 || st == 3 || st == 9 ? st : 0;
       if (st == 1)
         if (UObject* t = cursor_target() ? cursor_target() : wheel_target())
-          speech::speak(strings::fmt(strings::kAssistAttackFmt, w_.unit_name(t)), speech::moved_on());
+          speech::speak(strings::fmt(strings::kAssistAttackFmt, w_.unit_name(t)), speech::Game);
     } else if (st != assist_opened() && st != 13 && st != 12) {
       assist_opened() = 0;   // that list closed (12: its Persona status page over it keeps it)
     }
@@ -971,14 +971,14 @@ class BattleScreen : public Screen {
         if (shuffle_ui() || result_phase()) break;
         prompt_said_ = true;
         screens::set_keys(strings::kAllOutKeys);
-        speech::speak(std::format("{} {}", strings::kAllOutTitle, strings::kAllOutKeys()), speech::moved_on());
+        speech::speak(std::format("{} {}", strings::kAllOutTitle, strings::kAllOutKeys()), speech::Game);
         break;
       }
       case 11:
         if (prompt_said_) break;
         prompt_said_ = true;
         screens::set_keys(strings::kGuardKeys);
-        speech::speak(std::format("{} {}", strings::kGuardTitle, strings::kGuardKeys()), true);
+        speech::speak(std::format("{} {}", strings::kGuardTitle, strings::kGuardKeys()), speech::Player);
         break;
       // 8 Analyze: its own page (BattleAnalyze) once the screen's component is made; nothing is said before.
       default: break;

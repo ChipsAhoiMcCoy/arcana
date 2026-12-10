@@ -25,7 +25,7 @@ class UmgDialogScreen : public Screen {
     std::string s = read();
     if (s.empty() || s == text_) return;
     text_ = s;
-    speech::speak(s, speech::moved_on());
+    speech::speak(s, speech::Game);
   }
   std::string describe() override { return read(); }
 };

@@ -149,10 +149,16 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
       if (st->Gamepad.wButtons & ~g_real_buttons) speech::player_pressed(false);
       g_real_buttons = st->Gamepad.wButtons;
       // A trigger is analog: pulled past the game's threshold, it is a press too (RT opened Theurgy and its title
-      // queued, as if the game had opened the list by itself: the player's report, 2026-12-09).
+      // queued, as if the game had opened the list by itself: the player's report, 2026-12-09). One pulled while the
+      // other is held (or with it, in one poll) opens the mod layer: not counted, and the first is taken back when the
+      // layer opens (below).
+      // A trigger held through /pad?hold (dev only: nothing of the mod's latches one) is a hand on it too.
       static bool lt_was = false, rt_was = false;
-      bool lt = st->Gamepad.bLeftTrigger > kTriggerDown, rt = st->Gamepad.bRightTrigger > kTriggerDown;
-      if ((lt && !lt_was) || (rt && !rt_was)) speech::player_input();
+      uint32_t dev_held;
+      { std::lock_guard lk(g_mu); dev_held = g_latched; }
+      bool lt = st->Gamepad.bLeftTrigger > kTriggerDown || (dev_held & 0x10000), rt = st->Gamepad.bRightTrigger > kTriggerDown || (dev_held & 0x20000);
+      if (lt && !lt_was) speech::trigger_pulled(rt_was);
+      if (rt && !rt_was) speech::trigger_pulled(lt);
       lt_was = lt; rt_was = rt;
       st->Gamepad.wButtons &= ~(g_swallow | g_swallow_prompt);
     } else {
@@ -198,7 +204,10 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
       g_rstick_xy = 0;
     }
   }
+  bool layer_was = g_layer[user].on;
   layer_filter(g_layer[user], st->Gamepad);
+  // Opening the layer is not moving on: a description being read goes on under it (speech::layer_opened).
+  if (user == 0 && g_layer[user].on && !layer_was) speech::layer_opened();
   // A battle target list's end (block_ends) is hidden from the game only, after the layer has read the pad: hidden
   // before it, D-pad Left on the first target never reached the layer, so slot 4's party key said nothing.
   if (user == 0 && r == ERROR_SUCCESS) {

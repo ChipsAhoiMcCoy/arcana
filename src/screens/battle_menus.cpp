@@ -337,7 +337,7 @@ class BattleTheurgy : public BattleList {
     std::string t = theurgy_personality(who);
     if (!t.empty()) t = std::format("{}: {}", strings::kTheurgyGauge, t);
     if (std::string c = characteristic_line(theurgy_characteristic(who)); !c.empty()) t += (t.empty() ? "" : " ") + c;
-    if (!t.empty()) say(t, true);
+    if (!t.empty()) say(t, speech::Player);
   }
   void build(ui::GraphBuilder& b) override {
     UObject* l = list_.get();
@@ -430,7 +430,7 @@ class BattleTactics : public BattleList {
   // A row that cannot be chosen now: it says so, and so does confirming it.
   static ui::NodeVtablePtr unavailable(std::function<std::string()> label) {
     return item([label] { return std::format("{}, {}", label(), strings::kUnavailable); },
-                [] { say(strings::kUnavailable.c_str(), true); });
+                [] { say(strings::kUnavailable.c_str(), speech::Player); });
   }
  public:
   BattleTactics() : BattleList(10, "BP_BtlStrategyInstruct_C") {
@@ -607,7 +607,7 @@ class BattleAnalyze : public BattleList {
       BtlWords::AnalyzePanel p = w_.panel(t);
       std::string s;
       for (auto& l : core::analyze_affinities(p.attrs)) s += (s.empty() ? "" : ". ") + l;
-      if (!s.empty()) say(s, true);
+      if (!s.empty()) say(s, speech::Game);
     }
     full_playing_ = now;
   }

@@ -34,7 +34,6 @@ struct MenuHost;
 static std::atomic<uint64_t> g_dropped_keys{0};
 namespace {
 MenuScreen* g_active = nullptr;   // the MenuScreen being ticked (current, no message window over it)
-bool g_entry_line = false;        // the next navigator line opens the screen: it interrupts
 // A confirm or cancel the player just pressed: the landing that answers it (a new list's, which the navigator queues)
 // interrupts. NVDA stops speech on any key press by itself; a pad press stops nothing, so the member's first skill
 // waited behind their name (2026-10-31). Only a line spoken with the focus somewhere new counts (a live part of the
@@ -80,13 +79,13 @@ bool heading_known(const ui::GraphNode& level, const std::string& heading) {
   return false;
 }
 void cancel_pressed() { g_cancel_at = g_moves; }
-void say_line(std::string_view text, bool interrupt) {
+void say_line(std::string_view text, speech::Source from, speech::Mark mark = speech::Mark::Plain) {
   static core::SaidOnce said;
   if (!said.admit(text, g_moves, input::pad_ms(), speech::count())) {
     log::writef("menu: not repeating \"{}\"", text);
     return;
   }
-  speech::speak(text, interrupt);
+  speech::speak(text, from, mark);
   said.spoke(speech::count());
 }
 bool g_held_repeat = false;   // the press being handled is a held key's or D-pad's repeat
@@ -98,18 +97,16 @@ int g_device = -1;
 
 ui::GraphNavigator& nav() {
   static ui::GraphNavigator n(ui::NavigatorHost{
-      [](std::string_view text, bool interrupt) {
+      [](std::string_view text, core::LineSource from, bool protect) {
         // A held key at the end of a list: its first press repeated the item, the rest say nothing (a stick that
         // drifts or a stuck key read one line again and again until it was let go).
         if (g_held_repeat && g_move_from && nav().focused_id() == g_move_from) return;
-        // The entry's line cuts off what is being said only when the player opened the screen (speech::moved_on): one
-        // the game opens by itself (over the victory screen, after a notice) follows what it was saying.
-        if (g_entry_line) { interrupt = speech::moved_on(); g_entry_line = false; }
+        // The landing that answers the player's confirm or cancel is the player's (it interrupts).
         if (g_press_armed) {
           auto at = nav().focused_id();
-          if (at != g_press_on) { interrupt = true; g_press_armed = false; }
+          if (at != g_press_on) { from = speech::Player; g_press_armed = false; }
         }
-        say_line(text, interrupt);
+        say_line(text, from, protect ? speech::Protected : speech::Mark::Plain);
       },
       [] { move_sound(); },
       [] { return g_active != nullptr; },
@@ -152,7 +149,7 @@ void reread() {
   const ui::GraphNode* f = nav().focused_node();
   std::optional<std::string> t;
   if (f) guarded([&] { t = nav().compose_full(f); });
-  if (t && !t->empty()) say_line(*t, true);
+  if (t && !t->empty()) say_line(*t, speech::Player);
 }
 
 void player_moved() {
@@ -645,21 +642,25 @@ bool MenuScreen::entry_ready() { return (focused() || mirrors_.empty()) && takes
 void MenuScreen::say_entry() {
   entry_due_ = false;
   handed_ = false;   // the opening reads the focused item itself
+  // The opening's first line (the title, or the landing when there is none) cuts off what is being said only when the
+  // player opened the screen (speech::Game): one the game opens by itself (over the victory screen, after a notice)
+  // follows what it was saying. A landing after the title follows it.
+  core::LineSource landing = speech::Game;
   if (!entry_title_.empty()) {
-    bool cut = true;
-    guarded([&] { cut = opening_interrupts() && speech::moved_on(); });
-    say_line(entry_title_, cut);
-    g_entry_line = false;
+    say_line(entry_title_, speech::Game);
+    landing = speech::Follow;
     entry_title_.clear();
     g_press_armed = false;   // the title answers the press: the landing queues after it (it cut "Skills" off, 2026-11-05)
   }
-  if (entry_say_) nav().announce_current();
+  if (entry_say_) nav().announce_current(landing);
 }
 
 void MenuScreen::focus(const ui::ControlId& id, bool interrupt) { if (g_active == this) nav().focus_node(id, true, interrupt); }
 void MenuScreen::focus_quietly(const ui::ControlId& id) { if (g_active == this) nav().focus_node(id, false); }
-void MenuScreen::say(std::string_view text, bool interrupt) { say_line(text, interrupt); }
-void MenuScreen::say_focus() { if (g_active == this) { nav().ensure_focus(); g_entry_line = true; nav().announce_current(); } }
+void MenuScreen::say(std::string_view text, speech::Source from, speech::Mark mark) { say_line(text, from, mark); }
+void MenuScreen::say_focus(speech::Mark mark) {
+  if (g_active == this) { nav().ensure_focus(); nav().announce_current(speech::Game, mark == speech::Protected); }
+}
 int MenuScreen::focused_row(const std::string& key) const {
   auto id = g_active == this ? nav().remembered_focus() : std::nullopt;   // build() runs with no render to ask
   if (!id || !id->structural_key().is_string()) return -1;
@@ -733,7 +734,6 @@ void MenuScreen::enter() {
   nav().attach(this);
   bool say = true;
   guarded([&] { say = announce_entry(); });
-  g_entry_line = say;
   nav().settle_silently();
   attached_ = true;
   // The opening is said once the menu takes input: a line heard is a menu ready for its answer.

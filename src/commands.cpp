@@ -33,7 +33,7 @@ namespace p3a::commands {
 static void where_am_i() {
   // A shop hides the hero: the place is then the one the hero walked in from (poi::area_name).
   std::string area = poi::area_name();
-  if (!world::player() && area == strings::kUnknownArea.c_str()) { speech::speak(strings::kNotInField.c_str(), true); return; }
+  if (!world::player() && area == strings::kUnknownArea.c_str()) { speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
   // The date first, then the area (the player's order, 2026-11-14); each its own utterance, so the screen reader
   // pauses between them.
   // The moon as the date in the corner shows it: "FULL" on a full moon (an operation night), else the days left to
@@ -56,7 +56,7 @@ static void where_am_i() {
   // The story objective with the line stacked under it (the field's top-right panel, the last one shown).
   std::string goal = poi::objectives();
   parts.push_back(goal.empty() ? std::string(strings::kNoObjective) : std::string(strings::kObjective) + ": " + goal);
-  speech::speak_parts(parts, true);
+  speech::speak_parts(parts, speech::Player);
 }
 
 static void review() {
@@ -66,9 +66,9 @@ static void review() {
   // A scene description's box is modal over the scene (and over a battle line it came up on): it is what is read.
   if (!over && ad::repeat_box()) return;
   if (msg::current().open && !over) { msg::repeat(); return; }
-  if (s) { std::string d = s->describe(); if (!d.empty()) { speech::speak(d, true); return; } }
+  if (s) { std::string d = s->describe(); if (!d.empty()) { speech::speak(d, speech::Player); return; } }
   if (msg::current().open) { msg::repeat(); return; }
-  speech::speak(strings::kNothingToReview.c_str(), true);
+  speech::speak(strings::kNothingToReview.c_str(), speech::Player);
 }
 
 // F1: the keys of what is in front of the player (a message window, the current screen, or the field). Screens no
@@ -103,7 +103,7 @@ static void screen_keys() {
     k += keys::fill(strings::kModKeysHint());
   }
   if (k.empty()) k = std::string(strings::kNoKeys) + " " + keys::fill(strings::kModKeysHint());
-  speech::speak(k, true);
+  speech::speak(k, speech::Player);
 }
 
 // The controller's mod layer opened (both triggers): a tick, and in the field the points of interest at once.
@@ -114,24 +114,24 @@ static void pad_layer() {
 
 // Shift+Period: the walk, then Space at the point once its prompt is up (Grim Dark's "walk there and use it").
 static void walk_and_use() {
-  if (!world::exploring()) { speech::speak(strings::kNotInField.c_str(), true); return; }
+  if (!world::exploring()) { speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
   poi::Poi p;
-  if (!poi::selected(p)) { speech::speak(strings::kNothingSelected.c_str(), true); return; }
+  if (!poi::selected(p)) { speech::speak(strings::kNothingSelected.c_str(), speech::Player); return; }
   nav::walk_to(p.obj, p.name, true);
 }
 
 // Shift+semicolon: the selection again, from where the player is now (Grim Dark's ; re-ping of the reviewed thing).
 static void selected_again() {
   poi::Poi p;
-  if (!poi::selected(p)) { speech::speak(strings::kNothingSelected.c_str(), true); return; }
-  speech::speak(poi::describe(p), true);
+  if (!poi::selected(p)) { speech::speak(strings::kNothingSelected.c_str(), speech::Player); return; }
+  speech::speak(poi::describe(p), speech::Player);
   sonar::selected(p);
 }
 
 static void walk_selected() {
   if (nav::walking()) { nav::stop(true); return; }
   poi::Poi p;
-  if (!poi::selected(p)) { speech::speak(strings::kNothingSelected.c_str(), true); return; }
+  if (!poi::selected(p)) { speech::speak(strings::kNothingSelected.c_str(), speech::Player); return; }
   nav::walk_to(p.obj, p.name);
 }
 
@@ -139,21 +139,21 @@ static void walk_selected() {
 void install() {
   using namespace keys;
   bind(VK_F1, None, "help", strings::kKeyHelpScreenKeys.en, screen_keys);
-  bind(VK_F1, Shift, "help.mod", strings::kKeyHelpModKeys.en, [] { speech::speak(keys::help(), true); });
+  bind(VK_F1, Shift, "help.mod", strings::kKeyHelpModKeys.en, [] { speech::speak(keys::help(), speech::Player); });
   bind(VK_F2, None, "settings", strings::kKeyHelpSettings.en, settings::open);
   bind(VK_F3, None, "sonar", strings::kKeyHelpSonar.en, sonar::toggle);
   bind(VK_OEM_2, None, "where", strings::kKeyHelpWhere.en, where_am_i);                                             // /
   bind(VK_OEM_2, Shift, "stats", strings::kKeyHelpStats.en, [] {                                                    // Shift+/
     std::string s = stats::describe();
-    speech::speak(s.empty() ? strings::kNotInField.c_str() : s, true);
+    speech::speak(s.empty() ? strings::kNotInField.c_str() : s, speech::Player);
   });
-  bind(VK_OEM_5, Shift, "social", strings::kKeyHelpSocial.en, [] { speech::speak_parts(social::summary_parts(), true); });      // Shift+backslash
+  bind(VK_OEM_5, Shift, "social", strings::kKeyHelpSocial.en, [] { speech::speak_parts(social::summary_parts(), speech::Player); });      // Shift+backslash
   bind(VK_OEM_5, None, "review", strings::kKeyHelpReview.en, review);                                               // backslash
   bind(VK_OEM_6, None, "poi.next", strings::kKeyHelpPoiNext.en, [] { poi::next(1); }, true);                        // ]
   bind(VK_OEM_4, None, "poi.prev", strings::kKeyHelpPoiPrev.en, [] { poi::next(-1); }, true);                       // [
   bind(VK_OEM_6, Shift, "poi.cat.next", strings::kKeyHelpPoiCatNext.en, [] { poi::next_category(1); });             // Shift+]
   bind(VK_OEM_4, Shift, "poi.cat.prev", strings::kKeyHelpPoiCatPrev.en, [] { poi::next_category(-1); });            // Shift+[
-  bind(VK_OEM_7, Shift, "party", strings::kKeyHelpParty.en, [] { speech::speak_parts(party::summary_parts(), true); });         // Shift+'
+  bind(VK_OEM_7, Shift, "party", strings::kKeyHelpParty.en, [] { speech::speak_parts(party::summary_parts(), speech::Player); });         // Shift+'
   bind(VK_OEM_7, None, "nav.walk", strings::kKeyHelpWalk.en, walk_selected);                                        // '
   bind(VK_OEM_1, None, "area", strings::kKeyHelpArea.en, area::describe);                                           // ;
   // After Grim Dark's review keys: its ; (the reviewed thing again) and Enter (walk there and use it). Shift, as the

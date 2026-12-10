@@ -136,7 +136,7 @@ class SaveLoadScreen : public MenuScreen {
     if (c < 0) return false;
     std::string t = slot(c);
     bool landed = c == slot_seen_ && t != slot_text_;
-    if (landed) say(std::string(strings::kSaved) + ". " + t, true);
+    if (landed) say(std::string(strings::kSaved) + ". " + t, speech::Game);
     slot_seen_ = c;
     slot_text_ = t;
     return landed;

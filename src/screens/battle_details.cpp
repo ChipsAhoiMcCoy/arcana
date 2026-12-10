@@ -91,7 +91,7 @@ bool in_focus() { bool on = false; guarded([&] { on = detail_menu() || focused_u
 void step(int dir) {
   std::string l;
   guarded([&] { l = detail_step(dir); });
-  if (!l.empty()) speech::speak(l, true);
+  if (!l.empty()) speech::speak(l, speech::Player);
 }
 void frame() {
   guarded([] { MenuScreen* m = detail_menu(); detail_landing(m, m ? nullptr : focused_unit()); });

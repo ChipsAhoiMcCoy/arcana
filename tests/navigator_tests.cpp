@@ -38,7 +38,7 @@ struct Harness {
   std::vector<std::string> spoken;
   int frame = 0;
   ListScreen screen;
-  GraphNavigator nav{NavigatorHost{[this](std::string_view t, bool) { spoken.emplace_back(t); }, {}, [] { return true; }, [this] { return frame; }}};
+  GraphNavigator nav{NavigatorHost{[this](std::string_view t, p3a::core::LineSource, bool) { spoken.emplace_back(t); }, {}, [] { return true; }, [this] { return frame; }}};
   Harness() { nav.attach(&screen); nav.ensure_focus(); }
   std::string act(std::string_view key) { spoken.clear(); nav.on_action(key); return spoken.empty() ? std::string() : spoken.back(); }
 };
@@ -116,7 +116,7 @@ struct OptionHarness {
   bool mode = true;
   bool answered = false;
   OptionScreen screen;
-  GraphNavigator nav{NavigatorHost{[this](std::string_view t, bool interrupt) { said.push_back({std::string(t), interrupt}); },
+  GraphNavigator nav{NavigatorHost{[this](std::string_view t, p3a::core::LineSource from, bool) { said.push_back({std::string(t), from == p3a::core::LineSource::Player}); },
                                    [this] { ++hovers; }, [this] { return mode; }, [this] { return frame; },
                                    [this](GraphDir) { return answered; }}};
   OptionHarness() { nav.attach(&screen); nav.ensure_focus(); }
@@ -300,7 +300,7 @@ TEST_CASE("Tab moves between stops and remembers each one's place; Home/End and 
   std::vector<std::string> spoken;
   int frame = 0;
   PagedScreen screen;
-  GraphNavigator nav{NavigatorHost{[&](std::string_view t, bool) { spoken.emplace_back(t); }, {}, [] { return true; }, [&] { return frame; }}};
+  GraphNavigator nav{NavigatorHost{[&](std::string_view t, p3a::core::LineSource, bool) { spoken.emplace_back(t); }, {}, [] { return true; }, [&] { return frame; }}};
   nav.attach(&screen); nav.ensure_focus();
   auto act = [&](std::string_view k) { spoken.clear(); nav.on_action(k); return spoken.empty() ? std::string() : spoken.back(); };
   CHECK(nav.stop_count() == 2);
@@ -355,7 +355,7 @@ TEST_CASE("Enter that removes the focused row lands on the next row and reads it
   std::vector<std::string> spoken;
   int frame = 0;
   VanishScreen screen;
-  GraphNavigator nav{NavigatorHost{[&](std::string_view t, bool) { spoken.emplace_back(t); }, {}, [] { return true; }, [&] { return frame; }}};
+  GraphNavigator nav{NavigatorHost{[&](std::string_view t, p3a::core::LineSource, bool) { spoken.emplace_back(t); }, {}, [] { return true; }, [&] { return frame; }}};
   nav.attach(&screen); nav.ensure_focus();
   nav.focus_node(id("a"), false); nav.ensure_focus();
   spoken.clear();

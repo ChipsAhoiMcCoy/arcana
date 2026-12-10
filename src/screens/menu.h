@@ -15,6 +15,7 @@
 // as one vertical list; Tab / Shift+Tab (Page Down / Page Up, RT / LT) jump to the next / previous section,
 // wrapping, and say its title.
 #include "screens/screen.h"
+#include "speech.h"
 #include "ue/ue.h"
 #include "core/graph_builder.h"
 #include "core/graph_types.h"
@@ -106,9 +107,6 @@ class MenuScreen : public Screen, public ui::Screen {
   virtual bool title_every_entry() { return false; }
   // Whether entering the menu reads its focused item (false: something else has just said where the player is).
   virtual bool announce_entry() { return true; }
-  // Whether the title cuts off what is being said (false: what just happened finishes first, the blow that won a battle
-  // before "Victory").
-  virtual bool opening_interrupts() { return true; }
   // Whether Tab is the game's even on a page with sections (the compendium's registered stats); Page Up / Page Down
   // and the triggers still jump them.
   virtual bool game_tab() { return false; }
@@ -176,11 +174,12 @@ class MenuScreen : public Screen, public ui::Screen {
   void focus(const ui::ControlId& id, bool interrupt = true);
   // Move the focus without a word (the screen has said where it is): the game moved its cursor while it had the keys.
   void focus_quietly(const ui::ControlId& id);
-  // Say the focused item again, interrupting (the focus may not have moved: the player came back to it from the game).
-  void say_focus();
-  // A line of the screen's own (a page that changed, a result, a notice). It goes the way every menu line goes: not
-  // said twice until the player presses something or something else speaks.
-  static void say(std::string_view text, bool interrupt = false);
+  // Say the focused item again, as a line the game brought (speech::Game: it cuts off what is being said only when the
+  // player moved on; the focus may not have moved: the player came back to it from the game, or the game opened a page).
+  void say_focus(speech::Mark mark = speech::Mark::Plain);
+  // A line of the screen's own (a page that changed, a result, a notice), from where it comes (speech::Source). It goes
+  // the way every menu line goes: not said twice until the player presses something or something else speaks.
+  static void say(std::string_view text, speech::Source from, speech::Mark mark = speech::Mark::Plain);
   // The screen's own line answers this entry (the save list's "Saved", said from on_tick): the focused item is not
   // read after it when the opening comes due.
   void entry_answered() { entry_say_ = false; }

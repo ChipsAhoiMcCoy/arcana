@@ -282,7 +282,7 @@ static void flush() {
   screens::Screen* cur = screens::current();
   bool card_up = cur && !strcmp(cur->id(), "rank_up");
   if (msg::current().blocking || msg::session_open() || card_up) return;
-  for (auto& p : g_pending) if (!g_card_due[p.arcana]) speech::speak(p.line, false);
+  for (auto& p : g_pending) if (!g_card_due[p.arcana]) speech::speak(p.line, speech::Callout);
   g_pending.clear();
   for (bool& d : g_card_due) d = false;   // the conversation is over: its cards have been shown
 }
@@ -312,7 +312,7 @@ void tick() {
         Link l{i, cur[i], points[i]};
         if (ready(l) && !ready(Link{i, cur[i], prev_points[i]})) line += std::string(", ") + strings::kReadyToRankUp;
         log::writef("social: {} (now {} of {})", line, points[i], points_needed(l));
-        speech::speak(line, false);
+        speech::speak(line, speech::Callout);
       }
       if (rev[i] != g_prev_rev[i] && cur[i] > 0 && cur[i] == g_prev[i])
         queue(i, std::format("{}: {}", rev[i] ? strings::kSocialLinkReversed : strings::kSocialLinkRestored, name_rank(i, cur[i])));

@@ -59,7 +59,12 @@ static void base_routes() {
     return out + "\n";
   }, "?n=20 time the speech backend's interrupting call (a single space, silent; dev)");
   dev::route("/log", ring_route(log::ring()), "?since=N mod log lines");
-  dev::route("/say", [](const dev::Request& r, int&) { speech::speak(dev::has(r, "text") ? dev::arg(r, "text") : r.body, dev::arg(r, "interrupt", "1") == "1"); return std::string("ok\n"); }, "?text= speak");
+  dev::route("/say", [](const dev::Request& r, int&) {
+    std::string f = dev::arg(r, "from", dev::arg(r, "interrupt", "1") == "1" ? "player" : "callout");
+    speech::Source from = f == "game" ? speech::Game : f == "follow" ? speech::Follow : f == "callout" ? speech::Callout : speech::Player;
+    speech::speak(dev::has(r, "text") ? dev::arg(r, "text") : r.body, from, dev::arg(r, "protect") == "1" ? speech::Protected : speech::Mark::Plain);
+    return std::string("ok\n");
+  }, "?text= speak [&from=player|game|callout|follow] [&protect=1]");
   dev::route("/mute", [](const dev::Request& r, int&) {
     bool on = dev::arg(r, "on", "1") == "1";
     speech::set_muted(on);

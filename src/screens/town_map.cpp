@@ -352,7 +352,7 @@ class TownMapScreen : public MenuScreen {
     // Queued: it settles a moment after a move, and must not cut off the place just focused.
     std::string info = town_info();
     if (step() != 6) info_.clear();
-    else if (!info.empty() && info != info_) { info_ = info; say(info, false); }
+    else if (!info.empty() && info != info_) { info_ = info; say(info, speech::Follow); }
   }
   void build(ui::GraphBuilder& b) override {
     b.begin_stop("town");
@@ -515,7 +515,7 @@ class AreaMapScreen : public Screen {
     return list && list->num == 0 && world::player();
   }
   bool escape_is_back() override { return true; }   // Escape is C here, as in every menu
-  void enter() override { screens::set_keys(strings::kAreaMapKeys); speech::speak(describe(), true); }
+  void enter() override { screens::set_keys(strings::kAreaMapKeys); speech::speak(describe(), speech::Game); }
   std::string describe() override {
     std::string a = poi::area_name();
     std::string s = a.empty() || a == strings::kUnknownArea ? std::string(strings::kAreaMap) : std::format("{}, {}", strings::kAreaMap, a);
