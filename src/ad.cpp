@@ -1033,9 +1033,10 @@ void register_routes() {
     return dev::on_game([] {
       Clock c = clock();
       if (!c.playing) return std::string("playing=0\n");
-      return std::format("playing=1 paused={} {}={} time={:.3f} frame={} track={}{}{}\n", c.paused ? 1 : 0,
+      // box=1: the pause is the description box's (it holds the scene), not one of the scene's own holds
+      return std::format("playing=1 paused={} {}={} time={:.3f} frame={} track={}{}{}{}\n", c.paused ? 1 : 0,
                          c.event ? "scene" : "movie", c.movie, c.time, c.frame, c.audio_track,
-                         c.fast ? " fast=1" : "", c.theurgy ? " theurgy=1" : "");
+                         c.fast ? " fast=1" : "", c.theurgy ? " theurgy=1" : "", holding() ? " box=1" : "");
     });
   }, "the story movie or scene clock (audio description): movie or scene, time s, frame, pause, voice track");
   // /ad/box: the description box up (its cue) or -1: the dev flows press Enter on it as on a message page.
