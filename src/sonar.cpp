@@ -265,8 +265,13 @@ const char* route_kind(const poi::Poi& p, const FVector& me) {
   core::Box box{};
   const bool boxed = t && world::trigger_box(t, box);
   auto path = world::find_path(world::path_start(me), at, &partial);
-  if (path.empty() && world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f))
-    path = world::find_path(world::path_start(me), beside, &partial);
+  if (path.empty()) {
+    // Off the navmesh (a teleporter's trigger): the walk goes straight in where it can (nav::straight_in), where the
+    // path to the navmesh nearest it went round the back (Tartarus' entrance, 2026-12-09).
+    if (nav::straight_in(t, me)) return "straight";
+    if (world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f))
+      path = world::find_path(world::path_start(me), beside, &partial);
+  }
   const bool close_by = flat_cm(me, at) < kRouteBodyCm && std::fabs(me.z - at.z) < kRouteFloorCm;   // on this floor
   // A partial path that ends at the thing reaches it, as for the list and the walk (poi.cpp walkable, nav.cpp): a
   // hit's box floats over the floor, off the navmesh. Tartarus' stairs, teleporter and Gatekeeper pinged

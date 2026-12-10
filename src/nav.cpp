@@ -460,6 +460,15 @@ bool walks_on_into(const Goal& g, const FVector& end, std::string* why) {
   }
   return no("never in the trigger");
 }
+bool straight_in(ue::UObject* thing, const FVector& me) {
+  if (!thing) return false;
+  const Goal g = goal_of(thing);
+  if (flat(centre(g), me) >= 500.0f) return false;
+  float radius, half;
+  hero_body(radius, half);
+  std::vector<ue::UObject*> people;
+  return sweep_reaches(g, me, me, radius, half, people) && walks_on_into(g, feet_of(me));
+}
 
 // A standing point outside each way in, the shortest walk first. Empty: no side is open (or every side is).
 std::vector<FVector> find_entries(const Goal& g, const FVector& me, std::string* report) {
@@ -1205,12 +1214,22 @@ void tick() {
     }
     // A target with no navmesh path to its own spot stands inside something. Close to it, before bumping into it:
     // when the hero's body cannot run straight in from here, find the sides it can come in from.
+    // When it can, and he walks on into it over the ground (walks_on_into), straight in from here, held to the line:
+    // the navmesh's path leads to its point nearest the thing's middle, which can be on the far side. Arriving at
+    // Tartarus' entrance in front of the teleporter's one opening, the walk led round to its back, 1.9 m from it, was
+    // blocked there by its wall and planned the body's way back round (the player's game, 2026-12-09).
     if (g_w.off_mesh && !g_w.planned && flat(centre(target), me) < 500.0f) {
       float radius, half;
       hero_body(radius, half);
       std::vector<ue::UObject*> people;
-      if (sweep_reaches(target, me, me, radius, half, people)) g_w.planned = true;
-      else { plan(); next_entry(); }
+      if (sweep_reaches(target, me, me, radius, half, people)) {
+        g_w.planned = true;
+        if (walks_on_into(target, feet_of(me))) {   // straight_in's test
+          g_w.detour = me;
+          g_w.direct = true;
+          log::writef("nav: straight in to {} from ({:.0f}, {:.0f})", g_w.name, me.x, me.y);
+        }
+      } else { plan(); next_entry(); }
     }
     // The step to the side is taken: back on the path from there.
     if (g_w.side_on && flat(g_w.side, me) < 45.0f) { g_w.side_on = false; refresh_path(me); }
