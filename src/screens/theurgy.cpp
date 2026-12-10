@@ -74,10 +74,13 @@ class TheurgyMenu : public MenuScreen {
   const char* id() const override { return "theurgy"; }
   int priority() const override { return 18; }
   bool active() override { uint8_t* p = u(); return p && arr<uint8_t>(p, 0x140); }
-  // States 2 to 0xD: the "Theurgy obtained" scene a Social Link event plays (MASTERY_THEURGIA_DRAW): each card said
-  // once, from the carousel's new entry (+0x9E) or the one under the cursor. One scene can show several: the cursor
-  // moves to each (Ken's awakening, 10/6: Divine Retribution, then Divine Intervention at +0x114 = 1, the flags
-  // cleared; the second went unsaid, 2026-11-03).
+  // States 2 to 0xD: the "Theurgy obtained" scenes (MASTERY_THEURGIA_DRAW 2-6, GET_THEURGIA_SKILL_DRAW 7-0xD), each
+  // card said once. The scene's on-enter (FUN_141530ee0, switch on state - 2): state 7 lays out the Theurgies the
+  // character already knows, the cursor on the first; entering 8 pops one id off the queue the script filled
+  // (GET_THEURGIA_SKILL_ADD_DRAW_LIST, a TArray<short> at exe+0x56b72c8), appends it with +0x9E new = 1 and moves the
+  // cursor to it; 11 clears that flag; another queued id goes round 8-11 again. So a card is the cursor's entry from
+  // state 8 on while it is flagged new: state 7 read a Theurgy already known as new (Cadenza before King and I, leaving
+  // the Velvet Room, the user's report 2026-12-09). Several cards: Ken's awakening (10/6) and the Velvet Room's.
   int obtained_said_ = 0;
   int scene_state_ = -1;
   NextCue next_{"theurgy"};
@@ -114,10 +117,9 @@ class TheurgyMenu : public MenuScreen {
       speech::speak(s + " " + c, false);
       return;
     }
-    if (!a || a->num <= 0) return;
+    if (st < 8 || !a || a->num <= 0) return;
     int pick = i32(o, 0x114);
-    for (int i = 0; i < a->num; ++i) if (a->data[i * 0xA0 + 0x9E]) pick = i;
-    if (pick < 0 || pick >= a->num) return;
+    if (pick < 0 || pick >= a->num || !a->data[pick * 0xA0 + 0x9E]) return;
     int id = *(uint16_t*)(a->data + pick * 0xA0 + 0x84);
     if (id == obtained_said_) return;
     obtained_said_ = id;

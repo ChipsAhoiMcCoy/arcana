@@ -20,6 +20,7 @@
 - A story character met before they have introduced themselves is listed as the game names them on screen, not by the name they give later.
 - Auto-walk to a teleporter in Tartarus (the entrance hall's, and the ones on its floors) arrives instead of saying the way is cut off or the sonar calling it unreachable.
 - Auto-walk to a teleporter you stand in front of walks straight in through its opening. From the spot you arrive at in the entrance hall it went round behind the teleporter and came back round to the front; the sonar's route ping called the way to it "path" instead of "straight".
+- A new Theurgy card (leaving the Velvet Room, or after a story scene) reads only the Theurgies you just gained. It first read one you already knew as new, such as Cadenza, before the real one.
 - Auto-walk to a floor's stairs when a missing person stands on or beside them (or anything else the navigation map routes around) walks on up the steps into the stairs instead of stopping short or calling them cut off.
 
 ## 0.11.0
