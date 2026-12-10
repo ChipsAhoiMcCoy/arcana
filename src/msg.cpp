@@ -8,6 +8,8 @@
 //   BmdPageToFString(FString* out, first line) renders a page to plain text (the game allocates out's buffer).
 #include "msg.h"
 #include "msg_render.h"
+#include "bmdfile.h"
+#include "core/bmd.h"
 #include "poi.h"
 #include "core/page_text.h"
 #include "core/poi_text.h"
@@ -153,14 +155,15 @@ static bool may_be_voiced(const std::string& kind) {
   return settings::get(settings::VoicedLines) != settings::VoicedRead && kind != "System" && kind != "Tutorial" && kind != "Select";
 }
 // A scene's description (a story cut-in, a full-screen picture) was read since the last dialogue line: that line
-// queues after it.
+// queues after it. A page the player did not bring (a notice the game opens by itself, the Persona stock notice over
+// the hero's level up) queues too: speech::moved_on.
 static bool g_after_cutin = false;
 void say_description(const char* text) {
   if (!text || world::scene_fast()) return;   // fast-forward reads no dialogue either
   speech::speak(text, false);
   g_after_cutin = true;
 }
-static bool may_interrupt() { return !std::exchange(g_after_cutin, false); }
+static bool may_interrupt() { return !std::exchange(g_after_cutin, false) && speech::moved_on(); }
 static void voiced(const Pending& p) {
   if (settings::get(settings::VoicedLines) == settings::VoicedName && !p.who.empty()) speech::speak(p.who, may_interrupt());
 }
@@ -344,6 +347,26 @@ static void say_page(Seen& s, const std::string& line, const std::string& who, c
   s.said.insert(no_digits(text));
 }
 
+// A support talk page's speaker as the file's message names it (core::bmd::speaker_of): Fuuka's floor-event callouts
+// carry Mitsuru's name in the game's file and were read as hers (a player's report, 2026-12-09). The game shows a face
+// there, not the name. Looked up once per page and line: the window asks every tick.
+static std::string assist_speaker(void* page, const std::string& text, const std::string& who) {
+  static void* g_page = nullptr;
+  static std::string g_text, g_who, g_named;
+  if (page == g_page && text == g_text && who == g_who) return g_named;
+  g_page = page; g_text = text; g_who = who; g_named = who;
+  PageInfo pi = page_info(page);
+  void* buf = nullptr;
+  if (pi.dialog < 0 || !guarded([&] { buf = *(void**)((uint8_t*)page + 0x18); })) return who;
+  auto f = bmdfile::of_buffer(buf);
+  if (!f || pi.dialog >= (int)f->dialogs.size()) return who;
+  int sp = core::bmd::speaker_of(*f, pi.dialog);
+  if (sp == f->dialogs[pi.dialog].speaker || sp < 0 || sp >= (int)f->speakers.size()) return who;
+  g_named = core::clean_text(f->speakers[sp]);
+  log::writef("msg: support talk {} names {}, read as {}", f->dialogs[pi.dialog].name, who, g_named);
+  return g_named;
+}
+
 // One window's page: what it shows goes into the tick's state and what is new in it is said. Returns whether the
 // window has text.
 static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
@@ -359,6 +382,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   cur.open = true; cur.text = text; cur.kind = window_kind(item);
   tk.cur_page = page;
   std::string ic = name_of(class_of(item));
+  if (ic == "MsgAssist" && !who.empty()) who = assist_speaker(page, text, who);
   bool own_pace = ic == "MsgAssist" || ic == "MsgSubtitles" || ic == "MsgMindSubtitles";
   if (!own_pace) cur.blocking = true;
   // Hushed lines still reach the log. Cutscene subtitles are read only if the player turned them on.

@@ -1,5 +1,6 @@
 #include "core/bmd.h"
 #include <cstring>
+#include <map>
 
 namespace p3a::core::bmd {
 // The file comes in two forms: as stored (big-endian, "1GSM", offsets from 0x20) until the game first uses it, then
@@ -105,5 +106,18 @@ int var_slot(const Function& f) {
   if (f.table != 2 || f.args.empty()) return -1;
   int a = f.args[0] & 0xFF, b = f.args[0] >> 8;
   return (a == 1 ? b : a) - 1;
+}
+int speaker_of(const File& f, int dialog) {
+  if (dialog < 0 || dialog >= (int)f.dialogs.size()) return -1;
+  const Dialog& d = f.dialogs[dialog];
+  if (!d.name.starts_with("AST_ACCIDENT_") || d.name.find("_FUKA") == std::string::npos) return d.speaker;
+  std::map<int, int> votes;
+  for (const Dialog& o : f.dialogs)
+    if (o.kind == 0 && o.speaker >= 0 && o.name.find("_FUKA") != std::string::npos && !o.name.starts_with("AST_ACCIDENT_") &&
+        o.name.find("RESCUE") == std::string::npos)
+      ++votes[o.speaker];
+  int best = d.speaker, n = 0;
+  for (auto [s, c] : votes) if (c > n) { best = s; n = c; }
+  return best;
 }
 }  // namespace p3a::core::bmd

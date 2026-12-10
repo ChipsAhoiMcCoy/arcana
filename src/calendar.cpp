@@ -90,9 +90,9 @@ void tick() {
       // only "After School", 2026-11-11): then the whole date is said, at the new time of day.
       if (n.valid && said_day >= 0 && n.total != said_day) {
         n.time_zone = to;
-        speech::speak(describe(n), true);
+        speech::speak(describe(n), speech::moved_on());
         said_tz = to; said_day = n.total;
-      } else if (std::string s = gametext::time_zone(to, n.holiday); !s.empty()) { speech::speak(s, true); said_tz = to; said_day = n.total; }
+      } else if (std::string s = gametext::time_zone(to, n.holiday); !s.empty()) { speech::speak(s, speech::moved_on()); said_tz = to; said_day = n.total; }
     }
     if (t != last_type && t) next_tz = 0;
     last_type = t;

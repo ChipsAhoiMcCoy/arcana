@@ -58,7 +58,7 @@ class StatsUpScreen : public Screen {
     WeakObj d = WeakObj::of(draw_.get());
     if (d == spoken_) return;
     spoken_ = d;
-    speech::speak(line(false), true);
+    speech::speak(line(false), speech::moved_on());
     next_.arm();
   }
   bool takes_ok() {

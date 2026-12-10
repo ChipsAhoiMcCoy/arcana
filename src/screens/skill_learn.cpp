@@ -239,7 +239,7 @@ class SkillLearnScreen : public MenuScreen {
     UObject* p = ps_.get();
     const uint8_t* e = persona::shown_status();
     if (!p || !e) return;
-    if (int id = *(uint16_t*)(e + 2); id && id != shown_) { shown_ = id; say(persona::describe(id, *(uint16_t*)(e + 4)), true); }
+    if (int id = *(uint16_t*)(e + 2); id && id != shown_) { shown_ = id; say(persona::describe(id, *(uint16_t*)(e + 4)), speech::moved_on()); }
     // The treatment: Space on a slot swaps at once (no question) and the cursor goes back to the list, where the
     // replaced skill now waits: said when the slot holds the chosen skill ("Learned Garu, in place of Pulinpa").
     if (remembering(p)) {
@@ -261,7 +261,7 @@ class SkillLearnScreen : public MenuScreen {
     if (skill_ && new_skill(p) == 0) {
       screens::set_keys(strings::kCBack);
       if (!(full_ && (last_cursor_ == 9 || last_cursor_ == 10))) {
-        say(std::format("{} {}", strings::kLearned, persona::skill_name(skill_)), true);
+        say(std::format("{} {}", strings::kLearned, persona::skill_name(skill_)), speech::moved_on());
         g_learned = true;
       }
       skill_ = 0;

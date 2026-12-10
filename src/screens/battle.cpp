@@ -940,7 +940,7 @@ class BattleScreen : public Screen {
       assist_opened() = st == 2 || st == 3 || st == 9 ? st : 0;
       if (st == 1)
         if (UObject* t = cursor_target() ? cursor_target() : wheel_target())
-          speech::speak(strings::fmt(strings::kAssistAttackFmt, w_.unit_name(t)), true);
+          speech::speak(strings::fmt(strings::kAssistAttackFmt, w_.unit_name(t)), speech::moved_on());
     } else if (st != assist_opened() && st != 13 && st != 12) {
       assist_opened() = 0;   // that list closed (12: its Persona status page over it keeps it)
     }
@@ -971,7 +971,7 @@ class BattleScreen : public Screen {
         if (shuffle_ui() || result_phase()) break;
         prompt_said_ = true;
         screens::set_keys(strings::kAllOutKeys);
-        speech::speak(std::format("{} {}", strings::kAllOutTitle, strings::kAllOutKeys()), true);
+        speech::speak(std::format("{} {}", strings::kAllOutTitle, strings::kAllOutKeys()), speech::moved_on());
         break;
       }
       case 11:

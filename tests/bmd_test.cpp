@@ -124,3 +124,24 @@ TEST_CASE("var_slot: a variable function's one argument names its slot") {
   CHECK(var_slot(Function{4, 1, {0x0101}, 0}) == -1);  // another table
   CHECK(var_slot(Function{2, 1, {}, 0}) == -1);        // no argument
 }
+
+TEST_CASE("speaker_of: Fuuka's floor-event callouts, labelled Mitsuru, take her speaker") {
+  // Speakers: 0 Mitsuru, 1 Fuuka, 2 Yukari, as the support talk file has them (dialog names as in the game's file).
+  auto msg = [](const char* name, int speaker) { Dialog d; d.name = name; d.speaker = speaker; return d; };
+  File f;
+  f.speakers = {"Mitsuru Kirijo", "Fuuka Yamagishi", "Yukari Takeba"};
+  f.dialogs = {msg("AST_ACCIDENT_RBOX_MITU", 0), msg("AST_ACCIDENT_RBOX_FUKA", 0), msg("AST_ACCIDENT_RBOX_FUKA_2", 0),
+               msg("AST_DNG_FUKA_RESCUE_01", 0), msg("AST_DNG_FUKA_RESCUE_09", 2), msg("AST_DNG_FUKA_RESCUE_10", 2),
+               msg("AST_DNG_FUKA_RESCUE_11", 2), msg("AST_DNG_GET_ITEM_FUKA_01", 1), msg("AST_DEFEAT_GK_FUKA_00", 1)};
+  f.ok = true;
+  CHECK(speaker_of(f, 0) == 0);    // Mitsuru's own callout
+  CHECK(speaker_of(f, 1) == 1);    // Fuuka's, mislabelled
+  CHECK(speaker_of(f, 2) == 1);
+  CHECK(speaker_of(f, 3) == 0);    // the RESCUE run's Mitsuru line is hers
+  CHECK(speaker_of(f, 4) == 2);
+  CHECK(speaker_of(f, 7) == 1);
+  CHECK(speaker_of(f, 99) == -1);
+  File none;                       // no other Fuuka line to learn her speaker from: the file's own
+  none.dialogs = {msg("AST_ACCIDENT_DARK_FUKA", 0)};
+  CHECK(speaker_of(none, 0) == 0);
+}

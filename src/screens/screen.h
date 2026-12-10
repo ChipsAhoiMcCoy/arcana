@@ -60,10 +60,8 @@ bool returning();
 // A save is loading (from the boot, or the title or save list being up, until the hero is in the field): values the
 // trackers watch (money, stats, links) jump from the title's zeros to the save's, which is not news.
 bool loading();
-// The title's opening movie (title.cpp): is it the title's state now, and is its "press any button to skip" due (true
-// once per showing, when a press would skip it).
+// The title's opening movie (title.cpp): is it the title's state now.
 bool title_opening();
-bool opening_line_due();
 std::string status();
 void install_routes();   // the dev server's /screen
 void install_name_entry();   // the contract's own hook (name_entry.cpp): no Steam keyboard, the game's box for ours

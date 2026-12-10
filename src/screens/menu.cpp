@@ -102,7 +102,9 @@ ui::GraphNavigator& nav() {
         // A held key at the end of a list: its first press repeated the item, the rest say nothing (a stick that
         // drifts or a stuck key read one line again and again until it was let go).
         if (g_held_repeat && g_move_from && nav().focused_id() == g_move_from) return;
-        if (g_entry_line) { interrupt = true; g_entry_line = false; }
+        // The entry's line cuts off what is being said only when the player opened the screen (speech::moved_on): one
+        // the game opens by itself (over the victory screen, after a notice) follows what it was saying.
+        if (g_entry_line) { interrupt = speech::moved_on(); g_entry_line = false; }
         if (g_press_armed) {
           auto at = nav().focused_id();
           if (at != g_press_on) { interrupt = true; g_press_armed = false; }
@@ -645,7 +647,7 @@ void MenuScreen::say_entry() {
   handed_ = false;   // the opening reads the focused item itself
   if (!entry_title_.empty()) {
     bool cut = true;
-    guarded([&] { cut = opening_interrupts(); });
+    guarded([&] { cut = opening_interrupts() && speech::moved_on(); });
     say_line(entry_title_, cut);
     g_entry_line = false;
     entry_title_.clear();

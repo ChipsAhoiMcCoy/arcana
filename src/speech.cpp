@@ -52,9 +52,12 @@ bool init() {
 const char* backend_name() { return g_backend ? prism_backend_name(g_backend) : "(none)"; }
 
 static std::atomic<uint64_t> g_count{0};
+static std::atomic<uint64_t> g_presses{0}, g_presses_spoken{0};   // the player's presses, and their count at the last line
 uint64_t count() { return g_count; }
+bool moved_on() { return g_presses != g_presses_spoken; }
 void speak(std::string_view utf8, bool interrupt) {
   ++g_count;
+  g_presses_spoken = g_presses.load();
   std::string s = core::speakable(core::tidy_joins(utf8));   // a line of "..." alone names its marks   // no ".," where the mod joined a position or a description on
   log::writef("[speak{}] {}", interrupt ? "!" : "", s);
   history().push(s);
@@ -104,6 +107,7 @@ std::vector<uint64_t> bench(int n) {
 
 void stop() { std::lock_guard lk(g_mu); if (g_backend && !g_muted) prism_backend_stop(g_backend); }
 void player_pressed(bool keyboard) {
+  ++g_presses;
   if (keyboard && !g_engine) return;
   stop();
 }

@@ -45,6 +45,16 @@ const void* buffer(const char* name) {
   return buf && buf->num > 0 ? buf->data : nullptr;
 }
 
+std::shared_ptr<const core::bmd::File> of_buffer(const void* buf) {
+  if (!buf) return nullptr;
+  static int assets = watch::want("BmdAsset", true);
+  for (UObject* a : watch::all(assets)) {
+    auto* b = field<TArray<uint8_t>>(a, "mBuf");
+    if (b && b->data == buf) return load(a);
+  }
+  return nullptr;
+}
+
 std::string text(const core::bmd::Page& p, bool lines) {
   core::bmd::Page pg = p;
   std::string hero;

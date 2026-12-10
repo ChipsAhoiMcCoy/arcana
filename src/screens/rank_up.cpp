@@ -194,7 +194,7 @@ class RankUpScreen : public Screen {
   void speak_card() {
     card_said_ = true;
     // No poem before it (a plain rank up goes straight to the card): what happened leads.
-    speech::speak(what_said_ ? card_.line : std::format("{}: {}", card_.what, card_.line), true);
+    speech::speak(what_said_ ? card_.line : std::format("{}: {}", card_.what, card_.line), speech::moved_on());
     what_said_ = true;
   }
  public:
@@ -226,7 +226,7 @@ class RankUpScreen : public Screen {
       if (!what_said_) {
         what_said_ = true;
         log::writef("rank_up: the game over poem");
-        speech::speak(line_ = game_over(), true);
+        speech::speak(line_ = game_over(), speech::moved_on());
         screens::set_keys(strings::kGameOverKeys);
       }
       skip_tick();
@@ -236,7 +236,7 @@ class RankUpScreen : public Screen {
     UObject* card = card_timeline();
     // The poem: when its own timeline starts and the card has not (a new link, rank MAX).
     if (!what_said_ && !card && started(timeline("CardInAnime"))) {
-      speech::speak(card_.what, true);   // the game's voice reads the poem itself
+      speech::speak(card_.what, speech::moved_on());   // the game's voice reads the poem itself
       what_said_ = true;
     }
     if (!card_said_) {

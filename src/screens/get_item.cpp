@@ -67,7 +67,7 @@ class GetItemScreen : public Screen {
     screens::set_keys(strings::kGetItemClose);
     if (screens::returning() && line_ == said_) return;   // back from a window over it: said already
     said_ = line_;
-    speech::speak(line_, true);
+    speech::speak(line_, speech::moved_on());
     next_.arm();
   }
   void leave() override { if (!active()) next_.disarm(); }

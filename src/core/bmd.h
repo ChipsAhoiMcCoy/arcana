@@ -25,4 +25,10 @@ std::string plain(const Page& p);
 // A variable function's slot (function table 2, its one argument stored as two bytes each plus 1: 01 01 slot 0,
 // 02 01 slot 1), or -1 for any other function.
 int var_slot(const Function& f);
+// A message's speaker as the player hears it (an index into File::speakers, -1 for none). The field's support talk
+// labels Fuuka's floor-event callouts (AST_ACCIDENT_<event>_FUKA: a rare chest, a rare Shadow, strong enemies, a dark
+// floor, a locked door) with Mitsuru's speaker in every language, in the main game and Episode Aigis alike; they take
+// the speaker of the file's other Fuuka lines (named _FUKA, outside AST_ACCIDENT_ and the RESCUE run, whose Mitsuru
+// lines are hers). Read from the files' dialog names and speakers, 2026-12-09.
+int speaker_of(const File& f, int dialog);
 }  // namespace p3a::core::bmd

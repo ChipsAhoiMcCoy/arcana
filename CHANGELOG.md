@@ -10,9 +10,12 @@
 ### Changed
 
 - Fuuka's support skills in Tartarus (N) are read first: her line, then the skill under the cursor, then only her SP. The whole party's HP and SP came first and was long to sit through every time; Shift+Apostrophe still reads it.
+- The opening movie no longer says "Opening movie. Press any button to skip." as it starts: it cut off the movie's audio description. The review key still says it, and F1 its key.
+- Speech is cut off less. A line the game brings up by itself (a notice such as the Persona stock increase after a battle, a screen it opens such as Shuffle Time or a new skill over the victory screen, the date changing, a Social Link card, an item you received, the All-Out Attack prompt) now waits for what is being said to finish, unless you pressed a key or button since that was said. Moving through a menu and opening one yourself still cut off speech at once.
 
 ### Fixed
 
+- With Read voiced exploring lines on, Fuuka's floor callouts in Tartarus (a rare treasure chest, a rare Shadow, strong enemies, darkness, a locked door) were read as Mitsuru's: the game's own message file names Mitsuru for them. They are read as Fuuka's.
 - The new game's first walk no longer lists a later boss fight's marker under Events at Iwatodai Station: the game only uses that spot as the way out during that walk.
 - A story character met before they have introduced themselves is listed as the game names them on screen, not by the name they give later.
 - Auto-walk to a teleporter in Tartarus (the entrance hall's, and the ones on its floors) arrives instead of saying the way is cut off or the sonar calling it unreachable.

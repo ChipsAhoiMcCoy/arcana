@@ -32,7 +32,6 @@ class MovieScreen : public Screen {
   void tick() override {
     UObject* m = mana();
     if (!m) return;
-    if (opening_line_due()) speech::speak(strings::kTitleOpening.c_str(), true);
     int p = ask(m, "IsPaused") && !ad::holding() ? 1 : 0;   // a description's box is not the player's pause
     if (paused_ >= 0 && p != paused_) speech::speak(p ? strings::kMoviePaused() : strings::kMovieResumed, true);
     paused_ = p;

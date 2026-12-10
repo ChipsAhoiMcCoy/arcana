@@ -18,6 +18,11 @@ void stop();
 // confirm does not leave a description reading into what comes next (the player on a controller, 2026-11-15). A key
 // stops speech only on a speech engine (SAPI, OneCore): a screen reader does that itself.
 void player_pressed(bool keyboard);
+// Whether the player pressed a key or button since the last line was spoken. A line the game brings by itself (a
+// notice over the battle results, a screen it opens, the date changing) interrupts only then: otherwise what is being
+// said is something the player has not moved past (the level-up line under the Persona stock notice, a description),
+// and the new line follows it (players' reports, 2026-12-09). Focus moves are the player's and interrupt as ever.
+bool moved_on();
 uint64_t count();      // lines spoken so far (a reader can tell whether anything else spoke since its last line)
 int speaking();         // 1 speaking, 0 quiet, -1 the backend cannot tell (or muted)
 const char* backend_name();

@@ -36,18 +36,8 @@ static int title_count(UObject* state) {
 static std::string title_item(int i) { return i < 4 ? strings::kTitleItems[i].c_str() : std::format("{} {}", strings::kItemNumber.c_str(), i + 1); }
 
 bool title_opening() { return title_state_is("OP"); }
-// The opening movie takes a press as a skip only once its state has run 1 s (UTitleStateOP +0x44, the time since it
-// started, against 1.0 in its tick); before that Enter goes to the movie player and pauses it. The line came with the
-// state, so a press on hearing it paused the movie (read from the tick and seen live, 2026-10-29). Whichever screen
-// is current says it (the movie screen takes over once the movie plays), once per showing.
-static bool g_opening_said = false;
-bool opening_line_due() {
-  UObject* s = title_state_obj();
-  std::string n = s ? name_of(class_of(s)) : "";
-  if (n != "TitleStateOP" && n != "TitleStateOP_Astrea") { g_opening_said = false; return false; }
-  if (g_opening_said || *(float*)((uint8_t*)s + 0x44) < 1.0f) return false;
-  return g_opening_said = true;
-}
+// The opening movie says nothing by itself: a line cut off the movie's audio description (a player's report,
+// 2026-12-09). The review key says what it is and how to skip it; F1 its key.
 
 // The boot notices (TitleStateCaution, TitleStatePhotosensitiveCaution) queue three animations on entry: the fade-in
 // at +0x48, the display at +0x78 (7 s: DT_TitleUI CautionVisibleFrame 210, a fixed 210 at +0xdc for the second) and
@@ -92,7 +82,6 @@ class TitleScreen : public Screen {
   void tick() override {
     UObject* s = title_state_obj();
     std::string st = title_state(s);
-    if (opening_line_due()) speech::speak(strings::kTitleOpening.c_str(), true);
     if (st != state_) {
       state_ = st;
       cursor_ = -1;

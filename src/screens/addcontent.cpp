@@ -45,7 +45,7 @@ class AddContentScreen : public Screen {
     std::string fresh = all.starts_with(said_) ? all.substr(said_.size()) : all;
     fresh.erase(0, fresh.find_first_not_of(' '));
     said_ = all;
-    speech::speak(fresh, true);
+    speech::speak(fresh, speech::moved_on());
   }
   std::string describe() override {
     std::string all;
