@@ -14,9 +14,9 @@
 102.750	2.014	10.mp3	Chidori smiles, then closes her eyes.
 118.500	2.768	11.mp3	Junpei's eyes fill with tears, a green moon behind him.
 132.650	2.546	12.mp3	Her hand slides from his cheek and drops, hanging limp.
-141.200	2.627	13.mp3	He bows his head, grinning, then looks up with wet eyes.
+141.200	2.624	13.mp3	He bows his head, grinning, then looks up with wet eyes.
 144.550	1.651	14.mp3	Under a green moon, he cradles her.
-151.250	1.208	15.mp3	The team bows their heads.
+151.250	1.228	15.mp3	The team bows their heads.
 152.850	1.423	16.mp3	From above, he holds her close.
 154.600	3.534	17.mp3	A memory: Chidori on a sunlit bench among flowers, a sketchbook in her hands.
 158.500	1.607	18.mp3	In a hospital gown, she smiles.

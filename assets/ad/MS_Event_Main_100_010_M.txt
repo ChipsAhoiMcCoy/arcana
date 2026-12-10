@@ -14,7 +14,7 @@
 48.000	4.105	10.mp3	On a train sit a silver-haired boy in a red vest, a man in a beanie and a small boy.
 52.600	2.164	11.mp3	Under a green sky, a tower glows by giant clocks.
 55.200	4.161	12.mp3	A boy on a sofa puts a gun to his head and fires; a blue giant bursts out in shards.
-59.600	1.632	13.mp3	A man bows by a contract that burns away.
+59.600	1.610	13.mp3	A man bows by a contract that burns away.
 61.700	2.184	14.mp3	A woman in blue cradles a red spider lily.
 64.500	3.874	15.mp3	A girl with a bow fires a gun at her head; the capped young man fires at his and swings a sword.
 68.900	4.126	16.mp3	A silver-haired boy raises his fists, and a long-haired woman lunges with a rapier.

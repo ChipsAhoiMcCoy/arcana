@@ -1,10 +1,10 @@
 #file Movie_VP9/Anim/MS_Event_Main_210_250_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_210_250_M_Movi_VP9.MS_Event_Main_210_250_M_Movi_VP9
 #id 15
-0.500	3.649	00.mp3	A beam joins Tartarus's peak to a vast disc above, and a ring of green light bursts outward.
+0.500	3.648	00.mp3	A beam joins Tartarus's peak to a vast disc above, and a ring of green light bursts outward.
 4.800	2.493	01.mp3	The team lies scattered on the round summit, ringed by winged pillars.
 8.000	4.670	02.mp3	Yukari strains on all fours beside you, then you push yourself up, stand and step past her.
-21.700	4.297	03.mp3	Aigis lifts her head, lips parted. You walk past Mitsuru, Ken and Koromaru.
+21.700	4.227	03.mp3	Aigis lifts her head, lips parted. You walk past Mitsuru, Ken and Koromaru.
 26.250	2.497	04.mp3	Your shoes cross the glowing floor, then you float up toward the red eye.
 50.500	1.553	05.mp3	Yukari squeezes her eyes shut.
 52.300	3.317	06.mp3	You float up through darkness, past the eye's red rim and silver plates.

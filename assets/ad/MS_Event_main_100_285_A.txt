@@ -33,7 +33,7 @@
 140.600	1.882	29.mp3	Mitsuru, Ikutsuki and Akihiko stare.
 142.700	2.131	30.mp3	Orpheus clutches its head and arches back.
 145.500	4.708	31.mp3	Below, you hunch over the tiles, then throw your head back, eyes blazing blue, mouth wide open.
-150.700	3.993	32.mp3	Red light beams out of Orpheus's head, and a pale hand tears up through its scarf.
+150.700	3.888	32.mp3	Red light beams out of Orpheus's head, and a pale hand tears up through its scarf.
 154.900	5.124	33.mp3	Orpheus bursts apart. In its place, a tall figure in a long black coat spreads its arms, its white mask full of fangs.
 160.700	3.264	34.mp3	Coffins carved with robed figures hang behind it on chains, like wings.
 164.300	3.093	35.mp3	Yukari stares up; Mitsuru and Akihiko watch, and Ikutsuki's lips part.

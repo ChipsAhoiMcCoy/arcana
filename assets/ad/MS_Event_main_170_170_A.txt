@@ -21,7 +21,7 @@
 118.400	1.387	17.mp3	Akihiko holds him close.
 126.950	1.417	18.mp3	Akihiko grips his hand tight.
 132.350	2.949	19.mp3	Eyes shut, blood at his mouth; Akihiko clenches his fist.
-136.600	4.135	20.mp3	The team looks on: you and Aigis, Fuuka crying, Koromaru, Yukari, Junpei, Mitsuru, Akihiko.
+136.600	4.176	20.mp3	The team looks on: you and Aigis, Fuuka crying, Koromaru, Yukari, Junpei, Mitsuru, Akihiko.
 141.600	2.983	21.mp3	Shinjiro's head slumps on Akihiko's arm; he does not move.
 145.100	3.640	22.mp3	Tears run down Ken's face; Fuuka stands behind him, hands clasped.
 149.400	2.502	23.mp3	He drops to his hands and knees, fists on the stones.

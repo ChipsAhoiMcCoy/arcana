@@ -2,4 +2,4 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_190_240_C_Movi_VP9.MS_Event_main_190_240_C_Movi_VP9
 #id 50
 0.250	2.323	00.mp3	Ryoji leaps over Junpei; you hold his scarf.
-3.000	3.461	01.mp3	In a gift shop, Aigis holds up a cat charm by Fuuka and Akihiko.
+3.000	3.397	01.mp3	In a gift shop, Aigis holds up a cat charm by Fuuka and Akihiko.

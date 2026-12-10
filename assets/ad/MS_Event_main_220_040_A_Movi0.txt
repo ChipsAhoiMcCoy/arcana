@@ -4,7 +4,7 @@
 0.300	5.583	00.mp3	Cherry trees in full bloom fill a school courtyard, petals drifting past a stone gatepost topped with a ball.
 6.600	5.113	01.mp3	From below, the iron gate's scrolled ironwork rises against blossoms, blue sky and the school building.
 12.000	6.173	02.mp3	A white hand with jointed fingers and dark fingertips reaches up into the sky among the falling petals, then closes.
-19.600	5.761	03.mp3	Aigis stands at the rooftop railing, one arm raised, wind turbines turning behind her. She closes her eyes.
+19.600	5.700	03.mp3	Aigis stands at the rooftop railing, one arm raised, wind turbines turning behind her. She closes her eyes.
 30.400	5.875	04.mp3	Eyes closed, she lets her raised hand sway in the breeze, then opens her eyes and slowly lowers her arm to her side.
 45.350	1.981	05.mp3	She smiles faintly, your head in her lap.
 54.800	5.286	06.mp3	Cherry blossoms sway close by, then wind turbines turn against the city skyline across the water.
@@ -22,14 +22,14 @@
 241.850	4.814	18.mp3	Your eyes are closed. Petals drift past the iron spikes of the school gate, against blue sky.
 248.300	4.966	19.mp3	Cherry trees in bloom frame the school building, then its columned front, framed between the gateposts.
 259.150	1.124	20.mp3	Your eyes barely open.
-269.500	4.974	21.mp3	From behind, Aigis sits on the bench with you lying along it, solar panels and city towers beyond.
+269.500	4.827	21.mp3	From behind, Aigis sits on the bench with you lying along it, solar panels and city towers beyond.
 276.000	1.582	22.mp3	Blossoms sway, and she looks down.
-281.900	5.384	23.mp3	Through your eyes, Aigis's face tilts above you and blurs, as darkness closes in from top and bottom.
+281.900	5.362	23.mp3	Through your eyes, Aigis's face tilts above you and blurs, as darkness closes in from top and bottom.
 288.300	5.063	24.mp3	In the black, a glowing blue butterfly flutters across, trailing sparks, and flies off into the dark.
-295.900	3.969	25.mp3	From far away, the empty rooftop fades in: Aigis on the bench, you lying still.
-308.900	5.640	26.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
+295.900	3.949	25.mp3	From far away, the empty rooftop fades in: Aigis on the bench, you lying still.
+308.900	5.613	26.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
 317.000	2.184	27.mp3	Light floods a stairwell through the doors at the top.
 320.600	2.641	28.mp3	On the wide rooftop, Aigis looks back over her shoulder.
 324.200	7.926	29.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
-333.400	3.095	30.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
+333.400	2.991	30.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
 338.300	1.526	31.mp3	Light washes everything to white.

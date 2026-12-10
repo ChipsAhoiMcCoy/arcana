@@ -3,4 +3,4 @@
 #id 6
 0.200	2.389	00.mp3	A man in a white suit and dark vest grips a pipe in his fist.
 37.850	1.096	01.mp3	The lab glows green.
-53.350	4.353	02.mp3	Tartarus, lit green, towers before a huge yellow moon; Junpei, Fuuka and Yukari sit listening.
+53.350	4.226	02.mp3	Tartarus, lit green, towers before a huge yellow moon; Junpei, Fuuka and Yukari sit listening.

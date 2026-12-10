@@ -5,7 +5,7 @@
 3.600	1.387	01.mp3	Light bursts up behind the caped Shadow.
 5.300	1.427	02.mp3	Natsuki gasps, then clutches her head.
 7.000	1.874	03.mp3	The others stare, Junpei open-mouthed.
-10.150	4.084	04.mp3	A blue whirlwind tears through the hall; Akihiko, Mitsuru, Junpei, Yukari and you brace against it.
+10.150	4.026	04.mp3	A blue whirlwind tears through the hall; Akihiko, Mitsuru, Junpei, Yukari and you brace against it.
 14.800	3.923	05.mp3	Inside it, a pale figure with a bandaged head and a red visor blasts light from a spread hand.
 19.000	3.609	06.mp3	The red-caped Shadow crashes down, its sword falling from a limp black arm.
 23.300	2.248	07.mp3	Natsuki holds her head, crying, then looks up.

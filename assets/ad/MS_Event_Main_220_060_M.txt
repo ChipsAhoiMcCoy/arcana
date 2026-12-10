@@ -2,9 +2,9 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_220_060_M_Movi_VP9.MS_Event_Main_220_060_M_Movi_VP9
 #id 19
 0.300	4.253	00.mp3	White light clears. From high above, rows of blue solar panels cover a school rooftop.
-4.800	5.065	01.mp3	On a curved bench by a planter, Aigis sits with you lying along it, as wind turbines turn overhead.
+4.800	4.937	01.mp3	On a curved bench by a planter, Aigis sits with you lying along it, as wind turbines turn overhead.
 10.500	3.334	02.mp3	Across the rooftop, your friends stand in an open doorway, looking out.
-20.650	4.027	03.mp3	Ken holds Koromaru up among the friends. Aigis looks back at them and smiles.
+20.650	3.921	03.mp3	Ken holds Koromaru up among the friends. Aigis looks back at them and smiles.
 25.100	3.134	04.mp3	She closes her eyes, her hand on your shoulder, your head in her lap.
 28.900	4.250	05.mp3	Eyes closed, you smile faintly as petals drift past and the picture fades to white.
 39.000	1.555	06.mp3	In the lower corner, the word: Fin.
