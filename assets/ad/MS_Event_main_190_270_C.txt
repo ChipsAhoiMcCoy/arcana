@@ -1,5 +1,5 @@
 #file Movie_VP9/Event/MS_Event_main_190_270_C_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_190_270_C_Movi_VP9.MS_Event_main_190_270_C_Movi_VP9
 #id 51
-0.300	2.155	00.mp3	Yukari and Mitsuru in kimonos, a red parasol.
+0.300	2.388	00.mp3	Yukari and Mitsuru in kimonos, a parasol.
 3.000	3.122	01.mp3	The group poses by a golden temple, Junpei grinning in front.

@@ -2,10 +2,10 @@
  "movie": "MS_Event_Main_220_030_M",
  "title": "Mitsuru's graduation speech",
  "cues": [
-  {"at": 0.05, "text": "A packed school auditorium, red-and-white bunting along its walls."},
+  {"at": 0.05, "text": "A packed school auditorium, red-and-white bunting on its walls."},
   {"at": 3.40, "text": "On stage, Mitsuru reads her speech at the microphone, as rows of students listen."},
   {"at": 16.68, "text": "Yukari listens from her seat."},
-  {"at": 23.50, "text": "Akihiko raises a fist."},
+  {"at": 23.50, "text": "Akihiko lifts a fist."},
   {"at": 29.20, "text": "Ken and Koromaru race toward the school."},
   {"at": 45.00, "text": "Yukari smiles faintly."},
   {"at": 46.60, "text": "Junpei pulls on his cap."},

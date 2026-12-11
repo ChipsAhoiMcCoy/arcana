@@ -1,14 +1,14 @@
 #file Movie_VP9/Anim/MS_Event_Main_220_030_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_220_030_M_Movi_VP9.MS_Event_Main_220_030_M_Movi_VP9
 #id 17
-0.050	3.124	00.mp3	A packed school auditorium, red-and-white bunting along its walls.
+0.050	2.996	00.mp3	A packed school auditorium, red-and-white bunting on its walls.
 3.400	4.126	01.mp3	On stage, Mitsuru reads her speech at the microphone, as rows of students listen.
 16.680	1.354	02.mp3	Yukari listens from her seat.
-23.500	1.095	03.mp3	Akihiko raises a fist.
+23.500	1.262	03.mp3	Akihiko lifts a fist.
 29.200	2.086	04.mp3	Ken and Koromaru race toward the school.
 45.000	1.278	05.mp3	Yukari smiles faintly.
 46.600	1.248	06.mp3	Junpei pulls on his cap.
 48.500	2.329	07.mp3	A door at the back opens on Ken and Koromaru.
-51.150	1.324	08.mp3	Akihiko and Fuuka smile.
+51.150	1.325	08.mp3	Akihiko and Fuuka smile.
 63.850	3.471	09.mp3	Mitsuru turns from the microphone and leaps down off the stage to the floor.
 80.500	1.328	10.mp3	They run off into white light.

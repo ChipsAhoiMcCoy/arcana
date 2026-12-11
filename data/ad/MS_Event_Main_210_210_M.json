@@ -2,22 +2,22 @@
  "movie": "MS_Event_Main_210_210_M",
  "title": "The moon breaks open",
  "cues": [
-  {"at": 0.50, "text": "A full moon glows in a green sky, and a winged figure flies across its face."},
+  {"at": 0.50, "text": "A full moon in a green sky; a winged figure crosses its face."},
   {"at": 4.20, "text": "Darkness spreads over the moon until it is black, light glinting at its rim."},
   {"at": 8.50, "text": "Red cracks split from its centre and spread across its whole face, until the picture goes black."},
   {"at": 13.90, "text": "The dark shell breaks away in jagged plates and lattices, green light pouring through the gaps."},
-  {"at": 19.00, "text": "Inside, a huge ring glows red like an eye, and the winged figure flies toward its centre."},
-  {"at": 23.30, "text": "Below, the team stands in a row looking up, Koromaru at their feet."},
+  {"at": 19.00, "text": "A huge ring glows red like an eye; the winged figure flies to its centre."},
+  {"at": 23.30, "text": "Below, the team looks up, Koromaru at their feet."},
   {"at": 26.20, "text": "The figure, sword in hand, rises into the light."},
   {"at": 29.00, "text": "A ball of white light streaks down the green sky."},
   {"at": 49.40, "text": "From above, Aigis looks straight up."},
-  {"at": 56.05, "text": "Coffins stand in a dark plaza by a bare tree, pools of blood between them."},
-  {"at": 59.30, "text": "More stand in a station and at a street crossing, blood pooled around them."},
+  {"at": 56.05, "text": "Coffins stand in a dark plaza, pools of blood between them."},
+  {"at": 59.30, "text": "More in a station and at a crossing, in pools of blood."},
   {"at": 62.70, "text": "The coffins burst into flame, and people stand in their place, looking around."},
   {"at": 66.70, "text": "More coffins burn away."},
   {"at": 68.30, "text": "A man in a beanie rubs his neck; a woman holds her phone."},
   {"at": 88.05, "text": "Blood pools on the pavement in front of glowing vending machines."},
-  {"at": 119.40, "text": "Tartarus towers into the green clouds over the dark city, its tangled sides studded with lights."},
-  {"at": 123.80, "text": "Far off across red water, a beam rises from its peak into the clouds."}
+  {"at": 119.40, "text": "Tartarus towers into green clouds over the city, its sides studded with lights."},
+  {"at": 123.80, "text": "Far off across red water, a beam rises from its peak."}
  ]
 }

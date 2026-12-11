@@ -1,8 +1,8 @@
 #file Movie_VP9/Anim/MS_Event_Main_100_090_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_100_090_M_Movi_VP9.MS_Event_Main_100_090_M_Movi_VP9
 #id 2
-0.100	2.531	00.mp3	Morning. A red and white monorail runs along its elevated track.
+0.100	2.331	00.mp3	Morning. A red and white monorail glides by.
 31.000	3.789	01.mp3	Out the window, sunlit open sea, and a long bridge running to an island city.
-36.000	2.840	02.mp3	From above, students walk a brick path; you walk beside Yukari.
-39.200	4.197	03.mp3	Cherry trees bloom pink. A girl with a ponytail runs past, and Yukari smiles, eyes closed.
+36.000	2.631	02.mp3	Students walk a brick path; you walk beside Yukari.
+39.200	4.795	03.mp3	Cherry trees bloom. A girl with a ponytail runs past; Yukari smiles, eyes closed.
 44.300	3.005	04.mp3	Yukari glances back, then walks ahead through the school gates.

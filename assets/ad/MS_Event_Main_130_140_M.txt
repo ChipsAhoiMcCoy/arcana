@@ -1,7 +1,7 @@
 #file Movie_VP9/Anim/MS_Event_Main_130_140_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_130_140_M_Movi_VP9.MS_Event_Main_130_140_M_Movi_VP9
 #id 5
-0.000	3.822	00.mp3	In a pink-lit bathroom, a jacket with a red S.E.E.S. armband hangs on a rack.
-4.200	4.323	01.mp3	Bare feet stand behind fogged glass; a pink cardigan, a skirt and heart-marked stockings lie in a basket.
-8.850	3.001	02.mp3	A short-haired girl stands under the spray, bare shoulders to you, eyes closed.
+0.000	3.363	00.mp3	In a pink-lit bathroom hangs a jacket with an S.E.E.S. armband.
+4.200	4.147	01.mp3	Bare feet behind fogged glass; a pink cardigan, skirt and stockings in a basket.
+8.850	3.153	02.mp3	A short-haired girl in the spray, bare shoulders to you, eyes closed.
 12.300	3.926	03.mp3	She pushes back her wet hair, then looks over her shoulder, lips parted: Yukari.

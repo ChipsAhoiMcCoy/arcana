@@ -1,29 +1,29 @@
 #file Movie_VP9/Event/MS_Event_main_190_090_A_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_190_090_A_Movi_VP9.MS_Event_main_190_090_A_Movi_VP9
 #id 62
-0.150	4.764	00.mp3	Ikutsuki aims a pistol at Mitsuru's father, beside Aigis. Her father draws and aims back.
-5.450	4.361	01.mp3	On a domed tower's roof, Akihiko, Ken, you, Junpei, Fuuka, Yukari and Mitsuru hang on crosses.
+0.150	4.849	00.mp3	Ikutsuki aims a pistol at Mitsuru's father, beside Aigis. Her father draws and aims back.
+5.450	4.745	01.mp3	Atop a tower, Akihiko, Ken, you, Junpei, Fuuka, Yukari and Mitsuru hang on crosses.
 10.450	2.210	02.mp3	Both men fire; her father drops to one knee.
 16.250	2.199	03.mp3	He doubles over, clutching his stomach, eyes shut.
 18.900	1.226	04.mp3	Blood drips over his gun.
-34.450	1.604	05.mp3	Aigis stares ahead, face blank.
-36.550	1.783	06.mp3	Aigis stands by Mitsuru's slumped father.
-42.900	1.977	07.mp3	Aigis raises her gun-barrel fingertips.
-47.450	3.848	08.mp3	Through Aigis's sight, past her raised hand, red rings lock onto each cross.
-51.750	2.644	09.mp3	Red lines outline each body, crosses over their chests.
+34.450	1.655	05.mp3	Aigis stares ahead, face blank.
+36.550	1.888	06.mp3	Aigis stands by Mitsuru's slumped father.
+42.900	2.068	07.mp3	Aigis raises her gun-barrel fingertips.
+47.450	3.869	08.mp3	Through Aigis's sight, past her raised hand, red rings lock onto each cross.
+51.750	2.749	09.mp3	Red lines outline each body, crosses on their chests.
 54.700	2.765	10.mp3	Ring after ring locks on as her raised hand trembles.
 57.900	1.391	11.mp3	The last ring closes on you.
 59.950	1.461	12.mp3	You look straight back, your face still.
 63.150	2.820	13.mp3	Memories flash: the team at a table, on a beach, at school.
-67.450	3.037	14.mp3	Aigis's blue eye stares; her gun-barrel fingertips take aim.
-70.800	1.736	15.mp3	She fires, flame bursting from the barrels.
+67.450	3.051	14.mp3	Aigis's blue eye stares; her gun-barrel fingers take aim.
+70.800	1.480	15.mp3	She fires; flame bursts out.
 72.900	3.380	16.mp3	Broken chains fall from you; bits of metal rain onto the cracked floor.
 76.650	1.636	17.mp3	Mitsuru and Akihiko drop free.
 81.750	1.206	18.mp3	Ikutsuki faces them.
 88.200	2.183	19.mp3	Koromaru dashes in and snatches the remote.
-92.950	3.362	20.mp3	Koromaru bites down, sparks flying. From above, the team circles Ikutsuki.
-111.200	4.693	21.mp3	Fuuka, Yukari, Ken, Junpei, you and Aigis stare at him; Akihiko frowns beside them.
-116.400	3.782	22.mp3	Ikutsuki coughs blood; bent double, he drops his gun, blood pooling below.
+92.950	3.655	20.mp3	Koromaru bites down, sparks flying; the team circles Ikutsuki.
+111.200	4.928	21.mp3	Fuuka, Yukari, Ken, Junpei, you and Aigis stare at him; Akihiko frowns beside them.
+116.400	3.630	22.mp3	Ikutsuki coughs blood; bent double, he drops his gun, blood pooling.
 120.500	1.235	23.mp3	He looks up, a bloody grin.
 139.150	2.454	24.mp3	His shoes reach the rim; he stands atop the dome.
 141.900	3.052	25.mp3	The dome rises against the stars, his figure tiny on top.

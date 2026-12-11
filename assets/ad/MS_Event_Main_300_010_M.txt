@@ -15,7 +15,7 @@
 44.400	2.146	11.mp3	Ken spins his spear and drops into a crouch.
 47.100	4.697	12.mp3	The masked fighter: black bodysuit, red and gold plated skirt, S.E.E.S. armband.
 52.450	1.402	13.mp3	Her mask is butterfly-shaped.
-54.400	1.097	14.mp3	Fuuka, in a headset.
+54.400	1.084	14.mp3	Fuuka, in a headset.
 55.800	1.745	15.mp3	Ken presses an Evoker to his brow.
 57.900	2.416	16.mp3	So does Akihiko. Everything shatters like glass.
 86.800	1.199	17.mp3	The key fades to black.

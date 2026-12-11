@@ -1,17 +1,17 @@
 #file Movie_VP9/Anim/MS_Event_Main_110_070_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_110_070_M_Movi_VP9.MS_Event_Main_110_070_M_Movi_VP9
 #id 3
-0.050	2.062	00.mp3	Night. A red flip phone reads 23:59.
-2.700	3.935	01.mp3	At the school gate stand Akihiko, Yukari and Junpei, red armbands on their sleeves.
-7.000	1.695	02.mp3	Beyond the gate's bars, the school lies dark.
+0.050	2.139	00.mp3	Night. A phone reads 23:59.
+2.700	3.700	01.mp3	At the school gate stand Akihiko, Yukari and Junpei in red armbands.
+7.000	1.798	02.mp3	Past the gate, the school lies dark.
 9.000	2.377	03.mp3	You stand with them, beside Mitsuru, arms folded.
-11.700	1.992	04.mp3	The lamps go dark; everything turns green.
-14.000	3.718	05.mp3	On the school's wall, the arched windows warp, split and multiply into rows.
+11.700	1.940	04.mp3	The lamps die; everything turns green.
+14.000	3.788	05.mp3	On the school's wall, arched windows warp, split and multiply into rows.
 18.000	4.975	06.mp3	The building stretches up into the green sky, arches, balconies and columns piling ever higher.
 23.300	1.190	07.mp3	Junpei gapes up at it.
-25.400	4.155	08.mp3	Giant stepped blocks fold outward around a glowing light, and a clock face splits in two.
+25.400	3.782	08.mp3	Giant stepped blocks fold out around a glowing light as a clock face splits.
 29.800	1.328	09.mp3	Curved ribs arch overhead.
-32.500	1.462	10.mp3	Mitsuru glances back over her shoulder.
+32.500	1.203	10.mp3	Mitsuru glances back.
 34.300	2.937	11.mp3	The tower climbs, glowing blue clock faces jutting from it.
 37.600	2.457	12.mp3	At the gate, the five of you watch it tower over the school.
 41.000	2.872	13.mp3	Tier on tier, it rises past the clouds to a crescent moon.

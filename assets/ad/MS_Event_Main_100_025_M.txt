@@ -1,7 +1,7 @@
 #file Movie_VP9/Anim/MS_Event_Main_100_025_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_100_025_M_Movi_VP9.MS_Event_Main_100_025_M_Movi_VP9
 #id 21
-0.200	2.677	00.mp3	A blue butterfly flutters in a shaft of pale light, trailing sparkles.
+0.200	2.989	00.mp3	A blue butterfly flutters in pale light, trailing sparkles.
 3.500	5.193	01.mp3	White words appear: Time waits for no one. All are equal in its flow, all lives borne to their ends.
 9.000	2.443	02.mp3	You, who would protect the glimmer of the finite future.
 11.900	3.123	03.mp3	You have a single year... Go forth, and live in the time given to you.

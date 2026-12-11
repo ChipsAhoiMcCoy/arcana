@@ -7,7 +7,7 @@
 14.900	2.548	03.mp3	A green-lit lab. You sit up behind a glass column.
 19.000	1.446	04.mp3	You turn your head, lips parted.
 22.600	4.233	05.mp3	A tarot card spins before Yukari, then Junpei, Akihiko, Mitsuru and Ken.
-30.800	1.641	06.mp3	It shatters by Koromaru and Fuuka.
+30.800	1.661	06.mp3	It shatters by Koromaru and Fuuka.
 33.400	2.014	07.mp3	A pale desert full of glowing white doors.
 36.400	0.889	08.mp3	You run among them.
 38.400	3.493	09.mp3	A girl with red eyes and a glowing butterfly visor. A key falls.
@@ -31,5 +31,5 @@
 95.400	0.878	27.mp3	A golden gate.
 97.000	1.714	28.mp3	The butterfly drifts across your face.
 99.600	1.698	29.mp3	The title: Persona 3 Reload.
-101.900	0.963	30.mp3	Episode Aegis.
+101.900	0.910	30.mp3	Episode Aegis.
 103.500	2.654	31.mp3	A single pink petal drifts down on white. Then black.

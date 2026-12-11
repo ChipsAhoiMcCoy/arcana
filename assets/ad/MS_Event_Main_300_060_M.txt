@@ -1,28 +1,28 @@
 #file Astrea/Movie_VP9/Anim/MS_Event_Main_300_060_M_Movi_VP9.usm
 #asset /Game/Astrea/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_300_060_M_Movi_VP9.MS_Event_Main_300_060_M_Movi_VP9
 #id 72
-9.200	1.392	00.mp3	Metis's mask glows red.
-13.700	4.314	01.mp3	Metis, in a black bodysuit and butterfly mask, erupts in pink light, wings spreading.
-18.700	2.613	02.mp3	You stare. Metis stands by a pitted wall, axe lowered.
+9.200	1.438	00.mp3	Metis's mask glows red.
+13.700	4.373	01.mp3	Metis, in a black bodysuit and butterfly mask, erupts in pink light, wings spreading.
+18.700	2.654	02.mp3	You stare. Metis stands by a pitted wall, axe lowered.
 21.750	2.087	03.mp3	She swings the axe. You slam into the wall.
-24.850	2.598	04.mp3	You slump against the counter, arms up. Fuuka gapes.
-27.950	3.395	05.mp3	Metis's mask blazes white. Junpei, Ken and Mitsuru look on.
-31.800	2.429	06.mp3	You wince, one eye shut. Metis stands among them.
+24.850	2.620	04.mp3	You slump against the counter, arms up. Fuuka gapes.
+27.950	3.438	05.mp3	Metis's mask blazes white. Junpei, Ken and Mitsuru look on.
+31.800	2.493	06.mp3	You wince, one eye shut. Metis stands among them.
 35.100	2.217	07.mp3	She lunges at Ken. He flinches, hands up.
-51.500	1.738	08.mp3	By the stairs, Fuuka starts forward.
+51.500	1.713	08.mp3	By the stairs, Fuuka starts forward.
 53.550	1.570	09.mp3	Junpei and Koromaru charge.
-55.500	2.271	10.mp3	Metis holds Ken by the throat against the wall.
+55.500	2.342	10.mp3	Metis holds Ken by the throat against the wall.
 58.300	2.173	11.mp3	In white light, a blue-haired boy walks away.
 65.500	1.493	12.mp3	Blue light bursts from your chest.
-69.150	1.393	13.mp3	Ken squints in Metis's grip.
+69.150	1.442	13.mp3	Ken squints in Metis's grip.
 71.000	2.299	14.mp3	A helmeted, green-haired face cracks and shatters.
 74.000	4.000	15.mp3	You stand, arms spread, in a column of blue rings. A white figure rises.
 78.900	3.978	16.mp3	Mechanical legs. A face: white hair, a red glowing eye, a pink scarf.
 83.600	1.780	17.mp3	You stand in front of it, your face still.
-86.700	1.392	18.mp3	Metis's mask flares red.
-91.800	2.292	19.mp3	Metis staggers back from Ken. You turn toward her.
+86.700	1.442	18.mp3	Metis's mask flares red.
+91.800	2.395	19.mp3	Metis staggers back from Ken. You turn toward her.
 95.400	2.716	20.mp3	The Persona looms over you, drawing back a gloved fist.
-99.000	1.503	21.mp3	Lightning crackles over Metis.
+99.000	1.521	21.mp3	Lightning crackles over Metis.
 101.200	1.508	22.mp3	The fist smashes into her mask.
 103.100	1.389	23.mp3	Lightning runs down her legs.
 106.700	1.153	24.mp3	She drops to her knees.

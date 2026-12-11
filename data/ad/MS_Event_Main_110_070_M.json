@@ -4,15 +4,15 @@
  "cues": [
   {
    "at": 0.05,
-   "text": "Night. A red flip phone reads 23:59."
+   "text": "Night. A phone reads 23:59."
   },
   {
    "at": 2.7,
-   "text": "At the school gate stand Akihiko, Yukari and Junpei, red armbands on their sleeves."
+   "text": "At the school gate stand Akihiko, Yukari and Junpei in red armbands."
   },
   {
    "at": 7.0,
-   "text": "Beyond the gate's bars, the school lies dark."
+   "text": "Past the gate, the school lies dark."
   },
   {
    "at": 9.0,
@@ -20,11 +20,11 @@
   },
   {
    "at": 11.7,
-   "text": "The lamps go dark; everything turns green."
+   "text": "The lamps die; everything turns green."
   },
   {
    "at": 14.0,
-   "text": "On the school's wall, the arched windows warp, split and multiply into rows."
+   "text": "On the school's wall, arched windows warp, split and multiply into rows."
   },
   {
    "at": 18.0,
@@ -36,7 +36,7 @@
   },
   {
    "at": 25.4,
-   "text": "Giant stepped blocks fold outward around a glowing light, and a clock face splits in two."
+   "text": "Giant stepped blocks fold out around a glowing light as a clock face splits."
   },
   {
    "at": 29.8,
@@ -44,7 +44,7 @@
   },
   {
    "at": 32.5,
-   "text": "Mitsuru glances back over her shoulder."
+   "text": "Mitsuru glances back."
   },
   {
    "at": 34.3,

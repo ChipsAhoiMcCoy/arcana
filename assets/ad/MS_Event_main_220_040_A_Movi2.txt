@@ -1,12 +1,12 @@
 #file Movie_VP9/Event/MS_Event_main_220_040_A_Movi2_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_220_040_A_Movi2_VP9.MS_Event_main_220_040_A_Movi2_VP9
 #id 66
-0.100	5.362	00.mp3	Through your eyes, Aigis's face tilts above you and blurs, as darkness closes in from top and bottom.
+0.100	4.166	00.mp3	Through your eyes, Aigis's face tilts above you and blurs as darkness closes in.
 5.700	5.063	01.mp3	In the black, a glowing blue butterfly flutters across, trailing sparks, and flies off into the dark.
-13.250	3.949	02.mp3	From far away, the empty rooftop fades in: Aigis on the bench, you lying still.
-26.250	5.613	03.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
+13.250	4.059	02.mp3	From far away, the empty rooftop fades in: Aigis on the bench, you lying still.
+26.250	5.644	03.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
 34.330	2.184	04.mp3	Light floods a stairwell through the doors at the top.
-37.930	2.641	05.mp3	On the wide rooftop, Aigis looks back over her shoulder.
-41.530	7.926	06.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
-50.730	2.991	07.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
+37.930	2.745	05.mp3	On the wide rooftop, Aigis looks back over her shoulder.
+41.530	8.012	06.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
+50.730	3.108	07.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
 55.630	1.526	08.mp3	Light washes everything to white.

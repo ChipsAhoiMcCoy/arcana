@@ -12,20 +12,20 @@
 63.200	2.760	08.mp3	A man with a moustache and a peaked cap stares, mouth open.
 67.000	4.367	09.mp3	Mitsuru fades in, her hair over one eye, her arms folded, a dark bow at her throat.
 79.800	5.467	10.mp3	Her outline turns away. Inside it, a man's fur collar, then Mitsuru with her head bowed and eyes closed.
-87.500	3.849	11.mp3	Junpei in his cap glances aside, then Fuuka appears, a hand at her cheek.
+87.500	3.911	11.mp3	Junpei in his cap glances aside, then Fuuka appears, a hand at her cheek.
 93.800	5.154	12.mp3	Akihiko fades in, smiling, a coat slung over one shoulder, a sleeveless top laced at the neck.
 108.200	5.615	13.mp3	Inside his outline, a boy in a T-shirt stands in profile, then a girl with long wavy hair bows her head.
-118.500	4.095	14.mp3	Fuuka fades in, smiling softly, eyes lowered, her short hair around her face.
+118.500	4.066	14.mp3	Fuuka fades in, smiling softly, eyes lowered, her short hair around her face.
 132.000	6.980	15.mp3	Inside her outline, two girls stand side by side in a hallway, then a girl in a blazer and bow looks back under a glowing exit sign.
 143.800	3.127	16.mp3	Ken fades in, smiling, his head tilted, in a hooded jacket.
 156.200	4.932	17.mp3	Inside his outline, a small boy stands at night beside a bicycle, then a boy's face, wide-eyed.
 165.200	4.127	18.mp3	Koromaru fades in, mouth open, ears up, a studded collar around his neck.
-182.400	4.654	19.mp3	Inside his outline, a dark tree and a spindly shape, then Aigis seen from above, gazing up.
+182.400	4.740	19.mp3	Inside his outline, a dark tree and a spindly shape, then Aigis seen from above, gazing up.
 189.000	2.185	20.mp3	A huge mechanical eye fills the outline.
 195.000	3.944	21.mp3	Shinjiro fades in, head bowed, a hand pressing his cap down over his eyes.
 208.500	2.530	22.mp3	Inside his outline, a dark sky streaked with light.
-212.500	6.189	23.mp3	Aigis fades in, her blond hair under a black headband, round mechanical ear units on each side, a ribbon at her throat.
-230.500	7.301	24.mp3	Inside her outline, a dark tower under a misty sky, then Aigis in profile, then you in your school uniform on a flight of stone steps.
+212.500	6.266	23.mp3	Aigis fades in, her blond hair under a black headband, round mechanical ear units on each side, a ribbon at her throat.
+230.500	7.386	24.mp3	Inside her outline, a dark tower under a misty sky, then Aigis in profile, then you in your school uniform on a flight of stone steps.
 241.000	4.276	25.mp3	The pictures blur and fade. Only the glowing figure is left, sinking into the dark.
 290.000	1.645	26.mp3	The figure grows fainter and fainter.
 312.000	0.504	27.mp3	Black.

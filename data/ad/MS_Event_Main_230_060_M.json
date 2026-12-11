@@ -2,8 +2,8 @@
  "movie": "MS_Event_Main_230_060_M",
  "title": "Ending: graduation",
  "cues": [
-  {"at": 0.05, "text": "The gatepost sign reads, in Japanese: Graduation Ceremony."},
-  {"at": 3.40, "text": "Akihiko, in a red vest, stands among classmates, bag on his shoulder."},
+  {"at": 0.05, "text": "The gate sign, in Japanese: Graduation Ceremony."},
+  {"at": 3.40, "text": "Akihiko, in a red vest, among classmates, bag on his shoulder."},
   {"at": 6.90, "text": "Mitsuru stands under the blossoms, a red bow at her throat."},
   {"at": 10.10, "text": "In a karaoke room under a mirror ball, Yukari sings, one hand held out."},
   {"at": 14.50, "text": "Junpei lounges on the sofa, phone to his ear, grinning."},

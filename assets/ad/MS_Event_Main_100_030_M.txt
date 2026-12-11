@@ -7,7 +7,7 @@
 18.600	3.632	03.mp3	In a red-lit passage, people wait along the walls, some checking their phones.
 22.500	1.707	04.mp3	A line waits outside a bright cafe.
 24.500	6.067	05.mp3	You walk through the crowd in a black school uniform, hair over one eye, earphones in, a music player hanging from your lanyard.
-30.900	5.301	06.mp3	A schoolgirl's bag is covered in plush charms. You pass teenagers squatting on the pavement; one lies back.
+30.900	5.297	06.mp3	A schoolgirl's bag is covered in plush charms. You pass teens squatting on the pavement; one lies back.
 36.500	3.550	07.mp3	A woman in glasses walks four dogs in little coats, a puppy in her arm.
 48.100	4.151	08.mp3	By a front door, a schoolgirl holds a pistol to her forehead, her finger on the trigger.
 58.000	2.418	09.mp3	The gun lies on the floor. She kneels by the door.

@@ -4,7 +4,7 @@
 0.300	4.046	00.mp3	Day. The brick dormitory stands between modern office blocks under a blue sky.
 4.800	1.977	01.mp3	Two black cars wait at the curb out front.
 8.000	1.662	02.mp3	Sneakers step down the stone stairs.
-10.500	1.792	03.mp3	Fuuka's hands grip a green tote bag.
+10.500	1.834	03.mp3	Fuuka's hands grip a green tote bag.
 14.900	2.214	04.mp3	Akihiko, in a white coat and red scarf.
 17.850	1.294	05.mp3	Mitsuru, arms folded.
 19.450	2.905	06.mp3	Yukari's black boots step down. Koromaru runs by.
@@ -19,6 +19,6 @@
 48.000	1.083	15.mp3	You look up at the building.
 83.900	0.832	16.mp3	Your eyes widen.
 85.700	2.931	17.mp3	Junpei grins, a blue bag over his shoulder, Ken beside him.
-89.200	3.401	18.mp3	Akihiko, Mitsuru and Fuuka wait by the cars. Koromaru pants.
+89.200	3.444	18.mp3	Akihiko, Mitsuru and Fuuka wait by the cars. Koromaru pants.
 93.250	1.966	19.mp3	Yukari smiles and holds out her hand.
 100.550	3.428	20.mp3	You lay your gloved hand in Yukari's palm. White light fills the picture.

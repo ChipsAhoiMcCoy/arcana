@@ -1,19 +1,19 @@
 #file Movie_VP9/Anim/MS_Event_Main_210_250_M_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Anim/MS_Event_Main_210_250_M_Movi_VP9.MS_Event_Main_210_250_M_Movi_VP9
 #id 15
-0.500	3.648	00.mp3	A beam joins Tartarus's peak to a vast disc above, and a ring of green light bursts outward.
-4.800	2.493	01.mp3	The team lies scattered on the round summit, ringed by winged pillars.
+0.500	3.900	00.mp3	A beam joins Tartarus's peak to a disc above; green light bursts outward.
+4.800	2.834	01.mp3	The team lies scattered on the round summit ringed by pillars.
 8.000	4.670	02.mp3	Yukari strains on all fours beside you, then you push yourself up, stand and step past her.
-21.700	4.227	03.mp3	Aigis lifts her head, lips parted. You walk past Mitsuru, Ken and Koromaru.
-26.250	2.497	04.mp3	Your shoes cross the glowing floor, then you float up toward the red eye.
+21.700	4.325	03.mp3	Aigis lifts her head, lips parted. You walk past Mitsuru, Ken and Koromaru.
+26.250	2.219	04.mp3	You walk the glowing floor and float to the red eye.
 50.500	1.553	05.mp3	Yukari squeezes her eyes shut.
 52.300	3.317	06.mp3	You float up through darkness, past the eye's red rim and silver plates.
-56.600	3.926	07.mp3	In the dark, you stand with light rising on your face, and blue streaks rush past as you look up.
+56.600	3.833	07.mp3	In the dark, light rises on your face; blue streaks rush past as you look up.
 61.000	4.434	08.mp3	You hurtle through a swirling tunnel of white, red and pink light toward a blinding glare.
 66.200	5.026	09.mp3	Then you fly on, stretched out on your side, as streaks of yellow, white and violet light rush past.
 72.700	1.151	10.mp3	Everything turns white.
-74.200	4.227	11.mp3	You drop toward a glowing egg of light on a cracked stone floor, then fly at it, arms raised over your head.
-79.000	3.033	12.mp3	Your shoes step across the glowing ground, light rippling around them.
-82.300	4.468	13.mp3	You stand before a huge light among tilted stone blocks, and crackling wings of pale blue light spread out around you.
+74.200	3.877	11.mp3	You drop toward an egg of light on a cracked floor, then fly at it, arms overhead.
+79.000	2.971	12.mp3	Your shoes cross the glowing ground, light rippling around them.
+82.300	4.261	13.mp3	Before a huge light among tilted blocks, crackling wings of blue light spread around you.
 87.300	3.078	14.mp3	Your face is lit gold, and wind lifts your hair as you gaze ahead.
 90.700	0.482	15.mp3	White.
