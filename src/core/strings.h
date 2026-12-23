@@ -1082,6 +1082,10 @@ inline constexpr Tr kRequestDeadlineFmt{"deadline {}"};
 inline constexpr Tr kRequestProgressFmt{"Progress {}"};
 inline constexpr Tr kRequestRewardFmt{"Reward: {}"};
 inline constexpr Tr kRequestDifficultyFmt{"Difficulty {}"};
+// The companion in Koromaru's walk descriptions, in the reader's language.
+inline constexpr Tr kYukari{"Yukari"}, kJunpei{"Junpei"}, kAkihiko{"Akihiko"}, kMitsuru{"Mitsuru"};
+inline constexpr Tr kFuuka{"Fuuka"}, kAigis{"Aigis"}, kKen{"Ken"}, kShinjiro{"Shinjiro"};
+inline constexpr Tr kWalkFriend{"a friend"};
 // Story cut-ins (cutin.cpp): the close-up a scene flashes before a line it stresses, by the game's character id and
 // picture (T_UI_CI_<PC|SC><char>_<pic>, each picture looked at; 2026-11-02).
 struct Cutin { int chara, pic; Tr text; };

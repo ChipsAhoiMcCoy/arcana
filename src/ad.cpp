@@ -24,8 +24,10 @@
 #include "ad_internal.h"
 #include "event_skip.h"
 #include "audio.h"
+#include "calendar.h"
 #include "core/ad_schedule.h"
 #include "core/heard_cues.h"
+#include "core/koromaru_walk.h"
 #include "mod.h"
 #include "core/strings.h"
 #include "core/lang.h"
@@ -347,6 +349,11 @@ std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scen
   if (!f) return nullptr;
   auto s = std::make_shared<Scene>();
   s->key = key;
+  strings::Tr companion{};
+  if (key == core::ad::kKoromaruWalk) {
+    auto date = calendar::now();
+    companion = date.valid && !date.unknown ? core::ad::walk_companion(date.month, date.day) : strings::kWalkFriend;
+  }
   char line[2048];
   while (fgets(line, sizeof line, f)) {
     if (strncmp(line, "#wait", 5) == 0) { s->wait = true; continue; }
@@ -361,6 +368,13 @@ std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scen
     if (sscanf(line, "%lf\t%lf\t%63[^\t]\t%n", &at, &dur, file, &used) < 3) continue;
     std::string text = line + used;
     while (!text.empty() && (text.back() == '\n' || text.back() == '\r')) text.pop_back();
+    std::string spoken = decode ? text : core::lang::tr(std::string_view(text));
+    if (companion.en) {
+      // Translate the template first. Use the filled English line for repeat
+      // suppression so each companion is heard once across language changes.
+      core::ad::fill_companion(text, companion.en);
+      core::ad::fill_companion(spoken, companion.c_str());
+    }
     if (scene) {
       std::string id = core::HeardCues::id(key, text);
       if (once && heard().heard(key, text)) { ++s->left_out; continue; }   // heard before: left out
@@ -368,7 +382,7 @@ std::shared_ptr<Scene> load_scene(const std::string& key, bool decode, bool scen
     }
     s->cues.push_back({at, dur});
     s->files.push_back(file);
-    s->texts.push_back(decode ? text : core::lang::tr(std::string_view(text)));   // read by the screen reader: in the mod's language
+    s->texts.push_back(std::move(spoken));
   }
   fclose(f);
   s->pcm.resize(s->cues.size());
