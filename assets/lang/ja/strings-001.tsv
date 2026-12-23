@@ -249,7 +249,9 @@ Weak	弱点
 Critical	クリティカル
 Resist	耐性
 Miss	ミス
-Block	無効
+Null	無効
+Repel	反射
+Drain	吸収
 Persona status	ペルソナステータス
 Learn	習得
 New skill	新しいスキル

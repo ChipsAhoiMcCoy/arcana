@@ -249,7 +249,9 @@ Weak	약점
 Critical	크리티컬
 Resist	내성
 Miss	빗나감
-Block	가드
+Null	무효
+Repel	반사
+Drain	흡수
 Persona status	페르소나 스테이터스
 Learn	습득
 New skill	새 스킬

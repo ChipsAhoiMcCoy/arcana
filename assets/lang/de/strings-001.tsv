@@ -249,7 +249,9 @@ Weak	Schwach
 Critical	Kritisch
 Resist	Widerstand
 Miss	Daneben
-Block	Block
+Null	Block
+Repel	Reflexion
+Drain	Absorption
 Persona status	Persona-Status
 Learn	Lernen
 New skill	Neuer Skill

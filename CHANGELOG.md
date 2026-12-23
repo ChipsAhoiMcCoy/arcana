@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- Battle announcements now distinguish "Null", "Repel" and "Drain" for each target. A reflected attack announces "Repel" before the result on the attacker. Previously you could hear only "Block", "Miss" or the damage coming back.
 - When you walk Koromaru with a teammate, both scene descriptions now name the person who joins you. They always said Aigis before.
 - In Tartarus, speech and the log now credit Fuuka for her floor announcements and a remark after battle. These could still say Mitsuru even after the previous fix. Mitsuru's own lines keep her name.
 - "New mail" now waits until you can open your messages, even in areas where you can walk around but the mail key does nothing or shows a message instead. If you read the new mail in the meantime, the announcement is skipped.

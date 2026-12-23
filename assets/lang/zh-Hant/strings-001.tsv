@@ -249,7 +249,9 @@ Weak	弱點
 Critical	暴擊
 Resist	耐性
 Miss	未命中
-Block	阻擋
+Null	無效
+Repel	反射
+Drain	吸收
 Persona status	人格面具狀態
 Learn	習得
 New skill	新技能

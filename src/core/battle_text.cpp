@@ -32,6 +32,22 @@ std::string short_attack(std::string name) {
   return name;
 }
 
+std::vector<HitWord> hit_words(int popup, const std::vector<HitTarget>& targets, bool first_return) {
+  std::vector<HitWord> words;
+  uint16_t result = 0;
+  for (int i = 0; i < (int)targets.size(); ++i) {
+    const auto& t = targets[i];
+    if (t.under_popup) result = t.result;
+    if (first_return && t.reflected) words.push_back({i, strings::kHitRepel});
+  }
+  // ABtlActor's resolved hit, not the unit's base affinity. A drain looks like healing even at full HP.
+  // The return hit's own popup still counts: the attacker can null it, resist it or be weak to it.
+  if (result == 0x100) words.push_back({-1, strings::kHitWords[4]});
+  else if (result == 0x400) words.push_back({-1, strings::kHitDrain});
+  else if (popup >= 5 && popup <= 9) words.push_back({-1, strings::kHitWords[popup - 5]});
+  return words;
+}
+
 std::vector<std::string> analyze_affinities(const std::vector<std::pair<int, std::string>>& attrs) {
   std::vector<std::string> by[7];
   for (auto& [a, name] : attrs)

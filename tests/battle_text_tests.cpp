@@ -7,6 +7,50 @@
 using namespace p3a::core;
 namespace strings = p3a::strings;
 
+TEST_CASE("battle_text: one spell can be nulled, drained and repelled by different targets") {
+  std::vector<HitTarget> targets{{true, 0x100, false}, {false, 0x400, false}, {false, 0, true}};
+  auto words = hit_words(9, targets, false);
+  REQUIRE(words.size() == 1);
+  CHECK(words[0].target == -1);
+  CHECK(std::string(words[0].word) == "Null");
+  targets[0].under_popup = false;
+  targets[1].under_popup = true;
+  words = hit_words(3, targets, false);   // full HP, no change for the HP watch to announce
+  REQUIRE(words.size() == 1);
+  CHECK(std::string(words[0].word) == "Drain");
+  targets[1].under_popup = false;
+  words = hit_words(0, targets, true);   // the damage popup is on the attacker
+  REQUIRE(words.size() == 1);
+  CHECK(words[0].target == 2);
+  CHECK(std::string(words[0].word) == "Repel");
+  CHECK(hit_words(0, targets, false).empty());
+}
+
+TEST_CASE("battle_text: a repelled spell can be nulled on the way back") {
+  auto words = hit_words(9, {{false, 0, true}}, true);
+  REQUIRE(words.size() == 2);
+  CHECK(words[0].target == 0);
+  CHECK(std::string(words[0].word) == "Repel");
+  CHECK(words[1].target == -1);
+  CHECK(std::string(words[1].word) == "Null");
+}
+
+TEST_CASE("battle_text: only this target's result can override a miss") {
+  auto words = hit_words(8, {{true, 0x100, false}}, false);
+  REQUIRE(words.size() == 1);
+  CHECK(std::string(words[0].word) == "Null");
+  words = hit_words(8, {{true, 4, false}, {false, 0x100, false}, {false, 0, true}}, false);
+  REQUIRE(words.size() == 1);
+  CHECK(std::string(words[0].word) == "Miss");
+  CHECK(hit_words(3, {{true, 1, false}}, false).empty());   // ordinary healing
+  int type = 5;
+  for (auto word : {"Weak", "Critical", "Resist", "Miss", "Null"}) {
+    words = hit_words(type++, {}, false);
+    REQUIRE(words.size() == 1);
+    CHECK(std::string(words[0].word) == word);
+  }
+}
+
 TEST_CASE("battle_text: health is a share rounded up") {
   CHECK(health_share(100, 100) == 100);
   CHECK(health_share(50, 100) == 50);

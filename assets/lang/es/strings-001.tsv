@@ -249,7 +249,9 @@ Weak	Débil
 Critical	Crítico
 Resist	Resiste
 Miss	Fallo
-Block	Bloqueo
+Null	Anula
+Repel	Repele
+Drain	Absorbe
 Persona status	Estado de la Persona
 Learn	Aprender
 New skill	Nueva habilidad

@@ -249,7 +249,9 @@ Weak	Debole
 Critical	Critico
 Resist	Resiste
 Miss	Mancato
-Block	Bloccato
+Null	Immune
+Repel	Riflette
+Drain	Assorbe
 Persona status	Stato Persona
 Learn	Impara
 New skill	Nuova abilità

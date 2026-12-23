@@ -249,7 +249,9 @@ Weak	Слабость
 Critical	Критический удар
 Resist	Сопротивление
 Miss	Промах
-Block	Блок
+Null	Иммунитет
+Repel	Отражение
+Drain	Поглощение
 Persona status	Статус Персоны
 Learn	Изучить
 New skill	Новый навык

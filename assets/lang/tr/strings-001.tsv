@@ -249,7 +249,9 @@ Weak	Zayıf
 Critical	Kritik
 Resist	Direnç
 Miss	Iska
-Block	Engel
+Null	Etkisiz
+Repel	Yansıtır
+Drain	Emer
 Persona status	Persona durumu
 Learn	Öğren
 New skill	Yeni yetenek

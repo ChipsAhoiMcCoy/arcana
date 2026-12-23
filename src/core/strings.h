@@ -268,8 +268,10 @@ inline constexpr Hint kDetailKeys{"Control and the up and down arrows read the d
 inline constexpr Tr kOneMore{"1 More!"};
 inline constexpr Tr kRushOn{"Rush"};
 inline constexpr Tr kRushOff{"Rush off"};
-// The word beside a hit's number (BP_BtlGuiDamage2 types 5 to 9), then "on" and the unit unless the player chose it.
-inline constexpr Tr kHitWords[] = {"Weak", "Critical", "Resist", "Miss", "Block"};
+// Hit popups (BP_BtlGuiDamage2 types 5 to 9) and the outcomes that have no word of their own on screen.
+inline constexpr Tr kHitWords[] = {"Weak", "Critical", "Resist", "Miss", "Null"};
+inline constexpr Tr kHitRepel{"Repel"};
+inline constexpr Tr kHitDrain{"Drain"};
 // The WEAK badge on a battle list's row: an enemy has a weakness you have found to this skill or item's element; on
 // the Shift list, one of this member's skills does.
 inline constexpr Tr kHitsWeakness{"hits a weakness"};

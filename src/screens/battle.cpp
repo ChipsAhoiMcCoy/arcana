@@ -150,9 +150,36 @@ class BattleScreen : public Screen {
   // Rush (Tab): BP_BtlGuiComponent ChangeRush flips the core's request (RequestRushMode) and shows or hides the RUSH
   // sign, a sprite; the fighting phase follows it at the next turn. The request is what the press changed.
   bool rush_ = false;
-  // What a hit was: the word the game throws up beside the number (BP_BtlGuiDamage2_C, one actor per popup, made by
-  // BP_BtlGuiIcon CreateDamage and started with the unit and a type: 5 WEAK, 6 CRITICAL, 7 RESIST, 8 MISS, 9 BLOCK;
-  // 0 to 4 are the plain numbers, which the HP watch says). A miss or a block changes no HP: nothing was said at all.
+  // BP_BtlGuiIcon.CreateDamage shows 5 WEAK, 6 CRITICAL, 7 RESIST, 8 MISS, 9 BLOCK (null), 0 to 4 numbers.
+  // A repel has no popup on the target. The popup on the attacker shows what happened to the returned hit.
+  // IsOccurringSkillReflection/Block/Absorption each cover the whole action. For a mixed group, match each
+  // result by the target's battle data (ABtlActor +0x328), as the game does when applying the hits.
+  core::HitTarget hit_target(UObject* action, UObject* target, UObject* recipient, bool single) {
+    core::HitTarget hit{target == recipient};
+    if (!target) return hit;
+    if (!known_build()) {
+      if (single) {
+        hit.reflected = call_ret<bool>(action, "IsOccurringSkillReflection");
+        if (call_ret<bool>(action, "IsOccurringSkillBlock")) hit.result = 0x100;
+        else if (call_ret<bool>(action, "IsOccurringSkillAbsorption")) hit.result = 0x400;
+      }
+      return hit;
+    }
+    // Each of the 20 slots holds two 0x320-byte results (outgoing and returned), then the target's identity.
+    const auto* a = (const uint8_t*)action;
+    const auto unit = *(const uintptr_t*)((const uint8_t*)target + 0x328);
+    int count = *(const int*)(a + 0x8a08);
+    if (!unit || count < 1 || count > 20) return hit;
+    for (int i = 0; i < count; ++i) {
+      const auto* row = a + 0xa88 + i * 0x660;
+      if (*(const uintptr_t*)(row + 0x640) != unit) continue;
+      hit.result = *(const uint16_t*)(row + 0x304);
+      hit.reflected = *(const uint16_t*)(row + 0x320 + 0x304) != 0;
+      break;
+    }
+    return hit;
+  }
+  bool said_repels_ = false;   // once per action even when several targets return hits or a hit has portions
   int popups_ = watch::want("BP_BtlGuiDamage2_C", true);
   std::set<WeakObj::Key> popups_seen_;
   std::set<WeakObj::Key> popped_;   // units a new popup came up on since their damage was last said (this action)
@@ -180,11 +207,16 @@ class BattleScreen : public Screen {
       if (popups_seen_.count(key)) continue;
       popped_.insert(WeakObj::of(u).key());
       int type = get<int32_t>(o, "Type");
-      if (type < 5 || type > 9) continue;
-      const char* word = strings::kHitWords[type - 5];
-      bool chosen = st == 0 && action_now && commanded_.resolve() == action_now && attacked(action_now) == u;
-      if (type == 7 && ailment_skill(action_now)) { resisted_[WeakObj::of(u).key()] = {w_.unit_name(u), chosen}; continue; }
-      speech::speak(chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, w_.unit_name(u)), speech::Callout);
+      auto targets = action_targets(st == 0 ? action_now : nullptr);
+      std::vector<core::HitTarget> results;
+      for (auto* t : targets) results.push_back(hit_target(action_now, t, u, targets.size() == 1));
+      for (auto [index, word] : core::hit_words(type, results, u == action_now && !said_repels_)) {
+        UObject* who = index < 0 ? u : targets[index];
+        bool chosen = targets.size() == 1 && targets[0] == who && commanded_.resolve() == action_now;
+        if (index >= 0) said_repels_ = true;
+        else if (type == 7 && ailment_skill(action_now)) { resisted_[WeakObj::of(u).key()] = {w_.unit_name(u), chosen}; continue; }
+        speech::speak(chosen ? std::string(word) : strings::fmt(strings::kHitOnFmt, word, w_.unit_name(who)), speech::Callout);
+      }
     }
     popups_seen_.swap(live);
   }
@@ -410,6 +442,7 @@ class BattleScreen : public Screen {
     watch_attack(st, action_now);
     watch_banner(action_now);
     watch_help(core);
+    if (st != 0 || !(WeakObj::of(action_now) == popped_by_)) said_repels_ = false;
     if (!(WeakObj::of(action_now) == popped_by_)) { popped_.clear(); popped_by_ = WeakObj::of(action_now); }
     hit_words(action_now, st);
     watch_units(core, st, action_now);
@@ -456,6 +489,7 @@ class BattleScreen : public Screen {
     std::string b = text ? core::clean_text(to_utf8(*text)) : std::string();
     if (!core::has_words(b)) return;   // made, not filled yet
     banner_panel_ = WeakObj::of(p);
+    said_repels_ = false;
     paid_ = {};   // a new action (the same member again after a 1 More pays again)
     flush_hits();   // the last action's repeated hits, before this one's name
     // GetActionType (EBtlCommandType): 1 a plain attack has no banner, and a skill's banner is its own skill: any
