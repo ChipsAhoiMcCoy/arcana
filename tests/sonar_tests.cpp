@@ -23,6 +23,31 @@ std::map<unsigned, int> counts(const std::vector<Fired>& fired) {
 }
 }  // namespace
 
+TEST_CASE("sonar: looking past the range doesn't silence a nearby point in Fountain Square") {
+  std::vector<SonarField::Item> field = {{1, 0, 3}, {2, 2.3f, 4}, {3, 4.3f, 3}, {4, 6, 2}, {5, 11.2f, 2, true}};
+  auto items = field;
+  SonarField::choose(items, 10);
+  REQUIRE(items.size() == 4);
+  CHECK(items.back().id == 4);
+  field.back().dist = 10;
+  SonarField::choose(field, 10);
+  REQUIRE(field.size() == 4);
+  CHECK(field.front().id == 5);
+  CHECK(field.back().id == 3);
+}
+
+TEST_CASE("sonar: two of a kind including the selection, with distant events and selected-only guidance") {
+  std::vector<SonarField::Item> items = {{1, 2, 1}, {2, 1, 1}, {3, 50, 5, false, true}, {4, 4, 1, true}};
+  SonarField::choose(items, 10);
+  REQUIRE(items.size() == 3);
+  CHECK(items[0].id == 4);
+  CHECK(items[1].id == 2);
+  CHECK(items[2].id == 3);
+  items = {{5, 100, 1, true, true}};
+  SonarField::choose(items, 10);
+  CHECK(items.size() == 1);
+}
+
 TEST_CASE("sonar field: the period shrinks with distance, by a power law") {
   FieldParams p;
   CHECK(p.period_for(0.2f) == doctest::Approx(p.period_near));

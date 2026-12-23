@@ -174,6 +174,7 @@ bool selected(Poi& out) {
   if (!a || get_bool(a, "bHidden")) return false;   // a defeated or parked Shadow
   world::FVector me, v{};
   if (!world::player_location(me) || !guarded([&] { v = world::actor_location(a); })) return false;
+  if (tartarus_floor() && other_section(a, me, v, monad_passage())) { g_sel = {}; return false; }
   if (doors::behind(a, me, v)) return false;   // the hero has gone through a door since: it is not in the list now
   out = g_sel_poi;
   out.loc = v;

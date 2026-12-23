@@ -13,6 +13,9 @@ void stop(bool announce = true);
 bool walking();
 void tick();   // game thread
 std::string status();
+// The path to a field target, projecting onto the ground beside its trigger if the marker is off the navmesh.
+std::vector<ue::FVector> path_to(const ue::FVector& me, ue::UObject* thing, const ue::FVector& at,
+                                 bool& partial, bool* projected = nullptr);
 // A navmesh path (from world::find_path) ends at the thing at `at`: in its trigger box, with the leeway a box floating
 // off the navmesh needs, or within 3 m of it on its floor. The walk and the sonar's route ping judge a path alike.
 bool path_ends_at(const std::vector<ue::FVector>& path, ue::UObject* thing, const ue::FVector& at);

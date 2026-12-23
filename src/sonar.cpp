@@ -39,10 +39,6 @@ constexpr KindInfo kKind[kKinds] = {
 };
 static_assert((int)SonarCue::Exit == 0 && (int)SonarCue::Door == 1 && (int)SonarCue::Person == 2 && (int)SonarCue::Shop == 3 &&
               (int)SonarCue::Thing == 4 && (int)SonarCue::Event == 5 && (int)SonarCue::Fragment == 6, "kKind is in SonarCue's order");
-// The nearest things that sound at once, and of one kind. 6 and 3 at first: too much at once, and the thing beside
-// the hero was lost in it (the user, 2026-11-13).
-constexpr size_t kMaxSources = 4;
-constexpr int kMaxPerKind = 2;         // a corridor of students must not drown the door beside you
 // A thing this close takes the stage: everything else in the field drops kCloseDuckDb, so being beside it is heard
 // (the user, 2026-11-13: beside a thing it was hard to tell among the others).
 constexpr float kCloseM = 2.5f;
@@ -93,6 +89,7 @@ constexpr ULONGLONG kFocusMs = 3000;
 constexpr float kFocusWalkM = 1.0f;          // the hero walked this far from the choice: the field comes back
 constexpr double kFocusMinPeriod = 0.25;     // its rhythm, however near
 std::vector<Source> g_sources;
+std::vector<core::SonarField::Item> g_audible;
 core::SonarField g_field;
 ULONGLONG g_scan_at = 0;
 long long g_fired = 0;
@@ -174,58 +171,29 @@ void emit(int kind, const FVector& me, const FVector& at, bool focus = false, fl
 // the hero the player's to move (not opening a door or picking something up).
 bool in_field() { return world::in_control(); }
 
-// Which things sound: the nearest of the kinds switched on, a few of each, and the list's selected point whatever
-// its kind. Their places are read here; direction and distance are worked out again at every pulse.
+// Collect candidates a little beyond the range. Choose the audible ones from their current distances each frame.
 void rescan() {
   g_sources.clear();
   poi::Poi sel;
   bool has_sel = poi::selected(sel) && cue_of(sel.kind) >= 0;
   const int scope = settings::get(settings::SonarScope);
   if (scope == settings::ScopeSelected) {
-    if (has_sel) g_sources.push_back({sel.obj, cue_of(sel.kind), sel.loc, false, sel.body});
+    if (has_sel) g_sources.push_back({sel.obj, cue_of(sel.kind), sel.loc, true, sel.body});
     return;
   }
-  FVector me{};
-  world::player_location(me);
-  int per_kind[kSounds] = {};
-  bool sel_listed = false;
-  // Read a little past the range: the list is read four times a second, and at a run (7 m/s in Tartarus) a thing
-  // found only at the next reading first sounded a metre or two inside the range. tick() holds it until it is in.
-  // Nearest first by the nearest point of each, not by its middle: the counter beside the hero comes before the sign
-  // whose middle is nearer.
-  struct Seen { const poi::Poi* p; Body body; float d; };
-  std::vector<Seen> seen;
-  // Events at any distance, past the range (sounded from wherever they are: tick()).
-  const std::vector<poi::Poi> scanned = poi::scan(range_m() * 100.0f + kLookAheadCm, true);
-  for (const poi::Poi& p : scanned) {
-    if (cue_of(p.kind) < 0) continue;
-    Body b = p.body;
-    seen.push_back({&p, b, place_of(p.loc, b, me).dist_m});
-  }
-  std::stable_sort(seen.begin(), seen.end(), [](const Seen& a, const Seen& b) { return a.d < b.d; });
-  for (const Seen& s : seen) {
-    const poi::Poi& p = *s.p;
+  for (const poi::Poi& p : poi::scan(range_m() * 100.0f + kLookAheadCm, true)) {
     int kind = cue_of(p.kind);
     bool is_sel = has_sel && p.obj == sel.obj;
-    if (!is_sel) {
-      if (!kind_on(kind) || (scope == settings::ScopeCategory && !poi::in_selected_category(p))) continue;
-      if (per_kind[kind] >= kMaxPerKind || g_sources.size() >= kMaxSources) continue;
-    }
-    ++per_kind[kind];
-    sel_listed |= is_sel;
-    g_sources.push_back({p.obj, kind, p.loc, is_sel, s.body});
+    if (!is_sel && (!kind_on(kind) || (scope == settings::ScopeCategory && !poi::in_selected_category(p)))) continue;
+    g_sources.push_back({p.obj, kind, p.loc, is_sel, p.body});
   }
-  // The selected point took a place past the limit: the farthest other one gives its place up.
-  if (sel_listed && g_sources.size() > kMaxSources)
-    for (size_t i = g_sources.size(); i-- > 0;)
-      if (!g_sources[i].selected) { g_sources.erase(g_sources.begin() + (ptrdiff_t)i); break; }
 }
 
 double now_s() {
   using namespace std::chrono;
   return duration<double>(steady_clock::now().time_since_epoch()).count();
 }
-void silence() { g_field.reset(); g_sources.clear(); g_scan_at = 0; }
+void silence() { g_field.reset(); g_sources.clear(); g_audible.clear(); g_scan_at = 0; }
 
 // ---- the route ping (Grim Dark's world.cpp: route_kind, play_route_sound) ----
 // Its rule in this game's centimetres: no complete navmesh path, or one ending away from the thing, is unreachable; a
@@ -257,21 +225,10 @@ const char* route_kind(const poi::Poi& p, const FVector& me) {
     if (way == doors::Way::behind) return "unreachable";
     if (way == doors::Way::in_room || way == doors::Way::other_side) return "path";
   }
-  bool partial = false;
-  FVector beside{};
-  // A trigger box is reached where the walk arrives (nav.cpp: anywhere in the box, with its leeway). A tall one's
-  // middle floats past the navmesh query's 3 m: a Gatekeeper's wall of a box, 9.6 m tall with its middle 3 m over
-  // the floor, pinged "unreachable" while the walk went into it (Thebel 11F, 2026-11-25).
-  core::Box box{};
-  const bool boxed = t && world::trigger_box(t, box);
-  auto path = world::find_path(world::path_start(me), at, &partial);
-  if (path.empty()) {
-    // Off the navmesh (a teleporter's trigger): the walk goes straight in where it can (nav::straight_in), where the
-    // path to the navmesh nearest it went round the back (Tartarus' entrance, 2026-12-09).
-    if (nav::straight_in(t, me)) return "straight";
-    if (world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f))
-      path = world::find_path(world::path_start(me), beside, &partial);
-  }
+  bool partial = false, projected = false;
+  auto path = nav::path_to(me, t, at, partial, &projected);
+  // The hero can walk straight into a teleporter even when the path to its nearest navmesh goes round the back.
+  if ((path.empty() || projected) && nav::straight_in(t, me)) return "straight";
   const bool close_by = flat_cm(me, at) < kRouteBodyCm && std::fabs(me.z - at.z) < kRouteFloorCm;   // on this floor
   // A partial path that ends at the thing reaches it, as for the list and the walk (poi.cpp walkable, nav.cpp): a
   // hit's box floats over the floor, off the navmesh. Tartarus' stairs, teleporter and Gatekeeper pinged
@@ -362,18 +319,23 @@ void tick() {
   FVector me;
   if (!world::player_location(me)) { silence(); return; }
   ULONGLONG now = GetTickCount64();
-  if (now - g_scan_at >= kRescanMs) { g_scan_at = now; rescan(); }
-  std::vector<core::SonarField::Item> items;
-  items.reserve(g_sources.size());
+  static uint64_t side = 0;
+  if (side != doors::side_stamp() || now - g_scan_at >= kRescanMs) {
+    side = doors::side_stamp();
+    g_scan_at = now;
+    rescan();
+  }
+  auto& items = g_audible;
+  items.clear();
   const bool any_distance = settings::get(settings::SonarScope) == settings::ScopeSelected;
   float nearest = 1e9f;
   for (const Source& s : g_sources) {
+    if (!s.obj.resolve()) continue;
     const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
-    // Read ahead of the range: not in it yet. An event sounds however far off (the user's call, 2026-11-29).
-    if (!any_distance && d > range_m() && s.kind != (int)SonarCue::Event) continue;
-    items.push_back({(unsigned)s.obj.index, d, s.kind});
-    nearest = std::min(nearest, items.back().dist);
+    items.push_back({(unsigned)s.obj.index, d, s.kind, s.selected, any_distance || s.kind == (int)SonarCue::Event});
   }
+  core::SonarField::choose(items, range_m());
+  for (const auto& item : items) nearest = std::min(nearest, item.dist);
   // What sounded last tick and no longer does is forgotten; a thing's first sound is logged with its distance (how
   // early the player could have heard it).
   static std::vector<unsigned> heard;
@@ -465,12 +427,13 @@ void install() {
         if (size_t c = trim.find(','); c != std::string::npos && trim.substr(0, c) == kind_name(k)) g_trim_db[k] = (float)atof(trim.c_str() + c + 1);
       }
       std::string s = std::format("sonar on={} scope={} range={} m in_field={} sources={} tracked={} fired={}\ntrims dB:", settings::on(settings::Sonar),
-                                  settings::get(settings::SonarScope), settings::get(settings::SonarRange), in_field(), g_sources.size(), g_field.tracked(), g_fired);
+                                  settings::get(settings::SonarScope), settings::get(settings::SonarRange), in_field(), g_audible.size(), g_field.tracked(), g_fired);
       for (int k = 0; k < kSounds; ++k) s += std::format(" {}={:+.1f}", kind_name(k), g_trim_db[k]);
       s += "\n";
       FVector me;
       if (world::player_location(me))
         for (const Source& src : g_sources) {
+          if (std::none_of(g_audible.begin(), g_audible.end(), [&](const auto& it) { return it.id == (unsigned)src.obj.index; })) continue;
           const Place pl = place_of(place_now(src.obj, src.kind, src.loc, me), src.body, me);
           float d = pl.dist_m;
           audio::Spot at = pl.inside ? audio::Spot{} : world::spot(me, pl.at);

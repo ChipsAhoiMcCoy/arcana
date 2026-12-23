@@ -225,6 +225,11 @@ bool way_onto_floor_nav(const FVector& me, FVector& out) {
   return false;
 }
 
+// A flight's centre can project onto an isolated patch at the top. On Adamah 243 the partial path went round
+// the stairs into the side wall, although the front steps were on the walking map and inside the same trigger.
+// Use a path to the rim only if standing at its end actually starts the climb.
+static std::vector<FVector> target_path(const FVector& from, ue::UObject* thing, const FVector& at, bool& partial);
+
 static bool refresh_path(const FVector& me) {
   ue::UObject* t = g_w.target.resolve();
   if (!t) return false;
@@ -236,7 +241,8 @@ static bool refresh_path(const FVector& me) {
   // the see-saw's scrap was 33 cm from it, the floor 77): the floor point itself is the path's start. Off the
   // floor's navmesh, the nearest floor point within 3 m, walked to first.
   FVector start = world::path_start(me);
-  g_w.path = world::find_path(start, to);
+  bool incomplete = false;
+  g_w.path = round ? world::find_path(start, to) : target_path(start, t, to, incomplete);
   if (!g_w.path.empty() && flat(start, me) > 30.0f) g_w.path.insert(g_w.path.begin(), FVector{start.x, start.y, me.z});
   if (!round) g_w.off_mesh = g_w.path.empty();
   // A thing standing off the navmesh (the entrance terminal, 2026-10-28) has no path to its centre: path to the
@@ -345,6 +351,43 @@ static bool ends_against_device(ue::UObject* thing, const FVector& end) {
   return sweep_reaches(g, stand, stand, radius, half, people) || !find_entries(g, stand).empty();
 }
 bool walks_on_into(const Goal& g, const FVector& end, std::string* why);
+static std::vector<FVector> target_path(const FVector& from, ue::UObject* thing, const FVector& at, bool& partial) {
+  auto path = world::find_path(from, at, &partial);
+  if (!partial || path.empty() || !thing || !ue::is_a(thing, "BP_DHIT_STAIRS_C")) return path;
+  Box box{};
+  if (!trigger_box(thing, box) || box.sphere <= 0 || end_in_trigger(box, path.back())) return path;
+  float radius, half;
+  hero_body(radius, half);
+  for (int i = 0; i < 8; ++i) {
+    const float angle = i * core::kPi / 4;
+    const float r = box.sphere - radius;
+    const FVector edge{box.center.x + r * std::cos(angle), box.center.y + r * std::sin(angle), box.center.z};
+    bool cut = false;
+    auto approach = world::find_path(from, edge, &cut);
+    if (cut || approach.empty()) continue;
+    const FVector end = approach.back();
+    if (!in_trigger(box, FVector{end.x, end.y, end.z + half})) continue;
+    partial = false;
+    return approach;
+  }
+  return path;
+}
+
+std::vector<FVector> path_to(const FVector& me, ue::UObject* thing, const FVector& at, bool& partial, bool* projected) {
+  partial = false;
+  if (projected) *projected = false;
+  const FVector from = world::path_start(me);
+  auto path = target_path(from, thing, at, partial);
+  if (!path.empty()) return path;
+  // A tall trigger's middle can float past the query's 3 m even with a walkable floor under it (Thebel 11F).
+  Box box{};
+  FVector beside{};
+  const bool boxed = thing && trigger_box(thing, box);
+  if (!world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f)) return {};
+  if (projected) *projected = true;
+  return world::find_path(from, beside, &partial);
+}
+
 bool path_ends_at(const std::vector<FVector>& path, ue::UObject* thing, const FVector& at) {
   if (path.empty()) return false;
   const FVector& end = path.back();
@@ -672,7 +715,7 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
     // out (between 2-F's desks), or the thing does. The body's own way, if it has one; else the walk as before.
     FVector at = world::actor_location(t), beside{};
     bool partial = false;
-    auto path = world::find_path(world::path_start(me), at, &partial);
+    auto path = target_path(world::path_start(me), t, at, partial);
     if (path.empty() && world::project_to_nav(at, 300.0f, beside)) path = world::find_path(world::path_start(me), beside, &partial);
     // A partial path that ends under the target reaches it: a stairway's trigger floats over the steps, off the
     // navmesh, so the path to it is always partial. Taken for "stops short", it sent the walk to the 3F stairs on the
@@ -690,14 +733,10 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
     // and the other Proceed Onward are 8 m above the lower corridor, with nothing between (the player's game,
     // 2026-12-06). The sonar's ping calls those unreachable (sonar.cpp route_kind); the walk says so too. No path at
     // all is not this: a thing off the navmesh is still headed for (refresh_path).
-    FVector at = world::actor_location(t), beside{};
-    Box box{};
-    const bool boxed = trigger_box(t, box);
+    FVector at = world::actor_location(t);
     bool partial = false;
-    auto path = world::find_path(world::path_start(me), at, &partial);
-    if (path.empty() && world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f))
-      path = world::find_path(world::path_start(me), beside, &partial);
-    if (partial && !path_ends_at(path, t, at)) {
+    auto path = path_to(me, t, at, partial);
+    if (partial && !path.empty() && !path_ends_at(path, t, at)) {
       const FVector& end = path.back();
       log::writef("nav: {} is cut off from here: the navmesh path stops at ({:.0f}, {:.0f}, {:.0f}), {:.0f} m short", name, end.x, end.y,
                   end.z, flat(end, at) / 100.0f);

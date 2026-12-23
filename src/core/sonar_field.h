@@ -35,7 +35,9 @@ struct FieldParams {
 
 class SonarField {
  public:
-  struct Item { unsigned id; float dist; int kind; };
+  struct Item { unsigned id; float dist; int kind; bool selected = false; bool unlimited = false; };
+  // The nearest four audible points, at most two of a kind. Reserve a place for the selection while audible.
+  static void choose(std::vector<Item>& items, float range);
   struct Ping { unsigned id; int kind; double at; };   // at: when its sound starts (now, or within the horizon)
   // Advance to now_s over the current item set. Returns the things whose sound starts now (0 or more, at most one of
   // each kind). `horizon_s`: a sound due before now + horizon_s (the next update's time) is returned now with its own

@@ -136,16 +136,12 @@ void install_dev() {
         if (!kinds.empty() && kinds.find(kn) == std::string::npos) continue;
         ue::UObject* t = p.obj.resolve();
         if (!t) continue;
-        FVector at = world::actor_location(t), beside{};
+        FVector at = world::actor_location(t);
         core::Box box{};
         const bool boxed = trigger_box(t, box);
         bool partial = false;
-        auto path = world::find_path(world::path_start(me), at, &partial);
         bool fell_back = false;
-        if (path.empty() && world::project_to_nav(at, 300.0f, beside, boxed ? box.extent.z + 300.0f : -1.0f)) {
-          path = world::find_path(world::path_start(me), beside, &partial);
-          fell_back = true;
-        }
+        auto path = path_to(me, t, at, partial, &fell_back);
         const bool ends = path_ends_at(path, t, at);
         s += std::format("#{} [{}] {} {:.0f} m: {} pts{}{} ends_at={}", p.obj.index, kn, p.name, flat(me, at) / 100.0f, path.size(),
                          partial ? " PARTIAL" : "", fell_back ? " (via navmesh beside)" : "", ends);

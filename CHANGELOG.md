@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- At Monad Passages, the list, right stick and sonar now follow your current section. Exits on the other side of a door could be announced with a "No path" sound. Auto-walk can also approach Tartarus stairs from the front when the route to their center stops at a wall.
+- The Velvet Room at Paulownia Mall is now under Doors and plays the door knock. In crowded areas, a selection outside sonar range no longer silences a nearby sound.
 - Battle announcements now distinguish "Null", "Repel" and "Drain" for each target. A reflected attack announces "Repel" before the result on the attacker. Previously you could hear only "Block", "Miss" or the damage coming back.
 - When you walk Koromaru with a teammate, both scene descriptions now name the person who joins you. They always said Aigis before.
 - In Tartarus, speech and the log now credit Fuuka for her floor announcements and a remark after battle. These could still say Mitsuru even after the previous fix. Mitsuru's own lines keep her name.

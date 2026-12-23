@@ -21,6 +21,7 @@
 #include "hooks.h"
 #include "floors.h"
 #include "msg.h"
+#include "nav.h"
 #include "screens/camp.h"
 #include "screens/screen.h"
 #include "seh.h"
@@ -99,6 +100,30 @@ static bool walkable(UObject* a, const world::FVector& me, const world::FVector&
   bool ok = core::walks_to(pts, world::vec3(v));
   cache[key] = ok;
   return ok;
+}
+
+bool monad_passage() {
+  static const int ret = watch::want("BP_DHIT_MONAD_DOOR_RET_C", true);
+  for (UObject* door : watch::all(ret)) if (world::actor_visible_level(door)) return true;
+  return false;
+}
+
+bool other_section(UObject* a, const FVector& me, const FVector& at, bool passage) {
+  // Generated Monad Doors lead to a separate area roughly 74 m above the floor. In a fixed Passage, even the
+  // two sides of the entrance can be at the same height and only 7 m apart (Yabbashah 91).
+  if (!passage) return std::abs(at.z - me.z) > 3000.0f;
+  // The game jumps between sections. Keep the result for stationary targets until that jump or a level change.
+  static uint64_t side = 0;
+  static std::map<WeakObj::Key, bool> cache;
+  if (auto s = doors::side_stamp(); side != s) { side = s; cache.clear(); }
+  const auto key = WeakObj::of(a).key();
+  if (auto it = cache.find(key); it != cache.end()) return it->second;
+  bool partial = false;
+  auto path = nav::path_to(me, a, at, partial);
+  // An empty query (e.g. while the walking map loads) gives no evidence of a barrier. A partial path can still
+  // reach the trigger, including the stairs and teleporter on the main floor.
+  if (path.empty()) return false;
+  return cache[key] = partial && !nav::path_ends_at(path, a, at);
 }
 
 // The story flag an actor's FName property names is on (false when the property is unset or "None").
@@ -180,6 +205,7 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
   // 5 meters" from the lounge, 2026-11-24). Episode Aigis' dungeon is fields 4xx (the game's own test,
   // AstreaFuncLib.IsAbyssOfTimeField: 400-499): its fixed floors (402-409) name theirs, the generated ones none.
   if (int ma = 0, mi = 0; dungeon && area_ids(ma, mi) && !(ma >= 200 && ma < 300) && !(ma >= 400 && ma < 500)) dungeon = false;
+  const bool passage = dungeon && monad_passage();
   // Whether the unnamed triggers are listed (below) is one answer for every caller: it goes by what the list's own
   // range holds, not by `radius`. The sonar reads 10 m around the player, found nothing else that near, and sounded
   // a trigger the list (60 m, a chest and the stairs in it) did not have (a Tartarus floor, 2026-11-11).
@@ -234,10 +260,7 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     bool other_floor = !dungeon && !any_floor && (dz > 280.0f || dz < -120.0f);
     const bool unbounded = (any_distance && list_scan) || (k == Kind::Event && events_anywhere && !fallback);
     if (d > radius && !unbounded) { beyond |= d <= list_radius && !other_floor; return; }
-    // A Tartarus floor's Monad section stands in the same level about 74 m above it (z ~7600, area.cpp): no path
-    // joins them. From inside it the floor's Head Up and Enter Door were listed and the walk there got stuck
-    // (Adamah 231, 2026-11-24); things more than 30 m above or below belong to the other part.
-    if (dungeon && std::abs(v.z - me.z) > 3000.0f) return;
+    if (dungeon && other_section(a, me, v, passage)) return;
     // "Same floor only": nothing of another floor, walkable or not, whether it stands a storey away or the walk to it
     // takes a stairway (the stairways themselves are listed on any).
     // Where the floors are joined by stairways the walk tells them apart, not the height: Paulownia Mall's upper

@@ -5,6 +5,22 @@
 
 namespace p3a::core {
 
+void SonarField::choose(std::vector<Item>& items, float range) {
+  // The scan looks past the range so a point can start as the player approaches. It mustn't take a voice yet.
+  std::erase_if(items, [range](const Item& p) { return !p.unlimited && p.dist > range; });
+  std::stable_sort(items.begin(), items.end(), [](const Item& a, const Item& b) {
+    if (a.selected != b.selected) return a.selected;
+    return a.dist < b.dist;
+  });
+  size_t kept = 0;
+  for (const Item& p : items) {
+    if (std::count_if(items.begin(), items.begin() + kept, [&](const Item& q) { return p.kind == q.kind; }) >= 2) continue;
+    items[kept++] = p;
+    if (kept == 4) break;
+  }
+  items.resize(kept);
+}
+
 double FieldParams::period_for(float dist) const {
   float lo = dist_near > 0.01f ? dist_near : 0.01f;
   float hi = dist_far > lo ? dist_far : lo + 0.01f;

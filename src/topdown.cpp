@@ -22,6 +22,7 @@
 #include "core/units.h"
 #include "dat.h"
 #include "devserver.h"
+#include "doors.h"
 #include "hooks.h"
 #include "input.h"
 #include "log.h"
@@ -351,9 +352,19 @@ void scan_pick() {
   const bool first = !g_scan_held;
   g_scan_held = true;
   const ULONGLONG now = GetTickCount64();
-  if (first || now - g_scan_at >= kScanRefreshMs) { g_scan_at = now; g_scan_list = poi::scan(); }   // nearest first
+  static uint64_t side = 0;
+  if (first || side != doors::side_stamp() || now - g_scan_at >= kScanRefreshMs) {
+    side = doors::side_stamp();
+    g_scan_at = now;
+    g_scan_list = poi::scan();
+  }
   if (g_scan_list.empty()) {
-    if (first) { speech::speak(strings::kScanNothing.c_str(), speech::Player); sonar::stick(nullptr); }
+    if (first || g_scan_on.index >= 0) {
+      g_scan_on = {};
+      g_scan_name.clear();
+      speech::speak(strings::kScanNothing.c_str(), speech::Player);
+      sonar::stick(nullptr);
+    }
     return;
   }
   const poi::Poi* best = nullptr;

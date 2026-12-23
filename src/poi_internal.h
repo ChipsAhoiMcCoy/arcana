@@ -13,6 +13,10 @@ namespace p3a::poi {
 // 7 ms every 300 ms in the field, 2026-10-28).
 inline std::vector<ue::UObject*> live(std::string_view cls) { return watch::all(watch::want(cls, true)); }
 
+// A Monad Passage can share its level and height with the main floor. Check the selected point just as a scan does.
+bool monad_passage();
+bool other_section(ue::UObject* a, const ue::FVector& me, const ue::FVector& at, bool passage);
+
 // ---- poi_names.cpp: what a thing is called ----
 const char* kind_name(Kind k);                     // the kind's own word ("exit", "person")
 bool flag_on(const std::string& flag);             // a story flag by name (the game's own check)

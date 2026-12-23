@@ -10,7 +10,7 @@ namespace p3a::sonar {
 //  - the listener is the hero facing the way the camera looks (where pushing forward walks), through the HRTF with
 //    height, so turning the camera turns the whole field;
 //  - towns are crowded (a school corridor holds a dozen students), so only the nearest few things sound, and no more
-//    than three of one kind;
+//    than two of one kind;
 //  - floors of one building are stacked: another floor's things are left out unless the navmesh walks there
 //    (poi::scan's rule).
 // It works with the points of interest list ("the radar"): the selected point
