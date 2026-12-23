@@ -1,4 +1,5 @@
 #include "screens/item_list.h"
+#include "screens/util.h"
 #include "dat.h"
 #include "watch.h"
 #include <format>
@@ -54,7 +55,10 @@ std::optional<ui::ControlId> ItemList::step(int dir, const MenuScreen& screen) {
   // A filter change is the player's move. Drive the highlight to the new start, even if the old
   // game cursor also happens to match the new filter.
   list_.rekey_unfollowed(key());
-  return MenuScreen::slot(list_.key, filters_.start(-1));
+  const int start = filters_.start(-1);
+  // Camp and battle play the cue when the highlight moves. A new filter can keep the same native row.
+  if (start >= 0 && list_.cursor() == start) cursor_sound();
+  return MenuScreen::slot(list_.key, start);
 }
 
 std::vector<int> ItemList::begin(ui::GraphBuilder& b, const std::vector<int>& ids, int category) {

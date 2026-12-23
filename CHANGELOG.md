@@ -18,6 +18,8 @@
 
 ### Fixed
 
+- Switching item filters now plays the selection tone even when the same item stays highlighted.
+
 - In Monad Passages, Events (3) now lists the unbeaten boss in your current section as "Large Shadow".
 
 - At Monad Passages, the list, right stick and sonar now follow your current section. Exits on the other side of a door could be announced with a "No path" sound. Auto-walk can also approach Tartarus stairs from the front when the route to their center stops at a wall.
