@@ -18,6 +18,8 @@
 
 ### Fixed
 
+- Loading a save now announces the full location once. Previously you could hear "Iwatodai Dorm" followed by "Iwatodai Dorm, Lounge".
+
 - Switching item filters now plays the selection tone even when the same item stays highlighted.
 
 - In Monad Passages, Events (3) now lists the unbeaten boss in your current section as "Large Shadow".

@@ -1,9 +1,32 @@
 #include "doctest.h"
+#include "core/area_banner.h"
 #include "core/area_text.h"
 #include <cstdio>
 #include <cstdlib>
 
 using namespace p3a::core::area;
+
+TEST_CASE("loading a save waits for the room before announcing the dorm") {
+  using Action = AreaBanner::Action;
+  AreaBanner banner;
+  CHECK(banner.observe(0, true) == Action::Wait);
+  CHECK(banner.observe(0, false) == Action::Wait);
+  CHECK(banner.observe(1, false) == Action::Wait);
+  CHECK(banner.observe(2, false) == Action::Read);
+  CHECK(banner.observe(3, false) == Action::Read);
+}
+
+TEST_CASE("the travel list keeps the current place but changing fields waits for the next one") {
+  using Action = AreaBanner::Action;
+  AreaBanner banner;
+  CHECK(banner.observe(3, true) == Action::Read);
+  for (int state : {1, 5, 6, 7}) CHECK(banner.observe(state, false) == Action::Keep);
+  CHECK(banner.observe(3, false) == Action::Read);
+  for (int state : {13, 14, 1}) CHECK(banner.observe(state, false) == Action::Wait);
+  CHECK(banner.observe(2, false) == Action::Read);
+  CHECK(banner.observe(1, true) == Action::Wait);
+  CHECK(banner.observe(3, false) == Action::Read);
+}
 
 static bool has(const std::string& s, const char* part) { return s.find(part) != std::string::npos; }
 
