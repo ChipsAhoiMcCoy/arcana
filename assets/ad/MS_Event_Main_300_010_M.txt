@@ -7,7 +7,7 @@
 17.900	2.740	03.mp3	Your eye, then your face. You stand in a vast red hall.
 21.500	2.983	04.mp3	A masked fighter slashes. Ken blocks with his spear overhead.
 25.200	1.448	05.mp3	Akihiko raises his fists.
-27.200	2.133	06.mp3	You kick. Akihiko blocks with his forearms.
+27.200	2.176	06.mp3	You kick. Akihiko blocks with his forearms.
 30.600	2.064	07.mp3	Sweat on his brow, he peers over his fists.
 33.300	2.509	08.mp3	You vault over him upside down and land behind him.
 37.000	2.935	09.mp3	You thrust both arms out, fingertips aimed like gun barrels.

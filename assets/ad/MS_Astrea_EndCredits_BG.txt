@@ -16,7 +16,7 @@
 73.800	1.856	12.mp3	Akihiko, a bandage on his brow.
 76.500	2.697	13.mp3	A lamplit hallway, red folding chairs against the wall.
 82.000	4.792	14.mp3	A silver-haired boy in a white shirt and a red-haired girl in a school skirt stand facing each other.
-91.800	1.501	15.mp3	Junpei, in his cap, grinning.
+91.800	1.469	15.mp3	Junpei, in his cap, grinning.
 94.500	2.915	16.mp3	A stone fountain ringed by benches on a patterned plaza.
 100.000	5.790	17.mp3	At night by the fountain, a young man in a cap and padded jacket stands with Koromaru and others in winter coats.
 110.300	2.254	18.mp3	Mitsuru, her long hair blowing across one eye.
@@ -26,9 +26,9 @@
 128.600	1.540	22.mp3	Yukari, in a pink cardigan.
 131.000	3.742	23.mp3	A dim, wood-paneled hallway. A wall lamp glows over a bench and a bag.
 136.400	5.010	24.mp3	Yukari, in a pink jacket, reads a yellow slip beside a woman with glasses and a green apron.
-146.300	2.167	25.mp3	Metis, a red and silver crest on her head.
+146.300	2.116	25.mp3	Metis, a red and silver crest on her head.
 149.200	3.870	26.mp3	An ornate golden gate under an orange sky, a glowing emblem at its center.
-154.600	3.157	27.mp3	Metis and you, in your armored bodies, clasp hands on a blue floor.
+154.600	3.163	27.mp3	Metis and you, in your armored bodies, clasp hands on a blue floor.
 159.800	2.692	28.mp3	Pink sparks swirl around you, and your body glows white.
 164.600	1.931	29.mp3	The pictures are gone. You walk on alone.
 194.300	6.799	30.mp3	A wipe of white, and you walk along a seaside bridge. Cables rise into a cloudy sky. Wind turbines stand on the far shore.

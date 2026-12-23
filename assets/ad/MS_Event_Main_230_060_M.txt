@@ -5,7 +5,7 @@
 3.400	3.150	01.mp3	Akihiko, in a red vest, among classmates, bag on his shoulder.
 6.900	2.894	02.mp3	Mitsuru stands under the blossoms, a red bow at her throat.
 10.100	3.931	03.mp3	In a karaoke room under a mirror ball, Yukari sings, one hand held out.
-14.500	2.747	04.mp3	Junpei lounges on the sofa, phone to his ear, grinning.
+14.500	2.755	04.mp3	Junpei lounges on the sofa, phone to his ear, grinning.
 18.200	4.701	05.mp3	You sit apart, eyes down, tapping a glowing handheld game with a stylus, your bag beside you.
-23.300	4.502	06.mp3	Yukari sings and Junpei talks on, until the colours drain to grey and the room blurs.
+23.300	4.416	06.mp3	Yukari sings and Junpei talks on, until the colours drain to grey and the room blurs.
 28.700	1.646	07.mp3	In the corner: End... Then black.

@@ -9,7 +9,7 @@
 23.300	2.341	05.mp3	Below, the team looks up, Koromaru at their feet.
 26.200	2.292	06.mp3	The figure, sword in hand, rises into the light.
 29.000	2.298	07.mp3	A ball of white light streaks down the green sky.
-49.400	1.586	08.mp3	From above, Aigis looks straight up.
+49.400	1.544	08.mp3	From above, Aigis looks straight up.
 56.050	2.999	09.mp3	Coffins stand in a dark plaza, pools of blood between them.
 59.300	2.564	10.mp3	More in a station and at a crossing, in pools of blood.
 62.700	3.721	11.mp3	The coffins burst into flame, and people stand in their place, looking around.
