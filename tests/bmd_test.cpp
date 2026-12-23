@@ -145,3 +145,39 @@ TEST_CASE("speaker_of: Fuuka's floor-event callouts, labelled Mitsuru, take her 
   none.dialogs = {msg("AST_ACCIDENT_DARK_FUKA", 0)};
   CHECK(speaker_of(none, 0) == 0);
 }
+
+TEST_CASE("support_speaker reads a private MSG1 copy and only overrides Fuuka's callouts") {
+  auto asset = sample();
+  auto w32 = [&](size_t off, uint32_t v) { memcpy(&asset[off], &v, 4); };
+  w32(4, (uint32_t)asset.size());
+  // The second dialog is a regular Fuuka message. Its speaker supplies her localized name.
+  w32(0x28, 0);
+  memcpy(&asset[0xA0], "AST_DEFEAT_GK_FUKA_00", 22);
+  w32(0xA0 + 24, 1);                         // one page, speaker 0
+  w32(0xA0 + 28, 0x140 - (0xA0 + 28));
+  w32(0x30, 0x160 - 0x30);
+  w32(0x34, 2);
+  w32(0x160, 0x170 - 0x160);
+  w32(0x164, 0x180 - 0x164);
+  memcpy(&asset[0x170], "Navigator B", 12);
+  memcpy(&asset[0x180], "Navigator A", 12);
+  w32(0x60 + 24, 0x10002);                   // two pages, speaker 1
+  auto callout = [&](const char* name) {
+    memcpy(&asset[0x60], name, strlen(name) + 1);
+    auto copy = asset;
+    return support_speaker(copy.data(), copy.size(), 0);
+  };
+  CHECK(callout("AST_ACCIDENT_MBOX_FUKA") == "Navigator B");
+  CHECK(callout("AST_MONADO_BATTLE_END") == "Navigator B");
+  CHECK(callout("AST_ACCIDENT_MBOX_MITU").empty());
+  CHECK(callout("AST_DNG_FUKA_RESCUE_01").empty());
+  CHECK(callout("AST_DNG_GENERAL_05").empty());
+
+  CHECK(callout("AST_ACCIDENT_DARK_FUKA") == "Navigator B");
+  CHECK(support_speaker(asset.data(), asset.size(), -1).empty());
+  CHECK(support_speaker(asset.data(), asset.size(), 2).empty());
+  CHECK(support_speaker(asset.data(), 0x40, 0).empty());
+  CHECK(support_speaker(asset.data(), 0x160, 0).empty());   // speaker table cut off
+  w32(0x24, 0xFFFFFFFF);
+  CHECK(support_speaker(asset.data(), asset.size(), 0).empty());
+}

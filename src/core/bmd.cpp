@@ -1,6 +1,7 @@
 #include "core/bmd.h"
 #include <cstring>
 #include <map>
+#include <string_view>
 
 namespace p3a::core::bmd {
 // The file comes in two forms: as stored (big-endian, "1GSM", offsets from 0x20) until the game first uses it, then
@@ -107,10 +108,17 @@ int var_slot(const Function& f) {
   int a = f.args[0] & 0xFF, b = f.args[0] >> 8;
   return (a == 1 ? b : a) - 1;
 }
+
+// The floor script selects separate messages for the two navigators. The post-battle message
+// has no suffix, but the script requests character 6 (Fuuka) in both stories.
+static bool fuuka_callout(std::string_view name) {
+  return (name.starts_with("AST_ACCIDENT_") && name.find("_FUKA") != std::string_view::npos) || name == "AST_MONADO_BATTLE_END";
+}
+
 int speaker_of(const File& f, int dialog) {
   if (dialog < 0 || dialog >= (int)f.dialogs.size()) return -1;
   const Dialog& d = f.dialogs[dialog];
-  if (!d.name.starts_with("AST_ACCIDENT_") || d.name.find("_FUKA") == std::string::npos) return d.speaker;
+  if (!fuuka_callout(d.name)) return d.speaker;
   std::map<int, int> votes;
   for (const Dialog& o : f.dialogs)
     if (o.kind == 0 && o.speaker >= 0 && o.name.find("_FUKA") != std::string::npos && !o.name.starts_with("AST_ACCIDENT_") &&
@@ -119,5 +127,24 @@ int speaker_of(const File& f, int dialog) {
   int best = d.speaker, n = 0;
   for (auto [s, c] : votes) if (c > n) { best = s; n = c; }
   return best;
+}
+
+std::string support_speaker(const uint8_t* data, size_t size, int dialog) {
+  // Most assist pages are ordinary party chatter. Check just the live MSG1 dialog header before
+  // decoding a file with hundreds of pages. Dialog numbers alone repeat across support files.
+  if (size < 0x20 || memcmp(data + 8, "MSG1", 4) != 0 || dialog < 0) return {};
+  Reader r{false};
+  uint32_t count = r.u32(data + 0x18);
+  if ((uint32_t)dialog >= count || 0x20 + (size_t)count * 8 + 16 > size) return {};
+  size_t field = 0x24 + (size_t)dialog * 8;
+  size_t header = field + r.u32(data + field);
+  if (header + 0x20 > size) return {};
+  const char* name = (const char*)data + header;
+  if (!fuuka_callout({name, strnlen(name, 24)})) return {};
+
+  File f = parse(data, size);
+  int sp = speaker_of(f, dialog);
+  if (sp < 0 || sp >= (int)f.speakers.size() || sp == f.dialogs[dialog].speaker) return {};
+  return f.speakers[sp];
 }
 }  // namespace p3a::core::bmd

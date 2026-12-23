@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- In Tartarus, speech and the log now credit Fuuka for her floor announcements and a remark after battle. These could still say Mitsuru even after the previous fix. Mitsuru's own lines keep her name.
 - "New mail" now waits until you can open your messages, even in areas where you can walk around but the mail key does nothing or shows a message instead. If you read the new mail in the meantime, the announcement is skipped.
 
 ## 0.12.0

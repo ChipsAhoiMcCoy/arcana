@@ -8,7 +8,6 @@
 //   BmdPageToFString(FString* out, first line) renders a page to plain text (the game allocates out's buffer).
 #include "msg.h"
 #include "msg_render.h"
-#include "bmdfile.h"
 #include "core/bmd.h"
 #include "poi.h"
 #include "core/page_text.h"
@@ -52,7 +51,7 @@ static Current g_current;
 // What the mod has read of one window. `page` is the address of the page read last, only ever compared with the
 // window's current one; `sel_obj` is the choice list read last (index -1: none).
 struct Seen { void* page = nullptr; WeakObj sel_obj; uint64_t seq = 0; std::string spoken, chosen; std::set<std::string> said;
-              int tut_page = -1; std::string tut_picture; };
+              int tut_page = -1; std::string tut_picture, assist_name; };
 // What a window said is forgotten when it closes (tick): the game reuses its proc and page for the next notice (the
 // camp Persona list's "already equipped", the same text each Enter, was read only the first time, 2026-10-31).
 static std::map<WeakObj::Key, Seen> g_seen;   // by UMsgProcItem (its index and name, not its address)
@@ -344,24 +343,19 @@ static void say_page(Seen& s, const std::string& line, const std::string& who, c
   s.said.insert(no_digits(text));
 }
 
-// A support talk page's speaker as the file's message names it (core::bmd::speaker_of): Fuuka's floor-event callouts
-// carry Mitsuru's name in the game's file and were read as hers (a player's report, 2026-12-09). The game shows a face
-// there, not the name. Looked up once per page and line: the window asks every tick.
-static std::string assist_speaker(void* page, const std::string& text, const std::string& who) {
-  static void* g_page = nullptr;
-  static std::string g_text, g_who, g_named;
-  if (page == g_page && text == g_text && who == g_who) return g_named;
-  g_page = page; g_text = text; g_who = who; g_named = who;
-  PageInfo pi = page_info(page);
-  void* buf = nullptr;
-  if (pi.dialog < 0 || !guarded([&] { buf = *(void**)((uint8_t*)page + 0x18); })) return who;
-  auto f = bmdfile::of_buffer(buf);
-  if (!f || pi.dialog >= (int)f->dialogs.size()) return who;
-  int sp = core::bmd::speaker_of(*f, pi.dialog);
-  if (sp == f->dialogs[pi.dialog].speaker || sp < 0 || sp >= (int)f->speakers.size()) return who;
-  g_named = core::clean_text(f->speakers[sp]);
-  log::writef("msg: support talk {} names {}, read as {}", f->dialogs[pi.dialog].name, who, g_named);
-  return g_named;
+// MsgAssist builds each callout from a private copy of the BMD. Its address differs from the
+// asset's mBuf. Read the converted file on the page itself, once when the window gets the line.
+static std::string assist_speaker(void* page) {
+  int dialog = page_info(page).dialog;
+  if (dialog < 0) return {};
+  std::string name;
+  if (!guarded([&] {
+    auto* buf = *(const uint8_t**)((uint8_t*)page + 0x18);
+    if (!buf) return;
+    uint32_t size = *(const uint32_t*)(buf + 4);
+    if (size <= 16 * 1024 * 1024) name = core::bmd::support_speaker(buf, size, dialog);
+  })) return {};
+  return core::clean_text(name);
 }
 
 // One window's page: what it shows goes into the tick's state and what is new in it is said. Returns whether the
@@ -379,7 +373,10 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   cur.open = true; cur.text = text; cur.kind = window_kind(item);
   tk.cur_page = page;
   std::string ic = name_of(class_of(item));
-  if (ic == "MsgAssist" && !who.empty()) who = assist_speaker(page, text, who);
+  if (ic == "MsgAssist" && !who.empty()) {
+    if (page != s.page || text != s.spoken) s.assist_name = assist_speaker(page);
+    if (!s.assist_name.empty()) who = s.assist_name;
+  }
   bool own_pace = ic == "MsgAssist" || ic == "MsgSubtitles" || ic == "MsgMindSubtitles";
   if (!own_pace) cur.blocking = true;
   // Hushed lines still reach the log. Cutscene subtitles are read only if the player turned them on.
