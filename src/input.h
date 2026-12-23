@@ -18,6 +18,7 @@ void clear();
 bool busy();                                   // queued steps remain
 // The real controller's state as of the game's last poll (for mod hotkeys on a pad).
 uint16_t real_buttons();
+uint16_t prompt_buttons();   // after layer handling, including the dev pad
 // Swallow these real pad buttons from the game (while the mod owns them, e.g. a mod menu is open).
 void set_swallow(uint16_t mask);
 // The same for a box of the mod's over a paused scene (a description waiting for A): kept apart from the menus' mask.

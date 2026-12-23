@@ -1,0 +1,30 @@
+#length 215.17
+6.76	0.34	0.31	Night on the dorm roof. You and Yukari stand by a brick wall under a huge yellow moon. Yukari looks back over her shoulder at you, then turns. The whole moon is reflected in her wide brown eye.
+11.96	0.22	0.13	A long black hand with a blood red palm reaches up over the edge of the roof. The fingers spread, then curl over the rail one by one.
+20.23	0.34	0.31	Hands rise all along the edge. One lifts an oval blue mask by the chin. It turns from side to side. The eye holes are round and empty, the little pink mouth turned down.
+27.87	0.34	0.31	The hand holds the mask up against the moon. There's a black Roman numeral one on its forehead. A mass of arms unfolds beneath it. Some hands brandish swords. Others scuttle across the tiles on their fingertips, straight towards you.
+35.89	0.34	0.31	Yukari backs up beside you. She pulls a pistol from a holster strapped to her thigh and takes it in both hands.
+42.31	0.34	0.31	She points it at her own forehead. The same letters, S E E S, run along the barrel. Her teeth are clenched. She screws her eyes shut, then opens them again, her finger still on the trigger.
+48.23	0.34	0.31	A black arm lashes out. The pistol flies from her hands. She hits the ground and the gun skids across the tiles to your feet.
+55.48	0.34	0.31	The Shadow towers over you. Blades cross over your head as one enormous hand comes down flat on the tiles. Beyond it Yukari lies face down. You haven't moved.
+59.82	0.34	0.31	In a dark control room, Mitsuru and Akihiko lean over a bank of monitors. The rooftop fills several screens on the wall. Ikutsuki stands behind them with his arms folded.
+69.42	0.24	0.19	Mitsuru and Akihiko turn from the desk. They stop beside Ikutsuki. On one of the screens a line of static rolls across your face. You lower your head.
+77.57	0.34	0.31	Between your shoes lies Yukari's pistol. For an instant a little boy in striped pyjamas stands alone against pure white. Your hand closes round the grip and lifts the gun.
+83.58	0.24	0.18	Blue streaks rush into your eye and converge in a point of white light. The boy appears again. His eyes shine blue.
+91.36	0.34	0.31	You raise the pistol to your right temple with one hand. Your head dips, fringe falling across your face. The corner of your mouth curves up.
+98.89	0.34	0.31	Your eyes light up blue. Your head jerks sideways. A stream of blue splinters bursts from the other side of your head.
+102.52	0.34	0.31	You straighten with a smile, the pistol upright beside your face. Rings of blue sparks whirl around you, rising one above another.
+126.50	0.34	0.31	White shapes above you harden into a giant with jointed limbs. Orpheus hovers against the moon, the curved arms and taut strings of a lyre rising behind his head. White hair covers one eye. The other burns red above a red scarf.
+133.95	0.34	0.31	Yukari pushes up on one elbow, mouth open. She and the three in the control room stare. You stand with the gun still raised and Orpheus just behind you.
+141.10	0.34	0.31	You double over, grabbing your head with both hands, the pistol still in your fist. The boy in stripes flashes up again. Ikutsuki leans towards the screens.
+145.91	0.34	0.31	Orpheus clutches his head too. He arches backwards, face turned to the sky, as blue shards drift down around him.
+153.26	0.34	0.31	You throw back your head, eyes blazing and mouth wide open. Red beams spear out through Orpheus's head. A white hand claws its way up out of his scarf.
+158.68	0.34	0.31	His head bursts apart. A different figure tears free in a flash of blue, flinging its arms wide. It wears a long black coat with straps across the chest. A bone white mask splits open in a zigzag of long teeth.
+164.14	0.34	0.31	Black coffins swing out behind it on chains. The lids bear pale figures with folded hands and little wings above their heads. The coffins settle into two great fans, one on either side of its shoulders.
+171.73	0.34	0.31	Yukari looks up from the tiles. In the control room, Ikutsuki's lips part. The Shadow's blue mask swivels. Above it the white jaws gape and the head rolls to one side.
+177.96	0.34	0.31	The figure snaps a chain taut and pitches forward. The coffins wheel round it as it dives. A white slash cuts across the thicket of black arms.
+183.96	0.34	0.31	It grabs one arm, twists it and draws back a thin blade. A line of red light slices straight across the eyes of the blue mask.
+190.17	0.34	0.31	A severed arm writhes on the tiles between you and Yukari. The broken mask sinks into a pool of black liquid, red sparks dying out along its edges.
+198.21	0.34	0.31	Silhouetted against the moon, the figure bends over a torn arm in its white gloves. Its fingers tighten. Dark blood sprays across its hands and splashes over the chains behind it.
+203.56	0.34	0.31	Yukari stares up, teeth clenched. The blue glow fades from your eyes. You lower your head with a small smile.
+213.24	0.34	0.31	The figure with the coffins appears over you, then hangs alone in front of the moon. The picture breaks into bands of red and green. When it clears, Orpheus floats there again, his long black legs dangling below the lyre.

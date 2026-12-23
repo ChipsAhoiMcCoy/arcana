@@ -9,7 +9,7 @@ enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles,
-          AudioDescription, TheurgyDescription, SceneDescription,
+          AudioDescription, ExtendedMovies, TheurgyDescription, SceneDescription,
           MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
           MenuSpeed, TriggerDelay, Language, CheckUpdates, Count };
 int get(Id id);   // the value: 0/1, meters, percent, milliseconds or a choice's index

@@ -1,0 +1,27 @@
+#length 130.83
+6.36	0.26	0.19	In the dorm lounge, Metis straightens with her back to you, head bowed. A gold frame divides her red mask into the wings of a butterfly. You're a few steps behind her, fists clenched.
+10.62	0.34	0.31	The wings light up from within, red fading to white at the centre. So do the round plates over her ears. Pink sparks shoot up from her shoulders.
+15.92	0.34	0.31	Fuuka's eyes widen. A burst of pink light engulfs Metis and throws a huge winged shadow up the wall.
+18.85	0.34	0.31	A ring of light spreads out across the green carpet. Long, narrow wings fan out from Metis's back in a spray of pink sparks.
+22.83	0.27	0.17	Metis stands against a wall pitted with black holes, her axe down by her side. She rushes straight at you and swings. You cross your forearms in front of your face.
+28.21	0.34	0.31	The blow sends you flying backwards into the counter. Red topped stools topple round you. Your arms are still up as you slide to the floor. Fuuka's mouth falls open.
+33.85	0.34	0.31	Junpei clutches his shoulder. Ken stands beside him, half the height of Mitsuru on his other side. You open one eye. Metis stands between you and the three of them, pink light pulsing at her chest.
+36.06	0.21	0.18	Metis twists round and springs at Ken, axe trailing. His eyes go wide.
+42.24	0.15	0.12	Ken puts out both hands. Metis closes one black hand round the high striped collar at his throat and lifts him clear of the floor. Below his dangling shoes, Koromaru bares his teeth.
+47.18	0.18	0.12	You're still sitting with your back to the counter, one knee up. Ken has both hands wrapped round Metis's forearm.
+51.55	0.20	0.16	Pink sparks drift from the mask. Ken screws one eye shut, teeth clenched. You bare your teeth.
+56.22	0.29	0.18	Fuuka starts forward by the stairs. Junpei and Koromaru run past the holes in the wall. Mitsuru turns and runs too, towards Metis holding Ken against the wall.
+60.63	0.26	0.17	The room flickers red. Static, then a blue haired boy with his back to you, receding into white light among floating blue shards. Your eye snaps open.
+67.19	0.34	0.31	You hang suspended among the shards. Back in the lounge, you lower your head and cross both hands at your throat. Blue light bursts from your chest and sweeps out in ribbons.
+72.66	0.34	0.31	Mitsuru and Junpei stare. Still in Metis's grip, Ken peers down over her hand. Athena's face appears, a gold helmet covering her eyes. A shell of blue crystal forms over her and shatters.
+79.25	0.34	0.31	You stand with your feet apart and hands spread in a column of light. Rings of blue sparks spiral up around you. Inside the column a tall white figure takes shape, fine blue lines picking out the workings of its joints.
+81.96	0.32	0.25	Orpheus. White hair falls across a dark metal face. One red eye flares above a red scarf.
+86.29	0.34	0.31	Back in the lounge, Orpheus towers over you, a black disc set into his blue torso. Blue motes hang all round him. You're staring straight ahead, your mouth a little open.
+92.96	0.34	0.31	Ken sits slumped against the wall, both hands at his throat. Metis reels back from him, pink light spilling from her chest.
+97.82	0.29	0.19	You turn towards Metis. Orpheus leans forward above you. His mouth opens. Blue light gathers in the palm of his outstretched hand.
+103.83	0.34	0.31	Bands of light slice across the room. Metis jerks back and forth as they pass through her. Yellow lightning crawls up her black armour, across her mask and down between her legs.
+108.51	0.34	0.31	Her knees buckle. She drops to the carpet and the axe falls from her hand, landing flat beside her.
+115.37	0.34	0.31	The glow drains out of the mask, leaving the red wings dull behind their gold frames. Junpei lowers his hand from his shoulder. Mitsuru stares, eyes wide. White vapour curls up from Metis's shoulders.
+120.74	0.34	0.31	The mask has lifted onto her forehead. Underneath is a teenage girl's face, framed by short dark blue hair. She looks up at you with bright red eyes and a slight smile.
+124.91	0.34	0.31	Your eyes fade from blue to grey, the pupils ringed like lenses. Through them, Junpei and Mitsuru stand across a great hole in the floor, a flight of steps leading down into it.
+130.12	0.26	0.21	Red static breaks up the room. The walls tip sideways. At floor level, the picture goes black.

@@ -149,6 +149,8 @@ static bool filter(UINT msg, WPARAM w, LPARAM l) {
       return true;
     }
     int mods = current_mods();
+    // A held confirm belongs to the box until key-up, even after the movie resumes.
+    if (repeat && !synthetic && g_swallowing[vk] && (vk == VK_RETURN || vk == VK_SPACE)) return true;
     if (g_prompt && !synthetic && msg == WM_KEYDOWN && mods == None) {
       CaptureKey h = g_prompt;
       bool taken = false;

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Extended movie descriptions pause supported movies in both stories for a more detailed screen reader description. Enable them under Audio description with Movies on. Backslash repeats the description. Enter, Space or controller A resumes the movie. The game's Auto can also continue for you.
+
 - The list, right stick and nearby Shadow warnings now say when a roaming Shadow is Enraged, Confused, Afraid or Distressed.
 
 - Trigger delay under Controls and help now applies to game actions and Arcana shortcuts alike. It defaults to 50 milliseconds and can be turned off or set to 25, 50, 75, 100 or 150 milliseconds. Quick taps act on release.

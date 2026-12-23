@@ -1,0 +1,13 @@
+#length 104.74
+6.35	0.34	0.31	Daylight. The red brick dorm stands between two modern buildings. Sunlight picks out the arches over the windows and the green leaves on two trees by the entrance. Two black cars wait nose to tail outside.
+15.08	0.18	0.16	White trainers with green stripes step down the stone stairs. Fuuka grips the handles of a green and cream bag with both hands. Junpei has a big blue bag slung over his shoulder. He lifts a ridged silver suitcase.
+22.84	0.15	0.27	Akihiko stands in a white coat and red scarf. Mitsuru folds her arms, long curls spilling down the front of her black jacket. Yukari's high black boots step down into the sunlight. Koromaru bounds after her, tail curled up.
+29.90	0.34	0.31	Inside, the lounge is dark and empty. You stand alone in the open doorway at the far end, daylight framing your black school uniform. You look back into the room.
+36.98	0.34	0.31	The door swings shut across your face. Outside, you hold up a long brass key by its round bow. You turn it between the dark tips of your white mechanical fingers.
+43.42	0.34	0.31	You slide the key into a round brass lock and turn it. You stay facing the tall double doors, their blue glass divided by slender gold bars.
+54.68	0.34	0.31	From the top step you gaze up at the building, then close your eyes. At the foot of the stairs, Yukari stands looking up at you.
+72.68	0.25	0.23	You turn your head over your shoulder, blue eyes wide.
+79.97	0.34	0.31	Yukari steps forward, smiling. The fluffy white trim of her pink dress sits below her bare shoulders. She lifts a hand from her chest and opens it towards you, palm up.
+84.02	0.29	0.20	Behind her the others stand in a line in front of the cars. You turn to face them, lips parted.
+94.57	0.34	0.31	Junpei grins, hands on hips, Ken beside him. Akihiko, Mitsuru and Fuuka look up at you. Koromaru sits at the kerb with his tongue out. Yukari holds your gaze, her hand still outstretched.
+101.27	0.34	0.31	You smile. Your dark fingertips come to rest in the middle of Yukari's palm. Her fingers curl up round yours as white light washes over both hands.

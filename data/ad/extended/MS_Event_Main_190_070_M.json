@@ -1,0 +1,19 @@
+{
+  "movie": "MS_Event_Main_190_070_M",
+  "title": "Bound to crosses",
+  "length": 14.01,
+  "cues": [
+    {
+      "at": 6.16,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "A pale green tower rises in tiers against swirling green clouds. High up, Junpei hangs from a metal cross. His arms stretch out along the crossbar, heavy chains wound round both wrists. His head hangs forward under the brim of his cap."
+    },
+    {
+      "at": 12.56,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Below Mitsuru's dangling boots, riveted metal strips crisscross a glowing yellow floor. Yukari's fingers curl loosely over her chains. Your head hangs down too. Seven crosses stand at different heights, with you in the middle. Behind them, whole buildings lean sideways over a great round clock."
+    }
+  ]
+}

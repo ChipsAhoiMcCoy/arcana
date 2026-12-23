@@ -1,0 +1,8 @@
+#length 42.04
+3.64	0.32	0.26	A white bullet train waits beside the platform. The board for track 14 lists trains for Shin-Osaka at 11:56 and 12:13. Between them, train 717 is marked out of service.
+8.12	0.34	0.31	Sunlight pours through a vast grid of steel and glass. Long escalators flank a staircase so wide the groups of people scattered across it look tiny.
+15.48	0.34	0.31	At the foot of the stairs, Yukari carries a pink bag. Aigis and Fuuka walk beside her in black school uniforms with red bows. A few steps up, Junpei walks between you and Ryoji with both hands behind his head.
+21.47	0.21	0.17	A white tower with a red observation deck reflects in a wall of square blue windows. Below, travellers with suitcases cross a polished floor under the sign, "Kyoto Station."
+27.77	0.34	0.28	Students stream past. Ryoji has a yellow scarf looped round his neck and a bag over one shoulder. Junpei turns to him, elbows still sticking out on either side of his cap.
+34.16	0.34	0.31	Yukari looks back through the crowd. Between passing students, Mitsuru comes into view, her long red hair falling over a white blouse. Yukari's lips curve into a small smile.
+40.93	0.34	0.31	Aigis and Fuuka face each other with Mitsuru between them. Mitsuru rests a hand on her hip and smiles.

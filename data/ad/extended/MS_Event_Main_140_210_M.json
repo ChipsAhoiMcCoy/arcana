@@ -1,0 +1,37 @@
+{
+  "movie": "MS_Event_Main_140_210_M",
+  "title": "The recording",
+  "length": 63.06,
+  "cues": [
+    {
+      "at": 2.51,
+      "down": 0.33,
+      "up": 0.21,
+      "text": "In the dark, dust glitters in the beam of a projector. The six of you sit on two long sofas facing each other. A shaft of red light runs the length of the coffee table between you."
+    },
+    {
+      "at": 10.28,
+      "down": 0.15,
+      "up": 0.13,
+      "text": "Mitsuru sits in shadow, arms folded. Yukari twists round towards the screen, eyes wide and lips parted, the side of her face lit red."
+    },
+    {
+      "at": 19.06,
+      "down": 0.23,
+      "up": 0.22,
+      "text": "On the hanging screen, a man's upper body stands out in silhouette against a blazing red background. Bright horizontal streaks keep breaking up the picture, obscuring his face."
+    },
+    {
+      "at": 30.4,
+      "down": 0.19,
+      "up": 0.12,
+      "text": "Fuuka looks up into the light. Her eyebrows draw up in the middle. The red glow reaches the frills of her pale pink top."
+    },
+    {
+      "at": 62.48,
+      "down": 0.21,
+      "up": 0.18,
+      "text": "The red picture tears into ragged bands of colour, then flickering static."
+    }
+  ]
+}

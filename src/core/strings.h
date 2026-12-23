@@ -138,6 +138,7 @@ inline constexpr Tr kItemNumber{"item"};   // an item with no known name: "item 
 inline constexpr Tr kSpent{"Spent"};
 inline constexpr Hint kGetItemClose{"Space closes it.", "A closes it."};
 inline constexpr Hint kMoviePaused{"Movie paused. Tab skips it, Enter resumes.", "Movie paused. The Menu button skips it, A resumes."};
+inline constexpr Tr kMovieBoxKeys{"Movie description. Enter, Space or A continues. Review repeats the description."};
 inline constexpr Tr kMovieResumed{"Resumed"};
 inline constexpr Tr kCredits{"Credits"};
 inline constexpr Hint kMovieKeys{"Enter pauses and resumes the movie. Tab, while it is paused, skips it.", "A pauses and resumes the movie. The Menu button, while it is paused, skips it."};
@@ -609,6 +610,8 @@ inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and w
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
 inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle waits on its first moment while your screen reader reads a description of all of it; Enter, Space or A plays it."};
+inline constexpr Tr kSetExtendedMovies{"Extended movie descriptions"};
+inline constexpr Tr kHelpExtendedMovies{"Pause supported movies for more detail from your screen reader. Press Enter, Space or A to continue. Review repeats the description. Auto continues for you. Movies must be on."};
 inline constexpr Tr kHelpSceneDescription{"What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only."};
 inline constexpr Tr kHelpDescriptionVolume{"How loud the narrator of the animated movies is."};
 inline constexpr Tr kHelpModKeys{"Lists the mod's keys, to change them."};

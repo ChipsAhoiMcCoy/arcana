@@ -1,0 +1,43 @@
+{
+  "movie": "MS_Event_Main_140_140_M",
+  "title": "Ferry to the island",
+  "length": 36.04,
+  "cues": [
+    {
+      "at": 3.96,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Sunlight glitters on a deep blue sea. From high above, a white ferry trails a fan of foam. On the roof above the deck a long white radar bar turns."
+    },
+    {
+      "at": 9.14,
+      "down": 0.31,
+      "up": 0.29,
+      "text": "Junpei leans way out over the rail, mouth wide open. He wears a blue cap, a necklace and a black vest. Ahead, green hills slope down to the water."
+    },
+    {
+      "at": 16.61,
+      "down": 0.21,
+      "up": 0.2,
+      "text": "Yukari and Fuuka come out on deck. The breeze lifts the tips of Yukari's brown hair and sends the frilled skirt of Fuuka's pale blue sundress streaming out behind her."
+    },
+    {
+      "at": 26.47,
+      "down": 0.36,
+      "up": 0.32,
+      "text": "Yukari turns from the rail in jeans and a pink camisole. Akihiko, in a red T-shirt with a plaster on his temple, clasps his hands at his chest. Behind you both, Mitsuru stands apart in a sleeveless white top, arms folded, her head down."
+    },
+    {
+      "at": 31.95,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Yukari leans back with both hands gripping the rail. Her eyes shift sideways. Her lips part, then press together as the wind blows her hair across her face."
+    },
+    {
+      "at": 35.17,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "The ferry heads straight for the island. Its long green ridge now fills the horizon."
+    }
+  ]
+}

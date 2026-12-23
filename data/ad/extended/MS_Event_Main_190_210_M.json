@@ -1,0 +1,49 @@
+{
+  "movie": "MS_Event_Main_190_210_M",
+  "title": "Arriving in Kyoto",
+  "length": 42.04,
+  "cues": [
+    {
+      "at": 3.64,
+      "down": 0.32,
+      "up": 0.26,
+      "text": "A white bullet train waits beside the platform. The board for track 14 lists trains for Shin-Osaka at 11:56 and 12:13. Between them, train 717 is marked out of service."
+    },
+    {
+      "at": 8.12,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Sunlight pours through a vast grid of steel and glass. Long escalators flank a staircase so wide the groups of people scattered across it look tiny."
+    },
+    {
+      "at": 15.48,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "At the foot of the stairs, Yukari carries a pink bag. Aigis and Fuuka walk beside her in black school uniforms with red bows. A few steps up, Junpei walks between you and Ryoji with both hands behind his head."
+    },
+    {
+      "at": 21.47,
+      "down": 0.21,
+      "up": 0.17,
+      "text": "A white tower with a red observation deck reflects in a wall of square blue windows. Below, travellers with suitcases cross a polished floor under the sign, \"Kyoto Station.\""
+    },
+    {
+      "at": 27.77,
+      "down": 0.34,
+      "up": 0.28,
+      "text": "Students stream past. Ryoji has a yellow scarf looped round his neck and a bag over one shoulder. Junpei turns to him, elbows still sticking out on either side of his cap."
+    },
+    {
+      "at": 34.16,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Yukari looks back through the crowd. Between passing students, Mitsuru comes into view, her long red hair falling over a white blouse. Yukari's lips curve into a small smile."
+    },
+    {
+      "at": 40.93,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Aigis and Fuuka face each other with Mitsuru between them. Mitsuru rests a hand on her hip and smiles."
+    }
+  ]
+}

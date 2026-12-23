@@ -137,10 +137,12 @@ def catalogue():
     for s in c_literals(os.path.join(ROOT, "src", "core", "social_art.cpp")):
         if spoken(s, 3):
             add("social-art", s)
-    for p in sorted(glob.glob(os.path.join(ROOT, "assets", "ad", "*.txt"))):
+    for p in sorted(glob.glob(os.path.join(ROOT, "assets", "ad", "**", "*.txt"), recursive=True)):
         key = os.path.basename(p)[:-4]
         # movies, battle scenes (LS_BtlEvent701_000, LS_BtlPc08FirstSummon), story scenes by group (LS_Event_Main_...)
         group = "ad-" + ("movies" if key.startswith("MS_") else "battle" if key.startswith("LS_Btl") else key.split("_")[2].lower())
+        if os.path.basename(os.path.dirname(p)) == "extended":
+            group = "ad-extended"
         for line in open(p, encoding="utf-8"):
             parts = line.rstrip("\r\n").split("\t", 3)
             if len(parts) == 4 and parts[3].strip():

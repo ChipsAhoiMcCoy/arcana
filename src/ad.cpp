@@ -12,7 +12,7 @@
 // ("ad: <key> cue N done|cut ... played P of T s") and kept for /ad/status: the in-game tests read those.
 // Each description in a story scene played in the engine is a box like a message window: it pauses the scene and waits
 // for Enter (see "the description box" below). A Theurgy is described before it starts: one description of the whole
-// of it, then Enter, then it plays (2026-12-02; held before its start since 2026-12-04, see "the gate"). What moves on its own is never stopped: the animated movies'
+// of it, then Enter, then it plays (2026-12-02; held before its start since 2026-12-04, see "the gate"). Extended movies share the boxes. Standard movies'
 // descriptions are timed to fit between their lines, and a battle's own scene is played over (see tick).
 // A 3D scene's description once heard (its box closed by Enter or Auto, or its narration played to its end) is
 // recorded in seen-descriptions.txt beside the settings (core/heard_cues); with SceneDescription on "suppress repeated
@@ -21,7 +21,6 @@
 // 2026-12-05 (the user's call: the narrator's voice is for the animated movies alone). Its assets/ad/<key>.txt has no
 // clips ("-" for the clip, 0 for the length).
 #include "ad.h"
-#include "ad_extended.h"
 #include "ad_fade.h"
 #include "ad_internal.h"
 #include "event_skip.h"
@@ -41,6 +40,7 @@
 #include "log.h"
 #include "msg.h"
 #include "settings.h"
+#include "seh.h"
 #include "speech.h"
 #include "voice.h"
 #include "watch.h"
@@ -104,6 +104,19 @@ UObject* mana_of(int watch_id) {
 UObject* playing_mana() {
   if (UObject* m = mana_of(player_id())) return m;
   return mana_of(track_player_id());
+}
+
+// The normal movie actor owns a separate manual-pause latch. Its input
+// tick (0x1256c50) sets it on the first Tab/Menu press and reads it to
+// decide whether the next press resumes or skips. Mana alone cannot
+// distinguish that from a description hold.
+bool manual_movie_pause() {
+  if (!known_build()) return false;
+  auto* player = watch::get(player_id());
+  bool paused = false;
+  if (player && is_live(player))
+    guarded([&] { paused = *(reinterpret_cast<uint8_t*>(player) + 0x2b2) != 0; });
+  return paused;
 }
 
 // A story scene played in the engine (an event): an AtlEvtLevelSequenceActor named after its LevelSequence
@@ -516,7 +529,7 @@ double g_box_time = -1;
 constexpr double kBoxSkipS = 1.0;   // a held scene the game lets go for a frame creeps a few hundredths at most
 
 uint16_t a_mask() { static uint16_t a = input::button_mask("a"); return a; }
-uint16_t pad_a() { return input::layer_open() ? 0 : (input::real_buttons() & a_mask()); }
+uint16_t pad_a() { return input::layer_open() ? 0 : (input::prompt_buttons() & a_mask()); }
 
 bool g_battle = false;        // the scene loaded is a battle's (playing_event): held by its rate, not paused
 float g_rate = 1.0f;          // a held battle scene's play rate before the box held it
@@ -589,7 +602,7 @@ void install_theurgy_gate() {
 // user's report, 2026-12-03). The box pauses the CRI categories they play in (AtomCategory.PauseByName) and lets them
 // go with the scene. The music plays on, as it does under a story scene's held line: a Theurgy is held before it
 // starts (the gate), and only one the gate missed is held here. SYSTEM (the box's own cues) is never paused.
-constexpr const char16_t* kHeldCategories[] = {u"SE", u"VOICE_EVENT", u"VOICE_BATTLE"};
+constexpr const char16_t* kHeldCategories[] = {u"SE", u"VOICE_EVENT", u"VOICE_BATTLE", u"BGM"};
 int g_cats_held = 0;   // how many of kHeldCategories the box paused (0: none)
 
 void hold_categories(int n) {
@@ -626,8 +639,30 @@ UObject* sound_player_of(UObject* ev) {
   return nullptr;
 }
 
+// Some movies have no sound of their own. The enclosing event drives
+// the voices, score, effects and subtitles. Only bind the matching story
+// sequence and only release a pause we took ourselves.
+WeakObj g_movie_sequence, g_held_sequence;
+bool g_atom_movie = false;
+bool g_prompt_owns_sound = false;
+UObject* movie_sequence(const std::string& key) {
+  bool battle = false;
+  UObject* ev = playing_event(nullptr, &battle);
+  if (!ev || battle || !key.starts_with("MS_")) return nullptr;
+  UObject* seq = get<UObject*>(ev, "Sequence");
+  if (!seq || !is_live(seq) || _stricmp(name_of(seq).c_str(), ("LS_" + key.substr(3)).c_str())) return nullptr;
+  return ev;
+}
+
 void hold_source(bool on) {
   if (UObject* m = playing_mana()) {
+    if (on) {
+      if (g_atom_movie) hold_categories(4);
+      if (auto* seq = g_movie_sequence.resolve(); seq && call_ret<bool>(seq, "IsPlaying")) {
+        g_held_sequence = g_movie_sequence;
+        call(seq, "Pause");
+      }
+    }
     if (UFunction* fn = find_function(class_of(m), "Pause")) { Params p(fn); p.set<uint8_t>("bPause", on ? 1 : 0); call(m, p); }
     return;
   }
@@ -674,7 +709,10 @@ void close_box(bool resume, bool cut = true) {
   if (g_box < 0) return;
   if (cut && g_cur >= 0) audio::narrate_stop();   // gone on before the narrator finished: the cue is logged cut
   if (resume) { hold_source(false); g_releasing = true; }
-  hold_categories(0);   // the scene may have gone under the box: its sounds are never left paused
+  if (auto* seq = g_held_sequence.resolve(); seq && call_ret<bool>(seq, "IsPaused") && !event_skip::prompt())
+    call(seq, "Play");
+  g_held_sequence = {};
+  if (!g_prompt_owns_sound) hold_categories(0);
   if (g_gate == Gate::Asked || g_gate == Gate::Held) g_gate = Gate::Open;   // a Theurgy held before it started goes
   input::set_swallow_prompt(0);
   g_box = -1;
@@ -683,8 +721,10 @@ void close_box(bool resume, bool cut = true) {
 }
 }  // namespace
 
-bool holding() { return g_box >= 0 || g_releasing || extended::holding(); }
+bool holding() { return g_box >= 0 || g_releasing; }
 bool box_up() { return g_box >= 0; }
+bool extended_event() { return g_atom_movie && g_movie_sequence.valid(); }
+bool movie_box_up() { return box_up() && g_key.starts_with("MS_"); }
 
 bool repeat_box() {
   std::shared_ptr<Scene> s = g_scene;
@@ -709,9 +749,9 @@ void unload() {
   // unhooked, and a description still speaking dipped the sound again after it was set back: left low with no mod).
   hooks::run_on_game_thread([] {
     g_unloading = true;
-    extended::stop();
     fade::stop();
     close_box(true);
+    hold_categories(0);
     keys::set_prompt(nullptr);
     if (g_cat_dip != 1.0f) set_category_dip(1.0f);   // a dip under way ends with the mod
   }, 3000);
@@ -768,6 +808,7 @@ Clock clock() {
     if (UObject* inner = get<UObject*>(src, "ManaMovie")) src = inner;
     FString* fp = field<FString>(src, "FilePath");
     std::string path = fp ? to_utf8(*fp) : std::string();
+    c.atom = path.find("/Event/") != std::string::npos;
     if (auto slash = path.find_last_of("/\\"); slash != std::string::npos) path.erase(0, slash + 1);
     if (path.ends_with(".usm")) path.resize(path.size() - 4);
     c.movie = path.empty() ? name_of(src) : path;
@@ -785,7 +826,12 @@ bool tick_scene();
 void tick() {
   if (g_unloading) return;   // unload set the sound back: nothing more of ours plays or dips
   test_tick();
-  duck_categories(tick_scene());
+  const bool duck = tick_scene();
+  if (g_atom_movie) {
+    if (g_cat_dip != fade::gain()) set_category_dip(fade::gain());
+  } else {
+    duck_categories(duck);
+  }
 }
 
 namespace {
@@ -793,8 +839,34 @@ namespace {
 bool tick_scene() {
   UObject* m = playing_mana();   // null for a scene in the engine: its sound dips by category (duck_categories)
   Clock c = clock();
-  if (extended::tick(m, c)) return false;
-  const auto preview = fade::select(m, c);
+  const auto movie = m ? key_of(c.movie) : std::string();
+  const bool embedded = m && settings::on(settings::ExtendedMovies) && m == mana_of(track_player_id());
+  auto* seq = embedded ? movie_sequence(movie) : nullptr;
+  // Direct playback of an Event movie uses its own cue points for Atom.
+  const bool atom = embedded || c.atom;
+  // Header decode can precede the first sequence tick. Select the pages
+  // while preparing so the standard narrator never starts over them.
+  // Once playback begins, only hold an embedded movie with its own sequence.
+  const bool unbound = embedded && !seq && call_ret<bool>(m, "IsPlaying");
+  const auto pages = fade::select(unbound ? nullptr : m, c, movie, atom);
+  // Changing modes during a narrated line must not make its dip the new baseline.
+  if (m && g_was_playing && movie == g_key && g_mode == settings::DescAudio && g_volume != g_base_volume &&
+      (settings::get(settings::AudioDescription) != g_mode || pages)) {
+    set_movie_volume(m, g_base_volume);
+    g_volume = g_base_volume;
+  }
+  if (g_atom_movie && (!pages || !atom) && g_cat_dip != 1) set_category_dip(1);
+  g_atom_movie = pages && atom;
+  g_movie_sequence = WeakObj::of(pages ? seq : nullptr);
+  const bool prompt = pages && seq && event_skip::prompt();
+  if (g_prompt_owns_sound && !prompt) {
+    g_prompt_owns_sound = false;
+    hold_categories(0);
+  }
+  if (pages && seq) {
+    c.fast = world::scene_fast();
+    if (prompt || call_ret<bool>(seq, "IsPaused")) c.paused = true;
+  }
   bool playing = c.playing;
   if (!playing && !g_was_playing && g_sched.playing() < 0) return false;   // nothing on, nothing finishing
   // A movie has its setting: off, the narrator's voice, or the screen reader. A scene in the 3D engine is read by the
@@ -802,7 +874,7 @@ bool tick_scene() {
   // A 3D scene: SceneDescription says whether (and whether once).
   int mode = g_mode;
   bool once = g_once;
-  if (playing && !c.event) { mode = preview ? settings::DescReader : settings::get(settings::AudioDescription); once = false; }
+  if (playing && !c.event) { mode = pages ? settings::DescReader : settings::get(settings::AudioDescription); once = false; }
   if (playing && c.event && !c.theurgy) {
     const int scene = settings::get(settings::SceneDescription);
     mode = scene == settings::SceneOff ? settings::DescOff : settings::DescReader;
@@ -825,9 +897,9 @@ bool tick_scene() {
     if (g_was_playing) { stop_all(); g_was_playing = false; g_scene.reset(); g_key.clear(); }
     return false;
   }
-  static bool preview_loaded = false;
+  static bool pages_loaded = false;
   if (playing && (!g_was_playing || g_key != key_of(c.movie) || mode != g_mode || once != g_once ||
-                  preview_loaded != bool(preview))) {
+                  pages_loaded != bool(pages) || (pages && pages != g_scene))) {
     // a movie starts (or the source changed under a running player, or the setting changed): load its
     // descriptions, if it has any
     close_box(g_key == key_of(c.movie));
@@ -837,8 +909,8 @@ bool tick_scene() {
     g_theurgy = c.theurgy;
     g_mode = mode;
     g_once = once;
-    preview_loaded = bool(preview);
-    auto s = preview ? preview : load_scene(g_key, mode == settings::DescAudio, c.event, once);
+    pages_loaded = bool(pages);
+    auto s = pages ? pages : load_scene(g_key, mode == settings::DescAudio, c.event, once);
     g_scene = s;
     // a battle scene's description is said to its end when the scene ends under it (the fight goes on)
     g_sched.load(s ? s->cues : std::vector<sched::Cue>{}, c.battle);
@@ -852,8 +924,8 @@ bool tick_scene() {
     g_opening = 0;
     if (c.event && s) {
       UObject* ev = playing_event(nullptr);
-      UObject* seq = ev ? get<UObject*>(ev, "Sequence") : nullptr;
-      Opening o = scene_opening(seq && is_live(seq) ? seq : nullptr);
+      UObject* source = ev ? get<UObject*>(ev, "Sequence") : nullptr;
+      Opening o = scene_opening(source && is_live(source) ? source : nullptr);
       g_opening = o.end;
       log::writef("ad: {} opens at {:.2f} (music {:.2f}, fade in done {:.2f}, first line {:.2f})", g_key, o.end, o.music,
                   o.fade, o.first_line);
@@ -878,7 +950,7 @@ bool tick_scene() {
   // The screen reader takes a description whole and queues it: it is done as soon as it is handed over.
   sched::Voice v = reader ? sched::Voice{false, g_sched.playing() >= 0} : sched::Voice{ours && n.active, ours && n.ended};
   // A story scene in the engine always waits: each description is a box until Enter (the user's call, 2026-11-26: "should
-  // not even be optional"). What moves on its own is never held (the same day): an animated movie's descriptions are timed
+  // not even be optional"). Extended movies wait too. A standard movie's descriptions are timed
   // to fit its gaps (2026-11-18), and a battle's own scene (a boss's entrance or fall, a first summon)
   // is played over: the description plays as the scene moves; one that comes due while another is said waits its turn
   // (Clock::queue); the narrator pauses while a character's voice line plays and goes on after it.
@@ -887,7 +959,7 @@ bool tick_scene() {
   // summon, posed moments whose look the description sells in full (the user's call, 2026-11-26). A Theurgy too, since
   // 2026-12-02 (the user's call: the description read in full, then Enter, then the Theurgy plays): its one description
   // is at its first frame, and the gate keeps the Theurgy from starting until Enter (the battle's music plays on).
-  const bool wait = preview || (scene3d && (!c.battle || s->wait)) || (c.theurgy && s->wait);
+  const bool wait = pages || (scene3d && (!c.battle || s->wait)) || (c.theurgy && s->wait);
   const bool over = scene3d && !wait;
   sched::Clock sc{playing, c.paused, c.time, c.fast};
   // A 3D scene's description waits while someone talks: under the game's Auto the scene runs on through its lines
@@ -917,7 +989,17 @@ bool tick_scene() {
     // is said to its end, over the battle.
     if (!playing && g_battle) close_box(false, false);
     else if (!playing || c.fast || !wait) close_box(playing);
-    else if (g_box_time >= 0 && c.time > g_box_time + kBoxSkipS) {
+    else if (prompt) {
+      // The game owns both clocks until Escape or skip. Keep Atom held
+      // too, and leave the prompt announcement from event_skip intact.
+      g_prompt_owns_sound = true;
+      close_box(false);
+    } else if (pages && !embedded && manual_movie_pause()) {
+      // The player took over. Release our key capture, leave Mana paused
+      // and let the movie screen announce the game's pause and skip keys.
+      speech::stop();
+      close_box(false);
+    } else if (g_box_time >= 0 && c.time > g_box_time + kBoxSkipS) {
       log::writef("ad: {} cue {} box closed by a skip, {:.2f} to {:.2f}", s->key, g_box, g_box_time, c.time);
       close_box(true);
       sc.paused = false;
@@ -925,13 +1007,12 @@ bool tick_scene() {
       if (g_box_time < 0 && c.paused) g_box_time = c.time;
       const bool a = pad_a() != 0;
       if (a && !g_box_pad) g_box_go = true;
-      if (preview && fade::take_confirm()) g_box_go = true;
       g_box_pad = a;
       const bool pressed = g_box_go;
       // A box put up before its cue (a Theurgy's, at its load) has nothing of its own said yet: no Auto, no end cue.
       const bool started = g_sched.state(g_box) != sched::State::Pending;
       bool by_auto = false;
-      if (!preview && !g_box_go && msg::auto_on()) {   // Auto: on once it is said
+      if (!g_box_go && msg::auto_on()) {   // Auto: on once it is said
         if (reader) {
           by_auto = started && g_box_auto_ms && GetTickCount64() >= g_box_auto_ms;   // the game's unvoiced page time
         } else {   // the narrator: as Auto turns a voiced page, once its voice ends
@@ -949,10 +1030,11 @@ bool tick_scene() {
         // A press cuts the reading, as it cuts a message window's (msg::player_pressed); the narrator stops in close_box.
         if (pressed && reader) speech::stop();
         close_box(true);
-        if (!preview) screens::cursor_sound(9);   // the movie preview uses its own audio transition
+        if (!pages) screens::cursor_sound(9);   // movies have their own transition
         sc.paused = false;   // it plays from this frame
       } else {
-        if (!c.paused) hold_source(true);   // the game let it go meanwhile: hold it again
+        if (!c.paused || (pages && seq && !event_skip::prompt() && call_ret<bool>(seq, "IsPlaying")))
+          hold_source(true);   // the game let it go meanwhile: hold it again
         sc.paused = false;
         // a box put up before its cue started (a Theurgy's, at its load) lets the cue start into it
         sc.held = g_sched.state(g_box) != sched::State::Pending;
@@ -960,7 +1042,7 @@ bool tick_scene() {
         // "Next" or the chosen sound; none under Auto, which goes on by itself. The narrator: once its clip ended.
         // The screen reader: "Next" is speech, queued behind the description at once; a sound waits until the reader
         // has reported it under way and then quiet (one that cannot tell, NVDA: at once).
-        if (!preview && !g_box_ended && !msg::auto_on() && !voice::playing()) {
+        if (!pages && !g_box_ended && !msg::auto_on() && !voice::playing()) {
           const bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
           bool said = false;
           if (reader) {
@@ -980,7 +1062,7 @@ bool tick_scene() {
     }
   }
   for (const sched::Action& a : g_sched.step(sc, v)) {
-    if (a.act == sched::Act::Play && scene3d) msg::remember_line(s->texts[a.cue]);   // in the log (B)
+    if (a.act == sched::Act::Play && (scene3d || pages)) msg::remember_line(s->texts[a.cue]);   // in the log (B)
     if (reader) {   // nothing of ours sounds: nothing to pause or stop
       if (a.act == sched::Act::Play) {
         if (wait) open_box(a.cue);
@@ -1016,7 +1098,7 @@ bool tick_scene() {
     return dip;
   }
   if (!m) return dip;   // a scene in the engine: its sound dips by category
-  if (preview) { fade::mix(m, c, g_box); return false; }
+  if (pages) { fade::mix(m, c, g_box); return false; }
   // the movie's own sound dips while a description speaks
   float target = g_base_volume * (g_cur >= 0 && !c.paused ? kDuck : 1.0f);
   if (g_volume != target) {
@@ -1030,10 +1112,6 @@ bool tick_scene() {
 void register_routes() {
   install_theurgy_gate();
   keys::set_prompt([](uint32_t vk, bool repeat) {
-    if (fade::armed()) {
-      if (vk == 'R') { if (!repeat) repeat_box(); return true; }
-      if (g_box < 0 && (vk == VK_RETURN || vk == VK_SPACE)) return true;
-    }
     if (g_box >= 0 && g_battle && vk == VK_TAB) return true;   // no battle menu behind a held battle scene (open_box)
     if (g_box < 0 || (vk != VK_RETURN && vk != VK_SPACE)) return false;
     if (!repeat) g_box_go = true;
@@ -1068,6 +1146,23 @@ void register_routes() {
                          c.fast ? " fast=1" : "", c.theurgy ? " theurgy=1" : "", holding() ? " box=1" : "");
     });
   }, "the story movie or scene clock (audio description): movie or scene, time s, frame, pause, voice track");
+  dev::route("/ad/sequence", [](const dev::Request&, int&) {
+    return dev::on_game([] {
+      auto* ev = playing_event(nullptr);
+      if (!ev) return std::string("idle\n");
+      auto* seq = get<UObject*>(ev, "Sequence");
+      std::string line = std::format("{} time={:.3f} paused={} held={} dip={:.3f}", seq ? name_of(seq) : "",
+          event_seconds(ev), call_ret<bool>(ev, "IsPaused"), g_cats_held, g_cat_dip);
+      for (auto category : kDuckCategories) {
+        std::u16string name = category;
+        auto result = call_static("AtomCategory", "GetVolumeByName", [&](Params& q) {
+          q.set<FString>("CategoryName", make_fstring(name));
+        });
+        if (result.fn) line += std::format(" {:.3f}", result.ret<float>());
+      }
+      return line + "\n";
+    });
+  }, "Outer sequence time, pause, held categories, dip and BGM, SE, event and battle levels");
   // /ad/box: the description box up (its cue) or -1: the dev flows press Enter on it as on a message page.
   dev::route("/ad/box", [](const dev::Request&, int&) {
     return dev::on_game([] { return std::format("box={}\n", g_box); });
@@ -1086,7 +1181,6 @@ void register_routes() {
     });
   }, "the described movie: every cue's state and how much of it played");
   register_test_route();   // /ad/test, ad_test.cpp
-  extended::install();
   fade::install();
   dev::route("/ad/heard", [](const dev::Request& r, int&) {
     const bool clear = dev::has(r, "clear");

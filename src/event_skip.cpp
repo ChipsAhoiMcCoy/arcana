@@ -7,6 +7,7 @@
 //    appearing). Other values are not the prompt: the game over scene holds 1 while its poem runs (2026-11-25: read
 //    as a prompt, "Paused" was said over the poem with nothing pressed, and "Resumed" cut into its reading).
 #include "event_skip.h"
+#include "ad.h"
 #include "core/strings.h"
 #include "seh.h"
 #include "speech.h"
@@ -26,7 +27,9 @@ bool read(int& state, bool& can) {
   if (!m || !is_live(m)) return false;
   return guarded([&] {
     state = *(int32_t*)((uint8_t*)m + 0x28C);
-    can = *((uint8_t*)m + 0x2AC) != 0;
+    // A full event movie uses the same prompt but has no in-sequence
+    // jump target. Both +0x2AC and +0x2B0 stay zero (120_240).
+    can = *((uint8_t*)m + 0x2AC) != 0 || ad::extended_event();
   });
 }
 }  // namespace
@@ -44,7 +47,7 @@ void tick() {
   if (now && !was) speech::speak(strings::kSkipPrompt(), speech::Player);
   // Gone with the scene still skippable: cancelled, the scene plays on. Gone because it was skipped (or the scene
   // ended): what comes next speaks for itself.
-  else if (!now && was && live && can) speech::speak(strings::kSkipResumed.c_str(), speech::Player);
+  else if (!now && was && live && can && (!ad::extended_event() || state == 0)) speech::speak(strings::kSkipResumed.c_str(), speech::Player);
   was = now;
 }
 }  // namespace p3a::event_skip

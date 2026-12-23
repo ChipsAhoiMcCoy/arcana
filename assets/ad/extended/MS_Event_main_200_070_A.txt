@@ -1,0 +1,16 @@
+#length 174.7
+5.97	0.34	0.31	On the paving stones below the steps, Chidori kneels in her white frilled dress, Junpei lying back in her arms. Blood stains his shirt. Gold light pours from her fingers over the wound. Her Persona rises above them between two columns, a pale figure trailing pink ribbons.
+13.88	0.34	0.31	Fuuka clasps her hands against her chest. Gold sparks stream out between you and the others as you gather round. Chidori bends low over Junpei, eyes shut. The light spreads across his whole chest.
+18.14	0.25	0.14	The sparks thin out. Yukari, Mitsuru, Koromaru, Ken and Akihiko look on. Junpei's head hangs back, his eyes closed.
+42.75	0.26	0.15	The glow dies away. Junpei opens his eyes, sits up and looks round at Fuuka. She glances up at you and Akihiko, her eyebrows pinched together. Chidori shuts her eyes. Junpei turns back with a grin, then his eyes fly open as he looks at her.
+50.53	0.34	0.31	Chidori topples forward. Their positions are reversed. Junpei kneels with Chidori in his arms, her white skirt spread out on the ground. He pulls her close. Her cheek rests against his chest.
+71.51	0.34	0.31	Her eyelids flutter shut. She slides a hand up over the red band on his sleeve and curls her fingers round his arm.
+87.75	0.26	0.17	Junpei's eyes widen. He holds her out from him, gripping both her shoulders. He bends over her face, shaking her.
+102.69	0.15	0.12	She opens her eyes a little. He's looking down at her, his face framed by a yellow crescent moon. His eyebrows draw together as he nods.
+120.39	0.34	0.31	Chidori smiles with her eyes closed. She opens them slowly to look up at him. Tears have gathered along his lower lids. His lips part.
+129.58	0.21	0.16	She reaches up and cups his cheek. A tear wells up in the corner of his eye.
+135.94	0.34	0.31	Her hand slides off his face. It drops to hang beside her skirt, the bent fingertips just above the paving stones. He stares down at her.
+146.51	0.26	0.15	He bows his head until his cap hides his eyes. Drops scatter from his cheeks as he shakes his head. He pulls her back against him.
+153.63	0.34	0.31	Fuuka is on her knees. Beside her Ken hangs his head. Mitsuru holds a hand to her chest. From above, Junpei rocks forward over Chidori, her long red hair spilling across his arm.
+160.24	0.18	0.14	Two glimpses of Chidori. On a bench among sunlit flowers she looks up from a sketchbook. Then in a hospital gown, her hair loose, she raises a hand to her lips and smiles.
+173.72	0.34	0.31	Tears fall from Junpei's face under the brim of his cap. From high above, you and the others form a half circle round the two of them. Above the trees, only a slim crescent of the moon shines through the green haze.

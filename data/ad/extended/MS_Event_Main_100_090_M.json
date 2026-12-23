@@ -1,0 +1,49 @@
+{
+  "movie": "MS_Event_Main_100_090_M",
+  "title": "Monorail to school",
+  "length": 55.05,
+  "cues": [
+    {
+      "at": 2.45,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Morning. A red and white monorail glides along a raised track past flat rooftops. The front window curves down over the nose of the train."
+    },
+    {
+      "at": 8.69,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "The carriage is packed shoulder to shoulder. In her pink cardigan, Yukari grips a triangular strap overhead. She turns her head towards the window. Light washes across her face."
+    },
+    {
+      "at": 27.42,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "The train curves out over brilliant blue water. From high above, the white roof runs like a ribbon down the middle of the track. Gulls glide alongside it, wings spread, then peel away."
+    },
+    {
+      "at": 35.61,
+      "down": 0.34,
+      "up": 0.31,
+      "text": "Beyond the window a long white bridge runs low across the sea on slender piers. At the far end, a cluster of tall buildings stands out against the clouds."
+    },
+    {
+      "at": 43.94,
+      "down": 0.3,
+      "up": 0.27,
+      "text": "You walk beside Yukari along a broad brick path under pink cherry blossom. Students in dark uniforms pass in both directions. A girl with a high ponytail rides past on a bicycle with a basket on the front."
+    },
+    {
+      "at": 47.39,
+      "down": 0.3,
+      "up": 0.25,
+      "text": "Yukari glances back, then runs on ahead. Between the open iron gates she spins round to face you, her schoolbag swinging out to one side."
+    },
+    {
+      "at": 54.4,
+      "down": 0.25,
+      "up": 0.22,
+      "text": "Framed by two rows of flowering trees, Yukari tips her head to one side and smiles, eyes closed."
+    }
+  ]
+}

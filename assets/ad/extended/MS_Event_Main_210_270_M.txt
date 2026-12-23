@@ -1,0 +1,12 @@
+#length 66.07
+6.53	0.18	0.14	Your friends stand scattered among bare trees and double street lamps by a round building. They turn this way and that in the green light. Fuuka looks up, mouth open.
+10.04	0.24	0.16	Behind her, Yukari turns sharply and tips her head back too.
+17.97	0.34	0.31	Beyond them, dark against the clouds, Tartarus still stands. Stairways corkscrew up past great wheels and rows of arches. Right above the tip of the tallest spire hangs a round yellow moon.
+24.42	0.34	0.31	A ring of light ripples out from the moon. The sky turns from green to deep blue. The spires blaze white at the tips and sparks stream up off them.
+33.28	0.34	0.31	The white glare travels down the walls in long strips. Whole sections of the tower flicker out, leaving the school grounds in plain view below, right down to the centre circle on the pitch.
+39.21	0.34	0.31	Blue light falls on Ken's upturned face, then on Akihiko, a square plaster above one eyebrow. Dark lower storeys of the tower still jut up above the treetops.
+44.38	0.34	0.31	Yukari gazes up, eyes wide, her quiver sticking up over her shoulder. Mitsuru stands beside her, chin raised, her long red hair lifting away from her back.
+50.03	0.34	0.31	A brilliant band slides down the rest of the tower. Above it, thousands of tiny points of light hang in the air.
+55.16	0.33	0.29	Aigis looks across the courtyard, Junpei just behind her. Between the tall columns of the school entrance, there's a single figure at the foot of the steps.
+58.22	0.34	0.31	It's you. You stand facing them with your arms loose at your sides, your head bowed and your fringe hanging over your face.
+65.67	0.19	0.16	Aigis takes a step, then breaks into a run. The full moon shines white between the clouds. From high above, her long shadow trails across the blue paving stones behind her.

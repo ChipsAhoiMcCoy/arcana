@@ -29,6 +29,7 @@ static uint64_t g_step_start = 0;   // when the front step began (0 = not starte
 static uint32_t g_latched = 0;
 static bool g_vpad = false;
 static uint16_t g_real_buttons = 0, g_swallow = 0, g_swallow_prompt = 0;
+static std::atomic<uint16_t> g_prompt_buttons{0};
 static bool g_real_connected = false;
 static uint64_t g_polls = 0, g_synth_polls = 0;
 
@@ -157,12 +158,13 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
       // Here, as the game first reads the press: before anything the press makes the mod or the game say.
       if (st->Gamepad.wButtons & ~g_real_buttons) speech::player_pressed(false);
       g_real_buttons = st->Gamepad.wButtons;
-      st->Gamepad.wButtons &= ~(g_swallow | g_swallow_prompt);
+      st->Gamepad.wButtons &= ~g_swallow;
     } else {
       g_real_buttons = 0;
     }
     synth(mask, lx, ly, ry);
   }
+  if (!user && r != ERROR_SUCCESS && !mask) g_prompt_buttons = 0;
   bool active = mask || lx || ly || ry;
   if (r != ERROR_SUCCESS) {
     if (user != 0 || (!g_vpad && !active)) { g_layer[user] = core::PadLayer{}; return r; }
@@ -197,6 +199,14 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
   }
   bool layer_was = g_layer[user].on;
   layer_filter(g_layer[user], st->Gamepad, scanning);
+  if (!user) {
+    // A through release, including a press that closed the box on the previous frame.
+    static uint16_t swallowed = 0;
+    const uint16_t buttons = st->Gamepad.wButtons;
+    g_prompt_buttons = buttons;
+    swallowed = buttons & (g_swallow_prompt | swallowed);
+    st->Gamepad.wButtons &= ~swallowed;
+  }
   // Opening the layer is not moving on: a description being read goes on under it (speech::layer_opened).
   if (user == 0 && g_layer[user].on && !layer_was) speech::layer_opened();
   // A battle target list's end (block_ends) is hidden from the game only, after the layer has read the pad: hidden
@@ -231,6 +241,7 @@ static void set_vpad_connected(bool on) {
   g_vpad = on;
   if (was != on) announce_device_change();
 }
+uint16_t prompt_buttons() { return g_prompt_buttons; }
 uint16_t real_buttons() { return g_real_buttons; }
 void set_swallow(uint16_t m) { g_swallow = m; }
 void set_swallow_prompt(uint16_t m) { g_swallow_prompt = m; }

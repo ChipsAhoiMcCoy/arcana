@@ -16,10 +16,13 @@ struct Clock {
   bool battle = false;   // a battle's own scene (a boss's entrance, a first summon): event too
   // a Theurgy's scene (battle too): timed like a movie, its descriptions between its shouts, under the movies' setting
   bool theurgy = false;
+  bool atom = false;   // Event movies use Atom sound cues instead of a muxed soundtrack
 };
 // A description's box holds the movie or scene paused (or has just let it go): the pause is the mod's, not the
 // player's (the movie screen says nothing of it).
 bool holding();
+bool extended_event();   // an extended movie is bound to its story sequence
+bool movie_box_up();
 bool box_up();       // a scene description's box is up (it waits for Enter, Space or A)
 // The review key on a box: its description said again, by the screen reader or the narrator. False: no box up.
 bool repeat_box();

@@ -16,34 +16,24 @@ any screen in seconds and checking what the mod says on it, from src/devtools.cp
 
 From git bash, call routes through p3.py without the leading slash: `python tools/p3.py get "open?screen=config"`.
 
-## Extended movie preview
+## Extended movie descriptions
 
-In a dedicated `P3A_NOFOCUS` dev game with English voices, `/ad/extended?arm=1` prepares a single playback of
-movie 8. It requires three local files beside the dev DLL in `extended/`, all named `MS_Event_Main_140_170_M`
-with suffixes `.wav` (mono narration), `.stereo.wav` (retimed movie sound) and `.holds` (one pair per line,
-original picture position and extra duration in 48 kHz sample frames). Keep these files out of assets and Git.
-The two tracks must have equal duration, the original 3,095,904 frames plus the sum of the holds.
+In a muted developer game, enable Movies and set `/settings?set=extended_movies&v=1`.
+The same setting works in release builds. From a parked title screen,
+`/flow/run?cmd=MOVIE_PLAY&args=8` starts a movie without loading a save.
+For movies embedded in an event, run the actual event from a settled field
+so the outer sequence plays its sound and subtitles.
 
-From the idle title save list, `/flow/run?cmd=MOVIE_PLAY&args=8` starts the movie without loading a save.
-Use `/ad/extended` for progress. During an automatic hold the picture stays still and the audio continues.
-`?pause` toggles a manual pause of both. `?stop` cancels the preview and returns control to ordinary descriptions.
-Completion reports the sample count and the largest clock difference while the picture was moving.
-The preview is off by default and excluded from release builds.
-
-### Screen reader pauses
-
-`/ad/fade?arm=1` selects a separate one-shot version of movie 8 for a dedicated dev session.
-It uses native movie audio and the same description boxes as 3D scenes. The picture and sound
-pause together. The screen reader reads each page and waits for Enter, Space or controller A.
-Review repeats the current page. Confirm during speech stops the reading and continues the movie.
-This preview always waits for confirmation and omits the usual page sounds.
-
-The local `extended/pages/beach.txt` has one line per page with the pause position, outgoing fade
-duration, incoming fade duration (all in seconds) and text, separated by spaces. Each page has two
-short stereo transitions, `N.out.wav` and `N.in.wav`, numbered from zero. These stay out of the repo.
-Use `/ad/fade` for the movie clock, confirmed page count, current box and volume multiplier.
-`?confirm` and `?review` operate on an open box only. `?stop` returns to ordinary playback.
-The two previews cannot be armed together.
+- `/ad/clock` reports Mana time and pause state. An automatic hold includes `box=1`.
+- `/ad/fade` reports the key, movie time, page index (-1 between pages), dry gain, original
+  volume and transition mixer progress. `idle` means the extended track is inactive.
+- `/ad/levels` reports frame counts and per-channel RMS since the last sample for
+  the movie decoder and the game's Atom output, before the Windows session mute.
+- `/ad/sequence` shows the outer clock, whether it is paused, held category count,
+  dip and current BGM, SE, event and battle voice levels.
+- Use the regular keys. `/key?k=0xdc` repeats, `/key?k=enter` or `/key?k=space` continues.
+  Check that the clock stays still across repeat and volume recovers after confirmation.
+  Restore the developer settings after the test.
 
 ## Open a screen: /open, /open/list, /close
 

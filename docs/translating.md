@@ -6,7 +6,7 @@ looked up, line by line, in a table for the player's language:
 - menus, hints and announcements (`src/core/strings.h`),
 - the area descriptions, the dialogue portraits, the looks of Personas and Shadows, the Social Link pictures,
   the outfits,
-- the audio description of the movies, story scenes and Theurgies (`assets/ad/*.txt`).
+- the audio description of the movies, story scenes and Theurgies (`assets/ad/*.txt` and `assets/ad/extended/*.txt`).
 
 In any language but English the audio descriptions are read by the screen reader: the recorded narrator speaks
 English only.

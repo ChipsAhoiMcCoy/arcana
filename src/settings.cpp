@@ -125,6 +125,7 @@ static const Def kDefs[Count] = {
   // the old on/off toggle is DescAudio.
   {"audio_description", strings::kSetAudioDescription, CatDescription, strings::kHelpAudioDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
    {strings::kOff, strings::kDescAudio, strings::kDescReader}},
+  {"extended_movies", strings::kSetExtendedMovies, CatDescription, strings::kHelpExtendedMovies, Unit::Toggle, {0, 1}, 0},
   // a Theurgy's scene in battle (ad.cpp), apart from the movies (the user's call, 2026-11-29), read by the screen reader
   // (2026-12-05). A file from before this row takes the Movies value, which Theurgies followed until then (load()); the
   // narrator's 1 of the old Off / narrator / screen reader row is on, its 2 (not offered) the default, on.

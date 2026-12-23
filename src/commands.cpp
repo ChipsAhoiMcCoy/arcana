@@ -81,7 +81,7 @@ static void screen_keys() {
   // A System notice, or a page a screen opened itself (a dictionary term), has no log, Auto or fast-forward; a System
   // question is answered yes or no.
   bool own = screens::current() && screens::current()->own_messages();
-  if (ad::box_up() && !over) k = strings::kSpaceContinues();
+  if (ad::box_up() && !over) k = ad::movie_box_up() ? strings::kMovieBoxKeys.c_str() : strings::kSpaceContinues();
   else if (m.blocking && !over) k = m.kind == "Tutorial" ? strings::kTutorialKeys() : !m.choices.empty() ? strings::kChooseKeys()
                     : m.kind == "System" && core::is_question(m.text) ? strings::kYesNoHint()
                     : m.kind == "System" || own ? strings::kSpaceContinues() : strings::kDialogueKeys();
