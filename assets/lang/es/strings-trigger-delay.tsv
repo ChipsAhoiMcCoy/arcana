@@ -1,0 +1,3 @@
+Trigger delay	Retardo de gatillos
+milliseconds	milisegundos
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Cuánto tiempo espera un gatillo al otro antes de actuar. Un retraso mayor facilita abrir la capa de controles del mando. Los toques rápidos se activan al soltar el gatillo.

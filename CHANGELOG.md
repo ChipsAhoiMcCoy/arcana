@@ -4,6 +4,8 @@
 
 ### Added
 
+- Trigger delay under Controls and help now applies to game actions and Arcana shortcuts alike. It defaults to 50 milliseconds and can be turned off or set to 25, 50, 75, 100 or 150 milliseconds. Quick taps act on release.
+
 - Filter the Item list in camp and battle by Recovery, Damage, Ailments, Support, Protection or Other. Tab and Shift+Tab (Page Down and Page Up, or tap RT and LT) cycle through the available filters and All Items. Each filter remembers your place while the list is open.
 
 ### Fixed

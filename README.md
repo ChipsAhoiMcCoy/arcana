@@ -75,7 +75,7 @@ Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the f
 - Menu: The controls of the screen you are on (like F1)
 - View: Mod settings (like F2)
 
-A single trigger reaches the game 0.15 seconds late (adjustable in the settings), so pressing both does not also dash or turn; a quick tap still works.
+A single trigger waits up to 50 milliseconds by default for the other trigger. If both are held during that time, only the mod layer opens. A quick tap acts as soon as you release it. Holding a trigger past the delay starts its usual action. Pulling the other trigger later still opens the layer, but the first action may already have started.
 
 In top-down mode (always on while you walk freely), the right stick no longer turns the camera while you walk. Push it toward a direction (up is north) to snap to the nearest point of interest that way: its name and distance are said ("Iwatodai Station, 8 meters"), or "nothing", and its sound repeats alone from where it is while you hold the stick, even with the sonar off. It speaks again when another point takes over. Press RT while on a point to walk there and use it, as Shift+Period does; that press does not dash.
 
@@ -89,7 +89,7 @@ Every menu (title, camp, shops, the Velvet Room, battle lists and the rest) is t
 - Enter or Space (A): Choose
 - Tab / Shift+Tab (RT / LT): On a page in sections (a Persona's status page, a member's Stats page), next / previous section with its title ("Stats, Strength 54, 1 of 5"). Page Down / Page Up do the same, also where Tab is the game's.
 - Tab / Shift+Tab: Next / previous panel, on screens with more than one
-- In the Item list in camp or battle, Tab or Page Down (tap RT) switches to the next filter. Shift+Tab or Page Up (tap LT) goes back. Release the trigger to switch. Holding both triggers still opens the mod controls.
+- In the Item list in camp or battle, Tab or Page Down (tap RT) switches to the next filter. Shift+Tab or Page Up (tap LT) goes back. These use the same trigger delay as other menus.
 - Backslash (triggers + X): The focused item in full, with its description
 - Ctrl+Down / Ctrl+Up (right stick down / up): Next / previous line of the focused row's details (see below)
 
@@ -184,6 +184,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 **Controls and help**
 
 - Menu animation speed: off, 4 times, 8 times, 16 times. While a menu is up (the camp menu, the Velvet Room, shops, the save list and the other menus the mod reads), the game runs that many times faster while the menu is busy, so menus open, close and change sooner and take your keys sooner. A menu waiting for your key runs at normal speed, so idle lines (Igor's, the shopkeepers') keep their pace. The game's menu sounds still play, and the characters on screen (the hero at the fusion table, the camp's party) move at their normal speed. In battle only a menu's opening is sped, before it takes your keys: the command wheel as a turn starts (the game holds its keys for a third of a second) and the battle's lists as they open (the Theurgy list's opening took almost a second); every attack, skill and enemy action keeps its normal speed. After the fight, Shuffle Time and the victory screen are sped while they animate (the cards dealing and playing their effects, the results pages sliding in), and run at normal speed while they wait for your key. Story scenes (the fusion's own scene included) and conversations keep their normal speed, except a game over once you end its poem: the fade and the list of what to do open at the menu speed. 16 times by default
+- Trigger delay lets you choose Off, 25, 50 (default), 75, 100 or 150 milliseconds. It applies to game controls, menu sections, item filters and RT while scanning with the right stick. Choose a longer delay if pressing both triggers sometimes activates a single trigger first. Off makes single triggers act immediately.
 - Mod keys: Space or Enter (A) opens the list of the mod's keys, where you can change them (below)
 
 **Language**

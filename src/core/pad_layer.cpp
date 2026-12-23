@@ -8,6 +8,49 @@ void PadLayer::buttons(uint32_t s, uint32_t pressed, uint64_t now, PadLayerOutpu
   if (held && (s & held) && now >= repeat_at) { out.add((uint16_t)held, true, on); repeat_at = now + 130; }
 }
 
+// Decide once, at the first poll that sees the delay expire or the trigger released. A second trigger
+// before delivery cancels the pending press in filter(), even if the poll also crosses the deadline.
+void PadLayer::triggers(PadState& g, uint32_t trig, uint32_t pressed, uint64_t now, const PadLayerOptions& o, PadLayerOutput& out) {
+  auto destination = [&](uint32_t bit) {
+    if (o.claim_taps) return Destination::Menu;
+    return bit == kPadRT && o.scanning ? Destination::Scan : Destination::Game;
+  };
+  auto resolve = [&] {
+    uint8_t& value = pending == kPadLT ? g.lt : g.rt;
+    if (destination(pending) != owner) {
+      // A screen took or released the triggers during the wait. Never redirect the held press.
+      hidden |= pending & trig;
+    } else {
+      if (value > peak) peak = value;
+      if ((trig & pending) && now - pressed_at < o.delay_ms) {
+        value = 0;
+        return;
+      }
+      out.trigger = true;
+      if (owner == Destination::Game) {
+        // A quick tap ended before the game saw it. Deliver its actual pull for one poll, then
+        // return to the live analog value. A held trigger passes through until released.
+        if (value <= kTriggerPress) value = peak;
+      } else {
+        if (owner == Destination::Scan) out.scan_go = true;
+        else out.tap = pending == kPadLT ? -1 : 1;
+        hidden |= pending & trig;
+        value = 0;
+      }
+    }
+    pending = 0;
+  };
+  if (pending) resolve();
+  // Releasing one trigger and pressing the other can be reported together.
+  if (uint32_t t = pressed & kPadTriggers & ~hidden) {
+    pending = t;
+    owner = destination(t);
+    pressed_at = now;
+    peak = 0;
+    resolve();  // Off delivers immediately.
+  }
+}
+
 void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLayerOutput& out) {
   // A trigger counts as held where the game counts it pressed (Unreal's XInput reader: past
   // XINPUT_GAMEPAD_TRIGGER_THRESHOLD, 30 of 255) and until it falls under 15 (no flicker at the threshold).
@@ -17,11 +60,7 @@ void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLa
   uint32_t s = g.buttons | trig, pressed = s & ~prev;
   hidden &= s;   // released: no longer hidden
   bool both = (s & kPadTriggers) == kPadTriggers;
-  if (o.modal || both || !o.claim_taps || !o.tap_on_release) pending_tap = 0;
-  if (pending_tap && !(trig & pending_tap)) {
-    out.tap = pending_tap == kPadLT ? -1 : 1;
-    pending_tap = 0;
-  }
+  if (o.modal || both) pending = 0;
   if (o.modal) {
     // A mod menu: the game sees nothing (sticks included); each new button goes to the menu. Triggers still held
     // when it closes count as the layer already open, so closing it from the layer does not announce the layer again.
@@ -42,14 +81,7 @@ void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLa
     buttons(s, pressed, now, out);
   } else {
     held = 0;
-    // A claimed lone trigger is the caller's tap on its press (an analog trigger takes a while to travel back), hidden
-    // from the game until let go. A lone trigger is never held back otherwise: the game has it at once (the user's
-    // call, 2026-11-28: the trigger delay cost every trigger press more than a stray one ever did).
-    if (uint32_t t = pressed & kPadTriggers & ~hidden; o.claim_taps && t && !(s & kPadTriggers & ~t)) {
-      if (o.tap_on_release) pending_tap = t;
-      else out.tap = t == kPadLT ? -1 : 1;
-      hidden |= t;
-    }
+    triggers(g, trig, pressed, now, o, out);
   }
   prev = s;
   g.buttons &= ~(uint16_t)(hidden & 0xFFFF);

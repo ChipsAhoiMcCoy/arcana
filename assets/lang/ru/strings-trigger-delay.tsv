@@ -1,0 +1,3 @@
+Trigger delay	Задержка триггера
+milliseconds	миллисекунд
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Сколько времени один триггер ждёт нажатия другого перед действием. Чем дольше задержка, тем проще открыть слой управления мода. При коротком нажатии действие выполняется сразу при отпускании.

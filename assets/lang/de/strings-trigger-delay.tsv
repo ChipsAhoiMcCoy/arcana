@@ -1,0 +1,3 @@
+Trigger delay	Trigger-Verzögerung
+milliseconds	Millisekunden
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Wie lange ein Trigger auf den anderen wartet, bevor er reagiert. Eine längere Verzögerung erleichtert das Öffnen der Controller-Ebene. Kurzes Antippen wirkt beim Loslassen.

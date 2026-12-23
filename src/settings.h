@@ -11,7 +11,7 @@ enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles,
           AudioDescription, TheurgyDescription, SceneDescription,
           MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
-          MenuSpeed, Language, CheckUpdates, Count };
+          MenuSpeed, TriggerDelay, Language, CheckUpdates, Count };
 int get(Id id);   // the value: 0/1, meters, percent, milliseconds or a choice's index
 inline bool on(Id id) { return get(id) != 0; }
 // VoicedLines: what the screen reader does with a line the game voices.

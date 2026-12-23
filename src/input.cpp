@@ -19,6 +19,7 @@
 #include <intrin.h>
 #include <cstdlib>
 #include <cmath>
+#include <chrono>
 
 namespace p3a::input {
 struct Step { uint32_t mask; float lx, ly; unsigned hold_ms, gap_ms; float ry = 0; };
@@ -70,20 +71,19 @@ static std::map<std::string, uint64_t> g_callers;
 static std::string module_of(void* p);
 // ---- the mod layer: both triggers held turn the controller into the mod's keys (keys::bind_pad) ----
 // While both triggers are down the game sees neither trigger nor any button (the sticks still walk); a button pressed
-// then runs its mod key, the D-pad repeating while held. A trigger pressed alone is the game's at once, so the first
-// trigger of a two-trigger press reaches the game too (RT dashes, LT shifts the turn in battle): no delay holds it
-// back (removed 2026-11-28, the user's call). Anything held when the layer closes stays hidden until it is released. The state machine is core::PadLayer (engine-free, unit-tested); this file
-// reads the pad and the clock for it and hands its events on.
+// then runs its mod key, the D-pad repeating while held. core::PadLayer handles the trigger delay for game
+// presses, section and filter changes, and the right-stick scanner before any of them see the press.
 static core::PadLayer g_layer[4];
 static std::mutex g_layer_mu;
 static std::vector<core::PadLayerEvent> g_layer_events;   // button 0 = the layer opened
 static std::atomic<bool> g_layer_open{false};
 static std::atomic<bool> g_modal{false};   // a mod menu has the controller (set_modal)
-static std::atomic<bool> g_claim_taps{false}, g_tap_on_release{false};
+static std::atomic<unsigned> g_trigger_delay{core::kDefaultTriggerDelay};
+void set_trigger_delay(unsigned ms) { g_trigger_delay = ms; }
+static std::atomic<bool> g_claim_taps{false};
 static std::atomic<int> g_tap{0};
-void claim_trigger_taps(bool on, bool on_release) {
-  if (!on || g_tap_on_release != on_release) g_tap = 0;
-  g_tap_on_release = on_release;
+void claim_trigger_taps(bool on) {
+  if (!on) g_tap = 0;
   g_claim_taps = on;
 }
 int take_trigger_tap() { return g_tap.exchange(0); }
@@ -103,7 +103,6 @@ static std::atomic<bool> g_stick_trigger{false};
 bool take_stick_trigger() { return g_stick_trigger.exchange(false); }
 // Past topdown.cpp's kScanDeadzone (0.55 of the travel), where the scan is on a point.
 constexpr float kStickTriggerZone = 0.55f * 32767.0f;
-constexpr uint8_t kTriggerDown = XINPUT_GAMEPAD_TRIGGER_THRESHOLD;
 void right_stick(float& x, float& y) {
   int v = g_rstick_xy;
   x = (float)(int16_t)(v & 0xFFFF) / 32767.0f;
@@ -117,15 +116,20 @@ static void layer_event(const core::PadLayerEvent& e) { std::lock_guard lk(g_lay
 
 // One polled state through the layer: the game's copy is rewritten, the layer's buttons become events for tick(),
 // and a lone trigger a menu with sections claimed (slot 0 only) becomes its tap.
-static void layer_filter(core::PadLayer& L, XINPUT_GAMEPAD& g) {
+static void layer_filter(core::PadLayer& L, XINPUT_GAMEPAD& g, bool scanning) {
   core::PadState s{g.wButtons, g.bLeftTrigger, g.bRightTrigger, g.sThumbLX, g.sThumbLY, g.sThumbRX, g.sThumbRY};
   core::PadLayerOptions o;
   o.modal = g_modal || g_pad_capture;
   o.modal_layer = g_pad_capture && !g_modal;
   o.claim_taps = g_claim_taps && &L == &g_layer[0];
-  o.tap_on_release = g_tap_on_release;
+  o.scanning = scanning;
+  o.delay_ms = g_trigger_delay;
   core::PadLayerOutput out;
-  L.filter(s, GetTickCount64(), o, out);
+  using namespace std::chrono;
+  L.filter(s, duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count(), o, out);
+  // A possible chord does not interrupt speech. Count the pull when its action reaches the player.
+  if (out.trigger && &L == &g_layer[0]) speech::trigger_pulled(false);
+  if (out.scan_go) g_stick_trigger = true;
   for (int i = 0; i < out.count; ++i) layer_event(out.events[i]);
   if (out.tap) g_tap = out.tap;
   g.wButtons = s.buttons;
@@ -153,18 +157,6 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
       // Here, as the game first reads the press: before anything the press makes the mod or the game say.
       if (st->Gamepad.wButtons & ~g_real_buttons) speech::player_pressed(false);
       g_real_buttons = st->Gamepad.wButtons;
-      // A trigger is analog: pulled past the game's threshold, it is a press too (RT opened Theurgy and its title
-      // queued, as if the game had opened the list by itself: the player's report, 2026-12-09). One pulled while the
-      // other is held (or with it, in one poll) opens the mod layer: not counted, and the first is taken back when the
-      // layer opens (below).
-      // A trigger held through /pad?hold (dev only: nothing of the mod's latches one) is a hand on it too.
-      static bool lt_was = false, rt_was = false;
-      uint32_t dev_held;
-      { std::lock_guard lk(g_mu); dev_held = g_latched; }
-      bool lt = st->Gamepad.bLeftTrigger > kTriggerDown || (dev_held & 0x10000), rt = st->Gamepad.bRightTrigger > kTriggerDown || (dev_held & 0x20000);
-      if (lt && !lt_was) speech::trigger_pulled(rt_was);
-      if (rt && !rt_was) speech::trigger_pulled(lt);
-      lt_was = lt; rt_was = rt;
       st->Gamepad.wButtons &= ~(g_swallow | g_swallow_prompt);
     } else {
       g_real_buttons = 0;
@@ -185,19 +177,13 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
     if (lx || ly) { st->Gamepad.sThumbLX = (SHORT)(lx * 32767); st->Gamepad.sThumbLY = (SHORT)(ly * 32767); }
     if (ry) st->Gamepad.sThumbRY = (SHORT)(ry * 32767);
   }
+  bool scanning = false;
   if (user == 0) {
     // A flick: past 20000 and more up or down than sideways; it counts again once back under 10000.
     static bool flicked = false;
     int y = st->Gamepad.sThumbRY, x = st->Gamepad.sThumbRX;
     if (flicked && std::abs(y) < 10000) flicked = false;
-    // RT with the top-down scan's stick held: the mod's, from its press until it is let go.
-    static bool rt_was = false, rt_mine = false;
-    const bool rt = st->Gamepad.bRightTrigger > kTriggerDown;
-    const bool scanning = (g_claim_rstick & (1 << (int)StickClaim::TopDown)) && std::hypot((float)x, (float)y) > kStickTriggerZone;
-    if (rt && !rt_was && scanning && !g_layer_open && st->Gamepad.bLeftTrigger <= kTriggerDown) { rt_mine = true; g_stick_trigger = true; }
-    if (!rt) rt_mine = false;
-    rt_was = rt;
-    if (rt_mine) st->Gamepad.bRightTrigger = 0;
+    scanning = (g_claim_rstick & (1 << (int)StickClaim::TopDown)) && std::hypot((float)x, (float)y) > kStickTriggerZone;
     if (g_claim_rstick) {
       if (!flicked && std::abs(y) > 20000 && std::abs(y) > std::abs(x)) {
         flicked = true;
@@ -210,7 +196,7 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
     }
   }
   bool layer_was = g_layer[user].on;
-  layer_filter(g_layer[user], st->Gamepad);
+  layer_filter(g_layer[user], st->Gamepad, scanning);
   // Opening the layer is not moving on: a description being read goes on under it (speech::layer_opened).
   if (user == 0 && g_layer[user].on && !layer_was) speech::layer_opened();
   // A battle target list's end (block_ends) is hidden from the game only, after the layer has read the pad: hidden

@@ -1,0 +1,3 @@
+Trigger delay	Délai des gâchettes
+milliseconds	millisecondes
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Temps pendant lequel une gâchette attend l’autre avant d’agir. Un délai plus long facilite l’ouverture des commandes de la manette du mod. Un appui bref agit dès le relâchement.

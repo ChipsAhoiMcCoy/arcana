@@ -332,10 +332,10 @@ void pad_button(uint16_t b) {
 }
 void pad_tick(bool on) {
   static bool swallowing = false;
-  // Section jumps fire on press. Filters wait for release so a layer chord leaves the list alone.
+  // Section jumps and item filters share the same single-trigger timing.
   bool filters = on && item_list();
   bool taps = filters || (on && sections() && !triggers_are_game());
-  input::claim_trigger_taps(taps, filters);
+  input::claim_trigger_taps(taps);
   if (!on) {
     if (swallowing) { input::set_swallow(0); swallowing = false; }
     g_pad_held = 0;

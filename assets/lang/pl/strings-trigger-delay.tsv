@@ -1,0 +1,3 @@
+Trigger delay	Opóźnienie spustów
+milliseconds	milisekund
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Jak długo jeden spust czeka na drugi przed wykonaniem akcji. Dłuższe opóźnienie ułatwia otwieranie warstwy sterowania. Krótkie naciśnięcie działa po puszczeniu spustu.

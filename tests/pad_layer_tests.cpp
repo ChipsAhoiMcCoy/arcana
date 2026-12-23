@@ -1,4 +1,4 @@
-// The controller's mod layer: both triggers open it, a lone trigger is the game's at once (or a menu's tap),
+// The controller's mod layer: both triggers open it, one delay covers game and mod triggers,
 // a held button repeats, and a mod menu takes the whole controller.
 #include "doctest.h"
 #include <cstdint>
@@ -107,11 +107,13 @@ TEST_CASE("pad layer: one trigger still held when the layer closes stays hidden 
   p.poll(500, 0, 255, 0);
   CHECK(p.seen.lt == 0);
   p.poll(510, 0, 0, 0);
-  CHECK(p.poll(520, 0, 255, 0).lt == 255);   // a new press: the game's at once
+  CHECK(p.poll(520, 0, 255, 0).lt == 0);     // a new press starts its own window
+  CHECK(p.poll(570, 0, 255, 0).lt == 255);
 }
 
-TEST_CASE("pad layer: a lone trigger is the game's at once, with no hold-back") {
+TEST_CASE("pad layer: Off delivers a lone trigger immediately") {
   Pad p;
+  p.opt.delay_ms = 0;
   CHECK(p.poll(0, 0, 0, 255).rt == 255);
   CHECK(p.poll(400, 0, 0, 255).rt == 255);
   CHECK(p.poll(410, 0, 0, 0).rt == 0);       // let go: no replay
@@ -121,7 +123,8 @@ TEST_CASE("pad layer: a lone trigger is the game's at once, with no hold-back") 
 
 TEST_CASE("pad layer: the second trigger opens the layer and hides both from then on") {
   Pad p;
-  CHECK(p.poll(0, 0, 0, 255).rt == 255);     // the first one went to the game
+  CHECK(p.poll(0, 0, 0, 255).rt == 0);
+  CHECK(p.poll(50, 0, 0, 255).rt == 255);     // the first one already went to the game
   p.poll(80, 0, 255, 255);
   CHECK(p.layer.on);
   CHECK(p.events() == Events{{0, false}});
@@ -129,8 +132,9 @@ TEST_CASE("pad layer: the second trigger opens the layer and hides both from the
   CHECK(p.seen.rt == 0);
 }
 
-TEST_CASE("pad layer: a claimed lone trigger is a tap on its press, and never the game's") {
+TEST_CASE("pad layer: Off also delivers a menu tap on press") {
   Pad p;
+  p.opt.delay_ms = 0;
   p.opt.claim_taps = true;
   p.poll(0, 0, 255, 0);
   CHECK(p.out.tap == -1);                    // LT
@@ -215,31 +219,111 @@ TEST_CASE("pad layer: a button held when a mod menu closes stays hidden from the
   CHECK(p.poll(30, kB).buttons == kB);
 }
 
-TEST_CASE("item filters change once on release and never on a two-trigger chord") {
+TEST_CASE("the default 50 ms window applies to game triggers, menu taps and scanner RT") {
   Pad p;
-  p.opt.claim_taps = p.opt.tap_on_release = true;
-  CHECK(p.poll(0, 0, 0, 255).rt == 0);
-  CHECK(p.out.tap == 0);
-  p.poll(50, 0, 0, 18);
-  CHECK(p.out.tap == 0);
-  p.poll(70, 0);
-  CHECK(p.out.tap == 1);
-  p.poll(80, 0);
-  CHECK(p.out.tap == 0);
-  CHECK(p.poll(90, 0, 255).lt == 0);
-  p.poll(100, 0);
-  CHECK(p.out.tap == -1);
-  p.poll(120, 0, 255);
-  CHECK(p.out.tap == 0);
-  p.poll(500, 0, 255, 255);
-  CHECK(p.layer.on);
-  CHECK(p.out.tap == 0);
-  p.poll(700, 0, 255);
-  CHECK(p.out.tap == 0);
-  p.poll(800, 0);
-  CHECK(p.out.tap == 0);
-  p.poll(900, 0, 255);
+  CHECK(p.opt.delay_ms == 50);
+  for (unsigned delay : {25u, 50u, 75u, 100u, 150u}) {
+    p.opt.delay_ms = delay;
+    for (int mode : {0, 1, 2}) {
+      p.opt.claim_taps = mode == 1;
+      p.opt.scanning = mode == 2;
+      CHECK(p.poll(1000, 0, 0, 90).rt == 0);
+      CHECK_FALSE(p.out.trigger);
+      CHECK(p.poll(1000 + delay - 1, 0, 0, 200).rt == 0);
+      CHECK_FALSE(p.out.trigger);
+      CHECK(p.out.tap == 0);
+      CHECK_FALSE(p.out.scan_go);
+      p.poll(1000 + delay, 0, 0, 180);
+      CHECK(p.out.trigger);
+      CHECK(p.seen.rt == (mode == 0 ? 180 : 0));
+      CHECK(p.out.tap == (mode == 1 ? 1 : 0));
+      CHECK(p.out.scan_go == (mode == 2));
+      CHECK(p.poll(1300, 0, 0, 110).rt == (mode == 0 ? 110 : 0));
+      CHECK_FALSE(p.out.trigger);
+      CHECK_FALSE(p.out.scan_go);
+      CHECK(p.out.tap == 0);
+      CHECK(p.poll(1500, 0).rt == 0);
+      CHECK_FALSE(p.out.trigger);
+    }
+  }
+}
+
+TEST_CASE("quick taps are delivered on release, even across a long gap between polls") {
+  for (int release : {12, 50, 73}) {
+    Pad p;
+    CHECK(p.poll(0, 0, 80).lt == 0);
+    CHECK(p.poll(10, 0, 200).lt == 0);
+    CHECK(p.poll(release, 0).lt == 200);
+    CHECK(p.out.trigger);
+    CHECK(p.poll(100, 0).lt == 0);
+    CHECK_FALSE(p.out.trigger);
+    p.opt.claim_taps = true;
+    p.poll(110, 0, 255);
+    CHECK(p.out.tap == 0);
+    CHECK(p.poll(110 + release, 0).lt == 0);
+    CHECK(p.out.tap == -1);
+    p.poll(200, 0);
+    CHECK(p.out.tap == 0);
+  }
+}
+
+TEST_CASE("either trigger can start a chord without a stray menu, scanner or game action") {
+  for (int mode : {0, 1, 2}) {
+    for (bool right : {true, false}) {
+      Pad p;
+      p.opt.claim_taps = mode == 1;
+      p.opt.scanning = mode == 2;
+      p.poll(0, 0, right ? 0 : 255, right ? 255 : 0);
+      CHECK_FALSE(p.out.trigger);
+      p.poll(49, kA, 255, 255);
+      CHECK(p.layer.on);
+      CHECK(p.events() == Events{{0, false}, {kA, false}});
+      CHECK_FALSE(p.out.trigger);
+      CHECK_FALSE(p.out.scan_go);
+      CHECK(p.out.tap == 0);
+      CHECK(p.seen.lt == 0);
+      CHECK(p.seen.rt == 0);
+      p.poll(80, 0, 0, 255);
+      CHECK(p.seen.rt == 0);
+      CHECK_FALSE(p.out.trigger);
+      p.poll(110, 0);
+      CHECK_FALSE(p.out.trigger);
+    }
+  }
+}
+
+TEST_CASE("a pending trigger cannot follow a menu or scan into another action") {
+  Pad p;
+  p.opt.claim_taps = true;
+  p.poll(0, 0, 255);
   p.opt.claim_taps = false;
-  p.poll(950, 0);
-  CHECK(p.out.tap == 0);
+  CHECK(p.poll(60, 0, 255).lt == 0);
+  CHECK_FALSE(p.out.trigger);
+  p.poll(70, 0);
+  p.opt.scanning = true;
+  p.poll(80, 0, 0, 255);
+  p.opt.scanning = false;
+  CHECK(p.poll(130, 0, 0, 255).rt == 0);
+  CHECK_FALSE(p.out.trigger);
+  p.poll(140, 0);
+  p.poll(150, 0, 255);
+  p.opt.modal = true;
+  p.poll(160, 0, 255);
+  p.opt.modal = false;
+  CHECK(p.poll(250, 0, 255).lt == 0);
+  CHECK_FALSE(p.out.trigger);
+}
+
+TEST_CASE("scanner taps respect Off and a quick release, and LT stays available to the game") {
+  Pad p;
+  p.opt.scanning = true;
+  p.poll(0, 0, 0, 255);
+  CHECK(p.poll(15, 0).rt == 0);
+  CHECK(p.out.scan_go);
+  p.opt.delay_ms = 0;
+  CHECK(p.poll(55, 0, 0, 255).rt == 0);
+  CHECK(p.out.scan_go);
+  p.poll(65, 0);
+  CHECK(p.poll(75, 0, 180).lt == 180);
+  CHECK_FALSE(p.out.scan_go);
 }

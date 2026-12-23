@@ -1,0 +1,3 @@
+Trigger delay	トリガーの待ち時間
+milliseconds	ミリ秒
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	片方のトリガーを押してから、もう片方が押されるのを待つ時間です。長くすると、コントローラーでMODの操作レイヤーを開きやすくなります。短く押すと、離した時点で動作します。

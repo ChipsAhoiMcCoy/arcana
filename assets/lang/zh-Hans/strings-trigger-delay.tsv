@@ -1,0 +1,3 @@
+Trigger delay	扳机键延迟
+milliseconds	毫秒
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	按下一个扳机后，等待另一个扳机按下的时间。延迟越长，越容易打开手柄操作层。快速轻按时，松开扳机就会执行操作。

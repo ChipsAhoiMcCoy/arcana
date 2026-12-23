@@ -1,0 +1,3 @@
+Trigger delay	Tetik gecikmesi
+milliseconds	milisaniye
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Bir tetik çalışmadan önce diğerini ne kadar bekler. Daha uzun bir gecikme, kontrolcü katmanını açmayı kolaylaştırır. Kısa basışlarda tetik bırakıldığında işlem yapılır.

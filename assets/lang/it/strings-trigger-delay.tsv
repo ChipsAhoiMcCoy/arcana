@@ -1,0 +1,3 @@
+Trigger delay	Ritardo dei grilletti
+milliseconds	millisecondi
+How long one trigger waits for the other before acting. A longer delay makes it easier to open the controller layer. Quick taps act on release.	Quanto tempo un grilletto attende l'altro prima di agire. Un ritardo maggiore facilita l'accesso ai comandi della mod sul controller. Le pressioni brevi hanno effetto al rilascio.

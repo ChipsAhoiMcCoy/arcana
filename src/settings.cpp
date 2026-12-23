@@ -2,6 +2,7 @@
 #include "audio.h"
 #include "core/graph_builder.h"
 #include "core/navigator.h"
+#include "core/pad_layer.h"
 #include "core/settings_text.h"
 #include "core/sonar_cues.h"
 #include "core/speech_text.h"
@@ -35,7 +36,7 @@
 #include <vector>
 
 namespace p3a::settings {
-enum class Unit { Toggle, Meters, Percent, Choice };
+enum class Unit { Toggle, Meters, Percent, Milliseconds, Choice };
 // The menu's categories (the user's call, 2026-11-11: one list of 27 rows had grown too long). Each is a stop of its
 // own: a short list with its own positions, its name said on landing; Tab / Shift+Tab (Page Down / Page Up, RB / LB)
 // go to the next / previous one, wrapping. A row names its category, so the table's order stays the file's.
@@ -142,6 +143,9 @@ static const Def kDefs[Count] = {
   // default (the user's call, 2026-11-30)
   {"menu_speed", strings::kSetMenuSpeed, CatControls, strings::kHelpMenuSpeed, Unit::Choice, {0, 1, 2, 3}, 3,
    {strings::kOff, strings::kSpeed4, strings::kSpeed8, strings::kSpeed16}},
+  // A new key keeps the former 150 ms default in old files from overriding the shorter window.
+  {"trigger_delay_ms", strings::kSetTriggerDelay, CatControls, strings::kHelpTriggerDelay, Unit::Milliseconds,
+   {0, 25, 50, 75, 100, 150}, core::kDefaultTriggerDelay},
   // the mod's own lines: the game's language, or one chosen (core::lang::Code + 1; language.cpp). Each language named
   // in itself.
   {"language", strings::kSetLanguage, CatLanguage, strings::kHelpLanguage, Unit::Choice, {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 0,
@@ -175,6 +179,7 @@ static void apply(Id id) {
   if (id == SonarVolume) audio::set_bus_volume(audio::Bus::Sonar, g_value[id] / 100.0f);
   if (id == WallVolume) audio::set_bus_volume(audio::Bus::Walls, g_value[id] / 100.0f);
   if (id == DescriptionVolume) audio::set_bus_volume(audio::Bus::Narration, g_value[id] / 100.0f);
+  if (id == TriggerDelay) input::set_trigger_delay(g_value[id]);
   if (id == Language) language::apply(g_value[id]);
 }
 
@@ -220,6 +225,7 @@ static std::string label(Id id) {
     case Unit::Toggle: return v ? strings::kOn.c_str() : strings::kOff.c_str();
     case Unit::Meters: return core::meters((float)v);
     case Unit::Percent: return strings::count(v, strings::kPercent);
+    case Unit::Milliseconds: return v ? strings::count(v, strings::kMilliseconds) : std::string(strings::kOff);
     case Unit::Choice:
       // another language than English has no narrator: its descriptions go to the screen reader (ad.cpp)
       if (!core::lang::english() && id == AudioDescription && v == DescAudio) return strings::kDescReader.c_str();
