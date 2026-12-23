@@ -89,15 +89,17 @@ Every menu (title, camp, shops, the Velvet Room, battle lists and the rest) is t
 - Enter or Space (A): Choose
 - Tab / Shift+Tab (RT / LT): On a page in sections (a Persona's status page, a member's Stats page), next / previous section with its title ("Stats, Strength 54, 1 of 5"). Page Down / Page Up do the same, also where Tab is the game's.
 - Tab / Shift+Tab: Next / previous panel, on screens with more than one
-- In the Item list in camp or battle, Tab or Page Down (tap RT) switches to the next filter. Shift+Tab or Page Up (tap LT) goes back. These use the same trigger delay as other menus.
+- When item filters are available in camp or battle, Tab or Page Down (tap RT) switches to the next filter. Shift+Tab or Page Up (tap LT) goes back. These use the same trigger delay as other menus.
 - Backslash (triggers + X): The focused item in full, with its description
 - Ctrl+Down / Ctrl+Up (right stick down / up): Next / previous line of the focused row's details (see below)
 
 Everything else (C to go back, Q and E for pages) is the game's, and if the game moves its highlight (stick, mouse, page change) the mod follows.
 
-**Item filters.** Cycle through All Items, Recovery (HP, SP and revival), Damage, Ailments (inflict or cure), Support (buffs, debuffs and charge effects), Protection (reflecting barriers) and Other. Empty filters are skipped and the list wraps. An item can appear in several filters. Up and Down move through the matches in game order. Arcana reads your position among those matches and moves the game's highlight to the same item. The on-screen list stays intact.
+**Item filters.** Arcana offers filters only when they can narrow the list. In categories like Skill Cards, Arcana skips "All Items" and reads the first item after the category name. F1 only lists filter controls when you can use them.
 
-Each filter remembers your place while you browse. Canceling target selection returns to the same filter. Closing Items or changing the camp category with Q and E (LB and RB) resets to All Items in that category.
+Cycle through All Items, Recovery (HP, SP and revival), Damage, Ailments (inflict or cure), Support (buffs, debuffs and charge effects), Protection (reflecting barriers) and Other. The list wraps, skipping effects that match every item or none. An item can appear in several filters. Up and Down move through the matches in game order. Arcana reads your position among those matches and moves the game's highlight to the same item. The on-screen list stays intact.
+
+Each filter remembers your place while you browse. Canceling target selection returns to the same filter. Closing Items or changing the camp category with Q and E (LB and RB) clears the filter.
 
 **Details.** Every item, skill, piece of gear and setting reads its description right after its name, cost or count and position: "Mediarama, 16 SP, 2 of 2, Moderately restores party's HP." This covers the camp menu's entries and help lines; items and skills in the camp menu, in battle and in fusion inheritance; Equip's gear; skills on a Persona's status page; and Config's settings. The details keys read it again. The details keys also walk what is too long to say on every move: whoever is in focus in battle (HP, SP, ailments, affinities), a party member on the Stats list (Persona, stats, skills), and the acting member after a battle skill's description, starting from the top each time you land on a row. F1 mentions the details keys wherever a row has them.
 

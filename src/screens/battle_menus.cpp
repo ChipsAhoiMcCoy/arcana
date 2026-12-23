@@ -165,7 +165,7 @@ class BattleItems : public BattleList {
   }
   void on_enter() override {
     browsing_ = true;
-    screens::set_keys([] { return std::string(strings::kListKeys()) + " " + strings::kItemFilterKeys(); });
+    screens::set_keys([this] { return filters_.keys(strings::kListKeys); });
   }
   BattleItems() : BattleList(3, "BP_BtlItemList_C") {
     m_.ready = [this] { UObject* l = list_.get(); return gui_ready(l, 3) && !get_bool(l, "IsPlayingAnimation"); };
@@ -201,7 +201,7 @@ class BattleItems : public BattleList {
       buffer_with(v, [help] { return help; });
       b.add_item(slot(m_.key, i), v);
     }
-    b.pop_context();
+    filters_.end(b);
   }
 };
 

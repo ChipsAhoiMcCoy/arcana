@@ -146,6 +146,7 @@ ItemList* item_list() {
 bool change_filter(int dir) {
   ItemList* list = item_list();
   if (!list) return false;
+  // Keep Tab in the list even without filters. Passing it through closes camp.
   if (auto id = list->step(dir, *g_active)) {
     nav().focus_node(*id, true, true);
     nav().ensure_focus();
@@ -333,7 +334,8 @@ void pad_button(uint16_t b) {
 void pad_tick(bool on) {
   static bool swallowing = false;
   // Section jumps and item filters share the same single-trigger timing.
-  bool filters = on && item_list();
+  ItemList* list = on ? item_list() : nullptr;
+  bool filters = list && list->can_filter();
   bool taps = filters || (on && sections() && !triggers_are_game());
   input::claim_trigger_taps(taps);
   if (!on) {

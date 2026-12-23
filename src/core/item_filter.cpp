@@ -16,8 +16,19 @@ ItemEffects item_effects(int area, int hp, int sp, uint32_t status, uint32_t sup
 
 void ItemFilters::update(std::vector<ItemRow> rows) {
   rows_ = std::move(rows);
+  // Only effects matching some but not all rows can narrow the list. Skill cards, for
+  // example, all map to Other, even though the skills they teach have different effects.
+  ItemEffects any = 0, common = ~0u;
+  for (const auto& row : rows_) {
+    any |= row.effects;
+    common &= row.effects;
+  }
+  available_ = any & ~common;
   // A temporary empty list during opening must not discard the filter on return from targeting.
-  if (!rows_.empty() && start(-1) < 0) current_ = ItemFilter::All;
+  if (!rows_.empty() && current_ != ItemFilter::All && !(available_ & effect(current_))) {
+    if (common & effect(current_)) remembered_[0] = remembered_[static_cast<int>(current_)];
+    current_ = ItemFilter::All;
+  }
 }
 
 bool ItemFilters::includes(int i) const {
@@ -44,13 +55,12 @@ int ItemFilters::start(int game_cursor) const {
 }
 
 bool ItemFilters::step(int dir, int cursor) {
+  if (!can_filter()) return false;
   remember(cursor);
   constexpr int count = static_cast<int>(ItemFilter::Count);
-  ItemFilter old = current_;
   do {
     current_ = static_cast<ItemFilter>((static_cast<int>(current_) + dir + count) % count);
-    if (current_ == old) return false;
-  } while (start(-1) < 0);
+  } while (current_ != ItemFilter::All && !(available_ & effect(current_)));
   return true;
 }
 }  // namespace p3a::core

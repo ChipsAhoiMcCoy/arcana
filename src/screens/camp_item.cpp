@@ -122,7 +122,7 @@ class CampItem : public MenuScreen {
   void on_enter() override {
     stats_seen_.clear();
     screens::set_keys([this] {
-      return state() == 3 ? std::string(strings::kItemListKeys()) + " " + strings::kItemFilterKeys() : std::string(strings::kListKeys());
+      return state() == 3 ? filters_.keys(strings::kItemListKeys) : std::string(strings::kListKeys());
     });
   }
   void build(ui::GraphBuilder& b) override {
@@ -155,7 +155,7 @@ class CampItem : public MenuScreen {
         b.add_item(slot(list_.key, i), v);
       }
       if (ids.empty()) b.add_item(ui::ControlId::structural("items.none"), item([] { return std::string(strings::kNoItems); }));
-      b.pop_context();
+      filters_.end(b);
       b.pop_context();
     } else if (st == 4 && target_type() == 2) {
       b.begin_stop(all_.key);

@@ -10,8 +10,11 @@ class ItemList {
   void reset() { filters_ = {}; category_ = -1; }
   void remember(int i) { filters_.remember(i); }
   std::optional<ui::ControlId> step(int dir, const MenuScreen& screen);
-  // Opens the filter context within the current stop. The caller adds its rows and pops the context.
+  bool can_filter() const { return filters_.can_filter(); }
+  std::string keys(const strings::Hint& base) const;
+  // A filterable list wraps its rows in the selected filter's context.
   std::vector<int> begin(ui::GraphBuilder& b, const std::vector<int>& ids, int category = -1);
+  void end(ui::GraphBuilder& b) const { if (can_filter()) b.pop_context(); }
  private:
   std::string key() const;
   Mirror& list_;

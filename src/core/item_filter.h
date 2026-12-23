@@ -19,12 +19,14 @@ struct ItemRow {
 class ItemFilters {
  public:
   void update(std::vector<ItemRow> rows);
+  bool can_filter() const { return available_ != 0; }
   void remember(int cursor);
   bool step(int dir, int cursor);
   ItemFilter current() const { return current_; }
   bool includes(int cursor) const;
   int start(int game_cursor) const;
  private:
+  ItemEffects available_ = 0;
   ItemFilter current_ = ItemFilter::All;
   struct Place { int id = 0, cursor = -1; };
   std::array<Place, static_cast<int>(ItemFilter::Count)> remembered_{};

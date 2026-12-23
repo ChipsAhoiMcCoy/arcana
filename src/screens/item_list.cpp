@@ -43,6 +43,12 @@ std::string ItemList::key() const {
   return std::format("items.{}.{}", category_, static_cast<int>(filters_.current()));
 }
 
+std::string ItemList::keys(const strings::Hint& base) const {
+  std::string hint = base();
+  if (can_filter()) hint += std::string(" ") + strings::kItemFilterKeys();
+  return hint;
+}
+
 std::optional<ui::ControlId> ItemList::step(int dir, const MenuScreen& screen) {
   if (!filters_.step(dir, screen.focused_row(list_.key))) return {};
   // A filter change is the player's move. Drive the highlight to the new start, even if the old
@@ -66,7 +72,7 @@ std::vector<int> ItemList::begin(ui::GraphBuilder& b, const std::vector<int>& id
   for (int i = 0; i < (int)ids.size(); ++i)
     if (filters_.includes(i)) matches.push_back(i);
   static_assert(std::size(strings::kItemFilters) == static_cast<int>(core::ItemFilter::Count));
-  b.push_context(strings::kItemFilters[static_cast<int>(filters_.current())].c_str());
+  if (can_filter()) b.push_context(strings::kItemFilters[static_cast<int>(filters_.current())].c_str());
   int start = filters_.start(list_.cursor());
   if (start >= 0) b.set_start(MenuScreen::slot(list_.key, start));
   return matches;

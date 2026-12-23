@@ -12,6 +12,8 @@
 
 ### Changed
 
+- When filters can't narrow a list, as in Skill Cards, Arcana skips "All Items" and disables filter shortcuts and their F1 hints.
+
 - The People category is now called NPCs in the list, key help and sonar settings. It stays on 5.
 
 ### Fixed
