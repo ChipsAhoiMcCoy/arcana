@@ -15,4 +15,4 @@
 34.300	2.937	11.mp3	The tower climbs, glowing blue clock faces jutting from it.
 37.600	2.457	12.mp3	At the gate, the five of you watch it tower over the school.
 41.000	2.872	13.mp3	Tier on tier, it rises past the clouds to a crescent moon.
-45.500	0.930	14.mp3	Mitsuru looks up.
+44.720	2.091	14.mp3	Mitsuru looks up, eye wide, lips parted.

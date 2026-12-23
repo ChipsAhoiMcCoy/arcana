@@ -18,4 +18,7 @@
 54.400	1.084	14.mp3	Fuuka, in a headset.
 55.800	1.745	15.mp3	Ken presses an Evoker to his brow.
 57.900	2.416	16.mp3	So does Akihiko. Everything shatters like glass.
-86.800	1.199	17.mp3	The key fades to black.
+66.880	1.554	17.mp3	Golden doors. A younger Ken.
+70.270	0.888	18.mp3	Mitsuru glows.
+75.330	0.944	19.mp3	His head in your lap.
+84.020	1.957	20.mp3	Blue shards break away from a golden key.

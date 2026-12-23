@@ -1,7 +1,7 @@
 #file Movie_VP9/Event/MS_Event_main_100_285_A_Movi_VP9.usm
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_100_285_A_Movi_VP9.MS_Event_main_100_285_A_Movi_VP9
 #id 60
-0.200	4.925	00.mp3	Night, under a huge green moon. On the school rooftop, Yukari looks back; you stand behind her.
+0.200	3.905	00.mp3	Night. On the dorm roof beneath a huge green moon, Yukari looks back at you.
 5.600	1.490	01.mp3	The moon shines in her wide eye.
 7.600	3.764	02.mp3	At the roof's edge, a black hand, edged in red, rises and grips the rail.
 13.600	2.304	03.mp3	Dozens of black hands rise all along the edge.

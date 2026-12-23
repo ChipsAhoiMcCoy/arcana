@@ -3,11 +3,11 @@
 #id 0
 0.300	5.854	00.mp3	On a sunlit promenade by the bay, a blue-haired boy in a black uniform walks to the railing and sits on a bench.
 6.900	1.714	01.mp3	He slips white headphones over his ears.
-9.500	4.760	02.mp3	His silver music player says HELLO!, then scrolls past Burn My Dread to Full Moon Full Life.
+9.500	4.892	02.mp3	His silver music player shows HELLO!, Burn My Dread, Want To Be Close, then Full Moon Full Life.
 15.400	8.368	03.mp3	In stark blue and white, he walks down a back alley of pipes and air-conditioner fans, hands in his pockets, then stops and looks up at the buildings towering over him.
 24.100	3.980	04.mp3	Butterflies swarm his eye; two blue-splashed faces meet, lips almost touching.
 28.500	4.165	05.mp3	Over the blue city, a white crow perches on a traffic light as its red lamp glows.
-33.400	1.522	06.mp3	A schoolgirl leaps off a building.
+33.020	2.097	06.mp3	A schoolgirl falls, becoming a red coffin.
 35.500	3.822	07.mp3	In a bedroom mirror, a dark-haired girl in a pink cardigan paints her lips red.
 40.200	4.208	08.mp3	A young man in a black cap strolls down steps and waves, the glass behind him cracked.
 44.700	2.572	09.mp3	A red-haired woman in a helmet races a motorcycle.
@@ -24,9 +24,9 @@
 82.400	2.994	20.mp3	A striped sleeve reaches for a long-haired figure at a screen wall.
 85.900	3.469	21.mp3	The blue-haired boy drifts past a yellow moon, and a winged figure fills it.
 89.800	3.733	22.mp3	The moon thins and drips red into a pool, where a figure hangs upside down.
-94.000	4.892	23.mp3	A red-haired girl with a machine body kneels on a bridge under a red sky, tarot cards circling her.
-99.100	1.962	24.mp3	A blonde girl's mechanical eye closes.
+93.920	4.978	23.mp3	A red-haired robot girl kneels on a bridge among tarot cards, left arm gone, shoulder sparking.
+99.270	1.994	24.mp3	A mechanical eye reflects her, then shuts.
 101.600	2.395	25.mp3	A blonde machine girl stands in a glowing capsule.
 104.200	3.427	26.mp3	A girl in pink winks; the capped young man and a teal-haired girl turn.
-107.900	5.617	27.mp3	With his friends and a white dog gathered behind, the blue-haired boy steps forward and tosses up his music player.
-114.600	3.998	28.mp3	Its label reads PERSONA3, and the title appears: Persona 3 Reload.
+107.900	4.615	27.mp3	The blue-haired boy steps out ahead of his friends and their white dog, tossing up his music player.
+113.220	5.365	28.mp3	He fades away behind it. Its label reads PERSONA3. The title appears, Persona 3 Reload.

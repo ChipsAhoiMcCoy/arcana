@@ -12,16 +12,17 @@
 69.900	2.098	08.mp3	The shots hit the giant; smoke billows up.
 72.300	2.479	09.mp3	Its skull mask looms from the smoke, chains hanging.
 75.100	2.142	10.mp3	Arm outstretched, Aigis dives at it again.
-97.200	3.351	11.mp3	A figure of blue light rises past the railing; a beam shoots up.
-114.000	1.433	12.mp3	In the giant's place, you glow.
-116.000	4.435	13.mp3	Blue light bursts from Aigis's chest; she falls and lands crouched, light flaking off her.
-132.850	1.622	14.mp3	Aigis arches back, arms out.
-134.750	4.169	15.mp3	Her Persona rises: a giant in glowing blue armour, lightning on its lance.
-154.900	2.595	16.mp3	Her Persona charges lance first, lightning trailing.
-157.900	2.808	17.mp3	Ryoji stands his ground; light blazes up where they meet.
-163.500	1.188	18.mp3	Ryoji raises a hand.
-165.050	2.778	19.mp3	A white sphere swallows her Persona and sweeps over Aigis.
-168.550	3.332	20.mp3	Aigis stands smoking on the bridge, one eye and her chest glowing red.
-172.250	1.540	21.mp3	Lightning crackles over her body.
-191.700	1.220	22.mp3	Red warnings fill her view.
-196.000	1.191	23.mp3	Ryoji, tagged UNKNOWN.
+88.150	1.717	11.mp3	A boy gets up beside a burning car.
+97.200	3.351	12.mp3	A figure of blue light rises past the railing; a beam shoots up.
+114.000	1.433	13.mp3	In the giant's place, you glow.
+116.000	4.435	14.mp3	Blue light bursts from Aigis's chest; she falls and lands crouched, light flaking off her.
+132.850	1.622	15.mp3	Aigis arches back, arms out.
+134.750	4.169	16.mp3	Her Persona rises: a giant in glowing blue armour, lightning on its lance.
+154.900	2.595	17.mp3	Her Persona charges lance first, lightning trailing.
+157.900	2.808	18.mp3	Ryoji stands his ground; light blazes up where they meet.
+163.500	1.188	19.mp3	Ryoji raises a hand.
+165.050	2.778	20.mp3	A white sphere swallows her Persona and sweeps over Aigis.
+168.550	3.332	21.mp3	Aigis stands smoking on the bridge, one eye and her chest glowing red.
+172.250	1.540	22.mp3	Lightning crackles over her body.
+191.700	1.220	23.mp3	Red warnings fill her view.
+196.000	1.191	24.mp3	Ryoji, tagged UNKNOWN.

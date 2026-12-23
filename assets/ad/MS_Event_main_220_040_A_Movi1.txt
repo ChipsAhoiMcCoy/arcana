@@ -5,8 +5,9 @@
 5.000	1.426	01.mp3	She clasps your hand to her cheek.
 15.900	1.907	02.mp3	On the rooftop bench, you lie in her lap.
 20.950	1.168	03.mp3	She looks out over the sea.
-53.050	4.814	04.mp3	Your eyes are closed. Petals drift past the iron spikes of the school gate, against blue sky.
-59.500	4.966	05.mp3	Cherry trees in bloom frame the school building, then its columned front, framed between the gateposts.
-70.350	1.124	06.mp3	Your eyes barely open.
-80.700	4.933	07.mp3	From behind, Aigis sits on the bench with you lying along it, solar panels and city towers beyond.
-87.200	1.582	08.mp3	Blossoms sway, and she looks down.
+43.080	1.216	04.mp3	Your friends race upstairs.
+53.050	4.814	05.mp3	Your eyes are closed. Petals drift past the iron spikes of the school gate, against blue sky.
+59.500	4.966	06.mp3	Cherry trees in bloom frame the school building, then its columned front, framed between the gateposts.
+70.350	1.124	07.mp3	Your eyes barely open.
+80.700	4.933	08.mp3	From behind, Aigis sits on the bench with you lying along it, solar panels and city towers beyond.
+87.200	1.582	09.mp3	Blossoms sway, and she looks down.

@@ -16,5 +16,9 @@
 66.700	1.151	12.mp3	More coffins burn away.
 68.300	2.837	13.mp3	A man in a beanie rubs his neck; a woman holds her phone.
 88.050	3.020	14.mp3	Blood pools on the pavement in front of glowing vending machines.
-119.400	3.940	15.mp3	Tartarus towers into green clouds over the city, its sides studded with lights.
-123.800	2.926	16.mp3	Far off across red water, a beam rises from its peak.
+106.360	1.813	15.mp3	The laughing man bursts into black slime.
+108.550	2.736	16.mp3	A woman turns to slime and engulfs the man holding her.
+112.080	1.735	17.mp3	A black Shadow spreads its many arms.
+114.450	3.425	18.mp3	It melts across the pavement. A man crouches, hands over his head.
+119.400	3.940	19.mp3	Tartarus towers into green clouds over the city, its sides studded with lights.
+123.800	2.926	20.mp3	Far off across red water, a beam rises from its peak.

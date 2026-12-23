@@ -13,13 +13,14 @@
 76.550	0.932	09.mp3	His eyes widen.
 102.750	2.101	10.mp3	Chidori smiles, then closes her eyes.
 118.500	2.833	11.mp3	Junpei's eyes fill with tears, a green moon behind him.
-132.650	2.546	12.mp3	Her hand slides from his cheek and drops, hanging limp.
-141.200	2.624	13.mp3	He bows his head, grinning, then looks up with wet eyes.
-144.550	1.651	14.mp3	Under a green moon, he cradles her.
-151.250	1.228	15.mp3	The team bows their heads.
-152.850	1.423	16.mp3	From above, he holds her close.
-154.600	3.546	17.mp3	A memory: Chidori on a sunlit bench among flowers, sketchbook in hand.
-158.500	1.607	18.mp3	In a hospital gown, she smiles.
-163.500	1.590	19.mp3	A tear falls from his bowed face.
-165.900	3.519	20.mp3	From high above, the team stands in a ring around them on the paving stones.
-170.000	3.471	21.mp3	A green crescent moon glows through the clouds, the rest of its disc dim.
+128.970	0.993	12.mp3	She cups his cheek.
+132.650	2.546	13.mp3	Her hand slides from his cheek and drops, hanging limp.
+141.200	2.572	14.mp3	He lowers his head, teeth showing, then looks up, eyes wet.
+144.550	1.651	15.mp3	Under a green moon, he cradles her.
+151.250	1.228	16.mp3	The team bows their heads.
+152.850	1.423	17.mp3	From above, he holds her close.
+154.600	3.546	18.mp3	A memory: Chidori on a sunlit bench among flowers, sketchbook in hand.
+158.500	1.607	19.mp3	In a hospital gown, she smiles.
+163.500	1.590	20.mp3	A tear falls from his bowed face.
+165.900	3.519	21.mp3	From high above, the team stands in a ring around them on the paving stones.
+170.000	3.471	22.mp3	A green crescent moon glows through the clouds, the rest of its disc dim.

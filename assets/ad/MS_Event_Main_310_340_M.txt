@@ -13,9 +13,10 @@
 35.000	1.692	09.mp3	Its glowing red eyes slowly close.
 39.000	2.432	10.mp3	Blue flame covers it. Butterflies drift away.
 41.800	1.196	11.mp3	You stretch your hand toward it.
-49.000	4.603	12.mp3	The figure rises into the golden air as a cloud of blue light and butterflies, and fades.
-54.700	2.123	13.mp3	Koromaru, Junpei, Ken and Fuuka look up.
-58.200	1.598	14.mp3	Yukari, Mitsuru, Akihiko.
-60.400	0.855	15.mp3	You lower your hand.
-63.300	1.812	16.mp3	A blue butterfly flutters up past you.
-65.600	3.593	17.mp3	It drifts off into the golden haze, smaller and smaller, until it is gone.
+44.550	2.699	12.mp3	Your eyes widen, lips parted, hand still outstretched.
+49.000	4.603	13.mp3	The figure rises into the golden air as a cloud of blue light and butterflies, and fades.
+54.700	2.123	14.mp3	Koromaru, Junpei, Ken and Fuuka look up.
+58.200	1.598	15.mp3	Yukari, Mitsuru, Akihiko.
+60.400	0.855	16.mp3	You lower your hand.
+63.300	1.812	17.mp3	A blue butterfly flutters up past you.
+65.600	3.593	18.mp3	It drifts off into the golden haze, smaller and smaller, until it is gone.

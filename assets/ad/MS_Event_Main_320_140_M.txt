@@ -6,10 +6,14 @@
 11.850	1.375	02.mp3	The team backs against the door.
 13.650	2.330	03.mp3	A huge skull: glowing red eyes, giant teeth.
 16.400	1.756	04.mp3	Its hand reaches for the stone figure.
-70.700	1.789	05.mp3	The skull roars before a line of fire.
-72.900	0.957	06.mp3	It claws at the door.
-91.450	1.017	07.mp3	The team leaps back.
-93.300	3.099	08.mp3	Golden light bursts. Gold slime drips from the skull's teeth.
-99.450	1.067	09.mp3	Its red eyes blaze.
-101.000	1.372	10.mp3	Smoke curls from its brow.
-103.300	3.145	11.mp3	The team faces it: one black body, a skull head at each end.
+19.750	1.041	05.mp3	It grips his chest.
+32.920	0.909	06.mp3	He grips the wire.
+55.350	1.223	07.mp3	A headline about suicide.
+65.120	1.332	08.mp3	A butterfly, then his face.
+70.700	1.789	09.mp3	The skull roars before a line of fire.
+72.900	0.957	10.mp3	It claws at the door.
+91.450	1.017	11.mp3	The team leaps back.
+93.300	3.099	12.mp3	Golden light bursts. Gold slime drips from the skull's teeth.
+99.450	1.067	13.mp3	Its red eyes blaze.
+101.000	1.372	14.mp3	Smoke curls from its brow.
+103.300	3.145	15.mp3	The team faces it: one black body, a skull head at each end.
