@@ -27,6 +27,7 @@ struct PadLayerOptions {
   bool modal = false;         // a mod menu has the controller: the game sees nothing, every new button is an event
   bool modal_layer = false;   // ...but both triggers still open the layer (its opening is an event; buttons there are layer ones)
   bool claim_taps = false;    // a lone trigger is the caller's (a menu's section jump): reported as a tap, never the game's
+  bool tap_on_release = false; // item filters: opening the two-trigger layer must not change the list
 };
 
 struct PadLayerEvent { uint16_t button; bool repeat; bool layer; };   // button 0 = the layer opened; layer: both triggers held
@@ -44,6 +45,7 @@ struct PadLayer {
   bool on = false;                  // both triggers are down
   uint32_t prev = 0, hidden = 0, held = 0;
   uint64_t repeat_at = 0;
+  uint32_t pending_tap = 0;
 
   // One polled state at `now_ms` (any steady millisecond clock): rewrites `g` to what the game may see and reports
   // the mod's button events and a claimed trigger tap in `out`.

@@ -54,9 +54,8 @@ bool modal();
 // A screen of the mod's that takes the controller for a while (the contract's on-screen keyboard): as set_modal, kept
 // apart from it so the settings menu opening and closing over it leaves it on.
 void set_pad_capture(bool on);
-// Trigger presses for a menu with sections: while claimed, one trigger alone (the other not joining it within 50 ms,
-// the mod layer) is the menu's and never reaches the game; take_trigger_tap returns the last one (-1 LT, +1 RT) once.
-void claim_trigger_taps(bool on);
+// Claimed trigger taps never reach the game. Item lists wait for release to distinguish a layer chord.
+void claim_trigger_taps(bool on, bool on_release = false);
 int take_trigger_tap();
 // The right stick for the mod (the battle's details): while claimed the game does not see it; a flick up or down past
 // the stick's dead zone is taken once (+1 up, -1 down) until it is let back toward the middle.

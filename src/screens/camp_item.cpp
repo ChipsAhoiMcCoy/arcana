@@ -8,6 +8,7 @@
 //   Cursors: list +0x84, member +0x48, Persona +0xC0. Every cursor here is written directly, with what the game's own
 //   move calls after it (each `set`).
 #include "screens/menu.h"
+#include "screens/item_list.h"
 #include "screens/util.h"
 #include "screens/camp.h"
 #include "screens/camp_util.h"
@@ -57,7 +58,7 @@ class CampItem : public MenuScreen {
   Mirror& pers_ = mirror("item.persona", [this] { return state() == 6 ? ListCursor(m() + 0xC0).index() : -1; });
   // An item for the whole party (target 2): state 4 has no member cursor, one row, "all allies".
   Mirror& all_ = mirror("item.all", [this] { return state() == 4 && target_type() == 2 ? 0 : -1; });
-  std::string category_;
+  ItemList filters_{list_};
  public:
   // The item's target: 1 / 3 one member (a member cursor), 2 the whole party (none).
   int target_type() {
@@ -109,9 +110,21 @@ class CampItem : public MenuScreen {
   bool active() override { int s = state(); return sys() && s >= 3 && s <= 10; }
   bool holds_keys() override { int s = state(); return s == 3 || s == 4 || s == 6; }
   std::string title() override { return strings::kCampItems[1].c_str(); }
-  void on_leave() override { stats_seen_.clear(); }
+  ItemList* item_list() override { return state() == 3 ? &filters_ : nullptr; }
+  void on_game_confirm(const std::string& key, int i) override {
+    if (key == list_.key) filters_.remember(i);
+  }
+  void on_leave() override {
+    stats_seen_.clear();
+    if (!active()) filters_.reset();
+  }
   void on_tick() override { watch_stats(); }
-  void on_enter() override { stats_seen_.clear(); screens::set_keys([this] { return std::string(state() == 3 ? strings::kItemListKeys() : strings::kListKeys()); }); }
+  void on_enter() override {
+    stats_seen_.clear();
+    screens::set_keys([this] {
+      return state() == 3 ? std::string(strings::kItemListKeys()) + " " + strings::kItemFilterKeys() : std::string(strings::kListKeys());
+    });
+  }
   void build(ui::GraphBuilder& b) override {
     uint8_t* s = sys();
     if (!s) return;
@@ -120,13 +133,13 @@ class CampItem : public MenuScreen {
     if (st == 3) {
       auto* items = arr<uint8_t>(s, 0x788);
       // The category (Q and E): a new list, so its own ids.
-      std::string key = std::format("items.{}", cat);
-      list_.key = key;
-      b.begin_stop(key);
-      b.push_context(cat >= 0 && cat < 5 ? strings::kItemCategories[cat] : "");
-      for (int i = 0; items && i < items->num; ++i) {
+      std::vector<int> ids;
+      for (int i = 0; items && i < items->num; ++i) ids.push_back(*(int32_t*)(items->data + i * 0x10));
+      b.begin_stop(std::format("items.{}", cat));
+      b.push_context(cat >= 0 && cat < (int)std::size(strings::kItemCategories) ? strings::kItemCategories[cat] : "");
+      for (int i : filters_.begin(b, ids, cat)) {
         uint8_t* e = items->data + i * 0x10;
-        int id = *(int32_t*)e, n = e[4];
+        int id = ids[i], n = e[4];
         std::string name = items::name_of(id);
         if (name.empty()) name = std::format("{} {:#x}", strings::kItem, id);
         // Dimmed in the game when it cannot be used here: its own check (exe+0x131cf50(system, id, &skill); field
@@ -139,11 +152,11 @@ class CampItem : public MenuScreen {
         std::string help = items::help(id);   // its file's line, not the drawn page (built once per highlight)
         auto v = game_item(list_, i, [label] { return label; });
         buffer_with(v, [help] { return help; });
-        b.add_item(slot(key, i), v);
+        b.add_item(slot(list_.key, i), v);
       }
-      if (!items) b.add_item(ui::ControlId::structural("items.none"), item([] { return std::string(strings::kNoItems); }));
+      if (ids.empty()) b.add_item(ui::ControlId::structural("items.none"), item([] { return std::string(strings::kNoItems); }));
       b.pop_context();
-      if (int c = list_.cursor(); c >= 0) b.set_start(slot(key, c));
+      b.pop_context();
     } else if (st == 4 && target_type() == 2) {
       b.begin_stop(all_.key);
       b.push_context(strings::kUseOnWhom.c_str());

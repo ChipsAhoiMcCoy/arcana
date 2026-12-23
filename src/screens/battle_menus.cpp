@@ -18,6 +18,7 @@
 // and Survey run their own move events (camera, marker, info panel and the targets the game acts on); Shift writes
 // TargetIndex and runs UpdateTargets. A list takes moves while its state is current, set up and bound (gui_ready).
 #include "screens/menu.h"
+#include "screens/item_list.h"
 #include "screens/util.h"
 #include "screens/battle_state.h"
 #include "screens/battle_words.h"
@@ -145,7 +146,27 @@ class BattleSkills : public BattleList {
 class BattleItems : public BattleList {
   // CurrentIndex: the item confirm uses (CursorIndex is the row of the 8 on screen).
   Mirror& m_ = mirror("items", [this] { UObject* l = list_.get(); return l ? get<int32_t>(l, "CurrentIndex") : -1; });
+  ItemList filters_{m_};
+  bool browsing_ = false;
  public:
+  ItemList* item_list() override { return &filters_; }
+  void on_leave() override {
+    if (gui_state() == 4) filters_.remember(focused_row(m_.key));
+  }
+  // Cancel pops the target state, so GetPrevState on re-entry already points behind Items.
+  // Follow the actual transition instead. Leaving either screen for another command ends the list.
+  void background() override {
+    if (!browsing_) return;
+    int state = gui_state();
+    if (state != 3 && state != 4) {
+      filters_.reset();
+      browsing_ = false;
+    }
+  }
+  void on_enter() override {
+    browsing_ = true;
+    screens::set_keys([] { return std::string(strings::kListKeys()) + " " + strings::kItemFilterKeys(); });
+  }
   BattleItems() : BattleList(3, "BP_BtlItemList_C") {
     m_.ready = [this] { UObject* l = list_.get(); return gui_ready(l, 3) && !get_bool(l, "IsPlayingAnimation"); };
     m_.set = [this](int i) {
@@ -165,21 +186,22 @@ class BattleItems : public BattleList {
     if (!list || !ip) return;
     UStruct* st = prop_inner_object(prop_inner_prop(ip));
     int size = struct_size(st), name = offset_of(st, "Name"), num = offset_of(st, "Num"), idp = offset_of(st, "ID");
+    std::vector<int> ids;
+    for (int i = 0; i < list->num; ++i) ids.push_back(idp >= 0 ? *(int32_t*)(list->data + i * size + idp) : -1);
     b.begin_stop("items");
-    int c = m_.cursor();
-    for (int i = 0; i < list->num; ++i) {
+    for (int i : filters_.begin(b, ids)) {
       uint8_t* it = list->data + i * size;
       std::string s = std::format("{}, {}", to_utf8(*(FString*)(it + name)), *(int32_t*)(it + num));
       // Its help line from the item's file (FBtlItemData.ID is the full item id the command takes).
-      std::string help = idp >= 0 ? items::help(*(int32_t*)(it + idp)) : std::string();
+      std::string help = idp >= 0 ? items::help(ids[i]) : std::string();
       // The WEAK badge for the skill the item casts (BP_BtlItemList: GetItemSkillID, then ChkEnemySideWeak).
-      if (idp >= 0 && w_.hits_weakness(w_.item_skill(*(int32_t*)(it + idp)), acting_member()))
+      if (idp >= 0 && w_.hits_weakness(w_.item_skill(ids[i]), acting_member()))
         s += std::string(", ") + strings::kHitsWeakness;
       auto v = game_item(m_, i, [s] { return s; });
       buffer_with(v, [help] { return help; });
-      b.add_item(slot("items", i), v);
+      b.add_item(slot(m_.key, i), v);
     }
-    if (c >= 0) b.set_start(slot("items", c));
+    b.pop_context();
   }
 };
 

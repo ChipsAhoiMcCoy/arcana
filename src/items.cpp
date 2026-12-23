@@ -204,6 +204,7 @@ std::string labelled_pickup(const std::string& name) {
 }
 
 void install() {
+  watch::want("CommonItemListTable", true);   // consumable effects in both item lists
   watch::want("DatItem");   // before the first tick: that tick's one sweep fills it
   g_add_item_cmd = (flow::Command)flow::command("ADD_GET_ITEM_LIST");
   if (g_add_item_cmd) hooks::attach((void**)&g_add_item_cmd, (void*)&add_item_hook, "ADD_GET_ITEM_LIST");

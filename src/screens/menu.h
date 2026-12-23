@@ -30,6 +30,8 @@
 
 namespace p3a::screens {
 
+class ItemList;
+
 // A game list the mod's focus drives. Items of the stop are slot(key, i) for the game's cursor index i.
 struct Mirror {
   std::string key;
@@ -113,6 +115,8 @@ class MenuScreen : public Screen, public ui::Screen {
   // Whether a lone trigger is the game's even on a page with sections (a member's Stats page: LT Theurgy, RT Persona
   // status); the keyboard's Tab / Page keys still jump them.
   virtual bool game_triggers() { return false; }
+  // While browsing items the section controls cycle filters. Target lists keep normal controls.
+  virtual ItemList* item_list() { return nullptr; }
   // Whether Q / E and LB / RB are the screen's (on_bumper, -1 / +1; the game never sees them): a page that shows one
   // entry of a list at a time (the camp's Persona list).
   virtual bool takes_bumpers() { return false; }

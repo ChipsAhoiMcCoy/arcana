@@ -1018,6 +1018,8 @@ inline constexpr Tr kSuitWands{"Wands"};
 // Camp submenus (screens/camp_*.cpp, quest.cpp, theurgy.cpp)
 // Their keys (F1), from each menu's native input function: Q / E LB / RB,
 // F the X button, X RT, Z LT, H the Menu button.
+inline constexpr Tr kItemFilters[] = {"All Items", "Recovery", "Damage", "Ailments", "Support", "Protection", "Other"};
+inline constexpr Hint kItemFilterKeys{"Tab and Shift Tab or Page Down and Page Up change filter.", "RT and LT change filter."};
 inline constexpr Hint kItemListKeys{"Up and down arrows choose, Q and E switch category, Space uses, Escape back.", "Up and down choose, LB and RB switch category, A uses, B back."};
 inline constexpr Hint kEquipSlotKeys{"Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.", "Up and down choose a slot, A changes it, LB and RB switch member, B back."};
 inline constexpr Hint kEquipGearKeys{"Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.", "Up and down choose, A equips, LB and RB switch member, X reads it again, B back."};

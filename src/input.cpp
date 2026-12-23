@@ -79,9 +79,13 @@ static std::mutex g_layer_mu;
 static std::vector<core::PadLayerEvent> g_layer_events;   // button 0 = the layer opened
 static std::atomic<bool> g_layer_open{false};
 static std::atomic<bool> g_modal{false};   // a mod menu has the controller (set_modal)
-static std::atomic<bool> g_claim_taps{false};
+static std::atomic<bool> g_claim_taps{false}, g_tap_on_release{false};
 static std::atomic<int> g_tap{0};
-void claim_trigger_taps(bool on) { g_claim_taps = on; if (!on) g_tap = 0; }
+void claim_trigger_taps(bool on, bool on_release) {
+  if (!on || g_tap_on_release != on_release) g_tap = 0;
+  g_tap_on_release = on_release;
+  g_claim_taps = on;
+}
 int take_trigger_tap() { return g_tap.exchange(0); }
 static std::atomic<int> g_claim_rstick{0};   // one bit per claimant (StickClaim)
 static std::atomic<int> g_rflick{0};
@@ -119,6 +123,7 @@ static void layer_filter(core::PadLayer& L, XINPUT_GAMEPAD& g) {
   o.modal = g_modal || g_pad_capture;
   o.modal_layer = g_pad_capture && !g_modal;
   o.claim_taps = g_claim_taps && &L == &g_layer[0];
+  o.tap_on_release = g_tap_on_release;
   core::PadLayerOutput out;
   L.filter(s, GetTickCount64(), o, out);
   for (int i = 0; i < out.count; ++i) layer_event(out.events[i]);

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Filter the Item list in camp and battle by Recovery, Damage, Ailments, Support, Protection or Other. Tab and Shift+Tab (Page Down and Page Up, or tap RT and LT) cycle through the available filters and All Items. Each filter remembers your place while the list is open.
+
 ### Fixed
 
 - At Monad Passages, the list, right stick and sonar now follow your current section. Exits on the other side of a door could be announced with a "No path" sound. Auto-walk can also approach Tartarus stairs from the front when the route to their center stops at a wall.

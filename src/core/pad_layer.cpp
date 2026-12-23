@@ -17,6 +17,11 @@ void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLa
   uint32_t s = g.buttons | trig, pressed = s & ~prev;
   hidden &= s;   // released: no longer hidden
   bool both = (s & kPadTriggers) == kPadTriggers;
+  if (o.modal || both || !o.claim_taps || !o.tap_on_release) pending_tap = 0;
+  if (pending_tap && !(trig & pending_tap)) {
+    out.tap = pending_tap == kPadLT ? -1 : 1;
+    pending_tap = 0;
+  }
   if (o.modal) {
     // A mod menu: the game sees nothing (sticks included); each new button goes to the menu. Triggers still held
     // when it closes count as the layer already open, so closing it from the layer does not announce the layer again.
@@ -41,7 +46,8 @@ void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLa
     // from the game until let go. A lone trigger is never held back otherwise: the game has it at once (the user's
     // call, 2026-11-28: the trigger delay cost every trigger press more than a stray one ever did).
     if (uint32_t t = pressed & kPadTriggers & ~hidden; o.claim_taps && t && !(s & kPadTriggers & ~t)) {
-      out.tap = t == kPadLT ? -1 : 1;
+      if (o.tap_on_release) pending_tap = t;
+      else out.tap = t == kPadLT ? -1 : 1;
       hidden |= t;
     }
   }

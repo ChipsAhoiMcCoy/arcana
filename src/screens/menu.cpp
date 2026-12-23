@@ -1,6 +1,7 @@
 // The bespoke-menu host (menu.h): one GraphNavigator for whichever MenuScreen is current, the keys and D-pad it takes
 // from the game while that screen has focus, and the two-way sync between the mod's focus and the game's cursors.
 #include "screens/menu.h"
+#include "screens/item_list.h"
 #include "screens/util.h"
 #include "screens/battle_details.h"
 #include "screens/battle_party.h"
@@ -137,6 +138,20 @@ bool several_stops() { return nav().stop_count() > 1; }
 // A page in sections (regions of one stop: a status page's stats, skills, affinities): Tab / Shift+Tab, Page Down /
 // Page Up and a trigger press jump between them; the arrows walk on through every line.
 bool sections() { return nav().section_count() > 1; }
+ItemList* item_list() {
+  ItemList* list = nullptr;
+  guarded([&] { list = g_active->item_list(); });
+  return list;
+}
+bool change_filter(int dir) {
+  ItemList* list = item_list();
+  if (!list) return false;
+  if (auto id = list->step(dir, *g_active)) {
+    nav().focus_node(*id, true, true);
+    nav().ensure_focus();
+  }
+  return true;
+}
 bool tab_is_game() { bool t = false; guarded([&] { t = g_active->game_tab(); }); return t; }
 bool triggers_are_game() { bool t = false; guarded([&] { t = g_active->game_triggers(); }); return t; }
 bool bumpers() { bool t = false; guarded([&] { t = g_active->takes_bumpers(); }); return t; }
@@ -261,10 +276,11 @@ bool on_key_inner(uint32_t vk, int mods, bool repeat, bool& reached) {
       case VK_END: return n.on_action(End);
       case VK_RETURN: case VK_SPACE: return nav_press(Activate);
       case VK_TAB:
+        if (change_filter(1)) return true;
         if (sections() && !tab_is_game()) return n.on_action(SectionNext);
         return several_stops() && n.on_action(Next);
-      case VK_NEXT: return sections() && n.on_action(SectionNext);
-      case VK_PRIOR: return sections() && n.on_action(SectionPrev);
+      case VK_NEXT: return change_filter(1) || (sections() && n.on_action(SectionNext));
+      case VK_PRIOR: return change_filter(-1) || (sections() && n.on_action(SectionPrev));
       case 'F':
         if (!status_blocked()) return false;
         reread();
@@ -279,6 +295,7 @@ bool on_key_inner(uint32_t vk, int mods, bool repeat, bool& reached) {
     }
   }
   if (mods == keys::Shift && vk == VK_TAB) {
+    if (change_filter(-1)) return true;
     if (sections() && !tab_is_game()) return n.on_action(SectionPrev);
     return several_stops() && n.on_action(Prev);
   }
@@ -315,17 +332,20 @@ void pad_button(uint16_t b) {
 }
 void pad_tick(bool on) {
   static bool swallowing = false;
-  // A trigger press jumps a page's sections (input.cpp: fired on a lone trigger's press; the game does not see it).
-  bool taps = on && sections() && !triggers_are_game();
-  input::claim_trigger_taps(taps);
+  // Section jumps fire on press. Filters wait for release so a layer chord leaves the list alone.
+  bool filters = on && item_list();
+  bool taps = filters || (on && sections() && !triggers_are_game());
+  input::claim_trigger_taps(taps, filters);
   if (!on) {
     if (swallowing) { input::set_swallow(0); swallowing = false; }
     g_pad_held = 0;
     return;
   }
   if (int t = input::take_trigger_tap(); t && taps && !input::layer_open()) {
-    player_moved();
-    nav().on_action(t > 0 ? ui::ui_actions::SectionNext : ui::ui_actions::SectionPrev);
+    if (!filters || g_active->takes_input()) {
+      player_moved();
+      if (!change_filter(t)) nav().on_action(t > 0 ? ui::ui_actions::SectionNext : ui::ui_actions::SectionPrev);
+    }
   }
   // LB / RB too on a screen that takes the bumpers (the camp's Persona page); X where the status page is blocked
   // (pad_button: a press with no case is taken, the game never sees it).

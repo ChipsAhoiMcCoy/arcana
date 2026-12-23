@@ -214,3 +214,32 @@ TEST_CASE("pad layer: a button held when a mod menu closes stays hidden from the
   p.poll(20, 0);
   CHECK(p.poll(30, kB).buttons == kB);
 }
+
+TEST_CASE("item filters change once on release and never on a two-trigger chord") {
+  Pad p;
+  p.opt.claim_taps = p.opt.tap_on_release = true;
+  CHECK(p.poll(0, 0, 0, 255).rt == 0);
+  CHECK(p.out.tap == 0);
+  p.poll(50, 0, 0, 18);
+  CHECK(p.out.tap == 0);
+  p.poll(70, 0);
+  CHECK(p.out.tap == 1);
+  p.poll(80, 0);
+  CHECK(p.out.tap == 0);
+  CHECK(p.poll(90, 0, 255).lt == 0);
+  p.poll(100, 0);
+  CHECK(p.out.tap == -1);
+  p.poll(120, 0, 255);
+  CHECK(p.out.tap == 0);
+  p.poll(500, 0, 255, 255);
+  CHECK(p.layer.on);
+  CHECK(p.out.tap == 0);
+  p.poll(700, 0, 255);
+  CHECK(p.out.tap == 0);
+  p.poll(800, 0);
+  CHECK(p.out.tap == 0);
+  p.poll(900, 0, 255);
+  p.opt.claim_taps = false;
+  p.poll(950, 0);
+  CHECK(p.out.tap == 0);
+}
