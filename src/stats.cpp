@@ -3,6 +3,7 @@
 // UHeroParameterDataAsset (+0x30 TArray of per-stat tables, each a TArray<int> of points needed per rank), +0x38 the
 // rank-name DataTable.
 #include "stats.h"
+#include "core/mail_notice.h"
 #include "core/strings.h"
 #include "devserver.h"
 #include "flow.h"
@@ -11,12 +12,14 @@
 #include "party.h"
 #include "poi.h"
 #include "seh.h"
+#include "screens/camp.h"
 #include "screens/screen.h"
 #include "screens/util.h"
 #include "speech.h"
 #include "world.h"
 #include <windows.h>
 #include "ue/scan.h"
+#include <algorithm>
 #include <cstring>
 #include <format>
 #include <memory>
@@ -27,7 +30,6 @@ using namespace ue;
 // The stat whose points rose last, until a Stats up! panel has shown it (screens/stats_up.cpp takes it).
 static int g_last_up = -1;
 int last_up() { return g_last_up; }
-static void mail_tick(bool load);
 void up_shown() { g_last_up = -1; }
 
 
@@ -129,7 +131,7 @@ void tick() {
   int m = money();
   bool load = screens::loading();   // a save loading: take the new values silently
   if (load) { have = false; prev_money = -1; g_panel = false; }
-  mail_tick(load);
+  if (take_new_mail()) speech::speak(std::string(strings::kNewMail), speech::Callout);
   // A money notice says its own gain (screens/get_item.cpp); the game pays on its confirm.
   bool told = g_told_money > 0 && m - prev_money == g_told_money;
   if (m >= 0 && prev_money >= 0 && m != prev_money) g_told_money = 0;
@@ -172,47 +174,51 @@ void tick() {
 // The mailbox in the game's work area (GET_RECEIVED_MAIL_NUM, FUN_14146d110: +0xC8CC the count; a mail received,
 // FUN_14145f030: +0xC82C + 8 * i {u16 mail id, u8 flags: 1 received, 2 opened (counted by FUN_14146d330)}, at most
 // 20).
-int unread_mail() {
-  if (!ue::known_build()) return -1;
-  int n = -1;
-  guarded([&] {
+static bool read_mail(core::UnreadMail& unread) {
+  bool valid = false;
+  return ue::known_build() && guarded([&] {
     uint8_t* g = screens::game_work();
     if (!g) return;
     int count = *(int32_t*)(g + 0xC8CC);
-    if (count < 0 || count > 20) return;
-    n = 0;
-    for (int i = 0; i < count; ++i) n += !(g[0xC82E + i * 8] & 2);
-  });
-  return n;
+    if (count < 0 || count > (int)unread.size()) return;
+    for (int i = 0; i < count; ++i) {
+      uint8_t* slot = g + 0xC82C + i * 8;
+      if (!(slot[2] & 2)) unread[i] = *(uint16_t*)slot;
+    }
+    valid = true;
+  }) && valid;
 }
 
-// A mail arriving lights the field's mail icon, nothing else (no sound, no line): said while it is still unopened,
-// once the player walks the field again. The game delivers most mail as a new field loads, before the hero can move
-// and before the place is said ("New mail" came first, then the area, 2026-11-30): on an arrival the area's line says
-// it (poi arrival_tick takes it), otherwise it is said alone once the player is in control.
-// Where the game refuses its mail key (Fld_Utility_Main_Proc returns while BIT 43 + 0x40000000 is off: the command
-// room before July's operation, key-free events) the news waits until the mail can be opened (2026-12-04).
+int unread_mail() {
+  core::UnreadMail unread{};
+  if (!read_mail(unread)) return -1;
+  return (int)std::count_if(unread.begin(), unread.end(), [](auto id) { return id.has_value(); });
+}
+
+// The field's mail key and icon both ask exe+0x11a7a60 (0x69ce3439). It checks the field type,
+// script, input state and BIT 43. That bit alone stays on in the Dark Hour on 11/3. The operator
+// also refuses the action during an encounter. Even if the key works, Fld_Utility_Main_Proc can
+// show a message instead of OPEN_MAIL_MENU on any of the three flags below.
 static bool mail_usable() {
-  bool on = false;
-  return ue::known_build() && guarded([&] { on = screens::game_bit(0x40000000 + 43); }) && on;
+  if (!ue::known_build() || !world::in_control() || screens::pause_top()) return false;
+  static screens::Finder fields("FldManagerSubsystem"), enemies("FldEnemyManager");
+  bool usable = false;
+  return guarded([&] {
+    UObject* field = fields.get();
+    if (!field || get_bool(enemies.get(), "bBattle")) return;
+    usable = screens::fn<bool (*)(UObject*)>(0x11a7a60)(field) &&
+             !screens::game_bit(0x20000000 + 279) && !screens::game_bit(0x40000000 + 23) &&
+             !screens::game_bit(0x20000000 + 572);
+  }) && usable;
 }
-static int g_mail_pending = 0;
+
+// The arrival runs before stats::tick. Read the inbox in both paths so an arrival can include
+// a delivery from this frame, and neither can announce mail already opened or cleared.
 bool take_new_mail() {
-  if (g_mail_pending <= 0 || !mail_usable()) return false;
-  g_mail_pending = 0;
-  return true;
-}
-static void mail_tick(bool load) {
-  static int prev = -1;
-  int n = unread_mail();
-  if (load || n < 0) { prev = -1; g_mail_pending = 0; return; }
-  if (prev >= 0 && n > prev) g_mail_pending += n - prev;
-  if (n < g_mail_pending) g_mail_pending = n;   // opened meanwhile
-  prev = n;
-  if (g_mail_pending > 0 && !screens::current() && world::in_control() && !poi::arrival_pending() && mail_usable()) {
-    speech::speak(std::string(strings::kNewMail), speech::Callout);
-    g_mail_pending = 0;
-  }
+  static core::MailNotice notice;
+  core::UnreadMail unread{};
+  if (screens::loading() || !read_mail(unread)) { notice = {}; return false; }
+  return notice.observe(unread) && notice.take(!poi::arrival_pending() && mail_usable());
 }
 
 // UGlobalWorkBpLib::GWorkGetMoney -- the wallet.

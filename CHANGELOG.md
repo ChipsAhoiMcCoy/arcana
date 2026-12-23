@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- "New mail" now waits until you can open your messages, even in areas where you can walk around but the mail key does nothing or shows a message instead. If you read the new mail in the meantime, the announcement is skipped.
+
 ## 0.12.0
 
 ### Added

@@ -246,7 +246,7 @@ void arrival_tick() {
   fresh = false;
   int major = 0, minor = 0;
   if (floor_only && area_ids(major, minor) && major != 305) a = std::format("{} {}", strings::kFloorTitle, part);
-  // Mail the game delivered as the field loaded is said with the place, not before it (stats.cpp mail_tick).
+  // Include new mail with the place if the player can already open the inbox.
   if (stats::take_new_mail()) a = std::format("{}. {}", a, strings::kNewMail);
   speech::speak(a, speech::Callout);
 }
