@@ -30,6 +30,21 @@ Use `/ad/extended` for progress. During an automatic hold the picture stays stil
 Completion reports the sample count and the largest clock difference while the picture was moving.
 The preview is off by default and excluded from release builds.
 
+### Screen reader pauses
+
+`/ad/fade?arm=1` selects a separate one-shot version of movie 8 for a dedicated dev session.
+It uses native movie audio and the same description boxes as 3D scenes. The picture and sound
+pause together. The screen reader reads each page and waits for Enter, Space or controller A.
+Review repeats the current page. Confirm during speech stops the reading and continues the movie.
+This preview always waits for confirmation and omits the usual page sounds.
+
+The local `extended/pages/beach.txt` has one line per page with the pause position, outgoing fade
+duration, incoming fade duration (all in seconds) and text, separated by spaces. Each page has two
+short stereo transitions, `N.out.wav` and `N.in.wav`, numbered from zero. These stay out of the repo.
+Use `/ad/fade` for the movie clock, confirmed page count, current box and volume multiplier.
+`?confirm` and `?review` operate on an open box only. `?stop` returns to ordinary playback.
+The two previews cannot be armed together.
+
 ## Open a screen: /open, /open/list, /close
 
 `/open/list` prints every target, the state it starts from, and where the game is now (`field`, `title`, `message`,

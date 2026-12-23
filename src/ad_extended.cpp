@@ -1,6 +1,7 @@
 // One-shot developer experiment. The local soundtrack and picture holds are never shipped.
 #include "ad_extended.h"
 #if P3A_DEV_TOOLS
+#include "ad_fade.h"
 #include "audio.h"
 #include "core/ad_holds.h"
 #include "devserver.h"
@@ -57,6 +58,7 @@ void finish(const char* reason) {
 }  // namespace
 
 void stop() { finish("stopped"); }
+bool armed() { return bool(p.voice); }
 bool holding() { return p.holds.held && !p.manual; }
 
 bool tick(UObject* m, const Clock& c) {
@@ -138,7 +140,7 @@ void install() {
           !audio::decode_stereo(base + ".stereo.wav", *b) || b->size() != v->size()*2 ||
           !timeline.valid(source, v->size())) return std::string("missing or invalid preview\n");
       return dev::on_game([v,b,timeline] {
-        if (p.voice || clock().playing) return std::string("busy\n");
+        if (p.voice || fade::armed() || clock().playing) return std::string("busy\n");
         p.voice = v;
         p.stereo = b;
         p.holds = timeline;

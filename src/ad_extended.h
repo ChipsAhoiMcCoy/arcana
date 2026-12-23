@@ -7,6 +7,7 @@ namespace p3a::ad::extended {
 void install();
 bool tick(ue::UObject* mana, const Clock& c);
 bool holding();
+bool armed();
 void stop();
 #else
 inline void install() {}
