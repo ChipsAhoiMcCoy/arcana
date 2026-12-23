@@ -58,6 +58,11 @@ constexpr ULONGLONG kLoopStaleMs = 250;  // the game stops ticking us while paus
 struct Narr {
   int id = -1;
   std::shared_ptr<const std::vector<float>> pcm;
+#if P3A_DEV_TOOLS
+  Pcm stereo;
+  float movie_volume = 0;
+  size_t pause_pos = 0;
+#endif
   size_t pos = 0;
   float cur = 0;            // gliding gain (fade in/out)
   bool paused = false;
@@ -321,6 +326,13 @@ void data_callback(ma_device*, void* out, const void*, ma_uint32 frames) {
       if (n->paused && n->cur < kSilent) { n->cur = 0; break; }   // hold the position
       if (n->stopping && n->cur < kSilent) { n->active = false; break; }
       if (n->pos >= v.size()) { n->ended = true; n->active = false; break; }
+#if P3A_DEV_TOOLS
+      if (n->stereo) {
+        float gain = n->cur * n->movie_volume * g_master;
+        o[i * 2] += (*n->stereo)[n->pos * 2] * gain;
+        o[i * 2 + 1] += (*n->stereo)[n->pos * 2 + 1] * gain;
+      }
+#endif
       float s = v[n->pos++] * n->cur * bus_gain(Bus::Narration, i) * 0.70710677f;
       o[i * 2] += s; o[i * 2 + 1] += s;
     }
@@ -552,25 +564,28 @@ bool render_beep_wav(float freq, int ms, const Spot& at, const std::string& path
   return true;
 }
 
-bool decode_mono(const std::string& path, std::vector<float>& out) {
-  ma_decoder_config dc = ma_decoder_config_init(ma_format_f32, 1, kRate);
+static bool decode_pcm(const std::string& path, std::vector<float>& out, unsigned channels) {
+  ma_decoder_config dc = ma_decoder_config_init(ma_format_f32, channels, kRate);
   ma_decoder dec;
   if (ma_decoder_init_file(path.c_str(), &dc, &dec) != MA_SUCCESS) return false;
   float buf[4096];
   out.clear();
   for (;;) {
     ma_uint64 got = 0;
-    ma_result r = ma_decoder_read_pcm_frames(&dec, buf, 4096, &got);
-    out.insert(out.end(), buf, buf + got);
+    ma_result r = ma_decoder_read_pcm_frames(&dec, buf, 4096 / channels, &got);
+    out.insert(out.end(), buf, buf + got * channels);
     if (r != MA_SUCCESS || got == 0) break;
   }
   ma_decoder_uninit(&dec);
   return !out.empty();
 }
 
-int narrate(std::shared_ptr<const std::vector<float>> pcm) {
+bool decode_mono(const std::string& path, std::vector<float>& out) {
+  return decode_pcm(path, out, 1);
+}
+
+static int start_narration(Pcm pcm) {   // caller holds g_mu
   static int next_id = 0;
-  std::lock_guard lk(g_mu);
   // The clip still sounding (a seek cuts one and starts the next in the same tick) fades out under the new one.
   if (g_narr.active && !g_narr.paused) { g_narr_out = g_narr; g_narr_out.stopping = true; }
   g_narr = Narr{};
@@ -580,7 +595,40 @@ int narrate(std::shared_ptr<const std::vector<float>> pcm) {
   g_narr.active = g_ready && g_narr.pcm && !g_narr.pcm->empty();
   return g_narr.id;
 }
-void narrate_pause(bool paused) { std::lock_guard lk(g_mu); g_narr.paused = paused; }
+int narrate(Pcm pcm) {
+  std::lock_guard lk(g_mu);
+  return start_narration(std::move(pcm));
+}
+#if P3A_DEV_TOOLS
+bool decode_stereo(const std::string& path, std::vector<float>& out) {
+  return decode_pcm(path, out, 2);
+}
+int narrate_movie(Pcm voice, Pcm stereo, float movie_volume) {
+  std::lock_guard lk(g_mu);
+  if (!g_ready || !voice || !stereo || voice->empty() || stereo->size() != voice->size() * 2) return -1;
+  int id = start_narration(std::move(voice));
+  g_narr.stereo = std::move(stereo);
+  g_narr.movie_volume = movie_volume;
+  return id;
+}
+void release_movie(int id) {
+  std::lock_guard lk(g_mu);
+  if (g_narr.id == id && g_narr.stereo) g_narr = {};
+  if (g_narr_out.id == id && g_narr_out.stereo) g_narr_out = {};
+}
+#endif
+void narrate_pause(bool paused) {
+  std::lock_guard lk(g_mu);
+#if P3A_DEV_TOOLS
+  // A pause fades out over the next few samples. Resume the preview at the picture's
+  // actual pause point so repeated pauses cannot put the voices ahead of the movie.
+  if (g_narr.stereo && paused != g_narr.paused) {
+    if (paused) g_narr.pause_pos = g_narr.pos;
+    else g_narr.pos = g_narr.pause_pos;
+  }
+#endif
+  g_narr.paused = paused;
+}
 void narrate_stop() { std::lock_guard lk(g_mu); if (g_narr.active) g_narr.stopping = true; }
 Narration narration() {
   std::lock_guard lk(g_mu);

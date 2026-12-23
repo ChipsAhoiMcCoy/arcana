@@ -16,6 +16,20 @@ any screen in seconds and checking what the mod says on it, from src/devtools.cp
 
 From git bash, call routes through p3.py without the leading slash: `python tools/p3.py get "open?screen=config"`.
 
+## Extended movie preview
+
+In a dedicated `P3A_NOFOCUS` dev game with English voices, `/ad/extended?arm=1` prepares a single playback of
+movie 8. It requires three local files beside the dev DLL in `extended/`, all named `MS_Event_Main_140_170_M`
+with suffixes `.wav` (mono narration), `.stereo.wav` (retimed movie sound) and `.holds` (one pair per line,
+original picture position and extra duration in 48 kHz sample frames). Keep these files out of assets and Git.
+The two tracks must have equal duration, the original 3,095,904 frames plus the sum of the holds.
+
+From the idle title save list, `/flow/run?cmd=MOVIE_PLAY&args=8` starts the movie without loading a save.
+Use `/ad/extended` for progress. During an automatic hold the picture stays still and the audio continues.
+`?pause` toggles a manual pause of both. `?stop` cancels the preview and returns control to ordinary descriptions.
+Completion reports the sample count and the largest clock difference while the picture was moving.
+The preview is off by default and excluded from release builds.
+
 ## Open a screen: /open, /open/list, /close
 
 `/open/list` prints every target, the state it starts from, and where the game is now (`field`, `title`, `message`,

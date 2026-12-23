@@ -79,6 +79,12 @@ void signal_here(int signal, float volume, double start_s = 0);
 // narration() reports the current clip: `played` == `total` with `ended` set means it played in full.
 bool decode_mono(const std::string& path, std::vector<float>& out);
 int narrate(std::shared_ptr<const std::vector<float>> pcm);
+#if P3A_DEV_TOOLS
+// One extended movie preview. Both stems advance on the same sample clock.
+bool decode_stereo(const std::string& path, std::vector<float>& out);
+int narrate_movie(Pcm voice, Pcm stereo, float movie_volume);
+void release_movie(int id);
+#endif
 void narrate_pause(bool paused);
 void narrate_stop();
 struct Narration { int id = -1; bool active = false, paused = false, ended = false; size_t played = 0, total = 0; };

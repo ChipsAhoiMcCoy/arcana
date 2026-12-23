@@ -21,6 +21,7 @@
 // 2026-12-05 (the user's call: the narrator's voice is for the animated movies alone). Its assets/ad/<key>.txt has no
 // clips ("-" for the clip, 0 for the length).
 #include "ad.h"
+#include "ad_extended.h"
 #include "ad_internal.h"
 #include "event_skip.h"
 #include "audio.h"
@@ -681,7 +682,7 @@ void close_box(bool resume, bool cut = true) {
 }
 }  // namespace
 
-bool holding() { return g_box >= 0 || g_releasing; }
+bool holding() { return g_box >= 0 || g_releasing || extended::holding(); }
 bool box_up() { return g_box >= 0; }
 
 bool repeat_box() {
@@ -707,6 +708,7 @@ void unload() {
   // unhooked, and a description still speaking dipped the sound again after it was set back: left low with no mod).
   hooks::run_on_game_thread([] {
     g_unloading = true;
+    extended::stop();
     close_box(true);
     keys::set_prompt(nullptr);
     if (g_cat_dip != 1.0f) set_category_dip(1.0f);   // a dip under way ends with the mod
@@ -789,6 +791,7 @@ namespace {
 bool tick_scene() {
   UObject* m = playing_mana();   // null for a scene in the engine: its sound dips by category (duck_categories)
   Clock c = clock();
+  if (extended::tick(m, c)) return false;
   bool playing = c.playing;
   if (!playing && !g_was_playing && g_sched.playing() < 0) return false;   // nothing on, nothing finishing
   // A movie has its setting: off, the narrator's voice, or the screen reader. A scene in the 3D engine is read by the
@@ -1071,6 +1074,7 @@ void register_routes() {
     });
   }, "the described movie: every cue's state and how much of it played");
   register_test_route();   // /ad/test, ad_test.cpp
+  extended::install();
   dev::route("/ad/heard", [](const dev::Request& r, int&) {
     const bool clear = dev::has(r, "clear");
     return dev::on_game([clear] {
