@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+#include "core/poi_text.h"
 #include "ue/ue.h"
 
 namespace p3a::shadow {
@@ -26,4 +27,5 @@ void demo(int which);
 bool strike_reaches(ue::UObject* breakable, const ue::FVector& me, float& yaw);
 struct Holder { ue::UObject* actor; ue::UObject* comp; };
 std::vector<Holder> enemy_holders();
+core::ShadowMood mood(ue::UObject* comp);   // this frame's sight and ailment, including Pressure
 }  // namespace p3a::shadow

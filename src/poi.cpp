@@ -366,7 +366,8 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // iconless box (BP_DHIT_BOX_DeepMonadBoss_01..05, overlap BP_FldHit_AbyssOfTime_DeepMonadDoor_Play_H2..H6: the
     // script asks whether to fight, then starts the battle), off once that chamber is beaten
     // (FLD_TAR_MONAD_DEFEAT_ALL_ENEMY_0n_ASTREA). Listed as the full moons' boxes are.
-    if (icon == "None" && overlap.starts_with("BP_FldHit_AbyssOfTime_DeepMonadDoor_Play_H")) {
+    // Tartarus' Passage boxes use FLD_MONAD_ENEMY_* as their off flags. Check them before skipping iconless hits.
+    if (core::monad_boss(overlap) || (icon == "None" && overlap.starts_with("BP_FldHit_AbyssOfTime_DeepMonadDoor_Play_H"))) {
       if (!flag_prop_on(a, "mOffFlagName_")) add(a, Kind::Event, strings::kPoiLargeShadow.c_str(), false, true);
       continue;
     }

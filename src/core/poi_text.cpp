@@ -69,6 +69,30 @@ bool boss_trigger(const std::string& overlap_class, bool opening_walk) {
   return bosses.count(overlap_class) > 0;
 }
 
+bool monad_boss(std::string_view bp) {
+  // BF_FldHit_Tartarus_MonadEnemy: H1..H3 ask whether to fight. H10..H14 can share the same room.
+  return bp.starts_with("BP_FldHitActor_Monad_") &&
+         (bp.ends_with("_H1_Play_C") || bp.ends_with("_H2_Play_C") || bp.ends_with("_H3_Play_C"));
+}
+
+ShadowMood shadow_mood(int type, int state, bool force_upset) {
+  // Only Normal and Strong use these behaviours. Field ids differ from EBtlDataBadStatus, especially 2 and 5.
+  if (type == 2) return {"Rare"};
+  if (type != 0 && type != 1) return {"Normal"};
+  switch (force_upset ? 5 : state) {
+    case 2: return {"anger", 5};
+    case 3: return {"Confusion", 3};
+    case 4: return {"fear", 4};
+    case 5: return {"upset", 2};
+    default: return {"Normal"};
+  }
+}
+
+std::string ShadowMood::describe(std::string line) const {
+  if (ailment >= 0) line += ", " + strings::kAilments[ailment];
+  return line;
+}
+
 bool stairs(const std::string& actor_name, int& from, int& to) {
   std::vector<std::string> tok = name_parts(actor_name);
   if (tok.size() < 4 || tok[0] != "FldHitActor" || tok[1] != "304" || tok[2] != "101") return false;

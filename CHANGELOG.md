@@ -4,11 +4,19 @@
 
 ### Added
 
+- The list, right stick and nearby Shadow warnings now say when a roaming Shadow is Enraged, Confused, Afraid or Distressed.
+
 - Trigger delay under Controls and help now applies to game actions and Arcana shortcuts alike. It defaults to 50 milliseconds and can be turned off or set to 25, 50, 75, 100 or 150 milliseconds. Quick taps act on release.
 
 - Filter the Item list in camp and battle by Recovery, Damage, Ailments, Support, Protection or Other. Tab and Shift+Tab (Page Down and Page Up, or tap RT and LT) cycle through the available filters and All Items. Each filter remembers your place while the list is open.
 
+### Changed
+
+- The People category is now called NPCs in the list, key help and sonar settings. It stays on 5.
+
 ### Fixed
+
+- In Monad Passages, Events (3) now lists the unbeaten boss in your current section as "Large Shadow".
 
 - At Monad Passages, the list, right stick and sonar now follow your current section. Exits on the other side of a door could be announced with a "No path" sound. Auto-walk can also approach Tartarus stairs from the front when the route to their center stops at a wall.
 - The Velvet Room at Paulownia Mall is now under Doors and plays the door knock. In crowded areas, a selection outside sonar range no longer silences a nearby sound.

@@ -2,7 +2,7 @@
 // Categories (left and right) each hold their points of interest nearest first (up and down). Changing category
 // selects the nearest; opening the controller's mod layer says the selection, or selects the nearest when there is
 // none; an empty category is skipped.
-// Read here: the selected actor's own place (K2_GetActorLocation) and bHidden; everything else comes from poi::scan.
+// Read here: the selected actor's own place (K2_GetActorLocation), bHidden and a roaming Shadow's current condition.
 #include "poi_internal.h"
 #include "core/poi_text.h"
 #include "core/strings.h"
@@ -10,6 +10,7 @@
 #include "doors.h"
 #include "floors.h"
 #include "seh.h"
+#include "shadow.h"
 #include "sonar.h"
 #include "speech.h"
 #include "world.h"
@@ -25,10 +26,20 @@ std::string clock(float b) {
   return std::format("{} {}", core::clock_hour(b), strings::kOClock);
 }
 
+std::string scan_name(const Poi& p) {
+  // Review and the right stick can hold a selection across a change of condition. Read it when speaking.
+  if (p.kind != Kind::Enemy) return p.name;
+  if (UObject* actor = p.obj.resolve())
+    for (const auto& h : shadow::enemy_holders())
+      if (h.actor == actor) return shadow::mood(h.comp).describe(p.name);
+  return p.name;
+}
+
 std::string describe(const Poi& p) {
   // The name stands alone, a way into another area's too: it is where it leads, and its category says what it is
   // ("Gekkoukan High School exit" was taken for the way out of the school; the user's call, 2026-11-09).
-  std::string who = p.state.empty() ? p.name : p.name + ", " + p.state;
+  std::string who = scan_name(p);
+  if (!p.state.empty()) who += ", " + p.state;
   return std::format("{}, {}, {}", who, core::meters(p.dist / 100.0f), clock(p.bearing));
 }
 

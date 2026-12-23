@@ -30,6 +30,17 @@ std::string story_scene(const std::string& actor_name);
 // opening_walk: FLD_NOW_STATION_TO_DORMITORY is on (the first night's walk from the station to the dorm). The 10/4
 // box stands in the same Dark Hour station and is then only the way out (BF_FldHit_IwatoStationArcade FLDHIT_000).
 bool boss_trigger(const std::string& overlap_class, bool opening_walk = false);
+// A walk-in fight in a fixed Monad Passage. The other boxes run tutorials and door scripts.
+bool monad_boss(std::string_view overlap_class);
+
+// The field behaviour selects both a sight block and an optional spoken ailment.
+struct ShadowMood {
+  const char* block;
+  int ailment = -1;   // EBtlDataBadStatus, -1 for none
+  std::string describe(std::string line) const;
+};
+ShadowMood shadow_mood(int enemy_type, int abnormal_state, bool force_upset);
+
 // Whether a story trigger's walk-in box starts its scene: the H0 box (BP_FldHitActor_299_Jin_H0_Play_C). Its others
 // only turn the party back (Jin's "stoper": "There's no time to look back."; Elizabeth's H1).
 bool story_start(const std::string& overlap_class);

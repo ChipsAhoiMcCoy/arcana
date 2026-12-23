@@ -170,20 +170,6 @@ int behaviour_step(UObject* comp, float* seconds = nullptr) {
   return step;
 }
 
-// The data asset's block for this Shadow's kind and mood, as the game's state object picks it.
-const char* block_of(UObject* comp) {
-  int type = get<int8_t>(comp, "EnemyType");
-  if (type == 2) return "Rare";
-  if (get_bool(comp, "bForceUpset")) return "upset";
-  switch (get<int32_t>(comp, "AbnormalStateId", -1)) {
-    case 2: return "anger";
-    case 3: return "Confusion";
-    case 4: return "fear";
-    case 5: return "upset";
-    default: return "Normal";
-  }
-}
-
 std::vector<Eye> eyes(bool dashing, bool jamming, bool shooting, const std::vector<Vec3>& shots) {
   std::vector<Eye> out;
   for (const shadow::Holder& h : shadow::enemy_holders()) {
@@ -209,7 +195,7 @@ std::vector<Eye> eyes(bool dashing, bool jamming, bool shooting, const std::vect
       }
       UObject* da = get<UObject*>(h.comp, "EnemyData");
       if (!da) { e.skip = true; e.why = "no data"; return; }
-      e.block = block_of(h.comp);
+      e.block = shadow::mood(h.comp).block;
       auto* blk = field<uint8_t>(da, e.block);
       if (!blk) { e.skip = true; e.why = "no block"; return; }
       FVector v = world::actor_location(h.actor);

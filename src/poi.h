@@ -34,10 +34,11 @@ void place(Poi& p, const ue::FVector& me);   // sets dist and bearing from loc a
 // (the list's own scan always; the sonar asks for it).
 std::vector<Poi> scan(float radius_cm = -1, bool events_anywhere = false);   // nearest first (game thread); -1 = the range setting
 std::string clock(float bearing_deg);                   // "12 o'clock" etc. (camera-relative)
+std::string scan_name(const Poi& p);                    // the name and any current Shadow ailment
 std::string describe(const Poi& p);                     // "Iwatodai Station, 6 meters, 2 o'clock"; a state after the name
 
 // The selection the review keys walk: next/previous within the current category (nearest first), categories cycle
-// Exits -> Doors -> People -> Shops -> Objects -> Events -> Shadows, skipping empty ones. selected() re-resolves the object every call.
+// Exits -> Objects -> Events -> Shadows -> NPCs -> Shops -> Doors, skipping empty ones. selected() re-resolves the object every call.
 void next(int delta);
 void next_category(int delta);   // selects and speaks the new category's nearest
 void announce_list();            // the current category (or the next with something): the selection still in it, else its nearest
@@ -46,7 +47,7 @@ bool selected(Poi& out);
 // the next ones move by dir while the selection is still this list's. Said as the list says it; its category becomes
 // the list's. Out of the field or with nothing near, that is said.
 void cycle_nearest(int dir);
-// One category (0 Exits .. 6 Shadows, as next_category orders them): the first press selects its nearest (dir < 0: its
+// One category (0 Exits .. 6 Doors, as next_category orders them): the first press selects its nearest (dir < 0: its
 // farthest), the next ones move by dir while the selection is in it. Its name is not said; an empty one says so.
 void cycle_category(int cat, int dir);
 bool in_selected_category(const Poi& p);   // p belongs to the category the review keys are on

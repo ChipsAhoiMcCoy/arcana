@@ -379,7 +379,7 @@ void scan_pick() {
   g_scan_on = best->obj;
   g_scan_name = best->name;
   // What is there, not which way: the stick says that (the user, 2026-11-13).
-  speech::speak(std::format("{}, {}", best->name, core::meters(best->dist / 100.0f)), speech::Player);
+  speech::speak(std::format("{}, {}", poi::scan_name(*best), core::meters(best->dist / 100.0f)), speech::Player);
   sonar::stick(best);   // it alone is heard while the stick stays
 }
 

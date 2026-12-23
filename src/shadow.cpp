@@ -226,10 +226,10 @@ int close_cues(const Seen& s, const FVector& me) {
       // A Rare Shadow, a Strong one or the Reaper is named as the list names it: "Shadow close" for the Reaper hid
       // what was on the hero (2026-11-24, Adamah 232, right after Fuuka's warning).
       std::string kind = poi::shadow_name(s.actor, s.comp);
-      if (kind == strings::kPoiShadow.c_str())
-        speech::speak(back_turned ? strings::kShadowBackTurned.c_str() : strings::kShadowFacingYou.c_str(), speech::Callout);
-      else
-        speech::speak(strings::fmt(back_turned ? strings::kKindBackTurnedFmt : strings::kKindFacingYouFmt, kind), speech::Callout);
+      std::string line = kind == strings::kPoiShadow.c_str()
+          ? (back_turned ? strings::kShadowBackTurned.c_str() : strings::kShadowFacingYou.c_str())
+          : strings::fmt(back_turned ? strings::kKindBackTurnedFmt : strings::kKindFacingYouFmt, kind);
+      speech::speak(mood(s.comp).describe(std::move(line)), speech::Callout);
     }
   } else if (s.dist > 600.0f && w.index == told.index) {
     said[0] = said[1] = false;
@@ -574,6 +574,15 @@ bool strike_reaches(UObject* breakable, const FVector& me, float& yaw) {
   bool r = false;
   guarded([&] { r = poi::breakable(breakable) && breakable_meets(strike, breakable, me, true, yaw); });
   return r;
+}
+
+core::ShadowMood mood(UObject* comp) {
+  core::ShadowMood result{"Normal"};
+  if (comp) guarded([&] {
+    result = core::shadow_mood(get<int8_t>(comp, "EnemyType", -1), get<int32_t>(comp, "AbnormalStateId", -1),
+                               get_bool(comp, "bForceUpset"));
+  });
+  return result;
 }
 
 std::vector<Holder> enemy_holders() {

@@ -308,6 +308,33 @@ TEST_CASE("compass_point: eight points from north, clockwise, wrapping") {
   CHECK(p3a::core::compass_point(-23) == 7);
 }
 
+TEST_CASE("Monad Passage fights exclude the tutorial and door triggers beside them") {
+  CHECK(monad_boss("BP_FldHitActor_Monad_03_01_H1_Play_C"));
+  CHECK(monad_boss("BP_FldHitActor_Monad_05_02_H2_Play_C"));
+  CHECK(monad_boss("BP_FldHitActor_Monad_06_01_H3_Play_C"));
+  CHECK_FALSE(monad_boss("BP_FldHitActor_Monad_03_01_H10_Play_C"));
+  CHECK_FALSE(monad_boss("BP_FldHitActor_Monad_03_01_H11_Play_C"));
+  CHECK_FALSE(monad_boss("BP_FldHitActor_308_101_H1_Play_C"));
+}
+
+TEST_CASE("Shadow sight and speech follow the same field condition, including forced distress") {
+  auto check = [](int type, int id, bool forced, std::string block, std::string ailment) {
+    auto mood = shadow_mood(type, id, forced);
+    CHECK(block == mood.block);
+    CHECK(mood.describe("Shadow") == (ailment.empty() ? "Shadow" : "Shadow, " + ailment));
+  };
+  check(0, -1, false, "Normal", "");
+  check(0, 2, false, "anger", "Enraged");
+  check(1, 3, false, "Confusion", "Confused");
+  check(0, 4, false, "fear", "Afraid");
+  check(1, 5, false, "upset", "Distressed");
+  check(0, 2, true, "upset", "Distressed");
+  check(2, 2, true, "Rare", "");
+  check(3, 4, false, "Normal", "");
+  check(0, 99, false, "Normal", "");
+  CHECK(shadow_mood(1, 2, false).describe("Strong Shadow close, facing you") == "Strong Shadow close, facing you, Enraged");
+}
+
 TEST_CASE("boss_trigger: the boxes on the way to a full moon's boss") {
   CHECK(boss_trigger("BP_FldHitActor_308_101_H0_Play_C"));
   CHECK(boss_trigger("BP_FldHitActor_305_101_H17_Play_C"));
