@@ -1,7 +1,7 @@
 """Arcana dev client (stdlib only; `shot` needs Pillow).
 
-The dev loop after Grim Dark's: the game runs visible but never focused, muted, with the mod's loopback HTTP
-server on P3A_PORT (default 8793). Claude drives and observes it from here without touching the user's desktop.
+A dev launch starts the game unfocused and muted. This client drives and inspects it through the mod's
+loopback HTTP server on P3A_PORT (default 8793).
 
   python tools/p3.py launch [--speak] [--sound] [--nobuild]   build, deploy the proxy, start the game unfocused
   python tools/p3.py play [--nobuild]          for the player: build, then start the game normally with the server on
@@ -439,8 +439,8 @@ def start_game(env, show):
 
 
 def play(args):
-    # For the player: the dev server on (so Claude can hot reload and look while they play), but focus, game sound,
-    # speech and wall tones as in a normal launch. A failed build still launches the last good one.
+    # Keep the dev server available for inspection and hot reload while preserving normal focus and audio.
+    # A failed build still launches the last good one.
     if pids():
         sys.exit("the game is already running")
     if "--nobuild" not in args:
