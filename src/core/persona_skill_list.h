@@ -1,5 +1,6 @@
 #pragma once
 #include "core/list_window.h"
+#include "core/strings.h"
 #include <cstdint>
 
 namespace p3a::core {
@@ -7,6 +8,12 @@ namespace p3a::core {
 // are amounts for this character. The skill table gives the HP percentage.
 struct PersonaSkillChoice {
   uint16_t id, hp, sp, chosen;
+
+  std::string cost() const {
+    if (hp) return std::format("{} {}", hp, strings::kHP);
+    if (sp) return std::format("{} {}", sp, strings::kSP);
+    return {};
+  }
 };
 static_assert(sizeof(PersonaSkillChoice) == 8);
 

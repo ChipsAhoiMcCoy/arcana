@@ -150,7 +150,26 @@ bool skill_passive(int id) {
   return passive;
 }
 
-std::string skill_cost(int id) {
+// The status panel's own cost calculation (exe+0x14c6d40). APersonaStatusDraw passes the member at
+// +0x34A, the Persona entry at +0x380 and the cost mode at +0x728. Stats can also supply the member
+// and their equipped entry directly. Don't use a different Persona's modifiers during a page change.
+static int status_cost(int id, const uint8_t* entry, int member) {
+  if (!entry || !ue::known_build()) return -1;
+  int mode = 0;
+  if (!member) {
+    const uint8_t* shown = shown_status();
+    if (!shown || *(const uint16_t*)(shown + 2) != *(const uint16_t*)(entry + 2)) return -1;
+    auto* draw = shown - 0x34C;
+    member = *(const uint16_t*)(draw + 0x34A);
+    entry = *(const uint8_t* const*)(draw + 0x380);
+    mode = *(const int32_t*)(draw + 0x728);
+  }
+  if (!entry || !party::unit_work(member) || mode < 0 || mode > 2) return -1;
+  using Cost = int (*)(void*, uint16_t, const uint8_t*, int, int);
+  return ((Cost)(scan::exe_base() + 0x14c6d40))(nullptr, (uint16_t)member, entry, id, mode);
+}
+
+static std::string skill_cost(int id, const uint8_t* entry, int member) {
   static const int table_id = watch::want("DatSkillNormalTable", true);
   UObject* t = dat::find(table_id, "DatSkillNormalDataAsset");
   if (!t) return {};
@@ -162,14 +181,18 @@ std::string skill_cost(int id) {
   guarded([&] {
     const uint8_t* r = rows.at(id);
     int type = r[oType], cost = *(uint16_t*)(r + oCost);
-    if (type == 1 && cost) s = std::format("{}% {}", cost, strings::kHP);
+    if (type != 1 && type != 2) return;
+    int amount = status_cost(id, entry, member);
+    if (amount > 0) s = std::format("{} {}", amount, type == 1 ? strings::kHP : strings::kSP);
+    else if (amount == 0) return;
+    else if (type == 1 && cost) s = std::format("{}% {}", cost, strings::kHP);
     else if (type == 2 && cost) s = std::format("{} {}", cost, strings::kSP);
   });
   return s;
 }
 
-std::string skill_tag(int id) {
-  std::string c = skill_cost(id);
+std::string skill_tag(int id, const uint8_t* entry, int member) {
+  std::string c = skill_cost(id, entry, member);
   return c.empty() && skill_passive(id) ? std::string(strings::kPassive) : c;
 }
 
@@ -208,14 +231,14 @@ int level_with_exp(const uint8_t* e, int gain) {
   return level;
 }
 
-std::vector<std::string> detail_lines(const uint8_t* e) {
+std::vector<std::string> detail_lines(const uint8_t* e, int member) {
   std::vector<std::string> out;
   int id = e ? *(const uint16_t*)(e + 2) : 0;
   if (name(id).empty()) return out;
   for (int i = 0; i < 5; ++i) out.push_back(std::format("{} {}", strings::kStatNames[i], stat_total(e, i)));
   for (int i = 0; i < 8; ++i)
     if (int sid = *(const uint16_t*)(e + 0xC + i * 2)) {
-      std::string l = skill_name(sid), cost = skill_tag(sid);
+      std::string l = skill_name(sid), cost = skill_tag(sid, e, member);
       out.push_back(cost.empty() ? l : l + ", " + cost);
     }
   for (auto& l : affinity_lines(id)) out.push_back(l);

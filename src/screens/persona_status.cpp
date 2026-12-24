@@ -35,6 +35,12 @@ bool select_persona_skill(UObject* page, int i) {
   return true;
 }
 
+std::string persona_skill_label(core::PersonaSkillChoice choice) {
+  std::string name = persona::skill_name(choice.id), cost = choice.cost();
+  if (cost.empty() && persona::skill_passive(choice.id)) cost = strings::kPassive;
+  return cost.empty() ? name : name + ", " + cost;
+}
+
 // A Persona status page as lines to move through (one stop, "ps.<id>"), in sections (menu.h: the arrows walk every
 // line top to bottom, Tab / Shift+Tab or a trigger press jump to a section and say its title): the name (after `lead`,
 // "Result") with the `bonus` line if any and the EXP to the next level; the stats, one per line; each skill (its cost;
@@ -78,7 +84,7 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
   for (int i = 0; i < 8; ++i) {
     int sid = *(uint16_t*)(e + 0xC + i * 2);
     if (!sid) continue;
-    std::string l = persona::skill_name(sid), cost = persona::skill_tag(sid);
+    std::string l = persona::skill_name(sid), cost = persona::skill_tag(sid, e);
     if (!cost.empty()) l += ", " + cost;
     bool had = !before;
     for (int j = 0; before && j < 8; ++j) had |= *(uint16_t*)(before + 0xC + j * 2) == sid;
@@ -88,7 +94,7 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
     for (size_t j = 0; changes && j < changes->size(); ++j) if ((*changes)[j].first == sid) to = (*changes)[j].second;
     if (to && !persona::skill_name(to).empty()) {
       l = strings::fmt(strings::kWouldBecomeFmt, persona::skill_name(sid), persona::skill_name(to));
-      std::string d = persona::skill_name(to), tag = persona::skill_tag(to);
+      std::string d = persona::skill_name(to), tag = persona::skill_tag(to, e);
       if (!tag.empty()) d += ", " + tag;
       if (std::string h = persona::skill_help(to); !h.empty()) d += ": " + h;
       auto v = M::item([l] { return l; }, {}, [sid] { return persona::skill_help(sid); });
@@ -110,7 +116,7 @@ void build_status_page(ui::GraphBuilder& b, const uint8_t* e, const std::string&
     b.set_region(k + ".learns");
     b.push_context(strings::kLearnsTitle.c_str());
     for (auto& l : later) {
-      std::string t = persona::skill_name(l.skill), tag = persona::skill_tag(l.skill);
+      std::string t = persona::skill_name(l.skill), tag = persona::skill_tag(l.skill, e);
       if (!tag.empty()) t += ", " + tag;
       t += std::format(", {} {}", strings::kLearnsAt, l.level);
       int sid = l.skill;

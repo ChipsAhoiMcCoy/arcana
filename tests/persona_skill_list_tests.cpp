@@ -13,6 +13,9 @@ TEST_CASE("Persona skill choices keep the skill ID separate from HP, SP and chos
   PersonaSkillList list{choices, 2, 0, 0};
   CHECK(list.skill(0) == 115);
   CHECK(list.skill(1) == 22);
+  CHECK(list.data[0].cost() == "117 HP");
+  CHECK(list.data[1].cost() == "14 SP");
+  CHECK(PersonaSkillChoice{}.cost().empty());
   CHECK(list.data[1].chosen == 1);
   CHECK(list.skill(-1) == 0);
   CHECK(list.skill(2) == 0);
@@ -28,6 +31,7 @@ TEST_CASE("Relearning follows the same visible row through a scrolling skill lis
   list.top = list.top_for(6);
   CHECK(list.top == 1);
   CHECK(list.skill(list.index()) == 129);
+  CHECK(list.data[list.index()].cost() == "105 HP");
   list.top = list.top_for(13);
   CHECK(list.top == 8);
   CHECK(list.skill(list.index()) == 871);

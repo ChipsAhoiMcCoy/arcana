@@ -524,9 +524,7 @@ void VelvetScreen::build_inherit(ui::GraphBuilder& b) {
   b.push_context(most > 0 ? std::format("{} {}.", strings::kInheritUpTo, most) : std::string(strings::kInheritTitle));
   for (int i = 0; i < list.count; ++i) {
     int id = list.skill(i);
-    std::string l = persona::skill_name(id), cost = persona::skill_tag(id);
-    if (!cost.empty()) l += ", " + cost;
-    auto v = game_item(inherit_, i, [l] { return l; });
+    auto v = game_item(inherit_, i, [choice = list.data[i]] { return persona_skill_label(choice); });
     // "chosen", said as it changes (Enter toggles it a frame after the press).
     v->announcements.push_back(ui::NodeAnnouncement([this, i, picks] {
       auto current = persona_skill_list(ps_.get());

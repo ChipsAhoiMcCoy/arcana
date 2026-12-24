@@ -155,7 +155,7 @@ class CampStats : public MenuScreen, private CampStatsUi {
     std::vector<std::string> out{member_line(id, true, row >= 0 && row < (int)marks.size() ? marks[row] : std::string())};
     if (const uint8_t* e = party::persona_entry(id)) {
       if (int pid = *(const uint16_t*)(e + 2)) out.push_back(persona::describe(pid, *(const uint16_t*)(e + 4)));
-      for (auto& l : persona::detail_lines(e)) out.push_back(l);
+      for (auto& l : persona::detail_lines(e, id)) out.push_back(l);
     }
     return out;
   }
@@ -331,7 +331,7 @@ class CampStatsPage : public MenuScreen, private CampStatsUi {
       b.set_region(k + ".skills");
       b.push_context(strings::kSkills.c_str());
       for (int i = 0; i < 8; ++i) if (int sid = skill_at(i)) {
-        std::string sl = persona::skill_name(sid), cost = persona::skill_tag(sid);
+        std::string sl = persona::skill_name(sid), cost = persona::skill_tag(sid, entry, who);
         if (!cost.empty()) sl += ", " + cost;
         auto v = item([sl] { return sl; }, {}, [sid] { return persona::skill_help(sid); });
         buffer_with(v, [sid] { return persona::skill_help(sid); });

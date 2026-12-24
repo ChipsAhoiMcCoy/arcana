@@ -23,8 +23,8 @@ std::vector<std::string> affinity_lines(int id);   // the same, one entry per ki
 std::string skill_name(int id);           // UDatSkillNameTable.Data[id] ("Agi")
 std::string skill_help(int id);           // its help line (BMD_SkillHelp dialog id), empty if unknown
 bool skill_passive(int id);               // UDatSkillTable.Data[id] (attr, type, targetLv): type 1 a passive (Counter, Regenerate)
-std::string skill_cost(int id);           // "4 SP", "8% HP" or "" (UDatSkillNormalTable.Data[id]: costtype 1 HP%, 2 SP)
-std::string skill_tag(int id);            // skill_cost, or "passive" for a passive skill (it has none)
+// The status panel's HP or SP amount, or "passive". Without a user (e.g. an inventory card), use the base cost.
+std::string skill_tag(int id, const uint8_t* entry = nullptr, int member = 0);
 // A Persona entry as the status screens hold it (APersonaStatusDraw +0x34C, FDatUnitPersonaEntry):
 // "Nekomata, Magician, level 3, St 4, Ma 4, En 2, Ag 5, Lu 2. Skills: Agi, Rakunda"
 std::string status_line(const uint8_t* entry);
@@ -35,7 +35,7 @@ int exp_to_next(const uint8_t* entry);    // EXP still needed for its next level
 int level_with_exp(const uint8_t* entry, int gain);   // the level it reaches with `gain` more EXP
 // An entry as lines to step through one at a time: each stat ("Strength 12"), each skill with its cost, each kind of
 // affinity ("Fire: weak", normal ones too).
-std::vector<std::string> detail_lines(const uint8_t* entry);
+std::vector<std::string> detail_lines(const uint8_t* entry, int member = 0);
 const uint8_t* stock_entry(int slot);     // the hero's stock entry in that slot (FDatUnitPersonaEntry), or null
 // The skills a Persona learns by levelling (UDatPersonaGrowthTable.Data[id].skillEvent[16]: level above the base
 // level (0 = innate), event 1, skill; measured 2026-10-31: Mithras, base 24, Agilao at +1 as its page's "next
