@@ -455,11 +455,16 @@ struct MenuHost {
           m.target = -1;
           ours = false;
         }
-        if (!ours && m.seen >= 0 && !(fkey == m.key && fi == c))
-          nav().focus_node(MenuScreen::slot(m.key, c), !s.entry_due_, true);
+        bool follow = !ours && m.seen >= 0 && !(fkey == m.key && fi == c);
         if (!ours && m.seen < 0 && fkey != m.key && !fid) nav().focus_node(MenuScreen::slot(m.key, c), true, false);
         m.seen = c;
         m.step_from = -1;
+        if (follow) {
+          // focus_node is seated on the next pull. Driving toward this frame's old focus
+          // would undo the game's move and make the highlight jump back and forth.
+          nav().focus_node(MenuScreen::slot(m.key, c), !s.entry_due_, true);
+          continue;
+        }
       }
       if (fkey != m.key || fi < 0) continue;
       if (fi == c) { m.target = -1; continue; }

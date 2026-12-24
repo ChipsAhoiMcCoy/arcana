@@ -92,7 +92,7 @@ Turn slowly through a crowd. Points in the same direction get separate positions
 Every menu (title, camp, shops, the Velvet Room, battle lists and the rest) is the mod's own: it reads each entry from the game's data as you move and moves the game's highlight to match. Use the arrow keys; W, A, S and D do nothing in these menus.
 
 - Up / Down (D-pad): Move through the list, with its position ("3 of 9"); at either end the item is read again
-- Left / Right (D-pad): Move along a row, change a value, open or close a group; in a plain list they reach the game
+- Left / Right (D-pad) move along a row, change a value, or open or close a group. In the Tartarus terminal, camp Items, gear lists and the dialogue log, Left jumps several entries up and Right jumps down. You hear the destination once. Jumps stay inside the current item filter and stop at either end. Up and Down still move one entry at a time.
 - Home / End: First / last item
 - Enter or Space (A): Choose
 - Tab / Shift+Tab (RT / LT): On a page in sections (a Persona's status page, a member's Stats page), next / previous section with its title ("Stats, Strength 54, 1 of 5"). Page Down / Page Up do the same, also where Tab is the game's.
@@ -131,7 +131,8 @@ F1 always gives the current screen's keys. These are not described elsewhere her
 - Fusion Search: Q and E sort (Personas not in the compendium first, by level, or by Arcana; a new sort is said).
 - Shops: Q and E switch member or category, and in a trade list between cards and items.
 - Area map: Tab zooms.
-- Online features (with the game's Network Functions on): N (View on a controller) in town opens what other players did today as a menu, with the date: each kind of activity (daily life, Social Links, Tartarus) with its share, then the activities the game notes for it; up and down read them, Tab (RT) jumps to the next kind. On a class question's answers, N opens how other players answered: a row per answer with its percentage, opening on the answer you are on. The first row is read once the figures arrive. N, C or Escape (View or B) closes either.
+- With Network Functions on, press N (View on a controller) in town to hear what other players did today. Arcana reads the date, then each kind of activity (daily life, Social Links, Tartarus) with its share and the activities listed under it. Up and Down read them. Tab (RT) jumps to the next kind. The board opens at your Menu animation speed. Pressing Escape, C or B during opening closes it as soon as the game allows.
+- On a class question’s answers, N (View) opens how other players answered, with a percentage for each answer. Focus starts on your current answer. On either online screen, Up or Down while waiting says “Getting other players' data.” Arcana reads the first focused row when the figures arrive. N, C or Escape (View or B) closes either screen.
 - Battle: Q on the target list analyzes; A and D, or Q and E (LB and RB), switch target in Analyze. Analyze is a page like a Persona's status: up and down go through the enemy's name, arcana, level, maximum HP and SP, each affinity ("Fire: weak", "Dark: unknown"), its attack type and skills, and its drops; Tab jumps between those sections. Once Fuuka can, N (the pad's View) runs her Full Analysis, as the game shows it, and its end says the affinities it found.
 
 ## Mod settings

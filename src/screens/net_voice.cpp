@@ -20,6 +20,7 @@
 #include "screens/menu.h"
 #include "screens/util.h"
 #include "core/calendar_text.h"
+#include "core/net_action.h"
 #include "core/strings.h"
 #include "calendar.h"
 #include "msg.h"
@@ -38,8 +39,7 @@ std::string percent_line(const std::string& what, int pct) {
 }
 
 // One of the two screens. The figures are read once, when the game has copied them into its draw (they do not change
-// while it is up; each opening is a new draw). Until then the menu has no rows: the title is said as it opens, and the
-// first row once the figures are in (at once when the game had them already).
+// while it is up; each opening is a new draw). Say the title as it opens and the first row once the figures are in.
 class NetMenu : public MenuScreen {
  protected:
   // `group`: the heading the row sits under (a kind of activity and its share), said when focus enters the group;
@@ -73,6 +73,7 @@ class NetMenu : public MenuScreen {
   bool active() override { return draw() != nullptr; }
   // Each press of N is a new showing (over the same choice list, which stays up between them).
   bool title_every_entry() override { return true; }
+  bool announce_entry() override { return state_ != Waiting; }
   std::string title() override {
     calendar::Now n = calendar::now();
     std::string date = n.valid && !n.unknown ? core::date_text(n.month, n.day, n.weekday, false, {}) : std::string();
@@ -95,6 +96,11 @@ class NetMenu : public MenuScreen {
   }
   void build(ui::GraphBuilder& b) override {
     b.begin_stop("net");
+    if (state_ == Waiting) {
+      // An early Up or Down answers with the status. Keep it silent on entry and out of the row count.
+      b.add_node(ui::ControlId::structural("net.waiting"), item([] { return std::string(strings::kNetWaiting); }));
+      return;
+    }
     if (state_ == Failed) {
       b.add_item(ui::ControlId::structural("net.failed"), item([] { return std::string(strings::kNetFailed); }));
       return;
@@ -166,18 +172,25 @@ class NetAnswerScreen : public NetMenu {
 };
 
 class NetActionScreen : public NetMenu {
+  using Phase = core::NetActionPhase;
   Finder fields_{"FldManagerSubsystem"};
+  WeakObj cancel_;
   UObject* action() {
     UObject* f = fields_.get();
     UObject* a = f ? get<UObject*>(f, "mVoiceActionDisp_") : nullptr;
     return a && is_live(a) ? a : nullptr;
   }
- protected:
-  UObject* draw() override {
-    UObject* a = action();
+  static UObject* board(UObject* a) {
     UObject* d = a ? get<UObject*>(a, "pVoiceActionDrawActor") : nullptr;
     return d && is_live(d) ? d : nullptr;
   }
+  static Phase phase(UObject* a) {
+    UObject* d = board(a);
+    if (!d || !known_build()) return Phase::Inactive;
+    return core::net_action_phase(i32(a, 0x294), get_bool(d, "bIsFinishInAnim"), get_bool(d, "bIsFinishInNetworkIconAnim"));
+  }
+ protected:
+  UObject* draw() override { return board(action()); }
   bool has_data(UObject* d) override {
     int sum = 0;
     guarded([&] { for (int k = 0; k < 3; ++k) sum += *(uint16_t*)((uint8_t*)d + 0x2BA + 2 * k); });
@@ -212,21 +225,35 @@ class NetActionScreen : public NetMenu {
   strings::Hint keys() const override { return strings::kNetActionKeys; }
  public:
   const char* id() const override { return "net_action"; }
+  void on_leave() override { cancel_ = {}; }
+  void on_tick() override {
+    // The board stays alive during its exit. Don't announce newly downloaded rows on the way out.
+    if (known_build() && i32(action(), 0x294) == 6) return;
+    if (auto* a = cancel_.resolve(); a && a == action()) {
+      Phase p = phase(a);
+      if (p == Phase::Ready) close_board(a);
+      if (p != Phase::Inactive) return;
+      cancel_ = {};
+    }
+    NetMenu::on_tick();
+  }
+  // No mirrored cursor, so MenuScreen otherwise counts the board as idle immediately.
+  const char* busy() override { return phase(action()) == Phase::Opening ? "opening" : nullptr; }
   // The game closes the action on its cancel (action 0x17) or View (0x33) in its state 5 (+0x294, the +0x288 part's
   // +0xC) once the draw's +0x2F9 and +0x2FF are set (the action's state code, case 5): FUN_14149f020 (the close sound, state 6).
   // Those presses were lost on the way to it, so the player's cancel runs the same close here.
-  bool on_cancel() override {
-    UObject* a = action();
-    UObject* d = draw();
-    if (!a || !d || !known_build()) return false;
-    bool ready = false;
-    guarded([&] {
-      ready = *(int32_t*)((uint8_t*)a + 0x294) == 5 && *((uint8_t*)d + 0x2F9) && *((uint8_t*)d + 0x2FF);
-    });
-    if (!ready) return false;
+  void close_board(UObject* a) {
+    cancel_ = {};
     ((void (*)(void*))(scan::exe_base() + 0x149f020))(a);
     log::writef("net_action: closed on the player's cancel");
-    return true;
+  }
+  bool on_cancel() override {
+    UObject* a = action();
+    Phase p = phase(a);
+    if (p == Phase::Ready) { close_board(a); return true; }
+    // Keep one early cancel for this board only. Also pass it through for the game's slow-download cancel.
+    if (p == Phase::Download || p == Phase::Opening) cancel_ = WeakObj::of(a);
+    return false;
   }
   int priority() const override { return 30; }
 };

@@ -173,8 +173,16 @@ bool GraphNavigator::arrow(GraphDir dir) {
   const GraphNode* focus_node = graph_ ? graph_->current_node() : nullptr;
   if (!focus_node) return false;
   // A focused control with on_adjust (a setting's value) adjusts on Left/Right (priority over any navigation).
-  if (dir == GraphDir::Left || dir == GraphDir::Right)
+  if (dir == GraphDir::Left || dir == GraphDir::Right) {
     if (vtable_adjust(dir == GraphDir::Right ? 1 : -1)) return true;
+    // Follow the displayed rows, even when the game's indices run backwards or a filter skips some.
+    // Consume the ends too so the host never sends a second move to the game.
+    if (int step = screen_->page_step(); step > 0) {
+      MoveResult move = graph_->move_to_edge(dir == GraphDir::Left ? GraphDir::Up : GraphDir::Down, step);
+      if (move.moved) land(move.to, move.from); else repeat_focused();
+      return true;
+    }
+  }
   // Movement rides the edges (rows, lists, grids).
   MoveResult move = graph_->move(dir);
   if (move.moved) { land(move.to, move.from); return true; }

@@ -25,6 +25,9 @@ class Screen {
   virtual std::string screen_name() const { return {}; }
   // Whether Tab wraps from the last stop back to the first (the arrows never wrap: an edge repeats the item).
   virtual bool wrap() const { return false; }
+  // In a vertical list with page controls, Left / Right jump this many displayed rows up / down.
+  // Zero leaves horizontal navigation and the game's own controls alone.
+  virtual int page_step() { return 0; }
   // Keep per-screen nav state (focus, stop memory) when the screen closes. The host reads this
   // and calls GraphNavigator::screen_closed when it is false.
   virtual bool keep_state_on_pop() const { return false; }

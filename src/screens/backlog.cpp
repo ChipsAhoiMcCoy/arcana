@@ -121,6 +121,10 @@ class BacklogScreen : public MenuScreen {
   const char* id() const override { return "backlog"; }
   int priority() const override { return 40; }
   bool active() override { return draw_.get() != nullptr; }
+  int page_step() override {
+    auto* l = (uint8_t*)log_.get();
+    return l ? ListCursor(l + 0x320).page_step() : 0;
+  }
   bool over_messages() const override { return true; }   // B in a conversation opens it over the window
   // Every opening says "Log" first (the user's call): it opens over a conversation, so title_due() (once per opening
   // of what is underneath) would leave it out the second time.

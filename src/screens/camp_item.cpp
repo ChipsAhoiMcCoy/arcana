@@ -111,6 +111,7 @@ class CampItem : public MenuScreen {
   bool holds_keys() override { int s = state(); return s == 3 || s == 4 || s == 6; }
   std::string title() override { return strings::kCampItems[1].c_str(); }
   ItemList* item_list() override { return state() == 3 ? &filters_ : nullptr; }
+  int page_step() override { return state() == 3 ? ListCursor(m() + 0x84).page_step() : 0; }
   void on_game_confirm(const std::string& key, int i) override {
     if (key == list_.key) filters_.remember(i);
   }

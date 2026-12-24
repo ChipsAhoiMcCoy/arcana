@@ -29,6 +29,9 @@ struct ListCursor {
   explicit operator bool() const { return p != nullptr; }
   int count() const { return p ? *(int32_t*)(p + 4) : 0; }
   int index() const { return p ? *(int32_t*)(p + 0x24) + *(int32_t*)(p + 0x28) : -1; }
+  // FUN_1410bea70 / 1410beae0 scroll by +0x18 rows. Only use on lists binding those actions to
+  // Left / Right. In the terminal the bindings and the order of the floor indices are both reversed.
+  int page_step() const { return p && ue::known_build() ? *(int32_t*)(p + 0x18) : 0; }
   // Put the cursor on i the way the game's own clamp does (FUN_1410bebb0): for lists whose draw reads it each frame.
   bool set(int i) const {
     int n = count(), v = p ? *(int32_t*)(p + 8) : 0;

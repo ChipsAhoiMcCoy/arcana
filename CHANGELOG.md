@@ -26,6 +26,10 @@
 
 ### Fixed
 
+- Left and Right on the D-pad or keyboard now jump directly through the Tartarus terminal, camp Items, gear lists and dialogue log. Jumps stop at the ends and stay inside the current item filter.
+
+- What other players did today now uses Menu animation speed and remembers an early Escape, C or B press. Up and Down give a status while either online screen waits for data.
+
 - The right stick can now focus points lined up behind each other or close together, including points heard beyond the list range.
 
 - The camera stays facing north while you move sideways or return from a menu. Entering a dungeon from a rotated map keeps movement, sound and compass directions aligned with the dungeon map.

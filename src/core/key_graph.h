@@ -1,5 +1,6 @@
 // Altered from Grim Dark (GD Access) by Austin Hicks, itself ported from Dark Vision (WrathAccess) by Bradley Renshaw; both zlib, see LICENSES/. This is not the original software.
 #pragma once
+#include <cstdint>
 #include <functional>
 #include <optional>
 #include <string>
@@ -76,8 +77,8 @@ class KeyGraph {
   /// One step in `dir`. Not moved (at an edge / empty) -> to == from.
   MoveResult move(GraphDir dir);
 
-  /// As far as possible in `dir` (Home/End within a row or column).
-  MoveResult move_to_edge(GraphDir dir);
+  /// Home/End within a row or column, or at most `limit` steps for a page jump. One render and one landing.
+  MoveResult move_to_edge(GraphDir dir, std::size_t limit = SIZE_MAX);
 
   /// Jump to the next/previous region within the current stop (declaration order), landing on the
   /// region's first node; past the last region to the first and back (a page's sections). Not moved

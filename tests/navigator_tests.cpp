@@ -71,6 +71,42 @@ TEST_CASE("row: Left/Right repeat at the ends, Up/Down say nothing") {
   CHECK(h.act(ui_actions::Down) == "");
 }
 
+TEST_CASE("Left and Right page once through the visible list, without handing its ends to the game") {
+  struct Pages : Screen {
+    int builds = 0;
+    int page_step() override { return 3; }
+    void build(GraphBuilder& b) override {
+      ++builds;
+      b.begin_stop("list");
+      // Non-contiguous slots, highest first as in the terminal. The displayed order wins.
+      for (auto key : {"21", "17", "16", "8", "3"}) b.add_item(id(key), vt(key));
+    }
+  } screen;
+  std::vector<std::string> spoken;
+  GraphNavigator nav(NavigatorHost{
+      [&](std::string_view t, p3a::core::LineSource, bool) { spoken.emplace_back(t); },
+      {}, {}, {}, [](GraphDir) { return true; },
+      [](int i, int n) { return std::to_string(i) + " of " + std::to_string(n); }});
+  nav.attach(&screen);
+  nav.ensure_focus();
+  auto press = [&](std::string_view action, const char* key, const char* line) {
+    spoken.clear();
+    int before = screen.builds;
+    CHECK(nav.on_action(action));
+    CHECK(screen.builds == before + 1);
+    CHECK(nav.focused_id() == id(key));
+    nav.ensure_focus();
+    CHECK(spoken == std::vector<std::string>{line});
+  };
+  press(ui_actions::Right, "8", "8, 4 of 5");
+  press(ui_actions::Right, "3", "3, 5 of 5");
+  press(ui_actions::Right, "3", "3, 5 of 5");
+  press(ui_actions::Left, "17", "17, 2 of 5");
+  press(ui_actions::Left, "21", "21, 1 of 5");
+  press(ui_actions::Left, "21", "21, 1 of 5");
+  press(ui_actions::Down, "17", "17, 2 of 5");
+}
+
 namespace {
 // Two options under a title, as the mod's settings menu declares its rows: a value Left / Right change, and a
 // switch Enter flips. Each says its state at once (state_text) and carries its value as a live part; the first has a

@@ -181,7 +181,7 @@ MoveResult KeyGraph::move(GraphDir dir) {
   return result;
 }
 
-MoveResult KeyGraph::move_to_edge(GraphDir dir) {
+MoveResult KeyGraph::move_to_edge(GraphDir dir, std::size_t limit) {
   MoveResult result;
   if (!rerender()) return result;
 
@@ -194,7 +194,7 @@ MoveResult KeyGraph::move_to_edge(GraphDir dir) {
   // first node seen twice, and never walk more nodes than the render has.
   GraphNode* cur = node;
   std::unordered_set<const GraphNode*> seen{node};
-  for (std::size_t steps = 0; steps <= current_->node_count(); ++steps) {
+  for (std::size_t steps = 0; steps < limit && steps < current_->node_count(); ++steps) {
     const Transition* t = cur->transition(dir);
     if (t == nullptr) break;
     GraphNode* next = current_->node_at(t->destination);
