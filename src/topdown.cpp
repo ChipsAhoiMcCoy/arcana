@@ -1,12 +1,12 @@
 // The top-down mode: the camera fixed north, the game's and the mod's sounds heard from above, the right stick's scan.
-// Reflection only (no fixed addresses). What it reads and writes:
+// What it reads and writes:
 //  - AFldOperator (one in the persistent level): KeyState (+0x280, EFldOperatorKeyState: Enable = 3), State (+0x284,
 //    EFldOperatorState: Free = 1; Battle 11, Event 12, EventEnd 13), FreeCamera (+0x240, AFldCameraFree);
 //    SetFreeCameraYaw(Angle) turns the free camera's YawSceneComp (its relative yaw is the world yaw).
-//  - UFldCameraBehaviorFree (the free camera's Behavior, +0x270): YawParam (+0xE8, FldCameraRotParam: Speed first,
-//    125 by default) is what the stick turns it by; CorrectionParam (+0x120, Margin first, 16 degrees) is the follow
-//    that swings it behind the walking hero (native 0x110b090: it acts while the error is above Margin and under 175).
-//    Speed 0 and Margin 180 hold it still (tested on Tartarus floor 259, 2026-11-12: keys, stick and strafing).
+//  - UFldCameraBehaviorFree (the free camera's Behavior, +0x270): YawParam.Speed controls stick yaw.
+//    CorrectionParam (+0x120) inherits Speed and adds Margin at +0x1C. Native 0x110b090 starts following
+//    above that margin (+0x13C) and below 175 degrees. Once following (+0x255) it skips the margin test.
+//    MoveToDefault uses DefaultMoveSpeed separately for resets.
 //  - APlayerController.SetAudioListenerOverride(null, Location, Rotation) / ClearAudioListenerOverride: CRI Atom's
 //    listener (native 0xd05c60) takes GetAudioListenerPosition every frame, which honours the override.
 //  - UFldOperationPlayer (AFldOperator.OpPlayerComp): Direction (+0xC0, FMatrix) and CameraChanged (+0x120), see
@@ -65,7 +65,7 @@ float g_listener_h = 0.0f;   // cm above the hero's middle (dev: /topdown?h=)
 bool g_listener_set = false;
 // The camera behaviour's own values, kept while the mode holds them.
 WeakObj g_behavior;
-float g_saved_speed = 125.0f, g_saved_margin = 16.0f;
+float g_saved_speed = 0, g_saved_margin = 0, g_saved_reset_speed = 0;
 bool g_saved = false;
 bool g_scan_held = false;            // the stick is past its deadzone
 WeakObj g_scan_on;                   // the point it is on
@@ -76,8 +76,7 @@ bool g_dev_stick = false;
 bool g_dev_go = false;   // dev: as if RT were pressed (/topdown?go=1)
 float g_dev_x = 0, g_dev_y = 0;
 uint64_t g_relocks = 0;
-// A run of frames each needing the camera turned back (3553 in one early session, 2026-11-12, cause unknown): its
-// start and end are logged with what the camera was doing, to find what fights the lock.
+// Log the start and end of a run of frames needing the camera turned back.
 int g_relock_run = 0;
 bool g_relocked_now = false;
 
@@ -134,7 +133,6 @@ void part_tick() {
   g_part = part;
   if (turn == g_turn) return;
   g_turn = turn;
-  world::set_north(true, room_north());
   log::writef("topdown: part {} turned {:.0f} from the map: north is yaw {:.0f}", part, turn, room_north());
 }
 
@@ -143,9 +141,13 @@ void part_tick() {
 void north_tick() {
   UObject* hero = world::player();
   if (hero && !(WeakObj::of(hero) == g_north_hero)) {
-    // A new field: its parts are its own.
+    // A dungeon floor has no LV_F... hit level to identify it. Never carry the previous
+    // map's rotation or room turn into a new field while waiting for its levels.
     g_north_hero = WeakObj::of(hero);
-    g_north_due = true;
+    g_field_major = g_field_minor = 0;
+    g_field_turn = 0;
+    g_north = kBaseNorthYaw;
+    g_north_due = !poi::tartarus_floor();
     g_turn = 0;
     g_part = -1;
   }
@@ -159,7 +161,6 @@ void north_tick() {
   if (north == g_north) return;
   g_north = north;
   log::writef("topdown: field {} {}, map turned {:.0f}: north is yaw {:.0f}", major, minor, g_field_turn, g_north);
-  if (g_active) world::set_north(true, room_north());
 }
 
 UObject* op() {
@@ -176,30 +177,52 @@ UObject* behavior_of(UObject* o) {
   return cam ? get<UObject*>(cam, "Behavior") : nullptr;
 }
 
-// The behaviour's yaw speed and follow margin, where they live in this object.
-float* speed_of(UObject* b) { int32_t off = b ? offset_of(class_of(b), "YawParam") : -1; return off < 0 ? nullptr : (float*)((uint8_t*)b + off); }
-float* margin_of(UObject* b) { int32_t off = b ? offset_of(class_of(b), "CorrectionParam") : -1; return off < 0 ? nullptr : (float*)((uint8_t*)b + off); }
+// Both parameter structs start with Speed. Resolve the member by name so setting the follow
+// margin never speeds up the very turn we want to prevent.
+float* camera_param(UObject* b, const char* param, const char* member) {
+  FField* p = find_prop(class_of(b), param);
+  if (prop_type(p) != "StructProperty") return nullptr;
+  FField* f = find_prop(prop_inner_object(p), member);
+  if (prop_type(f) != "FloatProperty") return nullptr;
+  return (float*)((uint8_t*)b + prop_offset(p) + prop_offset(f));
+}
+float* speed_of(UObject* b) { return camera_param(b, "YawParam", "Speed"); }
+float* margin_of(UObject* b) { return camera_param(b, "CorrectionParam", "Margin"); }
+
+void release_camera() {
+  if (!g_saved) return;
+  if (UObject* b = g_behavior.resolve()) {
+    if (float* s = speed_of(b)) *s = g_saved_speed;
+    if (float* m = margin_of(b)) *m = g_saved_margin;
+    if (float* r = field<float>(b, "DefaultMoveSpeed")) *r = g_saved_reset_speed;
+  }
+  g_saved = false;
+  g_behavior = {};
+}
 
 void hold_camera(UObject* o) {
   UObject* b = behavior_of(o);
+  if (g_saved && g_behavior.resolve() != b) release_camera();
   float* speed = speed_of(b);
   float* margin = margin_of(b);
+  float* reset_speed = field<float>(b, "DefaultMoveSpeed");
   if (!speed || !margin) return;
-  if (!g_saved || g_behavior.resolve() != b) {
-    // A new camera (another field): its own values are kept, unless they are already ours.
-    g_saved_speed = *speed != kStopSpeed ? *speed : g_saved_speed;
-    g_saved_margin = *margin != kStopMargin ? *margin : g_saved_margin;
+  if (!g_saved) {
+    g_saved_speed = *speed;
+    g_saved_margin = *margin;
+    if (reset_speed) g_saved_reset_speed = *reset_speed;
     g_behavior = WeakObj::of(b);
     g_saved = true;
+    // A follow already in progress when we take over ignores Margin until the hero stops.
+    if (ue::known_build()) *((uint8_t*)b + 0x255) = 0;
   }
   *speed = kStopSpeed;
   *margin = kStopMargin;
-  // MoveToDefault (3) swings the camera back behind the hero over many frames (after a menu, a reset press): it fought
-  // the lock for 2744 frames on 2026-11-12. Free (1) instead, and no reset pending.
-  if (int32_t* st = field<int32_t>(b, "State"); st && *st == kBehaviorMoveToDefault) {
-    *st = kBehaviorFree;
-    if (int32_t* nx = field<int32_t>(b, "NextState")) *nx = kBehaviorFree;
-  }
+  // A reset can start and take its first step between our ticks. Hold its speed at zero as well
+  // as cancelling active and queued resets. Leave unrelated transitions (e.g. zoom) alone.
+  if (reset_speed) *reset_speed = kStopSpeed;
+  for (const char* name : {"State", "NextState"})
+    if (int32_t* st = field<int32_t>(b, name); st && *st == kBehaviorMoveToDefault) *st = kBehaviorFree;
   if (uint8_t* once = field<uint8_t>(b, "bResetDirectionOnce")) *once = 0;
   UObject* cam = get<UObject*>(o, "FreeCamera");
   UObject* yaw_comp = cam ? get<UObject*>(cam, "YawSceneComp") : nullptr;
@@ -226,16 +249,6 @@ void relock_run_end() {
   if (g_relocked_now || g_relock_run == 0) return;
   if (g_relock_run > 1) log::writef("topdown: the camera was set back {} frames in a row", g_relock_run);
   g_relock_run = 0;
-}
-
-void release_camera() {
-  if (!g_saved) return;
-  if (UObject* b = g_behavior.resolve()) {
-    if (float* s = speed_of(b)) *s = g_saved_speed;
-    if (float* m = margin_of(b)) *m = g_saved_margin;
-  }
-  g_saved = false;
-  g_behavior = {};
 }
 
 // ---- the scene-camera zones: the free camera everywhere ----
@@ -395,7 +408,6 @@ void scan_tick() {
 
 void enter() {
   g_active = true;
-  world::set_north(true, room_north());
   input::claim_right_stick(true, input::StickClaim::TopDown);
   log::write("topdown: on (camera north, listener on the hero)");
 }
@@ -420,7 +432,6 @@ void tick() {
   if (g_unloading) return;
   UObject* o = op();
   bool want = world::exploring() && operator_free(o);   // always, while the player walks freely (an option until 2026-11-25)
-  if (want) north_tick();   // before entering: the mode starts facing this field's north
   if (want != g_active && !want) {
     // What let go: the field not explorable (and why), or the field operator's state and keys.
     std::string why = !world::exploring() ? world::not_exploring_reason()
@@ -429,16 +440,19 @@ void tick() {
   }
   if (want != g_active) want ? enter() : leave();
   if (!g_active) return;
+  // Resolve the room first so the camera, walk, and both listeners turn together.
+  north_tick();
+  part_tick();
+  world::set_north(true, room_north());
   hold_zones();
   hold_camera(o);
   relock_run_end();
-  part_tick();
   hold_walk(o, room_north());
   hold_listener();
   scan_tick();
 }
 
-// The unload runs off the game thread: only the camera's two values are written back (plain memory). The listener
+// The unload runs off the game thread: only the camera's values are written back (plain memory). The listener
 // override stays until the next mod's mode sets or clears it.
 void shutdown() { release_camera(); }
 

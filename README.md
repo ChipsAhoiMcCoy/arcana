@@ -334,7 +334,7 @@ Each turn uses the game's own keys (F1 names those open this turn). A turn opens
 
 The game's camera sits behind the hero and turns, so a sound "ahead" kept changing direction. Top-down mode (always on while you walk freely) presents the field the way Dark Vision does:
 
-- While you walk freely the camera faces north and cannot turn. The scene cameras some places switch to (by the Velvet Room's door, the station, your room) are turned off, so the north camera shows everywhere. Up always walks north.
+- While you walk freely the camera faces north, even when you move sideways or the game tries to swing the camera behind you. The scene cameras some places switch to (by the Velvet Room's door, the station, your room) are turned off, so the north camera shows everywhere. Up always walks north.
 - The game's sounds and the mod's are heard from where you stand with north ahead, as if from above.
 - North is the corner map's up, place by place: where the game draws a map turned (Port Island Station, your room, the Command Room), north turns with it.
 - Where the game moves you into a room turned around, that room is turned so the way you walked in stays up. The back alley to the Velvet Room: walk north up the passage from Fountain Square, and up keeps leading along the alley to the door while down leads back out. The school rooftop: its stairs turn back on themselves, so on the roof up leads away from the stairwell door and down leads back to it. Compass words in a turned room follow the turn. Only rooms with a single way in whose turn the game's own data gives exactly are turned.

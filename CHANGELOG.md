@@ -24,6 +24,8 @@
 
 ### Fixed
 
+- The camera stays facing north while you move sideways or return from a menu. Entering a dungeon from a rotated map keeps movement, sound and compass directions aligned with the dungeon map.
+
 - At Be Blue V in both stories, the highlighted skill now matches what Arcana reads past the sixth entry. Physical skills announce their names and HP costs, and choosing one opens the list of replacement slots with speech.
 
 - Persona status, Stats, skill replacement and fusion inheritance now read the HP or SP amount for the character using the skill. A skill card in your inventory still gives the base cost until you choose a Persona.
