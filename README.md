@@ -77,11 +77,13 @@ Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the f
 
 A single trigger waits up to 50 milliseconds by default for the other trigger. If both are held during that time, only the mod layer opens. A quick tap acts as soon as you release it. Holding a trigger past the delay starts its usual action. Pulling the other trigger later still opens the layer, but the first action may already have started.
 
-In top-down mode (always on while you walk freely), the right stick no longer turns the camera while you walk. Push it toward a direction (up is north) to snap to the nearest point of interest that way: its name and distance are said ("Iwatodai Station, 8 meters"), or "nothing", and its sound repeats alone from where it is while you hold the stick, even with the sonar off. It speaks again when another point takes over. Press RT while on a point to walk there and use it, as Shift+Period does; that press does not dash.
+In top-down mode (always on while you walk freely), the right stick no longer turns the camera while you walk. Push it toward a direction (up is north) to snap to the nearest point of interest that way: its name and distance are said ("Iwatodai Station, 8 meters"), and its sound repeats alone from where it is while you hold the stick, even with the sonar off. It speaks again when another point takes over. Press RT while on a point to walk there and use it, as Shift+Period does; that press does not dash.
 
-**Filter the right stick scan.** While walking freely, hold both triggers and move the right stick. Arcana says each category as you turn. Center the stick and release the triggers, then scan as usual. You can release the triggers first if you prefer. The last category you heard stays selected until you choose another or enter a new map, which starts on All. The D-pad list and background sonar keep their own settings.
+**Filter the right stick scan.** While walking freely, hold both triggers and move the right stick. Arcana says each category as you turn. If the stick is already tilted when you open the layer, you hear the wheel directly. A menu tick means there are targets. For an empty category you hear the game's buzzer and the name followed by “empty”, for example “Doors, empty”.
 
-Clockwise from the top, the choices are **All** (up), **Exits** (up-right), **Objects** (right), **Events** (down-right), **Shadows** (down), **NPCs** (down-left), **Shops** (left) and **Doors** (up-left). If the category is empty, the scan says “nothing”.
+Release the triggers to select the last category you heard. Keep the stick tilted to hear a target in that direction immediately, or center it first to scan later. You can select an empty category too. Each new map starts on All. The D-pad list and background sonar keep their own settings.
+
+Clockwise from the top, the choices are **All** (up), **Exits** (up-right), **Objects** (right), **Events** (down-right), **Shadows** (down), **NPCs** (down-left), **Shops** (left) and **Doors** (up-left).
 
 Turn slowly through a crowd. Points in the same direction get separate positions on the stick. Their sounds still come from their actual locations.
 

@@ -4,7 +4,7 @@
 
 ### Added
 
-- Hold both triggers and turn the right stick to filter the right stick scan by category. Up chooses All. Each new map starts on All. The D-pad list and background sonar are unchanged.
+- Hold both triggers and turn the right stick to filter the scan by category. You’ll hear a menu tick for available targets or a buzzer and “empty” for an empty category. Release the triggers to scan immediately with the stick still tilted. Up chooses All. Each new map starts on All. The D-pad list and background sonar are unchanged.
 
 - Arcana reads each emoji by name in mail and dialogue, including repeated emoji. To skip them all, turn off Read emoji under Dialogue in F2 settings.
 

@@ -109,7 +109,7 @@ static void screen_keys() {
 // The controller's mod layer opened (both triggers): a tick, and in the field the points of interest at once.
 static void pad_layer() {
   audio::signal((int)core::SignalCue::Layer, 0.9f, audio::Spot{});
-  if (!screens::current() && !msg::current().blocking && world::player()) poi::announce_list();
+  if (!screens::current() && !msg::current().blocking && world::player() && !topdown::opening_wheel()) poi::announce_list();
 }
 
 // Shift+Period: the walk, then Space at the point once its prompt is up (Grim Dark's "walk there and use it").

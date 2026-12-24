@@ -73,13 +73,17 @@ int scan_pick(std::span<const float> centers, float angle, int current) {
 }
 
 ScanWheel::Action ScanWheel::update(bool layer, float radius, float angle) {
+  if (!layer) {
+    const bool resume = choosing;
+    choosing = false;
+    if (radius < kScanDeadzone) return Action::Idle;
+    return resume ? Action::Resume : Action::Scan;
+  }
   // Take a deliberate return toward center to end a wheel gesture.
   if (radius < (choosing ? 0.40f : kScanDeadzone)) {
     choosing = false;
     return Action::Idle;
   }
-  // Releasing the triggers first mustn't turn the menu gesture into a scan.
-  if (!layer) return choosing ? Action::Hold : Action::Scan;
   if (choosing && separation(angle, sector * 45.0f) <= 26.0f) return Action::Hold;
   choosing = true;
   sector = compass_point(angle);

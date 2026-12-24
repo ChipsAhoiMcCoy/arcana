@@ -32,6 +32,7 @@
 #include "sonar.h"
 #include "speech.h"
 #include "ue/scan.h"
+#include "voice.h"
 #include "watch.h"
 #include "world.h"
 #include <windows.h>
@@ -365,8 +366,23 @@ const char* scan_label() {
   return g_wheel.sector ? strings::kPoiCategory[g_wheel.sector - 1].c_str() : strings::kScanAll.c_str();
 }
 
-void scan_pick(float want) {
+// The wheel checks the same targets the stick can focus, including audible points
+// outside list range. Read again on release in case the player or targets moved.
+void scan_targets() {
+  g_scan_list = sonar::stick_points();
+  std::erase_if(g_scan_list, [](const poi::Poi& p) {
+    return !poi::in_category(p.kind, p.objective, scan_category()) || !p.obj.resolve();
+  });
+}
+
+void scan_empty() {
+  voice::play_system_sound(voice::CueBuzzer);
+  speech::speak(strings::fmt(strings::kScanEmptyFmt, scan_label()), speech::Player);
+}
+
+void scan_pick(float want, bool resume) {
   const bool first = !g_scan_held;
+  const bool empty_announced = resume && g_scan_list.empty();
   g_scan_held = true;
   const ULONGLONG now = GetTickCount64();
   static uint64_t side = 0;
@@ -374,12 +390,11 @@ void scan_pick(float want) {
   if (refresh) {
     side = doors::side_stamp();
     g_scan_at = now;
-    g_scan_list = sonar::stick_points();
-    std::erase_if(g_scan_list, [](const poi::Poi& p) { return !poi::in_category(p.kind, p.objective, scan_category()); });
+    scan_targets();
   }
   // Follow the hero between full scans. Never offer a destroyed actor, even
   // when the stick hasn't moved since the previous frame.
-  if (std::erase_if(g_scan_list, [](const poi::Poi& p) { return !p.obj.resolve(); })) refresh = true;
+  if (!refresh && std::erase_if(g_scan_list, [](const poi::Poi& p) { return !p.obj.resolve(); })) refresh = true;
   FVector me{};
   int current = -1;
   if (world::player_location(me)) {
@@ -401,7 +416,7 @@ void scan_pick(float want) {
     if (first || g_scan_on.index >= 0) {
       g_scan_on = {};
       g_scan_name.clear();
-      speech::speak(strings::kScanNothing.c_str(), speech::Player);
+      if (!empty_announced) scan_empty();
       sonar::stick(nullptr);
     }
     return;
@@ -413,16 +428,22 @@ void scan_pick(float want) {
   }
   g_scan_on = best.obj;
   g_scan_name = best.name;
-  speech::speak(std::format("{}, {}", poi::scan_name(best), core::meters(best.dist / 100.0f)), speech::Player);
+  // On release the ping starts right away. Let the category finish speaking first.
+  speech::speak(std::format("{}, {}", poi::scan_name(best), core::meters(best.dist / 100.0f)),
+                resume ? speech::Follow : speech::Player);
   sonar::stick(&best);
+}
+
+void scan_stick(float& x, float& y) {
+  if (g_dev_stick) { x = g_dev_x; y = g_dev_y; }
+  else input::right_stick(x, y);
 }
 
 // RT while the stick is on a point: walk there and use it (check, talk, open), as ' then Space would.
 void scan_tick() {
   const bool go = input::take_stick_trigger() | std::exchange(g_dev_go, false);
   float x = 0, y = 0;
-  if (g_dev_stick) { x = g_dev_x; y = g_dev_y; }
-  else input::right_stick(x, y);
+  scan_stick(x, y);
   const float angle = std::atan2(x, y) * 180.0f / core::kPi;
   const auto action = g_wheel.update(input::layer_open(), std::hypot(x, y), angle);
   using Action = core::ScanWheel::Action;
@@ -431,11 +452,16 @@ void scan_tick() {
   if (action == Action::Choose) {
     if (g_scan_held) scan_release();
     sonar::stick(nullptr);   // quiet the layer's list focus while choosing a category
-    speech::speak(scan_label(), speech::Player);
+    scan_targets();
+    if (g_scan_list.empty()) scan_empty();
+    else {
+      voice::play_system_sound(voice::CueCursor);
+      speech::speak(scan_label(), speech::Player);
+    }
     return;
   }
-  scan_pick(angle);
-  if (!go) return;
+  scan_pick(angle, action == Action::Resume);
+  if (!go || action == Action::Resume) return;
   if (!g_scan_held || !g_scan_on.resolve()) { speech::speak(strings::kScanNothing.c_str(), speech::Player); return; }
   log::writef("topdown: RT on {}: walking there to use it", g_scan_name);
   nav::walk_to(g_scan_on, g_scan_name, true);
@@ -462,6 +488,15 @@ void leave() {
 
 bool active() { return g_active; }
 float north_yaw() { return room_north(); }
+
+// The layer's opening event runs before scan_tick. Check this poll's direction
+// so the list doesn't also speak and ping when the stick opens the wheel.
+bool opening_wheel() {
+  if (!g_active || !input::layer_open()) return false;
+  float x = 0, y = 0;
+  scan_stick(x, y);
+  return std::hypot(x, y) >= core::kScanDeadzone;
+}
 
 void tick() {
   if (g_unloading) return;

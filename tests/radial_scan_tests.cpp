@@ -66,7 +66,7 @@ TEST_CASE("radial scan keeps isolated bearings and stable boundaries around nort
   CHECK(north[2] == doctest::Approx(90));
 }
 
-TEST_CASE("both triggers choose a category once per direction and require centering before scanning") {
+TEST_CASE("both triggers choose once per direction and releasing them resumes on the same frame") {
   using Action = ScanWheel::Action;
   ScanWheel wheel;
   CHECK(wheel.sector == 0);
@@ -79,7 +79,10 @@ TEST_CASE("both triggers choose a category once per direction and require center
     CHECK(wheel.update(true, 1, angle + 23) == Action::Hold);
     CHECK(wheel.update(true, 0.5f, angle + 22) == Action::Hold);
   }
-  CHECK(wheel.update(false, 1, -45) == Action::Hold);
+  CHECK(wheel.update(false, 1, -45) == Action::Resume);
+  CHECK(wheel.sector == 7);
+  CHECK(wheel.update(false, 1, -45) == Action::Scan);
+  CHECK(wheel.update(false, 1, 90) == Action::Scan);
   CHECK(wheel.update(false, 0, 0) == Action::Idle);
   CHECK(wheel.update(false, 1, 45) == Action::Scan);
   CHECK(wheel.sector == 7);
@@ -88,6 +91,27 @@ TEST_CASE("both triggers choose a category once per direction and require center
   CHECK(wheel.sector == 0);
   CHECK(wheel.update(true, 0, 0) == Action::Idle);
   CHECK(wheel.update(false, 1, 0) == Action::Scan);
+}
+
+TEST_CASE("the last spoken sector survives either release order and the next gesture starts fresh") {
+  using Action = ScanWheel::Action;
+  for (int sector = 0; sector < 8; ++sector) {
+    ScanWheel wheel;
+    const float angle = sector * 45.0f;
+    CHECK(wheel.update(true, 1, angle) == Action::Choose);
+    // The stick's new direction aims the scan, without silently changing category.
+    CHECK(wheel.update(false, 1, angle + 45) == Action::Resume);
+    CHECK(wheel.sector == sector);
+    CHECK(wheel.update(true, 1, angle) == Action::Choose);
+    CHECK(wheel.update(true, 0, 0) == Action::Idle);
+    CHECK(wheel.update(false, 0, 0) == Action::Idle);
+    CHECK(wheel.update(false, 1, 0) == Action::Scan);
+    CHECK(wheel.sector == sector);
+    CHECK(wheel.update(true, 1, angle) == Action::Choose);
+    CHECK(wheel.update(false, 0.2f, 0) == Action::Idle);
+    CHECK(wheel.update(false, 1, 0) == Action::Scan);
+    CHECK(wheel.sector == sector);
+  }
 }
 
 TEST_CASE("wheel and review categories include stairways, fragments and marked objectives") {

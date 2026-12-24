@@ -21,6 +21,7 @@ namespace p3a::topdown {
 // (yaw -90 - angle: the Command Room's +90 draws +X down, Port Island Station's 180 draws it left; 2026-11-12).
 void tick();          // game thread, after the screens (world::exploring reads them)
 bool active();        // the mode holds this frame
+bool opening_wheel(); // the layer opened with the right stick already tilted
 float north_yaw();
 void install();       // dev route /topdown
 void shutdown();      // the unload: the camera's values given back

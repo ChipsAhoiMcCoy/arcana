@@ -541,7 +541,8 @@ inline constexpr Tr kPadLayer{"Hold both triggers, then"};
 // The top-down mode's right stick, after the layer's buttons in the controller's list of mod keys and in F1's field keys.
 inline constexpr Tr kPadScanKeys{"Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it."};
 inline constexpr Tr kScanAll{"All"};
-inline constexpr Tr kPadScanFilter{"Hold both triggers and move the right stick to filter the scan. Up selects All. Center the stick to finish."};
+inline constexpr Tr kScanEmptyFmt{"{}, empty"};
+inline constexpr Tr kPadScanFilter{"Hold both triggers and move the right stick to filter the scan. Up selects All. Release the triggers to scan."};
 inline std::string pad_scan_keys() { return std::string(kPadScanKeys) + " " + kPadScanFilter; }
 // F1 in the field: the walk that uses its point (Shift+Period; RT on the right stick's point in top-down mode).
 inline constexpr Tr kFieldWalkUseKeys{"{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again."};

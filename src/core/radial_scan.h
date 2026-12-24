@@ -12,7 +12,8 @@ inline constexpr float kScanDeadzone = 0.55f;
 
 // The eight compass points in order, starting with All and then the seven list categories.
 struct ScanWheel {
-  enum class Action { Idle, Choose, Hold, Scan };
+  // Resume is the first scan on leaving the layer with the stick still tilted.
+  enum class Action { Idle, Choose, Hold, Resume, Scan };
   int sector = 0;
   Action update(bool layer, float radius, float angle);
 
