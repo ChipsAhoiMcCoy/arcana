@@ -8,7 +8,7 @@ namespace p3a::core {
 void SonarField::choose(std::vector<Item>& items, float range) {
   // The scan looks past the range so a point can start as the player approaches.
   // Keep every point in range. update() spaces out starts of the same sound.
-  std::erase_if(items, [range](const Item& p) { return !p.unlimited && p.dist > range; });
+  std::erase_if(items, [range](const Item& p) { return !p.unlimited && p.dist >= range_end(range); });
 }
 
 double FieldParams::period_for(float dist) const {

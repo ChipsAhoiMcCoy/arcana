@@ -1,4 +1,5 @@
 #include "doctest.h"
+#include "core/boxes.h"
 #include "core/sonar_cues.h"
 #include "core/sonar_field.h"
 #include <algorithm>
@@ -28,13 +29,36 @@ TEST_CASE("sonar: the Velvet Room door and Elizabeth sound from the crowded appr
   std::vector<SonarField::Item> items = {
     {1, 3.8f, (int)SonarCue::Shop}, {2, 5.3f, (int)SonarCue::Count}, {3, 6.0f, (int)SonarCue::Shop},
     {4, 7.6f, (int)SonarCue::Shop}, {5, 9.4f, (int)SonarCue::Thing}, {6, 9.6f, (int)SonarCue::Exit},
-    {7, 10.0f, (int)SonarCue::Person}, {8, 10.1f, (int)SonarCue::Shop}
+    {7, 10.0f, (int)SonarCue::Person}, {8, 10.5f, (int)SonarCue::Shop}
   };
   SonarField::choose(items, 10);
   SonarField field;
   auto heard = counts(run(field, items, 3.0));
   for (unsigned id = 1; id <= 7; ++id) { CAPTURE(id); CHECK(heard[id] >= 2); }
   CHECK(heard[8] == 0);
+}
+
+TEST_CASE("sonar: the return from the Back Alley keeps both points announced as 10 meters") {
+  const Vec3 square{-135, -1590, 87};
+  const Box door{{770, -2189, 95}, {48, 72, 96}, 180};
+  // Elizabeth's talk sphere is offset from her actor's origin.
+  const Box talk{{713.4f, -2316.5f, -4}, {}, 0, 120};
+  auto distance = [&](const Box& b) { return dist3(square, trigger_nearest(b, square)) / 100.0f; };
+  const float exit_m = distance(door), person_m = distance(talk);
+  REQUIRE(exit_m > 10);
+  REQUIRE(person_m > 10);
+  std::vector<SonarField::Item> items = {
+    {1, exit_m, (int)SonarCue::Exit}, {2, person_m, (int)SonarCue::Person},
+    {3, 10.499f, (int)SonarCue::Shop}, {4, 10.5f, (int)SonarCue::Shop}
+  };
+  SonarField::choose(items, 10);
+  REQUIRE(items.size() == 3);
+  CHECK(items[0].dist == exit_m);
+  CHECK(items[1].dist == person_m);
+  SonarField field;
+  auto heard = counts(run(field, items, 3.0));
+  for (unsigned id = 1; id <= 3; ++id) CHECK(heard[id] >= 2);
+  CHECK(heard[4] == 0);
 }
 
 TEST_CASE("sonar: all nearby people sound, with distant events and selected-only guidance") {

@@ -36,6 +36,9 @@ struct FieldParams {
 class SonarField {
  public:
   struct Item { unsigned id; float dist; int kind; bool unlimited = false; };
+  // The first distance spoken as the next whole metre (core::meters rounds halves up).
+  // Keep the exact distance for rhythm, direction and level.
+  static constexpr float range_end(float range_m) { return range_m + 0.5f; }
   // Apply the current range except for events and selected-only guidance.
   static void choose(std::vector<Item>& items, float range);
   struct Ping { unsigned id; int kind; double at; };   // at: when its sound starts (now, or within the horizon)

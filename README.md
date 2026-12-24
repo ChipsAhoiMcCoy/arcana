@@ -155,7 +155,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 
 - Sonar: off, on (also F3)
 - Plays: the selected point only (at any distance), the list's category only, or everything nearby
-- Range: 10 meters; 5, 15, 20, 30 or 40. Events sound at any distance
+- Range: 10 meters by default. Choose 5, 10, 15, 20, 30 or 40. Sonar uses the distance you hear in the list, rounded to the nearest meter. Rhythm and volume still follow your exact distance. Events sound at any distance.
 - Exits (including doors and stairs), NPCs, Shops, Objects, Events, Twilight Fragments: off, on, each kind on its own. Changing one plays its sound
 
 **Tartarus**

@@ -187,7 +187,7 @@ void rescan() {
     if (has_sel) g_sources.push_back({sel.obj, cue_of(sel.kind), sel.loc, true, sel.body});
     return;
   }
-  for (const poi::Poi& p : poi::scan(range_m() * 100.0f + kLookAheadCm, true)) {
+  for (const poi::Poi& p : poi::scan(core::SonarField::range_end(range_m()) * 100.0f + kLookAheadCm, true)) {
     int kind = cue_of(p.kind);
     bool is_sel = has_sel && p.obj == sel.obj;
     if (!is_sel && (!kind_on(kind) || (scope == settings::ScopeCategory && !poi::in_selected_category(p)))) continue;
@@ -402,13 +402,13 @@ std::vector<poi::Poi> stick_points() {
       points.push_back(std::move(p));
   };
   const auto listed = points.size();
-  const float range = range_m() * 100.0f;
+  const float end_cm = core::SonarField::range_end(range_m()) * 100.0f;
   if (settings::get(settings::SonarScope) == settings::ScopeSelected) {
     poi::Poi sel;
     if (poi::selected(sel) && cue_of(sel.kind) >= 0) include(sel);
-  } else if (range > settings::get(settings::PoiRange) * 100.0f) {
-    for (auto& p : poi::scan(range, true))
-      if (p.dist <= range || p.kind == poi::Kind::Event) include(p);
+  } else if (end_cm > settings::get(settings::PoiRange) * 100.0f) {
+    for (auto& p : poi::scan(end_cm, true))
+      if (p.dist < end_cm || p.kind == poi::Kind::Event) include(p);
   }
   if (points.size() == listed) return points;
   std::sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
