@@ -6,9 +6,9 @@ This is an unofficial fan project, not affiliated with or endorsed by Atlus or S
 
 ## Status
 
-Alpha. Most of the game is covered and much of it tested, Episode Aigis included, but nobody has finished the game with the mod yet. See [KNOWN_ISSUES.md](KNOWN_ISSUES.md), and please report what you find.
+Arcana is in alpha. Both the main story and Episode Aigis have been played through with Arcana. Please report any problems you encounter.
 
-The mod is made for the current Steam version of the full game. On anything else (the demo, an older update) it says so when it loads and reads messages and the field but not menus, because their different layout froze the game.
+Arcana supports the full Steam game on Windows. If Arcana doesn't recognize your game version, it warns you at startup and disables menu reading. Messages and some exploration features may still work.
 
 ## Requirements
 
@@ -376,7 +376,7 @@ Placed sounds stay where they are while they play, so they shift and grow louder
 
 ## Known limits
 
-A game update can break the mod. The full list, including what has not been tried yet, is in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for translation and screen reader testing, how speech and pausing work, and what to do if a game update affects Arcana.
 
 ## Reporting bugs
 

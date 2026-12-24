@@ -45,9 +45,11 @@ Delete `Win64\dsound.dll` and `Win64\Arcana`. To also remove settings and logs, 
 - Run your screen reader and the game at the same permission level: if only one runs as administrator, they may not be able to talk.
 - The log line starting `speech: using backend` says what was chosen. Other `speech:` lines saying something failed, or hearing "Arcana loaded, no speech backend", mean no speech could start: please report it.
 
-### The mod says it could not find the game engine
+### Arcana warns about the game version or cannot find the engine
 
-The game has probably been updated. Please report it with the log. The mod stays quiet and the game should carry on.
+If Arcana doesn't recognize the game version, it disables menu reading. Messages and some exploration features may still work. If Arcana says it could not find the game engine, it stops loading.
+
+Check that you have the full Steam game and the [latest Arcana release](https://github.com/ChipsAhoiMcCoy/arcana/releases). If the problem continues, please report it with the log and mention whether it started after a game update.
 
 ### Speech works, but no wall tones, sonar or narrator
 
