@@ -30,6 +30,8 @@
 
 ### Fixed
 
+- New interaction prompts interrupt speech immediately as you walk. When you move from one person to another, you hear the current prompt without waiting for earlier names to finish.
+
 - Left and Right on the D-pad or keyboard now jump directly through the Tartarus terminal, camp Items, gear lists and dialogue log. Jumps stop at the ends and stay inside the current item filter.
 
 - What other players did today now uses Menu animation speed and remembers an early Escape, C or B press. Up and Down give a status while either online screen waits for data.

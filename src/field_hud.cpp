@@ -272,7 +272,9 @@ void prompt_tick() {
   std::string verb = verb_for(label, &prompt_of);
   // A Social Link partner's prompt also shows the link's arcana and rank.
   std::string link = verb == strings::kVerbTalk ? social::partner_rank(label) : std::string();
-  speech::speak((verb.empty() ? label : verb + ": " + label) + (link.empty() ? "" : ", " + link), speech::Game);
+  // A new interaction target is a focus move. Walking doesn't count as a press,
+  // so a Game line would queue behind people the player has already passed.
+  speech::speak((verb.empty() ? label : verb + ": " + label) + (link.empty() ? "" : ", " + link), speech::Player);
 }
 
 // Items picked up in the field (Tartarus chests): "Revival Bead×1" fades in at the left (FontDrawEx, about

@@ -243,7 +243,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 
 - When you arrive or load a save, you hear the area once, including any room and floor shown on the game's banner ("Iwatodai Dorm, Hallway, floor 2").
 - You hear the objective when it changes ("Objective: Head to the faculty office"). A step marked with "!" on the minimap adds "marked on the map". A step marked "NEW" that you haven't seen before starts with "New objective".
-- Interaction prompts ("Check: Vending Machine", "Go to: Iwatodai Station"; prompts that already say what you do, and devices, by name alone). Over a Social Link partner, their arcana and rank ("Talk: Kenji Tomochika, Magician, rank MAX").
+- Interaction prompts interrupt speech as you walk so you hear who or what you can interact with now ("Check: Vending Machine", "Go to: Iwatodai Station"). Arcana reads devices and prompts that already say what you do by name alone. For a Social Link partner, you also hear their arcana and rank ("Talk: Kenji Tomochika, Magician, rank MAX").
 - Items and money gained or spent ("Got Bead times 3, 500 yen"), and party HP or SP changing outside battle.
 - Achievements as they unlock, with their name and what they are for ("Achievement unlocked: SEES the Day. Joined the Specialized Extracurricular Execution Squad."), in your Steam language: Steam shows them only in its overlay.
 - Describe the area (Semicolon, or triggers + B): a written description of where you stand: every area of the town, the school, the dorm, Yakushima, Kyoto, the full-moon operations, Tartarus and the Abyss of Time. Outdoors it follows the time of day, the season and story changes (the Dark Hour, Christmas, January).
