@@ -131,7 +131,7 @@ void install_dev() {
       if (!world::player_location(me)) return std::string("no player\n");
       std::string s = std::format("from ({:.0f}, {:.0f}, {:.0f})\n", me.x, me.y, me.z);
       static const char* const kKind[] = {"Exit", "Person", "Shop", "Door", "Thing", "Enemy", "Event", "Fragment", "Way"};
-      for (const poi::Poi& p : poi::scan(30000.0f, true)) {
+      for (const poi::Poi& p : poi::scan_physical(30000.0f, true)) {
         const char* kn = kKind[(int)p.kind];
         if (!kinds.empty() && kinds.find(kn) == std::string::npos) continue;
         ue::UObject* t = p.obj.resolve();
@@ -172,7 +172,7 @@ void install_dev() {
         // The name the points of interest list gives it, as the walk key passes it (arriving compares it with the
         // game's prompt): a person has no hit name, and the object's own name never matched the prompt.
         std::string n;
-        for (const poi::Poi& p : poi::scan(30000.0f)) if (p.obj.index == obj) { n = p.name; break; }
+        for (const poi::Poi& p : poi::scan_physical(30000.0f)) if (p.obj.index == obj) { n = p.name; break; }
         if (n.empty()) n = poi::hit_name(o);
         walk_to(WeakObj::of(o), n.empty() ? ue::name_of(o) : n, use);
         if (past) dev_past_now(); });

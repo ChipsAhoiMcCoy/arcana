@@ -2,6 +2,7 @@
 #pragma once
 // The mod's own sounds (wall-tone loops and positional cues): a small mixer on miniaudio's
 // default output. Everything is thread-safe and cheap enough to call every frame.
+#include "core/boxes.h"
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -19,17 +20,17 @@ double tick_interval_s();
 void install_routes();   // the dev server's /audio, /audiomute and /audio/render
 // Where a sound is, from the listener (the hero, facing the camera's yaw; world::spot makes one): a unit direction
 // and the distance in metres. pan is the stereo fallback (the sine of the bearing).
-// `placed`: the sound has a place in the world (wx, wy, wz, the game's units); while it plays, `follow` moves it in
+// `placed`: the sound has a fixed accessibility map position in cm; while it plays, `follow` moves it in
 // the listener's ears as the hero walks and the camera turns. Without it the sound stays where it started.
 // flat_m: the distance across the ground alone (-1: not known, taken from dist_m and up).
 // falloff: its level follows its distance by Dark Vision's curve (core::distance_gain) for as long as it plays, on top
 // of the volume it was given: walked toward, a sound still playing grows louder.
-struct Spot { float right = 0, up = 0, ahead = 1, dist_m = 0, pan = 0; bool placed = false; float wx = 0, wy = 0, wz = 0; float flat_m = -1; bool falloff = false; };
+struct Spot { float right = 0, up = 0, ahead = 1, dist_m = 0, pan = 0; bool placed = false; core::Vec3 map{}; float flat_m = -1; bool falloff = false; };
 // A Spot whose level follows its distance (see falloff).
 inline Spot fading(Spot s) { s.falloff = true; return s; }
 // Once a frame (game thread): every playing sound with a place is heard from where the listener is now. `where`
-// turns a place into a Spot (world::spot from the hero).
-void follow(const std::function<Spot(float x, float y, float z)>& where);
+// turns an already mapped place into a Spot from the current listener.
+void follow(const std::function<Spot(core::Vec3)>& where);
 // A sound from a place is heard through Dark Vision's stereo model (core/spatializer: capped level and time
 // differences, darker behind). It was one of three placements to choose from; the other two are no longer offered.
 // Dev: a beep rendered offline through the HRTF from `at` into a stereo 16-bit WAV (false = HRTF unavailable).

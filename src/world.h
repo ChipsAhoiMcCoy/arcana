@@ -3,6 +3,7 @@
 #include <vector>
 #include "audio.h"
 #include "core/boxes.h"
+#include "core/field_space.h"
 #include "core/listener.h"
 #include "ue/ue.h"
 
@@ -89,6 +90,11 @@ float move_yaw();   // the yaw the movement keys walk by (W along it): see camer
 // The top-down mode (topdown.cpp): while on, sounds, bearings and dir_vector face `yaw` (north), not the camera.
 void set_north(bool on, float yaw);
 bool north_up();
+// Only for perception. Keep the hero, navmesh, movement and collision in world coordinates.
+const core::FieldSpace& field_space();
+float listener_yaw();   // physical yaw, including any room turn
+audio::Spot map_spot(const FVector& from, core::Vec3 mapped_target);
+void follow_audio();    // after topdown has set this frame's listener
 // Where `to` is heard from `from` (the hero): camera-relative direction with its height, and the distance.
 audio::Spot spot(const ue::FVector& from, const ue::FVector& to);
 void register_routes();

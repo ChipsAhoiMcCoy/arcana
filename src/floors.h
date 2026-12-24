@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include "ue/ue.h"
+#include "core/field_space.h"
 
 // Floors of one field that the hero walks between (the Iwatodai Strip Mall's three, Club Escapade's two, Paulownia
 // Mall's two): the game keeps which "part" of the field he is in and changes it when he walks through a slab across
@@ -10,6 +11,8 @@
 namespace p3a::floors {
 // The field part the game has the hero in (GET_FIELD_PARTS_ID: its floor in a building of floors), -1 when unknown.
 int part();
+// The accessibility map for the current field layout and listener part.
+core::FieldSpace field_space();
 // A stairway that leads on from the hero's part: the slab at its far end (walking into it changes the part).
 // to: the part it leads to, the floor's number.
 struct Way { ue::UObject* box = nullptr; int to = 0; };

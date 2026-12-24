@@ -1,5 +1,6 @@
 #include "world.h"
 #include "devserver.h"
+#include "floors.h"
 #include "hooks.h"
 #include "input.h"
 #include "log.h"
@@ -24,7 +25,9 @@ static WeakObj g_cam_mgr;
 // the camera's way.
 static bool g_north_on = false;
 static float g_north_yaw = -90.0f;
-static float listener_yaw() { return g_north_on ? g_north_yaw : g_cam_yaw; }
+static core::FieldSpace g_space;
+const core::FieldSpace& field_space() { return g_space; }
+float listener_yaw() { return g_north_on ? g_north_yaw : g_cam_yaw; }
 // The listener a tick ahead: the hero's place and the camera's yaw are the last frame's when the mod reads them, and a
 // sound is heard after this frame, so world::spot hears from where he and the camera will be at the next tick (as far
 // on as they went over the last one). A jump (a cut, a teleport, a field change) is not a move: no lead then.
@@ -230,14 +233,18 @@ void tick() {
     if (now_have) last = me;
     last_yaw = g_cam_yaw;
   }
-  // The sounds that are playing stay at their places while the hero walks and the camera turns.
-  if (FVector me; player_location(me)) audio::follow([&](float x, float y, float z) { return spot(me, FVector{x, y, z}); });
   // A mode change (daily -> dark hour -> dungeon) swaps the active player actor: the one held is let go the frame it
   // is parked under the map, and player() picks the active one.
   if (g_player.resolve()) {
     FVector v;
     if (player_location(v) && parked(v)) g_player = {};
   }
+  g_space = player() ? floors::field_space() : core::FieldSpace{};
+}
+
+void follow_audio() {
+  FVector me;
+  if (player_location(me)) audio::follow([&](core::Vec3 at) { return map_spot(me, at); });
 }
 
 
@@ -461,8 +468,14 @@ float camera_bearing(const FVector& from, const FVector& to) { return core::bear
 // The hero's location is the capsule's middle and most targets (navmesh points, hit boxes) sit near the floor: see
 // core::listener_spot for how height is counted.
 audio::Spot spot(const FVector& from, const FVector& to) {
-  const FVector ear{from.x + g_lead.x, from.y + g_lead.y, from.z + g_lead.z};
-  core::ListenerSpot l = core::listener_spot(vec3(ear), vec3(to), listener_yaw() + (g_north_on ? 0.0f : g_yaw_lead));
+  return map_spot(from, g_space.source(vec3(to)).apply(vec3(to)));
+}
+
+audio::Spot map_spot(const FVector& from, core::Vec3 to) {
+  // Predict in physical units first. Turn the ear AND its facing into the same
+  // space as the stored sound, cancelling the camera's room turn exactly once.
+  const core::Vec3 ear{from.x + g_lead.x, from.y + g_lead.y, from.z + g_lead.z};
+  const auto l = g_space.listener.hear(ear, to, listener_yaw() + (g_north_on ? 0.0f : g_yaw_lead));
   audio::Spot s;
   s.right = l.right;
   s.ahead = l.ahead;
@@ -470,7 +483,7 @@ audio::Spot spot(const FVector& from, const FVector& to) {
   s.dist_m = l.dist_m;
   s.flat_m = l.flat_m;
   s.pan = l.pan;
-  s.placed = true; s.wx = to.x; s.wy = to.y; s.wz = to.z;   // audio::follow keeps it there while it plays
+  s.placed = true; s.map = to;   // audio::follow keeps it there while it plays
   return s;
 }
 

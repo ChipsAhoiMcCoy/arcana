@@ -795,7 +795,7 @@ static bool walks_into(const FVector& a, const FVector& b, const std::vector<ue:
 static void refresh_exits(const FVector& me, ULONGLONG now) {
   g_w.exits_at = now;
   g_w.exits.clear();
-  for (const poi::Poi& p : poi::scan(3000.0f))
+  for (const poi::Poi& p : poi::scan_physical(3000.0f))
     // One he stands in (the walk started on it) he only walks out of.
     if (p.kind == poi::Kind::Exit && p.body.has && !(p.obj == g_w.target) && !core::box_holds(p.body.box, world::vec3(me), 0.0f, 150.0f))
       g_w.exits.push_back(p.body.box);

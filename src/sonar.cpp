@@ -162,13 +162,13 @@ float range_m() { return (float)settings::get(settings::SonarRange); }
 
 // focus: it plays through the solo. db: added to its level.
 // start_s: when it starts (audio::now_s; 0 at once).
-void emit(int kind, const FVector& me, const FVector& at, bool focus = false, float db = 0.0f, double start_s = 0, int id = -1, bool inside = false) {
-  audio::Spot s = inside ? audio::Spot{} : audio::fading(world::spot(me, at));   // inside it: ahead and centred, at full level, and it stays so
+void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float db = 0.0f, double start_s = 0, int id = -1, bool inside = false) {
+  audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at));   // inside it: ahead and centred, at full level, and it stays so
   Voice v = voice(kind, s);
   if (!v.pcm) return;
   float vol = std::pow(10.0f, (g_trim_db[kind] + db) / 20.0f);
   audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s);
-  if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) at ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
+  if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
                           kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * (s.falloff ? core::distance_gain(s.dist_m) : 1.0f), v.rate);
   ++g_fired;
 }
@@ -187,7 +187,7 @@ void rescan() {
     if (has_sel) g_sources.push_back({sel.obj, cue_of(sel.kind), sel.loc, true, sel.body});
     return;
   }
-  for (const poi::Poi& p : poi::scan(core::SonarField::range_end(range_m()) * 100.0f + kLookAheadCm, true)) {
+  for (const poi::Poi& p : poi::scan(range_m() * 100.0f + kLookAheadCm, true)) {
     int kind = cue_of(p.kind);
     bool is_sel = has_sel && p.obj == sel.obj;
     if (!is_sel && (!kind_on(kind) || (scope == settings::ScopeCategory && !poi::in_selected_category(p)))) continue;
@@ -264,7 +264,7 @@ void sound_focus(const FVector& me, double start) {
   if (!g_focus.has) return;
   start = std::max(start, now_s());
   const Place pl = place_of(place_now(g_focus.obj, g_focus.kind, g_focus.loc, me), g_focus.body, me);
-  if (g_focus.shadow) audio::signal((int)core::SignalCue::Shadow, 1.0f, audio::fading(world::spot(me, pl.at)), 1.0f, true, start);
+  if (g_focus.shadow) audio::signal((int)core::SignalCue::Shadow, 1.0f, audio::fading(world::map_spot(me, pl.at)), 1.0f, true, start);
   else emit(g_focus.kind, me, pl.at, true, 0.0f, start, g_focus.obj.index, pl.inside);
   g_focus_next = start + std::max(g_field.params().period_for(pl.dist_m), kFocusMinPeriod);
 }
@@ -312,7 +312,10 @@ bool focus_tick() {
   FVector me;
   if (!g_focus.has || !world::player_location(me)) return true;
   poi::Poi sel;   // the list's choice is followed where it goes (a person walking)
-  if (!g_focus_stick && poi::selected(sel) && sel.obj == g_focus.obj) g_focus.loc = sel.loc;
+  if (!g_focus_stick && poi::selected(sel) && sel.obj == g_focus.obj) {
+    g_focus.loc = sel.loc;
+    g_focus.body = sel.body;
+  }
   // Queued a tick ahead with its own start, so the beat keeps time instead of falling on frames.
   if (now_s() + audio::tick_interval_s() >= g_focus_next) sound_focus(me, g_focus_next);
   return true;
@@ -357,7 +360,7 @@ void tick() {
         if (std::find(heard.begin(), heard.end(), p.id) == heard.end()) {
           heard.push_back(p.id);
           log::writef("sonar: {} #{} first sounds at {:.1f} m{}", kind_name(s.kind), s.obj.index, pl.dist_m,
-                      s.body.has ? std::format(" (its middle {:.1f} m)", dist_m(me, s.loc)) : std::string());
+                      s.body.has ? std::format(" (its middle {:.1f} m)", place_of(s.loc, {}, me).dist_m) : std::string());
         }
         break;
       }
@@ -377,7 +380,7 @@ void ping(const poi::Poi& p) {
   const Place pl = place_of(p.loc, p.body, me);
   const double len = (double)pcm->size() / audio::sample_rate();
   // Dark Vision's review ping: the sonar's own distance curve and pan (SonarSystem.PlayPathCue).
-  audio::play(std::move(pcm), 1.0f, pl.inside ? audio::Spot{} : audio::fading(world::spot(me, pl.at)), audio::Bus::Cues, 1.0f, true);
+  audio::play(std::move(pcm), 1.0f, pl.inside ? audio::Spot{} : audio::fading(world::map_spot(me, pl.at)), audio::Bus::Cues, 1.0f, true);
   g_ping_end = now_s() + len;
   log::writef("sonar: route ping {} for {} at {:.1f} m", kind, p.name, pl.dist_m);
 }
@@ -402,13 +405,13 @@ std::vector<poi::Poi> stick_points() {
       points.push_back(std::move(p));
   };
   const auto listed = points.size();
-  const float end_cm = core::SonarField::range_end(range_m()) * 100.0f;
+  const float end_cm = range_m() * 100.0f;
   if (settings::get(settings::SonarScope) == settings::ScopeSelected) {
     poi::Poi sel;
     if (poi::selected(sel) && cue_of(sel.kind) >= 0) include(sel);
   } else if (end_cm > settings::get(settings::PoiRange) * 100.0f) {
     for (auto& p : poi::scan(end_cm, true))
-      if (p.dist < end_cm || p.kind == poi::Kind::Event) include(p);
+      if (p.dist <= end_cm || p.kind == poi::Kind::Event) include(p);
   }
   if (points.size() == listed) return points;
   std::sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
@@ -475,9 +478,9 @@ void install() {
           if (std::none_of(g_audible.begin(), g_audible.end(), [&](const auto& it) { return it.id == (unsigned)src.obj.index; })) continue;
           const Place pl = place_of(place_now(src.obj, src.kind, src.loc, me), src.body, me);
           float d = pl.dist_m;
-          audio::Spot at = pl.inside ? audio::Spot{} : world::spot(me, pl.at);
+          audio::Spot at = pl.inside ? audio::Spot{} : world::map_spot(me, pl.at);
           std::string body = src.body.has ? std::format("  body {:.1f} x {:.1f} m, middle {:.1f} m{}", src.body.box.extent.x / 50.0f,
-                                                        src.body.box.extent.y / 50.0f, dist_m(me, src.loc), d == 0.0f ? ", inside" : "")
+                                                        src.body.box.extent.y / 50.0f, place_of(src.loc, {}, me).dist_m, d == 0.0f ? ", inside" : "")
                                           : std::format("  no body (box {:.1f} x {:.1f} m)", src.body.box.extent.x / 50.0f, src.body.box.extent.y / 50.0f);
           s += std::format("  {:<7} {:5.1f} m  every {:.2f} s  gain {:.2f}  right {:+.2f} ahead {:+.2f} up {:+.2f}{}{}  #{}\n", kind_name(src.kind), d,
                            g_field.params().period_for(d), core::distance_gain(d), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);

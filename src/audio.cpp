@@ -507,11 +507,16 @@ int sample_rate() { return kRate; }
 // A sound's pitch stays as it started (the lower pitch from behind); where it is heard from moves, and with it the
 // level of a sound whose spot has `falloff`. The HRTF takes a new direction per 10 ms block and blends from the last one.
 std::atomic<int> g_followed{0};
-void follow(const std::function<Spot(float, float, float)>& where) {
+void follow(const std::function<Spot(core::Vec3)>& where) {
   if (!g_ready) return;
   std::lock_guard lk(g_mu);
   int n = 0;
-  for (Shot& s : g_shots) if (!s.dead && s.spot.placed) { const bool falloff = s.spot.falloff; s.spot = where(s.spot.wx, s.spot.wy, s.spot.wz); s.spot.placed = true; s.spot.falloff = falloff; ++n; }
+  for (Shot& s : g_shots) if (!s.dead && s.spot.placed) {
+    Spot next = where(s.spot.map);
+    next.falloff = s.spot.falloff;
+    s.spot = next;
+    ++n;
+  }
   g_followed += n;
 }
 // A signal's samples, made on first use (game thread only). Null for a number that is no signal. A signal with a file
@@ -659,13 +664,15 @@ std::string status() {
   std::lock_guard lk(g_mu);
   int loud = 0;
   for (const Loop& l : g_loops) if (l.cur >= kSilent) ++loud;
-  // The held voices (a Shadow's snarl, the sight zones): each one's volume, its distance curve's gain and its place.
+  // Held voices and focused pings: each one's volume, its distance curve's gain and its place.
   std::string held;
   for (const Shot& s : g_shots)
-    if (s.hold && !s.dead) {
+    if ((s.hold || (s.focus && s.spot.placed)) && !s.dead) {
       float l, r;
       core::SpatialCue c = core::spatial_cue(s.spot.right * std::max(s.spot.flat_m, 0.0f), s.spot.ahead * std::max(s.spot.flat_m, 0.0f), kPanWidthM, kRate);
       core::spatial_pan_gains(c.pan, l, r);
+      if (s.focus) held += std::format("focus map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} ",
+                                       s.spot.map.x, s.spot.map.y, s.spot.map.z, s.spot.right, s.spot.ahead);
       held += std::format("hold {} vol {:.2f} falloff {} gain {:.3f} at {:.2f} m (flat {:.2f}) pan {:+.2f} left {:.3f} right {:.3f} rear {:.1f} dB\n", s.hold, s.vol,
                           s.spot.falloff, s.fall, s.spot.dist_m, s.spot.flat_m, c.pan, l, r, c.rear_shelf_db);
     }

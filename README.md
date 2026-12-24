@@ -155,7 +155,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 
 - Sonar: off, on (also F3)
 - Plays: the selected point only (at any distance), the list's category only, or everything nearby
-- Range: 10 meters by default. Choose 5, 10, 15, 20, 30 or 40. Sonar uses the distance you hear in the list, rounded to the nearest meter. Rhythm and volume still follow your exact distance. Events sound at any distance.
+- Range: 10 meters by default. Choose 5, 10, 15, 20, 30 or 40. Sonar uses the exact distance. At 10 meters a point still sounds. Just beyond that it goes quiet, even if the list rounds the distance to 10 meters. Events and selected-only guidance still sound at any distance.
 - Exits (including doors and stairs), NPCs, Shops, Objects, Events, Twilight Fragments: off, on, each kind on its own. Changing one plays its sound
 
 **Tartarus**
@@ -346,6 +346,7 @@ The game's camera sits behind the hero and turns, so a sound "ahead" kept changi
 - The game's sounds and the mod's are heard from where you stand with north ahead, as if from above.
 - North is the corner map's up, place by place: where the game draws a map turned (Port Island Station, your room, the Command Room), north turns with it.
 - Where the game moves you into a room turned around, that room is turned so the way you walked in stays up. The back alley to the Velvet Room: walk north up the passage from Fountain Square, and up keeps leading along the alley to the door while down leads back out. The school rooftop: its stairs turn back on themselves, so on the roof up leads away from the stairwell door and down leads back to it. Compass words in a turned room follow the turn. Only rooms with a single way in whose turn the game's own data gives exactly are turned.
+- In Paulownia Mall, aim straight up at the Back Alley entrance to find the Velvet Room. Elizabeth is a little to the left of the door. Inside the alley, Fountain Square is behind you. The list, right stick, route pings and sonar count the distance the game moves you during the fade, so the door gets closer in one step. From the spot where you return to the square, use the stick or list to hear the door beyond the default 10-meter sonar range.
 - The wall tones are a compass: north, east, south and west, reaching as far as the Wall tone range setting (5 m by default). All four sound while you move, the wall behind you too; standing still, they sound with Wall tones on Continuous.
 - Points of interest give compass directions ("north-east"), and the right stick scans (see On a controller).
 

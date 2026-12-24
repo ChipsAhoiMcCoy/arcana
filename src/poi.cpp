@@ -69,16 +69,17 @@ Body body_of(UObject* a, Kind k) {
 // Port Island Station's way to the outskirts from the west, its sound went from 0.1 m to the right to 2.2 m to the
 // left, 2026-11-25.)
 Place place_of(const FVector& loc, const Body& b, const FVector& me) {
+  return world::field_space().place(world::vec3(me), world::vec3(loc), b.has ? &b.box : nullptr);
+}
+
+static void place_in(const core::FieldSpace& space, Poi& p, const FVector& me) {
   const auto from = world::vec3(me);
-  const auto at = b.has ? core::trigger_nearest(b.box, from) : world::vec3(loc);
-  const float distance = core::dist3(from, at);
-  return {world::fvec(at), distance / 100.0f, b.has && distance == 0.0f};
-}
-void place(Poi& p, const FVector& me) {
-  const Place pl = place_of(p.loc, p.body, me);
+  const Place pl = space.place(from, world::vec3(p.loc), p.body.has ? &p.body.box : nullptr);
   p.dist = pl.dist_m * 100.0f;
-  p.bearing = world::bearing(me, pl.inside ? world::fvec(p.body.box.center) : pl.at);
+  p.bearing = space.listener.bearing_to(from, pl.toward, world::listener_yaw());
 }
+
+void place(Poi& p, const FVector& me) { place_in(world::field_space(), p, me); }
 
 // The navmesh path ends near the thing. Kept per actor while the hero stays on his side of the map (floors
 // are joined by stairs that jump him: doors::side_stamp counts those, doors passed and levels changing).
@@ -197,7 +198,7 @@ bool breakable(UObject* a) {
   return true;
 }
 
-std::vector<Poi> scan(float radius, bool events_anywhere) {
+static std::vector<Poi> scan_in(const core::FieldSpace& space, float radius, bool events_anywhere) {
   if (radius < 0) radius = settings::get(settings::PoiRange) * 100.0f;
   std::vector<Poi> out;
   world::FVector me;
@@ -258,7 +259,7 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // beyond even the sonar's look-ahead while its near edge is beside the player.
     Poi point{WeakObj::of(a), k, std::move(name), v};
     point.body = body_of(a, k);
-    place(point, me);
+    place_in(space, point, me);
     // Floors of one building share a level, stacked about 3.4 m apart and joined by teleporting stairs (the dorm,
     // 2026-10-27): another floor's things count only when the navmesh walks there (Tartarus' raised entrance does).
     // Tartarus floors are levels of their own with raised and sunken parts: no floor filter there.
@@ -314,8 +315,10 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
   auto out_of_range = [&](UObject* a) {
     world::FVector v{};
     if (!guarded([&] { v = world::actor_location(a); })) return true;
-    if (core::dist3(world::vec3(v), world::vec3(me)) <= list_radius) return false;
-    return place_of(v, trigger_body(a), me).dist_m * 100.0f > list_radius;
+    const auto from = world::vec3(me), actor = world::vec3(v);
+    if (space.place(from, actor, nullptr).dist_m * 100.0f <= list_radius) return false;
+    const Body b = trigger_body(a);
+    return !b.has || space.place(from, actor, &b.box).dist_m * 100.0f > list_radius;
   };
   // The first night's walk from the station to the dorm (core::boss_trigger).
   const bool opening_walk = flag_on("FLD_NOW_STATION_TO_DORMITORY");
@@ -680,6 +683,14 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     best->state = best->state.empty() ? std::string(strings::kObjectiveMark) : best->state + ", " + strings::kObjectiveMark.c_str();
   }
   return kept;
+}
+
+std::vector<Poi> scan(float radius, bool events_anywhere) {
+  return scan_in(world::field_space(), radius, events_anywhere);
+}
+
+std::vector<Poi> scan_physical(float radius, bool events_anywhere) {
+  return scan_in({}, radius, events_anywhere);
 }
 
 void tick() {

@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "core/boxes.h"
+#include "core/field_space.h"
 #include "core/poi_category.h"
 #include "ue/ue.h"
 
@@ -21,18 +21,20 @@ namespace p3a::poi {
 struct Body { core::Box box; bool has = false; };
 // dist, bearing: to where the thing starts from the hero, the point of its body nearest him (a doorway's near edge,
 // the part of a counter beside him), as its sound is placed; standing in it, 0 and the way to its middle. loc stays
-// the actor's own place.
+// the actor's own place. loc and body are always physical.
 struct Poi { ue::WeakObj obj; Kind kind; std::string name; ue::FVector loc; float dist; float bearing; std::string state; bool objective = false; Body body; };
 Body body_of(ue::UObject* a, Kind k);
 // Where a thing is heard and counted from, standing at `me`: the nearest point of its body, else its place; inside
 // the body it is the hero himself, from no side.
-struct Place { ue::FVector at; float dist_m; bool inside = false; };
+using Place = core::FieldPlace;   // accessibility map coordinates
 Place place_of(const ue::FVector& loc, const Body& b, const ue::FVector& me);
 void place(Poi& p, const ue::FVector& me);   // sets dist and bearing from loc and body
 
 // events_anywhere: events (story triggers, a Gatekeeper, a full moon's boss, the objective's mark) at any distance
 // (the list's own scan always; the sonar asks for it).
 std::vector<Poi> scan(float radius_cm = -1, bool events_anywhere = false);   // nearest first (game thread); -1 = the range setting
+// The walk checks nearby physical exits for collision, independently of their perceived distance.
+std::vector<Poi> scan_physical(float radius_cm, bool events_anywhere = false);
 std::string clock(float bearing_deg);                   // "12 o'clock" etc. (camera-relative)
 std::string scan_name(const Poi& p);                    // the name and any current Shadow ailment
 std::string describe(const Poi& p);                     // "Iwatodai Station, 6 meters, 2 o'clock"; a state after the name

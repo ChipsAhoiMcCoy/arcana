@@ -63,6 +63,22 @@ int part() {
   return o ? (int)((uint32_t (*)(uintptr_t))(scan::exe_base() + 0x11addf0))(o) : -1;
 }
 
+core::FieldSpace field_space() {
+  int major, minor, part;
+  if (!where(major, minor, part) || major != 103 || minor != 101) return {};
+  // Some event copies use a different pair of starts (1010/3011).
+  // Check the streamed layout only when the visible levels change.
+  world::actor_visible_level(world::player());   // refresh visibility for this frame
+  static uint64_t stamp = ~0ull;
+  static bool standard = false;
+  if (stamp != world::levels_stamp()) {
+    const auto levels = world::visible_levels();
+    stamp = world::levels_stamp();
+    standard = std::ranges::find(levels, "LV_F103_101_AreaChange") != levels.end();
+  }
+  return core::field_space(major, minor, part, standard);
+}
+
 int sets(UObject* hit) { return hit ? core::part_box(name_of(get<UObject*>(hit, "mOverlapBluePrint_"))) : 0; }
 bool slab(UObject* hit) { return sets(hit) != 0; }
 

@@ -18,6 +18,7 @@
 #include "audio.h"
 #include "floors.h"
 #include "core/area_text.h"
+#include "core/field_space.h"
 #include "core/radial_scan.h"
 #include "core/strings.h"
 #include "core/units.h"
@@ -113,7 +114,7 @@ float map_turn(int major, int minor) {
 // their ways in (Iwatodai Station and the strip mall, the faculty office).
 struct RoomTurn { int major, minor, part; float turn; };
 constexpr RoomTurn kRoomTurns[] = {
-  {103, 101, 3, 90.0f},    // Fountain Square's back alley, to the Velvet Room (starts 1011 / 1010; tried in the game)
+  {103, 101, 3, core::kAlleyTurn},    // Fountain Square's back alley, to the Velvet Room (starts 1011 / 1010; tried in the game)
   {101, 141, -1, 180.0f},  // the school rooftop: its stairs turn back, the hero steps out facing the way he climbed from
 };
 float g_turn = 0;              // this part's turn from the map's north
