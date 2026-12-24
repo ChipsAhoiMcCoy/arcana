@@ -24,6 +24,8 @@
 
 ### Fixed
 
+- At Be Blue V in both stories, the highlighted skill now matches what Arcana reads past the sixth entry. Physical skills announce their names and HP costs, and choosing one opens the list of replacement slots with speech.
+
 - Arcana no longer mistakes emoji for "a key" in the Game Parade newsletter and other messages.
 
 - The English movie narrator now says Aigis as "EYE-giss" and pronounces several other names more like the English cast.

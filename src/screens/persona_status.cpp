@@ -15,6 +15,26 @@
 namespace p3a::screens {
 using namespace ue;
 
+// APersonaStatus +0x470 is shared by relearning and inheritance. Both sequences
+// (exe+0x1513af0 and +0x1516980) confirm the visible row plus the scroll offset.
+core::PersonaSkillList persona_skill_list(UObject* page) {
+  if (!page || !ue::known_build()) return {};
+  auto* p = (uint8_t*)page;
+  auto& list = *(TArray<core::PersonaSkillChoice>*)(p + 0x470);
+  if (!list.data || list.num <= 0 || list.num > 64 || list.num > list.max) return {};
+  return {list.data, list.num, i32(p, 0x484), i32(p, 0x488)};
+}
+
+bool select_persona_skill(UObject* page, int i) {
+  auto list = persona_skill_list(page);
+  if (i < 0 || i >= list.count) return false;
+  int top = list.top_for(i);
+  cursor_sound();
+  // The game's move updates both fields and restarts the highlight slide.
+  ((void (*)(void*, int, int))(scan::exe_base() + 0x14c9c70))(page, top, i - top);
+  return true;
+}
+
 // A Persona status page as lines to move through (one stop, "ps.<id>"), in sections (menu.h: the arrows walk every
 // line top to bottom, Tab / Shift+Tab or a trigger press jump to a section and say its title): the name (after `lead`,
 // "Result") with the `bonus` line if any and the EXP to the next level; the stats, one per line; each skill (its cost;

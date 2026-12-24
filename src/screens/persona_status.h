@@ -3,12 +3,17 @@
 // page, the camp's Persona list, a fusion's result, a level up, Shuffle Time's Persona.
 #include "core/control_id.h"
 #include "core/graph_builder.h"
+#include "core/persona_skill_list.h"
 #include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>
 
+namespace p3a::ue { struct UObject; }
 namespace p3a::screens {
+// A view of the current frame's relearning or inheritance list.
+core::PersonaSkillList persona_skill_list(ue::UObject* page);
+bool select_persona_skill(ue::UObject* page, int i);
 // One stop "ps.<id>" of lines for the FDatUnitPersonaEntry at `e`: the name (after `lead`), `bonus`, the EXP to the
 // next level, the stats, the skills, the skills learned later, the affinities. `before` (a level up) marks what was
 // gained. `name_item` at `name_id` replaces the name line (the camp's list row). `changes` (a skill change offered

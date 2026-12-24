@@ -81,8 +81,7 @@ class VelvetScreen : public MenuScreen {
     return scene() == 4 && (st == 3 || st == 4 || st == 12 || st == 13) ? ListCursor(cb() + 0x84).index() : -1;
   });
   Mirror& inherit_ = mirror("velvet.inherit", [this] {
-    uint8_t* p = (uint8_t*)ps_.get();
-    return inheriting() && p ? *(int32_t*)(p + 0x484) + *(int32_t*)(p + 0x488) : -1;
+    return inheriting() ? persona_skill_list(ps_.get()).index() : -1;
   });
   Mirror& book_list_ = mirror("velvet.book", [this] {
     uint8_t* b = (uint8_t*)book_.get();
@@ -159,24 +158,14 @@ class VelvetScreen : public MenuScreen {
       ((void (*)(void*, int))(scan::exe_base() + 0x1586b40))(d, row_of(c + 0x48));
       return true;
     };
-    // Inheritance: six rows shown over +0x478 entries; exe+0x14c9c70(status, top, row) writes them and restarts the
-    // draw's slide, after the sound, as the sequence's own move does. The sequence (status +0x520) reads confirm, cancel
-    // and moves only at its +0x30 == 1 (0 builds, 2 Igor's question, 3 done; FUN_141516980).
+    // The inheritance sequence reads confirm, cancel and moves only at +0x30 == 1
+    // (0 builds, 2 Igor's question, 3 done; FUN_141516980).
     inherit_.ready = [this] {
       auto* p = (uint8_t*)ps_.get();
       auto* seq = p ? *(uint8_t**)(p + 0x520) : nullptr;
       return seq && seq[0x30] == 1;
     };
-    inherit_.set = [this](int i) {
-      uint8_t* p = (uint8_t*)ps_.get();
-      if (!p || !inheriting()) return false;
-      int n = *(int32_t*)(p + 0x478);
-      if (i < 0 || i >= n) return false;
-      int top = core::scroll_top(i, *(int32_t*)(p + 0x488), 6, n);
-      cursor_sound();
-      ((void (*)(void*, int, int))(scan::exe_base() + 0x14c9c70))(p, top, i - top);
-      return true;
-    };
+    inherit_.set = [this](int i) { return inheriting() && select_persona_skill(ps_.get(), i); };
     // Registration: the same as the fusion lists' move (FUN_1415784f0).
     regist_list_.keep_edges = book_list_.keep_edges = true;   // Left / Right walk a row's details (add_walk)
     regist_list_.set = [this](int i) { uint8_t* r = (uint8_t*)regist_.get(); return r && i32(r, 0x34) == 3 && write_list(r + 0xA4, i, true); };
@@ -276,7 +265,7 @@ class VelvetScreen : public MenuScreen {
     *(uint32_t*)(levelup_ + 8) += gained;
     for (int i = 0; i < 5; ++i) levelup_[0x1C + i] = (uint8_t)(e[0x1C + i] + q[0x148 + i]);
     if (n > 0 && n <= 8)
-      for (int i = 0; i < 8; ++i) *(uint16_t*)(levelup_ + 0xC + i * 2) = i < n ? (uint16_t)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0;
+      for (int i = 0; i < 8; ++i) *(uint16_t*)(levelup_ + 0xC + i * 2) = i < n ? *(uint16_t*)(p + 0x314 + i * 8) : 0;
     return true;
   }
   // A status page (a fusion's result, the compendium's or registration's chosen Persona): the page as lines
@@ -518,9 +507,7 @@ void VelvetScreen::build_lists(ui::GraphBuilder& b, int st) {
 }
 
 void VelvetScreen::build_inherit(ui::GraphBuilder& b) {
-  uint8_t* p = (uint8_t*)ps_.get();
-  if (!p) return;
-  auto* e = (TArray<uint8_t>*)(p + 0x470);
+  auto list = persona_skill_list(ps_.get());
   b.begin_stop("velvet.inherit");
   screens::set_keys(strings::kInheritSkill);
   // How many may be inherited: the inheritance sequence (APersonaStatus.Sequence_, +0x520) holds its limit at +0x38
@@ -535,18 +522,15 @@ void VelvetScreen::build_inherit(ui::GraphBuilder& b) {
   };
   int most = picks(0x38);
   b.push_context(most > 0 ? std::format("{} {}.", strings::kInheritUpTo, most) : std::string(strings::kInheritTitle));
-  for (int i = 0; e->data && i < e->num && i < 64; ++i) {
-    uint8_t* x = e->data + i * 8;
-    int id = *(uint16_t*)x;
+  for (int i = 0; i < list.count; ++i) {
+    int id = list.skill(i);
     std::string l = persona::skill_name(id), cost = persona::skill_tag(id);
     if (!cost.empty()) l += ", " + cost;
     auto v = game_item(inherit_, i, [l] { return l; });
     // "chosen", said as it changes (Enter toggles it a frame after the press).
     v->announcements.push_back(ui::NodeAnnouncement([this, i, picks] {
-      uint8_t* pp = (uint8_t*)ps_.get();
-      auto* ee = pp ? (TArray<uint8_t>*)(pp + 0x470) : nullptr;
-      bool on = ee && ee->data && i < ee->num && *(uint16_t*)(ee->data + i * 8 + 6) == 1;
-      if (!on) return std::string();
+      auto current = persona_skill_list(ps_.get());
+      if (i >= current.count || current.data[i].chosen != 1) return std::string();
       int most = picks(0x38), now = picks(0x34);
       return most > 0 && now > 0 ? std::format("{}, {} {}", strings::kChosen, strings::of(now, most), strings::kPicks) : std::string(strings::kChosen);
     }, true, ui::announcement_kinds::kSelected));

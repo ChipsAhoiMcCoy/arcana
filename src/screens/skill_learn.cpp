@@ -43,35 +43,24 @@ class SkillLearnScreen : public MenuScreen {
   // 2026-10-31: Mithras 24 -> 28, eight slots full, Tentarafoo waiting with the cursor on it).
   static int new_skill(UObject* p) {
     auto* q = (uint8_t*)p;
-    if (remembering(p)) { int c = *(int32_t*)(q + 0x464); return c >= 0 && c < 8 ? recall_skill(p, *(int32_t*)(q + 0x484)) : 0; }
+    if (remembering(p)) {
+      int c = *(int32_t*)(q + 0x464);
+      auto list = persona_skill_list(p);
+      return c >= 0 && c < 8 ? list.skill(list.index()) : 0;
+    }
     if (int sid = *(uint16_t*)(q + 0x460)) return sid;
     int c = *(int32_t*)(q + 0x464);
     return *(int32_t*)(q + 0x458) > 0 && ((c >= 0 && c < 8) || c == 9) ? *(uint16_t*)(q + 0x358) : 0;
   }
-  // Be Blue V's treatment, a teammate relearning a forgotten skill: the page's Sequence_ is a
-  // PersonaStatusRememberSkillSeq. Measured 2026-11-24 (Yukari's Isis): +0x470 a TArray of {u32 skill, u32 SP cost},
-  // the forgotten skills as the game lists them ("SELECT SKILL": Garu, Magaru, Dia ...), +0x484 the cursor over them
-  // (it wraps; +0x480 the one before), +0x464 -1 while that list has the cursor. Enter on one moves the cursor to the
-  // eight slots (+0x464 0-7, +0x48C 1) to choose the skill it replaces; C goes back to the list.
+  // Be Blue V: +0x464 is -1 on the forgotten skills and 0-7 while choosing a slot to replace.
+  // The list still holds the chosen skill's row and scroll offset while the slots have focus.
   static bool remembering(UObject* p) {
     UObject* s = p ? get<UObject*>(p, "Sequence_") : nullptr;
     return s && name_of(class_of(s)) == "PersonaStatusRememberSkillSeq";
   }
-  static int recall_count(UObject* p) {
-    auto* a = p ? (TArray<uint32_t>*)((uint8_t*)p + 0x470) : nullptr;
-    return a && a->data && a->num > 0 && a->num <= 64 ? a->num : 0;
-  }
-  static int recall_skill(UObject* p, int i) {
-    if (i < 0 || i >= recall_count(p)) return 0;
-    int sid = 0;
-    guarded([&] { sid = (int)((TArray<uint32_t>*)((uint8_t*)p + 0x470))->data[i * 2]; });
-    return sid > 0 && sid < 0x10000 ? sid : 0;
-  }
   Mirror& recall_ = mirror("recall", [this] {
     UObject* p = ps_.get();
-    if (!p || !remembering(p) || *(int32_t*)((uint8_t*)p + 0x464) != -1) return -1;
-    int c = *(int32_t*)((uint8_t*)p + 0x484);
-    return c >= 0 && c < recall_count(p) ? c : -1;
+    return remembering(p) && i32(p, 0x464) == -1 ? persona_skill_list(p).index() : -1;
   });
   static bool card(UObject* p) { return *(uint16_t*)((uint8_t*)p + 0x460) != 0; }   // the new skill has its own card (slot 10)
   bool learning(UObject* p) {
@@ -84,14 +73,14 @@ class SkillLearnScreen : public MenuScreen {
     return c == "PersonaStatusSkillCardSeq" || c == "PersonaStatusChangeSkillSeq" || c == "PersonaStatusRememberSkillSeq" ||
            c == "PersonaStatusSelectSkillSeq";
   }
-  // The page's own skill list (APersonaStatus +0x310: 8 of {u32 flag, u32 skill}, count +0x354), as drawn: a fusion's
+  // The page's own skill list (APersonaStatus +0x310: 8 of {u32 flag, u16 skill, u16 padding}, count +0x354), as drawn: a fusion's
   // level up adds the skills it learned there (Agilao, Hama) before the entry has them (2026-10-31). Else the entry.
   int relearn_ = 0, relearn_slot_ = -1, relearn_old_ = 0;   // the treatment's choice while the slots have the cursor
   // The skill in slot i of the page's own list (APersonaStatus +0x310), 0 for none.
   int slot_sid(int i) {
     auto* p = (uint8_t*)ps_.get();
     int n = p ? *(int32_t*)(p + 0x354) : 0;
-    return n > 0 && n <= 8 && i >= 0 && i < n ? (int)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0;
+    return n > 0 && n <= 8 && i >= 0 && i < n ? *(uint16_t*)(p + 0x314 + i * 8) : 0;
   }
   // The skill shown in slot i: the page's own list, else the entry's; 0 for an empty slot.
   int shown_sid(int i) {
@@ -99,7 +88,7 @@ class SkillLearnScreen : public MenuScreen {
     auto* p = (uint8_t*)ps_.get();
     if (!e || !p || i < 0 || i >= 8) return 0;
     int n = *(int32_t*)(p + 0x354);
-    return n > 0 && n <= 8 ? (i < n ? (int)*(uint32_t*)(p + 0x310 + i * 8 + 4) : 0) : *(uint16_t*)(e + 0xC + i * 2);
+    return n > 0 && n <= 8 ? (i < n ? *(uint16_t*)(p + 0x314 + i * 8) : 0) : *(uint16_t*)(e + 0xC + i * 2);
   }
   std::string slot_text(int i) {
     if (!persona::shown_status() || !ps_.get()) return {};
@@ -123,9 +112,17 @@ class SkillLearnScreen : public MenuScreen {
       UObject* p = ps_.get();
       return p && ((bool (*)(void*, void*, int))(scan::exe_base() + 0x14c8cb0))(p, nullptr, i);
     };
-    // The treatment's list has no select handler found: it is stepped with the arrows (it wraps).
+    // PersonaStatusRememberSkillSeq takes list moves and confirms in step 1 (2 is the slots).
     recall_.keep_edges = true;
-    recall_.ready = slots_.ready;
+    recall_.ready = [this] {
+      UObject* p = ps_.get();
+      auto* seq = p ? (uint8_t*)get<UObject*>(p, "Sequence_") : nullptr;
+      return seq && seq[0x30] == 1;
+    };
+    recall_.set = [this](int i) {
+      UObject* p = ps_.get();
+      return remembering(p) && i32(p, 0x464) == -1 && select_persona_skill(p, i);
+    };
   }
   const char* id() const override { return "skill_learn"; }
   // Over the victory screen its busy time is sped as the victory screen's is (menuspeed): the learning sequence's
@@ -272,12 +269,10 @@ class SkillLearnScreen : public MenuScreen {
   void build(ui::GraphBuilder& b) override {
     // The treatment's list of forgotten skills: each with its cost and, after it, what it does.
     if (int at = recall_.cursor(); at >= 0) {
-      UObject* p = ps_.get();
-      int n = recall_count(p);
-      recall_.count = n;
+      auto list = persona_skill_list(ps_.get());
       b.begin_stop("recall");
-      for (int i = 0; i < n; ++i) {
-        int sid = recall_skill(p, i);
+      for (int i = 0; i < list.count; ++i) {
+        int sid = list.skill(i);
         auto v = game_item(recall_, i, [sid] {
           std::string c = persona::skill_tag(sid);
           return c.empty() ? persona::skill_name(sid) : persona::skill_name(sid) + ", " + c;
