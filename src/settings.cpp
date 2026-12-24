@@ -36,7 +36,7 @@
 #include <vector>
 
 namespace p3a::settings {
-enum class Unit { Toggle, Meters, Percent, Milliseconds, Choice };
+enum class Unit { Toggle, Meters, Percent, Milliseconds, Choice, Output };
 // The menu's categories (the user's call, 2026-11-11: one list of 27 rows had grown too long). Each is a stop of its
 // own: a short list with its own positions, its name said on landing; Tab / Shift+Tab (Page Down / Page Up, RB / LB)
 // go to the next / previous one, wrapping. A row names its category, so the table's order stays the file's.
@@ -46,10 +46,10 @@ enum class Unit { Toggle, Meters, Percent, Milliseconds, Choice };
 // movies for a category of their own, Audio description; Dialogue keeps the game's lines.
 // 2026-11-30 (the user's call, as options left): Tartarus's own rows and the battle's in categories of their own, the
 // volumes after the descriptions; Sound went with its last row.
-enum Category { CatExploring, CatSonar, CatTartarus, CatBattle, CatDialogue, CatDescription, CatVolume, CatControls, CatLanguage, CatUpdates, CatCount };
+enum Category { CatExploring, CatSonar, CatTartarus, CatBattle, CatDialogue, CatDescription, CatVolume, CatSonarVolumes, CatControls, CatLanguage, CatUpdates, CatCount };
 static const strings::Tr kCategoryNames[CatCount] = {strings::kCatExploring, strings::kCatSonar, strings::kTartarus, strings::kBattle,
                                                      strings::kCatDialogue, strings::kCatDescription, strings::kCatVolume,
-                                                     strings::kCatControls, strings::kCatLanguage, strings::kCatUpdates};
+                                                     strings::kCatSonarVolumes, strings::kCatControls, strings::kCatLanguage, strings::kCatUpdates};
 struct Def {
   const char* key; strings::Tr name;
   Category cat;        // where the menu lists it
@@ -140,6 +140,14 @@ static const Def kDefs[Count] = {
   {"wall_volume", strings::kSetWallVolume, CatVolume, strings::kHelpWallVolume, Unit::Percent, kPercents, 50},
   {"sound_volume", strings::kSetSoundVolume, CatVolume, strings::kHelpSoundVolume, Unit::Percent, kPercents, 50},     // the Cues bus
   {"description_volume", strings::kSetDescriptionVolume, CatVolume, strings::kHelpDescriptionVolume, Unit::Percent, kPercents, 100},
+  {"output_device", strings::kSetOutputDevice, CatVolume, strings::kHelpOutputDevice, Unit::Output, {}, 0},
+  {"sonar_exit_volume", strings::kSetSonarExits, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
+  {"sonar_person_volume", strings::kSetSonarPeople, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
+  {"sonar_shop_volume", strings::kSetSonarShops, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
+  {"sonar_object_volume", strings::kSetSonarThings, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
+  {"sonar_event_volume", strings::kSetSonarEvents, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
+  {"sonar_fragment_volume", strings::kSetSonarFragments, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
+  {"sonar_stairs_volume", strings::kSetSonarStairs, CatSonarVolumes, strings::kHelpSonarLevel, Unit::Percent, kPercents, 100},
   // the world's time runs faster while a menu is up (menuspeed.cpp): its index into menuspeed's scales. 16 times by
   // default (the user's call, 2026-11-30)
   {"menu_speed", strings::kSetMenuSpeed, CatControls, strings::kHelpMenuSpeed, Unit::Choice, {0, 1, 2, 3}, 3,
@@ -155,6 +163,15 @@ static const Def kDefs[Count] = {
   {"check_updates", strings::kSetCheckUpdates, CatUpdates, strings::kHelpCheckUpdates, Unit::Toggle, {0, 1}, 1},
 };
 static int g_value[Count] = {};   // load() fills it from kDefs, then the file
+static std::vector<core::OutputDevice> g_outputs;
+
+static void refresh_outputs() {
+  g_outputs = audio::outputs();
+  g_value[OutputDevice] = core::output_index(g_outputs, audio::output_id());
+  // The saved headset may have been reconnected since we fell back. Reopening F2 refreshes the
+  // list and tries it again without requiring a trip through other outputs or changing the file.
+  if (audio::using_fallback() && g_value[OutputDevice] > 0) audio::select_output(audio::output_id());
+}
 
 int get(Id id) { return id >= 0 && id < Count ? g_value[id] : 0; }
 
@@ -168,7 +185,10 @@ static std::wstring file() {
 static void save() {
   FILE* f = _wfopen(file().c_str(), L"w");
   if (!f) { log::write("settings: cannot write the file"); return; }
-  for (int i = 0; i < Count; ++i) fprintf(f, "%s=%d\n", kDefs[i].key, g_value[i]);
+  for (int i = 0; i < Count; ++i) {
+    if (i == OutputDevice) fprintf(f, "%s=%s\n", kDefs[i].key, audio::output_id().c_str());
+    else fprintf(f, "%s=%d\n", kDefs[i].key, g_value[i]);
+  }
   fclose(f);
 }
 
@@ -186,6 +206,10 @@ static void apply(Id id) {
 
 void set(Id id, int value) {
   if (id < 0 || id >= Count) return;
+  if (id == OutputDevice) {
+    if (value < 0 || value >= (int)g_outputs.size()) return;
+    audio::select_output(g_outputs[value].id);
+  }
   if (id == RelaxedReaper && (value != 0) != (g_value[id] != 0)) shadow::set_relaxed_reaper(value != 0);
   g_value[id] = value;
   apply(id);
@@ -194,10 +218,17 @@ void set(Id id, int value) {
 
 static void load() {
   for (int i = 0; i < Count; ++i) g_value[i] = kDefs[i].def;
+  std::string output;
   if (FILE* f = _wfopen(file().c_str(), L"r")) {
     char line[256];
     std::vector<std::pair<std::string, int>> saved;
     while (fgets(line, sizeof line, f)) {
+      std::string_view row(line);
+      if (auto eq = row.find('='); eq != row.npos && row.substr(0, eq) == kDefs[OutputDevice].key) {
+        row.remove_prefix(eq + 1);
+        output = row.substr(0, row.find_first_of("\r\n"));
+        continue;
+      }
       std::string key; int v;
       if (core::parse_setting(line, key, v)) saved.emplace_back(key, v);
     }
@@ -217,12 +248,21 @@ static void load() {
     }
     if (!theurgy_saved) g_value[TheurgyDescription] = g_value[AudioDescription] != DescOff;
   }
+  audio::select_output(std::move(output));
+  refresh_outputs();
   for (int i = 0; i < Count; ++i) apply((Id)i);
 }
 
 static std::string label(Id id) {
   int v = g_value[id];
   switch (kDefs[id].unit) {
+    case Unit::Output: {
+      if (!audio::output_ready()) return strings::kUnavailable.c_str();
+      if (v == 0) return strings::kDefaultOutput.c_str();
+      std::string name = v > 0 ? g_outputs[v].name : std::string();
+      if (audio::using_fallback()) return name.empty() ? std::string(strings::kOutputFallback) : name + ". " + strings::kOutputFallback;
+      return name.empty() ? std::string(strings::kUnavailable) : name;
+    }
     case Unit::Toggle: return v ? strings::kOn.c_str() : strings::kOff.c_str();
     case Unit::Meters: return core::meters((float)v);
     case Unit::Percent: return strings::count(v, strings::kPercent);
@@ -242,6 +282,14 @@ static std::string label(Id id) {
 static bool g_open = false;
 
 static void change(Id id, int delta) {
+  if (id == OutputDevice) {
+    int at = g_value[id];
+    int next = core::step_index(at, (int)g_outputs.size(), delta);
+    if (next == at) return;
+    set(id, next);
+    audio::signal_here((int)core::SignalCue::Layer, 0.9f);
+    return;
+  }
   const auto& vals = kDefs[id].values;
   int at = core::value_index(vals, g_value[id]);
   // Space (0) steps forward and wraps; left and right stop at the ends.
@@ -571,6 +619,7 @@ static void on_pad(uint16_t button, bool repeat) {
 
 void open() {
   if (g_open) return;
+  refresh_outputs();
   // In free roam the field stands still while the menu is up, as under the camp menu (asked by a player,
   // 2026-11-19): the camp's own pause on the game's stack. Asked before the menu takes the keys (exploring() is false
   // under a mod modal).

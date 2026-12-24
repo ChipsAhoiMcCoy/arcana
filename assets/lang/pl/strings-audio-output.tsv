@@ -1,0 +1,6 @@
+Sonar volumes	Głośność dźwięków sonaru
+A percentage of the overall sonar volume. Changing it plays this sound.	Procent ogólnej głośności sonaru. Po zmianie usłyszysz ten dźwięk.
+Output device	Urządzenie wyjściowe
+Windows default	Domyślne urządzenie systemu Windows
+Unavailable. Using Windows default.	Niedostępne. W użyciu jest domyślne urządzenie systemu Windows.
+Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Urządzenie, na którym Arcana odtwarza dźwięki i nagrane opisy. Gra i czytnik ekranu nadal używają własnych urządzeń.

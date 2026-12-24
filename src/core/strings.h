@@ -555,6 +555,7 @@ inline constexpr Hint kModSettingsKeys{"Up and down arrows choose, Tab and Shift
 inline constexpr Tr kCatExploring{"Exploring"};
 inline constexpr Tr kCatSonar{"Sonar"};
 inline constexpr Tr kCatVolume{"Volume"};
+inline constexpr Tr kCatSonarVolumes{"Sonar volumes"};
 inline constexpr Tr kCatDialogue{"Dialogue"};
 inline constexpr Tr kCatDescription{"Audio description"};
 inline constexpr Tr kCatControls{"Controls and help"};
@@ -599,6 +600,11 @@ inline constexpr Tr kHelpSonarScope{"Which points the sonar plays: everything ne
 inline constexpr Tr kHelpSonarRange{"How far away a thing can be and still sound."};
 inline constexpr Tr kHelpSonarKind{"Whether this kind of thing sounds. Changing it plays its sound."};
 inline constexpr Tr kHelpSonarVolume{"How loud the sonar's sounds are. Changing it plays one."};
+inline constexpr Tr kHelpSonarLevel{"A percentage of the overall sonar volume. Changing it plays this sound."};
+inline constexpr Tr kSetOutputDevice{"Output device"};
+inline constexpr Tr kDefaultOutput{"Windows default"};
+inline constexpr Tr kOutputFallback{"Unavailable. Using Windows default."};
+inline constexpr Tr kHelpOutputDevice{"Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices."};
 inline constexpr Tr kHelpSightRange{"How far from the edge of a Shadow's sight you start to hear it."};
 inline constexpr Tr kHelpStrikeAssist{"In Tartarus: when you attack, you turn to face the Shadow your strike can reach, on any side, or with no Shadow in reach, a breakable object. Your reach stays the same."};
 inline constexpr Tr kHelpRelaxedReaper{"In Tartarus: you can stay on a floor twice as long before the Reaper comes. On a floor, the time left doubles, or halves when you turn it off."};
@@ -682,6 +688,7 @@ inline constexpr Tr kSetSonarShops{"Shops"};
 inline constexpr Tr kSetSonarThings{"Objects"};
 inline constexpr Tr kSetSonarEvents{"Events"};
 inline constexpr Tr kSetSonarFragments{"Twilight Fragments"};
+inline constexpr Tr kSetSonarStairs{"Stairs to another floor"};
 inline constexpr Tr kSetSonarVolume{"Sonar"};
 inline constexpr Tr kSonarOn{"Sonar on"};
 inline constexpr Tr kSonarOff{"Sonar off"};

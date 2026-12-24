@@ -116,6 +116,8 @@ Narr g_narr;
 Narr g_narr_out;   // the clip a new one replaced, fading out under it (a cut mid-word clicked)
 std::vector<Loop> g_loops;
 ma_device g_device;
+std::string g_output_id;
+bool g_fallback = false;
 std::atomic<bool> g_ready{false};   // the device is open and playing
 // The output device can go (a headset unplugged with nothing to fall back to) or be missing at launch: tick() opens it
 // again, every kRetryMs, without touching what is loaded or playing.
@@ -355,31 +357,96 @@ static void close_device() {
   ma_device_uninit(&g_device);
   g_closing = false;
 }
+
+// After device loss, never replay stale directions or leave a description waiting for a silent mixer.
+static void discard_playback() {
+  std::lock_guard lk(g_mu);
+  for (Shot& sh : g_shots) if (sh.slot >= 0) hrtf::release(sh.slot);
+  g_shots.clear();
+  g_narr.active = false;
+  g_narr_out = Narr{};
+}
 // miniaudio's own thread. A stop we did not ask for is a lost device; tick() reopens it on the game thread.
 static void on_notification(const ma_device_notification* n) {
   if (n->type == ma_device_notification_type_stopped && !g_closing) g_lost = true;
   if (n->type == ma_device_notification_type_rerouted) g_rerouted = true;
 }
 
-// The default output, opened and started. False (and closed again) when there is none to open.
-static bool open_device() {
+// Snapshot the playback endpoints when the settings menu opens. Enumeration owns the names and IDs
+// only until the next enumeration or context teardown, so copy both before returning.
+static constexpr ma_backend kWasapi = ma_backend_wasapi;
+std::vector<core::OutputDevice> outputs() {
+  std::vector<core::OutputDevice> devices;
+  ma_context context;
+  if (ma_context_init(&kWasapi, 1, nullptr, &context) == MA_SUCCESS) {
+    ma_device_info* infos = nullptr;
+    ma_uint32 count = 0;
+    if (ma_context_get_devices(&context, &infos, &count, nullptr, nullptr) == MA_SUCCESS) {
+      for (ma_uint32 i = 0; i < count; ++i) {
+        std::wstring_view id(infos[i].id.wasapi);
+        if (!id.empty()) devices.push_back({log::utf8(std::u16string(id.begin(), id.end())), infos[i].name});
+      }
+    }
+    ma_context_uninit(&context);
+  }
+  core::prepare_outputs(devices);
+  return devices;
+}
+
+static bool start_device(const ma_device_id* id) {
   ma_device_config cfg = ma_device_config_init(ma_device_type_playback);
+  cfg.playback.pDeviceID = id;
   cfg.playback.format = ma_format_f32;
   cfg.playback.channels = 2;
   cfg.sampleRate = kRate;
   cfg.dataCallback = data_callback;
   cfg.notificationCallback = on_notification;
   cfg.periodSizeInFrames = kPeriod;   // noFixedSizedCallback stays false: every callback is exactly this long
-  if (ma_device_init(nullptr, &cfg, &g_device) != MA_SUCCESS) return false;
+  // An explicit ID is WASAPI-specific. Only a default stream can follow Windows across devices.
+  // Exclude the null backend so a machine without outputs still gets device recovery.
+  constexpr ma_backend defaults[] = {ma_backend_wasapi, ma_backend_dsound, ma_backend_winmm};
+  if (ma_device_init_ex(id ? &kWasapi : defaults, id ? 1 : (ma_uint32)std::size(defaults), nullptr, &cfg, &g_device) != MA_SUCCESS) return false;
   if (ma_device_start(&g_device) != MA_SUCCESS) { close_device(); return false; }
   // How far ahead of the ear the mixer works: WASAPI's buffer (22 ms on a 48 kHz device in low-latency shared mode).
   ma_uint32 buf = 0;
+  double buffer_ms = 0;
   if (g_device.pContext->backend == ma_backend_wasapi && g_device.wasapi.pAudioClientPlayback &&
       SUCCEEDED(((ma_IAudioClient*)g_device.wasapi.pAudioClientPlayback)->lpVtbl->GetBufferSize((ma_IAudioClient*)g_device.wasapi.pAudioClientPlayback, &buf)) && g_device.playback.internalSampleRate)
-    g_buffer_ms = 1000.0 * buf / g_device.playback.internalSampleRate;
+    buffer_ms = 1000.0 * buf / g_device.playback.internalSampleRate;
+  { std::lock_guard lk(g_mu); g_buffer_ms = buffer_ms; }
   log::writef("audio: device '{}' at {} Hz (mixer {} Hz), {}-frame periods, buffer {:.1f} ms", g_device.playback.name,
-              g_device.playback.internalSampleRate, kRate, g_device.playback.internalPeriodSizeInFrames, g_buffer_ms);
+              g_device.playback.internalSampleRate, kRate, g_device.playback.internalPeriodSizeInFrames, buffer_ms);
   return true;
+}
+
+static bool open_device() {
+  g_lost = false;
+  g_fallback = false;
+  if (!g_output_id.empty()) {
+    ma_device_id id{};
+    if (MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, g_output_id.c_str(), -1, id.wasapi, (int)std::size(id.wasapi)) &&
+        start_device(&id)) return true;
+    if (!g_retry_logged) log::write("audio: selected output unavailable, trying Windows default");
+    g_fallback = true;
+  }
+  return start_device(nullptr);
+}
+
+const std::string& output_id() { return g_output_id; }
+bool using_fallback() { return g_fallback; }
+bool output_ready() { return g_ready; }
+
+void select_output(std::string id) {
+  g_output_id = std::move(id);
+  if (!g_inited) return;
+  if (g_ready.exchange(false)) close_device();
+  // Keep loaded loops and the narrator's playback position across a successful switch.
+  g_retry_logged = false;
+  g_ready = open_device();
+  if (!g_ready) {
+    discard_playback();
+    g_retry_at = GetTickCount64() + kRetryMs;
+  }
 }
 
 bool init() {
@@ -412,11 +479,7 @@ void tick() {
     log::write("audio: the output device stopped; reopening");
     g_ready = false;
     close_device();
-    std::lock_guard lk(g_mu);   // what was playing then is not played late: the shots go, their HRTF slots with them
-    for (Shot& sh : g_shots) if (sh.slot >= 0) hrtf::release(sh.slot);
-    g_shots.clear();
-    g_narr.active = false;   // the narrator stopped: the description is cut, not left waiting on a silent device
-    g_narr_out = Narr{};
+    discard_playback();
     g_retry_at = now;
   }
   if (g_ready || now < g_retry_at) return;
@@ -666,7 +729,8 @@ std::string status() {
   for (const Loop& l : g_loops) if (l.cur >= kSilent) ++loud;
   // Held voices and focused pings: each one's volume, its distance curve's gain and its place.
   std::string held;
-  for (const Shot& s : g_shots)
+  for (const Shot& s : g_shots) {
+    if (s.bus == Bus::Sonar && !s.dead) held += std::format("sonar vol {:.2f} focus {}\n", s.vol, s.focus);
     if ((s.hold || (s.focus && s.spot.placed)) && !s.dead) {
       float l, r;
       core::SpatialCue c = core::spatial_cue(s.spot.right * std::max(s.spot.flat_m, 0.0f), s.spot.ahead * std::max(s.spot.flat_m, 0.0f), kPanWidthM, kRate);
@@ -676,6 +740,7 @@ std::string status() {
       held += std::format("hold {} vol {:.2f} falloff {} gain {:.3f} at {:.2f} m (flat {:.2f}) pan {:+.2f} left {:.3f} right {:.3f} rear {:.1f} dB\n", s.hold, s.vol,
                           s.spot.falloff, s.fall, s.spot.dist_m, s.spot.flat_m, c.pan, l, r, c.rear_shelf_db);
     }
+  }
   return held + std::format("audio ready={} master={:.2f} buses cues={:.2f} walls={:.2f} narration={:.2f} sonar={:.2f} shots={} loops={} ({} audible) limiter={:.2f} limited_blocks={}\n"
                      "hrtf {} slots {}/{} fallbacks={} air={:.1f} callback_max_us={} followed={}\n",
                      g_ready.load(), g_master, g_bus[(int)Bus::Cues].target, g_bus[(int)Bus::Walls].target, g_bus[(int)Bus::Narration].target,

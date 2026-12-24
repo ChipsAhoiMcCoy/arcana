@@ -1,0 +1,6 @@
+Sonar volumes	聲納個別音量
+A percentage of the overall sonar volume. Changing it plays this sound.	相對於聲納總音量的百分比。調整時會播放此聲音。
+Output device	輸出裝置
+Windows default	Windows 預設裝置
+Unavailable. Using Windows default.	無法使用。正在使用 Windows 預設裝置。
+Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana 播放音效和預錄口述影像所用的裝置。遊戲和螢幕閱讀器的輸出裝置維持不變。

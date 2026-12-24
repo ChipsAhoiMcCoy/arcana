@@ -1,0 +1,6 @@
+Sonar volumes	소나 개별 음량
+A percentage of the overall sonar volume. Changing it plays this sound.	소나 전체 음량에 대한 비율입니다. 값을 변경하면 이 소리가 재생됩니다.
+Output device	출력 장치
+Windows default	Windows 기본 장치
+Unavailable. Using Windows default.	사용할 수 없습니다. Windows 기본 장치를 사용합니다.
+Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana의 효과음과 녹음된 음성 해설을 재생할 장치입니다. 게임과 화면 읽기 프로그램의 출력 장치는 그대로 유지됩니다.

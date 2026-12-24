@@ -1,0 +1,6 @@
+Sonar volumes	ソナーの個別音量
+A percentage of the overall sonar volume. Changing it plays this sound.	ソナー全体の音量に対する割合です。変更するとこの音が鳴ります。
+Output device	出力デバイス
+Windows default	Windows の既定のデバイス
+Unavailable. Using Windows default.	使用できません。Windows の既定のデバイスを使用しています。
+Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana の効果音と録音済みの音声ガイドを再生するデバイスです。ゲーム音声とスクリーンリーダーの出力先は変わりません。

@@ -5,6 +5,25 @@
 
 using namespace p3a::core;
 
+TEST_CASE("audio outputs follow endpoint IDs across reordering, duplicate names and unplugging") {
+  std::vector<OutputDevice> devices{{"b", "USB"}, {"a", "USB"}, {"c", "Headphones"}};
+  prepare_outputs(devices);
+  REQUIRE(devices.size() == 4);
+  CHECK(output_index(devices, "") == 0);
+  CHECK(output_index(devices, "b") == 3);
+  CHECK(devices[2].name == "USB 1");
+  CHECK(devices[3].name == "USB 2");
+  devices = {{"b", "Renamed"}};
+  prepare_outputs(devices);
+  CHECK(output_index(devices, "b") == 1);
+  CHECK(output_index(devices, "a") == -1);
+  devices.clear();
+  prepare_outputs(devices);
+  CHECK(devices.size() == 1);
+  CHECK(output_index(devices, "") == 0);
+  CHECK(output_index(devices, "b") == -1);
+}
+
 TEST_CASE("settings_text: a line of the file is a key and a number") {
   std::string key; int v = 0;
   CHECK(parse_setting("poi_range=40\n", key, v));

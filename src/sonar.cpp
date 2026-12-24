@@ -58,6 +58,16 @@ constexpr int kStairs = kDemoStairs;
 constexpr int kSounds = kKinds + 1;
 const char* kind_name(int kind) { return kind == kStairs ? "stairs" : kKind[kind].name; }
 float g_trim_db[kSounds] = {};
+constexpr settings::Id kVolume[] = {
+  settings::SonarExitVolume, settings::SonarPersonVolume, settings::SonarShopVolume, settings::SonarObjectVolume,
+  settings::SonarEventVolume, settings::SonarFragmentVolume, settings::SonarStairsVolume
+};
+static_assert(std::size(kVolume) == kSounds);
+
+// Shared by field pulses, focused points, previews and Sound test. The mixer still applies Sonar and Master.
+float level(int kind) {
+  return kind >= 0 && kind < kSounds ? settings::get(kVolume[kind]) / 100.0f : 0.0f;
+}
 
 // A thing's body (poi::Body, read at each rescan): its sound comes from the body's point nearest the hero, placed
 // again for every pulse (poi::place_of).
@@ -163,10 +173,12 @@ float range_m() { return (float)settings::get(settings::SonarRange); }
 // focus: it plays through the solo. db: added to its level.
 // start_s: when it starts (audio::now_s; 0 at once).
 void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float db = 0.0f, double start_s = 0, int id = -1, bool inside = false) {
+  const float gain = level(kind);
+  if (gain <= 0) return;
   audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at));   // inside it: ahead and centred, at full level, and it stays so
   Voice v = voice(kind, s);
   if (!v.pcm) return;
-  float vol = std::pow(10.0f, (g_trim_db[kind] + db) / 20.0f);
+  float vol = gain * std::pow(10.0f, (g_trim_db[kind] + db) / 20.0f);
   audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s);
   if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
                           kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * (s.falloff ? core::distance_gain(s.dist_m) : 1.0f), v.rate);
@@ -339,7 +351,7 @@ void tick() {
   const bool any_distance = settings::get(settings::SonarScope) == settings::ScopeSelected;
   float nearest = 1e9f;
   for (const Source& s : g_sources) {
-    if (!s.obj.resolve()) continue;
+    if (level(s.kind) <= 0 || !s.obj.resolve()) continue;   // a muted nearby point must not duck the others
     const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
     items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
   }
@@ -445,17 +457,21 @@ void stick_off() {
 bool preview(settings::Id id) {
   int kind = id == settings::SonarVolume ? (int)SonarCue::Thing : -1;
   for (int k = 0; k < kKinds; ++k) if (kKind[k].setting == id) kind = k;
+  for (int k = 0; k < kSounds; ++k) if (kVolume[k] == id) kind = k;
   if (kind < 0) return false;
-  audio::play(cue(kind), 1.0f, audio::Spot{}, audio::Bus::Sonar);   // straight ahead, at arm's length
+  if (id == settings::SonarVolume && level(kind) <= 0)
+    for (int k = 0; k < kSounds; ++k) if (level(k) > 0) { kind = k; break; }
+  demo(kind);
   return true;
 }
 
 void demo(int kind, bool behind) {
+  const float gain = level(kind);
+  if (gain <= 0) return;
   audio::Spot s{};   // straight ahead
   s.dist_m = 2.0f;
   if (behind) s.ahead = -1;
-  bool lower = behind;
-  audio::play(cue(kind), 1.0f, s, audio::Bus::Sonar, lower ? kBehindRate : 1.0f);
+  audio::play(cue(kind), gain, s, audio::Bus::Sonar, behind ? kBehindRate : 1.0f, true);
 }
 
 void install() {
@@ -465,7 +481,7 @@ void install() {
     if (dev::has(r, "trace")) g_trace = dev::arg(r, "trace") == "1";
     return dev::on_game([play, trim] {
       for (int k = 0; k < kSounds; ++k) {
-        if (play == kind_name(k)) audio::play(cue(k), 1.0f, audio::Spot{}, audio::Bus::Sonar);
+        if (play == kind_name(k)) demo(k);
         if (size_t c = trim.find(','); c != std::string::npos && trim.substr(0, c) == kind_name(k)) g_trim_db[k] = (float)atof(trim.c_str() + c + 1);
       }
       std::string s = std::format("sonar on={} scope={} range={} m in_field={} sources={} tracked={} fired={}\ntrims dB:", settings::on(settings::Sonar),

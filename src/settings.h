@@ -10,7 +10,9 @@ enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles, ReadEmoji,
           AudioDescription, ExtendedMovies, TheurgyDescription, SceneDescription,
-          MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume,
+          MasterVolume, SonarVolume, WallVolume, SoundVolume, DescriptionVolume, OutputDevice,
+          SonarExitVolume, SonarPersonVolume, SonarShopVolume, SonarObjectVolume, SonarEventVolume,
+          SonarFragmentVolume, SonarStairsVolume,
           MenuSpeed, TriggerDelay, Language, CheckUpdates, Count };
 int get(Id id);   // the value: 0/1, meters, percent, milliseconds or a choice's index
 inline bool on(Id id) { return get(id) != 0; }

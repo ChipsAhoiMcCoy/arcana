@@ -3,6 +3,25 @@
 #include <cstdio>
 
 namespace p3a::core {
+void prepare_outputs(std::vector<OutputDevice>& devices) {
+  std::ranges::sort(devices, [](const auto& a, const auto& b) {
+    return a.name == b.name ? a.id < b.id : a.name < b.name;
+  });
+  for (size_t i = 0; i < devices.size();) {
+    size_t end = i + 1;
+    while (end < devices.size() && devices[end].name == devices[i].name) ++end;
+    if (end > i + 1)
+      for (size_t j = i; j < end; ++j) devices[j].name += " " + std::to_string(j - i + 1);
+    i = end;
+  }
+  devices.insert(devices.begin(), OutputDevice{});
+}
+
+int output_index(const std::vector<OutputDevice>& devices, std::string_view id) {
+  auto it = std::ranges::find(devices, id, &OutputDevice::id);
+  return it == devices.end() ? -1 : (int)(it - devices.begin());
+}
+
 bool parse_setting(const char* line, std::string& key, int& value) {
   char k[128]; int v;
   if (sscanf(line, " %127[^= ] = %d", k, &v) != 2) return false;

@@ -186,13 +186,22 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 - 3D scenes: off, suppress repeated descriptions, on. The same for the story scenes played in the game's 3D engine, read by your screen reader (the narrator's voice is for the animated movies only). Suppress repeated descriptions reads each description only the first time: a description you have heard is not read again when its scene comes back (a job shift, a meal), and Theurgies follow it too. What you have heard is kept in seen-descriptions.txt beside settings.ini; delete that file to hear them all again. On by default
 - Each description in a 3D story scene pauses the scene like a message window, with its sounds, and your screen reader reads it; once it is said you hear "Next" (or the sound chosen in "When a line ends"), and Enter, Space or A goes on. A press also stops the reading, as it does in a message window. With the game's Auto on, it goes on by itself after about the time a screen reader takes to read it (2 seconds, or 0.06 seconds per character for a longer one). Backslash reads the description again, and F1 names the box's key. Fast-forward skips descriptions. These descriptions are in the log (B). A battle's posed moments wait the same way, with a full description: a boss's entrance (what it looks like), a big reveal mid-fight and a member's first summon; while such a box is up, Tab and the pad's Menu button do nothing. Theurgies wait the same way (see Theurgies). A battle's quick moments (a boss falling, the monorail speeding up) are read as they play
 
-**Volume** (each 0 to 100 percent in steps of 10)
+**Volume** (sliders run from 0 to 100 percent in steps of 10)
 
 - Master: 100 percent. Every sound the mod plays, not the game's own
 - Sonar: 50 percent. Changing it plays a sonar sound
 - Wall tones: 50 percent
 - Shadow sounds: 50 percent. The Shadow cues and the controller layer's tick
 - Audio description: 100 percent. The narrator of the animated movies
+- **Output device** starts on Windows default. Use Left and Right to choose a playback device by name. A tick plays on the new device at the Shadow sounds volume. This routes Arcana’s sounds and recorded movie descriptions together. Game audio, including the game’s menu sounds, and screen reader speech keep their own outputs.
+
+If the selected device is unavailable, Arcana uses the Windows default and remembers your choice. If you stream, check the Output device row before going live. After reconnecting a device, reopen F2 to refresh the list and try the saved device again.
+
+**Sonar volumes**
+
+Set separate levels for Exits (including doors), NPCs, Shops, Objects, Events, Twilight Fragments and Stairs to another floor. Each starts at 100 percent of the overall Sonar volume. Left and Right change it in steps of 10 percent and play a preview. For example, at 50 percent for Sonar and 60 percent for NPCs, the whistle plays at 30 percent before Master and distance adjustments.
+
+Zero silences that sound in the field, when focusing a point and in Sound test. The route ping still plays. The Exits switch under Sonar still controls both doors and stairs for background sonar.
 
 **Controls and help**
 

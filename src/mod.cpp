@@ -130,10 +130,10 @@ void init(bool speech_ok) {
   ad::register_routes();
   cutin::register_routes();
   picture::register_routes();
-  audio::init();
   walltones::install();
   language::install();
   settings::install();
+  audio::init();   // open the saved output directly
   updater::install();   // after settings: Check at startup
   voice::install();
   poi::install();

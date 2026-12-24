@@ -1,0 +1,6 @@
+Sonar volumes	Sonar ses düzeyleri
+A percentage of the overall sonar volume. Changing it plays this sound.	Genel sonar ses düzeyinin yüzdesi. Değeri değiştirdiğinizde bu ses çalınır.
+Output device	Çıkış aygıtı
+Windows default	Windows varsayılanı
+Unavailable. Using Windows default.	Kullanılamıyor. Windows'un varsayılan aygıtı kullanılıyor.
+Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana'nın sesleri ve kayıtlı betimlemeleri çaldığı aygıt. Oyun ve ekran okuyucu kendi aygıtlarını kullanmaya devam eder.

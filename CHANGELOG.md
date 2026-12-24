@@ -4,6 +4,10 @@
 
 ### Added
 
+- In F2 under Volume, choose an Output device for Arcana’s sounds and recorded movie descriptions. Game audio and screen reader speech keep their own outputs. Arcana remembers the device and uses the Windows default if it’s unavailable.
+
+- The new Sonar volumes category lets you adjust and preview exits, NPCs, shops, objects, events, Twilight Fragments and stairs separately. Each starts at 100 percent of your existing Sonar volume.
+
 - Hold both triggers and turn the right stick to filter the scan by category. You’ll hear a menu tick for available targets or a buzzer and “empty” for an empty category. Release the triggers to scan immediately with the stick still tilted. Up chooses All. Each new map starts on All. This filter leaves the D-pad list and background sonar independent.
 
 - Arcana reads each emoji by name in mail and dialogue, including repeated emoji. To skip them all, turn off Read emoji under Dialogue in F2 settings.

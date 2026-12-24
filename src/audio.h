@@ -1,8 +1,9 @@
 // Altered from Grim Dark (GD Access) by Austin Hicks, itself ported from Dark Vision (WrathAccess) by Bradley Renshaw; both zlib, see LICENSES/. This is not the original software.
 #pragma once
 // The mod's own sounds (wall-tone loops and positional cues): a small mixer on miniaudio's
-// default output. Everything is thread-safe and cheap enough to call every frame.
+// selected playback device.
 #include "core/boxes.h"
+#include "core/settings_text.h"
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -10,6 +11,12 @@
 #include <vector>
 namespace p3a::audio {
 bool init();
+// At startup before init(), then on the game thread. Empty ID follows the Windows default.
+std::vector<core::OutputDevice> outputs();
+void select_output(std::string id);
+const std::string& output_id();   // the preference, even while falling back
+bool using_fallback();
+bool output_ready();
 void shutdown();
 void tick();             // game thread: reopens the output after the device was lost or missing at launch
 // The clock a sound's start is given in (steady_clock seconds: the sonar's own clock too).

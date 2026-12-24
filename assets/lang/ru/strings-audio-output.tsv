@@ -1,0 +1,6 @@
+Sonar volumes	Громкость звуков сонара
+A percentage of the overall sonar volume. Changing it plays this sound.	Процент от общей громкости сонара. При изменении значения воспроизводится этот звук.
+Output device	Устройство вывода
+Windows default	По умолчанию в Windows
+Unavailable. Using Windows default.	Недоступно. Используется устройство Windows по умолчанию.
+Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Устройство, на котором Arcana воспроизводит звуки и записанные описания. Игра и программа экранного доступа по-прежнему используют свои устройства.

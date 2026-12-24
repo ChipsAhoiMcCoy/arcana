@@ -1,8 +1,15 @@
 #pragma once
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace p3a::core {
+// Device names can repeat and enumeration order can change. Only the endpoint ID goes in the file.
+struct OutputDevice { std::string id, name; };
+// Put the default first and distinguish identically named devices in a stable order.
+void prepare_outputs(std::vector<OutputDevice>& devices);
+// -1 means the saved endpoint is missing. Keep that preference until the player changes it.
+int output_index(const std::vector<OutputDevice>& devices, std::string_view id);
 // One line of the settings file, "key=12" (blanks before the key and around the "=" are fine; anything after the
 // number is ignored): true with the key and the value, false for a line that is not one (no "=", no number, a key
 // with a blank inside it).
