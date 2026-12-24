@@ -161,6 +161,10 @@ TEST_CASE("check_kind: shops, doors and things by their name's row") {
   CHECK(check_kind(1) == CheckKind::Door);          // Classroom Door
   CHECK(check_kind(10000207) == CheckKind::Door);   // Velvet Room in Fountain Square
   CHECK(check_kind(3101012) == CheckKind::Door);    // Door to Velvet Room in event copies
+  CHECK(check_kind(10009017) == CheckKind::Door);   // Tartarus and Episode Aigis
+  CHECK(velvet_room_door(10009017));                // overrides the Go To icon
+  CHECK_FALSE(velvet_room_door(10009006));          // Monad remains an exit
+  CHECK_FALSE(velvet_room_door(10009018));
   CHECK(check_kind(10009050) == CheckKind::Shop);   // Vermillion Clock (Episode Aigis)
   CHECK(check_kind(10009000) == CheckKind::Thing);  // Clock
   CHECK(check_kind(0) == CheckKind::Thing);

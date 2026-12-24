@@ -1,5 +1,5 @@
 #pragma once
-// The sonar's sounds, made here: one short sound per kind of thing, each with a character of its own (so they are told
+// The sonar's sounds, made here: short sounds, each with a character of its own (so they are told
 // apart by more than pitch) and energy across the spectrum (a pure tone gives the ears little to place ahead or
 // behind). Mono, engine-free, all at one loudness. Where a kind has a sound file (file_cue below: Grim Dark's sonar
 // sounds since 2026-11-13), the file is played and the one made here is its stand-in when the file is missing.
@@ -9,7 +9,7 @@ namespace p3a::core {
 
 enum class SonarCue {
   Exit,     // a way into another area: a breath of air rising through an opening, over a soft low thump
-  Door,     // a room's door: one hollow knock on wood
+  Door,     // a room's door: the same sound as Exit, with its own setting
   Person,   // someone to talk to: a whistled "yoo-hoo" in one breath, scooping up and falling a third
   Shop,     // a shop or vendor: two small bells a fifth apart struck together (a till's "ching")
   Thing,    // something to check or open: one warm plucked note
@@ -18,7 +18,12 @@ enum class SonarCue {
   Count
 };
 
-// The sound at `rate` Hz: one event (a knock, a strike, a note), starts and ends on silence, over 0.11 s and under
+// Share the sample and the spacing between matching sounds, but keep separate categories.
+constexpr int sonar_sound(int kind) {
+  return kind == (int)SonarCue::Door ? (int)SonarCue::Exit : kind;
+}
+
+// The sound at `rate` Hz: one event (a strike, a note), starts and ends on silence, over 0.11 s and under
 // 0.2 s, at the common loudness kCueLoudness (peak at most kCuePeak).
 // brief: its form for a thing too near for the whole sound to fit its rhythm, under 0.092 s: the same sound, dying
 // sooner.

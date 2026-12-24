@@ -647,7 +647,7 @@ inline constexpr Hint kModKeysPageKeys{"Up and down arrows choose, Enter changes
 struct SoundTest { Tr name; Tr help; };
 inline constexpr SoundTest kSoundTests[] = {
     {"Exit", "A way into another area."},
-    {"Door", "A room's door. One hollow knock."},
+    {"Door", "A room's door. The same sound as an exit."},
     {"Person", "Someone to talk to. A whistled note that rises and falls."},
     {"Shop", "A shop or vendor. Two small bells struck together."},
     {"Object", "Something to check or open."},

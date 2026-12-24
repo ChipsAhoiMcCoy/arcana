@@ -112,16 +112,17 @@ bool kind_on(int kind) {
 
 // The sounds, made once at the mixer's rate. A kind with a file in assets/audio/sonar (<its name>.wav) plays the
 // file: Grim Dark's sonar sounds for their nearest kin here (the user, 2026-11-13) -- its dungeon entrance for the
-// exits, its interactable (chests, levers, notes) for the objects, its ruined shrine (used, it starts a fight) for the
-// events, its loot for the fragments. The rest (doors, people, shops) have no counterpart there and keep the sounds
+// exits and doors, its interactable (chests, levers, notes) for the objects, its ruined shrine (used, it starts a fight) for the
+// events, its loot for the fragments. The rest (people, shops) have no counterpart there and keep the sounds
 // made in core/sonar_cues. Always the whole sound at its own pitch, as Grim Dark plays it: up close a sound longer
 // than its rhythm starts again over its own tail, and the rhythm keeps following the distance. Tried and dropped
 // (the user, 2026-11-13): the brief forms (cut to under 0.09 s for a thing too near for the whole one to fit its
-// rhythm) cut a door's knock and the files short; holding the rhythm back for the whole sound kept the exit's 0.4 s
+// rhythm) cut the files short; holding the rhythm back for the whole sound kept the exit's 0.4 s
 // sound from getting faster inside about 3.5 m; playing it faster to fit raised its pitch.
 audio::Pcm cue(int kind) {
   static audio::Pcm made[kSounds];
   if (kind < 0 || kind >= kSounds) return nullptr;
+  kind = core::sonar_sound(kind);
   audio::Pcm& p = made[kind];
   if (p) return p;
   const int rate = audio::sample_rate();
@@ -143,7 +144,7 @@ struct Voice { audio::Pcm pcm; float rate = 1.0f; };
 Voice voice(int kind, const audio::Spot& at) {
   Voice v;
   // Lower behind: in the top-down mode too (behind is the south there). The stereo model's darkening behind barely reaches
-  // the exit's thump or the door's knocks, so without it they sounded the same north and south.
+  // the thump of exits and doors, so without it they sounded the same north and south.
   v.rate = at.ahead < -0.2f ? kBehindRate : 1.0f;
   v.pcm = cue(kind);
   return v;
@@ -332,7 +333,7 @@ void tick() {
   for (const Source& s : g_sources) {
     if (!s.obj.resolve()) continue;
     const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
-    items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
+    items.push_back({(unsigned)s.obj.index, d, core::sonar_sound(s.kind), any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
   for (const auto& item : items) nearest = std::min(nearest, item.dist);

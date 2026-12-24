@@ -182,6 +182,7 @@ bool numbered_name(const std::string& flag, std::string& base, int& number) {
 // by the name: the names are in the game's language (2026-11-23). Every row bearing one of these names in the English
 // tables, the main story's and Episode Aigis's; no row of either means anything else.
 CheckKind check_kind(int name_index) {
+  if (velvet_room_door(name_index)) return CheckKind::Door;
   // Somewhere to buy, eat, work or spend time: a business's entrance, a vendor, a vending machine. The rows named
   // Ramen Shop, Vending Machine, Chagall Café, Be Blue V, Police Station, Mandragora, Mayoido Antiques, Aohige
   // Pharmacy, Kenneth Arnold, Game Parade, Screen Shot, Ticket Booth, Café, Mahjong Parlor Red Hawk, Que Sera Sera,
@@ -203,14 +204,14 @@ CheckKind check_kind(int name_index) {
   // School Building 2F, Classroom 2-E, Emergency Exit, PA Room, Computer Room, Student Council Room, Art Room,
   // Science Room, Music Room, Home Economics Room, Locked Gate, Practice Field, Gym, Indoor Swimming Pool, Storage
   // Room, Rear Entrance, Kitchen Door, Storeroom, Sanada's Room, Vacant Room, His Room, Junpei's Room, Amada's Room,
-  // Mitsuru's Room, Yukari's Room, Fuuka's Room, Large Door, Rooftop Storage, Door to Velvet Room, Restroom, Inn
-  // Exit, Hot Spring, Fuji Room, Bathroom, Metal Doors, Velvet Room (the regular mall uses the dungeon table)
+  // Mitsuru's Room, Yukari's Room, Fuuka's Room, Large Door, Rooftop Storage, Restroom, Inn
+  // Exit, Hot Spring, Fuji Room, Bathroom, Metal Doors
   static constexpr int kDoors[] = {
     1, 113100, 214100, 1102001, 1102002, 1102102, 1102103, 1102104, 1102107, 1102108, 1102110, 1102111, 1102112,
     1102113, 1102114, 1102201, 1102202, 1102203, 1102204, 1102504, 1102510, 1102511, 1102512, 1102514, 1103005,
     1103507, 1103508, 1103509, 1141003, 2102001, 2102002, 2102101, 2102110, 2102114, 2102202, 2102203, 2102204,
     2102205, 2102220, 2102221, 2102222, 2102301, 2102302, 2102303, 2102304, 2102305, 2102320, 2102402, 2102420,
-    2141003, 2151002, 3101012, 3111001, 4101002, 8101002, 8101101, 8101102, 8101201, 10000108, 10000207, 10001000, 10001002,
+    2141003, 2151002, 3111001, 4101002, 8101002, 8101101, 8101102, 8101201, 10000108, 10001000, 10001002,
     10001003, 10001004, 10003023, 10003027, 10005000, 10008002,
   };
   if (std::ranges::binary_search(kShops, name_index)) return CheckKind::Shop;

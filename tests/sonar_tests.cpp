@@ -192,7 +192,6 @@ TEST_CASE("sonar cues: the brief forms fit the fastest rhythm") {
     CHECK(std::fabs(v.front()) < 0.01);
     CHECK(std::fabs(v.back()) < 0.01);
     CHECK(cue_loudness(v, rate) == doctest::Approx(kCueLoudness).epsilon(0.01));
-    for (int b = k + 1; b < (int)SonarCue::Count; ++b) CHECK(sonar_cue((SonarCue)b, rate, true) != v);
   }
 }
 
@@ -250,11 +249,17 @@ TEST_CASE("signal cues: the Shadow's growl is carried where ears and small headp
   CHECK(share_above(signal_cue(SignalCue::Shadow, rate), 400.0, rate) > 0.5);
 }
 
-TEST_CASE("sonar cues: each kind is a different sound") {
+TEST_CASE("sonar cues: only doors and exits share a sample and the same fallback sound") {
   const int rate = 48000;
+  CHECK(sonar_sound((int)SonarCue::Door) == (int)SonarCue::Exit);
+  CHECK(sonar_sound((int)SonarCue::Count) == (int)SonarCue::Count);   // stairs
   for (int a = 0; a < (int)SonarCue::Count; ++a)
-    for (int b = a + 1; b < (int)SonarCue::Count; ++b)
-      CHECK(sonar_cue((SonarCue)a, rate) != sonar_cue((SonarCue)b, rate));
+    for (int b = a + 1; b < (int)SonarCue::Count; ++b) {
+      const bool shared = a == (int)SonarCue::Exit && b == (int)SonarCue::Door;
+      CHECK((sonar_sound(a) == sonar_sound(b)) == shared);
+      for (bool brief : {false, true})
+        CHECK((sonar_cue((SonarCue)a, rate, brief) == sonar_cue((SonarCue)b, rate, brief)) == shared);
+    }
 }
 
 TEST_CASE("file cues: the file's silence cut, clean ends, the common loudness; the brief form fits the fastest rhythm") {

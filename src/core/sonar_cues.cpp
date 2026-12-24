@@ -114,25 +114,6 @@ std::vector<float> exit_cue(int rate, bool brief) {
   return v;
 }
 
-// Door: one knock on a wooden door: five damped modes of a panel (the low ones ring longest) and the knuckle's
-// tap, a little noise through a band. One knock, a hollow one, where there were two short ones.
-std::vector<float> door_cue(int rate, bool brief) {
-  const int n = frames(rate, brief ? 0.08 : 0.12);
-  const double scale = brief ? 0.7 : 1.0;   // the brief knock is a firmer door: it stops sooner
-  static const struct { double hz, tau, amp; } modes[] = {
-      {185.0, 0.050, 1.0}, {410.0, 0.032, 0.65}, {735.0, 0.020, 0.40}, {1190.0, 0.012, 0.28}, {2040.0, 0.006, 0.18}};
-  std::vector<float> v(n);
-  Noise noise(0x1234abcd);
-  BandPass tap;
-  for (int i = 0; i < n; ++i) {
-    double sec = (double)i / rate, s = 0;
-    for (const auto& m : modes) s += m.amp * std::sin(2.0 * kPi * m.hz * sec) * std::exp(-sec / (m.tau * scale));
-    s += tap.run(noise.next(), 2400.0, 0.9, rate) * 1.4 * std::exp(-sec / 0.003);
-    v[i] = (float)(s * (1.0 - std::exp(-sec / 0.0007)));
-  }
-  return v;
-}
-
 // Person: someone whistling for you: one note that scoops up into E6 and falls a minor third to C sharp 6 as it
 // goes, the "yoo-hoo" in a single breath. A nearly pure tone with a slow vibrato and the breath around it (noise
 // through a band at the note's pitch, which also gives the ears something to place); a little lower than it was,
@@ -397,8 +378,8 @@ void finish(std::vector<float>& v, int rate, float room_mix) {
 
 std::vector<float> raw(SonarCue cue, int rate, bool brief) {
   switch (cue) {
+    case SonarCue::Door:
     case SonarCue::Exit: return exit_cue(rate, brief);
-    case SonarCue::Door: return door_cue(rate, brief);
     case SonarCue::Person: return person_cue(rate, brief);
     case SonarCue::Shop: return shop_cue(rate, brief);
     case SonarCue::Event: return event_cue(rate, brief);

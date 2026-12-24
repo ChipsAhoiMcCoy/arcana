@@ -99,6 +99,11 @@ std::string icon_kind(std::string_view class_name);
 // time (a business's entrance, a vendor, a vending machine); a room's door to check; or a thing.
 enum class CheckKind { Shop, Door, Thing };
 CheckKind check_kind(int name_index);   // a hit's mNameIndex_
+// The mall, its event copies, and the shared Tartarus / Episode Aigis entrance.
+// The last carries Go To instead of Check, so this takes precedence over the icon.
+constexpr bool velvet_room_door(int name_index) {
+  return name_index == 10000207 || name_index == 3101012 || name_index == 10009017;
+}
 
 // A person whose talk opens a shop: an NPC by its script's character and variant (FldNpcActor mMajorID_ /
 // mMinorID_) and the level it stands in (the event-day variant 700 sells only on New Year's, "..._Event_550").

@@ -454,7 +454,10 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // plain Check icon: listed as exits, they read as ways out (2026-11-24). Every other AreaChange hit in the game is
     // a FldAreaChange or carries the Go To icon (a survey of the field levels): a FldHitActor under Check is a thing.
     bool way_out = icon == "Goto" || (type == "AreaChange" && !(icon == "Check" && !is_a(a, "FldAreaChange")));
-    if (way_out) add(a, Kind::Exit, nm.empty() ? strings::kPoiExit.c_str() : nm, false, dungeon);
+    const int idx = get<int32_t>(a, "mNameIndex_", -1);
+    // Keep the dungeon entrance's floor-wide listing even though it belongs under Doors.
+    if (core::velvet_room_door(idx)) add(a, Kind::Door, nm.empty() ? strings::kPoiDoor.c_str() : nm, false, dungeon);
+    else if (way_out) add(a, Kind::Exit, nm.empty() ? strings::kPoiExit.c_str() : nm, false, dungeon);
     else if (icon == "Shop") add(a, Kind::Shop, nm.empty() ? strings::kPoiShop.c_str() : nm);
     // A vendor under the Speak icon (a hit named as a shop) is a shop like an NPC vendor (below).
     else if (icon == "Speak" || icon == "Listen") add(a, !cmm && check_kind(a) == Kind::Shop ? Kind::Shop : Kind::Person, nm.empty() ? strings::kPoiPerson.c_str() : nm);
@@ -463,8 +466,7 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // the way back (10009007-10009009, 10009012; all three seen listed on Adamah floor 255, 2026-11-11).
     // Episode Aigis' fixed floors are left the same way: a block's last floor by its end door (row 10009032, "???" until
     // the story names it), the arena's floor by "Arena Entrance" (10009034); both Check-icon hits of the plain kind.
-    else if (int idx = get<int32_t>(a, "mNameIndex_", -1);
-             ((idx >= 10009006 && idx <= 10009009) || idx == 10009012 || idx == 10009032 || idx == 10009034) && !nm.empty())
+    else if (((idx >= 10009006 && idx <= 10009009) || idx == 10009012 || idx == 10009032 || idx == 10009034) && !nm.empty())
       add(a, Kind::Exit, nm, false, dungeon);
     else if (fragment_spot(a)) add(a, Kind::Fragment, strings::kPoiFragment.c_str());
     // A named thing a fragment lies by (the school's sword-and-staff statue): its own name, the fragment said after it
