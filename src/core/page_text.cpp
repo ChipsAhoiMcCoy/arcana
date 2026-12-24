@@ -3,6 +3,7 @@
 #include "core/strings.h"
 #include "core/text_clean.h"
 #include <cctype>
+#include <iterator>
 
 namespace p3a::core {
 static const strings::IconKey* find_icon_key(int id) {
@@ -10,9 +11,17 @@ static const strings::IconKey* find_icon_key(int id) {
   return nullptr;
 }
 
+static constexpr int kFirstEmoji = 132;
+static bool is_emoji(int id) {
+  return id >= kFirstEmoji && id < kFirstEmoji + (int)std::size(strings::kEmojiNames);
+}
+
 bool append_icon(std::string& page, int id) {
-  // Mail emoji (including Game Parade's 146) can appear even between words. Identify them before losing the id.
-  if (id >= 132 && id <= 158) return true;
+  if (is_emoji(id)) {
+    page += kIconEmoji;
+    page += (char)id;
+    return true;
+  }
   if (id > 2 && id < 256 && find_icon_key(id)) {
     page += kIconByPlace;
     page += (char)id;
@@ -60,10 +69,7 @@ std::string finish_icons(std::string out, bool pad, bool battle) {
     const char* name = icon_key(id, pad, battle, around);
     out.replace(p, 2, name ? name : "");
   }
-  // A glyph with no name is "a key" only in a sentence: words on both sides ("pressing [x] will"). One that runs into
-  // its word ("a [key item]Twilight Fragment"), opens or closes the text (a text message's emoji), or stands in a row
-  // of glyphs (the Game Parade newsletter's title, three pictures, "GAMES", three more: read "a keya keya key GAMES",
-  // 2026-11-17) is a picture, and is left out.
+  // An unknown glyph is "a key" only between words ("pressing [x] will"). Leave out item prefixes and runs of glyphs.
   if (out.find(kIconGlyph) == std::string::npos) return out;
   std::string r;
   r.reserve(out.size());
@@ -82,6 +88,29 @@ std::string finish_icons(std::string out, bool pad, bool battle) {
   for (char c : r) if (c != ' ' || (!t.empty() && t.back() != ' ')) t += c;
   while (!t.empty() && t.back() == ' ') t.pop_back();
   return t;
+}
+
+std::string clean_message(std::string_view page, bool read_emoji) {
+  size_t at = page.find(kIconEmoji);
+  if (at == std::string_view::npos) return clean_text(page);
+  std::string out;
+  while (at != std::string_view::npos) {
+    out += page.substr(0, at);
+    page.remove_prefix(at + 1);
+    if (!page.empty() && is_emoji((unsigned char)page.front())) {
+      int id = (unsigned char)page.front();
+      page.remove_prefix(1);
+      if (read_emoji) {
+        // Consecutive emoji have no spaces in the game. Give each its own word, even in an emoji-only title.
+        out += ' ';
+        out += strings::kEmojiNames[id - kFirstEmoji].c_str();
+        out += ' ';
+      }
+    }
+    at = page.find(kIconEmoji);
+  }
+  out += page;
+  return clean_text(out);
 }
 
 std::string rows_as_list(const std::vector<std::string>& rows, std::string_view joined) {

@@ -1,6 +1,8 @@
 // Every BMD page the game builds, rendered to text once and kept with its time: what the message windows read their
 // later pages from, and what screens ask for ("which help line appeared since the cursor moved").
 #include "msg.h"
+#include "core/page_text.h"
+#include "settings.h"
 #include "devserver.h"
 #include "hooks.h"
 #include "log.h"
@@ -30,7 +32,16 @@ static uint64_t g_created_seq = 0;
 // frame it changes. Two entry points feed it: CreateBmdPage (most UI and
 // message windows) and BmdSetTextSize, the layout pass 37 call sites run on pages they build themselves
 // (subtitles, battle and camp text; exe+0x124b4b0, found 2026-10-27 from the p3rpc.slplus call-site signature).
-struct LivePage { std::string text; uint64_t first_ms, last_frame; void* wrapper; int dialog, page; void* layout = nullptr; void* line = nullptr; uint64_t seq = 0; uint64_t built_frame = 0; uint64_t file = 0; };   // seq: its text's Created; built_frame: when its text was built; file: file_stamp of its buffer then
+struct LivePage {
+  std::string text;
+  uint64_t first_ms, last_frame;
+  void* wrapper;
+  int dialog, page;
+  void* layout = nullptr;
+  void* line = nullptr;
+  uint64_t seq = 0, built_frame = 0, file = 0;
+  std::string emoji_source;   // Mail is laid out once when the inbox opens, before the player may toggle emoji.
+};
 static std::map<std::pair<void*, void*>, LivePage> g_live;
 // Which message file a buffer holds now: its header (size, dialog count) and dialog table hashed. A buffer's address
 // is reused by the next file loaded there, and a page of the old file left in g_live is not a page of the new one: a
@@ -73,16 +84,19 @@ static void record_page(void* r, void* wrapper, int dialog, int page) {
       known = true;
     }
   }
-  std::string t = page_string(r);
+  std::string emoji_source;
+  std::string t = page_string(r, &emoji_source);
   std::lock_guard lk(g_bmd_mu);
   if (known) {
     auto it = g_live.find(key);
-    if (it == g_live.end() || it->second.text == t) return;
+    if (it == g_live.end()) return;
+    it->second.emoji_source = std::move(emoji_source);
+    if (it->second.text == t) return;
     it->second.text = t;
     it->second.first_ms = now;
     it->second.built_frame = hooks::frame();
   } else {
-    g_live[key] = LivePage{t, now, hooks::frame(), wrapper, dialog, page, layout, line, 0, hooks::frame(), file};
+    g_live[key] = LivePage{t, now, hooks::frame(), wrapper, dialog, page, layout, line, 0, hooks::frame(), file, std::move(emoji_source)};
     if (g_live.size() > 512) for (auto i = g_live.begin(); i != g_live.end();) i = hooks::frame() - i->second.last_frame > 300 ? g_live.erase(i) : std::next(i);
   }
   if (!t.empty()) {
@@ -130,8 +144,11 @@ std::vector<Created> pages_of(const void* buf) {
   uint64_t file = file_stamp(buf);   // only the pages of the file the buffer holds now
   std::lock_guard lk(g_bmd_mu);
   std::vector<Created> out;
-  for (auto& [k, v] : g_live)
-    if (k.first == buf && v.file == file && !v.text.empty()) out.push_back(Created{v.seq, v.first_ms, v.wrapper, v.dialog, v.page, v.text, k.first, k.second});
+  for (auto& [k, v] : g_live) {
+    if (k.first != buf || v.file != file) continue;
+    std::string text = v.emoji_source.empty() ? v.text : core::clean_message(v.emoji_source, settings::on(settings::ReadEmoji));
+    if (!text.empty()) out.push_back(Created{v.seq, v.first_ms, v.wrapper, v.dialog, v.page, std::move(text), k.first, k.second});
+  }
   return out;
 }
 PageInfo page_info(const void* page) {

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Arcana reads each emoji by name in mail and dialogue, including repeated emoji. To skip them all, turn off Read emoji under Dialogue in F2 settings.
+
 - Extended movie descriptions pause supported movies in both stories for a more detailed screen reader description. Enable them under Audio description with Movies on. Backslash repeats the description. Enter, Space or controller A resumes the movie. The game's Auto can also continue for you.
 
 - The list, right stick and nearby Shadow warnings now say when a roaming Shadow is Enraged, Confused, Afraid or Distressed.
@@ -22,7 +24,7 @@
 
 ### Fixed
 
-- Arcana no longer says "a key" for emoji between sentences in the Game Parade newsletter and other messages.
+- Arcana no longer mistakes emoji for "a key" in the Game Parade newsletter and other messages.
 
 - The English movie narrator now says Aigis as "EYE-giss" and pronounces several other names more like the English cast.
 

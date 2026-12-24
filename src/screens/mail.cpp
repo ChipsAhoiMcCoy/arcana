@@ -26,7 +26,6 @@ class MailScreen : public MenuScreen {
   Finder draw_{"MailDraw"}, actor_{"MailActor"};
   bool reading_ = false;
   bool listed_ = false;   // the list was up this entry: its row said the sender and title
-  std::string said_;
   // The rows the game marked NEW this visit. Its NEW mark goes as the cursor leaves a row (the actor clears the mail
   // left), so the same unopened text said "new", then "unread" on coming back (2026-11-30): a text new when the list
   // opened stays new until it is opened or the list closes.
@@ -87,10 +86,16 @@ class MailScreen : public MenuScreen {
     m.fresh = fresh_[(size_t)i] && !m.read;
     return m;
   }
-  // A title that is only a picture (an emoji, which renders to no text) is said as one; the text is for opening it.
+  static std::string full_text(const Mail& m) {
+    std::string s;
+    for (auto* part : {&m.sender, &m.title, &m.body}) if (!part->empty()) s += (s.empty() ? "" : ". ") + *part;
+    return s;
+  }
+  // With emoji off an all-emoji subject disappears. Keep the sender and read status.
   static std::string line(const Mail& m) {
-    std::string t = m.title.empty() ? std::string(strings::kMailPictureTitle) : m.title;
-    std::string s = m.sender.empty() ? t : m.sender + ": " + t;
+    std::string s = m.sender;
+    if (!m.title.empty()) s += (s.empty() ? "" : ": ") + m.title;
+    if (s.empty()) s = strings::kMail;
     if (m.fresh) return s + ", " + strings::kMailNew;
     return m.read ? s : s + ", " + strings::kMailUnread;
   }
@@ -182,11 +187,11 @@ class MailScreen : public MenuScreen {
   }
   void on_enter() override {
     after_reply_ = false;
-    if (!screens::returning()) { reading_ = false; listed_ = false; said_.clear(); fresh_.clear(); }
+    if (!screens::returning()) { reading_ = false; listed_ = false; fresh_.clear(); }
     else if (reading_) after_reply_ = true;
     screens::set_keys([this] { UObject* d = draw_.get(); return std::string(d && flag(d, "bIsStartMailAnim") ? strings::kMailOpenKeys() : strings::kMailKeys()); });
   }
-  void on_leave() override { if (!active()) { after_reply_ = false; reading_ = false; said_.clear(); fresh_.clear(); } }   // closed, not covered
+  void on_leave() override { if (!active()) { after_reply_ = false; reading_ = false; fresh_.clear(); } }   // closed, not covered
   void on_tick() override {
     UObject* d = draw_.get();
     auto* si = field<int32_t>(d, "SelectedIndex");
@@ -199,11 +204,9 @@ class MailScreen : public MenuScreen {
       // Not laid out yet: wait for it while the list flips to the mail (bIsFlipToMainAnim, cleared by the flip's
       // end; bIsFinishMailAnim is never set while a mail is open). Once it is open, read what there is.
       if (m.body.empty() && flag(d, "bIsFlipToMainAnim")) return;
-      std::string s;
-      for (auto* part : {&m.sender, &m.title, &m.body}) if (!part->empty()) s += (s.empty() ? "" : ". ") + *part;
       // Opened from the list, whose row just said the sender and title: the body alone. Opened straight (the
       // morning's text) or with no body: the whole mail. The review key reads it whole either way.
-      say(listed_ && !m.body.empty() ? m.body : s, speech::Game); said_ = s; reading_ = true;
+      say(listed_ && !m.body.empty() ? m.body : full_text(m), speech::Game); reading_ = true;
       return;
     }
     if (!reading) listed_ = true;
@@ -220,11 +223,18 @@ class MailScreen : public MenuScreen {
       b.add_item(slot("mail", i), game_item(list_, i, [this, i] {
         UObject* dd = draw_.get();
         Mail m = dd ? mail(dd, i) : Mail{};
-        return m.title.empty() && m.body.empty() ? std::format("{} {}", strings::kMail, i + 1) : line(m);
+        return m.sender.empty() && m.title.empty() && m.body.empty() ? std::format("{} {}", strings::kMail, i + 1) : line(m);
       }));
     if (int c = list_.cursor(); c >= 0) b.set_start(slot("mail", c));
   }
-  std::string describe() override { return reading_ && !said_.empty() ? said_ : MenuScreen::describe(); }
+  std::string describe() override {
+    // Review follows changes to Read emoji even while the same mail is open.
+    if (reading_) {
+      UObject* d = draw_.get();
+      if (auto* si = d ? field<int32_t>(d, "SelectedIndex") : nullptr) return full_text(mail(d, *si));
+    }
+    return MenuScreen::describe();
+  }
 };
 
 std::unique_ptr<Screen> make_mail() { return std::make_unique<MailScreen>(); }

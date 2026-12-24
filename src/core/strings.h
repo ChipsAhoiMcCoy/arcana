@@ -153,7 +153,6 @@ inline constexpr Hint kEntranceKeys{"Up and down arrows choose, Space goes, F to
 inline constexpr Tr kMail{"Mail"};
 inline constexpr Tr kMailNew{"new"};
 inline constexpr Tr kMailUnread{"unread"};   // a text not opened yet (the list draws it with a closed envelope)
-inline constexpr Tr kMailPictureTitle{"picture"};   // a text whose title is only an emoji: "☆Maiko☆: picture"
 inline constexpr Tr kNewMail{"New mail"};          // a mail arrived (the field's mail icon lit)
 inline constexpr Tr kUnreadMailOne{"unread mail"};  // the status key: "1 unread mail", "2 unread mails"
 inline constexpr Tr kUnreadMails{"unread mails"};
@@ -438,6 +437,13 @@ inline constexpr Tr kTutorials{"Tutorials"};
 inline constexpr Tr kTutorialTabs[5] = {"Battle", "Dungeon", "Daily Life", "Fusion", "System"};   // drawn as pictures
 inline constexpr Tr kNoMessage{"No message"};
 inline constexpr Tr kAKey{"a key"};
+// Inline message icons 132 through 158 in game order. These names also stand alone in mail subjects.
+inline constexpr Tr kEmojiNames[] = {
+  "heart", "broken heart", "kiss mark", "up arrow", "thumbs up", "smiling face", "worried face with sweat",
+  "surprised face", "sun", "cloud", "umbrella", "lightning bolt", "snowman", "rainbow", "star", "full moon",
+  "crescent moon", "hamburger", "cup of coffee", "movie camera", "pill", "mail envelope", "gift", "yen sign",
+  "house", "dog face", "cat face"
+};
 inline constexpr Hint kYesNoHint{"Space for yes, C for no.", "A for yes, B for no."};
 inline constexpr Tr kThinking{"Thinking"};
 // The buttons a message page draws as icons (tutorials), by the game's icon id: the key on the keyboard (the game's
@@ -608,6 +614,7 @@ inline constexpr Tr kHelpVoicedLines{"What the screen reader does with a line th
 inline constexpr Tr kHelpReadFieldVoices{"Reads aloud the voiced lines of Fuuka and the party while you explore, such as in Tartarus and before a full moon's battle, even though their voice plays: for a translation of Japanese voices. Off, they follow Voiced dialogue. Lines in battle are not read either way."};
 inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing."};
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
+inline constexpr Tr kHelpReadEmoji{"Read each emoji by name, including repeats. Turn off to skip all emoji."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
 inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle waits on its first moment while your screen reader reads a description of all of it; Enter, Space or A plays it."};
 inline constexpr Tr kSetExtendedMovies{"Extended movie descriptions"};
@@ -704,6 +711,7 @@ inline constexpr Tr kVoicedSilent{"not read, the voice plays alone"};
 inline constexpr Tr kSetVoiceEndSound{"When a line ends"};
 inline constexpr Tr kSetReadFieldVoices{"Read voiced exploring lines"};
 inline constexpr Tr kSetSubtitles{"Read subtitles"};
+inline constexpr Tr kSetReadEmoji{"Read emoji"};
 inline constexpr Tr kSetAudioDescription{"Movies"};
 inline constexpr Tr kSetTheurgyDescription{"Theurgies"};
 inline constexpr Tr kSetSceneDescription{"3D scenes"};

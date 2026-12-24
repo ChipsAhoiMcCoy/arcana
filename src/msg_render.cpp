@@ -6,6 +6,7 @@
 #include "core/text_clean.h"
 #include "core/strings.h"
 #include "screens/screen.h"
+#include "settings.h"
 #include "log.h"
 #include "seh.h"
 #include <climits>
@@ -89,7 +90,7 @@ static std::string as_list(uint8_t* first, const std::string& joined) {
   return core::rows_as_list(rows, joined);
 }
 
-std::string page_string(void* page) {
+std::string page_string(void* page, std::string* emoji_source) {
   if (!page || !g_page_to_string) return {};
   std::string out;
   uint8_t* first = nullptr;
@@ -103,7 +104,8 @@ std::string page_string(void* page) {
     g_page_to_string(&s, first);
     out = take_fstring(s);
   });
-  out = core::clean_text(out);
+  if (emoji_source && out.find(core::kIconEmoji) != std::string::npos) *emoji_source = out;
+  out = core::clean_message(out, settings::on(settings::ReadEmoji));
   if (first && !out.empty()) {
     std::string list;
     guarded([&] { list = as_list(first, out); });
@@ -119,11 +121,12 @@ static std::string line_text(void* line) {
   if (!line || !g_page_to_string) return {};
   std::string out;
   guarded([&] {
+    if (render_with_icons((uint8_t*)line, out)) return;
     FString s{};
     g_page_to_string(&s, line);
     out = take_fstring(s);
   });
-  return core::clean_text(out);
+  return core::clean_message(out, settings::on(settings::ReadEmoji));
 }
 std::vector<std::string> choices_of(UObject* sel) {
   std::vector<std::string> out;

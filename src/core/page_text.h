@@ -14,7 +14,7 @@ namespace p3a::core {
 // words `around` the icon call for (the menu: Tab; the map: M; exploring or recovering: Y).
 const char* icon_key(int id, bool pad, bool battle, std::string_view around = {});
 
-// Append a placeholder for a message icon, skipping emoji. False means the icon is unknown and worth logging.
+// Append a placeholder for a message icon. False means the icon is unknown and worth logging.
 bool append_icon(std::string& page, int id);
 
 // A page rendered with placeholders, finished. kIconByPlace followed by the icon id's byte stands for a button whose
@@ -24,6 +24,10 @@ bool append_icon(std::string& page, int id);
 inline constexpr char kIconByPlace = '\x02';
 inline constexpr char kIconGlyph = '\x01';
 std::string finish_icons(std::string page, bool pad, bool battle);
+
+// Keep emoji as id pairs through finish_icons so a cached message can follow the current setting and language.
+inline constexpr char kIconEmoji = '\x03';
+std::string clean_message(std::string_view page, bool read_emoji);
 
 // A page whose rows are a list of names ("P4G EX BGM Set" / "P5R EX BGM Set" / ...), joined with commas; "" when it
 // is not one. Rows are cleaned and empty ones dropped; a list has two rows or more, no punctuation in any, and every
