@@ -60,20 +60,14 @@ static bool render_with_icons(uint8_t* first, std::string& out) {
     uint8_t* tk = *(uint8_t**)(l + 0x28);
     if (!tk) {
       int id = *(int32_t*)(l + 0x58);
-      if (!id) continue;
-      // Every named button is decided from the finished page's sentence around it (core::icon_key); an unmapped glyph's
-      // place too.
+      if (!id || core::append_icon(out, id)) continue;
       static std::set<int> logged;
-      if (id > 2 && id < 256 && core::icon_key(id, pad, battle)) { out += core::kIconByPlace; out += (char)id; continue; }
       if (logged.insert(id).second) log::writef("msg: unmapped icon {} after: {}", id, out);
-      out += core::kIconGlyph;
       continue;
     }
     for (int i = 0; tk && i < 512; ++i, tk = *(uint8_t**)(tk + 0x28)) out.append((const char*)tk, strnlen((const char*)tk, 8));
   }
-  // The by-place buttons take their key from the sentence around them. An unmapped glyph between words ("pressing
-  // [x] will") is "a key"; an item glyph that runs into its word ("a [key item]Twilight Fragment" read as "a a
-  // keyTwilight", 2026-10-27) or a picture that closes a line (a text message's emoji, icon 137) is left out.
+  // Resolve button names and any remaining unknown glyphs in the context of the finished page.
   out = core::finish_icons(std::move(out), pad, battle);
   return true;
 }

@@ -14,6 +14,9 @@ namespace p3a::core {
 // words `around` the icon call for (the menu: Tab; the map: M; exploring or recovering: Y).
 const char* icon_key(int id, bool pad, bool battle, std::string_view around = {});
 
+// Append a placeholder for a message icon, skipping emoji. False means the icon is unknown and worth logging.
+bool append_icon(std::string& page, int id);
+
 // A page rendered with placeholders, finished. kIconByPlace followed by the icon id's byte stands for a button whose
 // key depends on its sentence (from the full stop before it to the one after): named with icon_key. kIconGlyph stands
 // for an icon with no name: "a key" between words ("pressing [x] will"), nothing where it runs into a word (an item's

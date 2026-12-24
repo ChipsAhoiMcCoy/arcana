@@ -1,5 +1,6 @@
 #include "doctest.h"
 #include "core/page_text.h"
+#include "core/text_clean.h"
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -60,9 +61,26 @@ TEST_CASE("finish_icons names a button from its own sentence") {
   std::string accent = std::string("Caf\xC3\xA9: open the menu with ") + kIconByPlace + (char)112;
   CHECK(finish_icons(accent, false, false) == "Caf\xC3\xA9: open the menu with Tab");
 }
+TEST_CASE("message emoji stay silent between words and across rows alongside real buttons") {
+  using namespace p3a::core;
+  std::string page = "Win! ";
+  CHECK(append_icon(page, 146));   // Game Parade
+  page += " Have fun ";
+  CHECK(append_icon(page, 137));
+  page += " with friends! Press ";
+  CHECK(append_icon(page, 113));
+  page += " to play.";
+  CHECK(clean_text(finish_icons(page, false, false)) == "Win! Have fun with friends! Press Space to play.");
+  CHECK(clean_text(finish_icons(page, true, false)) == "Win! Have fun with friends! Press A to play.");
+}
 TEST_CASE("finish_icons: an icon with no name") {
   using p3a::core::finish_icons;
-  CHECK(finish_icons(std::string("pressing ") + kIconGlyph + " will", false, false) == "pressing a key will");
+  // Message rows are already joined with spaces here. A sentence ending isn't a word before a button.
+  std::string lines = std::string("Win! ") + kIconGlyph + " Play again? " + kIconGlyph + " Good luck. " + kIconGlyph + " Thanks!";
+  CHECK(finish_icons(lines, false, false) == "Win! Play again? Good luck. Thanks!");
+  std::string prompt = "pressing ";
+  CHECK_FALSE(p3a::core::append_icon(prompt, 999));
+  CHECK(finish_icons(prompt + " will", false, false) == "pressing a key will");
   CHECK(finish_icons(std::string("a ") + kIconGlyph + "Twilight Fragment", false, false) == "a Twilight Fragment");
   CHECK(finish_icons(std::string("See you") + kIconGlyph, false, false) == "See you");
   CHECK(finish_icons(std::string("") + kIconGlyph + " " + kIconGlyph + " go", true, false) == "go");

@@ -5,9 +5,25 @@
 #include <cctype>
 
 namespace p3a::core {
+static const strings::IconKey* find_icon_key(int id) {
+  for (auto& k : strings::kIconKeys) if (k.id == id) return &k;
+  return nullptr;
+}
+
+bool append_icon(std::string& page, int id) {
+  // Mail emoji (including Game Parade's 146) can appear even between words. Identify them before losing the id.
+  if (id >= 132 && id <= 158) return true;
+  if (id > 2 && id < 256 && find_icon_key(id)) {
+    page += kIconByPlace;
+    page += (char)id;
+    return true;
+  }
+  page += kIconGlyph;
+  return false;
+}
+
 const char* icon_key(int id, bool pad, bool battle, std::string_view around) {
-  const strings::IconKey* key = nullptr;
-  for (auto& k : strings::kIconKeys) if (k.id == id) key = &k;
+  const auto* key = find_icon_key(id);
   if (!key) return nullptr;
   if (pad) return key->pad;
   std::string a(around);
@@ -56,7 +72,7 @@ std::string finish_icons(std::string out, bool pad, bool battle) {
     size_t l = i, k = i + 1;
     while (l > 0 && out[l - 1] == ' ') --l;
     while (k < out.size() && out[k] == ' ') ++k;
-    bool word_before = l > 0 && out[l - 1] != kIconGlyph;
+    bool word_before = l > 0 && isalnum((unsigned char)out[l - 1]);
     bool word_after = k > i + 1 && k < out.size() && isalnum((unsigned char)out[k]);
     if (word_before && word_after) r += strings::kAKey;
   }

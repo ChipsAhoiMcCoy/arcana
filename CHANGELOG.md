@@ -22,6 +22,8 @@
 
 ### Fixed
 
+- Arcana no longer says "a key" for emoji between sentences in the Game Parade newsletter and other messages.
+
 - The English movie narrator now says Aigis as "EYE-giss" and pronounces several other names more like the English cast.
 
 - Loading a save now announces the full location once. Previously you could hear "Iwatodai Dorm" followed by "Iwatodai Dorm, Lounge".
