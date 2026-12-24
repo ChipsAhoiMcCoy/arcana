@@ -81,8 +81,8 @@ TEST_CASE("movie tails and swells are bounded, stereo, tapered, and quiet on sil
   for (size_t i = 0; i < history.size(); i += 257) history[i] = {1, 0};
   for (double d : {.08, .34, .6}) {
     auto wet = reflect(history, d, d);
-    CHECK(wet.out.size() == 2 * size_t(std::lround((d + .95)*48000)));
-    CHECK(wet.back.size() == 2 * size_t(std::lround((d + .18)*48000)));
+    REQUIRE(wet.out.size() == 2 * size_t(std::lround((d + 1.15)*48000)));
+    REQUIRE(wet.back.size() == 2 * size_t(std::lround((d + .38)*48000)));
     for (auto* clip : {&wet.out, &wet.back}) {
       const auto& v = *clip;
       REQUIRE(v.size() > 2);
@@ -91,6 +91,8 @@ TEST_CASE("movie tails and swells are bounded, stereo, tapered, and quiet on sil
       CHECK(v.back() == 0);
       CHECK(v[v.size()-2] == 0);
       CHECK(std::all_of(v.begin(), v.end(), [](float s) { return std::abs(s) <= .500001f; }));
+      // Both transitions carry ambience into the extra 200 ms, even for the shortest dialogue gap.
+      CHECK(std::any_of(v.end() - 2 * 9600, v.end(), [](float s) { return std::abs(s) > 1e-6f; }));
       float left = 0, right = 0;
       for (size_t i = 0; i < v.size(); i += 2) {
         left += v[i]*v[i]; right += v[i+1]*v[i+1];

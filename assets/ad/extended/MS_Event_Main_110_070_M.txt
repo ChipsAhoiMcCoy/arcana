@@ -1,8 +1,8 @@
 #length 47.05
-3.58	0.34	0.31	A gloved hand holds a red flip phone. Below a clock face, the numbers roll from 23:58:59 to 23:59:00. Akihiko looks down at it. Junpei and Yukari stand behind him.
-12.62	0.34	0.31	Night, at the school gates. A straight path lined with lamps and flowering trees leads to the tall glass doors. The five of you wear red armbands. Mitsuru stands with her arms folded and her head bowed. The lamps go out. Blue turns to green.
-18.46	0.34	0.31	Against the black wall, a green window frame buckles down the middle and pulls apart into two. Both split again. Whole rows of arched windows spread across the wall.
+3.58	0.54	0.51	A gloved hand holds a red flip phone. Below a clock face, the numbers roll from 23:58:59 to 23:59:00. Akihiko looks down at it. Junpei and Yukari stand behind him.
+12.62	0.54	0.51	Night, at the school gates. A straight path lined with lamps and flowering trees leads to the tall glass doors. The five of you wear red armbands. Mitsuru stands with her arms folded and her head bowed. The lamps go out. Blue turns to green.
+18.46	0.54	0.51	Against the black wall, a green window frame buckles down the middle and pulls apart into two. Both split again. Whole rows of arched windows spread across the wall.
 22.55	0.34	0.31	The building shoots up. A balcony on arches rises on top of another, then another, faster and faster. Long fluted columns slide into place in front.
-29.68	0.34	0.31	Junpei gapes upwards. Great angled slabs jut out like steps around a disc of blue light. A clock face splits down the middle, one half sliding above the other. The hands point straight up.
+29.68	0.54	0.51	Junpei gapes upwards. Great angled slabs jut out like steps around a disc of blue light. A clock face splits down the middle, one half sliding above the other. The hands point straight up.
 36.87	0.34	0.31	A ring of arches opens to the sky. Mitsuru turns her head and looks up. Tall, narrow shafts thrust up through the clouds. Glowing clock faces stick out at different angles.
 46.22	0.34	0.31	Above the five of you at the gate, buildings pile up at a slant, climbing in tiers to a jagged peak against a crescent moon. Green light pours across Mitsuru's face. Her hair hides one eye. The other stays wide open, her lips parted.

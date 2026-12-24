@@ -1,18 +1,18 @@
 #length 88.86
-9.64	0.34	0.31	A clock glows green in the dark. The two hands meet at twelve. Behind them a full moon takes shape. The clock fades, leaving the white moon in a haze of gold.
+9.64	0.54	0.51	A clock glows green in the dark. The two hands meet at twelve. Behind them a full moon takes shape. The clock fades, leaving the white moon in a haze of gold.
 18.31	0.34	0.31	The moon repeats over and over along a strip of film. The strip twists away into the distance, curls into a perfect circle and fits round the blue of your eye.
 21.54	0.29	0.18	You stand with one hand to your chest in a vast circular hall. Orange lines glow across the red floor. Facing you, a figure in black armour turns. A red butterfly edged in gold spreads its wings across her face.
 24.52	0.34	0.31	Sparks fly as she swings a long golden weapon at Ken. He catches the blow on the shaft of his spear, both arms above his head. Behind him Akihiko comes up with his fists raised.
 27.98	0.34	0.31	Akihiko's gloved fist sweeps past your eyes. You lean back out of its path, head cocked to one side, then twist at the waist.
-31.48	0.34	0.31	You whip a leg round at head height. Akihiko takes the kick on his forearms and hangs on to your shin. Sweat runs down past the plaster on his temple. You look back over your shoulder at him.
+31.48	0.54	0.51	You whip a leg round at head height. Akihiko takes the kick on his forearms and hangs on to your shin. Sweat runs down past the plaster on his temple. You look back over your shoulder at him.
 38.23	0.34	0.31	You swing your free leg up. Akihiko lifts your other leg over his head and you turn a full somersault above him, arms folded in to your chest. You land low behind him.
 42.93	0.27	0.18	You thrust both arms straight out. Akihiko brings his studded gloves up to his face. Your fingers point at him like a row of gun barrels. You shut your eyes for an instant, then fire from both hands in a blaze of yellow.
 46.14	0.34	0.31	Ken's spear meets the golden weapon again in a spray of sparks. He whirls the shaft round and plants the butt on the floor, crouched behind it with his feet wide apart.
-52.19	0.34	0.31	The masked fighter stands facing him. Red and gold plates hang from her hips over a skirt of long dark blades. She has a white forearm guard, round gold earpieces and a red S E E S armband just like yours. The pointed mask covers her face right down to her chin.
+52.19	0.54	0.51	The masked fighter stands facing him. Red and gold plates hang from her hips over a skirt of long dark blades. She has a white forearm guard, round gold earpieces and a red S E E S armband just like yours. The pointed mask covers her face right down to her chin.
 55.55	0.21	0.16	One pointed foot lifts off the floor and she's gone. Fuuka turns in her headset, eyebrows raised.
 58.41	0.24	0.18	Ken brings his Evoker up between his eyes in both hands. Akihiko presses his to his forehead too, the letters S E E S engraved along the barrel.
 60.87	0.34	0.31	White and blue light shoots out behind Akihiko's head. The whole scene breaks up like glass, hundreds of bright splinters spinning through the air.
 68.35	0.20	0.16	The pieces give way to rows of identical golden double doors in a field of light. Each has an arch, fluted columns and two tall glowing panels.
 76.23	0.34	0.31	Between the doors, glimpses of a younger Ken in a sweater vest, Mitsuru holding out an Evoker to Akihiko, Junpei on a bench facing Koromaru. A little girl stands in a column of blue light surrounded by men with guns. Yukari sits alone with her bags and bow. On the school roof you sit with the blue haired boy's head in your lap.
 79.81	0.30	0.21	One door remains, a winged ornament at the crown of its arch.
-87.61	0.34	0.31	A long blue key spins end over end. The blue surface flies apart in shards. Left turning among them is a much shorter golden key with a round head of concentric rings. It fades into black.
+87.61	0.54	0.51	A long blue key spins end over end. The blue surface flies apart in shards. Left turning among them is a much shorter golden key with a round head of concentric rings. It fades into black.

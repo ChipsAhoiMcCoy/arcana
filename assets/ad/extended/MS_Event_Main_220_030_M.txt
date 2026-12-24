@@ -7,7 +7,7 @@
 46.15	0.34	0.31	Back at the lectern, Mitsuru raises her eyes. Yukari looks up at her, a small smile spreading across her face.
 48.72	0.34	0.31	Junpei pulls his blue cap on with both hands. He's standing in the centre aisle with Fuuka on one side and Akihiko, arms folded, on the other.
 55.10	0.22	0.16	At the back, Ken pulls one of the double doors open and steps inside. Koromaru stands in the doorway behind him. Akihiko smiles up at the stage. Fuuka beams.
-65.52	0.34	0.31	Mitsuru breaks into a smile. She steps away, leaving the microphone standing alone. Students along both sides of the aisle look up.
+65.52	0.54	0.51	Mitsuru breaks into a smile. She steps away, leaving the microphone standing alone. Students along both sides of the aisle look up.
 67.66	0.21	0.22	Mitsuru leaps down from the stage, skirt flaring, her long hair flying out behind her. She lands in a crouch.
 75.72	0.34	0.31	Yukari, Fuuka, Junpei and Akihiko gather round her. Mitsuru looks from one to another, smiles and briefly shuts her eyes.
 80.56	0.34	0.31	Mitsuru spins round. The five of them sprint up the aisle between rows of staring students. The hall fades to white.

@@ -135,7 +135,14 @@ std::string marked_objective() {
   return o;
 }
 static std::string g_prompt;   // the interaction prompt label on screen now, or ""
+static WeakObj g_prompt_of;   // the point of interest that prompt belongs to; none for a party member's
+static bool g_prompt_deferred = false;
 std::string prompt() { return g_prompt; }
+void consume_prompt(const WeakObj& target) {
+  // Remember the used prompt just like a spoken one, including if it flickers back after the interaction.
+  g_prompt_of = target;
+  g_prompt_deferred = false;
+}
 // The interaction prompt is AUIMiscCheckDraw's (2026-11-03): its task state +0x294 is 1 while it appears and 2 while
 // it is up (4 leaving, 5 gone), its label the FString at +0x9A8 ("Classroom 2-F"). The verb beside it is a sprite.
 static std::string misc_check_label() {
@@ -230,14 +237,17 @@ void prompt_tick() {
     }
   }
   std::string& last = g_prompt;
-  static WeakObj prompt_of;   // the point of interest that prompt belongs to; none for a party member's
+  WeakObj& prompt_of = g_prompt_of;
   std::string label = misc_check_label();
-  // During an auto-walk the prompts of things passed on the way are not said: they came up for whatever the hero
-  // brushed past, and read as if the walk had got there (the user's call, 2026-11-14). The walk still sees them
-  // (nav reads prompt() for its target's). When it ends, the prompt up then is said as usual: the target's on arrival.
-  static bool walked = false;
-  if (nav::walking()) { last = label; prompt_of = {}; walked = true; return; }
-  if (walked) { walked = false; last.clear(); prompt_of = {}; }
+  // Navigation needs the label all the way through settling and facing the target. Say it on a walk-only
+  // arrival or cancelled use. A successful auto-use consumes it when sending Space.
+  if (nav::walking() || nav::waiting_to_use()) {
+    last = label;
+    prompt_of = {};
+    g_prompt_deferred = true;
+    return;
+  }
+  if (g_prompt_deferred) { g_prompt_deferred = false; last.clear(); }
   if (label == last) return;
   if (label.empty()) {
     // The prompt hides and shows again while the hero closes in on the thing or person (Mitsuru's was said five times

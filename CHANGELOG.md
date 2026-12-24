@@ -18,6 +18,10 @@
 
 ### Changed
 
+- When you use RT on a right-stick target or press Shift+Period, Arcana skips the extra “Talk” or “Check” announcement as it activates the target. Walking there without activating it still reads the prompt.
+
+- Extended movie descriptions fade out and back in more gradually. Pressing Enter, Space or controller A to continue plays the same sound as in a 3D scene.
+
 - Movie descriptions in the main story and Episode Aigis now cover more quick visual details, character reactions and flashbacks. Corrected several descriptions and their timing.
 
 - When filters can't narrow a list, as in Skill Cards, Arcana skips "All Items" and disables filter shortcuts and their F1 hints.

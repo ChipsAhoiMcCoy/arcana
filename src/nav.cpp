@@ -149,6 +149,7 @@ bool walking() { return g_walking; }
 // A walk that ends by using its target: Space is pressed once the game's prompt is up, until this time.
 constexpr ULONGLONG kUseWaitMs = 1500;
 static ULONGLONG g_use_until = 0;
+bool waiting_to_use() { return g_use_until != 0; }
 static bool g_use_faced = false;   // turned to the target once he stood still (use_tick)
 static void face(ue::UObject* t, const FVector& me);
 // The walk reached its target: logged only (the player will give arrival its own cue; "Arrived" was spoken until
@@ -178,6 +179,7 @@ static void use_tick(bool in_field, ULONGLONG now) {
   if (!poi::prompt().empty() && poi::prompt_settled() && still) {
     log::writef("nav: using {} (prompt {})", g_w.name, poi::prompt());
     input::inject_key(VK_SPACE, 80);
+    poi::consume_prompt(g_w.target);
     g_use_until = 0;
     return;
   }

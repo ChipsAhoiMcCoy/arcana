@@ -2,7 +2,7 @@
 2.45	0.34	0.31	Morning. A red and white monorail glides along a raised track past flat rooftops. The front window curves down over the nose of the train.
 8.69	0.34	0.31	The carriage is packed shoulder to shoulder. In her pink cardigan, Yukari grips a triangular strap overhead. She turns her head towards the window. Light washes across her face.
 27.42	0.34	0.31	The train curves out over brilliant blue water. From high above, the white roof runs like a ribbon down the middle of the track. Gulls glide alongside it, wings spread, then peel away.
-35.61	0.34	0.31	Beyond the window a long white bridge runs low across the sea on slender piers. At the far end, a cluster of tall buildings stands out against the clouds.
+35.61	0.54	0.51	Beyond the window a long white bridge runs low across the sea on slender piers. At the far end, a cluster of tall buildings stands out against the clouds.
 43.94	0.30	0.27	You walk beside Yukari along a broad brick path under pink cherry blossom. Students in dark uniforms pass in both directions. A girl with a high ponytail rides past on a bicycle with a basket on the front.
 47.39	0.30	0.25	Yukari glances back, then runs on ahead. Between the open iron gates she spins round to face you, her schoolbag swinging out to one side.
 54.40	0.25	0.22	Framed by two rows of flowering trees, Yukari tips her head to one side and smiles, eyes closed.

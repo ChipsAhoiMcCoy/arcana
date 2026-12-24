@@ -7,10 +7,10 @@
 32.13	0.23	0.17	Yukari cranes her neck back to look up after you. She holds a fist against her chest.
 37.73	0.34	0.31	Junpei strains on all fours, the long sword across his back lifting a little, then sinking again. All around him the others are bowed almost to the floor.
 52.28	0.34	0.31	Aigis stares up, lips parted. Far above her, you're a speck in the black pupil. Yukari kneels with one hand braced against the floor. She squeezes her eyes shut as she calls up to you.
-57.24	0.34	0.31	Alone in the dark, you hang upside down in a black opening rimmed with red. From outside, your whole body is a tiny sliver against the gleaming metal ring round the eye.
-64.87	0.34	0.31	Light creeps up your face. You look up as streaks of blue stream past. A tunnel of red and violet sparks opens around you. You fly towards a point of white light, your feet trailing behind.
-72.33	0.34	0.31	The walls twist into folds of silver and black. Shafts of gold shoot past your head and shoulders, getting thicker and closer together until the whole tunnel turns white.
-78.68	0.34	0.31	You drop head first towards an enormous glowing egg, a zigzag down its side. You swing upright, both arms raised over your head. The light from the egg picks out a web of cracks across the ground.
+57.24	0.54	0.51	Alone in the dark, you hang upside down in a black opening rimmed with red. From outside, your whole body is a tiny sliver against the gleaming metal ring round the eye.
+64.87	0.54	0.51	Light creeps up your face. You look up as streaks of blue stream past. A tunnel of red and violet sparks opens around you. You fly towards a point of white light, your feet trailing behind.
+72.33	0.54	0.51	The walls twist into folds of silver and black. Shafts of gold shoot past your head and shoulders, getting thicker and closer together until the whole tunnel turns white.
+78.68	0.54	0.51	You drop head first towards an enormous glowing egg, a zigzag down its side. You swing upright, both arms raised over your head. The light from the egg picks out a web of cracks across the ground.
 82.24	0.22	0.18	Your black buckled shoes touch down. Rings of light spread from each footstep as you walk towards the egg.
 86.93	0.33	0.30	A wall of dark blocks tipped at all angles surrounds the egg. Ribbons of blue and white light spring out on either side of you, fold in and spread again like a pair of wings.
-90.24	0.34	0.31	Gold light washes over your face. A breeze lifts your fringe. You stand squarely facing the light, your eyes steady on it.
+90.24	0.54	0.51	Gold light washes over your face. A breeze lifts your fringe. You stand squarely facing the light, your eyes steady on it.

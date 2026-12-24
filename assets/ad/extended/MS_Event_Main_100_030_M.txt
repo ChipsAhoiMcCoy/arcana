@@ -7,13 +7,13 @@
 44.15	0.22	0.17	Indoors, a teenage girl stands with her back against a door, head bowed. She's in a pink cardigan, red bow and short black skirt. She grips the butt of a gun in both hands, down by her waist.
 48.09	0.34	0.31	A silver pistol. She presses the muzzle against her forehead, right into her short brown fringe. Her eye is wide, fixed on the gun. The letters S E E S run down its side.
 52.37	0.34	0.31	Her finger curls round the trigger. Her lips press together. A bead of sweat slips down her cheek.
-59.45	0.34	0.31	The pistol tumbles to the floor. She drops to her knees behind it, hands flat on her thighs, head hanging. A rectangle of orange sunlight falls across the floor just beyond the gun.
+59.45	0.54	0.51	The pistol tumbles to the floor. She drops to her knees behind it, hands flat on her thighs, head hanging. A rectangle of orange sunlight falls across the floor just beyond the gun.
 69.01	0.34	0.31	Night. You stand holding a strap on a brightly lit train, facing an empty blue bench. Across the aisle a man in a suit sits with his arms folded and his chin on his chest. The lights of a suspension bridge reflect in the window.
-76.54	0.34	0.31	In the dark, a blue butterfly flutters in a shaft of pale light. It loops back on itself, leaving a curling trail of white sparks.
-90.24	0.34	0.31	You step away from the platform doors. The station is deserted. Yellow strips run the length of the gleaming white floor. Beside a clock with luminous green numbers, a red sign says that train services have ended for the day.
-99.18	0.34	0.31	A full white moon shines through the sloping glass roof. You stop at a row of blue ticket gates, then walk through. A red circle on one of the gates changes to a green arrow as you pass.
-106.33	0.34	0.31	The hands of the station clock meet at twelve. The red lettering goes out mid word. The ceiling lights go out too, then even the little green arrows vanish.
-113.04	0.34	0.31	Light spreads through the hall again, turning from blue to green. Beyond the glass the moon is a huge yellow disc behind black clouds. Green light washes over the row of ticket machines.
+76.54	0.54	0.51	In the dark, a blue butterfly flutters in a shaft of pale light. It loops back on itself, leaving a curling trail of white sparks.
+90.24	0.54	0.51	You step away from the platform doors. The station is deserted. Yellow strips run the length of the gleaming white floor. Beside a clock with luminous green numbers, a red sign says that train services have ended for the day.
+99.18	0.54	0.51	A full white moon shines through the sloping glass roof. You stop at a row of blue ticket gates, then walk through. A red circle on one of the gates changes to a green arrow as you pass.
+106.33	0.54	0.51	The hands of the station clock meet at twelve. The red lettering goes out mid word. The ceiling lights go out too, then even the little green arrows vanish.
+113.04	0.54	0.51	Light spreads through the hall again, turning from blue to green. Beyond the glass the moon is a huge yellow disc behind black clouds. Green light washes over the row of ticket machines.
 119.03	0.34	0.31	You look down. The display on your music player is black. You raise your head, one hand still round the strap on your shoulder.
 124.12	0.34	0.31	You walk down a long flight of steps beside the escalator. At the foot of the stairs, dark red pools of blood spread across the paving stones.
 131.01	0.34	0.31	More blood lies in puddles among traffic cones and parked bicycles. There's nobody else in the square. You stand quite still, looking straight ahead, your expression unchanged.

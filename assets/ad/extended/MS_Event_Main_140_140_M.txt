@@ -3,5 +3,5 @@
 9.14	0.31	0.29	Junpei leans way out over the rail, mouth wide open. He wears a blue cap, a necklace and a black vest. Ahead, green hills slope down to the water.
 16.61	0.21	0.20	Yukari and Fuuka come out on deck. The breeze lifts the tips of Yukari's brown hair and sends the frilled skirt of Fuuka's pale blue sundress streaming out behind her.
 26.47	0.36	0.32	Yukari turns from the rail in jeans and a pink camisole. Akihiko, in a red T-shirt with a plaster on his temple, clasps his hands at his chest. Behind you both, Mitsuru stands apart in a sleeveless white top, arms folded, her head down.
-31.95	0.34	0.31	Yukari leans back with both hands gripping the rail. Her eyes shift sideways. Her lips part, then press together as the wind blows her hair across her face.
-35.17	0.34	0.31	The ferry heads straight for the island. Its long green ridge now fills the horizon.
+31.95	0.54	0.51	Yukari leans back with both hands gripping the rail. Her eyes shift sideways. Her lips part, then press together as the wind blows her hair across her face.
+35.17	0.54	0.51	The ferry heads straight for the island. Its long green ridge now fills the horizon.

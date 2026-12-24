@@ -73,16 +73,20 @@ Transition reflect(std::span<const Stereo> history, double down, double up) {
 
   // Staggered low-pass reflections, alternating sides. No dry copy. Process
   // only the portion that can reach the fade, once when entering its window.
-  const int fall = frames(down), rise = frames(up), peak = frames(up * .4);
-  std::vector<Stereo> tail(fall + frames(.95));
+  // Stretch the ambience on both sides even where dialogue leaves little room
+  // to fade the movie itself. Keep the first reflection and spread the rest out.
+  constexpr double extra = .20;
+  constexpr int taps = 32;
+  const int fall = frames(down), rise = frames(up + extra), peak = frames((up + extra) * .4);
+  std::vector<Stereo> tail(fall + frames(.95 + extra));
   std::vector<float> window(n);
   for (int i = 0; i < n; ++i)
     window[i] = Fade::ease(i / (.12*rate)) * Fade::ease((n-i-1) / (.055*rate));
-  for (int k = 0; k < 32; ++k) {
+  for (int k = 0; k < taps; ++k) {
     double delay = .026 + k*.025 + .009*std::sin(2.3*k);
     float a = float(1 - std::exp(-6.283185 * (450 + 4800*std::exp(-5*delay)) / rate));
     float gain = float(std::exp(-4.8*delay));
-    int offset = fall - n + frames(delay);
+    int offset = fall - n + frames(delay + extra * k / (taps - 1));
     Stereo first{}, second{};
     for (int i = std::max(0, -offset - 256); i < n; ++i) {
       Stereo s = x[i];
@@ -101,7 +105,7 @@ Transition reflect(std::span<const Stereo> history, double down, double up) {
   Transition t;
   t.out.resize(2 * tail.size());
   for (int i = 0; i < int(tail.size()); ++i) {
-    float g = Fade::ease(double(i)/fall) * Fade::ease((fall+.88*rate-i)/(.50*rate));
+    float g = Fade::ease(double(i)/fall) * Fade::ease((fall+(.88+extra)*rate-i)/((.50+extra)*rate));
     t.out[2*i] = g * tail[i].l;
     t.out[2*i+1] = g * tail[i].r;
   }

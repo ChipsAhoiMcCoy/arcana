@@ -7,5 +7,5 @@
 35.06	0.34	0.31	One by one the red lights go out. At the far end of a narrow corridor a flash blooms into a ball of smoke that swells towards you.
 38.64	0.34	0.31	Four grainy pictures share the screen. Two break up into static. In another, a man in a lab coat flings out an arm towards a colleague at the controls. Outside, the windows blaze green.
 46.82	0.34	0.31	The buildings stand in darkness, a thick black plume rising behind them. The picture shrinks to a small rectangle and the green starts to fade.
-54.41	0.34	0.31	The glowing blue clocks and crooked blocks of Tartarus climb through dark clouds. A huge yellow moon hangs directly behind the spires.
+54.41	0.54	0.51	The glowing blue clocks and crooked blocks of Tartarus climb through dark clouds. A huge yellow moon hangs directly behind the spires.
 57.44	0.27	0.24	Back in the room, Junpei and Fuuka stare straight ahead, mouths open. Yukari still has her arms folded.

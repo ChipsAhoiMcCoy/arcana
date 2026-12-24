@@ -11,6 +11,7 @@ namespace p3a::nav {
 void walk_to(const ue::WeakObj& target, const std::string& name, bool use = false);
 void stop(bool announce = true);
 bool walking();
+bool waiting_to_use();
 void tick();   // game thread
 std::string status();
 // The path to a field target, projecting onto the ground beside its trigger if the marker is off the navmesh.

@@ -1030,7 +1030,7 @@ bool tick_scene() {
         // A press cuts the reading, as it cuts a message window's (msg::player_pressed); the narrator stops in close_box.
         if (pressed && reader) speech::stop();
         close_box(true);
-        if (!pages) screens::cursor_sound(9);   // movies have their own transition
+        if (!pages || pressed) screens::cursor_sound(9);   // manual continue also gets the message cue in movies
         sc.paused = false;   // it plays from this frame
       } else {
         if (!c.paused || (pages && seq && !event_skip::prompt() && call_ret<bool>(seq, "IsPlaying")))

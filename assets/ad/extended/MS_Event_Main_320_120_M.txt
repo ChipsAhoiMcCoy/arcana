@@ -4,8 +4,8 @@
 12.36	0.28	0.22	A white sphere split by a zigzag floats between two branching white shapes. The boy raises his hand to it. Light swells around him until his body is a black silhouette against a disc of pure white.
 18.04	0.29	0.26	Coloured streaks of light sweep past your upturned face. All nine of you look up at him. Two long dark shadows stretch down from his feet.
 21.28	0.31	0.20	White floods the stars. A black tangle of impossibly long arms tumbles in the white, fingers splayed. It dwindles to a speck. In its place, a tiny upright figure in a black rectangle.
-26.34	0.34	0.31	Golden light. Two black and gold spirals. Below them hangs a dark stone figure, arms outstretched. Strands of barbed wire run down beside its legs. Behind it, fine black scrollwork runs down the centre of two enormous gold doors.
+26.34	0.54	0.51	Golden light. Two black and gold spirals. Below them hangs a dark stone figure, arms outstretched. Strands of barbed wire run down beside its legs. Behind it, fine black scrollwork runs down the centre of two enormous gold doors.
 29.31	0.34	0.31	The others gather round you in rolling yellow mist. On the doors, each square panel holds a round disc with a single eye drawn in black. Some look down, some sideways. Strands of wire cross them.
 35.30	0.22	0.29	Light catches one upturned face after another. Mitsuru's red hair streams behind her. Metis has her face uncovered. Junpei cranes his neck, Fuuka beside him.
-39.42	0.34	0.31	Shafts of light fall across the naked stone figure. Its arms stretch up and out to either side. Barbed wire coils round both arms and crosses the bare chest. The head droops forward.
-44.10	0.34	0.31	It's the blue-haired boy's face, down to the sweep of hair hiding one eye. The visible eye is blank, the same mottled grey as the rest of him. Thin bands of gold and pink light slide over his face.
+39.42	0.54	0.51	Shafts of light fall across the naked stone figure. Its arms stretch up and out to either side. Barbed wire coils round both arms and crosses the bare chest. The head droops forward.
+44.10	0.54	0.51	It's the blue-haired boy's face, down to the sweep of hair hiding one eye. The visible eye is blank, the same mottled grey as the rest of him. Thin bands of gold and pink light slide over his face.
