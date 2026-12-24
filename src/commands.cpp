@@ -99,7 +99,7 @@ static void screen_keys() {
     if (poi::tartarus_floor() == 0 && party::flag(0x40000068) && !party::flag(0x4000002D)) k += std::string(strings::kNetActionKey()) + " ";
     // The mod's walk that uses its point: Shift+Period, or on a controller RT on the top-down scan's point.
     if (!strings::pad_hints()) k += keys::fill(strings::kFieldWalkUseKeys.c_str()) + " ";
-    else if (topdown::active()) k += std::string(strings::kPadScanKeys) + " ";
+    else if (topdown::active()) k += strings::pad_scan_keys() + " ";
     k += keys::fill(strings::kModKeysHint());
   }
   if (k.empty()) k = std::string(strings::kNoKeys) + " " + keys::fill(strings::kModKeysHint());

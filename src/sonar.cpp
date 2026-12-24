@@ -306,7 +306,7 @@ bool focus_tick() {
   FVector me;
   if (!g_focus.has || !world::player_location(me)) return true;
   poi::Poi sel;   // the list's choice is followed where it goes (a person walking)
-  if (poi::selected(sel) && sel.obj == g_focus.obj) g_focus.loc = sel.loc;
+  if (!g_focus_stick && poi::selected(sel) && sel.obj == g_focus.obj) g_focus.loc = sel.loc;
   // Queued a tick ahead with its own start, so the beat keeps time instead of falling on frames.
   if (now_s() + audio::tick_interval_s() >= g_focus_next) sound_focus(me, g_focus_next);
   return true;
@@ -387,9 +387,43 @@ void selected(const poi::Poi& p) {
   focus_on(&p);
 }
 
+std::vector<poi::Poi> stick_points() {
+  auto points = poi::scan();
+  if (!settings::on(settings::Sonar)) return points;
+  // The list can be set shorter than the sonar. Include audible near edges too,
+  // without inheriting the ambient mixer's limit on simultaneous voices.
+  auto include = [&](poi::Poi& p) {
+    if (std::none_of(points.begin(), points.end(), [&](const auto& q) { return q.obj == p.obj; }))
+      points.push_back(std::move(p));
+  };
+  const auto listed = points.size();
+  const float range = range_m() * 100.0f;
+  if (settings::get(settings::SonarScope) == settings::ScopeSelected) {
+    poi::Poi sel;
+    if (poi::selected(sel) && cue_of(sel.kind) >= 0) include(sel);
+  } else if (range + kLookAheadCm > settings::get(settings::PoiRange) * 100.0f) {
+    for (auto& p : poi::scan(range + kLookAheadCm, true))
+      if (p.dist <= range || p.kind == poi::Kind::Event) include(p);
+  }
+  if (points.size() == listed) return points;
+  std::sort(points.begin(), points.end(), [](const auto& a, const auto& b) {
+    if (a.dist != b.dist) return a.dist < b.dist;
+    return a.obj.key() < b.obj.key();
+  });
+  return points;
+}
+
 void stick(const poi::Poi* p) {
   if (!world::exploring()) return;
+  if (p && g_focus_stick && g_focus.obj == p->obj) {
+    g_focus.loc = p->loc;
+    g_focus.body = p->body;
+    return;
+  }
   if (p) ping(*p);
+  // A list announcement just before the stick took over mustn't prolong its solo.
+  g_focus_layer = false;
+  g_focus_until = 0;
   g_focus_stick = true;
   focus_on(p);
 }

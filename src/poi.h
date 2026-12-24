@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include "core/boxes.h"
+#include "core/poi_category.h"
 #include "ue/ue.h"
 
 namespace p3a::poi {
@@ -12,7 +13,6 @@ namespace p3a::poi {
 // a sonar sound of its own.
 // Way: a stairway to another floor of the same field (floors.cpp): walked up or down, nothing to press. Listed with the
 // exits, with a sonar sound of its own.
-enum class Kind { Exit, Person, Shop, Door, Thing, Enemy, Event, Fragment, Way };
 // state: what the icon over a person says ("already spoken to", "Social Link"), said after the name; "" when it says nothing.
 // objective: the minimap's objective mark (its "!") stands on it: said as "objective" after the name, and listed under
 // Events as well as its own category.

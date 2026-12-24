@@ -240,7 +240,7 @@ std::string help() {
   if (strings::pad_hints()) {
     s += std::string(strings::kPadLayer) + ": ";
     for (auto& b : g_bindings) if (b.pad) s += std::string(pad_name(b.pad)) + ": " + said_help(b.help) + ". ";
-    return s + strings::kPadScanKeys;
+    return s + strings::pad_scan_keys();
   }
   // vk 0: a controller-only binding. A binding out of the help is a Shift variant its plain key's help speaks for
   // ("Shift goes back"): it moves with that key, so the help stays true.

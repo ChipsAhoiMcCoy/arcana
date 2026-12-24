@@ -5,6 +5,7 @@
 #include "keys.h"
 #include "settings.h"
 #include "core/pad_layer.h"
+#include "core/radial_scan.h"
 #include "core/strings.h"
 #include "log.h"
 #include <windows.h>
@@ -102,8 +103,6 @@ void claim_right_stick(bool on, StickClaim who) {
 int take_right_flick() { return g_rflick.exchange(0); }
 static std::atomic<bool> g_stick_trigger{false};
 bool take_stick_trigger() { return g_stick_trigger.exchange(false); }
-// Past topdown.cpp's kScanDeadzone (0.55 of the travel), where the scan is on a point.
-constexpr float kStickTriggerZone = 0.55f * 32767.0f;
 void right_stick(float& x, float& y) {
   int v = g_rstick_xy;
   x = (float)(int16_t)(v & 0xFFFF) / 32767.0f;
@@ -185,7 +184,7 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
     static bool flicked = false;
     int y = st->Gamepad.sThumbRY, x = st->Gamepad.sThumbRX;
     if (flicked && std::abs(y) < 10000) flicked = false;
-    scanning = (g_claim_rstick & (1 << (int)StickClaim::TopDown)) && std::hypot((float)x, (float)y) > kStickTriggerZone;
+    scanning = (g_claim_rstick & (1 << (int)StickClaim::TopDown)) && std::hypot((float)x, (float)y) >= core::kScanDeadzone * 32767.0f;
     if (g_claim_rstick) {
       if (!flicked && std::abs(y) > 20000 && std::abs(y) > std::abs(x)) {
         flicked = true;

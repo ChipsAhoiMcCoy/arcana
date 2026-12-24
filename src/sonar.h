@@ -23,6 +23,7 @@ void toggle();                     // the key: on or off, said
 // placed sound of the mod (the field, the wall tones, a Shadow's growl) is silenced (audio::solo).
 void selected(const poi::Poi& p);  // the list chose this point: the focus until the layer closes, a few seconds after a
                                    // key, or the hero walks off
+std::vector<poi::Poi> stick_points();  // the full list plus points the sonar can reach beyond its range
 void stick(const poi::Poi* p);     // the right stick's scan points at p (null: at nothing): the focus while it is held,
                                    // whatever the settings
 void stick_off();                  // the stick let go

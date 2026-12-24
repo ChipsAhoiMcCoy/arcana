@@ -18,6 +18,7 @@
 #include "audio.h"
 #include "floors.h"
 #include "core/area_text.h"
+#include "core/radial_scan.h"
 #include "core/strings.h"
 #include "core/units.h"
 #include "dat.h"
@@ -34,6 +35,7 @@
 #include "watch.h"
 #include "world.h"
 #include <windows.h>
+#include <algorithm>
 #include <cmath>
 #include <format>
 #include <utility>
@@ -48,10 +50,6 @@ constexpr float kBaseNorthYaw = -90.0f;   // world -Y: the up of a map the game 
 constexpr int kStateFree = 1, kKeyEnable = 3;
 constexpr int32_t kBehaviorFree = 1, kBehaviorMoveToDefault = 3;   // EFldCameraBehaviorFreeState
 constexpr float kStopSpeed = 0.0f, kStopMargin = 180.0f;
-constexpr float kScanDeadzone = 0.55f;   // of the stick's travel: a direction is chosen past it
-// The stick snaps to the point nearest its direction; another takes over only once it is this many degrees nearer,
-// so two points side by side do not flicker between them.
-constexpr float kScanSwitchDeg = 4.0f;
 constexpr ULONGLONG kScanRefreshMs = 250;   // how often the points are read again while the stick is held
 
 bool g_active = false;
@@ -67,6 +65,9 @@ bool g_listener_set = false;
 WeakObj g_behavior;
 float g_saved_speed = 0, g_saved_margin = 0, g_saved_reset_speed = 0;
 bool g_saved = false;
+core::ScanWheel g_wheel;
+std::vector<float> g_centers;
+void scan_release();
 bool g_scan_held = false;            // the stick is past its deadzone
 WeakObj g_scan_on;                   // the point it is on
 std::string g_scan_name;             // dev: its name
@@ -143,6 +144,8 @@ void north_tick() {
   if (hero && !(WeakObj::of(hero) == g_north_hero)) {
     // A dungeon floor has no LV_F... hit level to identify it. Never carry the previous
     // map's rotation or room turn into a new field while waiting for its levels.
+    scan_release();
+    g_wheel = {};
     g_north_hero = WeakObj::of(hero);
     g_field_major = g_field_minor = 0;
     g_field_turn = 0;
@@ -348,30 +351,53 @@ void release_walk() {
 // range, and says what it is. Empty space and walls are never said: turning the stick on moves from one point to the
 // next (the user, 2026-11-13: "never reading empty spaces"). The point alone is heard while it is held (sonar::stick).
 void scan_release() {
-  if (g_scan_held) sonar::stick_off();
+  sonar::stick_off();   // the wheel can also be holding an empty solo
   g_scan_held = false;
   g_scan_on = {};
   g_scan_name.clear();
   g_scan_list.clear();
+  g_centers.clear();
 }
 
-void scan_pick() {
-  float x = 0, y = 0;
-  if (g_dev_stick) { x = g_dev_x; y = g_dev_y; }
-  else input::right_stick(x, y);
-  if (std::hypot(x, y) < kScanDeadzone) { scan_release(); return; }
-  // Up is north, right is east: the bearing clockwise from north, as the points' bearings are while the mode holds.
-  const float want = std::atan2(x, y) * 180.0f / 3.14159265f;
+poi::Cat scan_category() { return (poi::Cat)(g_wheel.sector - 1); }
+
+const char* scan_label() {
+  return g_wheel.sector ? strings::kPoiCategory[g_wheel.sector - 1].c_str() : strings::kScanAll.c_str();
+}
+
+void scan_pick(float want) {
   const bool first = !g_scan_held;
   g_scan_held = true;
   const ULONGLONG now = GetTickCount64();
   static uint64_t side = 0;
-  if (first || side != doors::side_stamp() || now - g_scan_at >= kScanRefreshMs) {
+  bool refresh = first || side != doors::side_stamp() || now - g_scan_at >= kScanRefreshMs;
+  if (refresh) {
     side = doors::side_stamp();
     g_scan_at = now;
-    g_scan_list = poi::scan();
+    g_scan_list = sonar::stick_points();
+    std::erase_if(g_scan_list, [](const poi::Poi& p) { return !poi::in_category(p.kind, p.objective, scan_category()); });
   }
-  if (g_scan_list.empty()) {
+  // Follow the hero between full scans. Never offer a destroyed actor, even
+  // when the stick hasn't moved since the previous frame.
+  if (std::erase_if(g_scan_list, [](const poi::Poi& p) { return !p.obj.resolve(); })) refresh = true;
+  FVector me{};
+  int current = -1;
+  if (world::player_location(me)) {
+    for (int i = 0; i < (int)g_scan_list.size(); ++i) {
+      auto& p = g_scan_list[i];
+      if (p.obj == g_scan_on) current = i;
+      const float before = p.bearing;
+      poi::place(p, me);
+      if (before != p.bearing) refresh = true;
+    }
+  }
+  if (refresh) {
+    std::vector<float> bearings;
+    for (const auto& p : g_scan_list) bearings.push_back(p.bearing);
+    g_centers = core::scan_centers(bearings);
+  }
+  int pick = core::scan_pick(g_centers, want, current);
+  if (pick < 0) {
     if (first || g_scan_on.index >= 0) {
       g_scan_on = {};
       g_scan_name.clear();
@@ -380,26 +406,35 @@ void scan_pick() {
     }
     return;
   }
-  const poi::Poi* best = nullptr;
-  const poi::Poi* cur = nullptr;
-  float best_off = 1e9f, cur_off = 1e9f;
-  for (const poi::Poi& p : g_scan_list) {
-    float off = std::fabs(std::remainder(p.bearing - want, 360.0f));
-    if (off < best_off) { best = &p; best_off = off; }   // strictly less: of two the same way, the nearer (listed first)
-    if (p.obj == g_scan_on) { cur = &p; cur_off = off; }
+  const auto& best = g_scan_list[pick];
+  if (pick == current) {
+    if (refresh) sonar::stick(&best);   // follow a moving target without restarting its rhythm
+    return;
   }
-  if (cur && cur_off <= best_off + kScanSwitchDeg) return;   // still on it
-  g_scan_on = best->obj;
-  g_scan_name = best->name;
-  // What is there, not which way: the stick says that (the user, 2026-11-13).
-  speech::speak(std::format("{}, {}", poi::scan_name(*best), core::meters(best->dist / 100.0f)), speech::Player);
-  sonar::stick(best);   // it alone is heard while the stick stays
+  g_scan_on = best.obj;
+  g_scan_name = best.name;
+  speech::speak(std::format("{}, {}", poi::scan_name(best), core::meters(best.dist / 100.0f)), speech::Player);
+  sonar::stick(&best);
 }
 
 // RT while the stick is on a point: walk there and use it (check, talk, open), as ' then Space would.
 void scan_tick() {
   const bool go = input::take_stick_trigger() | std::exchange(g_dev_go, false);
-  scan_pick();
+  float x = 0, y = 0;
+  if (g_dev_stick) { x = g_dev_x; y = g_dev_y; }
+  else input::right_stick(x, y);
+  const float angle = std::atan2(x, y) * 180.0f / core::kPi;
+  const auto action = g_wheel.update(input::layer_open(), std::hypot(x, y), angle);
+  using Action = core::ScanWheel::Action;
+  if (action == Action::Hold) return;
+  if (action == Action::Idle) { scan_release(); return; }
+  if (action == Action::Choose) {
+    if (g_scan_held) scan_release();
+    sonar::stick(nullptr);   // quiet the layer's list focus while choosing a category
+    speech::speak(scan_label(), speech::Player);
+    return;
+  }
+  scan_pick(angle);
   if (!go) return;
   if (!g_scan_held || !g_scan_on.resolve()) { speech::speak(strings::kScanNothing.c_str(), speech::Player); return; }
   log::writef("topdown: RT on {}: walking there to use it", g_scan_name);
@@ -502,10 +537,11 @@ void install() {
         walk += std::format("hero yaw {:.0f}, {:.0f} clockwise from the room's north\n", y, std::remainder(y - room_north(), 360.0f));
       }
       return walk + std::format("topdown active={} exploring={} operator state={} keys={} listener_set={} h={:.0f}\n"
-                         "camera speed={:.1f} margin={:.1f} saved={} ({:.1f}, {:.1f}) relocks={} camera_yaw={:.1f} scan held={} on={}\n",
+                         "camera speed={:.1f} margin={:.1f} saved={} ({:.1f}, {:.1f}) relocks={} camera_yaw={:.1f} scan held={} on={} id={} category={} targets={}\n",
                          g_active, world::exploring(), o ? get<int32_t>(o, "State", -1) : -1,
                          o ? get<int32_t>(o, "KeyState", -1) : -1, g_listener_set, g_listener_h, sp ? *sp : -1.0f, mg ? *mg : -1.0f,
-                         g_saved, g_saved_speed, g_saved_margin, g_relocks, world::camera_yaw(), g_scan_held, g_scan_name);
+                         g_saved, g_saved_speed, g_saved_margin, g_relocks, world::camera_yaw(), g_scan_held, g_scan_name,
+                         g_scan_on.index, scan_label(), g_scan_list.size());
     });
   }, "?h=cm ?stick=x,y|off ?go=1 (RT: walk to the scan's point and use it) the top-down mode: camera lock, listener override, the right stick's scan");
 }

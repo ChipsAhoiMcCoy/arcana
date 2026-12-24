@@ -4,6 +4,8 @@
 
 ### Added
 
+- Hold both triggers and turn the right stick to filter the right stick scan by category. Up chooses All. Each new map starts on All. The D-pad list and background sonar are unchanged.
+
 - Arcana reads each emoji by name in mail and dialogue, including repeated emoji. To skip them all, turn off Read emoji under Dialogue in F2 settings.
 
 - Extended movie descriptions pause supported movies in both stories for a more detailed screen reader description. Enable them under Audio description with Movies on. Backslash repeats the description. Enter, Space or controller A resumes the movie. The game's Auto can also continue for you.
@@ -23,6 +25,8 @@
 - The People category is now called NPCs in the list, key help and sonar settings. It stays on 5.
 
 ### Fixed
+
+- The right stick can now focus points lined up behind each other or close together, including points heard beyond the list range.
 
 - The camera stays facing north while you move sideways or return from a menu. Entering a dungeon from a rotated map keeps movement, sound and compass directions aligned with the dungeon map.
 

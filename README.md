@@ -79,6 +79,12 @@ A single trigger waits up to 50 milliseconds by default for the other trigger. I
 
 In top-down mode (always on while you walk freely), the right stick no longer turns the camera while you walk. Push it toward a direction (up is north) to snap to the nearest point of interest that way: its name and distance are said ("Iwatodai Station, 8 meters"), or "nothing", and its sound repeats alone from where it is while you hold the stick, even with the sonar off. It speaks again when another point takes over. Press RT while on a point to walk there and use it, as Shift+Period does; that press does not dash.
 
+**Filter the right stick scan.** While walking freely, hold both triggers and move the right stick. Arcana says each category as you turn. Center the stick and release the triggers, then scan as usual. You can release the triggers first if you prefer. The last category you heard stays selected until you choose another or enter a new map, which starts on All. The D-pad list and background sonar keep their own settings.
+
+Clockwise from the top, the choices are **All** (up), **Exits** (up-right), **Objects** (right), **Events** (down-right), **Shadows** (down), **NPCs** (down-left), **Shops** (left) and **Doors** (up-left). If the category is empty, the scan says “nothing”.
+
+Turn slowly through a crowd. Points in the same direction get separate positions on the stick. Their sounds still come from their actual locations.
+
 ### In menus
 
 Every menu (title, camp, shops, the Velvet Room, battle lists and the rest) is the mod's own: it reads each entry from the game's data as you move and moves the game's highlight to match. Use the arrow keys; W, A, S and D do nothing in these menus.

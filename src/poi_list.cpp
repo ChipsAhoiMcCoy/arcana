@@ -45,25 +45,13 @@ std::string describe(const Poi& p) {
 
 // Tartarus' four first (number keys 1 to 4, beside WASD), then the town's, which a Tartarus floor never has (the
 // user's call, 2026-11-29).
-enum class Cat { Exits, Things, Events, Shadows, People, Shops, Doors, Count };
 static_assert((int)Cat::Count == 7, "strings::kPoiCategory has a name per category, in order");
 static const char* cat_name(Cat c) { return strings::kPoiCategory[(int)c]; }
 static Cat g_cat = Cat::Exits;
 static WeakObj g_sel;
 static Poi g_sel_poi;   // what the list said about it: selected() refreshes the place
 
-static bool in_cat(const Poi& p, Cat c) {
-  switch (c) {
-    case Cat::Exits: return p.kind == Kind::Exit || p.kind == Kind::Way;
-    case Cat::Doors: return p.kind == Kind::Door;
-    case Cat::People: return p.kind == Kind::Person;
-    case Cat::Shops: return p.kind == Kind::Shop;
-    case Cat::Things: return p.kind == Kind::Thing || p.kind == Kind::Fragment;   // a fragment is an object with its own sound
-    case Cat::Events: return p.kind == Kind::Event || p.objective;   // the objective's mark too, in its own category as well
-    case Cat::Shadows: return p.kind == Kind::Enemy;
-    default: return false;
-  }
-}
+static bool in_cat(const Poi& p, Cat c) { return in_category(p.kind, p.objective, c); }
 
 bool in_selected_category(const Poi& p) { return in_cat(p, g_cat); }
 

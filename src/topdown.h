@@ -15,7 +15,7 @@ namespace p3a::topdown {
 //    Atom's listener reads it every frame). Cleared on leaving, so events are heard as authored.
 //  - The mod's own sounds face north too (world::set_north).
 //  - The right stick is the mod's: pushed toward a compass direction, it says the nearest point of interest that way
-//    and how far the wall is, and plays that point's sound from where it is.
+//    and plays its sound from where it is. Both triggers and the stick choose a scan category for this map.
 // North is the map's up: world -Y where the map is not turned (Tartarus' floor maps draw +X to the right, 2026-11-12);
 // a field whose minimap the game turns (MiniMapInfoDataAsset's DegreeAngle) has its north turned the other way
 // (yaw -90 - angle: the Command Room's +90 draws +X down, Port Island Station's 180 draws it left; 2026-11-12).
