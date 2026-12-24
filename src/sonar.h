@@ -9,8 +9,7 @@ namespace p3a::sonar {
 // per-thing metronomes, core/sonar_field); what differs here is the third-person view:
 //  - the listener is the hero facing the way the camera looks (where pushing forward walks), through the HRTF with
 //    height, so turning the camera turns the whole field;
-//  - towns are crowded (a school corridor holds a dozen students), so only the nearest few things sound, and no more
-//    than two of one kind;
+//  - every point in range sounds, even in crowds. Identical cues start a little apart;
 //  - floors of one building are stacked: another floor's things are left out unless the navmesh walks there
 //    (poi::scan's rule).
 // It works with the points of interest list ("the radar"): the selected point

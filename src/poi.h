@@ -16,8 +16,8 @@ namespace p3a::poi {
 // state: what the icon over a person says ("already spoken to", "Social Link"), said after the name; "" when it says nothing.
 // objective: the minimap's objective mark (its "!") stands on it: said as "objective" after the name, and listed under
 // Events as well as its own category.
-// A thing's body: its trigger box (the game's HitComp_, where the hero stands to use it or walks in). People and
-// Shadows have none here (their trigger is a ring round someone who moves), nor has a stairway (floors::lead).
+// A thing's body: its trigger (the game's HitComp_, where the hero stands to use it or walks in).
+// People use their talk sphere. Shadows and stairways (floors::lead) have no body here.
 struct Body { core::Box box; bool has = false; };
 // dist, bearing: to where the thing starts from the hero, the point of its body nearest him (a doorway's near edge,
 // the part of a counter beside him), as its sound is placed; standing in it, 0 and the way to its middle. loc stays

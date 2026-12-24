@@ -49,10 +49,17 @@ using namespace ue;
 // Station's street side 21 m, the school's front doors 6 m by 13 m: each was heard from its marker, up to 10 m
 // along it from where the hero walks in).
 constexpr float kBodyMaxM = 6.0f;
-Body body_of(UObject* a, Kind k) {
+static Body trigger_body(UObject* a) {
   Body b;
-  if (k == Kind::Person || k == Kind::Enemy || k == Kind::Way) return b;
   if (!a || !guarded([&] { b.has = world::trigger_box(a, b.box); })) return Body{};
+  return b;
+}
+Body body_of(UObject* a, Kind k) {
+  if (k == Kind::Enemy || k == Kind::Way) return {};
+  Body b = trigger_body(a);
+  // A person's talk sphere can already be in range before the game moves the player
+  // into another part of the map. Keep scripted walk-in boxes at the person.
+  if (k == Kind::Person && b.box.sphere <= 0.0f) return {};
   b.has = b.has && (k == Kind::Exit || k == Kind::Door || std::max(b.box.extent.x, b.box.extent.y) <= kBodyMaxM * 100.0f);
   return b;
 }
@@ -62,13 +69,10 @@ Body body_of(UObject* a, Kind k) {
 // Port Island Station's way to the outskirts from the west, its sound went from 0.1 m to the right to 2.2 m to the
 // left, 2026-11-25.)
 Place place_of(const FVector& loc, const Body& b, const FVector& me) {
-  auto metres = [&](const FVector& p) {
-    return std::sqrt((p.x - me.x) * (p.x - me.x) + (p.y - me.y) * (p.y - me.y) + (p.z - me.z) * (p.z - me.z)) / 100.0f;
-  };
-  if (!b.has) return {loc, metres(loc)};
-  if (core::box_holds(b.box, world::vec3(me), 0.0f, 200.0f)) return {me, 0.0f, true};   // the hero is 90 cm up: a step's leeway
-  const FVector p = world::fvec(core::box_nearest(b.box, world::vec3(me)));
-  return {p, metres(p)};
+  const auto from = world::vec3(me);
+  const auto at = b.has ? core::trigger_nearest(b.box, from) : world::vec3(loc);
+  const float distance = core::dist3(from, at);
+  return {world::fvec(at), distance / 100.0f, b.has && distance == 0.0f};
 }
 void place(Poi& p, const FVector& me) {
   const Place pl = place_of(p.loc, p.body, me);
@@ -250,7 +254,11 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     world::FVector v{};
     if (at) v = *at;
     else if (!guarded([&] { v = world::actor_location(a); })) return;
-    float d = std::sqrt((v.x - me.x) * (v.x - me.x) + (v.y - me.y) * (v.y - me.y) + (v.z - me.z) * (v.z - me.z));
+    // Test the same distance the list reads and sonar plays. A wide doorway's marker can be
+    // beyond even the sonar's look-ahead while its near edge is beside the player.
+    Poi point{WeakObj::of(a), k, std::move(name), v};
+    point.body = body_of(a, k);
+    place(point, me);
     // Floors of one building share a level, stacked about 3.4 m apart and joined by teleporting stairs (the dorm,
     // 2026-10-27): another floor's things count only when the navmesh walks there (Tartarus' raised entrance does).
     // Tartarus floors are levels of their own with raised and sunken parts: no floor filter there.
@@ -259,7 +267,7 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     float dz = v.z - (me.z - 90.0f);
     bool other_floor = !dungeon && !any_floor && (dz > 280.0f || dz < -120.0f);
     const bool unbounded = (any_distance && list_scan) || (k == Kind::Event && events_anywhere && !fallback);
-    if (d > radius && !unbounded) { beyond |= d <= list_radius && !other_floor; return; }
+    if (point.dist > radius && !unbounded) { beyond |= point.dist <= list_radius && !other_floor; return; }
     if (dungeon && other_section(a, me, v, passage)) return;
     // "Same floor only": nothing of another floor, walkable or not, whether it stands a storey away or the walk to it
     // takes a stairway (the stairways themselves are listed on any).
@@ -272,10 +280,8 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     if (doors::behind(a, me, v)) return;
     // The daily and the Dark Hour version of a hit often stand on the same spot: one entry per name and place.
     for (auto& o : out)
-      if (core::same_thing(o.name, world::vec3(o.loc), name, world::vec3(v))) return;
-    out.push_back(Poi{WeakObj::of(a), k, std::move(name), v, d, world::bearing(me, v)});
-    out.back().body = body_of(a, k);
-    place(out.back(), me);
+      if (core::same_thing(o.name, world::vec3(o.loc), point.name, world::vec3(v))) return;
+    out.push_back(std::move(point));
     if (auto it = icons.find(a); it != icons.end()) out.back().state = it->second;
     // A Social Link partner whose next hangout ranks the link up (the game's own test, the town map's blue card): the
     // field's card icon looks the same either way, so the list says it (the user's call, 2026-11-24). Asked only of a
@@ -303,12 +309,13 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     if (!core::story_start(name_of(get<UObject*>(a, "mOverlapBluePrint_")))) return {};
     return w;
   };
-  // A thing farther off than the list's own range cannot be in the result, nor change it: it is passed over before
-  // its name and flags are read (most of a town's hit actors, every scan).
+  // Before reading names and flags we don't know the kind, so rule out a hit only if
+  // both its marker and its trigger are out of range. add() decides which one counts.
   auto out_of_range = [&](UObject* a) {
     world::FVector v{};
     if (!guarded([&] { v = world::actor_location(a); })) return true;
-    return std::sqrt((v.x - me.x) * (v.x - me.x) + (v.y - me.y) * (v.y - me.y) + (v.z - me.z) * (v.z - me.z)) > list_radius;
+    if (core::dist3(world::vec3(v), world::vec3(me)) <= list_radius) return false;
+    return place_of(v, trigger_body(a), me).dist_m * 100.0f > list_radius;
   };
   // The first night's walk from the station to the dorm (core::boss_trigger).
   const bool opening_walk = flag_on("FLD_NOW_STATION_TO_DORMITORY");

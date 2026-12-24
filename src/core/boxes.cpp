@@ -70,4 +70,16 @@ Vec3 box_nearest(const Box& b, const Vec3& p) {
   return Vec3{b.center.x + lx * std::cos(-a) - ly * std::sin(-a), b.center.y + lx * std::sin(-a) + ly * std::cos(-a), b.center.z + lz};
 }
 
+Vec3 trigger_nearest(const Box& b, const Vec3& p) {
+  if (b.sphere <= 0.0f) {
+    // The player's centre is 90 cm up. Allow a step in height for a floor trigger.
+    return box_holds(b, p, 0.0f, 200.0f) ? p : box_nearest(b, p);
+  }
+  const float d = dist3(b.center, p);
+  if (d <= b.sphere) return p;
+  const float scale = b.sphere / d;
+  return {b.center.x + (p.x - b.center.x) * scale, b.center.y + (p.y - b.center.y) * scale,
+          b.center.z + (p.z - b.center.z) * scale};
+}
+
 }  // namespace p3a::core

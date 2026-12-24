@@ -42,5 +42,8 @@ Box turned_about(const Box& b, const Vec3& pivot, float yaw);
 bool boxes_meet(const Box& a, const Box& b);
 // The point of the box nearest `p` (p itself when the box holds it): where a sound from a large thing comes from.
 Vec3 box_nearest(const Box& b, const Vec3& p);
+// Where to hear and measure a field interaction from. A talk trigger uses its real
+// radius, including on a diagonal. Inside the trigger the result is p itself.
+Vec3 trigger_nearest(const Box& b, const Vec3& p);
 
 }  // namespace p3a::core

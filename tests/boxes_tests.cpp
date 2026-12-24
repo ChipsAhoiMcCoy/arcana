@@ -167,6 +167,24 @@ TEST_CASE("boxes_meet: the strike's reach against a breakable") {
   CHECK_FALSE(boxes_meet(strike, Box{Vec3{-84, 105, 0}, Vec3{40, 40, 75}, 0}));
 }
 
+TEST_CASE("interaction distance: a talk sphere reaches into sonar range before its centre") {
+  const Box talk{{686, -2300, -4}, {84, 84, 84}, 0, 120};
+  const Vec3 square{-135, -1590, 87};
+  const Vec3 near = trigger_nearest(talk, square);
+  CHECK(dist3(square, talk.center) > 1000);
+  CHECK(dist3(square, near) < 1000);
+  CHECK(dist3(near, talk.center) == doctest::Approx(120.0f));
+  CHECK(dist3(square, near) == doctest::Approx(dist3(square, talk.center) - 120.0f));
+  CHECK(dist3(talk.center, trigger_nearest(talk, talk.center)) == 0);
+}
+
+TEST_CASE("interaction distance: a wide exit reaches past the scan's look-ahead") {
+  const Box exit{{1670, -1710, 95}, {80, 1055, 100}, 90};
+  const Vec3 street{755, -1350, 87};
+  CHECK(dist3(street, exit.center) > 800);
+  CHECK(dist3(street, trigger_nearest(exit, street)) == doctest::Approx(280.0f));
+}
+
 TEST_CASE("box_nearest: the side, the corner, and inside") {
   Box b{Vec3{0, 0, 0}, Vec3{400, 50, 100}, 0};   // a long counter, 8 m by 1 m
   Vec3 n = box_nearest(b, Vec3{300, 200, 0});   // beside its far end: straight across, not to the middle

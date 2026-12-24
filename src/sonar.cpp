@@ -332,7 +332,7 @@ void tick() {
   for (const Source& s : g_sources) {
     if (!s.obj.resolve()) continue;
     const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
-    items.push_back({(unsigned)s.obj.index, d, s.kind, s.selected, any_distance || s.kind == (int)SonarCue::Event});
+    items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
   for (const auto& item : items) nearest = std::min(nearest, item.dist);
@@ -390,8 +390,7 @@ void selected(const poi::Poi& p) {
 std::vector<poi::Poi> stick_points() {
   auto points = poi::scan();
   if (!settings::on(settings::Sonar)) return points;
-  // The list can be set shorter than the sonar. Include audible near edges too,
-  // without inheriting the ambient mixer's limit on simultaneous voices.
+  // The list can be set shorter than the sonar. Include points within sonar range too.
   auto include = [&](poi::Poi& p) {
     if (std::none_of(points.begin(), points.end(), [&](const auto& q) { return q.obj == p.obj; }))
       points.push_back(std::move(p));
@@ -401,8 +400,8 @@ std::vector<poi::Poi> stick_points() {
   if (settings::get(settings::SonarScope) == settings::ScopeSelected) {
     poi::Poi sel;
     if (poi::selected(sel) && cue_of(sel.kind) >= 0) include(sel);
-  } else if (range + kLookAheadCm > settings::get(settings::PoiRange) * 100.0f) {
-    for (auto& p : poi::scan(range + kLookAheadCm, true))
+  } else if (range > settings::get(settings::PoiRange) * 100.0f) {
+    for (auto& p : poi::scan(range, true))
       if (p.dist <= range || p.kind == poi::Kind::Event) include(p);
   }
   if (points.size() == listed) return points;
