@@ -4,3 +4,6 @@ Output device	Périphérique de sortie
 Windows default	Par défaut sous Windows
 Unavailable. Using Windows default.	Indisponible. Utilisation du périphérique par défaut de Windows.
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Périphérique utilisé par Arcana pour les sons et les descriptions enregistrées. Le jeu et le lecteur d’écran conservent leurs propres périphériques.
+Opens a list where you can adjust each sonar sound separately.	Ouvre une liste pour régler séparément chaque son du sonar.
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	Les flèches haut et bas choisissent un son, les flèches gauche et droite règlent son volume. Échap revient au sonar.
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	Haut et bas choisissent un son, gauche et droite règlent son volume. B revient au sonar.

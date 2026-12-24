@@ -139,7 +139,7 @@ F1 always gives the current screen's keys. These are not described elsewhere her
 
 F2 (or triggers + View) opens the settings from anywhere; the game's Config screen lists them too. The game gets none of your keys while they are open, and while you are exploring it stands still, as under the camp menu: Shadows, characters and the field's sounds wait until you close the settings.
 
-They work like any other menu: up and down choose (at either end a further press repeats the row), Home and End jump, left and right change the value (every row runs from off, or its least, at the left to on, or its most, at the right), Space or Enter (A) steps through values, F1 (Menu) reads these keys, and Escape, Backspace or F2 (B or View) closes (on the Mod keys page, Escape, Backspace and B go back to the settings). Tab and Shift+Tab (Page Down / Page Up, RB / LB) switch category, wrapping. Each row says what it does after its name, value and position. Changes are saved at once to `%LOCALAPPDATA%\Arcana\settings.ini`. The menu plays the game's own menu sounds.
+They work like any other menu: up and down choose (at either end a further press repeats the row), Home and End jump, left and right change the value (every row runs from off, or its least, at the left to on, or its most, at the right), Space or Enter (A) steps through values, F1 (Menu) reads these keys, and Escape, Backspace or F2 (B or View) closes (in Mod keys and Sonar volumes, Escape, Backspace and B return to the parent row). Tab and Shift+Tab (Page Down / Page Up, RB / LB) switch category, wrapping. Each row says what it does after its name, value and position. Changes are saved at once to `%LOCALAPPDATA%\Arcana\settings.ini`. The menu plays the game's own menu sounds.
 
 Always on, with no setting: always dash outside Tartarus, the Shadow alerts and the Shadow sight in Tartarus, sounds behind you played lower (in top-down mode, from the south), and keeping your heading through passages (see Top-down exploration).
 
@@ -157,6 +157,11 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 - Plays: the selected point only (at any distance), the list's category only, or everything nearby
 - Range: 10 meters by default. Choose 5, 10, 15, 20, 30 or 40. Sonar uses the exact distance. At 10 meters a point still sounds. Just beyond that it goes quiet, even if the list rounds the distance to 10 meters. Events and selected-only guidance still sound at any distance.
 - Exits (including doors and stairs), NPCs, Shops, Objects, Events, Twilight Fragments: off, on, each kind on its own. Changing one plays its sound
+- **Sonar volumes** opens with Space, Enter or controller A. Use Up and Down to choose a sound. Escape, Backspace or B returns to this row.
+
+Set separate levels for Exits (including doors), NPCs, Shops, Objects, Events, Twilight Fragments and Stairs to another floor. Each starts at 100 percent of the overall Sonar volume. Left and Right change it in steps of 10 percent and play a preview. For example, at 50 percent for Sonar and 60 percent for NPCs, the whistle plays at 30 percent before Master and distance adjustments.
+
+Zero silences that sound in the field, when focusing a point and in Sound test. The route ping still plays. The Exits switch under Sonar still controls both doors and stairs for background sonar.
 
 **Tartarus**
 
@@ -196,12 +201,6 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 - **Output device** starts on Windows default. Use Left and Right to choose a playback device by name. A tick plays on the new device at the Shadow sounds volume. This routes Arcana’s sounds and recorded movie descriptions together. Game audio, including the game’s menu sounds, and screen reader speech keep their own outputs.
 
 If the selected device is unavailable, Arcana uses the Windows default and remembers your choice. If you stream, check the Output device row before going live. After reconnecting a device, reopen F2 to refresh the list and try the saved device again.
-
-**Sonar volumes**
-
-Set separate levels for Exits (including doors), NPCs, Shops, Objects, Events, Twilight Fragments and Stairs to another floor. Each starts at 100 percent of the overall Sonar volume. Left and Right change it in steps of 10 percent and play a preview. For example, at 50 percent for Sonar and 60 percent for NPCs, the whistle plays at 30 percent before Master and distance adjustments.
-
-Zero silences that sound in the field, when focusing a point and in Sound test. The route ping still plays. The Exits switch under Sonar still controls both doors and stairs for background sonar.
 
 **Controls and help**
 

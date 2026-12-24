@@ -4,3 +4,6 @@ Output device	출력 장치
 Windows default	Windows 기본 장치
 Unavailable. Using Windows default.	사용할 수 없습니다. Windows 기본 장치를 사용합니다.
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana의 효과음과 녹음된 음성 해설을 재생할 장치입니다. 게임과 화면 읽기 프로그램의 출력 장치는 그대로 유지됩니다.
+Opens a list where you can adjust each sonar sound separately.	소나 소리마다 음량을 따로 조절할 수 있는 목록을 엽니다.
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	위아래 방향키로 소리를 선택하고 좌우 방향키로 음량을 조절합니다. Escape로 소나로 돌아갑니다.
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	위아래로 소리를 선택하고 좌우로 음량을 조절합니다. B로 소나로 돌아갑니다.

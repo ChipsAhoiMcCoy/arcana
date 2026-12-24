@@ -4,3 +4,6 @@ Output device	Ausgabegerät
 Windows default	Windows-Standardgerät
 Unavailable. Using Windows default.	Nicht verfügbar. Das Windows-Standardgerät wird verwendet.
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Hier spielt Arcana Töne und aufgezeichnete Beschreibungen ab. Spiel und Screenreader verwenden weiterhin ihre eigenen Ausgabegeräte.
+Opens a list where you can adjust each sonar sound separately.	Öffnet eine Liste, in der du die Lautstärke jedes Sonartons einzeln einstellen kannst.
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	Pfeil hoch und runter wählen einen Ton, Pfeil links und rechts ändern die Lautstärke. Escape führt zurück zum Sonar.
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	Hoch und runter wählen einen Ton, links und rechts ändern die Lautstärke. B führt zurück zum Sonar.

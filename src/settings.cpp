@@ -33,6 +33,7 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace p3a::settings {
@@ -46,10 +47,11 @@ enum class Unit { Toggle, Meters, Percent, Milliseconds, Choice, Output };
 // movies for a category of their own, Audio description; Dialogue keeps the game's lines.
 // 2026-11-30 (the user's call, as options left): Tartarus's own rows and the battle's in categories of their own, the
 // volumes after the descriptions; Sound went with its last row.
-enum Category { CatExploring, CatSonar, CatTartarus, CatBattle, CatDialogue, CatDescription, CatVolume, CatSonarVolumes, CatControls, CatLanguage, CatUpdates, CatCount };
+enum Category { CatExploring, CatSonar, CatTartarus, CatBattle, CatDialogue, CatDescription, CatVolume, CatControls, CatLanguage, CatUpdates,
+                CatCount, CatSonarVolumes };   // after CatCount: a separate page, outside the Tab order
 static const strings::Tr kCategoryNames[CatCount] = {strings::kCatExploring, strings::kCatSonar, strings::kTartarus, strings::kBattle,
                                                      strings::kCatDialogue, strings::kCatDescription, strings::kCatVolume,
-                                                     strings::kCatSonarVolumes, strings::kCatControls, strings::kCatLanguage, strings::kCatUpdates};
+                                                     strings::kCatControls, strings::kCatLanguage, strings::kCatUpdates};
 struct Def {
   const char* key; strings::Tr name;
   Category cat;        // where the menu lists it
@@ -275,8 +277,8 @@ static std::string label(Id id) {
   }
 }
 
-// ---- the menu, on core/navigator like every bespoke menu: one item per option in its category, "Mod keys" (reads
-// the mod's keys) last. The navigator owns focus, positions and edges; Left/Right
+// ---- the menu, on core/navigator like every bespoke menu: one item per option in its category.
+// The navigator owns focus, positions and edges. Left/Right
 // adjust the focused option (on_adjust), Space/Enter steps it on. It plays the game's own menu sounds (the camp menu's
 // open, close, cursor and confirm cues; Config's option cue on a change). Keys reach it through keys::set_modal. ----
 static bool g_open = false;
@@ -323,8 +325,39 @@ static void play_test(int i) {
   }
 }
 
-static void open_keys();
+static void add_options(ui::GraphBuilder& b, Category category) {
+  namespace k = ui::announcement_kinds;
+  for (int i = 0; i < Count; ++i) {
+    Id id = (Id)i;
+    if (kDefs[i].cat != category) continue;
+    auto v = std::make_shared<ui::NodeVtable>();
+    // What the setting does is read with the row, after its position (the user's call, 2026-11-11: no details
+    // keys in this menu).
+    v->announcements = {ui::NodeAnnouncement([id] { return std::string(kDefs[id].name); }, false, k::kLabel),
+                        ui::NodeAnnouncement([id] { return label(id); }, true, k::kValue),
+                        ui::NodeAnnouncement([id] { return keys::fill(kDefs[id].help.c_str()); }, false, k::kTooltip)};
+    v->on_adjust = [id](int sign, bool) { change(id, sign); };
+    v->on_activate = [id] { change(id, 0); };
+    v->state_text = [id] { return label(id); };
+    b.add_item(ui::ControlId::structural(kDefs[i].key), v);
+  }
+}
+
+struct SonarVolumesMenu : ui::Screen {
+  std::string_view key() const override { return "sonar_volumes"; }
+  std::string screen_name() const override { return strings::kSonarVolumes.c_str(); }
+  void build(ui::GraphBuilder& b) override {
+    b.begin_stop("sonar_volumes");
+    add_options(b, CatSonarVolumes);
+  }
+};
+static SonarVolumesMenu g_sonar_volumes;
+
+enum class Page { Main, Keys, SonarVolumes };
+
 struct Menu : ui::Screen {
+  Page requested = Page::Main;
+
   std::string_view key() const override { return "mod_settings"; }
   std::string screen_name() const override { return strings::kModSettings.c_str(); }
   bool wrap() const override { return true; }
@@ -347,26 +380,14 @@ struct Menu : ui::Screen {
           b.add_item(ui::ControlId::structural("update_notes"), n);
         }
       }
-      for (int i = 0; i < Count; ++i) {
-        Id id = (Id)i;
-        if (kDefs[i].cat != c) continue;
+      add_options(b, (Category)c);
+      if (c == CatSonar || c == CatControls) {
+        const bool sonar = c == CatSonar;
         auto v = std::make_shared<ui::NodeVtable>();
-        // What the setting does is read with the row, after its position (the user's call, 2026-11-11: no details
-        // keys in this menu).
-        v->announcements = {ui::NodeAnnouncement([id] { return std::string(kDefs[id].name); }, false, k::kLabel),
-                            ui::NodeAnnouncement([id] { return label(id); }, true, k::kValue),
-                            ui::NodeAnnouncement([id] { return keys::fill(kDefs[id].help.c_str()); }, false, k::kTooltip)};
-        v->on_adjust = [id](int sign, bool) { change(id, sign); };
-        v->on_activate = [id] { change(id, 0); };
-        v->state_text = [id] { return label(id); };
-        b.add_item(ui::ControlId::structural(kDefs[i].key), v);
-      }
-      if (c == CatControls) {
-        auto v = std::make_shared<ui::NodeVtable>();
-        v->announcements = {ui::NodeAnnouncement([] { return std::string(strings::kModKeys); }, false, k::kLabel),
-                            ui::NodeAnnouncement([] { return std::string(strings::kHelpModKeys); }, false, k::kTooltip)};
-        v->on_activate = [] { open_keys(); };
-        b.add_item(ui::ControlId::structural("mod_keys"), v);
+        v->announcements = {ui::NodeAnnouncement([sonar] { return std::string(sonar ? strings::kSonarVolumes : strings::kModKeys); }, false, k::kLabel),
+                            ui::NodeAnnouncement([sonar] { return std::string(sonar ? strings::kHelpSonarVolumes : strings::kHelpModKeys); }, false, k::kTooltip)};
+        v->on_activate = [this, sonar] { requested = sonar ? Page::SonarVolumes : Page::Keys; };
+        b.add_item(ui::ControlId::structural(sonar ? "sonar_volumes" : "mod_keys"), v);
       }
       b.pop_context();
     }
@@ -391,7 +412,6 @@ static Menu g_menu;
 // "Read all keys" first and "Reset all keys to default" last. Enter (A) on a binding waits for the next key: it takes
 // it (a binding already there trades keys with it), Escape (B) cancels, a key the game needs buzzes and waits on.
 // Delete (X) puts the focused one back on its own key. Escape (B) goes back to the settings, on Mod keys. ----
-enum class Page { Main, Keys };
 static Page g_page = Page::Main;
 static int g_capture = -1;   // the binding waiting for its new key, else -1
 constexpr int kCueBuzzer = 8;   // the game's refusal (a list entry that cannot be chosen; FUN_141286af0(8))
@@ -467,14 +487,6 @@ static ui::GraphNavigator& nav() {
   return n;
 }
 
-// One key through the navigator, then its pull (the navigator rebuilds and announces in ensure_focus).
-static void action(std::string_view a) {
-  g_move_from = nav().focused_id();
-  nav().on_action(a);
-  nav().ensure_focus();
-  g_move_from.reset();
-}
-
 static int held_mods() {
   int m = keys::None;
   if (GetKeyState(VK_SHIFT) & 0x8000) m |= keys::Shift;
@@ -483,26 +495,49 @@ static int held_mods() {
   return m;
 }
 
-static void open_keys() {
-  g_page = Page::Keys;
+static void open_page(Page page) {
+  g_page = page;
   g_capture = -1;
   voice::play_system_sound(voice::CueDecide);
-  nav().screen_closed(&g_keys_menu);   // every visit starts on its first row
-  nav().attach(&g_keys_menu);
+  ui::Screen* screen = &g_keys_menu;
+  if (page == Page::SonarVolumes) screen = &g_sonar_volumes;
+  nav().screen_closed(screen);   // every visit starts on its first row
+  nav().attach(screen);
   nav().settle_silently();
-  speech::speak(strings::kModKeys.c_str(), speech::Player);
+  speech::speak(screen->screen_name(), speech::Player);
   nav().announce_current();
 }
 
-// Back to the settings, on the Mod keys row (the navigator kept the settings' own focus).
-static void close_keys() {
+static void leave_page() {
   g_page = Page::Main;
   g_capture = -1;
+  nav().screen_closed(nav().screen());
+}
+
+// Restore the parent row the navigator kept while the submenu was open.
+static void back() {
+  if (g_page == Page::Main) { close(); return; }
+  leave_page();
   voice::play_system_sound(voice::CueCancel);
-  nav().screen_closed(&g_keys_menu);
   nav().attach(&g_menu);
   nav().settle_silently();
   nav().announce_current();
+}
+
+static void page_help() {
+  const auto& hint = g_page == Page::Keys ? strings::kModKeysPageKeys :
+                     g_page == Page::SonarVolumes ? strings::kSonarVolumeKeys : strings::kModSettingsKeys;
+  speech::speak(hint(), speech::Player);
+}
+
+// Finish the activation on the parent graph first. Otherwise its value feedback reads the new
+// page's first slider a second time, cutting off the title and row.
+static void action(std::string_view a) {
+  g_move_from = nav().focused_id();
+  nav().on_action(a);
+  if (g_menu.requested != Page::Main) open_page(std::exchange(g_menu.requested, Page::Main));
+  nav().ensure_focus();
+  g_move_from.reset();
 }
 
 static int focused_binding() {
@@ -554,13 +589,11 @@ static void capture_key(uint32_t vk, bool repeat) {
 static void on_key(uint32_t vk, bool repeat) {
   using namespace ui::ui_actions;
   if (g_capture >= 0) { capture_key(vk, repeat); return; }
-  // The settings key (F2, or where the player put it) closes the whole menu, from either page.
+  // The settings key (F2, or where the player put it) closes the whole menu, from any page.
   if (!repeat && keys::is_key("settings", vk, held_mods())) { close(); return; }
   if (g_page == Page::Keys) {
     switch (vk) {
-      case VK_ESCAPE: case VK_BACK: if (!repeat) close_keys(); return;
       case VK_DELETE: if (!repeat && focused_binding() >= 0) reset_one(focused_binding()); return;
-      case VK_F1: if (!repeat) speech::speak(strings::kModKeysPageKeys(), speech::Player); return;
       case VK_LEFT: case VK_RIGHT: return;
       default: break;
     }
@@ -576,8 +609,8 @@ static void on_key(uint32_t vk, bool repeat) {
     case VK_NEXT: action(Next); break;
     case VK_PRIOR: action(Prev); break;
     case VK_SPACE: case VK_RETURN: if (!repeat) action(Activate); break;
-    case VK_ESCAPE: case VK_BACK: if (!repeat) close(); break;
-    case VK_F1: if (!repeat) speech::speak(strings::kModSettingsKeys(), speech::Player); break;
+    case VK_ESCAPE: case VK_BACK: if (!repeat) back(); break;
+    case VK_F1: if (!repeat) page_help(); break;
     default: break;
   }
 }
@@ -595,10 +628,7 @@ static void on_pad(uint16_t button, bool repeat) {
   }
   if (g_page == Page::Keys) {
     switch (button) {
-      case XINPUT_GAMEPAD_B: if (!repeat) close_keys(); return;
-      case XINPUT_GAMEPAD_BACK: if (!repeat) close(); return;
       case XINPUT_GAMEPAD_X: if (!repeat && focused_binding() >= 0) reset_one(focused_binding()); return;
-      case XINPUT_GAMEPAD_START: if (!repeat) speech::speak(strings::kModKeysPageKeys(), speech::Player); return;
       case XINPUT_GAMEPAD_DPAD_LEFT: case XINPUT_GAMEPAD_DPAD_RIGHT: return;
       default: break;
     }
@@ -611,8 +641,9 @@ static void on_pad(uint16_t button, bool repeat) {
     case XINPUT_GAMEPAD_RIGHT_SHOULDER: action(Next); break;
     case XINPUT_GAMEPAD_LEFT_SHOULDER: action(Prev); break;
     case XINPUT_GAMEPAD_A: if (!repeat) action(Activate); break;
-    case XINPUT_GAMEPAD_B: case XINPUT_GAMEPAD_BACK: if (!repeat) close(); break;
-    case XINPUT_GAMEPAD_START: if (!repeat) speech::speak(strings::kModSettingsKeys(), speech::Player); break;
+    case XINPUT_GAMEPAD_B: if (!repeat) back(); break;
+    case XINPUT_GAMEPAD_BACK: if (!repeat) close(); break;
+    case XINPUT_GAMEPAD_START: if (!repeat) page_help(); break;
     default: break;
   }
 }
@@ -643,7 +674,7 @@ void close() {
   if (!g_open) return;
   g_open = false;
   g_capture = -1;
-  if (g_page == Page::Keys) { g_page = Page::Main; nav().screen_closed(&g_keys_menu); }
+  if (g_page != Page::Main) leave_page();
   screens::hold_pause(false);
   keys::set_modal(nullptr, nullptr);
   input::set_modal(false);
@@ -670,10 +701,10 @@ void install() {
     return dev::on_game([=] {
       for (int i = 0; i < Count; ++i) if (!key.empty() && key == kDefs[i].key) set((Id)i, v);
       if (op) open();
-      if (kp && g_open) open_keys();
+      if (kp && g_open && g_page == Page::Main) open_page(Page::Keys);
       if (vk && g_open) on_key(vk, false);
       if (cl) close();
-      std::string s = std::format("open={} page={} capture={} focus={}\n", g_open, g_page == Page::Keys ? "keys" : "main", g_capture, focused_key());
+      std::string s = std::format("open={} page={} capture={} focus={}\n", g_open, g_page == Page::Keys ? "keys" : g_page == Page::SonarVolumes ? "sonar_volumes" : "main", g_capture, focused_key());
       for (int i = 0; i < Count; ++i) s += std::format("{}={} ({})\n", kDefs[i].key, g_value[i], label((Id)i));
       return s;
     });

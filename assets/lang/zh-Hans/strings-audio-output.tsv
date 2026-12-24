@@ -4,3 +4,6 @@ Output device	输出设备
 Windows default	Windows 默认设备
 Unavailable. Using Windows default.	不可用。正在使用 Windows 默认设备。
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana 播放音效和录制的口述影像所用的设备。游戏和屏幕阅读器的输出设备保持不变。
+Opens a list where you can adjust each sonar sound separately.	打开列表，分别调节每种声呐声音的音量。
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	上下方向键选择声音，左右方向键调节音量。按 Escape 返回声呐。
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	上下选择声音，左右调节音量。按 B 返回声呐。

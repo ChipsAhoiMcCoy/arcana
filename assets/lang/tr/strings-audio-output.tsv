@@ -4,3 +4,6 @@ Output device	Çıkış aygıtı
 Windows default	Windows varsayılanı
 Unavailable. Using Windows default.	Kullanılamıyor. Windows'un varsayılan aygıtı kullanılıyor.
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana'nın sesleri ve kayıtlı betimlemeleri çaldığı aygıt. Oyun ve ekran okuyucu kendi aygıtlarını kullanmaya devam eder.
+Opens a list where you can adjust each sonar sound separately.	Her sonar sesini ayrı ayrı ayarlayabileceğiniz bir liste açar.
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	Yukarı ve aşağı ok tuşlarıyla sesi seçin, sol ve sağ ok tuşlarıyla ses düzeyini ayarlayın. Escape ile Sonar'a dönün.
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	Yukarı ve aşağı ile sesi seçin, sol ve sağ ile ses düzeyini ayarlayın. B ile Sonar'a dönün.

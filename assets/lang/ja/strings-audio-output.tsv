@@ -4,3 +4,6 @@ Output device	出力デバイス
 Windows default	Windows の既定のデバイス
 Unavailable. Using Windows default.	使用できません。Windows の既定のデバイスを使用しています。
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Arcana の効果音と録音済みの音声ガイドを再生するデバイスです。ゲーム音声とスクリーンリーダーの出力先は変わりません。
+Opens a list where you can adjust each sonar sound separately.	ソナーの音ごとに音量を調整できる一覧を開きます。
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	上下の矢印キーで音を選び、左右の矢印キーで音量を調整します。Escapeでソナーに戻ります。
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	上下で音を選び、左右で音量を調整します。Bでソナーに戻ります。

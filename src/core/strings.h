@@ -555,7 +555,10 @@ inline constexpr Hint kModSettingsKeys{"Up and down arrows choose, Tab and Shift
 inline constexpr Tr kCatExploring{"Exploring"};
 inline constexpr Tr kCatSonar{"Sonar"};
 inline constexpr Tr kCatVolume{"Volume"};
-inline constexpr Tr kCatSonarVolumes{"Sonar volumes"};
+inline constexpr Tr kSonarVolumes{"Sonar volumes"};
+inline constexpr Tr kHelpSonarVolumes{"Opens a list where you can adjust each sonar sound separately."};
+inline constexpr Hint kSonarVolumeKeys{"Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.",
+                                       "Up and down choose a sound, left and right adjust its volume. B goes back to Sonar."};
 inline constexpr Tr kCatDialogue{"Dialogue"};
 inline constexpr Tr kCatDescription{"Audio description"};
 inline constexpr Tr kCatControls{"Controls and help"};

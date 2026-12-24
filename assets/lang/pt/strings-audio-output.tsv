@@ -4,3 +4,6 @@ Output device	Dispositivo de saída
 Windows default	Padrão do Windows
 Unavailable. Using Windows default.	Indisponível. Usando o dispositivo padrão do Windows.
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Dispositivo em que o Arcana reproduz sons e descrições gravadas. O jogo e o leitor de tela continuam usando seus próprios dispositivos.
+Opens a list where you can adjust each sonar sound separately.	Abre uma lista para ajustar cada som do sonar separadamente.
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	As setas para cima e para baixo escolhem um som e as setas para a esquerda e para a direita ajustam o volume. Escape volta ao Sonar.
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	Cima e baixo escolhem um som e esquerda e direita ajustam o volume. B volta ao Sonar.

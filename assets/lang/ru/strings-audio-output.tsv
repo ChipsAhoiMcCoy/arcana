@@ -4,3 +4,6 @@ Output device	Устройство вывода
 Windows default	По умолчанию в Windows
 Unavailable. Using Windows default.	Недоступно. Используется устройство Windows по умолчанию.
 Where Arcana plays sounds and recorded descriptions. Game audio and screen reader speech stay on their own devices.	Устройство, на котором Arcana воспроизводит звуки и записанные описания. Игра и программа экранного доступа по-прежнему используют свои устройства.
+Opens a list where you can adjust each sonar sound separately.	Открывает список, в котором можно настроить громкость каждого звука сонара отдельно.
+Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.	Стрелки вверх и вниз выбирают звук, стрелки влево и вправо регулируют его громкость. Escape возвращает к настройкам сонара.
+Up and down choose a sound, left and right adjust its volume. B goes back to Sonar.	Вверх и вниз выбирают звук, влево и вправо регулируют его громкость. B возвращает к настройкам сонара.
