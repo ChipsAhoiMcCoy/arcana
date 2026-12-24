@@ -158,6 +158,7 @@ TEST_CASE("numbered_name: what stays one whole name") {
 TEST_CASE("check_kind: shops, doors and things by their name's row") {
   CHECK(check_kind(2) == CheckKind::Shop);          // Ramen Shop
   CHECK(check_kind(3101002) == CheckKind::Shop);
+  CHECK(check_kind(3101004) == CheckKind::Shop);    // Police Station
   CHECK(check_kind(1) == CheckKind::Door);          // Classroom Door
   CHECK(check_kind(10000207) == CheckKind::Door);   // Velvet Room in Fountain Square
   CHECK(check_kind(3101012) == CheckKind::Door);    // Door to Velvet Room in event copies
@@ -230,6 +231,10 @@ TEST_CASE("is_named: a prompt's label names a point of interest") {
 
 TEST_CASE("named_as_action: a way onward that says what you do, by its name's row") {
   CHECK(named_as_action(10000001, false));        // Go Elsewhere
+  CHECK(named_as_action(10009006, false));        // Enter Door
+  CHECK(named_as_action(10009007, false));        // Exit Door
+  CHECK(named_as_action(10009008, false));        // Proceed Onward
+  CHECK_FALSE(named_as_action(10000207, false));  // Velvet Room
   CHECK(named_as_action(10009017, false));        // Enter the Velvet Room
   CHECK_FALSE(named_as_action(10009003, false));  // Giant Device ...
   CHECK(named_as_action(10009003, true));         // ... Go to Another Floor once its flag is on

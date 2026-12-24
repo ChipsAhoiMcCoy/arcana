@@ -559,9 +559,7 @@ already its default	すでに初期設定です
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	上下の矢印キーで選択、Enterでキーを変更し、新しいキーを押します。Deleteでキーを初期設定に戻し、Escで設定に戻ります。
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	上下で選択、Aでキーを変更し、新しいキーをキーボードで押します。Xでキーを初期設定に戻し、Bで設定に戻ります。
 Exit	出口
-A way into another area.	別のエリアへの出入口。
-Door	扉
-A room's door. The same sound as an exit.	部屋の扉。出口と同じ音です。
+A door or a way into another area.	扉や別のエリアへの出入口。
 Person	人物
 Someone to talk to. A whistled note that rises and falls.	話せる相手。上がって下がる口笛の音。
 A shop or vendor. Two small bells struck together.	店や売り手。小さな鈴が二つ同時に鳴ります。
@@ -608,7 +606,6 @@ the list's category only	リストのカテゴリのみ
 the selected point only, at any distance	選んだ地点のみ、距離を問わず
 Range	範囲
 Exits	出口
-Doors	扉
 NPCs	NPC
 Shops	店
 Objects	もの

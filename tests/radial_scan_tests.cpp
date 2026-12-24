@@ -75,19 +75,20 @@ TEST_CASE("both triggers choose once per direction and releasing them resumes on
   for (int i = 0; i < 8; ++i) {
     float angle = std::remainder(i * 45.0f, 360.0f);
     CHECK(wheel.update(true, 1, angle) == Action::Choose);
-    CHECK(wheel.sector == i);
+    CHECK(wheel.sector == (i == 7 ? 0 : i));
     CHECK(wheel.update(true, 1, angle + 23) == Action::Hold);
     CHECK(wheel.update(true, 0.5f, angle + 22) == Action::Hold);
   }
   CHECK(wheel.update(false, 1, -45) == Action::Resume);
-  CHECK(wheel.sector == 7);
+  CHECK(wheel.sector == 0);
   CHECK(wheel.update(false, 1, -45) == Action::Scan);
   CHECK(wheel.update(false, 1, 90) == Action::Scan);
   CHECK(wheel.update(false, 0, 0) == Action::Idle);
   CHECK(wheel.update(false, 1, 45) == Action::Scan);
-  CHECK(wheel.sector == 7);
+  CHECK(wheel.sector == 0);
   CHECK(wheel.update(true, 1, -45) == Action::Choose);
-  CHECK(wheel.update(true, 1, 0) == Action::Choose);
+  CHECK(wheel.update(true, 1, 0) == Action::Hold);
+  CHECK(wheel.update(true, 1, -45) == Action::Hold);
   CHECK(wheel.sector == 0);
   CHECK(wheel.update(true, 0, 0) == Action::Idle);
   CHECK(wheel.update(false, 1, 0) == Action::Scan);
@@ -95,9 +96,10 @@ TEST_CASE("both triggers choose once per direction and releasing them resumes on
 
 TEST_CASE("the last spoken sector survives either release order and the next gesture starts fresh") {
   using Action = ScanWheel::Action;
-  for (int sector = 0; sector < 8; ++sector) {
+  for (int direction = 0; direction < 8; ++direction) {
+    const int sector = direction == 7 ? 0 : direction;
     ScanWheel wheel;
-    const float angle = sector * 45.0f;
+    const float angle = direction * 45.0f;
     CHECK(wheel.update(true, 1, angle) == Action::Choose);
     // The stick's new direction aims the scan, without silently changing category.
     CHECK(wheel.update(false, 1, angle + 45) == Action::Resume);
@@ -116,13 +118,19 @@ TEST_CASE("the last spoken sector survives either release order and the next ges
 
 TEST_CASE("wheel and review categories include stairways, fragments and marked objectives") {
   using namespace p3a::poi;
-  const Kind kinds[] = {Kind::Exit, Kind::Thing, Kind::Event, Kind::Enemy, Kind::Person, Kind::Shop, Kind::Door};
+  const Kind kinds[] = {Kind::Exit, Kind::Thing, Kind::Event, Kind::Enemy, Kind::Person, Kind::Shop};
+  static_assert(std::size(kinds) == (int)Cat::Count);
   for (int i = 0; i < (int)Cat::Count; ++i) {
     CHECK(in_category(kinds[i], false, Cat::All));
     for (int j = 0; j < (int)Cat::Count; ++j) CHECK(in_category(kinds[i], false, (Cat)j) == (i == j));
   }
   CHECK(in_category(Kind::Way, false, Cat::Exits));
   CHECK(in_category(Kind::Fragment, false, Cat::Things));
-  CHECK(in_category(Kind::Door, true, Cat::Doors));
+  CHECK(review_kind(Kind::Door) == Kind::Exit);
+  CHECK(review_kind(Kind::Shop) == Kind::Shop);
+  CHECK(in_category(Kind::Door, false, Cat::Exits));
+  CHECK(in_category(Kind::Door, true, Cat::Exits));
+  CHECK_FALSE(in_category(Kind::Door, false, Cat::Things));
+  CHECK_FALSE(in_category(Kind::Shop, false, Cat::Exits));
   CHECK(in_category(Kind::Door, true, Cat::Events));
 }

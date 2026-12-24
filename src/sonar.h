@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "core/sonar_cues.h"
 #include "poi.h"
 #include "settings.h"
 
@@ -34,9 +35,9 @@ void ping(const poi::Poi& p);
 // The settings menu changed `id`: the sound that shows the change (a kind's own, or one at the new volume), played
 // straight ahead. False when the option has no sound to show.
 bool preview(settings::Id id);
-// The settings menu's sound test: kind 0 exit, 1 door, 2 person, 3 shop, 4 object, 5 event, 6 fragment, from ahead
+// The settings menu's sound test: in SonarCue order followed by stairs, from ahead
 // or from behind (lower when that setting is on), on the sonar's volume.
 void demo(int kind, bool behind = false);
-inline constexpr int kDemoStairs = 7;   // demo's kind for a stairway to another floor (after the seven sonar kinds)
+inline constexpr int kDemoStairs = (int)core::SonarCue::Count;
 void install();                    // dev route /sonar
 }  // namespace p3a::sonar

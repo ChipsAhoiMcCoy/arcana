@@ -378,7 +378,6 @@ void finish(std::vector<float>& v, int rate, float room_mix) {
 
 std::vector<float> raw(SonarCue cue, int rate, bool brief) {
   switch (cue) {
-    case SonarCue::Door:
     case SonarCue::Exit: return exit_cue(rate, brief);
     case SonarCue::Person: return person_cue(rate, brief);
     case SonarCue::Shop: return shop_cue(rate, brief);

@@ -4,7 +4,7 @@
 
 ### Added
 
-- Hold both triggers and turn the right stick to filter the scan by category. You’ll hear a menu tick for available targets or a buzzer and “empty” for an empty category. Release the triggers to scan immediately with the stick still tilted. Up chooses All. Each new map starts on All. The D-pad list and background sonar are unchanged.
+- Hold both triggers and turn the right stick to filter the scan by category. You’ll hear a menu tick for available targets or a buzzer and “empty” for an empty category. Release the triggers to scan immediately with the stick still tilted. Up chooses All. Each new map starts on All. This filter leaves the D-pad list and background sonar independent.
 
 - Arcana reads each emoji by name in mail and dialogue, including repeated emoji. To skip them all, turn off Read emoji under Dialogue in F2 settings.
 
@@ -18,6 +18,9 @@
 
 ### Changed
 
+- Doors are now part of Exits. Press 1 to cycle through exits and doors together, including the Velvet Room in both stories and Monad passages. The Police Station stays under Shops on 6. Key 7 is free.
+- On the right stick, up-left and up both select All. The other directions stay the same. The Exits sonar setting and Sound Test entry now cover doors too.
+
 - When you use RT on a right-stick target or press Shift+Period, Arcana skips the extra “Talk” or “Check” announcement as it activates the target. Walking there without activating it still reads the prompt.
 
 - Extended movie descriptions fade out and back in more gradually. Pressing Enter, Space or controller A to continue plays the same sound as in a 3D scene.
@@ -29,6 +32,8 @@
 - The People category is now called NPCs in the list, key help and sonar settings. It stays on 5.
 
 ### Fixed
+
+- Monad passage prompts read “Enter Door” and “Exit Door” without an extra “Check” before the action.
 
 - New interaction prompts interrupt speech immediately as you walk. When you move from one person to another, you hear the current prompt without waiting for earlier names to finish.
 
@@ -55,7 +60,6 @@
 - In Monad Passages, Events (3) now lists the unbeaten boss in your current section as "Large Shadow".
 
 - At Monad Passages, the list, right stick and sonar now follow your current section. Exits on the other side of a door could be announced with a "No path" sound. Auto-walk can also approach Tartarus stairs from the front when the route to their center stops at a wall.
-- Doors now make the same sound as exits. Each category still has its own sonar setting. The Velvet Room entrance is under Doors at Paulownia Mall, in Tartarus and in Episode Aigis.
 - You can hear the Velvet Room entrance and Elizabeth from Fountain Square as soon as they come within sonar range.
 - Sonar plays every point in range, including every nearby person and shop. The previous limits of four sounds overall and two of each kind could silence nearby points. The list, right stick and sonar now check range at the nearest edge of doorways, counters and people’s talk areas.
 - Battle announcements now distinguish "Null", "Repel" and "Drain" for each target. A reflected attack announces "Repel" before the result on the attacker. Previously you could hear only "Block", "Miss" or the damage coming back.

@@ -5,7 +5,7 @@ namespace p3a::settings {
 // mod settings menu that changes them: F2, or both triggers and View on a controller (the game's Config keys say so).
 // A new option: an Id here (in the menu's order: the table follows it), a row in settings.cpp's table, its name in strings.h, and its README line.
 enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
-          Sonar, SonarScope, SonarRange, SonarExits, SonarDoors, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
+          Sonar, SonarScope, SonarRange, SonarExits, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles, ReadEmoji,

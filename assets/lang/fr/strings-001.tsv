@@ -559,9 +559,7 @@ already its default	déjà par défaut
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Flèches haut et bas pour choisir, Entrée change la touche : appuyez ensuite sur la nouvelle. Suppr remet une touche par défaut, Échap revient aux options.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Haut et bas pour choisir, A change la touche : appuyez ensuite sur la nouvelle au clavier. X remet une touche par défaut, B revient aux options.
 Exit	Sortie
-A way into another area.	Un passage vers une autre zone.
-Door	Porte
-A room's door. The same sound as an exit.	La porte d’une pièce. Même son que pour une sortie.
+A door or a way into another area.	Une porte ou un passage vers une autre zone.
 Person	Personne
 Someone to talk to. A whistled note that rises and falls.	Quelqu'un à qui parler. Une note sifflée qui monte et descend.
 A shop or vendor. Two small bells struck together.	Une boutique ou un vendeur. Deux petites clochettes frappées ensemble.
@@ -608,7 +606,6 @@ the list's category only	seulement la catégorie de la liste
 the selected point only, at any distance	seulement le point sélectionné, à n'importe quelle distance
 Range	Portée
 Exits	Sorties
-Doors	Portes
 NPCs	PNJ
 Shops	Boutiques
 Objects	Objets

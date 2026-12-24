@@ -84,9 +84,13 @@ ScanWheel::Action ScanWheel::update(bool layer, float radius, float angle) {
     choosing = false;
     return Action::Idle;
   }
-  if (choosing && separation(angle, sector * 45.0f) <= 26.0f) return Action::Hold;
+  // Keep the original directions and extend All over the former Doors sector.
+  // Crossing between up and up-left must not repeat the announcement.
+  if (choosing && (separation(angle, sector * 45.0f) <= 26.0f ||
+                   (sector == 0 && separation(angle, -45.0f) <= 26.0f))) return Action::Hold;
   choosing = true;
-  sector = compass_point(angle);
+  const int direction = compass_point(angle);
+  sector = direction == 7 ? 0 : direction;
   return Action::Choose;
 }
 }  // namespace p3a::core

@@ -559,9 +559,7 @@ already its default	ya tiene su valor predeterminado
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Las flechas arriba y abajo eligen, Enter cambia la tecla: luego pulsa la nueva. Supr devuelve una tecla a su valor predeterminado, Escape vuelve a la configuración.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Arriba y abajo eligen, A cambia la tecla: luego pulsa la nueva en el teclado. X devuelve una tecla a su valor predeterminado, B vuelve a la configuración.
 Exit	Salida
-A way into another area.	Un paso a otra zona.
-Door	Puerta
-A room's door. The same sound as an exit.	La puerta de una sala. Suena igual que una salida.
+A door or a way into another area.	Una puerta o un paso a otra zona.
 Person	Persona
 Someone to talk to. A whistled note that rises and falls.	Alguien con quien hablar. Una nota silbada que sube y baja.
 A shop or vendor. Two small bells struck together.	Una tienda o un vendedor. Dos campanillas que suenan juntas.
@@ -608,7 +606,6 @@ the list's category only	solo la categoría de la lista
 the selected point only, at any distance	solo el punto seleccionado, a cualquier distancia
 Range	Alcance
 Exits	Salidas
-Doors	Puertas
 NPCs	PNJ
 Shops	Tiendas
 Objects	Objetos

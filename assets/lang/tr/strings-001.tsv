@@ -559,9 +559,7 @@ already its default	zaten varsayılanı
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Yukarı ve aşağı ok tuşları seçer, Enter tuşu değiştirir: ardından yenisine bas. Delete bir tuşu varsayılanına döndürür, Escape ayarlara geri döner.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Yukarı ve aşağı seçer, A tuşu değiştirir: ardından klavyede yenisine bas. X bir tuşu varsayılanına döndürür, B ayarlara geri döner.
 Exit	Çıkış
-A way into another area.	Başka bir bölgeye giden yol.
-Door	Kapı
-A room's door. The same sound as an exit.	Bir odanın kapısı. Çıkışla aynı sesi çıkarır.
+A door or a way into another area.	Bir kapı veya başka bir alana geçiş.
 Person	Kişi
 Someone to talk to. A whistled note that rises and falls.	Konuşulacak biri. Yükselip alçalan ıslık sesli bir nota.
 A shop or vendor. Two small bells struck together.	Bir dükkan ya da satıcı. Birlikte çalınan iki küçük çan.
@@ -608,7 +606,6 @@ the list's category only	yalnızca listenin kategorisi
 the selected point only, at any distance	yalnızca seçili nokta, her mesafede
 Range	Menzil
 Exits	Çıkışlar
-Doors	Kapılar
 NPCs	NPC’ler
 Shops	Dükkanlar
 Objects	Nesneler

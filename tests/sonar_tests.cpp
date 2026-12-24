@@ -26,8 +26,9 @@ std::map<unsigned, int> counts(const std::vector<Fired>& fired) {
 TEST_CASE("sonar: the Velvet Room door and Elizabeth sound from the crowded approach in Fountain Square") {
   // Three shops, stairs and the bulletin board are also in range before the alley transition.
   std::vector<SonarField::Item> items = {
-    {1, 3.8f, 3}, {2, 5.3f, 7}, {3, 6.0f, 3}, {4, 7.6f, 3}, {5, 9.4f, 4},
-    {6, 9.6f, 1}, {7, 10.0f, 2}, {8, 10.1f, 3}
+    {1, 3.8f, (int)SonarCue::Shop}, {2, 5.3f, (int)SonarCue::Count}, {3, 6.0f, (int)SonarCue::Shop},
+    {4, 7.6f, (int)SonarCue::Shop}, {5, 9.4f, (int)SonarCue::Thing}, {6, 9.6f, (int)SonarCue::Exit},
+    {7, 10.0f, (int)SonarCue::Person}, {8, 10.1f, (int)SonarCue::Shop}
   };
   SonarField::choose(items, 10);
   SonarField field;
@@ -37,7 +38,7 @@ TEST_CASE("sonar: the Velvet Room door and Elizabeth sound from the crowded appr
 }
 
 TEST_CASE("sonar: all nearby people sound, with distant events and selected-only guidance") {
-  std::vector<SonarField::Item> items = {{1, 2, 2}, {2, 1, 2}, {3, 50, 5, true}, {4, 4, 2}, {5, 11, 2}};
+  std::vector<SonarField::Item> items = {{1, 2, 1}, {2, 1, 1}, {3, 50, 4, true}, {4, 4, 1}, {5, 11, 1}};
   SonarField::choose(items, 10);
   SonarField field;
   auto heard = counts(run(field, items, 5.0));
@@ -249,17 +250,11 @@ TEST_CASE("signal cues: the Shadow's growl is carried where ears and small headp
   CHECK(share_above(signal_cue(SignalCue::Shadow, rate), 400.0, rate) > 0.5);
 }
 
-TEST_CASE("sonar cues: only doors and exits share a sample and the same fallback sound") {
-  const int rate = 48000;
-  CHECK(sonar_sound((int)SonarCue::Door) == (int)SonarCue::Exit);
-  CHECK(sonar_sound((int)SonarCue::Count) == (int)SonarCue::Count);   // stairs
+TEST_CASE("sonar cues: each remaining sound is distinct") {
   for (int a = 0; a < (int)SonarCue::Count; ++a)
-    for (int b = a + 1; b < (int)SonarCue::Count; ++b) {
-      const bool shared = a == (int)SonarCue::Exit && b == (int)SonarCue::Door;
-      CHECK((sonar_sound(a) == sonar_sound(b)) == shared);
+    for (int b = a + 1; b < (int)SonarCue::Count; ++b)
       for (bool brief : {false, true})
-        CHECK((sonar_cue((SonarCue)a, rate, brief) == sonar_cue((SonarCue)b, rate, brief)) == shared);
-    }
+        CHECK(sonar_cue((SonarCue)a, 48000, brief) != sonar_cue((SonarCue)b, 48000, brief));
 }
 
 TEST_CASE("file cues: the file's silence cut, clean ends, the common loudness; the brief form fits the fastest rhythm") {

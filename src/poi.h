@@ -38,7 +38,7 @@ std::string scan_name(const Poi& p);                    // the name and any curr
 std::string describe(const Poi& p);                     // "Iwatodai Station, 6 meters, 2 o'clock"; a state after the name
 
 // The selection the review keys walk: next/previous within the current category (nearest first), categories cycle
-// Exits -> Objects -> Events -> Shadows -> NPCs -> Shops -> Doors, skipping empty ones. selected() re-resolves the object every call.
+// Exits -> Objects -> Events -> Shadows -> NPCs -> Shops, skipping empty ones. selected() re-resolves the object every call.
 void next(int delta);
 void next_category(int delta);   // selects and speaks the new category's nearest
 void announce_list();            // the current category (or the next with something): the selection still in it, else its nearest
@@ -47,7 +47,7 @@ bool selected(Poi& out);
 // the next ones move by dir while the selection is still this list's. Said as the list says it; its category becomes
 // the list's. Out of the field or with nothing near, that is said.
 void cycle_nearest(int dir);
-// One category (0 Exits .. 6 Doors, as next_category orders them): the first press selects its nearest (dir < 0: its
+// One category (0 Exits .. 5 Shops, as next_category orders them): the first press selects its nearest (dir < 0: its
 // farthest), the next ones move by dir while the selection is in it. Its name is not said; an empty one says so.
 void cycle_category(int cat, int dir);
 bool in_selected_category(const Poi& p);   // p belongs to the category the review keys are on

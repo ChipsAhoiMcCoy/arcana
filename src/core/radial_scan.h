@@ -10,7 +10,7 @@ int scan_pick(std::span<const float> centers, float angle, int current = -1);
 
 inline constexpr float kScanDeadzone = 0.55f;
 
-// The eight compass points in order, starting with All and then the seven list categories.
+// Up and up-left select All. The other six directions follow the list clockwise from up-right.
 struct ScanWheel {
   // Resume is the first scan on leaving the layer with the stick still tilted.
   enum class Action { Idle, Choose, Hold, Resume, Scan };

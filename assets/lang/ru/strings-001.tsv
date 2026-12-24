@@ -559,9 +559,7 @@ already its default	уже по умолчанию
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Стрелки вверх и вниз выбирают, Enter меняет клавишу: затем нажмите новую. Delete возвращает клавишу по умолчанию, Esc возвращает к настройкам.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Вверх и вниз выбирают, A меняет клавишу: затем нажмите новую на клавиатуре. X возвращает клавишу по умолчанию, B возвращает к настройкам.
 Exit	Выход
-A way into another area.	Путь в другую местность.
-Door	Дверь
-A room's door. The same sound as an exit.	Дверь в комнату. Звук такой же, как у выхода.
+A door or a way into another area.	Дверь или проход в другую зону.
 Person	Человек
 Someone to talk to. A whistled note that rises and falls.	Тот, с кем можно поговорить. Свист, который поднимается и опускается.
 A shop or vendor. Two small bells struck together.	Магазин или продавец. Два маленьких колокольчика, звенящих вместе.
@@ -608,7 +606,6 @@ the list's category only	только категория списка
 the selected point only, at any distance	только выбранная точка, на любом расстоянии
 Range	Дальность
 Exits	Выходы
-Doors	Двери
 NPCs	НИП
 Shops	Магазины
 Objects	Объекты

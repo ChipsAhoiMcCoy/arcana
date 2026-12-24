@@ -53,12 +53,14 @@ static std::string verb_for(const std::string& label, WeakObj* of = nullptr) {
     // ("Enter the Velvet Room", "Go Elsewhere", "Head Up") and a thing that is not an area change (Tartarus' "Giant
     // Device", a hit of type Normal under the same icon) stand alone: "Go to: Giant Device" and "Go to: Enter the
     // Velvet Room" read oddly (the user's call, 2026-11-09).
-    if (icon == "Goto") {
-      bool area_change = enum_prop_name(a, "mType_") == "AreaChange";
+    // Monad entrances and returns carry the Check icon even when their label
+    // is already an action ("Enter Door", "Exit Door").
+    if (icon == "Goto" || (icon == "Check" && review_kind(p.kind) == Kind::Exit)) {
       bool name2 = false;
       const int idx = get<int32_t>(a, "mNameIndex_", -1);
       kin_name({"DT_FldDailyHitName", "DT_FldDungeonHitName"}, idx, &name2);
-      return area_change && !named_as_action(idx, name2) ? strings::kVerbGoTo.c_str() : "";
+      if (named_as_action(idx, name2)) return {};
+      if (icon == "Goto") return enum_prop_name(a, "mType_") == "AreaChange" ? strings::kVerbGoTo.c_str() : "";
     }
     if (icon == "Speak") return strings::kVerbTalk.c_str();
     if (icon == "Listen") return strings::kVerbListen.c_str();

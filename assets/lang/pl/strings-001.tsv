@@ -559,9 +559,7 @@ already its default	już jest domyślny
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Strzałki w górę i w dół wybierają, Enter zmienia klawisz: potem naciśnij nowy. Delete przywraca klawisz domyślny, Escape wraca do ustawień.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Góra i dół wybierają, A zmienia klawisz: potem naciśnij nowy na klawiaturze. X przywraca klawisz domyślny, B wraca do ustawień.
 Exit	Wyjście
-A way into another area.	Przejście do innego obszaru.
-Door	Drzwi
-A room's door. The same sound as an exit.	Drzwi do pokoju. Taki sam dźwięk jak przy wyjściu.
+A door or a way into another area.	Drzwi lub przejście do innego obszaru.
 Person	Osoba
 Someone to talk to. A whistled note that rises and falls.	Ktoś, z kim można porozmawiać. Gwizdany ton, który wznosi się i opada.
 A shop or vendor. Two small bells struck together.	Sklep lub sprzedawca. Dwa małe dzwonki uderzone o siebie.
@@ -608,7 +606,6 @@ the list's category only	tylko kategorię listy
 the selected point only, at any distance	tylko wybrany punkt, z dowolnej odległości
 Range	Zasięg
 Exits	Wyjścia
-Doors	Drzwi
 NPCs	NPC
 Shops	Sklepy
 Objects	Obiekty

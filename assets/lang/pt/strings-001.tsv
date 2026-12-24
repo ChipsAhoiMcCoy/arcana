@@ -559,9 +559,7 @@ already its default	já está no padrão
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Setas para cima e para baixo escolhem, Enter muda a tecla: depois pressione a nova. Delete devolve uma tecla ao padrão, Esc volta às configurações.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Cima e baixo escolhem, A muda a tecla: depois pressione a nova no teclado. X devolve uma tecla ao padrão, B volta às configurações.
 Exit	Saída
-A way into another area.	Uma passagem para outra área.
-Door	Porta
-A room's door. The same sound as an exit.	A porta de um cômodo. O mesmo som de uma saída.
+A door or a way into another area.	Uma porta ou passagem para outra área.
 Person	Pessoa
 Someone to talk to. A whistled note that rises and falls.	Alguém com quem conversar. Um assobio que sobe e desce.
 A shop or vendor. Two small bells struck together.	Uma loja ou vendedor. Dois sininhos tocados juntos.
@@ -608,7 +606,6 @@ the list's category only	só a categoria da lista
 the selected point only, at any distance	só o ponto selecionado, a qualquer distância
 Range	Alcance
 Exits	Saídas
-Doors	Portas
 NPCs	NPCs
 Shops	Lojas
 Objects	Objetos

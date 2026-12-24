@@ -646,8 +646,7 @@ inline constexpr Hint kModKeysPageKeys{"Up and down arrows choose, Enter changes
 // their kind alone (the user's call, 2026-11-17: no "Sonar:" before every row); the description says what it is.
 struct SoundTest { Tr name; Tr help; };
 inline constexpr SoundTest kSoundTests[] = {
-    {"Exit", "A way into another area."},
-    {"Door", "A room's door. The same sound as an exit."},
+    {"Exit", "A door or a way into another area."},
     {"Person", "Someone to talk to. A whistled note that rises and falls."},
     {"Shop", "A shop or vendor. Two small bells struck together."},
     {"Object", "Something to check or open."},
@@ -678,7 +677,6 @@ inline constexpr Tr kScopeCategory{"the list's category only"};
 inline constexpr Tr kScopeSelected{"the selected point only, at any distance"};
 inline constexpr Tr kSetSonarRange{"Range"};
 inline constexpr Tr kSetSonarExits{"Exits"};
-inline constexpr Tr kSetSonarDoors{"Doors"};
 inline constexpr Tr kSetSonarPeople{"NPCs"};
 inline constexpr Tr kSetSonarShops{"Shops"};
 inline constexpr Tr kSetSonarThings{"Objects"};
@@ -767,7 +765,6 @@ inline constexpr Tr kVerbAction{"Action"};
 inline constexpr Tr kVerbCheck{"Check"};
 inline constexpr Tr kPoiPerson{"Person"};
 inline constexpr Tr kPoiShop{"Shop"};
-inline constexpr Tr kPoiDoor{"Door"};
 inline constexpr Tr kPoiThing{"Object"};
 inline constexpr Tr kPoiEvent{"Event"};
 inline constexpr Tr kPoiStairsTo{"Stairs to floor {0}"};   // an unnamed staircase trigger, by the floor it takes you to
@@ -798,7 +795,7 @@ inline constexpr Tr kPoiFragment{"Twilight Fragment"};                  // the g
 inline constexpr Tr kPoiFragmentCrystal{"Twilight Fragment crystal"};   // Tartarus: strike it for one
 // One point's type, said after its name when the list lands on it ("Vending Machine, Object, 3 meters"), in the
 // categories' order.
-inline constexpr Tr kPoiCategory[7] = {"Exits", "Objects", "Events", "Shadows", "NPCs", "Shops", "Doors"};
+inline constexpr Tr kPoiCategory[] = {"Exits", "Objects", "Events", "Shadows", "NPCs", "Shops"};
 inline constexpr Tr kShadowBackTurned{"Shadow close, back turned"};
 inline constexpr Tr kShadowFacingYou{"Shadow close, facing you"};
 // The same two lines for a Shadow of another kind, named as the list names it ("The Reaper close, facing you").

@@ -559,9 +559,7 @@ already its default	schon auf Standard
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Pfeiltasten hoch und runter wählen, Enter ändert die Taste: dann die neue drücken. Entf setzt eine Taste auf ihren Standard zurück, Escape geht zurück zu den Einstellungen.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Hoch und runter wählen, A ändert die Taste: dann die neue auf der Tastatur drücken. X setzt eine Taste auf ihren Standard zurück, B geht zurück zu den Einstellungen.
 Exit	Ausgang
-A way into another area.	Ein Weg in ein anderes Gebiet.
-Door	Tür
-A room's door. The same sound as an exit.	Die Tür eines Raums. Derselbe Ton wie bei einem Ausgang.
+A door or a way into another area.	Eine Tür oder ein Weg in einen anderen Bereich.
 Person	Person
 Someone to talk to. A whistled note that rises and falls.	Jemand zum Reden. Ein gepfiffener Ton, der steigt und fällt.
 A shop or vendor. Two small bells struck together.	Ein Laden oder Verkäufer. Zwei kleine Glocken, zusammen angeschlagen.
@@ -608,7 +606,6 @@ the list's category only	nur die Kategorie der Liste
 the selected point only, at any distance	nur den gewählten Ort, in jeder Entfernung
 Range	Reichweite
 Exits	Ausgänge
-Doors	Türen
 NPCs	NPCs
 Shops	Läden
 Objects	Objekte

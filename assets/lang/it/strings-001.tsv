@@ -559,9 +559,7 @@ already its default	già al predefinito
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Frecce su e giù scelgono, Enter cambia il tasto: poi premi quello nuovo. Canc riporta un tasto al predefinito, Esc torna alle impostazioni.
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Su e giù scelgono, A cambia il tasto: poi premi quello nuovo sulla tastiera. X riporta un tasto al predefinito, B torna alle impostazioni.
 Exit	Uscita
-A way into another area.	Un passaggio verso un'altra area.
-Door	Porta
-A room's door. The same sound as an exit.	La porta di una stanza. Lo stesso suono di un’uscita.
+A door or a way into another area.	Una porta o un passaggio verso un’altra area.
 Person	Personaggio
 Someone to talk to. A whistled note that rises and falls.	Qualcuno con cui parlare. Un fischio che sale e scende.
 A shop or vendor. Two small bells struck together.	Un negozio o un venditore. Due campanelline suonate insieme.
@@ -608,7 +606,6 @@ the list's category only	solo la categoria dell'elenco
 the selected point only, at any distance	solo il punto selezionato, a qualsiasi distanza
 Range	Portata
 Exits	Uscite
-Doors	Porte
 NPCs	PNG
 Shops	Negozi
 Objects	Oggetti

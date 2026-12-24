@@ -93,7 +93,6 @@ static const Def kDefs[Count] = {
   // thing's first sound, not the range; the user's call, 2026-11-10).
   {"sonar_range", strings::kSetSonarRange, CatSonar, strings::kHelpSonarRange, Unit::Meters, {5, 10, 15, 20, 30, 40}, 10},
   {"sonar_exits", strings::kSetSonarExits, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
-  {"sonar_doors", strings::kSetSonarDoors, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_people", strings::kSetSonarPeople, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_shops", strings::kSetSonarShops, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_objects", strings::kSetSonarThings, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
@@ -259,17 +258,20 @@ static void change(Id id, int delta) {
 static void play_test(int i) {
   using core::SignalCue;
   const audio::Spot ahead{};
-  switch (i) {
-    case 0: case 1: case 2: case 3: case 4: case 5: case 6: sonar::demo(i); break;
-    case 7: sonar::demo(2, true); break;
-    case 8: case 9: case 10: shadow::demo(i - 8); break;
-    case 11: audio::signal((int)SignalCue::Lost, 1.1f, ahead); break;
-    case 12: case 13: case 14: sight::demo(i - 12); break;   // right under the Shadow's own sounds
-    case 15: audio::signal_here((int)SignalCue::Reach, 1.2f); break;
-    case 16: audio::signal_here((int)SignalCue::Ambush, 1.2f); break;
-    case 17: case 18: case 19: case 20: walltones::demo(i - 17); break;
-    case 21: audio::signal((int)SignalCue::Layer, 0.9f, ahead); break;
-    case 22: sonar::demo(sonar::kDemoStairs); break;
+  constexpr int kinds = (int)core::SonarCue::Count;
+  static_assert(std::size(strings::kSoundTests) == kinds + 16);
+  if (i < kinds) { sonar::demo(i); return; }
+  const int other = i - kinds;
+  switch (other) {
+    case 0: sonar::demo((int)core::SonarCue::Person, true); break;
+    case 1: case 2: case 3: shadow::demo(other - 1); break;
+    case 4: audio::signal((int)SignalCue::Lost, 1.1f, ahead); break;
+    case 5: case 6: case 7: sight::demo(other - 5); break;
+    case 8: audio::signal_here((int)SignalCue::Reach, 1.2f); break;
+    case 9: audio::signal_here((int)SignalCue::Ambush, 1.2f); break;
+    case 10: case 11: case 12: case 13: walltones::demo(other - 10); break;
+    case 14: audio::signal((int)SignalCue::Layer, 0.9f, ahead); break;
+    case 15: sonar::demo(sonar::kDemoStairs); break;
   }
 }
 

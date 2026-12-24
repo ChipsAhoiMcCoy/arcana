@@ -109,6 +109,6 @@ TEST_CASE("SpatialVoice: the sonar's bright sounds are darker behind by at least
     std::vector<float> pcm = sonar_cue((SonarCue)k, 48000);
     float db = 10.0f * std::log10(ear_energy(pcm, 2) / ear_energy(pcm, -2));
     CHECK(db > 0.0f);
-    if ((SonarCue)k != SonarCue::Exit && (SonarCue)k != SonarCue::Door) CHECK(db >= 2.0f);
+    if ((SonarCue)k != SonarCue::Exit) CHECK(db >= 2.0f);
   }
 }

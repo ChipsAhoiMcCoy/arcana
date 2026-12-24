@@ -32,13 +32,13 @@ constexpr int kKinds = (int)SonarCue::Count;
 // of interest it sounds for.
 struct KindInfo { const char* name; settings::Id setting; poi::Kind poi; };
 constexpr KindInfo kKind[kKinds] = {
-  {"exit", settings::SonarExits, poi::Kind::Exit},       {"door", settings::SonarDoors, poi::Kind::Door},
+  {"exit", settings::SonarExits, poi::Kind::Exit},
   {"person", settings::SonarPeople, poi::Kind::Person},  {"shop", settings::SonarShops, poi::Kind::Shop},
   {"object", settings::SonarThings, poi::Kind::Thing},   {"event", settings::SonarEvents, poi::Kind::Event},
   {"fragment", settings::SonarFragments, poi::Kind::Fragment},
 };
-static_assert((int)SonarCue::Exit == 0 && (int)SonarCue::Door == 1 && (int)SonarCue::Person == 2 && (int)SonarCue::Shop == 3 &&
-              (int)SonarCue::Thing == 4 && (int)SonarCue::Event == 5 && (int)SonarCue::Fragment == 6, "kKind is in SonarCue's order");
+static_assert((int)SonarCue::Exit == 0 && (int)SonarCue::Person == 1 && (int)SonarCue::Shop == 2 &&
+              (int)SonarCue::Thing == 3 && (int)SonarCue::Event == 4 && (int)SonarCue::Fragment == 5, "kKind is in SonarCue's order");
 // A thing this close takes the stage: everything else in the field drops kCloseDuckDb, so being beside it is heard
 // (the user, 2026-11-13: beside a thing it was hard to tell among the others).
 constexpr float kCloseM = 2.5f;
@@ -54,7 +54,7 @@ constexpr float kLookAheadCm = 300.0f; // how far past the range that reading lo
 // mod's ladder (four wooden knocks climbing like rungs; assets/audio/sonar/stairs.wav), at the rhythm of everything
 // else, from where the stairway is walked into (floors::lead; the user's call, 2026-11-25: a line of tones across its
 // width was tried first; one point is what a player walks at to be sure of going in).
-constexpr int kStairs = kKinds;
+constexpr int kStairs = kDemoStairs;
 constexpr int kSounds = kKinds + 1;
 const char* kind_name(int kind) { return kind == kStairs ? "stairs" : kKind[kind].name; }
 float g_trim_db[kSounds] = {};
@@ -100,11 +100,17 @@ FVector place_now(const ue::WeakObj& obj, int kind, const FVector& loc, const FV
   if (kind == kStairs) floors::lead(obj.resolve(), me, at);
   return at;
 }
-int cue_of(poi::Kind k) {
+constexpr int cue_of(poi::Kind k) {
   if (k == poi::Kind::Way) return kStairs;
-  for (int i = 0; i < kKinds; ++i) if (kKind[i].poi == k) return i;
+  const auto kind = poi::review_kind(k);
+  for (int i = 0; i < kKinds; ++i) if (kKind[i].poi == kind) return i;
   return -1;   // Shadows: their own sounds
 }
+static_assert(cue_of(poi::Kind::Door) == (int)SonarCue::Exit &&
+              kKind[cue_of(poi::Kind::Door)].setting == settings::SonarExits);
+static_assert(cue_of(poi::Kind::Shop) == (int)SonarCue::Shop &&
+              kKind[cue_of(poi::Kind::Shop)].setting == settings::SonarShops);
+
 bool kind_on(int kind) {
   if (kind == kStairs) return settings::on(settings::SonarExits);
   return kind >= 0 && kind < kKinds && settings::on(kKind[kind].setting);
@@ -122,7 +128,6 @@ bool kind_on(int kind) {
 audio::Pcm cue(int kind) {
   static audio::Pcm made[kSounds];
   if (kind < 0 || kind >= kSounds) return nullptr;
-  kind = core::sonar_sound(kind);
   audio::Pcm& p = made[kind];
   if (p) return p;
   const int rate = audio::sample_rate();
@@ -333,7 +338,7 @@ void tick() {
   for (const Source& s : g_sources) {
     if (!s.obj.resolve()) continue;
     const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
-    items.push_back({(unsigned)s.obj.index, d, core::sonar_sound(s.kind), any_distance || s.kind == (int)SonarCue::Event});
+    items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
   for (const auto& item : items) nearest = std::min(nearest, item.dist);

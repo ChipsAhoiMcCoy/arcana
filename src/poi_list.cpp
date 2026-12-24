@@ -45,7 +45,7 @@ std::string describe(const Poi& p) {
 
 // Tartarus' four first (number keys 1 to 4, beside WASD), then the town's, which a Tartarus floor never has (the
 // user's call, 2026-11-29).
-static_assert((int)Cat::Count == 7, "strings::kPoiCategory has a name per category, in order");
+static_assert((int)Cat::Count == std::size(strings::kPoiCategory), "strings::kPoiCategory has a name per category, in order");
 static const char* cat_name(Cat c) { return strings::kPoiCategory[(int)c]; }
 static Cat g_cat = Cat::Exits;
 static WeakObj g_sel;
@@ -145,7 +145,7 @@ void cycle_nearest(int dir) {
   int cur = -1;
   if (g_comma == g_sel) for (int i = 0; i < n; ++i) if (all[(size_t)i].obj == g_sel) cur = i;
   const int i = cur < 0 ? (dir >= 0 ? 0 : n - 1) : ((cur + dir) % n + n) % n;
-  // Its own kind's category: an objective is in Events as well, which now comes before People, Shops and Doors.
+  // Its own kind's category: an objective is in Events as well, which now comes before NPCs and Shops.
   g_cat = Cat::Events;
   for (int c = 0; c < (int)Cat::Count; ++c) if ((Cat)c != Cat::Events && in_cat(all[(size_t)i], (Cat)c)) { g_cat = (Cat)c; break; }
   g_comma = all[(size_t)i].obj;

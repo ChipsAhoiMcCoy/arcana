@@ -161,14 +161,15 @@ void install() {
   bind(VK_OEM_1, Shift, "poi.again", strings::kKeyHelpPoiAgain.en, selected_again);                                // Shift+;
   bind(VK_OEM_COMMA, None, "poi.nearest", strings::kKeyHelpPoiNearest.en, [] { poi::cycle_nearest(1); }, true);      // ,
   bind(VK_OEM_COMMA, Shift, "poi.nearest.prev", strings::kKeyHelpPoiNearestPrev.en, [] { poi::cycle_nearest(-1); }, true);   // Shift+,
-  // 1 to 7: one category each, in the bracket keys' order (Grim Dark's per-kind review keys; a player asked,
+  // 1 to 6: one category each, in the bracket keys' order (Grim Dark's per-kind review keys; a player asked,
   // 2026-11-18). Letters are mostly the game's (Q E R T F Z X C B M N H), the number row is not. Shift goes back;
   // F1 leaves the Shift binding out while both are on their own keys: the plain one's help says so.
   // In a battle 1 to 4 are the party slots' status and 5 the navigator's (screens/battle_party.cpp; the user's
   // design, 2026-11-28): a battle has no points of interest.
   // Named by category, not key, since the order changed (2026-11-29): keys.cpp reads the old numbered names.
-  static const char* const cat_id[7] = {"exits", "objects", "events", "shadows", "people", "shops", "doors"};
-  for (int c = 0; c < 7; ++c) {
+  static const char* const cat_id[] = {"exits", "objects", "events", "shadows", "people", "shops"};
+  static_assert(std::size(cat_id) == (int)poi::Cat::Count);
+  for (int c = 0; c < (int)poi::Cat::Count; ++c) {
     const std::string name = std::format("poi.cat.{}", cat_id[c]);
     std::string help = std::format("{}{}{}", strings::kPoiCategory[c].en, keys::kHelpJoin, strings::kKeyHelpPoiCatKey.en);
     if (c < 4) help += std::format("{}{}", keys::kHelpJoin, strings::kKeyHelpBattleSlot.en);

@@ -559,9 +559,7 @@ already its default	已經是預設
 Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	上下方向鍵選擇，Enter 變更按鍵：接著按下新的按鍵。Delete 將按鍵恢復預設，Esc 返回設定。
 Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	上下選擇，A 變更按鍵：接著在鍵盤上按下新的按鍵。X 將按鍵恢復預設，B 返回設定。
 Exit	出口
-A way into another area.	通往其他區域的通道。
-Door	門
-A room's door. The same sound as an exit.	房間的門。聲音與出口相同。
+A door or a way into another area.	門或通往其他區域的通道。
 Person	人物
 Someone to talk to. A whistled note that rises and falls.	可以交談的人。一個先升後降的口哨聲。
 A shop or vendor. Two small bells struck together.	商店或攤販。兩個小鈴鐺互相敲擊的聲音。
@@ -608,7 +606,6 @@ the list's category only	只有列表的類別
 the selected point only, at any distance	只有所選的興趣點，不論距離
 Range	範圍
 Exits	出口
-Doors	門
 NPCs	非玩家角色
 Shops	商店
 Objects	物件

@@ -455,8 +455,8 @@ std::vector<Poi> scan(float radius, bool events_anywhere) {
     // a FldAreaChange or carries the Go To icon (a survey of the field levels): a FldHitActor under Check is a thing.
     bool way_out = icon == "Goto" || (type == "AreaChange" && !(icon == "Check" && !is_a(a, "FldAreaChange")));
     const int idx = get<int32_t>(a, "mNameIndex_", -1);
-    // Keep the dungeon entrance's floor-wide listing even though it belongs under Doors.
-    if (core::velvet_room_door(idx)) add(a, Kind::Door, nm.empty() ? strings::kPoiDoor.c_str() : nm, false, dungeon);
+    // Keep the dungeon entrance's floor-wide listing and its press-to-enter behavior.
+    if (core::velvet_room_door(idx)) add(a, Kind::Door, nm.empty() ? strings::kPoiExit.c_str() : nm, false, dungeon);
     else if (way_out) add(a, Kind::Exit, nm.empty() ? strings::kPoiExit.c_str() : nm, false, dungeon);
     else if (icon == "Shop") add(a, Kind::Shop, nm.empty() ? strings::kPoiShop.c_str() : nm);
     // A vendor under the Speak icon (a hit named as a shop) is a shop like an NPC vendor (below).

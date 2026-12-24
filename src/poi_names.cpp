@@ -19,11 +19,10 @@ namespace p3a::poi {
 using namespace ue;
 
 const char* kind_name(Kind k) {
-  switch (k) {
+  switch (review_kind(k)) {
     case Kind::Exit: case Kind::Way: return strings::kPoiExit;
     case Kind::Person: return strings::kPoiPerson;
     case Kind::Shop: return strings::kPoiShop;
-    case Kind::Door: return strings::kPoiDoor;
     case Kind::Enemy: return strings::kPoiShadow;
     case Kind::Event: return strings::kPoiEvent;
     case Kind::Fragment: return strings::kPoiFragment;
