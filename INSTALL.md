@@ -51,7 +51,8 @@ The game has probably been updated. Please report it with the log. The mod stays
 
 ### Speech works, but no wall tones, sonar or narrator
 
-- Check the mod's volumes in its settings (F2, or both triggers and View).
+- Press F2 (both triggers and View on a controller), then open Volume. Check Master and the volume for the sound you are missing. Under Output device, choose Windows default or the device you are listening to. If you just reconnected it, reopen F2 to refresh the list. Your screen reader and game audio have their own outputs.
+- If only one sonar sound is missing, check its switch under Sonar and its level under Sonar volumes. The Exits switch covers doors and stairs, but stairs have their own volume.
 - Check these exist:
   - `Win64\Arcana\assets\audio\walltones\2\north.wav`
   - `Win64\Arcana\assets\audio\sonar`

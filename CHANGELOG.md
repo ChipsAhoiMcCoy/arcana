@@ -1,78 +1,45 @@
 # Changelog
 
-## Unreleased
+## 0.13.0
 
 ### Added
 
-- In F2 under Volume, choose an Output device for Arcana’s sounds and recorded movie descriptions. Game audio and screen reader speech keep their own outputs. Arcana remembers the device and uses the Windows default if it’s unavailable.
-
-- In F2 under Sonar, open Sonar volumes with Space, Enter or controller A to adjust and preview exits, NPCs, shops, objects, events, Twilight Fragments and stairs separately. Each starts at 100 percent of your existing Sonar volume.
-
-- Hold both triggers and turn the right stick to filter the scan by category. You’ll hear a menu tick for available targets or a buzzer and “empty” for an empty category. Release the triggers to scan immediately with the stick still tilted. Up chooses All. Each new map starts on All. This filter leaves the D-pad list and background sonar independent.
-
-- Arcana reads each emoji by name in mail and dialogue, including repeated emoji. To skip them all, turn off Read emoji under Dialogue in F2 settings.
-
-- Extended movie descriptions pause supported movies in both stories for a more detailed screen reader description. Enable them under Audio description with Movies on. Backslash repeats the description. Enter, Space or controller A resumes the movie. The game's Auto can also continue for you.
-
-- The list, right stick and nearby Shadow warnings now say when a roaming Shadow is Enraged, Confused, Afraid or Distressed.
-
-- Trigger delay under Controls and help now applies to game actions and Arcana shortcuts alike. It defaults to 50 milliseconds and can be turned off or set to 25, 50, 75, 100 or 150 milliseconds. Quick taps act on release.
-
-- Filter the Item list in camp and battle by Recovery, Damage, Ailments, Support, Protection or Other. Tab and Shift+Tab (Page Down and Page Up, or tap RT and LT) cycle through the available filters and All Items. Each filter remembers your place while the list is open.
+- Turn on Extended movie descriptions in F2 under Audio description for more detail at 342 moments across 28 movies in the main story and Episode Aigis. Leave Movies on. The soundtrack fades out and the movie pauses while your screen reader describes the action. The regular descriptions are still the default.
+- During an extended description, press Backslash (both triggers and X) to hear it again. Enter, Space or controller A plays the same continue sound as in a 3D scene and fades the movie back in. The game's Auto can continue for you. The new descriptions are available in all supported languages.
+- In camp and battle, filter Items by Recovery, Damage, Ailments, Support, Protection or Other. Tab and Shift+Tab cycle through the filters and All Items. Page Down or a tap of RT moves forward. Page Up or a tap of LT goes back. Each filter remembers your place, even when you back out of choosing a target.
+- Hold both triggers and turn the right stick to choose what to scan for. A tick means there are targets. A buzzer and “empty” mean there are none. Release the triggers with the stick still tilted to hear a target right away. Up or up-left selects All. Each new map starts on All. The D-pad list and background sonar keep their own settings.
+- In F2 under Volume, choose an Output device for Arcana's sounds and recorded movie descriptions. The game and your screen reader keep their own outputs. Arcana remembers your device and uses the Windows default if it's unavailable.
+- In F2 under Sonar, open Sonar volumes with Space, Enter or controller A. Adjust and preview Exits, NPCs, Shops, Objects, Events, Twilight Fragments and Stairs separately. Each starts at 100 percent of your existing Sonar volume. Set one to zero to silence it while keeping the route ping.
+- Arcana names each emoji in mail and dialogue, including repeats. To skip them, turn off Read emoji under Dialogue in F2. Emoji in messages such as the Game Parade newsletter used to be read as “a key”.
+- The list, right stick and nearby Shadow warnings tell you when a roaming Shadow is Enraged, Confused, Afraid or Distressed.
+- Inside a Monad Passage, press 3 for Events to find the unbeaten boss in your section. Arcana calls it “Large Shadow”.
 
 ### Changed
 
-- Doors are now part of Exits. Press 1 to cycle through exits and doors together, including the Velvet Room in both stories and Monad passages. The Police Station stays under Shops on 6. Key 7 is free.
-- On the right stick, up-left and up both select All. The other directions stay the same. The Exits sonar setting and Sound Test entry now cover doors too.
-
-- When you use RT on a right-stick target or press Shift+Period, Arcana skips the extra “Talk” or “Check” announcement as it activates the target. Walking there without activating it still reads the prompt.
-
-- Extended movie descriptions fade out and back in more gradually. Pressing Enter, Space or controller A to continue plays the same sound as in a 3D scene.
-
-- Movie descriptions in the main story and Episode Aigis now cover more quick visual details, character reactions and flashbacks. Corrected several descriptions and their timing.
-
-- When filters can't narrow a list, as in Skill Cards, Arcana skips "All Items" and disables filter shortcuts and their F1 hints.
-
-- The People category is now called NPCs in the list, key help and sonar settings. It stays on 5.
+- Doors and exits now share key 1, the Exits sound, the sonar switch and the Sound test entry. This includes the Velvet Room in both stories and Monad doors. The Police Station stays under Shops on 6. Key 7 is free. The list, key help and sonar settings now call People “NPCs”. You still use 5.
+- Sonar plays every point in range in the categories you have on. The old limits of four sounds overall and two of a kind could leave out nearby people and shops. Matching sounds start slightly apart so you can hear each one.
+- Sonar, the list and the right stick measure to the nearest edge of a doorway, counter or the area where you can talk to someone. Sonar stops at the exact range you set, even if the list rounds a longer distance down. Events and selected-only guidance still sound at any distance.
+- Walking from one person or object to another interrupts the old prompt so you hear the current one right away. When Shift+Period or RT on a right-stick target activates it for you, Arcana skips the extra “Talk” or “Check”. Walking there without using it still reads the prompt.
+- Trigger delay under Controls and help now applies to game actions and Arcana shortcuts alike. The default is 50 milliseconds. Choose Off, 25, 50, 75, 100 or 150 milliseconds. Quick taps act on release.
+- Left and Right on the keyboard or D-pad jump several entries at a time in the Tartarus terminal, camp Items, gear lists and dialogue log. You hear the destination once. Jumps stop at the ends and stay inside the current filter.
+- Item filters skip effects that match everything or nothing. When there's no way to narrow the list, as with Skill Cards, Arcana skips “All Items”, the filter shortcuts and their F1 hints. Changing filters plays the selection tone even if the same item stays highlighted.
+- Battle results now distinguish “Null”, “Repel” and “Drain” for each target. After “Repel” you hear what happened to the attacker. You hear “Drain” even if the target already has full HP.
+- The regular movie descriptions in both stories cover more quick actions, reactions and flashbacks. Several descriptions and their timing have been corrected. The English narrator now says Aigis as “EYE-giss” and pronounces several other names more like the English cast.
 
 ### Fixed
 
-- Monad passage prompts read “Enter Door” and “Exit Door” without an extra “Check” before the action.
-
-- New interaction prompts interrupt speech immediately as you walk. When you move from one person to another, you hear the current prompt without waiting for earlier names to finish.
-
-- Left and Right on the D-pad or keyboard now jump directly through the Tartarus terminal, camp Items, gear lists and dialogue log. Jumps stop at the ends and stay inside the current item filter.
-
-- What other players did today now uses Menu animation speed and remembers an early Escape, C or B press. Up and Down give a status while either online screen waits for data.
-
-- The right stick can now focus points lined up behind each other or close together, including points heard beyond the list range.
-
-- The camera stays facing north while you move sideways or return from a menu. Entering a dungeon from a rotated map keeps movement, sound and compass directions aligned with the dungeon map.
-
-- At Be Blue V in both stories, the highlighted skill now matches what Arcana reads past the sixth entry. Physical skills announce their names and HP costs, and choosing one opens the list of replacement slots with speech.
-
-- Persona status, Stats, skill replacement and fusion inheritance now read the HP or SP amount for the character using the skill. A skill card in your inventory still gives the base cost until you choose a Persona.
-
-- Arcana no longer mistakes emoji for "a key" in the Game Parade newsletter and other messages.
-
-- The English movie narrator now says Aigis as "EYE-giss" and pronounces several other names more like the English cast.
-
-- Loading a save now announces the full location once. Previously you could hear "Iwatodai Dorm" followed by "Iwatodai Dorm, Lounge".
-
-- Switching item filters now plays the selection tone even when the same item stays highlighted.
-
-- In Monad Passages, Events (3) now lists the unbeaten boss in your current section as "Large Shadow".
-
-- At Monad Passages, the list, right stick and sonar now follow your current section. Exits on the other side of a door could be announced with a "No path" sound. Auto-walk can also approach Tartarus stairs from the front when the route to their center stops at a wall.
-
-- In Paulownia Mall, the Velvet Room now sounds straight ahead when you face north at the Back Alley entrance. Elizabeth stays just left of the door. The list, right stick, sonar and route pings follow the same directions and count the distance covered during the fade in both directions.
-
-- Sonar stops at the exact range you set, even when the list rounds a slightly longer distance down. Events and selected-only guidance still sound at any distance.
-- Sonar plays every point in range, including every nearby person and shop. The previous limits of four sounds overall and two of each kind could silence nearby points. The list, right stick and sonar now check range at the nearest edge of doorways, counters and people’s talk areas.
-- Battle announcements now distinguish "Null", "Repel" and "Drain" for each target. A reflected attack announces "Repel" before the result on the attacker. Previously you could hear only "Block", "Miss" or the damage coming back.
-- When you walk Koromaru with a teammate, both scene descriptions now name the person who joins you. They always said Aigis before.
-- In Tartarus, speech and the log now credit Fuuka for her floor announcements and a remark after battle. These could still say Mitsuru even after the previous fix. Mitsuru's own lines keep her name.
-- "New mail" now waits until you can open your messages, even in areas where you can walk around but the mail key does nothing or shows a message instead. If you read the new mail in the meantime, the announcement is skipped.
+- The right stick can pick out targets close together or directly behind one another, including points you can hear beyond the list's range. Turn slowly to hear each one. Their sounds still come from their actual positions.
+- The camera stays facing north when you move sideways or return from a menu. Entering a dungeon from a rotated map keeps movement, sound and compass directions aligned with the dungeon map.
+- At the Back Alley entrance in Paulownia Mall, the Velvet Room sounds straight ahead as you face north, with Elizabeth just to the left. The list, right stick, sonar and route pings agree on direction and account for the distance you travel during the fade in either direction.
+- In Monad Passages, the list, right stick and sonar follow your current section. Exits beyond a closed door could give a “No path” sound. The prompts now say “Enter Door” and “Exit Door” without an extra “Check”.
+- Auto-walk can approach Tartarus stairs from the front when the route to the center stops at a wall.
+- At Be Blue V in either story, the highlighted skill matches what Arcana reads even past the sixth entry. Physical skills announce their names and HP costs, and when you choose one, Arcana reads the list of skills you can replace.
+- Persona status, Stats, skill replacement, relearning and fusion inheritance read the HP or SP cost for the character using the skill, including cost reductions. A skill card in your inventory still gives the base cost until you choose a Persona.
+- The online board showing what other players did today opens at your Menu animation speed. Pressing Escape, C or B as it opens closes it as soon as the game allows. On either online screen, Up or Down tells you when you're waiting for other players' data.
+- Loading a save announces the full location once. You could hear “Iwatodai Dorm” followed by “Iwatodai Dorm, Lounge”.
+- “New mail” waits until you can open your messages. If you've already read the message by then, Arcana skips the announcement.
+- In Tartarus, speech and the log credit Fuuka for her floor announcements and a remark after battle. Some still said Mitsuru after the last update.
+- Both scene descriptions for walks with Koromaru name the teammate who joins you. They always said Aigis before. With Suppress repeated descriptions on, you still hear the first walk with each teammate.
 
 ## 0.12.0
 
