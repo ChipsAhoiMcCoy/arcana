@@ -125,114 +125,24 @@ TEST_CASE("sonar field: a thing alone keeps its own rate") {
   CHECK(far_n <= 13);
 }
 
-TEST_CASE("sonar field: below budget every kind keeps its distance rhythm") {
+TEST_CASE("sonar field: things of different kinds keep their own rhythms in a crowd") {
   SonarField f, alone;
-  std::vector<SonarField::Item> items = {{1, 1, 0}, {2, 5, 1}, {3, 9, 2}};
+  // One at arm's length and five spread over the room, each of its own kind: none waits on another, so the near
+  // one keeps the rate it has alone (it got a third of it when only one sound could play at a time).
+  std::vector<SonarField::Item> items = {{1, 1.0f, 0}, {2, 3.0f, 1}, {3, 5.0f, 2}, {4, 6.0f, 3}, {5, 8.0f, 4}, {6, 10.0f, 5}};
   auto n = counts(run(f, items, 30.0));
   int solo = counts(run(alone, {{1, 1.0f, 0}}, 30.0))[1];
   CHECK(n[1] >= solo - 1);
   for (auto& it : items) {
     CAPTURE(it.id);
-    CHECK(f.period(it.id) == doctest::Approx(f.params().period_for(it.dist)));
     double want = 30.0 / f.params().period_for(it.dist);
     CHECK(n[it.id] >= want * 0.85);
     CHECK(n[it.id] <= want + 2);
   }
 }
 
-TEST_CASE("sonar field: the budget follows demand, not the number of points") {
-  for (int fps : {30, 60, 120}) {
-    CAPTURE(fps);
-    SonarField f;
-    std::vector<SonarField::Item> items = {{1, 1, 0}, {2, 3, 1}, {3, 5, 2}, {4, 6, 3}, {5, 8, 4}, {6, 10, 5}};
-    std::map<unsigned, int> n;
-    int total = 0;
-    for (int frame = 0; frame < 30 * fps; ++frame)
-      for (auto p : f.update(items, (double)frame / fps, 1.0 / fps)) { ++n[p.id]; ++total; }
-    CHECK(total >= 414);
-    CHECK(total <= 426);
-    CHECK(n[1] == 200);
-    for (unsigned id = 2; id <= 6; ++id) {
-      CHECK(n[id] < n[id-1]);
-      CHECK(n[id] >= 15);
-    }
-    for (auto& it : items) it.dist = 10;
-    f.update(items, 30);
-    for (const auto& it : items) CHECK(f.period(it.id) == doctest::Approx(0.465));
-  }
-}
-
-TEST_CASE("sonar field: selection, direction of travel and distinct sounds in a busy square") {
-  SonarField f;
-  std::vector<SonarField::Item> items = {{1, 1, 0}, {2, 6, 1, false, true}, {3, 5, 2, false, false, 1},
-                                        {4, 5, 3}, {5, 5, 4}, {6, 5, 4}, {7, 5, 4}};
-  f.update(items, 0);
-  CHECK(f.period(1) == doctest::Approx(0.15));
-  CHECK(f.period(2) == doctest::Approx(f.params().period_for(6)));
-  CHECK(f.period(3) < f.period(4));
-  CHECK(f.period(4) < f.period(5));
-  items[2].approach = 0;
-  f.update(items, 0.02);
-  CHECK(f.period(3) == doctest::Approx(f.period(4)));
-  // Two targets in reach can use almost the entire budget. Everyone still gets a turn.
-  items[1].dist = 1;
-  auto n = counts(run(f, items, 10, 0.03));
-  CHECK(n[1] >= 62);
-  CHECK(n[2] >= 62);
-  for (unsigned id = 3; id <= 7; ++id) CHECK(n[id] >= 4);
-}
-
-TEST_CASE("sonar field: close ties remain stable until a clear move or trigger entry") {
-  SonarField f;
-  std::vector<SonarField::Item> items = {{1, 2, 0}, {2, 2.1f, 1}, {3, 3, 2}, {4, 4, 3}};
-  f.update(items, 0);
-  std::swap(items[0], items[1]);
-  items[0].dist = 1.9f;
-  f.update(items, 0.01);
-  CHECK(f.period(1) == doctest::Approx(f.params().period_for(2)));
-  items[0].dist = 0.1f;
-  f.update(items, 0.02);
-  CHECK(f.period(2) == doctest::Approx(0.15));
-  items[1].dist = 0;
-  f.update(items, 0.03);
-  CHECK(f.period(1) == doctest::Approx(0.15));
-  CHECK(f.period(2) > 0.15);
-  f.reset();
-  items[1].dist = 0.2f;
-  f.update(items, 0.04);
-  CHECK(f.period(2) == doctest::Approx(0.15));
-}
-
-TEST_CASE("sonar field: clearing a crowd does not trigger a burst of overdue background beats") {
-  SonarField f;
-  std::vector<SonarField::Item> items = {{1, 1, 0}, {2, 5, 1}, {3, 5, 2}, {4, 5, 3}, {5, 5, 4}, {6, 5, 5}};
-  f.update({}, 0);
-  REQUIRE(f.update(items, 0).size() == 6);
-  f.update(items, 0.15);
-  f.update(items, 0.30);
-  items.resize(3); // 13.56 Hz, all three fit again
-  CHECK(f.update(items, 0.31).empty());
-  // Switching to a point that was in the background takes effect immediately.
-  items[1].selected = true;
-  auto sounds = f.update(items, 0.32);
-  REQUIRE(sounds.size() == 1);
-  CHECK(sounds.front().id == 2);
-  CHECK(f.update(items, 0.33).empty());
-}
-
-TEST_CASE("sonar field: even a large group of identical sounds stays discoverable") {
-  SonarField f;
-  std::vector<SonarField::Item> items;
-  for (unsigned i = 0; i < 24; ++i) items.push_back({i, 2.0f + i * 0.25f, 1});
-  auto heard = counts(run(f, items, 15));
-  CHECK(heard.size() == items.size());
-  for (const auto& it : items) CHECK(heard[it.id] >= 2);
-  CHECK(heard[0] > heard[1]);
-}
-
 TEST_CASE("sonar field: two of one kind never start together") {
   SonarField f;
-  f.params().budget_hz = 50;   // exercise same-kind collision handling alone, at full demand
   // Three of a kind beside the player and three of another a step away: same-kind starts stay collide_s apart,
   // different kinds may meet.
   std::vector<SonarField::Item> items = {{1, 1.0f, 2}, {2, 1.2f, 2}, {3, 1.5f, 2}, {4, 2.0f, 3}, {5, 2.0f, 3}, {6, 2.5f, 3}};

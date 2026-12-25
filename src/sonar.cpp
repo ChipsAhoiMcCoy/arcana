@@ -341,21 +341,10 @@ void tick() {
   items.clear();
   const bool any_distance = settings::get(settings::SonarScope) == settings::ScopeSelected;
   float nearest = 1e9f;
-  // Project actual travel, independent of camera facing. Two points always fit at full speed.
-  FVector velocity{};
-  if (g_sources.size() > 2) world::player_velocity(velocity);
-  const float speed = std::hypot(velocity.x, velocity.y);
   for (const Source& s : g_sources) {
     if (level(s.kind) <= 0 || !s.obj.resolve()) continue;   // a muted nearby point must not duck the others
-    const Place pl = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me);
-    float approach = 0;
-    if (speed > 0 && pl.dist_m > 0) {
-      const auto at = world::field_space().listener.inverse(pl.at);
-      const float dot = (at.x - me.x) * velocity.x + (at.y - me.y) * velocity.y;
-      approach = std::clamp(dot / (100 * pl.dist_m * std::max(speed, 100.0f)), 0.0f, 1.0f);
-    }
-    items.push_back({(unsigned)s.obj.index, pl.dist_m, s.kind, any_distance || s.kind == (int)SonarCue::Event,
-                     s.selected, approach});
+    const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
+    items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
   for (const auto& item : items) nearest = std::min(nearest, item.dist);
@@ -505,7 +494,7 @@ void install() {
                                                         src.body.box.extent.y / 50.0f, place_of(src.loc, {}, me).dist_m, d == 0.0f ? ", inside" : "")
                                           : std::format("  no body (box {:.1f} x {:.1f} m)", src.body.box.extent.x / 50.0f, src.body.box.extent.y / 50.0f);
           s += std::format("  {:<7} {:5.1f} m  every {:.2f} s  gain {:.2f}  right {:+.2f} ahead {:+.2f} up {:+.2f}{}{}  #{}\n", kind_name(src.kind), d,
-                           g_field.period(src.obj.index), core::distance_gain(d), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
+                           g_field.params().period_for(d), core::distance_gain(d), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
         }
       return s;
     });

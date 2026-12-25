@@ -1,8 +1,6 @@
 // Altered from Grim Dark (GD Access) by Austin Hicks; zlib, see LICENSES/. This is not the original software.
 #include "core/sonar_field.h"
-#include "core/sonar_cues.h"
 #include <algorithm>
-#include <array>
 #include <cmath>
 
 namespace p3a::core {
@@ -34,56 +32,6 @@ static double hash01(unsigned id) {   // a stable fraction in [0, 1) per id: nei
   return (double)(h & 0xffffffu) / (double)0x1000000u;
 }
 
-void SonarField::allocate_rates(const std::vector<Item>& items) {
-  rates_.clear();
-  if (items.empty()) { nearest_.reset(); return; }
-  std::array<int, (int)SonarCue::Count + 1> counts{}; // also the stairs
-  const Item* nearest = &items.front();
-  const Item* previous = nullptr;
-  double demand = 0;
-  for (const auto& it : items) {
-    if (it.dist < nearest->dist || (it.dist == nearest->dist && it.id < nearest->id)) nearest = &it;
-    if (nearest_ == it.id) previous = &it;
-    if ((size_t)it.kind < counts.size()) ++counts[it.kind];
-    double hz = 1.0 / std::max(params_.period_for(it.dist), 0.01);
-    demand += hz;
-    rates_.push_back({rates_.size(), hz, 0});
-  }
-  // Keep a near tie stable as the player passes between two points. Entering a trigger wins immediately.
-  if (previous && previous->dist <= nearest->dist + 0.25f && (nearest->dist > 0 || previous->dist == 0))
-    nearest = previous;
-  nearest_ = nearest->id;
-  if (demand <= params_.budget_hz || params_.budget_hz <= 0) return;
-
-  // Reserve the nearest and selected rhythms. Give each remaining point a recurring share, even
-  // when two protected points already take almost the entire budget. Bound that reserve in huge fields.
-  double remaining = params_.budget_hz;
-  const double floor_hz = std::min(0.5, params_.budget_hz * 0.5 / items.size());
-  double weight = 0;
-  for (Rate& r : rates_) {
-    const auto& it = items[r.index];
-    if (&it == nearest || it.selected || r.hz <= floor_hz) {
-      remaining -= r.hz;
-      continue;
-    }
-    remaining -= floor_hz;
-    int copies = (size_t)it.kind < counts.size() ? counts[it.kind] : 1;
-    r.priority = r.hz * (1 + 0.6 * it.approach) / std::sqrt((double)copies);
-    weight += r.priority * (r.hz - floor_hz);
-  }
-  // The highest priorities hit their normal rate first. Pass any unused share down the list.
-  std::sort(rates_.begin(), rates_.end(), [](const Rate& a, const Rate& b) { return a.priority > b.priority; });
-  for (Rate& r : rates_) {
-    if (r.priority == 0) break;
-    double extra = r.hz - floor_hz;
-    double share = extra * r.priority;
-    double grant = std::min(extra, std::max(0.0, remaining) * (share / std::max(weight, share)));
-    r.hz = floor_hz + grant;
-    remaining -= grant;
-    weight -= share;
-  }
-}
-
 std::vector<SonarField::Ping> SonarField::update(const std::vector<Item>& items, double now, double horizon) {
   const double until = now + (horizon > 0.0 ? horizon : 0.0);
   std::vector<Ping> out;
@@ -91,30 +39,18 @@ std::vector<SonarField::Ping> SonarField::update(const std::vector<Item>& items,
   started_ = true;
   struct Due { const Item* it; double overdue; };
   std::vector<Due> due;
-  allocate_rates(items);
-  for (const Rate& r : rates_) {
-    const Item& it = items[r.index];
-    double T = 1.0 / r.hz;
+  for (const Item& it : items) {
+    double T = std::max(params_.period_for(it.dist), 0.01);
     auto [found, added] = slots_.try_emplace(it.id);
     Slot& s = found->second;
     if (added) {
-      double spread = r.priority > 0 ? std::min(T, items.size() / params_.budget_hz) : std::min(T, params_.period_near);
-      s = Slot{running ? now : now + hash01(it.id) * spread, -1e9, now, T, it.kind, false, false};
+      // New arrivals are heard immediately. On entry stagger the field by at most
+      // one near beat, so a distant point cannot spend its whole approach waiting.
+      s = Slot{running ? now : now + hash01(it.id) * std::min(T, params_.period_near), -1e9, now, it.kind, false};
     } else {
       s.last_seen = now;
       s.kind = it.kind;
-      if (s.played) {
-        // Preserve progress through a background beat as shares change, so turning doesn't
-        // restart a group of whistles together. A promoted point follows distance immediately.
-        // Finish the current beat this way even when the crowd clears.
-        s.sharing = (r.priority > 0 || s.sharing) && !it.selected && it.id != nearest_;
-        if (s.sharing) {
-          double anchor = std::max(now, s.last_start);
-          if (s.want > anchor) s.want = anchor + (s.want - anchor) * T / s.period;
-          s.want = std::max(s.want, s.last_start + params_.period_for(it.dist));
-        } else s.want = s.last_start + T;
-      } else if (r.priority == 0) s.want = std::min(s.want, now + params_.period_near);
-      s.period = T;
+      if (s.played) s.want = s.last_start + T;
     }
     if (until >= s.want) due.push_back({&it, (now - s.want) / T});
   }
@@ -133,12 +69,12 @@ std::vector<SonarField::Ping> SonarField::update(const std::vector<Item>& items,
       if (id != d.it->id && slot.kind == d.it->kind)
         start = std::max(start, slot.last_start + params_.collide_s);
     if (start > until) continue;
-    s.played = true; s.sharing = false; s.last_start = start; s.want = start + s.period;
+    s.played = true; s.last_start = start;
     out.push_back({d.it->id, d.it->kind, start});
   }
   return out;
 }
 
-void SonarField::reset() { slots_.clear(); nearest_.reset(); started_ = false; }
+void SonarField::reset() { slots_.clear(); started_ = false; }
 
 }  // namespace p3a::core
