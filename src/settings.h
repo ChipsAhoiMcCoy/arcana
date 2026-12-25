@@ -5,7 +5,7 @@ namespace p3a::settings {
 // mod settings menu that changes them: F2, or both triggers and View on a controller (the game's Config keys say so).
 // A new option: an Id here (in the menu's order: the table follows it), a row in settings.cpp's table, its name in strings.h, and its README line.
 enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
-          Sonar, SonarScope, SonarRange, SonarExits, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
+          Sonar, SonarMode, SonarScope, SonarRange, SonarExits, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles, ReadEmoji,
@@ -20,6 +20,9 @@ inline bool on(Id id) { return get(id) != 0; }
 enum Voiced { VoicedRead, VoicedName, VoicedSilent };
 // VoiceEndSound: what says a voiced line has finished: "Next" spoken, or a game sound (voice.cpp maps them to cues).
 enum EndSound { EndNext, EndPage, EndMessage, EndCursor, EndOff };
+enum SonarStyle { Sweep, Pulse };
+// Stored in the metre-based range list as 12, spoken and used as exactly 40 feet.
+inline constexpr int kSonarFortyFeet = 12;
 // SonarScope: which points of interest the sonar sounds for.
 enum Scope { ScopeAll, ScopeCategory, ScopeSelected };
 // AudioDescription (the animated movies): how a description is given, by the narrator's recorded voice or as text to

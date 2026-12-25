@@ -1,80 +1,80 @@
-// Altered from Grim Dark (GD Access) by Austin Hicks; zlib, see LICENSES/. This is not the original software.
+// Adapted from Dark Vision (WrathAccess, SonarSystem.cs and SonarField.cs) by Bradley Renshaw
+// and Grim Dark (GD Access) by Austin Hicks. Both zlib, see LICENSES/. This is not the original software.
 #include "core/sonar_field.h"
+#include "core/spatializer.h"
 #include <algorithm>
 #include <cmath>
 
 namespace p3a::core {
 
 void SonarField::choose(std::vector<Item>& items, float range) {
-  // The scan looks past the range so a point can start as the player approaches.
-  // Keep every point in range. update() spaces out starts of the same sound.
   std::erase_if(items, [range](const Item& p) { return !p.unlimited && p.dist > range; });
 }
 
-double FieldParams::period_for(float dist) const {
-  float lo = dist_near > 0.01f ? dist_near : 0.01f;
-  float hi = dist_far > lo ? dist_far : lo + 0.01f;
-  float d = std::clamp(dist, lo, hi);
-  double u = (d - lo) / (hi - lo);
-  return std::lerp(period_near, period_far, u);
+double SonarField::period_for(float dist, float range) {
+  const double near_m = kRefDistanceM;
+  const double far_m = std::max<double>(range, near_m + 0.01);
+  const double d = std::clamp<double>(dist, near_m, far_m);
+  return 0.3 + 0.3 * std::log(d / near_m) / std::log(far_m / near_m);
 }
 
-float background_gain(float nearest, float distance) {
-  // Keep neighbours together. Ease the reduction in over distance on both sides of
-  // the comparison so passing a doorway never knocks every other sound down by 10 dB.
-  float close = std::clamp((2.5f - nearest) / 2.5f, 0.0f, 1.0f);
-  float farther = std::clamp((distance - nearest - 1.0f) / 3.0f, 0.0f, 1.0f);
-  return 1.0f - 0.35f * close * farther;
+double SonarField::gap_for(std::size_t count) {
+  return std::clamp(0.75 / std::max<std::size_t>(1, count), 0.1, 0.2);
 }
 
-static double hash01(unsigned id) {   // a stable fraction in [0, 1) per id: neighbouring ids land far apart
-  unsigned h = id * 2654435761u; h ^= h >> 15; h *= 2246822519u; h ^= h >> 13;
-  return (double)(h & 0xffffffu) / (double)0x1000000u;
-}
-
-std::vector<SonarField::Ping> SonarField::update(const std::vector<Item>& items, double now, double horizon) {
-  const double until = now + (horizon > 0.0 ? horizon : 0.0);
-  std::vector<Ping> out;
-  const bool running = started_;
-  started_ = true;
-  struct Due { const Item* it; double overdue; };
-  std::vector<Due> due;
-  for (const Item& it : items) {
-    double T = std::max(params_.period_for(it.dist), 0.01);
-    auto [found, added] = slots_.try_emplace(it.id);
-    Slot& s = found->second;
-    if (added) {
-      // New arrivals are heard immediately. On entry stagger the field by at most
-      // one near beat, so a distant point cannot spend its whole approach waiting.
-      s = Slot{running ? now : now + hash01(it.id) * std::min(T, params_.period_near), -1e9, now, it.kind, false};
-    } else {
-      s.last_seen = now;
-      s.kind = it.kind;
-      if (s.played) s.want = s.last_start + T;
+const std::vector<unsigned>& SonarField::update(const std::vector<Item>& items, double now, Mode mode, float range) {
+  if (mode != mode_) {
+    reset();
+    mode_ = mode;
+  }
+  fired_.clear();
+  if (mode == Mode::Sweep) {
+    if (now < next_) return fired_;
+    if (index_ == sweep_.size()) {
+      sweep_ = items;
+      std::sort(sweep_.begin(), sweep_.end(), [](const Item& a, const Item& b) {
+        return a.right != b.right ? a.right < b.right : a.id < b.id;
+      });
+      index_ = 0;
     }
-    if (until >= s.want) due.push_back({&it, (now - s.want) / T});
+    if (index_ < sweep_.size()) {
+      const Item& p = sweep_[index_++];
+      // A point which disappeared or moved out of range leaves a silent slot.
+      if (std::ranges::any_of(items, [&](const Item& i) { return i.id == p.id && i.kind == p.kind; }))
+        fired_.push_back(p.id);
+    }
+    next_ = now + (index_ == sweep_.size() ? rest : gap_for(sweep_.size()));
+    return fired_;
   }
-  // Keep an absent point's beat during a brief range crossing without rebuilding
-  // the map (and allocating a node for every point) on every frame.
-  std::erase_if(slots_, [&](const auto& entry) { return now - entry.second.last_seen > params_.grace_s; });
-  // Most overdue first, then nearest. Reserve the first free sample in
-  // this horizon instead of waiting until a frame after the gap has elapsed.
-  std::sort(due.begin(), due.end(), [](const Due& a, const Due& b) {
-    return a.overdue != b.overdue ? a.overdue > b.overdue : a.it->dist < b.it->dist;
-  });
-  for (const Due& d : due) {
-    Slot& s = slots_.at(d.it->id);
-    double start = std::max(s.want, now);
-    for (const auto& [id, slot] : slots_)
-      if (id != d.it->id && slot.kind == d.it->kind)
-        start = std::max(start, slot.last_start + params_.collide_s);
-    if (start > until) continue;
-    s.played = true; s.last_start = start;
-    out.push_back({d.it->id, d.it->kind, start});
+
+  for (const Item& p : items) {
+    auto [slot, added] = pulses_.try_emplace(p.id);
+    Pulse& pulse = slot->second;
+    pulse.seen = true;
+    double& due = pulse.due;
+    if (!added && now < due) continue;
+    const double period = period_for(p.dist, range);
+    if (added) {
+      const float pan = std::clamp(p.right / std::max(kPanWidthM, p.dist), -1.0f, 1.0f);
+      due = now + (pan + 1.0) * 0.5 * period;
+    } else {
+      fired_.push_back(p.id);
+      // Skip missed beats after a stall, keeping the original phase.
+      do { due += period; } while (due <= now);
+    }
   }
-  return out;
+  // Forget absent points each frame without searching the crowd once per pulse.
+  std::erase_if(pulses_, [](const auto& entry) { return !entry.second.seen; });
+  for (auto& entry : pulses_) entry.second.seen = false;
+  return fired_;
 }
 
-void SonarField::reset() { slots_.clear(); started_ = false; }
+void SonarField::reset() {
+  sweep_.clear();
+  index_ = 0;
+  next_ = 0;
+  pulses_.clear();
+  fired_.clear();
+}
 
 }  // namespace p3a::core

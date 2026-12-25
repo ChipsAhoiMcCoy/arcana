@@ -521,7 +521,12 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	O idioma do jogo
 Sound test	Teste de som
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Um tom para cada parede perto de você: à frente, atrás, à esquerda e à direita. Cada um fica mais alto conforme a parede se aproxima. Eles tocam o tempo todo, só enquanto você se move, ou nunca.
-Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Cada ponto de interesse perto de você repete seu próprio som de onde está, mais rápido e mais alto quanto mais perto estiver. {sonar} também o liga e desliga.
+Hear nearby points of interest from where they are. {sonar} also switches sonar.	Ouça os pontos de interesse próximos a partir de onde estão. Você também pode ligar ou desligar o sonar com {sonar}.
+Sonar mode	Modo do sonar
+Sweep	Varredura
+Pulse	Pulso
+Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	A varredura toca os pontos da esquerda para a direita e faz uma pausa. No modo de pulso, o som de cada ponto se repete mais rápido conforme você se aproxima.
+40 feet, about 12.2 meters	40 pés, cerca de 12,2 metros
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Quais pontos o sonar toca: tudo por perto, só a categoria em que a lista de pontos de interesse está, ou só o ponto que você selecionou nela, a qualquer distância.
 How far away a thing can be and still sound.	A que distância uma coisa pode estar e ainda soar.
 Whether this kind of thing sounds. Changing it plays its sound.	Se este tipo de coisa soa. Mudar isto toca o seu som.

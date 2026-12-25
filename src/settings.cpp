@@ -89,11 +89,11 @@ static const Def kDefs[Count] = {
   {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
   // every nearby point of interest sounds (sonar.cpp)
   {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Toggle, {0, 1}, 1},
+  {"sonar_mode", strings::kSetSonarMode, CatSonar, strings::kHelpSonarMode, Unit::Choice, {Sweep, Pulse}, Sweep,
+   {strings::kSonarSweep, strings::kSonarPulse}},
   {"sonar_scope", strings::kSetSonarScope, CatSonar, strings::kHelpSonarScope, Unit::Choice, {ScopeSelected, ScopeCategory, ScopeAll}, ScopeAll,
    {strings::kScopeAll, strings::kScopeCategory, strings::kScopeSelected}},
-  // 10 m (20 was tried for a day under the key sonar_distance: what made things seem late was the wait before a
-  // thing's first sound, not the range; the user's call, 2026-11-10).
-  {"sonar_range", strings::kSetSonarRange, CatSonar, strings::kHelpSonarRange, Unit::Meters, {5, 10, 15, 20, 30, 40}, 10},
+  {"sonar_range", strings::kSetSonarRange, CatSonar, strings::kHelpSonarRange, Unit::Meters, {5, 10, kSonarFortyFeet, 15, 20, 30, 40}, kSonarFortyFeet},
   {"sonar_exits", strings::kSetSonarExits, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_people", strings::kSetSonarPeople, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
   {"sonar_shops", strings::kSetSonarShops, CatSonar, strings::kHelpSonarKind, Unit::Toggle, {0, 1}, 1},
@@ -266,7 +266,9 @@ static std::string label(Id id) {
       return name.empty() ? std::string(strings::kUnavailable) : name;
     }
     case Unit::Toggle: return v ? strings::kOn.c_str() : strings::kOff.c_str();
-    case Unit::Meters: return core::meters((float)v);
+    case Unit::Meters:
+      if (id == SonarRange && v == kSonarFortyFeet) return strings::kSonarFortyFeet.c_str();
+      return core::meters((float)v);
     case Unit::Percent: return strings::count(v, strings::kPercent);
     case Unit::Milliseconds: return v ? strings::count(v, strings::kMilliseconds) : std::string(strings::kOff);
     case Unit::Choice:

@@ -521,7 +521,12 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	게임의 언어
 Sound test	사운드 테스트
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	주변의 벽마다 하나씩 울리는 음입니다: 앞, 뒤, 왼쪽, 오른쪽. 벽이 가까워질수록 커집니다. 항상 울리거나, 움직일 때만 울리거나, 울리지 않게 할 수 있습니다.
-Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	주변의 모든 관심 지점이 각자의 소리를 그 위치에서 반복합니다. 가까울수록 빠르고 크게 울립니다. {sonar}로도 켜고 끌 수 있습니다.
+Hear nearby points of interest from where they are. {sonar} also switches sonar.	주변 관심 지점의 위치에서 소리가 들립니다. {sonar} 키로도 소나를 켜거나 끌 수 있습니다.
+Sonar mode	소나 모드
+Sweep	스윕
+Pulse	펄스
+Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	스윕은 왼쪽에서 오른쪽으로 각 지점의 소리를 들려준 뒤 잠시 쉽니다. 펄스는 각 지점에 가까워질수록 소리가 더 빠르게 반복됩니다.
+40 feet, about 12.2 meters	40피트, 약 12.2미터
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	소나가 울릴 지점: 주변의 모든 것, 관심 지점 목록에서 선택된 분류만, 또는 거기서 선택한 지점만, 거리에 관계없이.
 How far away a thing can be and still sound.	얼마나 멀리 있는 것까지 소리가 나는지.
 Whether this kind of thing sounds. Changing it plays its sound.	이 종류의 소리를 낼지 여부. 바꾸면 그 소리가 재생됩니다.

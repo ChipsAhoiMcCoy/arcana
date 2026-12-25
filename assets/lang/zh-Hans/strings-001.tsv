@@ -521,7 +521,12 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	游戏的语言
 Sound test	声音测试
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	你附近的每面墙各有一个音调：前、后、左、右。墙越近，声音越大。可以设为一直播放、只在移动时播放，或完全不播放。
-Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	你附近的每个兴趣点都会从所在位置重复发出自己的声音，越近越快、越响。{sonar} 也可以开关它。
+Hear nearby points of interest from where they are. {sonar} also switches sonar.	从附近各个兴趣点所在的位置听到声音。也可用{sonar}开关声呐。
+Sonar mode	声呐模式
+Sweep	扫描
+Pulse	脉冲
+Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	扫描模式从左到右依次播放各点的声音，然后暂停片刻。脉冲模式下，越靠近某个点，该点的声音重复得越快。
+40 feet, about 12.2 meters	40英尺，约12.2米
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	声呐播放哪些兴趣点：附近的全部，只播放兴趣点列表当前所在的类别，或只播放你在列表中选中的那一个，不论距离。
 How far away a thing can be and still sound.	物体在多远的距离内仍会发声。
 Whether this kind of thing sounds. Changing it plays its sound.	这类物体是否发声。更改时会播放它的声音。
