@@ -5,6 +5,7 @@
 ### Changed
 
 - Distant sonar points, Shadow growls and the edge of a Shadow's sight are easier to hear. Passing close to a point turns down other sonar sounds more gently.
+- In busy areas, background sonar sounds repeat less often. The nearest point and your selection keep their usual rhythm, and points you walk toward get priority. Shadow warnings are unchanged.
 - Sonar repeats faster at a distance and speeds up smoothly as you approach a point. At arm's length it repeats nearly seven times a second. The rhythm follows you while you move with the right stick held.
 
 ### Fixed
