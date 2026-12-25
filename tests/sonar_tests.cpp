@@ -68,13 +68,13 @@ TEST_CASE("sonar: all nearby people sound, with distant events and selected-only
 
 TEST_CASE("sonar field: continuous distance rhythm across the approach") {
   FieldParams p;
-  CHECK(p.period_for(0) == doctest::Approx(0.24));
-  CHECK(p.period_for(1) == doctest::Approx(0.24));
-  CHECK(p.period_for(5) == doctest::Approx(0.48));
-  CHECK(p.period_for(10) == doctest::Approx(0.78));
-  CHECK(p.period_for(100) == doctest::Approx(p.period_far));
+  CHECK(p.period_for(0) == doctest::Approx(0.17));
+  CHECK(p.period_for(1) == doctest::Approx(0.17));
+  CHECK(p.period_for(5) == doctest::Approx(0.37));
+  CHECK(p.period_for(10) == doctest::Approx(0.62));
+  CHECK(p.period_for(100) == doctest::Approx(1.12));
   for (int m = 2; m <= 20; ++m)
-    CHECK(p.period_for((float)m) - p.period_for(m - 1.0f) == doctest::Approx(0.06).epsilon(1e-5));
+    CHECK(p.period_for((float)m) - p.period_for(m - 1.0f) == doctest::Approx(0.05).epsilon(1e-5));
 }
 
 TEST_CASE("sonar: approaching a chest at walking, running and dash speeds") {
@@ -89,17 +89,17 @@ TEST_CASE("sonar: approaching a chest at walking, running and dash speeds") {
       float distance = std::max(0.0f, 10 - (float)t * speed);
       for (auto p : f.update({{5, distance, 1}}, t, frame + 0.01)) at.push_back(p.at);
     }
-    REQUIRE(at.size() >= 5);
+    REQUIRE(at.size() >= 6);
     CHECK(at.front() == 0);
-    CHECK(at[1] < 0.67);
+    CHECK(at[1] < 0.54);
     double gap = 0;
     for (size_t i = 1; i < at.size(); ++i) {
       double next = at[i] - at[i - 1];
-      CHECK(next >= 0.24 - 1e-6);
+      CHECK(next >= f.params().period_near - 1e-6);
       CHECK(next > gap * 0.5);
       gap = next;
     }
-    CHECK(gap == doctest::Approx(0.24));
+    CHECK(gap == doctest::Approx(f.params().period_near));
     // A stall emits one beat and no backlog.
     CHECK(f.update({{5, 0, 1}}, 5, frame).size() == 1);
     CHECK(f.update({{5, 0, 1}}, 5 + frame, frame).empty());
@@ -118,11 +118,11 @@ TEST_CASE("sonar: a close point reduces more distant sounds gradually") {
 TEST_CASE("sonar field: a thing alone keeps its own rate") {
   SonarField a, b;
   int near_n = counts(run(a, {{1, 1.0f, 0}}, 10.0))[1];
-  CHECK(near_n >= 39);
-  CHECK(near_n <= 42);
+  CHECK(near_n >= 55);
+  CHECK(near_n <= 59);
   int far_n = counts(run(b, {{2, 20.0f, 0}}, 10.0))[2];
-  CHECK(far_n >= 7);
-  CHECK(far_n <= 8);
+  CHECK(far_n >= 8);
+  CHECK(far_n <= 9);
 }
 
 TEST_CASE("sonar field: things of different kinds keep their own rhythms in a crowd") {
@@ -204,7 +204,7 @@ TEST_CASE("sonar field: a thing that comes closer does not wait out its old, slo
   f.update({}, 0.0);
   REQUIRE(f.update({{9, 10.0f, 0}}, 1.0).size() == 1);   // sounded far off: next in most of a second
   int n = 0;
-  // Beside the player now: again after its near period (0.24 s).
+  // Beside the player now: again after its near period (0.17 s).
   for (double t = 1.01; t <= 1.29; t += 0.01) n += (int)f.update({{9, 1.0f, 0}}, t).size();
   CHECK(n == 1);
 }

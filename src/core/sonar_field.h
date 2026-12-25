@@ -15,9 +15,9 @@
 namespace p3a::core {
 
 struct FieldParams {
-  // Give the player more beats on the way in, with a distinct but less frantic rhythm at the target.
-  double period_near = 0.24;
-  double period_far = 1.38;
+  // One beat every 170 ms within a metre, then 50 ms longer per metre out to 20 m.
+  double period_near = 0.17;
+  double period_far = 1.12;
   float dist_near = 1.0f;  // metres
   float dist_far = 20.0f;
   double collide_s = 0.06;     // two sounds of one kind never start closer together than this (Grim Dark's 0.04, a
