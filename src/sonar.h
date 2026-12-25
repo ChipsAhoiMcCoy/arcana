@@ -29,7 +29,8 @@ void stick_off();                  // the stick let go
 // Grim Dark's route ping (its world.cpp ping_reviewed), played once from where p is whenever something is focused (the
 // list, Shift+Semicolon, the right stick), sonar on or off: review_straight.wav when the hero can see it and walk
 // straight there, review_path.wav when the walk goes round something, review_unreachable.wav when there is no way.
-// selected() and stick() play it; the focus's own sound starts once it has ended.
+// The stick keeps a sounding point on its existing beat through the ping.
+// A list selection or a point outside the field starts repeating after the ping.
 void ping(const poi::Poi& p);
 // The settings menu changed `id`: the sound that shows the change (a kind's own, or one at the new volume), played
 // straight ahead. False when the option has no sound to show.

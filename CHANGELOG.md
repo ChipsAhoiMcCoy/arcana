@@ -9,6 +9,7 @@
 
 ### Fixed
 
+- Focusing a point with the right stick keeps its sonar rhythm through the route ping and when you let go. Other points go quiet while you hold the stick.
 - Shadow warnings keep playing while you focus on a point with the list or the right stick.
 - Arcana prepares field sounds before exploring and reuses its object index when a reader first asks for a class, reducing work on the game thread.
 

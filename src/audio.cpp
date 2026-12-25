@@ -21,6 +21,7 @@
 #include <mutex>
 #include <vector>
 #include "core/sonar_cues.h"
+#include "core/sonar_field.h"
 #include "core/spatializer.h"
 #include "devserver.h"
 #include "hrtf.h"
@@ -80,7 +81,8 @@ struct Shot {
   bool spatial = true;    // false once no HRTF slot was free: panned to its end
   int slot = -1;          // the HRTF slot, held one block past the end for the filter's tail
   bool dead = false;
-  bool focus = false;     // plays through the solo
+  bool focus = false;     // standalone focus or preview
+  int point = -1;         // sonar source, shared by overlapping pulses
   double start_s = 0;     // when it starts (now_s; 0: at the next block), placed to the sample in its block
   float duck = 1.0f;      // glides to 0 when the solo silences it (it is then cut)
   float fall = -1.0f;     // the distance curve's gain where the last block ended (spot.falloff; -1: not started)
@@ -106,10 +108,10 @@ float tone_coef(float tone, int rate) {
   return (float)(1.0 - std::exp(-2.0 * kPi * hz / rate));
 }
 constexpr size_t kMaxShots = 32;   // more at once is a runaway caller: further ones are dropped
-std::atomic<bool> g_solo{false};   // audio::solo
+core::SonarSolo g_solo;   // under g_mu with the shots
 // Focusing a point clears the other sonar pulses. Shadow and sight warnings
 // share the Cues bus and must keep their position, phase and level during a scan.
-bool soloed_out(const Shot& s) { return s.bus == Bus::Sonar && !s.focus; }
+bool soloed_out(const Shot& s) { return s.bus == Bus::Sonar && !g_solo.allows(s.point, s.focus); }
 
 std::mutex g_mu;
 std::vector<Shot> g_shots;
@@ -207,7 +209,6 @@ void data_callback(ma_device*, void* out, const void*, ma_uint32 frames) {
     g_bus[b].cur = target;
   }
   auto bus_gain = [&](Bus b, ma_uint32 i) { return b_from[(int)b] + b_step[(int)b] * (float)(i + 1); };
-  const bool soloing = g_solo;
   for (Shot& sh : g_shots) {
     if (sh.dead) {
       // The block after a shot ends: its slot plays the filters' tail, then is free again.
@@ -227,6 +228,9 @@ void data_callback(ma_device*, void* out, const void*, ma_uint32 frames) {
     if (sh.start_s > 0) {
       const double off = (sh.start_s - block_t) * kRate;
       if (off >= (double)frames) continue;
+      // Use the selection at playback time. A quick stick turn or release
+      // can still pick up a beat queued during the previous game frame.
+      if (soloed_out(sh)) { sh.dead = true; continue; }
       ++g_scheduled;
       if (off > 0) first = (ma_uint32)off;
       else if (-off > kRate / 1000.0) g_late.add(-off * 1000.0 / kRate);   // more than a millisecond after its time
@@ -253,7 +257,7 @@ void data_callback(ma_device*, void* out, const void*, ma_uint32 frames) {
     const float fall_step = (fall_to - sh.fall) / (float)(frames - first);
     float l, r; pan_gains(sh.spot.pan, l, r);
     const std::vector<float>& v = *sh.pcm;
-    const float duck_to = soloing && soloed_out(sh) ? 0.0f : 1.0f;
+    const float duck_to = soloed_out(sh) ? 0.0f : 1.0f;
     if (sh.hold && GetTickCount64() - sh.held_at > sh.hold_ms) sh.vol_to = 0.0f;   // nobody holds it: fade out
     if (sh.hold) sh.tone += (sh.tone_to - sh.tone) * 0.3f;   // per block: ~30 ms to settle
     const float coef = sh.hold ? tone_coef(sh.tone, kRate) : 1.0f;
@@ -515,12 +519,13 @@ void shutdown() {
 
 // One shot into the mixer, whole, under the lock. `spatial`: heard from `at` (through the HRTF, panned without it);
 // false: from no place, both ears alike.
-static void push_shot(Pcm pcm, float volume, const Spot& at, Bus bus, float rate, bool spatial, bool focus = false, double start_s = 0) {
+static void push_shot(Pcm pcm, float volume, const Spot& at, Bus bus, float rate, bool spatial, bool focus = false, double start_s = 0, int point = -1) {
   if (!g_ready || !pcm || pcm->size() < 2 || (int)bus < 0 || bus >= Bus::Count) return;   // only the device callback drains g_shots
   std::lock_guard lk(g_mu);
   if (g_shots.size() >= kMaxShots) return;
   Shot s;
   s.focus = focus;
+  s.point = point;
   s.pcm = std::move(pcm);
   s.vol = volume < 0 ? 0 : volume;
   s.rate = std::clamp(rate, 0.25f, 4.0f);
@@ -528,10 +533,12 @@ static void push_shot(Pcm pcm, float volume, const Spot& at, Bus bus, float rate
   s.spot = at;
   s.spatial = spatial;
   if (start_s > 0) s.start_s = std::min(start_s, now_s() + 0.5);   // a rhythm queues a frame ahead, never far
-  if (g_solo && soloed_out(s)) return;   // the solo holds: only the focus starts
+  if (!s.start_s && soloed_out(s)) return;
   g_shots.push_back(std::move(s));
 }
-void play(Pcm pcm, float volume, const Spot& at, Bus bus, float rate, bool focus, double start_s) { push_shot(std::move(pcm), volume, at, bus, rate, true, focus, start_s); }
+void play(Pcm pcm, float volume, const Spot& at, Bus bus, float rate, bool focus, double start_s, int point) {
+  push_shot(std::move(pcm), volume, at, bus, rate, true, focus, start_s, point);
+}
 void hold(int id, Pcm pcm, float volume, const Spot& at, float rate, float tone, float wobble, int hold_ms) {
   if (!g_ready || !pcm || pcm->size() < 2 || id == 0) return;
   const ULONGLONG now = GetTickCount64();
@@ -571,8 +578,12 @@ void release_hold(int id) {
   std::lock_guard lk(g_mu);
   for (Shot& s : g_shots) if (s.hold == id) s.vol_to = 0.0f;
 }
-void solo(bool on) {
-  if (g_solo.exchange(on) != on) log::writef("audio: solo {}", on ? "on" : "off");
+void solo(core::SonarSolo selection) {
+  {
+    std::lock_guard lk(g_mu);
+    g_solo = selection;
+  }
+  log::writef("audio: solo {} point {} field {}", selection.active ? "on" : "off", selection.point, selection.field);
 }
 int sample_rate() { return kRate; }
 // A sound's pitch stays as it started (the lower pitch from behind); where it is heard from moves, and with it the
@@ -738,12 +749,13 @@ std::string status() {
   // Held voices and focused pings: each one's volume, its distance curve's gain and its place.
   std::string held;
   for (const Shot& s : g_shots) {
-    if (s.bus == Bus::Sonar && !s.dead) held += std::format("sonar vol {:.2f} focus {}\n", s.vol, s.focus);
-    if ((s.hold || (s.focus && s.spot.placed)) && !s.dead) {
+    const bool focused = s.focus || (s.bus == Bus::Sonar && g_solo.active && !soloed_out(s));
+    if (s.bus == Bus::Sonar && !s.dead) held += std::format("sonar vol {:.2f} focus {} point {}\n", s.vol, focused, s.point);
+    if ((s.hold || (focused && s.spot.placed)) && !s.dead) {
       float l, r;
       core::SpatialCue c = core::spatial_cue(s.spot.right * std::max(s.spot.flat_m, 0.0f), s.spot.ahead * std::max(s.spot.flat_m, 0.0f), kPanWidthM, kRate);
       core::spatial_pan_gains(c.pan, l, r);
-      if (s.focus) held += std::format("focus map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} ",
+      if (focused) held += std::format("focus map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} ",
                                        s.spot.map.x, s.spot.map.y, s.spot.map.z, s.spot.right, s.spot.ahead);
       held += std::format("hold {} vol {:.2f} falloff {} gain {:.3f} at {:.2f} m (flat {:.2f}) pan {:+.2f} left {:.3f} right {:.3f} rear {:.1f} dB\n", s.hold, s.vol,
                           s.spot.falloff, s.fall, s.spot.dist_m, s.spot.flat_m, c.pan, l, r, c.rear_shelf_db);

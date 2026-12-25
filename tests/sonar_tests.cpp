@@ -124,6 +124,59 @@ TEST_CASE("sonar: a close point reduces more distant sounds gradually") {
   CHECK(background_gain(0, 40) == doctest::Approx(0.65));
 }
 
+TEST_CASE("sonar: stick focus keeps a nearby door on its existing beat through hold and release") {
+  const int door = (int)SonarCue::Exit;
+  const std::vector<SonarField::Item> items = {{1, 0.6f, door}, {2, 5.0f, door}};
+  for (int fps : {30, 60, 120}) {
+    CAPTURE(fps);
+    SonarField field, uninterrupted;
+    SonarSolo solo;
+    const double frame = 1.0 / fps;
+    std::vector<double> starts, expected;
+    int others = 0;
+    for (int i = 0; i < 3 * fps; ++i) {
+      if (i == fps) solo = SonarField::stick_solo(items, 1, door);
+      if (i == 2 * fps) solo = {};
+      // The other door occasionally pushes this one past 140 ms. Preserve
+      // those shifts too, exactly as if the player never touched the stick.
+      for (const auto& p : uninterrupted.update(items, i * frame, frame + 0.01))
+        if (p.id == 1) expected.push_back(p.at);
+      for (const auto& p : field.update(items, i * frame, frame + 0.01)) {
+        if (p.id == 1) {
+          if (solo.allows(1, false)) starts.push_back(p.at);
+        } else if (i >= fps && i < 2 * fps) {
+          CHECK_FALSE(solo.allows(2, false));
+          ++others;   // still on its own clock, just inaudible
+        } else CHECK(solo.allows(2, false));
+      }
+    }
+    CHECK(others >= 2);
+    CHECK(starts.size() >= 20);
+    CHECK(starts == expected);
+  }
+}
+
+TEST_CASE("sonar: a queued pulse follows the current stick selection by point, not by sample") {
+  const int door = (int)SonarCue::Exit;
+  const std::vector<SonarField::Item> items = {{1, 0.5f, door}, {2, 0.5f, door}};
+  auto solo = SonarField::stick_solo(items, 1, door);
+  CHECK(solo.allows(1, false));
+  CHECK_FALSE(solo.allows(1, true));  // no second clock after the route ping
+  CHECK_FALSE(solo.allows(2, false));
+  solo = SonarField::stick_solo(items, 2, door);
+  CHECK_FALSE(solo.allows(1, false));
+  CHECK(solo.allows(2, false));
+  solo = SonarField::stick_solo(items, -1, -1);  // category wheel
+  CHECK_FALSE(solo.allows(2, false));
+  solo = SonarField::stick_solo(items, 3, door);  // out of range
+  CHECK(solo.allows(3, true));
+  CHECK_FALSE(solo.allows(3, false));
+  CHECK_FALSE(solo.allows(2, true));
+  solo = SonarField::stick_solo({}, 1, door);  // sonar off
+  CHECK(solo.allows(1, true));
+  CHECK_FALSE(solo.allows(1, false));
+}
+
 TEST_CASE("sonar field: a thing alone keeps its own rate") {
   SonarField a, b;
   int near_n = counts(run(a, {{1, 1.0f, 0}}, 10.0))[1];

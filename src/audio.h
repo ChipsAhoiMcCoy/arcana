@@ -9,6 +9,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+namespace p3a::core { struct SonarSolo; }
 namespace p3a::audio {
 bool init();
 // At startup before init(), then on the game thread. Empty ID follows the Windows default.
@@ -60,11 +61,12 @@ void set_bus_volume(Bus b, float v);
 // A one-shot sample from a place: mono at the mixer rate (sample_rate), starting and ending on silence. Through the
 // HRTF (panned without it). rate != 1 plays it faster or slower, pitch and length together.
 using Pcm = std::shared_ptr<const std::vector<float>>;
-// focus: the thing the player is listening for (sonar::focus): it plays through a solo.
+// focus: a standalone focus sound or preview. A stick scan can also isolate a field sound by point.
 // start_s: when it starts (now_s's clock), placed to the sample inside the mixer's block, so a rhythm queued a little
 // ahead keeps its beat instead of falling on the game's frames and the mixer's 10 ms blocks; 0 or a time gone by: at
 // once.
-void play(Pcm pcm, float volume, const Spot& at, Bus bus, float rate = 1.0f, bool focus = false, double start_s = 0);
+// point identifies a sonar source even after its sound has started.
+void play(Pcm pcm, float volume, const Spot& at, Bus bus, float rate = 1.0f, bool focus = false, double start_s = 0, int point = -1);
 // A held sound from a place, on the Cues bus: `pcm` looped seamlessly for as long as the caller asks for it again
 // every frame (game thread); after 250 ms unasked, or release_hold, it fades out and ends. One per `id` (not 0):
 // asking again moves it and glides it to the new volume, tone and wobble; `rate` changes take at once. `tone` 0..1:
@@ -74,7 +76,7 @@ void play(Pcm pcm, float volume, const Spot& at, Bus bus, float rate = 1.0f, boo
 void hold(int id, Pcm pcm, float volume, const Spot& at, float rate, float tone, float wobble, int hold_ms = 250);
 void release_hold(int id);
 // Solo the selected sonar point. Shadow warnings, wall tones and narration continue.
-void solo(bool on);
+void solo(core::SonarSolo selection);
 int sample_rate();
 // One of the mod's signals (core/sonar_cues.h: the Shadow's growl, the ambush ticks, the layer's
 // tick) from a place, on the Cues bus. `signal` is the SignalCue's number.

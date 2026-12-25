@@ -5,6 +5,13 @@
 
 namespace p3a::core {
 
+SonarSolo SonarField::stick_solo(const std::vector<Item>& audible, int point, int kind) {
+  const bool field = point >= 0 && kind >= 0 && std::any_of(audible.begin(), audible.end(), [&](const Item& item) {
+    return item.id == (unsigned)point && item.kind == kind;
+  });
+  return {true, point, field};
+}
+
 void SonarField::choose(std::vector<Item>& items, float range) {
   // The scan looks past the range so a point can start as the player approaches.
   // Keep every point in range. update() spaces out starts of the same sound.

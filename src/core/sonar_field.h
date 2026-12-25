@@ -28,9 +28,26 @@ struct FieldParams {
 // Gain applied to a more distant sonar pulse while something else is beside the player.
 float background_gain(float nearest, float distance);
 
+// Apply the same selection to scheduled, playing and new sonar voices. Two doors
+// can share the same sample, so match the point itself. A standalone focus
+// (list, sonar off or a point outside the field) has its own repeating voice.
+struct SonarSolo {
+  bool active = false;
+  int point = -1;
+  bool field = false;
+
+  bool allows(int source, bool standalone) const {
+    if (!active) return true;
+    if (source < 0) return standalone;  // sound test
+    return point == source && (field ? !standalone : standalone);
+  }
+};
+
 class SonarField {
  public:
   struct Item { unsigned id; float dist; int kind; bool unlimited = false; };
+  // The stick can follow a point beyond the normal range or with the sonar off.
+  static SonarSolo stick_solo(const std::vector<Item>& audible, int point, int kind);
   // Apply the current range except for events and selected-only guidance.
   static void choose(std::vector<Item>& items, float range);
   struct Ping { unsigned id; int kind; double at; };   // at: when its sound starts (now, or within the horizon)

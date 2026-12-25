@@ -85,6 +85,7 @@ FVector place_now(const ue::WeakObj& obj, int kind, const FVector& loc, const FV
 // kFocusMs after a key, or once the hero walks off) and while the right stick points somewhere.
 struct Focus { ue::WeakObj obj; int kind = -1; bool shadow = false; FVector loc{}; bool has = false; Body body; };
 Focus g_focus;
+core::SonarSolo g_solo;
 ULONGLONG g_focus_until = 0;     // the list's choice, by key: held this long
 bool g_focus_layer = false;      // the list's choice with the controller's layer open: held until it closes
 bool g_focus_stick = false;      // the right stick is on a direction
@@ -168,7 +169,7 @@ void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float 
   Voice v = voice(kind, s);
   if (!v.pcm) return;
   float vol = gain * background * std::pow(10.0f, g_trim_db[kind] / 20.0f);
-  audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s);
+  audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s, id);
   if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
                           kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * (s.falloff ? core::distance_gain(s.dist_m) : 1.0f), v.rate);
   ++g_fired;
@@ -211,7 +212,7 @@ constexpr float kRouteFloorCm = 250.0f;      // in height: more is another floor
 constexpr float kRouteDirectRatio = 1.2f;    // Grim Dark's kRouteDirectRatio
 constexpr float kRouteDirectSlackCm = 100.0f;   // Grim Dark's kRouteDirectSlack (1 unit)
 constexpr float kRouteBodyCm = 2500.0f;      // nav.cpp's kBodyReach: the walk finds its own way this near
-double g_ping_end = 0;   // when the last ping ends: the focus's own sound waits for it
+double g_ping_end = 0;   // only a standalone focus waits for the route ping
 
 float flat_cm(const FVector& a, const FVector& b) { return std::hypot(a.x - b.x, a.y - b.y); }
 
@@ -260,10 +261,9 @@ audio::Pcm ping_sound(const char* kind) {
   return p;
 }
 
-// Follow the current distance on every frame, including while moving with
-// the stick held. Waiting a whole far-away period can skip the approach.
+// List focus and targets without an existing field rhythm start after the route ping.
 void sound_focus(const FVector& me) {
-  if (!g_focus.has) return;
+  if (!g_focus.has || g_solo.field) return;
   const Place pl = place_of(place_now(g_focus.obj, g_focus.kind, g_focus.loc, me), g_focus.body, me);
   const double now = now_s();
   const double due = g_focus_last ? g_focus_last + g_field.params().period_for(pl.dist_m) : g_ping_end;
@@ -275,20 +275,24 @@ void sound_focus(const FVector& me) {
 }
 
 // A scan with no target still silences background sonar until the stick returns to center.
-void focus_on(const poi::Poi* p) {
+void focus_on(const poi::Poi* p, bool stick) {
+  g_focus_stick = stick;
   g_focus = {};
   if (p) {
     g_focus = {p->obj, cue_of(p->kind), p->kind == poi::Kind::Enemy, p->loc, false, p->body};
     g_focus.has = g_focus.kind >= 0 || g_focus.shadow;
   }
-  audio::solo(true);
-  silence();
+  // The stick isolates an existing point all the way through the mixer, including
+  // its overlapping tails and the next beat already queued for the audio thread.
+  g_solo = stick && settings::on(settings::Sonar)
+      ? core::SonarField::stick_solo(g_audible, g_focus.obj.index, g_focus.kind)
+      : core::SonarSolo{true, g_focus.obj.index, false};
+  audio::solo(g_solo);
+  if (!stick) silence();
   g_focus_last = 0;
   FVector me;
-  if (world::player_location(me)) sound_focus(me);
+  if (!g_solo.field && world::player_location(me)) sound_focus(me);
 }
-
-bool focus_any() { return g_focus.has || g_focus_stick || g_focus_layer || g_focus_until; }
 
 // Whether the focus holds this frame. The list's hold ends when the layer closes, its time is up, or the hero walks
 // off; the stick's when it is let go.
@@ -302,26 +306,33 @@ bool focus_held() {
 }
 
 void focus_off() {
-  if (focus_any()) silence();   // the field starts again, staggered
+  if (!g_solo.active) return;
+  g_solo = {};
   g_focus = {};
   g_focus_stick = g_focus_layer = false;
   g_focus_until = 0;
-  audio::solo(false);
+  audio::solo(g_solo);
 }
 
-// The focus's frame: true while it holds (the field is silent then).
+// Only list focus suspends the field. Keep every clock running through stick
+// movement so matching cues still stagger the same way on hold and release.
 bool focus_tick() {
+  if (!g_solo.active) return false;
   if (!in_field() || !focus_held()) { focus_off(); return false; }
-  audio::solo(true);
+  if (g_solo.field && !settings::on(settings::Sonar)) {
+    g_solo.field = false;
+    audio::solo(g_solo);
+  }
+  if (g_solo.field || !g_focus.has) return !g_focus_stick;
   FVector me;
-  if (!g_focus.has || !world::player_location(me)) return true;
+  if (!world::player_location(me)) return true;
   poi::Poi sel;   // the list's choice is followed where it goes (a person walking)
   if (!g_focus_stick && poi::selected(sel) && sel.obj == g_focus.obj) {
     g_focus.loc = sel.loc;
     g_focus.body = sel.body;
   }
   sound_focus(me);
-  return true;
+  return !g_focus_stick;
 }
 }  // namespace
 
@@ -347,26 +358,40 @@ void tick() {
     items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
+  // Keep the same clock if the player backs out of range while holding the stick.
+  // The stick's list can reach beyond the field's scan, even after a rescan.
+  const bool beyond = g_solo.field && g_focus.obj.resolve() &&
+      std::none_of(items.begin(), items.end(), [](const auto& item) { return item.id == (unsigned)g_solo.point; });
+  Place held{};
+  if (beyond) {
+    held = place_of(place_now(g_focus.obj, g_focus.kind, g_focus.loc, me), g_focus.body, me);
+    items.push_back({(unsigned)g_solo.point, held.dist_m, g_focus.kind, true});
+  }
   for (const auto& item : items) nearest = std::min(nearest, item.dist);
   // What sounded last tick and no longer does is forgotten; a thing's first sound is logged with its distance (how
   // early the player could have heard it).
   static std::vector<unsigned> heard;
   std::erase_if(heard, [&](unsigned id) { return std::none_of(items.begin(), items.end(), [&](const auto& it) { return it.id == id; }); });
   // Queue through the next tick and its mixer block, keeping the intended onset.
-  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), audio::schedule_horizon_s()))
+  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), audio::schedule_horizon_s())) {
+    if (beyond && p.id == (unsigned)g_solo.point) {
+      emit(g_focus.kind, me, held.at, false, 1.0f, p.at, g_solo.point, held.inside);
+      continue;
+    }
     for (const Source& s : g_sources)
       if ((unsigned)s.obj.index == p.id) {
         // Something is beside the hero and this is not it (a metre's leeway: two things side by side both stay).
         const Place pl = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me);
         float background = core::background_gain(nearest, pl.dist_m);
         emit(s.kind, me, pl.at, false, background, p.at, s.obj.index, pl.inside);
-        if (std::find(heard.begin(), heard.end(), p.id) == heard.end()) {
+        if (g_solo.allows((int)p.id, false) && std::find(heard.begin(), heard.end(), p.id) == heard.end()) {
           heard.push_back(p.id);
           log::writef("sonar: {} #{} first sounds at {:.1f} m{}", kind_name(s.kind), s.obj.index, pl.dist_m,
                       s.body.has ? std::format(" (its middle {:.1f} m)", place_of(s.loc, {}, me).dist_m) : std::string());
         }
         break;
       }
+  }
 }
 
 void toggle() {
@@ -396,7 +421,7 @@ void selected(const poi::Poi& p) {
   g_focus_from = me;
   g_focus_layer = input::layer_open();
   g_focus_until = GetTickCount64() + kFocusMs;
-  focus_on(&p);
+  focus_on(&p, false);
 }
 
 std::vector<poi::Poi> stick_points() {
@@ -435,8 +460,7 @@ void stick(const poi::Poi* p) {
   // A list announcement just before the stick took over mustn't prolong its solo.
   g_focus_layer = false;
   g_focus_until = 0;
-  g_focus_stick = true;
-  focus_on(p);
+  focus_on(p, true);
 }
 
 void stick_off() {
