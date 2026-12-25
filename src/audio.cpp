@@ -244,11 +244,10 @@ void data_callback(ma_device*, void* out, const void*, ma_uint32 frames) {
     // The distance curve, from where the listener is this block (audio::follow moved the spot): the gain glides
     // across the block to it, as Dark Vision's voices do, so a sound walked toward grows without a step.
     float fall_to = 1.0f;
-    if (sh.spot.falloff != Falloff::None) {
+    if (sh.spot.falloff) {
       const float level = std::sqrt(std::max(0.0f, 1.0f - sh.spot.up * sh.spot.up));
       const float across = sh.spot.flat_m >= 0.0f ? sh.spot.flat_m : sh.spot.dist_m * level;
-      fall_to = sh.spot.falloff == Falloff::Sonar ? core::sonar_gain(across)
-                                                  : core::distance_gain(across / std::max(level, 0.05f));
+      fall_to = core::distance_gain(across / std::max(level, 0.05f));
     }
     if (sh.fall < 0.0f) sh.fall = fall_to;
     const float fall_step = (fall_to - sh.fall) / (float)(frames - first);
@@ -747,7 +746,7 @@ std::string status() {
       if (s.focus) held += std::format("focus map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} ",
                                        s.spot.map.x, s.spot.map.y, s.spot.map.z, s.spot.right, s.spot.ahead);
       held += std::format("hold {} vol {:.2f} falloff {} gain {:.3f} at {:.2f} m (flat {:.2f}) pan {:+.2f} left {:.3f} right {:.3f} rear {:.1f} dB\n", s.hold, s.vol,
-                          s.spot.falloff != Falloff::None, s.fall, s.spot.dist_m, s.spot.flat_m, c.pan, l, r, c.rear_shelf_db);
+                          s.spot.falloff, s.fall, s.spot.dist_m, s.spot.flat_m, c.pan, l, r, c.rear_shelf_db);
     }
   }
   return held + std::format("audio ready={} master={:.2f} buses cues={:.2f} walls={:.2f} narration={:.2f} sonar={:.2f} shots={} loops={} ({} audible) limiter={:.2f} limited_blocks={}\n"

@@ -521,8 +521,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	Язык игры
 Sound test	Проверка звука
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Тон для каждой стены рядом с вами: впереди, сзади, слева и справа. Каждый становится громче по мере приближения стены. Они звучат постоянно, только пока вы двигаетесь, или не звучат совсем.
-Hear nearby points of interest from where they are. {sonar} also switches sonar.	Звуки доносятся со стороны ближайших интересных мест. Включать и выключать сонар также можно клавишей {sonar}.
-40 feet, about 12.2 meters	40 футов, около 12,2 метра
+Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Каждая точка интереса рядом с вами повторяет свой звук оттуда, где она находится, тем быстрее и громче, чем она ближе. {sonar} тоже включает и выключает его.
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Какие точки озвучивает сонар: всё поблизости, только категорию, выбранную в списке точек интереса, или только выбранную там точку на любом расстоянии.
 How far away a thing can be and still sound.	Как далеко может быть предмет, чтобы его ещё было слышно.
 Whether this kind of thing sounds. Changing it plays its sound.	Звучит ли такой вид объектов. При изменении проигрывается его звук.

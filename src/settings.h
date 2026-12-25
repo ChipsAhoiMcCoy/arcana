@@ -20,8 +20,6 @@ inline bool on(Id id) { return get(id) != 0; }
 enum Voiced { VoicedRead, VoicedName, VoicedSilent };
 // VoiceEndSound: what says a voiced line has finished: "Next" spoken, or a game sound (voice.cpp maps them to cues).
 enum EndSound { EndNext, EndPage, EndMessage, EndCursor, EndOff };
-// Stored in the metre-based range list as 12, spoken and used as exactly 40 feet.
-inline constexpr int kSonarFortyFeet = 12;
 // SonarScope: which points of interest the sonar sounds for.
 enum Scope { ScopeAll, ScopeCategory, ScopeSelected };
 // AudioDescription (the animated movies): how a description is given, by the narrator's recorded voice or as text to

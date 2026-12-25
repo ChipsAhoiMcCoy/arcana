@@ -1,7 +1,6 @@
 #include "doctest.h"
 #include "core/sonar_cues.h"
 #include "core/sonar_field.h"
-#include "core/spatializer.h"
 #include <algorithm>
 #include <cmath>
 #include <map>
@@ -9,42 +8,46 @@
 using namespace p3a::core;
 
 namespace {
-std::map<unsigned, int> pulse_counts(const std::vector<SonarField::Item>& items, int seconds, int fps = 100) {
-  SonarField field;
-  std::map<unsigned, int> counts;
-  for (int frame = 0; frame <= seconds * fps; ++frame)
-    for (unsigned id : field.update(items, double(frame) / fps, 10)) ++counts[id];
-  return counts;
+struct Fired { unsigned id; double at; };
+// Runs the field for `seconds` in 10 ms frames over fixed items; returns every sound's start in order.
+std::vector<Fired> run(SonarField& f, const std::vector<SonarField::Item>& items, double seconds, double from = 0.0) {
+  std::vector<Fired> fired;
+  for (double t = from; t < from + seconds; t += 0.01)
+    for (auto& p : f.update(items, t)) fired.push_back({p.id, t});
+  return fired;
+}
+std::map<unsigned, int> counts(const std::vector<Fired>& fired) {
+  std::map<unsigned, int> n;
+  for (auto& x : fired) ++n[x.id];
+  return n;
 }
 }  // namespace
 
-TEST_CASE("sonar pulse: every point in a crowd keeps its distance rhythm across frame rates") {
-  std::vector<SonarField::Item> items;
-  for (unsigned i = 0; i < 20; ++i) {
-    float dist = i % 2 ? 10.0f : 3.0f;
-    items.push_back({i, dist, dist * (float(i) - 9.5f) / 10});
-  }
-  for (int fps : {30, 60, 120}) {
-    auto heard = pulse_counts(items, 3, fps);
-    for (const auto& item : items) {
-      CAPTURE(fps);
-      CAPTURE(item.id);
-      CHECK(heard[item.id] == (item.dist == 10 ? 5 : 10));
-    }
-  }
+TEST_CASE("sonar: exits and people sound even at the edge of a crowded field") {
+  std::vector<SonarField::Item> items = {
+    {1, 3.8f, (int)SonarCue::Shop}, {2, 5.3f, (int)SonarCue::Count}, {3, 6.0f, (int)SonarCue::Shop},
+    {4, 7.6f, (int)SonarCue::Shop}, {5, 9.4f, (int)SonarCue::Thing}, {6, 9.6f, (int)SonarCue::Exit},
+    {7, 10.0f, (int)SonarCue::Person}, {8, 10.1f, (int)SonarCue::Shop}
+  };
+  SonarField::choose(items, 10);
+  SonarField field;
+  auto heard = counts(run(field, items, 3.0));
+  for (unsigned id = 1; id <= 7; ++id) { CAPTURE(id); CHECK(heard[id] >= 2); }
+  CHECK(heard[8] == 0);
 }
 
 TEST_CASE("sonar: only unlimited cues may start beyond the exact range") {
   const float over = std::nextafter(10.0f, 11.0f);
   std::vector<SonarField::Item> items = {
-    {1, 10}, {2, over}, {3, 10.49f}, {4, over, 0, true}
+    {1, 10, 0}, {2, over, 1}, {3, 10.49f, 2}, {4, over, 3, true}
   };
   SonarField::choose(items, 10);
   REQUIRE(items.size() == 2);
   CHECK(items[0].id == 1);
   CHECK(items[1].id == 4);
   CHECK(items[1].dist == over);
-  auto heard = pulse_counts(items, 3);
+  SonarField field;
+  auto heard = counts(run(field, items, 3.0));
   CHECK(heard[1] >= 2);
   CHECK(heard[2] == 0);
   CHECK(heard[3] == 0);
@@ -52,81 +55,169 @@ TEST_CASE("sonar: only unlimited cues may start beyond the exact range") {
 }
 
 TEST_CASE("sonar: all nearby people sound, with distant events and selected-only guidance") {
-  std::vector<SonarField::Item> items = {{1, 2}, {2, 1}, {3, 50, 0, true}, {4, 4}, {5, 11}};
+  std::vector<SonarField::Item> items = {{1, 2, 1}, {2, 1, 1}, {3, 50, 4, true}, {4, 4, 1}, {5, 11, 1}};
   SonarField::choose(items, 10);
-  auto heard = pulse_counts(items, 5);
+  SonarField field;
+  auto heard = counts(run(field, items, 5.0));
   for (unsigned id = 1; id <= 4; ++id) { CAPTURE(id); CHECK(heard[id] >= 2); }
   CHECK(heard[5] == 0);
-  items = {{5, 100, 0, true}};
+  items = {{5, 100, 1, true}};
   SonarField::choose(items, 10);
   CHECK(items.size() == 1);
 }
 
-TEST_CASE("sonar pulse: logarithmic rhythm, 10 foot reference and adjustable far endpoint") {
-  CHECK(SonarField::period_for(0, 10) == doctest::Approx(0.3));
-  CHECK(SonarField::period_for(3.048f, 12.192f) == doctest::Approx(0.3));
-  CHECK(SonarField::period_for(6.096f, 12.192f) == doctest::Approx(0.45));
-  CHECK(SonarField::period_for(12.192f, 12.192f) == doctest::Approx(0.6));
-  CHECK(SonarField::period_for(5, 5) == doctest::Approx(0.6));
-  CHECK(SonarField::period_for(200, 15) == doctest::Approx(0.6));
+TEST_CASE("sonar field: continuous distance rhythm across the approach") {
+  FieldParams p;
+  CHECK(p.period_for(0) == doctest::Approx(0.15));
+  CHECK(p.period_for(1) == doctest::Approx(0.15));
+  CHECK(p.period_for(5) == doctest::Approx(0.29));
+  CHECK(p.period_for(10) == doctest::Approx(0.465));
+  CHECK(p.period_for(100) == doctest::Approx(0.815));
+  for (int m = 2; m <= 20; ++m)
+    CHECK(p.period_for((float)m) - p.period_for(m - 1.0f) == doctest::Approx(0.035).epsilon(1e-5));
 }
 
-TEST_CASE("sonar pulse: arrivals start by pan and keep their phase through a stall") {
+TEST_CASE("sonar: approaching a chest at walking, running and dash speeds") {
+  for (int fps : {30, 60, 120}) for (float speed : {4.45f, 8.9f, 11.8f}) {
+    CAPTURE(fps);
+    CAPTURE(speed);
+    SonarField f;
+    double frame = 1.0 / fps;
+    f.update({}, 0);
+    std::vector<double> at;
+    for (double t = 0; t < 10 / speed + 0.75; t += frame) {
+      float distance = std::max(0.0f, 10 - (float)t * speed);
+      for (auto p : f.update({{5, distance, 1}}, t, frame + 0.01)) at.push_back(p.at);
+    }
+    REQUIRE(at.size() >= 7);
+    CHECK(at.front() == 0);
+    CHECK(at[1] < 0.42);
+    double gap = 0;
+    for (size_t i = 1; i < at.size(); ++i) {
+      double next = at[i] - at[i - 1];
+      CHECK(next >= f.params().period_near - 1e-6);
+      CHECK(next > gap * 0.5);
+      gap = next;
+    }
+    CHECK(gap == doctest::Approx(f.params().period_near));
+    // A stall emits one beat and no backlog.
+    CHECK(f.update({{5, 0, 1}}, 5, frame).size() == 1);
+    CHECK(f.update({{5, 0, 1}}, 5 + frame, frame).empty());
+  }
+}
+
+TEST_CASE("sonar: a close point reduces more distant sounds gradually") {
+  CHECK(background_gain(0, 1) == 1);
+  CHECK(background_gain(2.5f, 10) == 1);
+  CHECK(background_gain(2.49f, 10) > 0.99f);
+  CHECK(background_gain(1, 2.01f) > 0.99f);
+  CHECK(background_gain(1, 5) < background_gain(1, 3));
+  CHECK(background_gain(0, 40) == doctest::Approx(0.65));
+}
+
+TEST_CASE("sonar field: a thing alone keeps its own rate") {
+  SonarField a, b;
+  int near_n = counts(run(a, {{1, 1.0f, 0}}, 10.0))[1];
+  CHECK(near_n >= 62);
+  CHECK(near_n <= 67);
+  int far_n = counts(run(b, {{2, 20.0f, 0}}, 10.0))[2];
+  CHECK(far_n >= 12);
+  CHECK(far_n <= 13);
+}
+
+TEST_CASE("sonar field: things of different kinds keep their own rhythms in a crowd") {
+  SonarField f, alone;
+  // One at arm's length and five spread over the room, each of its own kind: none waits on another, so the near
+  // one keeps the rate it has alone (it got a third of it when only one sound could play at a time).
+  std::vector<SonarField::Item> items = {{1, 1.0f, 0}, {2, 3.0f, 1}, {3, 5.0f, 2}, {4, 6.0f, 3}, {5, 8.0f, 4}, {6, 10.0f, 5}};
+  auto n = counts(run(f, items, 30.0));
+  int solo = counts(run(alone, {{1, 1.0f, 0}}, 30.0))[1];
+  CHECK(n[1] >= solo - 1);
+  for (auto& it : items) {
+    CAPTURE(it.id);
+    double want = 30.0 / f.params().period_for(it.dist);
+    CHECK(n[it.id] >= want * 0.85);
+    CHECK(n[it.id] <= want + 2);
+  }
+}
+
+TEST_CASE("sonar field: two of one kind never start together") {
   SonarField f;
-  std::vector<SonarField::Item> items{{1, 10, -10}, {2, 10, 0}, {3, 10, 10}};
-  auto step = [&](double t) { return f.update(items, t, 10); };
-  CHECK(step(0).empty());
-  CHECK(step(0.01) == std::vector<unsigned>{1});
-  CHECK(step(0.29).empty());
-  CHECK(step(0.30) == std::vector<unsigned>{2});
-  CHECK(step(0.6) == std::vector<unsigned>{1, 3});
-  CHECK(step(2.35).size() == 3);
-  CHECK(step(2.36).empty());
-  CHECK(step(2.41) == std::vector<unsigned>{1, 3});
-  items.clear();
-  CHECK(step(2.42).empty());
+  // Three of a kind beside the player and three of another a step away: same-kind starts stay collide_s apart,
+  // different kinds may meet.
+  std::vector<SonarField::Item> items = {{1, 1.0f, 2}, {2, 1.2f, 2}, {3, 1.5f, 2}, {4, 2.0f, 3}, {5, 2.0f, 3}, {6, 2.5f, 3}};
+  std::vector<std::pair<int, double>> starts;
+  for (double t = 0; t < 20.0; t += 0.01)
+    for (auto& p : f.update(items, t)) starts.push_back({p.kind, t});
+  std::map<int, double> last;
+  bool met = false;
+  double prev = -1;
+  for (auto& [kind, at] : starts) {
+    if (last.count(kind)) { CAPTURE(at); CHECK(at - last[kind] >= f.params().collide_s - 1e-9); }
+    last[kind] = at;
+    met |= at == prev;
+    prev = at;
+  }
+  CHECK(met);   // the two kinds did sound in the same frame at times
+  // And each of the three of a kind still sounds often, close to evenly.
+  auto n = counts(run(f, items, 20.0, 20.0));
+  for (unsigned id = 1; id <= 3; ++id) { CAPTURE(id); CHECK(n[id] >= 60); }
+}
+
+TEST_CASE("sonar field: matching cues reserve the gap inside a mixer block") {
+  SonarField f;
+  const std::vector<SonarField::Item> items = {{1, 2.0f, 0}, {2, 3.0f, 0}, {3, 4.0f, 0}};
+  f.update({}, 0);
+  for (int i = 0; i < 3; ++i) {
+    double now = i == 0 ? 0.0 : i * f.params().collide_s - 0.014;
+    auto sounds = f.update(items, now, 0.026);
+    REQUIRE(sounds.size() == 1);
+    CHECK(sounds.front().id == (unsigned)i + 1);
+    CHECK(sounds.front().at == doctest::Approx(i * f.params().collide_s));
+  }
+}
+
+TEST_CASE("sonar field: a thing that arrives in a running field sounds at once") {
+  SonarField f;
+  std::vector<SonarField::Item> items;
+  for (unsigned i = 1; i <= 5; ++i) items.push_back({i, 1.0f, 0});
+  run(f, items, 5.0);
+  items.push_back({9, 9.0f, 1});
+  auto p = f.update(items, 5.0);
+  CHECK(std::any_of(p.begin(), p.end(), [](const SonarField::Ping& x) { return x.id == 9; }));
+  // An empty field that has been running counts too: the first thing on a quiet floor sounds at once.
+  SonarField g;
+  g.update({}, 0.0);
+  CHECK(g.update({{3, 10.0f, 0}}, 1.0).size() == 1);
+}
+
+TEST_CASE("sonar field: a field starting up staggers what is already there") {
+  SonarField f;
+  CHECK(f.update({{7, 20.0f, 0}}, 0.0).empty());
+  int n = 0;
+  for (double t = 0.01; t <= f.params().period_near + 0.01; t += 0.01) n += (int)f.update({{7, 20.0f, 0}}, t).size();
+  CHECK(n == 1);
+}
+
+TEST_CASE("sonar field: a thing that comes closer does not wait out its old, slow period") {
+  SonarField f;
+  f.update({}, 0.0);
+  REQUIRE(f.update({{9, 10.0f, 0}}, 1.0).size() == 1);   // sounded far off: next in most of a second
+  int n = 0;
+  // Beside the player now: again after its near period (0.15 s).
+  for (double t = 1.01; t <= 1.29; t += 0.01) n += (int)f.update({{9, 1.0f, 0}}, t).size();
+  CHECK(n == 1);
+}
+
+TEST_CASE("sonar field: a thing gone for a moment keeps its place, gone for long is forgotten") {
+  SonarField f;
+  run(f, {{5, 10.0f, 0}}, 3.0);
+  f.update({}, 3.0);
+  CHECK(f.tracked() == 1);   // within the grace
+  f.update({}, 3.0 + f.params().grace_s + 0.1);
   CHECK(f.tracked() == 0);
-  items.push_back({2, 1, 0});
-  CHECK(step(2.43).empty());
-  CHECK(step(2.57).empty());
-  CHECK(step(2.59) == std::vector<unsigned>{2});
-}
-
-TEST_CASE("sonar pulse: moving across the listener keeps the beat, approaching changes the next interval") {
-  SonarField f;
-  std::vector<SonarField::Item> items{{1, 10, 0}};
-  auto step = [&](double t) { return f.update(items, t, 10); };
-  CHECK(step(0).empty());
-  items[0].right = -1;
-  items[0].dist = 1;
-  CHECK(step(0.29).empty());
-  CHECK(step(0.30).size() == 1);
-  CHECK(step(0.59).empty());
-  CHECK(step(0.60).size() == 1);
-  items.push_back({2, 1.524f, 1.524f});  // halfway to the right at half the pan width
-  CHECK(step(0.61).empty());
-  CHECK(step(0.83).empty());
-  CHECK(step(0.84) == std::vector<unsigned>{2});
-  CHECK(step(0.91) == std::vector<unsigned>{1});
-}
-
-TEST_CASE("sonar pulse: returning to the field starts a new rhythm") {
-  SonarField field;
-  const std::vector<SonarField::Item> items{{1, 1}};
-  CHECK(field.update(items, 0, 10).empty());
-  CHECK(field.update(items, 0.16, 10).size() == 1);
-  field.reset();
-  CHECK(field.tracked() == 0);
-  CHECK(field.update(items, 1, 10).empty());
-  CHECK(field.update(items, 1.16, 10).size() == 1);
-}
-
-TEST_CASE("sonar: review and field levels fall faster than Shadow signals") {
-  CHECK(sonar_gain(0) == 1);
-  CHECK(sonar_gain(3.048f) == doctest::Approx(0.5));
-  CHECK(sonar_gain(10) == doctest::Approx(3.048 / 13.048));
-  CHECK(sonar_gain(100) == doctest::Approx(0.08));
-  CHECK(distance_gain(10) > sonar_gain(10));
+  f.reset();
+  CHECK(f.tracked() == 0);
 }
 
 TEST_CASE("sonar cues: short, clean at both ends, one loudness") {
@@ -152,12 +243,13 @@ TEST_CASE("sonar cues: short, clean at both ends, one loudness") {
 
 TEST_CASE("sonar cues: the brief forms fit the fastest rhythm") {
   const int rate = 48000;
+  FieldParams p;
   for (int k = 0; k < (int)SonarCue::Count; ++k) {
     CAPTURE(k);
     std::vector<float> v = sonar_cue((SonarCue)k, rate, true);
     double len = (double)v.size() / rate;
     CHECK(len > 0.04);
-    CHECK(len / 0.84 + 0.04 <= SonarField::period_for(0, 10));   // played lower from behind too
+    CHECK(len / 0.84 + p.gap_s <= p.period_near);   // played lower from behind too
     CHECK(v != sonar_cue((SonarCue)k, rate));
     double peak = 0;
     for (float s : v) peak = std::max(peak, (double)std::fabs(s));
@@ -248,7 +340,8 @@ TEST_CASE("file cues: the file's silence cut, clean ends, the common loudness; t
   CHECK(cue_loudness(v, rate) == doctest::Approx(kCueLoudness).epsilon(0.01));
 
   std::vector<float> b = file_cue(file, rate, true);
-  CHECK((double)b.size() / rate / 0.84 + 0.04 <= SonarField::period_for(0, 10));   // played lower from behind too
+  FieldParams p;
+  CHECK((double)b.size() / rate / 0.84 + p.gap_s <= p.period_near);   // played lower from behind too
   CHECK(std::fabs(b.back()) < 0.01);
   CHECK(cue_loudness(b, rate) == doctest::Approx(kCueLoudness).epsilon(0.01));
 
@@ -269,4 +362,29 @@ TEST_CASE("drone_loop: one second, seamless, at the common level") {
   CHECK(peak <= kCuePeak + 1e-6);
   CHECK(std::sqrt(sum / v.size()) <= kCueLoudness + 1e-6);
   CHECK(std::sqrt(sum / v.size()) > kCueLoudness * 0.5);
+}
+
+TEST_CASE("sonar field: with a horizon, each beat starts when it is due, not on the frame after it") {
+  // 55 frames a second (not a divisor of the period), each update looking one frame ahead: the starts are exactly a
+  // period apart.
+  SonarField f, plain;
+  const std::vector<SonarField::Item> items = {{1, 1.0f, 0}};
+  const double frame = 1.0 / 55, T = f.params().period_for(1.0f);
+  f.update({}, 0.0, frame);
+  plain.update({}, 0.0);
+  std::vector<double> starts, plain_starts;
+  for (double t = frame; t < 3.0; t += frame) {
+    for (auto& p : f.update(items, t, frame)) {
+      CHECK(p.at >= t);
+      CHECK(p.at <= t + frame + 1e-9);
+      starts.push_back(p.at);
+    }
+    for (auto& p : plain.update(items, t)) plain_starts.push_back(p.at);
+  }
+  REQUIRE(starts.size() > 10);
+  for (size_t i = 1; i < starts.size(); ++i) CHECK(starts[i] - starts[i - 1] == doctest::Approx(T).epsilon(1e-6));
+  // Without one they fall on frames: some gaps are a frame longer than the period.
+  bool uneven = false;
+  for (size_t i = 1; i < plain_starts.size(); ++i) uneven |= plain_starts[i] - plain_starts[i - 1] > T + frame * 0.5;
+  CHECK(uneven);
 }

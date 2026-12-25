@@ -159,21 +159,18 @@ Voice voice(int kind, const audio::Spot& at) {
   return v;
 }
 
-float range_m() {
-  const int range = settings::get(settings::SonarRange);
-  return range == settings::kSonarFortyFeet ? 12.192f : (float)range;
-}
+float range_m() { return (float)settings::get(settings::SonarRange); }
 // The mixer follows distance throughout each sound. start_s is on audio::now_s.
-void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, double start_s = 0, int id = -1, bool inside = false) {
+void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float background = 1.0f, double start_s = 0, int id = -1, bool inside = false) {
   const float gain = level(kind);
   if (gain <= 0) return;
-  audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at), audio::Falloff::Sonar);   // inside it: ahead and centred, at full level, and it stays so
+  audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at));   // inside it: ahead and centred, at full level, and it stays so
   Voice v = voice(kind, s);
   if (!v.pcm) return;
-  float vol = gain * std::pow(10.0f, g_trim_db[kind] / 20.0f);
+  float vol = gain * background * std::pow(10.0f, g_trim_db[kind] / 20.0f);
   audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s);
   if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
-                          kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * core::sonar_gain(s.flat_m), v.rate);
+                          kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * (s.falloff ? core::distance_gain(s.dist_m) : 1.0f), v.rate);
   ++g_fired;
 }
 
@@ -269,11 +266,11 @@ void sound_focus(const FVector& me) {
   if (!g_focus.has) return;
   const Place pl = place_of(place_now(g_focus.obj, g_focus.kind, g_focus.loc, me), g_focus.body, me);
   const double now = now_s();
-  const double due = g_focus_last ? g_focus_last + core::SonarField::period_for(pl.dist_m, range_m()) : g_ping_end;
+  const double due = g_focus_last ? g_focus_last + g_field.params().period_for(pl.dist_m) : g_ping_end;
   if (due > now + audio::schedule_horizon_s()) return;
   const double start = std::max(due, now);
   if (g_focus.shadow) audio::signal((int)core::SignalCue::Shadow, 1.0f, audio::fading(world::map_spot(me, pl.at)), 1.0f, true, start);
-  else emit(g_focus.kind, me, pl.at, true, start, g_focus.obj.index, pl.inside);
+  else emit(g_focus.kind, me, pl.at, true, 1.0f, start, g_focus.obj.index, pl.inside);
   g_focus_last = start;
 }
 
@@ -305,7 +302,7 @@ bool focus_held() {
 }
 
 void focus_off() {
-  if (focus_any()) silence();   // start a fresh pulse field
+  if (focus_any()) silence();   // the field starts again, staggered
   g_focus = {};
   g_focus_stick = g_focus_layer = false;
   g_focus_until = 0;
@@ -343,26 +340,28 @@ void tick() {
   auto& items = g_audible;
   items.clear();
   const bool any_distance = settings::get(settings::SonarScope) == settings::ScopeSelected;
+  float nearest = 1e9f;
   for (const Source& s : g_sources) {
-    if (level(s.kind) <= 0 || !s.obj.resolve()) continue;
-    const FVector loc = place_now(s.obj, s.kind, s.loc, me);
-    const Place pl = place_of(loc, s.body, me);
-    const auto at = pl.inside ? audio::Spot{} : world::map_spot(me, pl.at);
-    items.push_back({(unsigned)s.obj.index, pl.dist_m, at.pan * at.flat_m,
-                     any_distance || s.kind == (int)SonarCue::Event});
+    if (level(s.kind) <= 0 || !s.obj.resolve()) continue;   // a muted nearby point must not duck the others
+    const float d = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me).dist_m;
+    items.push_back({(unsigned)s.obj.index, d, s.kind, any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
+  for (const auto& item : items) nearest = std::min(nearest, item.dist);
   // What sounded last tick and no longer does is forgotten; a thing's first sound is logged with its distance (how
   // early the player could have heard it).
   static std::vector<unsigned> heard;
   std::erase_if(heard, [&](unsigned id) { return std::none_of(items.begin(), items.end(), [&](const auto& it) { return it.id == id; }); });
-  for (unsigned id : g_field.update(items, now_s(), range_m()))
+  // Queue through the next tick and its mixer block, keeping the intended onset.
+  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), audio::schedule_horizon_s()))
     for (const Source& s : g_sources)
-      if ((unsigned)s.obj.index == id) {
+      if ((unsigned)s.obj.index == p.id) {
+        // Something is beside the hero and this is not it (a metre's leeway: two things side by side both stay).
         const Place pl = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me);
-        emit(s.kind, me, pl.at, false, 0, s.obj.index, pl.inside);
-        if (std::find(heard.begin(), heard.end(), id) == heard.end()) {
-          heard.push_back(id);
+        float background = core::background_gain(nearest, pl.dist_m);
+        emit(s.kind, me, pl.at, false, background, p.at, s.obj.index, pl.inside);
+        if (std::find(heard.begin(), heard.end(), p.id) == heard.end()) {
+          heard.push_back(p.id);
           log::writef("sonar: {} #{} first sounds at {:.1f} m{}", kind_name(s.kind), s.obj.index, pl.dist_m,
                       s.body.has ? std::format(" (its middle {:.1f} m)", place_of(s.loc, {}, me).dist_m) : std::string());
         }
@@ -384,7 +383,7 @@ void ping(const poi::Poi& p) {
   const Place pl = place_of(p.loc, p.body, me);
   const double len = (double)pcm->size() / audio::sample_rate();
   // Dark Vision's review ping: the sonar's own distance curve and pan (SonarSystem.PlayPathCue).
-  audio::play(std::move(pcm), 1.0f, pl.inside ? audio::Spot{} : audio::fading(world::map_spot(me, pl.at), audio::Falloff::Sonar), audio::Bus::Cues, 1.0f, true);
+  audio::play(std::move(pcm), 1.0f, pl.inside ? audio::Spot{} : audio::fading(world::map_spot(me, pl.at)), audio::Bus::Cues, 1.0f, true);
   g_ping_end = now_s() + len;
   log::writef("sonar: route ping {} for {} at {:.1f} m", kind, p.name, pl.dist_m);
 }
@@ -481,7 +480,7 @@ void install() {
         if (size_t c = trim.find(','); c != std::string::npos && trim.substr(0, c) == kind_name(k)) g_trim_db[k] = (float)atof(trim.c_str() + c + 1);
       }
       std::string s = std::format("sonar on={} scope={} range={} m in_field={} sources={} tracked={} fired={}\ntrims dB:", settings::on(settings::Sonar),
-                                  settings::get(settings::SonarScope), range_m(), in_field(), g_audible.size(), g_field.tracked(), g_fired);
+                                  settings::get(settings::SonarScope), settings::get(settings::SonarRange), in_field(), g_audible.size(), g_field.tracked(), g_fired);
       for (int k = 0; k < kSounds; ++k) s += std::format(" {}={:+.1f}", kind_name(k), g_trim_db[k]);
       s += "\n";
       FVector me;
@@ -495,8 +494,7 @@ void install() {
                                                         src.body.box.extent.y / 50.0f, place_of(src.loc, {}, me).dist_m, d == 0.0f ? ", inside" : "")
                                           : std::format("  no body (box {:.1f} x {:.1f} m)", src.body.box.extent.x / 50.0f, src.body.box.extent.y / 50.0f);
           s += std::format("  {:<7} {:5.1f} m  every {:.2f} s  gain {:.2f}  right {:+.2f} ahead {:+.2f} up {:+.2f}{}{}  #{}\n", kind_name(src.kind), d,
-                           core::SonarField::period_for(d, range_m()),
-                           core::sonar_gain(at.flat_m), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
+                           g_field.params().period_for(d), core::distance_gain(d), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
         }
       return s;
     });

@@ -598,8 +598,7 @@ inline constexpr Tr kUpdateInstallFailed{"The downloaded update couldn't be inst
 inline constexpr Tr kCatSoundTest{"Sound test"};
 // What each setting does: read with its row, after the position.
 inline constexpr Tr kHelpWallTones{"A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all."};
-inline constexpr Tr kHelpSonar{"Hear nearby points of interest from where they are. {sonar} also switches sonar."};
-inline constexpr Tr kSonarFortyFeet{"40 feet, about 12.2 meters"};
+inline constexpr Tr kHelpSonar{"Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it."};
 inline constexpr Tr kHelpSonarScope{"Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance."};
 inline constexpr Tr kHelpSonarRange{"How far away a thing can be and still sound."};
 inline constexpr Tr kHelpSonarKind{"Whether this kind of thing sounds. Changing it plays its sound."};

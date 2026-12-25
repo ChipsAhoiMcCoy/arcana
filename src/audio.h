@@ -31,12 +31,11 @@ void install_routes();   // the dev server's /audio, /audiomute and /audio/rende
 // `placed`: the sound has a fixed accessibility map position in cm; while it plays, `follow` moves it in
 // the listener's ears as the hero walks and the camera turns. Without it the sound stays where it started.
 // flat_m: the distance across the ground alone (-1: not known, taken from dist_m and up).
-// falloff: its level follows its distance by the chosen distance curve for as long as it plays, on top
+// falloff: its level follows its distance by the distance curve (core::distance_gain) for as long as it plays, on top
 // of the volume it was given: walked toward, a sound still playing grows louder.
-enum class Falloff { None, Signal, Sonar };
-struct Spot { float right = 0, up = 0, ahead = 1, dist_m = 0, pan = 0; bool placed = false; core::Vec3 map{}; float flat_m = -1; Falloff falloff = Falloff::None; };
+struct Spot { float right = 0, up = 0, ahead = 1, dist_m = 0, pan = 0; bool placed = false; core::Vec3 map{}; float flat_m = -1; bool falloff = false; };
 // A Spot whose level follows its distance (see falloff).
-inline Spot fading(Spot s, Falloff curve = Falloff::Signal) { s.falloff = curve; return s; }
+inline Spot fading(Spot s) { s.falloff = true; return s; }
 // Once a frame (game thread): every playing sound with a place is heard from where the listener is now. `where`
 // turns an already mapped place into a Spot from the current listener.
 void follow(const std::function<Spot(core::Vec3)>& where);
