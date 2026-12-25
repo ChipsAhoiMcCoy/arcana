@@ -15,7 +15,7 @@ double FieldParams::period_for(float dist) const {
   float lo = dist_near > 0.01f ? dist_near : 0.01f;
   float hi = dist_far > lo ? dist_far : lo + 0.01f;
   float d = std::clamp(dist, lo, hi);
-  double u = (d - lo) / (hi - lo);
+  double u = std::log((double)d / lo) / std::log((double)hi / lo);
   return std::lerp(period_near, period_far, u);
 }
 
@@ -32,49 +32,53 @@ static double hash01(unsigned id) {   // a stable fraction in [0, 1) per id: nei
   return (double)(h & 0xffffffu) / (double)0x1000000u;
 }
 
+// Reserve the next beat between matching sounds. Bound the search in a dense crowd.
+double SonarField::push_clear(double due, unsigned id, int kind) const {
+  const double gap = params_.collide_s;
+  for (int pass = 0; pass < 16; ++pass) {
+    const double before = due;
+    for (const auto& [other, slot] : slots_) {
+      if (other == id || slot.kind != kind) continue;
+      if (due > slot.due - gap && due < slot.due + gap) due = slot.due + gap;
+    }
+    if (due == before) break;
+  }
+  return due;
+}
+
 std::vector<SonarField::Ping> SonarField::update(const std::vector<Item>& items, double now, double horizon) {
-  const double until = now + (horizon > 0.0 ? horizon : 0.0);
+  const double until = now + std::max(horizon, 0.0);
   std::vector<Ping> out;
-  const bool running = started_;
-  started_ = true;
-  struct Due { const Item* it; double overdue; };
-  std::vector<Due> due;
   for (const Item& it : items) {
-    double T = std::max(params_.period_for(it.dist), 0.01);
+    const double period = std::max(params_.period_for(it.dist), 0.01);
     auto [found, added] = slots_.try_emplace(it.id);
     Slot& s = found->second;
-    if (added) {
-      // New arrivals are heard immediately. On entry stagger the field by at most
-      // one near beat, so a distant point cannot spend its whole approach waiting.
-      s = Slot{running ? now : now + hash01(it.id) * std::min(T, params_.period_near), -1e9, now, it.kind, false};
-    } else {
-      s.last_seen = now;
-      s.kind = it.kind;
-      if (s.played) s.want = s.last_start + T;
+    if (added || s.kind != it.kind) {
+      s = Slot{push_clear(now + hash01(it.id) * period, it.id, it.kind), -1e9, now, it.kind};
+      // A short first offset can already fall inside the next mixer block.
+      if (horizon <= 0) continue;
     }
-    if (until >= s.want) due.push_back({&it, (now - s.want) / T});
-  }
-  // Keep an absent point's beat during a brief range crossing without rebuilding
-  // the map (and allocating a node for every point) on every frame.
-  std::erase_if(slots_, [&](const auto& entry) { return now - entry.second.last_seen > params_.grace_s; });
-  // Most overdue first, then nearest. Reserve the first free sample in
-  // this horizon instead of waiting until a frame after the gap has elapsed.
-  std::sort(due.begin(), due.end(), [](const Due& a, const Due& b) {
-    return a.overdue != b.overdue ? a.overdue > b.overdue : a.it->dist < b.it->dist;
-  });
-  for (const Due& d : due) {
-    Slot& s = slots_.at(d.it->id);
-    double start = std::max(s.want, now);
-    for (const auto& [id, slot] : slots_)
-      if (id != d.it->id && slot.kind == d.it->kind)
+    s.last_seen = now;
+    if (s.due > until) continue;
+
+    // After a stall or a brief absence several reservations can be overdue together.
+    // Respect starts already handed to the mixer, including those later in this block.
+    double start = std::max(s.due, now);
+    for (const auto& [other, slot] : slots_)
+      if (other != it.id && slot.kind == it.kind)
         start = std::max(start, slot.last_start + params_.collide_s);
     if (start > until) continue;
-    s.played = true; s.last_start = start;
-    out.push_back({d.it->id, d.it->kind, start});
+    out.push_back({it.id, it.kind, start});
+    s.last_start = start;
+    // Keep the beat on its own grid. Skip missed periods without replaying them.
+    double beats = 1.0 + std::floor((start - s.due) / period);
+    if (s.due + beats * period < start + params_.collide_s) ++beats;
+    s.due = push_clear(s.due + beats * period, it.id, it.kind);
   }
+  std::erase_if(slots_, [&](const auto& entry) { return now - entry.second.last_seen > params_.grace_s; });
   return out;
 }
 
-void SonarField::reset() { slots_.clear(); started_ = false; }
+void SonarField::reset() { slots_.clear(); }
 
 }  // namespace p3a::core

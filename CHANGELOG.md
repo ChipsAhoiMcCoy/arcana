@@ -5,7 +5,7 @@
 ### Changed
 
 - Distant sonar points, Shadow growls and the edge of a Shadow's sight are easier to hear. Passing close to a point turns down other sonar sounds more gently.
-- Sonar repeats faster at a distance and speeds up smoothly as you approach a point. At arm's length it repeats nearly seven times a second. The rhythm follows you while you move with the right stick held.
+- Sonar now uses Grim Dark's staggered rhythm. Pings speed up most over the last few meters and repeat about seven times a second within 2 meters. Nearby points start at different times so you can hear them separately. The rhythm follows you while you move with the right stick held.
 
 ### Fixed
 
