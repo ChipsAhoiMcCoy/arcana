@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Sonar now defaults to Dark Vision's Sweep. It plays nearby points from left to right, then pauses. Choose Pulse in F2 under Sonar to hear each point repeat faster as you approach. Distant points and route pings are quieter in both modes. The default range is 40 feet (about 12.2 meters). Existing range settings are preserved.
+- Sonar uses Dark Vision's pulse rhythm. Each point starts according to its direction and repeats faster as you approach. Distant points and route pings are quieter. The default range is 40 feet (about 12.2 meters). Existing range settings are preserved.
 - Distant Shadow growls and the edge of a Shadow's sight are easier to hear. The rhythm of a focused point follows your distance while you move with the right stick held.
 
 ### Fixed

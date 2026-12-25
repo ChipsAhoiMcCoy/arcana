@@ -522,10 +522,6 @@ The game's language	ゲームの言語
 Sound test	サウンドテスト
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	周りの壁ごとに鳴る音です。前、後ろ、左、右。壁が近づくほど大きくなります。常に鳴らす、移動中のみ鳴らす、鳴らさない、から選べます。
 Hear nearby points of interest from where they are. {sonar} also switches sonar.	近くの注目地点から音が聞こえます。{sonar}でもソナーのオンとオフを切り替えられます。
-Sonar mode	ソナーモード
-Sweep	スイープ
-Pulse	パルス
-Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	スイープでは左から右へ順に音が鳴り、その後に間を置きます。パルスでは各地点に近づくほど音の間隔が短くなります。
 40 feet, about 12.2 meters	40フィート、約12.2メートル
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	ソナーで鳴らす地点：近くのすべて、注目地点リストで選んでいるカテゴリのみ、またはそこで選んだ地点のみ（距離を問わず）。
 How far away a thing can be and still sound.	どこまで離れたものが鳴るか。

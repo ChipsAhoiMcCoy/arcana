@@ -163,9 +163,6 @@ float range_m() {
   const int range = settings::get(settings::SonarRange);
   return range == settings::kSonarFortyFeet ? 12.192f : (float)range;
 }
-core::SonarField::Mode mode() {
-  return settings::get(settings::SonarMode) == settings::Sweep ? core::SonarField::Mode::Sweep : core::SonarField::Mode::Pulse;
-}
 // The mixer follows distance throughout each sound. start_s is on audio::now_s.
 void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, double start_s = 0, int id = -1, bool inside = false) {
   const float gain = level(kind);
@@ -308,7 +305,7 @@ bool focus_held() {
 }
 
 void focus_off() {
-  if (focus_any()) silence();   // start a fresh sweep or pulse field
+  if (focus_any()) silence();   // start a fresh pulse field
   g_focus = {};
   g_focus_stick = g_focus_layer = false;
   g_focus_until = 0;
@@ -346,22 +343,20 @@ void tick() {
   auto& items = g_audible;
   items.clear();
   const bool any_distance = settings::get(settings::SonarScope) == settings::ScopeSelected;
-  const auto style = mode();
   for (const Source& s : g_sources) {
     if (level(s.kind) <= 0 || !s.obj.resolve()) continue;
     const FVector loc = place_now(s.obj, s.kind, s.loc, me);
     const Place pl = place_of(loc, s.body, me);
-    const auto at = world::map_spot(me, style == core::SonarField::Mode::Sweep ? place_of(loc, {}, me).at : pl.at);
-    const float right = at.pan * at.flat_m;
-    items.push_back({(unsigned)s.obj.index, pl.dist_m, s.kind, any_distance || s.kind == (int)SonarCue::Event,
-                     pl.inside && style == core::SonarField::Mode::Pulse ? 0.0f : right});
+    const auto at = pl.inside ? audio::Spot{} : world::map_spot(me, pl.at);
+    items.push_back({(unsigned)s.obj.index, pl.dist_m, at.pan * at.flat_m,
+                     any_distance || s.kind == (int)SonarCue::Event});
   }
   core::SonarField::choose(items, range_m());
   // What sounded last tick and no longer does is forgotten; a thing's first sound is logged with its distance (how
   // early the player could have heard it).
   static std::vector<unsigned> heard;
   std::erase_if(heard, [&](unsigned id) { return std::none_of(items.begin(), items.end(), [&](const auto& it) { return it.id == id; }); });
-  for (unsigned id : g_field.update(items, now_s(), style, range_m()))
+  for (unsigned id : g_field.update(items, now_s(), range_m()))
     for (const Source& s : g_sources)
       if ((unsigned)s.obj.index == id) {
         const Place pl = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me);
@@ -485,8 +480,8 @@ void install() {
         if (play == kind_name(k)) demo(k);
         if (size_t c = trim.find(','); c != std::string::npos && trim.substr(0, c) == kind_name(k)) g_trim_db[k] = (float)atof(trim.c_str() + c + 1);
       }
-      std::string s = std::format("sonar on={} mode={} scope={} range={} m in_field={} sources={} tracked={} fired={}\ntrims dB:", settings::on(settings::Sonar),
-                                  mode() == core::SonarField::Mode::Sweep ? "sweep" : "pulse", settings::get(settings::SonarScope), range_m(), in_field(), g_audible.size(), g_field.tracked(), g_fired);
+      std::string s = std::format("sonar on={} scope={} range={} m in_field={} sources={} tracked={} fired={}\ntrims dB:", settings::on(settings::Sonar),
+                                  settings::get(settings::SonarScope), range_m(), in_field(), g_audible.size(), g_field.tracked(), g_fired);
       for (int k = 0; k < kSounds; ++k) s += std::format(" {}={:+.1f}", kind_name(k), g_trim_db[k]);
       s += "\n";
       FVector me;
@@ -499,8 +494,8 @@ void install() {
           std::string body = src.body.has ? std::format("  body {:.1f} x {:.1f} m, middle {:.1f} m{}", src.body.box.extent.x / 50.0f,
                                                         src.body.box.extent.y / 50.0f, place_of(src.loc, {}, me).dist_m, d == 0.0f ? ", inside" : "")
                                           : std::format("  no body (box {:.1f} x {:.1f} m)", src.body.box.extent.x / 50.0f, src.body.box.extent.y / 50.0f);
-          s += std::format("  {:<7} {:5.1f} m  {}  gain {:.2f}  right {:+.2f} ahead {:+.2f} up {:+.2f}{}{}  #{}\n", kind_name(src.kind), d,
-                           mode() == core::SonarField::Mode::Sweep ? "sweep" : std::format("every {:.2f} s", core::SonarField::period_for(d, range_m())),
+          s += std::format("  {:<7} {:5.1f} m  every {:.2f} s  gain {:.2f}  right {:+.2f} ahead {:+.2f} up {:+.2f}{}{}  #{}\n", kind_name(src.kind), d,
+                           core::SonarField::period_for(d, range_m()),
                            core::sonar_gain(at.flat_m), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
         }
       return s;

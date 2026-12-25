@@ -522,10 +522,6 @@ The game's language	El idioma del juego
 Sound test	Prueba de sonido
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Un tono por cada pared cercana: delante, detrás, a la izquierda y a la derecha. Cada uno suena más fuerte cuanto más cerca está la pared. Suenan siempre, solo mientras te mueves o nunca.
 Hear nearby points of interest from where they are. {sonar} also switches sonar.	Oye los puntos de interés cercanos desde donde están. También puedes activar o desactivar el sonar con {sonar}.
-Sonar mode	Modo de sonar
-Sweep	Barrido
-Pulse	Pulso
-Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	El barrido reproduce los puntos de izquierda a derecha y hace una pausa. En el modo de pulso, el sonido de cada punto se repite más rápido al acercarte.
 40 feet, about 12.2 meters	40 pies, unos 12,2 metros
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Qué puntos suenan en el sonar: todo lo cercano, solo la categoría en la que está la lista de puntos de interés, o solo el punto que hayas seleccionado allí, a cualquier distancia.
 How far away a thing can be and still sound.	A qué distancia puede estar algo y seguir sonando.

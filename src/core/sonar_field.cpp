@@ -18,35 +18,8 @@ double SonarField::period_for(float dist, float range) {
   return 0.3 + 0.3 * std::log(d / near_m) / std::log(far_m / near_m);
 }
 
-double SonarField::gap_for(std::size_t count) {
-  return std::clamp(0.75 / std::max<std::size_t>(1, count), 0.1, 0.2);
-}
-
-const std::vector<unsigned>& SonarField::update(const std::vector<Item>& items, double now, Mode mode, float range) {
-  if (mode != mode_) {
-    reset();
-    mode_ = mode;
-  }
+const std::vector<unsigned>& SonarField::update(const std::vector<Item>& items, double now, float range) {
   fired_.clear();
-  if (mode == Mode::Sweep) {
-    if (now < next_) return fired_;
-    if (index_ == sweep_.size()) {
-      sweep_ = items;
-      std::sort(sweep_.begin(), sweep_.end(), [](const Item& a, const Item& b) {
-        return a.right != b.right ? a.right < b.right : a.id < b.id;
-      });
-      index_ = 0;
-    }
-    if (index_ < sweep_.size()) {
-      const Item& p = sweep_[index_++];
-      // A point which disappeared or moved out of range leaves a silent slot.
-      if (std::ranges::any_of(items, [&](const Item& i) { return i.id == p.id && i.kind == p.kind; }))
-        fired_.push_back(p.id);
-    }
-    next_ = now + (index_ == sweep_.size() ? rest : gap_for(sweep_.size()));
-    return fired_;
-  }
-
   for (const Item& p : items) {
     auto [slot, added] = pulses_.try_emplace(p.id);
     Pulse& pulse = slot->second;
@@ -70,9 +43,6 @@ const std::vector<unsigned>& SonarField::update(const std::vector<Item>& items, 
 }
 
 void SonarField::reset() {
-  sweep_.clear();
-  index_ = 0;
-  next_ = 0;
   pulses_.clear();
   fired_.clear();
 }

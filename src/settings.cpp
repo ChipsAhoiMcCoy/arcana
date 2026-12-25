@@ -89,8 +89,6 @@ static const Def kDefs[Count] = {
   {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
   // every nearby point of interest sounds (sonar.cpp)
   {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Toggle, {0, 1}, 1},
-  {"sonar_mode", strings::kSetSonarMode, CatSonar, strings::kHelpSonarMode, Unit::Choice, {Sweep, Pulse}, Sweep,
-   {strings::kSonarSweep, strings::kSonarPulse}},
   {"sonar_scope", strings::kSetSonarScope, CatSonar, strings::kHelpSonarScope, Unit::Choice, {ScopeSelected, ScopeCategory, ScopeAll}, ScopeAll,
    {strings::kScopeAll, strings::kScopeCategory, strings::kScopeSelected}},
   {"sonar_range", strings::kSetSonarRange, CatSonar, strings::kHelpSonarRange, Unit::Meters, {5, 10, kSonarFortyFeet, 15, 20, 30, 40}, kSonarFortyFeet},

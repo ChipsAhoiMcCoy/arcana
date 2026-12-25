@@ -522,10 +522,6 @@ The game's language	Oyunun dili
 Sound test	Ses testi
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Yakınındaki her duvar için bir ton: önde, arkada, solda ve sağda. Duvar yaklaştıkça her biri yükselir. Sürekli, yalnızca hareket ederken ya da hiç çalmazlar.
 Hear nearby points of interest from where they are. {sonar} also switches sonar.	Yakındaki ilgi noktalarının sesini bulundukları yönden duyarsın. Sonarı {sonar} ile de açıp kapatabilirsin.
-Sonar mode	Sonar modu
-Sweep	Tarama
-Pulse	Darbe
-Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	Tarama, noktaların sesini soldan sağa çalar ve kısa bir ara verir. Darbe modunda her noktaya yaklaştıkça o noktanın sesi daha sık tekrarlanır.
 40 feet, about 12.2 meters	40 fit, yaklaşık 12,2 metre
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Sonarın hangi noktaları çaldığı: yakındaki her şey, yalnızca ilgi noktaları listesinin bulunduğu kategori ya da yalnızca orada seçtiğin nokta, her mesafede.
 How far away a thing can be and still sound.	Bir şeyin ne kadar uzakta olup hâlâ duyulabileceği.

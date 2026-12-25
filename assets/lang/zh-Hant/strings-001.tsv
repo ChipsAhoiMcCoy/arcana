@@ -522,10 +522,6 @@ The game's language	遊戲的語言
 Sound test	音效測試
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	你附近的每面牆各有一個音調：前方、後方、左方和右方。牆越近，音調越大聲。可以設為一直播放、只在移動時播放，或完全不播放。
 Hear nearby points of interest from where they are. {sonar} also switches sonar.	從附近各個興趣點所在的位置聽到聲音。也可用{sonar}開關聲納。
-Sonar mode	聲納模式
-Sweep	掃描
-Pulse	脈衝
-Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	掃描模式會從左到右依序播放各點的聲音，然後暫停片刻。脈衝模式下，越靠近某個點，該點的聲音就重複得越快。
 40 feet, about 12.2 meters	40英尺，約12.2公尺
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	聲納播放哪些興趣點：附近的全部、只有興趣點列表目前所在的類別，或只有你在列表中選擇的那一個，不論距離。
 How far away a thing can be and still sound.	物體在多遠以內仍會發出聲音。

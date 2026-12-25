@@ -9,47 +9,42 @@
 using namespace p3a::core;
 
 namespace {
-using Mode = SonarField::Mode;
-struct Fired { unsigned id; double at; };
-// Runs the field for `seconds` in 10 ms frames over fixed items; returns every sound's start in order.
-std::vector<Fired> run(SonarField& f, const std::vector<SonarField::Item>& items, double seconds, Mode mode = Mode::Sweep) {
-  std::vector<Fired> fired;
-  for (double t = 0; t < seconds; t += 0.01)
-    for (unsigned id : f.update(items, t, mode, 10)) fired.push_back({id, t});
-  return fired;
-}
-std::map<unsigned, int> counts(const std::vector<Fired>& fired) {
-  std::map<unsigned, int> n;
-  for (auto& x : fired) ++n[x.id];
-  return n;
+std::map<unsigned, int> pulse_counts(const std::vector<SonarField::Item>& items, int seconds, int fps = 100) {
+  SonarField field;
+  std::map<unsigned, int> counts;
+  for (int frame = 0; frame <= seconds * fps; ++frame)
+    for (unsigned id : field.update(items, double(frame) / fps, 10)) ++counts[id];
+  return counts;
 }
 }  // namespace
 
-TEST_CASE("sonar: exits and people sound even at the edge of a crowded field") {
-  std::vector<SonarField::Item> items = {
-    {1, 3.8f, (int)SonarCue::Shop}, {2, 5.3f, (int)SonarCue::Count}, {3, 6.0f, (int)SonarCue::Shop},
-    {4, 7.6f, (int)SonarCue::Shop}, {5, 9.4f, (int)SonarCue::Thing}, {6, 9.6f, (int)SonarCue::Exit},
-    {7, 10.0f, (int)SonarCue::Person}, {8, 10.1f, (int)SonarCue::Shop}
-  };
-  SonarField::choose(items, 10);
-  SonarField field;
-  auto heard = counts(run(field, items, 3.0));
-  for (unsigned id = 1; id <= 7; ++id) { CAPTURE(id); CHECK(heard[id] >= 2); }
-  CHECK(heard[8] == 0);
+TEST_CASE("sonar pulse: every point in a crowd keeps its distance rhythm across frame rates") {
+  std::vector<SonarField::Item> items;
+  for (unsigned i = 0; i < 20; ++i) {
+    float dist = i % 2 ? 10.0f : 3.0f;
+    items.push_back({i, dist, dist * (float(i) - 9.5f) / 10});
+  }
+  for (int fps : {30, 60, 120}) {
+    auto heard = pulse_counts(items, 3, fps);
+    for (const auto& item : items) {
+      CAPTURE(fps);
+      CAPTURE(item.id);
+      CHECK(heard[item.id] == (item.dist == 10 ? 5 : 10));
+    }
+  }
 }
 
 TEST_CASE("sonar: only unlimited cues may start beyond the exact range") {
   const float over = std::nextafter(10.0f, 11.0f);
   std::vector<SonarField::Item> items = {
-    {1, 10, 0}, {2, over, 1}, {3, 10.49f, 2}, {4, over, 3, true}
+    {1, 10}, {2, over}, {3, 10.49f}, {4, over, 0, true}
   };
   SonarField::choose(items, 10);
   REQUIRE(items.size() == 2);
   CHECK(items[0].id == 1);
   CHECK(items[1].id == 4);
   CHECK(items[1].dist == over);
-  SonarField field;
-  auto heard = counts(run(field, items, 3.0));
+  auto heard = pulse_counts(items, 3);
   CHECK(heard[1] >= 2);
   CHECK(heard[2] == 0);
   CHECK(heard[3] == 0);
@@ -57,66 +52,14 @@ TEST_CASE("sonar: only unlimited cues may start beyond the exact range") {
 }
 
 TEST_CASE("sonar: all nearby people sound, with distant events and selected-only guidance") {
-  std::vector<SonarField::Item> items = {{1, 2, 1}, {2, 1, 1}, {3, 50, 4, true}, {4, 4, 1}, {5, 11, 1}};
+  std::vector<SonarField::Item> items = {{1, 2}, {2, 1}, {3, 50, 0, true}, {4, 4}, {5, 11}};
   SonarField::choose(items, 10);
-  SonarField field;
-  auto heard = counts(run(field, items, 5.0));
+  auto heard = pulse_counts(items, 5);
   for (unsigned id = 1; id <= 4; ++id) { CAPTURE(id); CHECK(heard[id] >= 2); }
   CHECK(heard[5] == 0);
-  items = {{5, 100, 1, true}};
+  items = {{5, 100, 0, true}};
   SonarField::choose(items, 10);
   CHECK(items.size() == 1);
-}
-
-TEST_CASE("sonar sweep: all kinds share one left-to-right pass, followed by a rest") {
-  CHECK(SonarField::gap_for(1) == doctest::Approx(0.2));
-  CHECK(SonarField::gap_for(6) == doctest::Approx(0.125));
-  CHECK(SonarField::gap_for(25) == doctest::Approx(0.1));
-  SonarField f;
-  std::vector<SonarField::Item> items{{1, 2, 1, false, 1}, {2, 5, 2, false, -4}, {3, 3, 2, false, 0}};
-  auto step = [&](double t) { return f.update(items, t, Mode::Sweep, 10); };
-  CHECK(step(0) == std::vector<unsigned>{2});
-  CHECK(step(0.199).empty());
-  items[0].right = -6;   // order changes on the next pass only
-  CHECK(step(0.2) == std::vector<unsigned>{3});
-  CHECK(step(0.4) == std::vector<unsigned>{1});
-  CHECK(step(0.799).empty());
-  CHECK(step(0.8) == std::vector<unsigned>{1});
-  CHECK(step(6) == std::vector<unsigned>{2});  // no catch-up burst
-  CHECK(step(6.01).empty());
-}
-
-TEST_CASE("sonar sweep: disappeared sources stay silent and arrivals join the next pass") {
-  SonarField f;
-  std::vector<SonarField::Item> items{{1, 1, 0}, {2, 1, 0}};
-  CHECK(f.update(items, 0, Mode::Sweep, 10) == std::vector<unsigned>{1});
-  items[1].id = 3;
-  CHECK(f.update(items, 0.2, Mode::Sweep, 10).empty());
-  CHECK(f.update(items, 0.61, Mode::Sweep, 10) == std::vector<unsigned>{1});
-  CHECK(f.update(items, 0.82, Mode::Sweep, 10) == std::vector<unsigned>{3});
-  f.reset();
-  CHECK(f.tracked() == 0);
-  CHECK(f.update(items, 0.83, Mode::Sweep, 10) == std::vector<unsigned>{1});
-}
-
-TEST_CASE("sonar sweep: a crowd takes longer without dropping points, across frame rates") {
-  std::vector<SonarField::Item> items;
-  for (unsigned id = 1; id <= 20; ++id) items.push_back({id, 4, int(id % 4)});
-  for (int fps : {30, 60, 120}) {
-    SonarField f;
-    unsigned count = 0;
-    double last = -1;
-    for (int frame = 0; frame < 4 * fps && count < 21; ++frame) {
-      double t = double(frame) / fps;
-      for (unsigned id : f.update(items, t, Mode::Sweep, 10)) {
-        CHECK(id == count % 20 + 1);
-        CHECK(t - last >= (count == 20 ? 0.4 : 0.1) - 1e-9);
-        last = t;
-        ++count;
-      }
-    }
-    CHECK(count == 21);
-  }
 }
 
 TEST_CASE("sonar pulse: logarithmic rhythm, 10 foot reference and adjustable far endpoint") {
@@ -130,8 +73,8 @@ TEST_CASE("sonar pulse: logarithmic rhythm, 10 foot reference and adjustable far
 
 TEST_CASE("sonar pulse: arrivals start by pan and keep their phase through a stall") {
   SonarField f;
-  std::vector<SonarField::Item> items{{1, 10, 0, false, -10}, {2, 10, 0}, {3, 10, 0, false, 10}};
-  auto step = [&](double t) { return f.update(items, t, Mode::Pulse, 10); };
+  std::vector<SonarField::Item> items{{1, 10, -10}, {2, 10, 0}, {3, 10, 10}};
+  auto step = [&](double t) { return f.update(items, t, 10); };
   CHECK(step(0).empty());
   CHECK(step(0.01) == std::vector<unsigned>{1});
   CHECK(step(0.29).empty());
@@ -143,7 +86,7 @@ TEST_CASE("sonar pulse: arrivals start by pan and keep their phase through a sta
   items.clear();
   CHECK(step(2.42).empty());
   CHECK(f.tracked() == 0);
-  items.push_back({2, 1, 0, false, 0});
+  items.push_back({2, 1, 0});
   CHECK(step(2.43).empty());
   CHECK(step(2.57).empty());
   CHECK(step(2.59) == std::vector<unsigned>{2});
@@ -151,8 +94,8 @@ TEST_CASE("sonar pulse: arrivals start by pan and keep their phase through a sta
 
 TEST_CASE("sonar pulse: moving across the listener keeps the beat, approaching changes the next interval") {
   SonarField f;
-  std::vector<SonarField::Item> items{{1, 10, 0, false, 0}};
-  auto step = [&](double t) { return f.update(items, t, Mode::Pulse, 10); };
+  std::vector<SonarField::Item> items{{1, 10, 0}};
+  auto step = [&](double t) { return f.update(items, t, 10); };
   CHECK(step(0).empty());
   items[0].right = -1;
   items[0].dist = 1;
@@ -160,21 +103,22 @@ TEST_CASE("sonar pulse: moving across the listener keeps the beat, approaching c
   CHECK(step(0.30).size() == 1);
   CHECK(step(0.59).empty());
   CHECK(step(0.60).size() == 1);
-  items.push_back({2, 1.524f, 0, false, 1.524f});  // halfway to the right at half the pan width
+  items.push_back({2, 1.524f, 1.524f});  // halfway to the right at half the pan width
   CHECK(step(0.61).empty());
   CHECK(step(0.83).empty());
   CHECK(step(0.84) == std::vector<unsigned>{2});
   CHECK(step(0.91) == std::vector<unsigned>{1});
 }
 
-TEST_CASE("sonar: changing modes clears the previous schedule") {
-  SonarField f;
-  const std::vector<SonarField::Item> items{{1, 1, 0}};
-  CHECK(f.update(items, 0, Mode::Sweep, 10).size() == 1);
-  CHECK(f.update(items, 0.01, Mode::Pulse, 10).empty());
-  CHECK(f.update(items, 0.17, Mode::Pulse, 10).size() == 1);
-  CHECK(f.update(items, 0.18, Mode::Sweep, 10).size() == 1);
-  CHECK(f.update(items, 0.5, Mode::Pulse, 10).empty());
+TEST_CASE("sonar pulse: returning to the field starts a new rhythm") {
+  SonarField field;
+  const std::vector<SonarField::Item> items{{1, 1}};
+  CHECK(field.update(items, 0, 10).empty());
+  CHECK(field.update(items, 0.16, 10).size() == 1);
+  field.reset();
+  CHECK(field.tracked() == 0);
+  CHECK(field.update(items, 1, 10).empty());
+  CHECK(field.update(items, 1.16, 10).size() == 1);
 }
 
 TEST_CASE("sonar: review and field levels fall faster than Shadow signals") {

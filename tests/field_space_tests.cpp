@@ -83,8 +83,8 @@ TEST_CASE("field space: the same playing ping stays ahead on entry and return") 
   CHECK(atDoor.dist_m == 0);
   CHECK(dist3(atDoor.toward, inside.listener.apply(door.center)) == 0);
   CHECK(inside.place(talk.center, npc, &talk).inside);
-  std::vector<SonarField::Item> items{{1, before.dist_m, 0}, {2, after.dist_m, 0},
-                                      {3, outside.place(square, npc, &talk).dist_m, 1}, {4, person.dist_m, 1}};
+  std::vector<SonarField::Item> items{{1, before.dist_m}, {2, after.dist_m},
+                                      {3, outside.place(square, npc, &talk).dist_m}, {4, person.dist_m}};
   SonarField::choose(items, 10);
   REQUIRE(items.size() == 2);
   CHECK(items[0].id == 2);

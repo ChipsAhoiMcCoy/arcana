@@ -522,10 +522,6 @@ The game's language	Язык игры
 Sound test	Проверка звука
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Тон для каждой стены рядом с вами: впереди, сзади, слева и справа. Каждый становится громче по мере приближения стены. Они звучат постоянно, только пока вы двигаетесь, или не звучат совсем.
 Hear nearby points of interest from where they are. {sonar} also switches sonar.	Звуки доносятся со стороны ближайших интересных мест. Включать и выключать сонар также можно клавишей {sonar}.
-Sonar mode	Режим сонара
-Sweep	Обзор
-Pulse	Импульсы
-Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	В режиме обзора точки звучат слева направо, затем следует пауза. В режиме импульсов звук каждой точки повторяется чаще по мере приближения к ней.
 40 feet, about 12.2 meters	40 футов, около 12,2 метра
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Какие точки озвучивает сонар: всё поблизости, только категорию, выбранную в списке точек интереса, или только выбранную там точку на любом расстоянии.
 How far away a thing can be and still sound.	Как далеко может быть предмет, чтобы его ещё было слышно.

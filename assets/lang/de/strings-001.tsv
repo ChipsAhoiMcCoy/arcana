@@ -522,10 +522,6 @@ The game's language	Die Sprache des Spiels
 Sound test	Klangtest
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Ein Ton für jede Wand in deiner Nähe: vorn, hinten, links und rechts. Jeder wird lauter, je näher die Wand kommt. Sie spielen ständig, nur während du dich bewegst, oder gar nicht.
 Hear nearby points of interest from where they are. {sonar} also switches sonar.	Du hörst interessante Orte in der Nähe aus ihrer jeweiligen Richtung. Mit {sonar} kannst du das Sonar auch ein- und ausschalten.
-Sonar mode	Sonarmodus
-Sweep	Abtasten
-Pulse	Puls
-Sweep plays points from left to right, then pauses. In Pulse, each point repeats faster as you approach.	Beim Abtasten hörst du die Punkte von links nach rechts. Dann folgt eine Pause. Im Pulsmodus wiederholt sich der Ton jedes Punkts schneller, je näher du kommst.
 40 feet, about 12.2 meters	40 Fuß, etwa 12,2 Meter
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Welche Orte das Sonar spielt: alles in der Nähe, nur die Kategorie, auf der die Liste der Orte von Interesse steht, oder nur den Ort, den du dort gewählt hast, in jeder Entfernung.
 How far away a thing can be and still sound.	Wie weit etwas entfernt sein kann und trotzdem klingt.

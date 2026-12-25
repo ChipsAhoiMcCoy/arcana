@@ -5,9 +5,8 @@
 #include "settings.h"
 
 namespace p3a::sonar {
-// Dark Vision's left-to-right sweep or independent distance pulses (core/sonar_field).
-// Both use the same floor and reachability rules and place sounds at the nearest
-// interaction edge in the listener's frame. Focus has its own solo pulse.
+// Each point pulses independently at its nearest interaction edge using
+// Dark Vision's distance rhythm (core/sonar_field). Focus has its own solo pulse.
 // The Plays setting can narrow the field to the list's category or to the
 // selected point at any distance. Shadows have their own sounds (shadow.cpp).
 void tick();                       // game thread
