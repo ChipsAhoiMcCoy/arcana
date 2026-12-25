@@ -63,8 +63,8 @@ TEST_CASE("zone_level: an even rise in decibels across the range") {
   CHECK(zone_level(0, 1000) == doctest::Approx(1.0f));
   CHECK(zone_level(1000, 1000) == doctest::Approx(0.0f));
   CHECK(zone_level(1500, 1000) == doctest::Approx(0.0f));
-  CHECK(zone_level(500, 1000) == doctest::Approx(0.398f).epsilon(0.01));   // halfway: -8 dB
-  CHECK(zone_level(900, 1000) == doctest::Approx(0.191f).epsilon(0.01));   // heard well out in the range
+  CHECK(zone_level(500, 1000) == doctest::Approx(0.562f).epsilon(0.01));   // halfway: -5 dB
+  CHECK(zone_level(900, 1000) == doctest::Approx(0.355f).epsilon(0.01));   // heard well out in the range
   CHECK(zone_level(975, 1000) < zone_level(940, 1000));                    // the floor fading in at the range's end
   // Every metre is the same step: the ratio of neighbouring metres does not change.
   CHECK(zone_level(200, 1000) / zone_level(300, 1000) == doctest::Approx(zone_level(700, 1000) / zone_level(800, 1000)));

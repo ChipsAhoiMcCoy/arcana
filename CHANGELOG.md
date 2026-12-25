@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Distant sonar points, Shadow growls and the edge of a Shadow's sight are easier to hear. Passing close to a point turns down other sonar sounds more gently.
+- Sonar speeds up more gradually on the way to a point. At arm's length it repeats about four times a second. The rhythm follows you while you move with the right stick held.
+
+### Fixed
+
+- Shadow warnings keep playing while you focus on a point with the list or the right stick.
+- Arcana prepares field sounds before exploring and reuses its object index when a reader first asks for a class, reducing work on the game thread.
+
 ## 0.13.0
 
 ### Added

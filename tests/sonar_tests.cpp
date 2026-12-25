@@ -66,29 +66,63 @@ TEST_CASE("sonar: all nearby people sound, with distant events and selected-only
   CHECK(items.size() == 1);
 }
 
-TEST_CASE("sonar field: the period shrinks with distance, by a power law") {
+TEST_CASE("sonar field: continuous distance rhythm across the approach") {
   FieldParams p;
-  CHECK(p.period_for(0.2f) == doctest::Approx(p.period_near));
-  CHECK(p.period_for(p.dist_near) == doctest::Approx(p.period_near));
-  CHECK(p.period_for(p.dist_far) == doctest::Approx(p.period_far));
-  CHECK(p.period_for(100.0f) == doctest::Approx(p.period_far));
-  // Halving the distance speeds it up by the same factor wherever it happens.
-  CHECK(p.period_for(8.0f) / p.period_for(4.0f) == doctest::Approx(p.period_for(4.0f) / p.period_for(2.0f)));
-  CHECK(p.period_for(4.0f) / p.period_for(2.0f) > 1.7);
-  // So a step up close changes the rate far more than the same step far off.
-  double close = 1 / p.period_for(2.0f) - 1 / p.period_for(3.0f), far_off = 1 / p.period_for(8.0f) - 1 / p.period_for(9.0f);
-  CHECK(close > far_off * 5);
-  // Much faster beside a thing than a room away.
-  CHECK(p.period_for(10.0f) > p.period_for(1.0f) * 6);
+  CHECK(p.period_for(0) == doctest::Approx(0.24));
+  CHECK(p.period_for(1) == doctest::Approx(0.24));
+  CHECK(p.period_for(5) == doctest::Approx(0.48));
+  CHECK(p.period_for(10) == doctest::Approx(0.78));
+  CHECK(p.period_for(100) == doctest::Approx(p.period_far));
+  for (int m = 2; m <= 20; ++m)
+    CHECK(p.period_for((float)m) - p.period_for(m - 1.0f) == doctest::Approx(0.06).epsilon(1e-5));
+}
+
+TEST_CASE("sonar: approaching a chest at walking, running and dash speeds") {
+  for (int fps : {30, 60, 120}) for (float speed : {4.45f, 8.9f, 11.8f}) {
+    CAPTURE(fps);
+    CAPTURE(speed);
+    SonarField f;
+    double frame = 1.0 / fps;
+    f.update({}, 0);
+    std::vector<double> at;
+    for (double t = 0; t < 10 / speed + 0.75; t += frame) {
+      float distance = std::max(0.0f, 10 - (float)t * speed);
+      for (auto p : f.update({{5, distance, 1}}, t, frame + 0.01)) at.push_back(p.at);
+    }
+    REQUIRE(at.size() >= 5);
+    CHECK(at.front() == 0);
+    CHECK(at[1] < 0.67);
+    double gap = 0;
+    for (size_t i = 1; i < at.size(); ++i) {
+      double next = at[i] - at[i - 1];
+      CHECK(next >= 0.24 - 1e-6);
+      CHECK(next > gap * 0.5);
+      gap = next;
+    }
+    CHECK(gap == doctest::Approx(0.24));
+    // A stall emits one beat and no backlog.
+    CHECK(f.update({{5, 0, 1}}, 5, frame).size() == 1);
+    CHECK(f.update({{5, 0, 1}}, 5 + frame, frame).empty());
+  }
+}
+
+TEST_CASE("sonar: a close point reduces more distant sounds gradually") {
+  CHECK(background_gain(0, 1) == 1);
+  CHECK(background_gain(2.5f, 10) == 1);
+  CHECK(background_gain(2.49f, 10) > 0.99f);
+  CHECK(background_gain(1, 2.01f) > 0.99f);
+  CHECK(background_gain(1, 5) < background_gain(1, 3));
+  CHECK(background_gain(0, 40) == doctest::Approx(0.65));
 }
 
 TEST_CASE("sonar field: a thing alone keeps its own rate") {
   SonarField a, b;
-  CHECK(counts(run(a, {{1, 1.0f, 0}}, 10.0))[1] >= 60);   // every 0.15 s (0.16 where a 10 ms frame falls late)
-  CHECK(counts(run(a, {{1, 1.0f, 0}}, 10.0, 10.0))[1] <= 68);
+  int near_n = counts(run(a, {{1, 1.0f, 0}}, 10.0))[1];
+  CHECK(near_n >= 39);
+  CHECK(near_n <= 42);
   int far_n = counts(run(b, {{2, 20.0f, 0}}, 10.0))[2];
-  CHECK(far_n >= 5);    // every 1.90 s
-  CHECK(far_n <= 6);
+  CHECK(far_n >= 7);
+  CHECK(far_n <= 8);
 }
 
 TEST_CASE("sonar field: things of different kinds keep their own rhythms in a crowd") {
@@ -130,6 +164,19 @@ TEST_CASE("sonar field: two of one kind never start together") {
   for (unsigned id = 1; id <= 3; ++id) { CAPTURE(id); CHECK(n[id] >= 60); }
 }
 
+TEST_CASE("sonar field: matching cues reserve the gap inside a mixer block") {
+  SonarField f;
+  const std::vector<SonarField::Item> items = {{1, 2.0f, 0}, {2, 3.0f, 0}, {3, 4.0f, 0}};
+  f.update({}, 0);
+  for (int i = 0; i < 3; ++i) {
+    double now = i == 0 ? 0.0 : i * f.params().collide_s - 0.014;
+    auto sounds = f.update(items, now, 0.026);
+    REQUIRE(sounds.size() == 1);
+    CHECK(sounds.front().id == (unsigned)i + 1);
+    CHECK(sounds.front().at == doctest::Approx(i * f.params().collide_s));
+  }
+}
+
 TEST_CASE("sonar field: a thing that arrives in a running field sounds at once") {
   SonarField f;
   std::vector<SonarField::Item> items;
@@ -148,7 +195,7 @@ TEST_CASE("sonar field: a field starting up staggers what is already there") {
   SonarField f;
   CHECK(f.update({{7, 20.0f, 0}}, 0.0).empty());
   int n = 0;
-  for (double t = 0.01; t <= f.params().period_far + 0.01; t += 0.01) n += (int)f.update({{7, 20.0f, 0}}, t).size();
+  for (double t = 0.01; t <= f.params().period_near + 0.01; t += 0.01) n += (int)f.update({{7, 20.0f, 0}}, t).size();
   CHECK(n == 1);
 }
 
@@ -157,8 +204,8 @@ TEST_CASE("sonar field: a thing that comes closer does not wait out its old, slo
   f.update({}, 0.0);
   REQUIRE(f.update({{9, 10.0f, 0}}, 1.0).size() == 1);   // sounded far off: next in most of a second
   int n = 0;
-  // Beside the player now: again after its near period (0.15 s).
-  for (double t = 1.01; t <= 1.20; t += 0.01) n += (int)f.update({{9, 1.0f, 0}}, t).size();
+  // Beside the player now: again after its near period (0.24 s).
+  for (double t = 1.01; t <= 1.29; t += 0.01) n += (int)f.update({{9, 1.0f, 0}}, t).size();
   CHECK(n == 1);
 }
 

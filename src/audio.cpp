@@ -107,8 +107,9 @@ float tone_coef(float tone, int rate) {
 }
 constexpr size_t kMaxShots = 32;   // more at once is a runaway caller: further ones are dropped
 std::atomic<bool> g_solo{false};   // audio::solo
-// What the solo silences: every sound from a place except the focus. A Cues sound with no place is about the player.
-bool soloed_out(const Shot& s) { return !s.focus && (s.bus != Bus::Cues || s.spot.placed); }
+// Focusing a point clears the other sonar pulses. Shadow and sight warnings
+// share the Cues bus and must keep their position, phase and level during a scan.
+bool soloed_out(const Shot& s) { return s.bus == Bus::Sonar && !s.focus; }
 
 std::mutex g_mu;
 std::vector<Shot> g_shots;
@@ -449,9 +450,12 @@ void select_output(std::string id) {
   }
 }
 
+static Pcm signal_pcm(int signal);
 bool init() {
   if (g_inited) return g_ready;
   g_inited = true;
+  // Even a first strike or a controller tick must not decode a file on the game thread.
+  for (int i = 0; i < (int)core::SignalCue::Count; ++i) signal_pcm(i);
   { std::lock_guard lk(g_mu); g_shots.reserve(kMaxShots); }   // push_shot never reallocates under the callback's lock
   if (!open_device()) {
     log::writef("audio: no output device to open; trying again every {} s", kRetryMs / 1000);
@@ -466,6 +470,11 @@ bool init() {
 double now_s() { return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 static double g_tick_at = 0, g_tick_gap = 1.0 / 60;
 double tick_interval_s() { return std::clamp(g_tick_gap, 0.005, 0.05); }
+double schedule_horizon_s() {
+  // The callback commits a whole block at once. By the next game frame the
+  // block containing a due beat may already be mixed. Keep the original onset.
+  return tick_interval_s() + (double)kPeriod / kRate;
+}
 void tick() {
   {
     const double t = now_s();
@@ -556,7 +565,6 @@ void hold(int id, Pcm pcm, float volume, const Spot& at, float rate, float tone,
   s.spatial = true;
   s.tone = s.tone_to = tone;
   s.wobble = s.wobble_to = wobble;
-  if (g_solo && soloed_out(s)) return;
   g_shots.push_back(std::move(s));
 }
 void release_hold(int id) {
@@ -582,7 +590,7 @@ void follow(const std::function<Spot(core::Vec3)>& where) {
   }
   g_followed += n;
 }
-// A signal's samples, made on first use (game thread only). Null for a number that is no signal. A signal with a file
+// A signal's samples, prepared during initialization. Null for a number that is no signal. A signal with a file
 // in assets/audio/signals plays the file (the Shadow: Grim Dark's enemy ping, the user 2026-11-13); the rest, or a
 // missing file, the sound made in core/sonar_cues.
 static Pcm signal_pcm(int signal) {

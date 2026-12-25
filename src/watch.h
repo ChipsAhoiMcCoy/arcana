@@ -7,7 +7,7 @@
 namespace p3a::watch {
 // Live instances of the classes the mod looks for (screens' draw actors, battle components), kept current by the
 // engine itself: a listener in GUObjectArray's create-listener list hears every object the game makes, and each
-// tick sorts the new ones by class. No object scans after the first, so a screen's object is known the tick after
+// tick sorts new ones by class. Only startup and a notification overflow sweep all objects. A screen is known the tick after
 // it appears and an absent one costs nothing (each absent screen used to rescan all ~70k objects twice a second, a
 // 13-17 ms hitch every 500 ms, measured 2026-10-28). Without the listener (unknown layout), get() falls back to a
 // throttled scan per class.

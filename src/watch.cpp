@@ -5,6 +5,7 @@
 // call loop), exe+0xe5889d0 (shutdown: vtable[2] = OnUObjectArrayShutdown), exe+0x3fe9050 (the array's destructor
 // frees the list's buffer with FMemory::Free, so the buffer must come from GMalloc). The list was empty.
 #include "watch.h"
+#include "core/class_members.h"
 #include "devserver.h"
 #include "log.h"
 #include "msg.h"
@@ -131,10 +132,12 @@ struct Registry {
   std::mutex mu;
   std::vector<Want> wants;
   std::unordered_map<std::string, int> by_name;
-  // Per class: the wants it is (itself or through its supers); per class or struct: the want its own name is (-1
-  // none). Both keyed by address and checked against the object's identity, as classes come and go with packages.
-  std::unordered_map<UObject*, std::pair<WeakObj, std::vector<int>>> class_ids;
-  std::unordered_map<UObject*, std::pair<WeakObj, int>> own_id;
+  // Index concrete classes by every base name once, including classes no reader
+  // has requested yet. A late subscription can then visit just its own instances.
+  core::ClassMembers members;
+  std::unordered_map<std::string, std::vector<WeakObj>> derived;
+  std::unordered_map<int, std::pair<WeakObj, std::vector<int>>> class_ids;
+  std::vector<int> pending;
 };
 // Built on first use: a Finder at namespace scope (title.cpp) registers during the DLL's static initialization,
 // before this file's globals would exist (a global registry crashed the game at startup, 2026-10-28).
@@ -144,25 +147,23 @@ uint64_t g_sweeps = 0, g_last_sweep_us = 0, g_sorted = 0;
 
 bool alive(const Inst& x) { return object_at(x.index) == x.obj && is_live(x.obj) && class_of(x.obj) == x.cls; }
 
-int own_id(UStruct* s) {
-  WeakObj w = WeakObj::of(s);
-  auto it = reg().own_id.find(s);
-  if (it != reg().own_id.end() && it->second.first == w) return it->second.second;
-  auto n = reg().by_name.find(name_of(s));
-  int id = n == reg().by_name.end() ? -1 : n->second;
-  reg().own_id[s] = {w, id};
-  return id;
-}
 const std::vector<int>& ids_for(UClass* k) {
   WeakObj w = WeakObj::of(k);
-  auto it = reg().class_ids.find(k);
-  if (it != reg().class_ids.end() && it->second.first == w) return it->second.second;
-  std::vector<int> ids;
-  for (UStruct* s = k; s; s = super_of(s))
-    if (int id = own_id(s); id >= 0) ids.push_back(id);
-  auto& e = reg().class_ids[k];
-  e = {w, std::move(ids)};
-  return e.second;
+  auto& [identity, ids] = reg().class_ids[w.index];
+  if (identity == w) return ids;
+  ids.clear();
+  for (UStruct* s = k; s; s = super_of(s)) {
+    std::string name = name_of(s);
+    auto& types = reg().derived[name];
+    // Level changes can unload a whole family of Blueprints. Prune in
+    // batches rather than retaining every class identity for the session.
+    if (types.size() >= 32 && types.size() % 32 == 0)
+      std::erase_if(types, [](const WeakObj& t) { return !t.valid(); });
+    types.push_back(w);
+    if (auto it = reg().by_name.find(name); it != reg().by_name.end()) ids.push_back(it->second);
+  }
+  identity = w;
+  return ids;
 }
 void add(Want& w, UObject* o, UClass* k) {
   Inst x{index_of(o), o, k};
@@ -178,6 +179,10 @@ void consider(UObject* o) {
     if (!o || is_cdo(o)) return;   // CDOs and templates are born with their flags
     UClass* k = class_of(o);
     if (!k) return;
+    ue::observe_class(o, k);
+    const int i = index_of(o), type = index_of(k), count = num_objects();
+    if (i < 0 || i >= count || type < 0 || type >= count) return;
+    reg().members.assign(i, type);
     for (int id : ids_for(k)) add(reg().wants[id], o, k);
   });
   ++g_sorted;
@@ -185,13 +190,50 @@ void consider(UObject* o) {
 void sweep() {
   LARGE_INTEGER a, z, f;
   QueryPerformanceCounter(&a);
+  reg().class_ids.clear();
+  reg().derived.clear();
+  reg().pending.clear();
   int32_t n = num_objects();
+  reg().members.reset(n);
   for (int32_t i = 0; i < n; ++i) consider(object_at(i));
   QueryPerformanceCounter(&z);
   QueryPerformanceFrequency(&f);
   g_last_sweep_us = (uint64_t)((z.QuadPart - a.QuadPart) * 1000000 / f.QuadPart);
   ++g_sweeps;
   g_need_sweep = false;
+  ue::classes_indexed();
+}
+
+// Called under the registry lock on the game thread. want() itself can run
+// on the initialization thread, so it only queues work. Preserve the order
+// a sweep would have used across subclasses, checking reused slots again.
+void fill_pending() {
+  if (g_need_sweep) { sweep(); return; }
+  if (reg().pending.empty()) return;
+  for (int id : reg().pending) {
+    Want& w = reg().wants[id];
+    auto found = reg().derived.find(w.name);
+    if (found == reg().derived.end()) continue;
+    std::vector<int> indices;
+    std::erase_if(found->second, [&](const WeakObj& cls) {
+      auto it = reg().class_ids.find(cls.index);
+      if (it == reg().class_ids.end() || !(it->second.first == cls) || !cls.valid()) return true;
+      auto& ids = it->second.second;
+      if (std::find(ids.begin(), ids.end(), id) == ids.end()) ids.push_back(id);
+      reg().members.append(cls.index, indices);
+      return false;
+    });
+    std::sort(indices.begin(), indices.end());
+    for (int i : indices) guarded([&] {
+      UObject* o = object_at(i);
+      if (!is_live(o) || is_cdo(o)) return;
+      UClass* k = class_of(o);
+      if (!k) return;
+      const auto& ids = ids_for(k);
+      if (std::find(ids.begin(), ids.end(), id) != ids.end()) add(w, o, k);
+    });
+  }
+  reg().pending.clear();
 }
 }  // namespace
 
@@ -200,15 +242,13 @@ int want(std::string_view class_name, bool all) {
   std::string name(class_name);
   if (auto it = reg().by_name.find(name); it != reg().by_name.end()) {
     Want& w = reg().wants[it->second];
-    if (all && !w.all) { w.all = true; g_need_sweep = true; }   // the newest few were kept so far: fill it in
+    if (all && !w.all) { w.all = true; reg().pending.push_back(it->second); }   // the newest few were kept so far: fill it in
     return it->second;
   }
   int id = (int)reg().wants.size();
   reg().wants.push_back({name, all});
   reg().by_name[name] = id;
-  reg().class_ids.clear();
-  reg().own_id.clear();
-  g_need_sweep = true;   // a class wanted late: its existing instances come from one sweep
+  reg().pending.push_back(id);
   return id;
 }
 
@@ -218,7 +258,7 @@ UObject* get(int id) {
   Want& w = reg().wants[id];
   UObject* found = nullptr;
   if (g_active) {
-    if (g_need_sweep) sweep();   // wanted this frame: fill it now, not next tick (see all())
+    fill_pending();
     guarded([&] {
       for (size_t i = w.live.size(); i-- > 0;) {
         if (!alive(w.live[i])) { w.live.erase(w.live.begin() + i); continue; }
@@ -248,9 +288,7 @@ std::vector<UObject*> all(int id) {
     for (UObject* o : find_all(w.name)) out.push_back(o);
     return out;
   }
-  // A class wanted for the first time is filled by a sweep; waiting for the next tick's made the session's first
-  // scan of points of interest empty ("Nothing nearby", then the list on the next press; 2026-10-29).
-  if (g_need_sweep) sweep();
+  fill_pending();
   guarded([&] {
     std::erase_if(w.live, [&](const Inst& y) { return !alive(y); });
     for (auto& y : w.live) if (!is_cdo(y.obj)) out.push_back(y.obj);
@@ -278,6 +316,7 @@ void tick() {
     if (g_sweeps == 1 || overflow) log::writef("watch: swept {} objects in {} us{}", num_objects(), g_last_sweep_us, overflow ? " (the ring overflowed)" : "");
     return;
   }
+  fill_pending();
   for (int32_t i : batch) consider(object_at(i));
   if (g_born_on)
     for (int32_t i : batch)

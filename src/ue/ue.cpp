@@ -197,35 +197,50 @@ UObject* WeakObj::resolve() const {
 }
 
 static std::mutex g_class_mu;
-static std::unordered_map<std::string, UClass*> g_classes;
+static std::unordered_map<std::string, WeakObj> g_classes;
+static bool g_indexed = false;
 static ULONGLONG g_class_scan_ms;
-static std::unordered_map<std::string, UClass*> scan_classes() {
-  std::unordered_map<std::string, UClass*> m;
-  int32_t n = num_objects();
-  for (int32_t i = 0; i < n; ++i) {
-    UObject* o = object_at(i);
-    if (!o) continue;
-    UClass* k = class_of(o);
-    if (!k || !(rd<uint64_t>(k, off::kClassCastFlags) & CASTCLASS_UClass) || !is_live(o)) continue;
-    m[name_of(o)] = o;
-  }
-  return m;
+void observe_class(UObject* obj, UClass* type) {
+  if (!(rd<uint64_t>(type, off::kClassCastFlags) & CASTCLASS_UClass) || !is_live(obj)) return;
+  auto name = name_of(obj);
+  WeakObj w = WeakObj::of(obj);
+  std::lock_guard lk(g_class_mu);
+  g_classes[std::move(name)] = w;
+}
+void classes_indexed() {
+  std::lock_guard lk(g_class_mu);
+  g_indexed = true;
 }
 UClass* find_class(std::string_view cn) {
+  std::string name(cn);
+  WeakObj cached;
+  bool scan = false;
   {
     std::lock_guard lk(g_class_mu);
-    auto it = g_classes.find(std::string(cn));
-    if (it != g_classes.end() && is_live(it->second)) return it->second;
-    // Blueprint classes load and unload as the game goes: rescan on a miss or a dead entry, at most twice a second.
-    if (GetTickCount64() - g_class_scan_ms < 500 && !g_classes.empty()) return nullptr;
+    auto it = g_classes.find(name);
+    if (it != g_classes.end()) cached = it->second;
+    // Only initialization and builds without a listener need the old fallback.
+    scan = !g_indexed && (g_classes.empty() || GetTickCount64() - g_class_scan_ms >= 500);
+  }
+  if (auto* c = cached.resolve()) return c;
+  if (!scan) return nullptr;
+  {
+    std::lock_guard lk(g_class_mu);
+    if (g_indexed || (!g_classes.empty() && GetTickCount64() - g_class_scan_ms < 500)) return nullptr;
     g_class_scan_ms = GetTickCount64();
   }
-  // The scan reads game memory outside the lock (a fault unwinds without destructors under /EHsc).
-  auto m = scan_classes();
-  std::lock_guard lk(g_class_mu);
-  g_classes = std::move(m);
-  auto it = g_classes.find(std::string(cn));
-  return it == g_classes.end() ? nullptr : it->second;
+  // Read game memory outside the mutex. A fault unwinds without destructors under /EHsc.
+  int32_t n = num_objects();
+  for (int32_t i = 0; i < n; ++i)
+    if (UObject* o = object_at(i))
+      if (UClass* k = class_of(o)) observe_class(o, k);
+  {
+    std::lock_guard lk(g_class_mu);
+    auto it = g_classes.find(name);
+    if (it == g_classes.end()) return nullptr;
+    cached = it->second;
+  }
+  return cached.resolve();
 }
 UObject* find_object(std::string_view path) {
   int32_t n = num_objects();

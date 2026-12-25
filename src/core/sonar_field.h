@@ -1,8 +1,7 @@
 // Altered from Grim Dark (GD Access) by Austin Hicks; zlib, see LICENSES/. This is not the original software.
 #pragma once
 // The sonar as a field of per-thing metronomes. Every nearby thing repeats its OWN sound on its own clock; the period
-// shrinks as it nears the player -- a power law in distance, in metres whatever the sonar's range is, so a given rate
-// always means the same distance and halving the distance speeds it up by the same factor everywhere. Things of
+// shrinks as it nears the player. A given rate always means the same distance, whatever the range. Things of
 // different kinds sound independently, over one another if their moments meet (each kind is its own sound and comes
 // from its own place). Only two of one kind are kept apart: a sound does not start within `collide_s` of another of
 // its kind, and of those of one kind due together the most overdue against its own period goes first. That is Grim
@@ -16,22 +15,22 @@
 namespace p3a::core {
 
 struct FieldParams {
-  // 0.30 s at 1.5 m to 1.00 s at the range's edge at first: three to one, and stretched with the range setting, so
-  // being close to a thing was not heard (the user, 2026-11-11). Then 0.12 s at 1 m to 1.5 at 20 m; a quarter slower
-  // since (the user, 2026-11-12, with every thing on its own clock): 0.15 s at 1 m, 0.27 at 2 m, 0.38 at 3 m, 0.59 at
-  // 5 m, 1.06 at 10 m, 1.9 at 20 m and beyond.
-  double period_near = 0.15;   // seconds between pulses at dist_near and closer
-  double period_far = 1.90;    // seconds at dist_far and beyond
-  float dist_near = 1.0f;      // metres
-  float dist_far = 20.0f;      // metres
+  // Give the player more beats on the way in, with a distinct but less frantic rhythm at the target.
+  double period_near = 0.24;
+  double period_far = 1.38;
+  float dist_near = 1.0f;  // metres
+  float dist_far = 20.0f;
   double collide_s = 0.06;     // two sounds of one kind never start closer together than this (Grim Dark's 0.04, a
                                // little more for our longer sounds)
   double grace_s = 1.5;        // an id missing from the items keeps its place this long (the range's edge, a list
                                // rebuilt without it for a moment) before it is forgotten and counts as new again
   double gap_s = 0.04;         // the breath a sound needs after it before it repeats (what core/sonar_cues' brief
                                // forms were made to fit; the sonar plays whole sounds, over each other up close)
-  double period_for(float dist) const;   // a power law through the two endpoints
+  double period_for(float dist) const;   // linear in distance
 };
+
+// Gain applied to a more distant sonar pulse while something else is beside the player.
+float background_gain(float nearest, float distance);
 
 class SonarField {
  public:
@@ -42,7 +41,7 @@ class SonarField {
   // Advance to now_s over the current item set. Returns the things whose sound starts now (0 or more, at most one of
   // each kind). `horizon_s`: a sound due before now + horizon_s (the next update's time) is returned now with its own
   // start, so the beat falls where it is due and not on the next frame after it.
-  // The ids there at the first update after a reset are each seeded a fraction of their period in (so the field does
+  // The ids there at the first update after a reset are each staggered within one near beat (so the field does
   // not open on all of them at once); an id that arrives later is due at once. An id absent from `items` keeps its
   // place for grace_s, after which it is forgotten.
   std::vector<Ping> update(const std::vector<Item>& items, double now_s, double horizon_s = 0.0);

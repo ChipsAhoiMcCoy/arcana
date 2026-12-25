@@ -32,10 +32,13 @@ TEST_CASE("spatial_cue: within the pan width the sideways offset itself pans") {
   CHECK(c.pan == doctest::Approx(std::pow(1.0f / 3.0f, 0.82f)).epsilon(0.01));
 }
 
-TEST_CASE("distance_gain: Dark Vision's curve, half at 10 ft, never under its floor") {
-  CHECK(distance_gain(0) == doctest::Approx(1.0f));
-  CHECK(distance_gain(3.048f) == doctest::Approx(0.5f));
-  CHECK(distance_gain(9.144f) == doctest::Approx(0.25f));
+TEST_CASE("distance_gain: audible at the limits of sonar and Shadow range") {
+  CHECK(distance_gain(-1) == 1);
+  CHECK(distance_gain(0) == 1);
+  CHECK(distance_gain(9.144f) == doctest::Approx(0.5f));
+  CHECK(distance_gain(10) == doctest::Approx(0.483f).epsilon(0.01));
+  CHECK(distance_gain(30) == doctest::Approx(0.304f).epsilon(0.01));
+  for (int d = 1; d <= 40; ++d) CHECK(distance_gain((float)d) < distance_gain((float)d - 1));
   CHECK(distance_gain(1000.0f) == doctest::Approx(0.08f));
   // A step taken close changes the level more than the same step at range.
   CHECK(distance_gain(1) - distance_gain(2) > 4 * (distance_gain(11) - distance_gain(12)));

@@ -39,10 +39,6 @@ constexpr KindInfo kKind[kKinds] = {
 };
 static_assert((int)SonarCue::Exit == 0 && (int)SonarCue::Person == 1 && (int)SonarCue::Shop == 2 &&
               (int)SonarCue::Thing == 3 && (int)SonarCue::Event == 4 && (int)SonarCue::Fragment == 5, "kKind is in SonarCue's order");
-// A thing this close takes the stage: everything else in the field drops kCloseDuckDb, so being beside it is heard
-// (the user, 2026-11-13: beside a thing it was hard to tell among the others).
-constexpr float kCloseM = 2.5f;
-constexpr float kCloseDuckDb = 10.0f;
 constexpr float kBehindRate = 0.84f;   // a sound behind plays lower: three semitones down
 constexpr ULONGLONG kRescanMs = 250;   // how often the list of things is read again (their sounds are placed per pulse)
 constexpr float kLookAheadCm = 300.0f; // how far past the range that reading looks
@@ -84,9 +80,8 @@ struct Source { ue::WeakObj obj; int kind; FVector loc; bool selected; Body body
 // fall behind him on the stairs.
 FVector place_now(const ue::WeakObj& obj, int kind, const FVector& loc, const FVector& me);
 
-// The focus: one thing heard alone, its sound repeating at its distance's rhythm while the rest of the mod's placed
-// sounds (the field, a Shadow's growl; not the wall tones, 2026-11-17) are silenced (audio::solo), so what it is and where can be
-// heard (the user, 2026-11-13). Held while a point is chosen in the list (until the controller's layer closes, or
+// Focus solos a point among sonar pulses. Danger cues stay audible. Held while
+// a point is chosen in the list (until the controller's layer closes, or
 // kFocusMs after a key, or once the hero walks off) and while the right stick points somewhere.
 struct Focus { ue::WeakObj obj; int kind = -1; bool shadow = false; FVector loc{}; bool has = false; Body body; };
 Focus g_focus;
@@ -94,10 +89,9 @@ ULONGLONG g_focus_until = 0;     // the list's choice, by key: held this long
 bool g_focus_layer = false;      // the list's choice with the controller's layer open: held until it closes
 bool g_focus_stick = false;      // the right stick is on a direction
 FVector g_focus_from{};          // where the hero was at the list's choice
-double g_focus_next = 0;         // the focus's next sound
+double g_focus_last = 0;        // previous pulse, or zero until the route ping finishes
 constexpr ULONGLONG kFocusMs = 3000;
 constexpr float kFocusWalkM = 1.0f;          // the hero walked this far from the choice: the field comes back
-constexpr double kFocusMinPeriod = 0.25;     // its rhythm, however near
 std::vector<Source> g_sources;
 std::vector<core::SonarField::Item> g_audible;
 core::SonarField g_field;
@@ -166,19 +160,14 @@ Voice voice(int kind, const audio::Spot& at) {
 }
 
 float range_m() { return (float)settings::get(settings::SonarRange); }
-// A thing's level for its distance is Dark Vision's curve (core::distance_gain: half at 3 m, whatever the range),
-// applied in the mixer for as long as the sound plays (audio::fading). The level was full inside 1.5 m and 8 dB down
-// at the range's edge until 2026-11-25: over a long range a few steps changed it too little to judge distance by.
-
-// focus: it plays through the solo. db: added to its level.
-// start_s: when it starts (audio::now_s; 0 at once).
-void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float db = 0.0f, double start_s = 0, int id = -1, bool inside = false) {
+// The mixer follows distance throughout each sound. start_s is on audio::now_s.
+void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float background = 1.0f, double start_s = 0, int id = -1, bool inside = false) {
   const float gain = level(kind);
   if (gain <= 0) return;
   audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at));   // inside it: ahead and centred, at full level, and it stays so
   Voice v = voice(kind, s);
   if (!v.pcm) return;
-  float vol = gain * std::pow(10.0f, (g_trim_db[kind] + db) / 20.0f);
+  float vol = gain * background * std::pow(10.0f, g_trim_db[kind] / 20.0f);
   audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s);
   if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
                           kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * (s.falloff ? core::distance_gain(s.dist_m) : 1.0f), v.rate);
@@ -271,17 +260,21 @@ audio::Pcm ping_sound(const char* kind) {
   return p;
 }
 
-// The focused thing's sound once, from where it is now, starting at `start` (its beat; now when that has gone by).
-void sound_focus(const FVector& me, double start) {
+// Follow the current distance on every frame, including while moving with
+// the stick held. Waiting a whole far-away period can skip the approach.
+void sound_focus(const FVector& me) {
   if (!g_focus.has) return;
-  start = std::max(start, now_s());
   const Place pl = place_of(place_now(g_focus.obj, g_focus.kind, g_focus.loc, me), g_focus.body, me);
+  const double now = now_s();
+  const double due = g_focus_last ? g_focus_last + g_field.params().period_for(pl.dist_m) : g_ping_end;
+  if (due > now + audio::schedule_horizon_s()) return;
+  const double start = std::max(due, now);
   if (g_focus.shadow) audio::signal((int)core::SignalCue::Shadow, 1.0f, audio::fading(world::map_spot(me, pl.at)), 1.0f, true, start);
-  else emit(g_focus.kind, me, pl.at, true, 0.0f, start, g_focus.obj.index, pl.inside);
-  g_focus_next = start + std::max(g_field.params().period_for(pl.dist_m), kFocusMinPeriod);
+  else emit(g_focus.kind, me, pl.at, true, 1.0f, start, g_focus.obj.index, pl.inside);
+  g_focus_last = start;
 }
 
-// `p` takes the stage (null: nothing does, but the stage is still cleared): its sound now, and the solo on.
+// A scan with no target still silences background sonar until the stick returns to center.
 void focus_on(const poi::Poi* p) {
   g_focus = {};
   if (p) {
@@ -290,10 +283,9 @@ void focus_on(const poi::Poi* p) {
   }
   audio::solo(true);
   silence();
-  // Its first sound once the route ping has played (that ping is the focus's first sound, as in Grim Dark).
-  if (now_s() < g_ping_end) { g_focus_next = g_ping_end; return; }
+  g_focus_last = 0;
   FVector me;
-  if (world::player_location(me)) sound_focus(me, 0);
+  if (world::player_location(me)) sound_focus(me);
 }
 
 bool focus_any() { return g_focus.has || g_focus_stick || g_focus_layer || g_focus_until; }
@@ -328,8 +320,7 @@ bool focus_tick() {
     g_focus.loc = sel.loc;
     g_focus.body = sel.body;
   }
-  // Queued a tick ahead with its own start, so the beat keeps time instead of falling on frames.
-  if (now_s() + audio::tick_interval_s() >= g_focus_next) sound_focus(me, g_focus_next);
+  sound_focus(me);
   return true;
 }
 }  // namespace
@@ -361,14 +352,14 @@ void tick() {
   // early the player could have heard it).
   static std::vector<unsigned> heard;
   std::erase_if(heard, [&](unsigned id) { return std::none_of(items.begin(), items.end(), [&](const auto& it) { return it.id == id; }); });
-  // Each beat due before the next tick is queued now with its own start (the field keeps the rhythm, not the frames).
-  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), audio::tick_interval_s()))
+  // Queue through the next tick and its mixer block, keeping the intended onset.
+  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), audio::schedule_horizon_s()))
     for (const Source& s : g_sources)
       if ((unsigned)s.obj.index == p.id) {
         // Something is beside the hero and this is not it (a metre's leeway: two things side by side both stay).
         const Place pl = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me);
-        bool upstaged = nearest <= kCloseM && pl.dist_m > nearest + 1.0f;
-        emit(s.kind, me, pl.at, false, upstaged ? -kCloseDuckDb : 0.0f, p.at, s.obj.index, pl.inside);
+        float background = core::background_gain(nearest, pl.dist_m);
+        emit(s.kind, me, pl.at, false, background, p.at, s.obj.index, pl.inside);
         if (std::find(heard.begin(), heard.end(), p.id) == heard.end()) {
           heard.push_back(p.id);
           log::writef("sonar: {} #{} first sounds at {:.1f} m{}", kind_name(s.kind), s.obj.index, pl.dist_m,
@@ -475,6 +466,10 @@ void demo(int kind, bool behind) {
 }
 
 void install() {
+  // File decoding and loudness matching must be finished before the first
+  // approach, including when a point is first found with the right stick.
+  for (int kind = 0; kind < kSounds; ++kind) cue(kind);
+  for (const char* route : {"path", "straight", "unreachable"}) ping_sound(route);
   dev::route("/sonar", [](const dev::Request& r, int&) {
     // /sonar | ?play=person (its sound, ahead) | ?trim=person,-3 (a kind's level in dB)
     std::string play = dev::arg(r, "play"), trim = dev::arg(r, "trim");

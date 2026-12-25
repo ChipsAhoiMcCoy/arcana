@@ -19,8 +19,7 @@ namespace p3a::sonar {
 // (heard at any distance: a homing sound). Shadows have their own sounds (shadow.cpp).
 void tick();                       // game thread
 void toggle();                     // the key: on or off, said
-// The focus: one thing heard alone. Its sound repeats from where it is, at its distance's rhythm, while every other
-// placed sound of the mod (the field, the wall tones, a Shadow's growl) is silenced (audio::solo).
+// The focus solos this point among sonar pulses. Shadow warnings and wall tones continue.
 void selected(const poi::Poi& p);  // the list chose this point: the focus until the layer closes, a few seconds after a
                                    // key, or the hero walks off
 std::vector<poi::Poi> stick_points();  // the full list plus points the sonar can reach beyond its range

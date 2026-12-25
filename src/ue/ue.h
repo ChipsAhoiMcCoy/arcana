@@ -87,6 +87,9 @@ bool is_live(UObject* o);            // in the array, not pending kill / unreach
 UStruct* super_of(UStruct* s);
 bool is_a(UObject* o, UClass* c);
 bool is_a(UObject* o, std::string_view class_name);
+// The creation listener feeds the class cache on the game thread, including Blueprint loads.
+void observe_class(UObject* obj, UClass* type);
+void classes_indexed();   // initial listener sweep complete
 UClass* find_class(std::string_view short_name);       // "MsgManager", "BP_BtlTopUI_C" (cached; live classes only)
 UObject* find_object(std::string_view path);            // "/Script/xrd777.Default__MsgManager"
 UObject* find_first(UClass* c);                         // first live non-CDO instance

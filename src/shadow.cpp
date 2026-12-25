@@ -183,14 +183,16 @@ UObject* breakable_reached(const FVector& me, FVector& at, float& yaw) {
   if (!dc || long_range(dc) || !strike_box(dc, strike)) return nullptr;
   const bool turned = settings::on(settings::StrikeAssist);
   UObject* found = nullptr;
-  float best = 600.0f;   // cm: nothing farther is in the box
+  float best_sq = 600.0f * 600.0f;   // cm squared: nothing farther is in the box
   guarded([&] {
     for (UObject* a : live("FldDungeonObjectActor")) {
+      if (!poi::breakable_type(a)) continue;
       FVector v = world::actor_location(a);
-      float d = std::hypot(flat(v, me), v.z - me.z);
+      float dx = v.x - me.x, dy = v.y - me.y, dz = v.z - me.z;
+      float d_sq = dx * dx + dy * dy + dz * dz;
       float y = 0.0f;
-      if (d >= best || !poi::breakable(a)) continue;
-      if (breakable_meets(strike, a, me, turned, y)) { best = d; found = a; at = v; yaw = y; }
+      if (d_sq >= best_sq || !poi::breakable(a)) continue;
+      if (breakable_meets(strike, a, me, turned, y)) { best_sq = d_sq; found = a; at = v; yaw = y; }
     }
   });
   return found;
@@ -653,18 +655,13 @@ void tick() {
   // was 150 or 166 ms). After a pause in it, the first rings at once.
   const double now = audio::now_s();
   static double ring_next = 0;
-  if (ring >= 0 && now + audio::tick_interval_s() >= ring_next) {
+  if (ring >= 0 && now + audio::schedule_horizon_s() >= ring_next) {
     const double start = now - ring_next > kReachS ? now : std::max(ring_next, now);
     audio::signal_here(ring, 1.2f, start);
     ring_next = start + kReachS;
   }
-  // The nearest Shadow within 30 m: one held snarl from where it is (it was a growl repeated faster as it neared; the
-  // user asked for one constant sound, its facing told by something other than pitch, 2026-11-15). Louder as it
-  // nears, by Dark Vision's distance curve (half as loud at 3 m as on him, followed while it sounds): its level rose
-  // evenly over the whole 30 m before, so a few steps toward it or away changed almost nothing and its distance could
-  // not be judged (a player's report, 2026-11-25). Higher while it hunts the hero, lower from behind him (the Behind pitch setting), as before. Its facing:
-  // bright facing him, more muffled the further it turns away, and once his place is behind its front half (the
-  // game's own 90 degrees, where a strike brings the advantage) its loudness wobbles too.
+  // One continuous snarl, following distance even during sonar focus. Higher when
+  // hunting, darker as it turns away, with a wobble once its back is turned.
   const audio::Pcm& drone = drone_pcm();
   if (!shadow_near) { audio::release_hold(kDroneId); return; }
   bool hunted = hunting(nearest->actor);
@@ -746,6 +743,7 @@ void set_relaxed_reaper(bool on) {
 }
 
 void install() {
+  drone_pcm();   // synthesize the loop on the initialization thread before field ticks
   if ((g_appear_cmd = (flow::Command)flow::command("DUNGEON_REAPER_APPEAR_TIME")))
     hooks::attach((void**)&g_appear_cmd, (void*)&appear_hook, "DUNGEON_REAPER_APPEAR_TIME");
   if ((g_continue_cmd = (flow::Command)flow::command("DUNGEON_REAPER_CONTINUE_APPEAR_TIME")))

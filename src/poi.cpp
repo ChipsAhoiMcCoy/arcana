@@ -187,10 +187,20 @@ static std::vector<FVector> objective_marks() {
   return out;
 }
 
-bool breakable(UObject* a) {
+// Only the class name is immutable. Recheck visibility and collision at reach
+// so a smashed object stops ringing even though its actor survives.
+bool breakable_type(UObject* a) {
   if (!a) return false;
-  std::string cn = name_of(class_of(a));
-  if (cn.find("Broken") == std::string::npos || get_bool(a, "bHidden")) return false;
+  UClass* k = class_of(a);
+  if (!k) return false;
+  static std::map<int, bool> types;
+  auto [it, added] = types.try_emplace(WeakObj::of(k).serial);
+  if (added) it->second = name_of(k).find("Broken") != std::string::npos;
+  return it->second;
+}
+
+bool breakable(UObject* a) {
+  if (!breakable_type(a) || get_bool(a, "bHidden")) return false;
   if (UObject* box = get<UObject*>(a, "Box")) {
     UFunction* f = find_function(class_of(box), "GetCollisionEnabled");
     if (f) { Params p(f); call(box, p); if (p.ret<uint8_t>() == 0) return false; }
@@ -323,7 +333,8 @@ static std::vector<Poi> scan_in(const core::FieldSpace& space, float radius, boo
   // The first night's walk from the station to the dorm (core::boss_trigger).
   const bool opening_walk = flag_on("FLD_NOW_STATION_TO_DORMITORY");
   std::map<UObject*, std::string> chests;   // a chest's hit -> its dungeon object's type
-  for (UObject* o : live("FldDungeonObjectActor")) {
+  const auto dungeon_objects = live("FldDungeonObjectActor");
+  for (UObject* o : dungeon_objects) {
     auto* hits = field<TArray<UObject*>>(o, "m_pHitActorList");
     if (!hits) continue;
     guarded([&] {
@@ -617,7 +628,7 @@ static std::vector<Poi> scan_in(const core::FieldSpace& space, float radius, boo
   // EDungeonObjType::BrokenFragment; its script is BF_BP_DOBJ_BrokenObject's "Hit_BrokenHakumei_Object"). It is built
   // like the others (the same Box), and was left out of the breakables until 2026-11-11.
   // Seen listed on Adamah floor 240 (2026-11-11).
-  for (UObject* a : live("FldDungeonObjectActor")) {
+  for (UObject* a : dungeon_objects) {
     if (!breakable(a)) continue;
     if (name_of(class_of(a)).find("BrokenFragment") != std::string::npos) add(a, Kind::Fragment, strings::kPoiFragmentCrystal.c_str());
     else add(a, Kind::Thing, strings::kPoiBreakable.c_str());
