@@ -136,7 +136,13 @@ static void* g_wait_page = nullptr;
 static ue::WeakObj g_sel;   // the choice list up now (USelItem), from the last tick
 static bool g_wait_speech = false;   // the mod read the page: its reading has to end before an end sound
 static bool g_wait_spoke = false;    // the speech backend has reported that reading under way
-static void wait_for_key(void* page, bool after_speech) { g_wait_page = page; g_wait_speech = after_speech; g_wait_spoke = false; }
+static int g_wait_voice = 0;   // a short reaction can start after the reader has already been given the text
+static void wait_for_key(void* page, bool after_speech, int voice = 0) {
+  g_wait_page = page;
+  g_wait_speech = after_speech;
+  g_wait_spoke = false;
+  g_wait_voice = voice;
+}
 // The page whose voice began (cleared by the next page), and whether that voice has ended since (Current::voice_done).
 static void* g_voiced_page = nullptr;
 static bool g_voiced_done = false;
@@ -233,7 +239,7 @@ static bool voices_whole_line(void* page, const std::string& text) {
 
 static void say_dialogue(const std::string& line, const std::string& who, const std::string& kind, void* page, bool cue) {
   if (g_hush) return;
-  g_wait_page = nullptr;   // the page before moved on
+  if (cue) g_wait_page = nullptr;   // a simultaneous subtitle cannot cancel the waiting page
   if (page && page == g_carried_page) { g_voiced_page = page; g_voiced_done = g_carried_done; }
   else { g_voiced_page = nullptr; g_voiced_done = false; }
   g_carried_page = nullptr;
@@ -254,14 +260,16 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
   // The setting ReadFieldVoices reads a voiced line of the field's sheet (Fuuka's lines in Tartarus) as well.
   bool field_read = cue_declared && !unvoiced && settings::on(settings::ReadFieldVoices) && voice::field_cue(cue_declared);
   if (field_read) log::writef("msg: page declares field voice cue {}: read (Read voiced exploring lines)", cue_declared);
-  if (!may_be_voiced(kind) || !cue_declared || unvoiced || field_read ||
+  const bool expect_voice = cue_declared && !unvoiced && (may_be_voiced(kind) || field_read);
+  if (!expect_voice || field_read ||
       too_short_for(cue_declared, !who.empty() && line.rfind(who + ": ", 0) == 0 ? line.substr(who.size() + 2) : line)) {
     g_pending.active = false;
     speech::speak(line, speech::Game);
-    if (cue) wait_for_key(page, true);
+    // A reaction doesn't replace the text, but it still belongs before "Next".
+    if (cue) wait_for_key(page, true, expect_voice ? cue_declared : 0);
     return;
   }
-  g_pending = Pending{line, who == strings::kThinking ? std::string() : who, page, GetTickCount64(), true, cue, declared_cue(page)};
+  g_pending = Pending{line, who == strings::kThinking ? std::string() : who, page, GetTickCount64(), true, cue, cue_declared};
   log::writef("msg: page declares voice cue {}", g_pending.voice_cue);
   voiced(g_pending);
 }
@@ -274,9 +282,7 @@ static void pending_tick() {
   Pending& p = g_pending;
   if (!p.active) return;
   uint64_t now = GetTickCount64();
-  uint64_t v = voice::started(p.voice_cue);
-  if (v > g_voice_used) {
-    g_voice_used = v;
+  if (core::claim_voice_start(voice::started(p.voice_cue), g_voice_used)) {
     g_voiced_page = p.page; g_voiced_done = false;
     log::writef("msg: voiced ({} ms after the page): {}", now - p.shown, p.line);
     p.active = false;
@@ -382,7 +388,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   // Hushed lines still reach the log. Cutscene subtitles are read only if the player turned them on.
   bool subtitle = ic == "MsgSubtitles" || ic == "MsgMindSubtitles";
   g_hush = (ic == "MsgAssist" && !settings::on(settings::ReadFieldVoices) && voices_whole_line(page, text)) || (own_pace && tk.in_battle) || (subtitle && !settings::on(settings::Subtitles));
-  bool cue = cur.blocking && cur.kind != "System" && cur.kind != "Tutorial";
+  bool cue = core::page_takes_confirm(own_pace, cur.kind);
   if (who.empty() && cur.kind == "Mind") who = strings::kThinking;   // a thought bubble with no speaker line
   cur.speaker = who;
   // A tutorial's closing frames show its title alone as a page of a new window (no speaker): said already.
@@ -587,15 +593,22 @@ static void end_cue_tick(const Tick& tk, uint32_t autov) {
   if (sp == 1) g_wait_spoke = true;
   bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
   bool reading_done = !g_wait_speech || sp == -1 || (g_wait_spoke && sp == 0);
-  // A choice list waits for its answer (and its question for the list); Auto goes on by itself.
-  if (!tk.wait_showing || tk.choosing || autov) g_wait_page = nullptr;
+  if (!tk.wait_showing || tk.choosing) g_wait_page = nullptr;
   else if (choice_follows(g_wait_page)) {
     log::writef("msg: page goes on by itself: no end cue");
     g_wait_page = nullptr;
   }
+  if (!g_wait_page) return;
+  if (g_wait_voice) {
+    if (!core::claim_voice_start(voice::started(g_wait_voice), g_voice_used)) return;
+    g_wait_voice = 0;
+  }
+  // Keep the cue armed in case the player switches Auto off before the voice ends.
+  if (voice::playing()) return;
+  if (autov) { g_wait_page = nullptr; return; }
   // Nor over a scene's description: "Next" fell on "Two Shadows close in from behind" (2026-11-15); it waits for the
   // narrator as it waits for the voice.
-  else if (!voice::playing() && !narrating() && (next || reading_done)) {
+  if (!narrating() && (next || reading_done)) {
     if (next) speech::speak(strings::kNext.c_str(), speech::Follow);
     else voice::play_end_sound();
     g_wait_page = nullptr;

@@ -10,7 +10,7 @@ bool read(Stats& out);
 std::string rank_name(const Stats& s, int stat);   // "Slacker"
 std::string describe();                             // "Academics Slacker, Charm Plain, Courage Timid. 3000 yen"
 int money();                                        // the wallet, or -1
-int unread_mail();                                  // mail received and not yet opened, or -1 (this build's layout)
+int unread_mail();                                  // unread count for status, or -1 when the inbox is unavailable
 // A mail arrived and is not said yet: true once, then it counts as said (the area's arrival line carries it).
 bool take_new_mail();
 // A notice said this gain itself (the item notice's yen): the wallet's change by that much is not said again.

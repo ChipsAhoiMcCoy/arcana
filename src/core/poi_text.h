@@ -1,5 +1,6 @@
 #pragma once
 #include <functional>
+#include <set>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -8,6 +9,19 @@
 // The points of interest's own reasoning about names and lists: what a name says a thing is, how an actor's or a
 // flag's name comes apart, which entries of a list are one thing seen twice. Engine-free.
 namespace p3a::core {
+
+// FontDrawEx can draw a sliding pickup at several positions. Speak it once until it leaves the HUD.
+class PickupLines {
+  std::set<std::string> shown_, current_;
+public:
+  bool first_draw(const std::string& line) {
+    return current_.insert(line).second && !shown_.count(line);
+  }
+  void finish_frame() {
+    shown_.swap(current_);
+    current_.clear();
+  }
+};
 
 // A camera-relative bearing in degrees (0 ahead, 90 right) as a clock hour, 1 to 12 (12 = ahead).
 int clock_hour(float bearing_deg);

@@ -189,12 +189,6 @@ static bool read_mail(core::UnreadMail& unread) {
   }) && valid;
 }
 
-int unread_mail() {
-  core::UnreadMail unread{};
-  if (!read_mail(unread)) return -1;
-  return (int)std::count_if(unread.begin(), unread.end(), [](auto id) { return id.has_value(); });
-}
-
 // The field's mail key and icon both ask exe+0x11a7a60 (0x69ce3439). It checks the field type,
 // script, input state and BIT 43. That bit alone stays on in the Dark Hour on 11/3. The operator
 // also refuses the action during an encounter. Even if the key works, Fld_Utility_Main_Proc can
@@ -210,6 +204,13 @@ static bool mail_usable() {
              !screens::game_bit(0x20000000 + 279) && !screens::game_bit(0x40000000 + 23) &&
              !screens::game_bit(0x20000000 + 572);
   }) && usable;
+}
+
+int unread_mail() {
+  if (!mail_usable()) return -1;
+  core::UnreadMail unread{};
+  if (!read_mail(unread)) return -1;
+  return (int)std::count_if(unread.begin(), unread.end(), [](auto id) { return id.has_value(); });
 }
 
 // The arrival runs before stats::tick. Read the inbox in both paths so an arrival can include

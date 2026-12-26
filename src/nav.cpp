@@ -38,6 +38,7 @@ struct Walk {
   std::vector<FVector> path;
   ULONGLONG path_at = 0, progress_at = 0;
   FVector progress_pos{};
+  bool had_control = false;
   bool last_valid = false;   // the hero position of the previous walking tick is known
   FVector detour{};
   bool detour_on = false;
@@ -1053,6 +1054,11 @@ void tick() {
     // ("the girl runs on, farther up the path"), with no message window; the walk pushed on against the scene and said
     // "Stuck" over its description (2026-11-28).
     if (world::scene_playing()) { log::write("nav: stopped, a story scene began"); finish("scene"); stop(false); return; }
+    // The game can take the field keys well before it opens a message. Direct steering still
+    // moves the hero during that interval (past the encounter box on a route to a Monad chest).
+    // A walk started as a menu closes has not had control yet.
+    if (world::in_control()) g_w.had_control = true;
+    else if (g_w.had_control) { finish("field control lost"); stop(false); return; }
     if (keys::movement_key_down()) { log::write("nav: stopped, a movement key is held"); stop(true); return; }   // the player took over
     if (input::pad_moving()) { log::write("nav: stopped, the controller's stick is pushed"); stop(true); return; }
     // Stairs and doors are area changes that move the hero to another part of the map in one frame; the walk ends

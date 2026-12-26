@@ -1,0 +1,2 @@
+#scene LS_Event_Cmmu_113_040_C
+0.000	0.000	-	President Tanaka faces you by the fountain, his hands clasped at his waist.

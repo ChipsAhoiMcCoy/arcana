@@ -1,0 +1,2 @@
+#scene LS_Event_Cmmu_113_090_C
+0.000	0.000	-	By the fountain, President Tanaka turns one palm up toward you.

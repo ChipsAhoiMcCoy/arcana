@@ -91,6 +91,13 @@ std::vector<std::string> analyze_affinities(const std::vector<std::pair<int, std
   return out;
 }
 
+std::string full_analysis(const std::vector<std::pair<int, std::string>>& attrs, const std::string& navigator_sp) {
+  std::string s;
+  for (const auto& line : analyze_affinities(attrs)) s += (s.empty() ? "" : ". ") + line;
+  if (!navigator_sp.empty()) s += ". " + navigator_sp;
+  return s;
+}
+
 std::string defeated_line(const std::vector<std::string>& names) {
   std::map<std::string, int> count;
   std::vector<std::string> order;

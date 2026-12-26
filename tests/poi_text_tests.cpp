@@ -7,6 +7,19 @@
 using namespace p3a;
 using namespace p3a::core;
 
+TEST_CASE("A pickup drawn three times speaks once and can be obtained again") {
+  PickupLines lines;
+  CHECK(lines.first_draw("Life Stone×3"));
+  CHECK_FALSE(lines.first_draw("Life Stone×3"));
+  CHECK_FALSE(lines.first_draw("Life Stone×3"));
+  CHECK(lines.first_draw("Life Stone×1"));
+  lines.finish_frame();
+  CHECK_FALSE(lines.first_draw("Life Stone×3"));
+  lines.finish_frame();
+  lines.finish_frame();
+  CHECK(lines.first_draw("Life Stone×3"));
+}
+
 TEST_CASE("clock_hour: a bearing as a clock face") {
   CHECK(clock_hour(0.0f) == 12);
   CHECK(clock_hour(14.0f) == 12);     // still nearer 12 than 1

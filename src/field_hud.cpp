@@ -28,7 +28,6 @@
 #include <algorithm>
 #include <cmath>
 #include <format>
-#include <set>
 
 namespace p3a::poi {
 using namespace ue;
@@ -282,19 +281,17 @@ void prompt_tick() {
 // Items picked up in the field (Tartarus chests): "Revival Bead×1" fades in at the left (FontDrawEx, about
 // x 270 y 345, measured 2026-10-27). Spoken once it is fully drawn, when it appears (not again while it stays).
 void pickup_tick() {
-  static std::set<std::string> shown;   // the pickups drawn at full strength last tick
-  std::set<std::string> now_shown;
+  static core::PickupLines pickups;
   for (auto& t : textcap::snapshot(12)) {
     if (t.source != 2 || t.x > 600 || t.y < 250 || t.y > 650 || (t.color & 0xff) != 0xff) continue;
     size_t x = t.text.find("\xC3\x97");   // U+00D7 multiplication sign
     if (x == std::string::npos) continue;
-    now_shown.insert(t.text);
-    if (shown.count(t.text)) continue;
+    if (!pickups.first_draw(t.text)) continue;
     std::string name = t.text.substr(0, x), count = t.text.substr(x + 2);
     while (!name.empty() && name.back() == ' ') name.pop_back();
     name = items::labelled_pickup(name);   // "Maragi skill card"
     speech::speak(strings::fmt(strings::kGotFmt, count == "1" ? name : strings::fmt(strings::kCountFmt, name, count)), speech::Callout);
   }
-  shown.swap(now_shown);
+  pickups.finish_frame();
 }
 }  // namespace p3a::poi

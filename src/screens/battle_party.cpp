@@ -69,11 +69,10 @@ std::vector<std::string> step(int i, int dir) {
   return said;
 }
 std::vector<std::string> navigator_line() {
-  int nav = party::navigator();
-  party::Member m;
-  if (!party::joined(nav) || !party::member(nav, m)) return {strings::kNoNavigator.c_str()};
+  auto sp = party::navigator_sp();
+  if (sp.empty()) return {strings::kNoNavigator.c_str()};
   g_unit = {}; g_part = -1;   // a slot's key after this enters its group again
-  return {std::format("{}, {}, {} {}", m.name, strings::kNavigator, strings::kSP, m.max_sp > 0 ? strings::of(m.sp, m.max_sp) : std::to_string(m.sp))};
+  return {sp};
 }
 }  // namespace
 

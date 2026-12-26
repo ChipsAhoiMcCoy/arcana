@@ -28,19 +28,20 @@ std::string clock(float b) {
 
 std::string scan_name(const Poi& p) {
   // Review and the right stick can hold a selection across a change of condition. Read it when speaking.
-  if (p.kind != Kind::Enemy) return p.name;
-  if (UObject* actor = p.obj.resolve())
-    for (const auto& h : shadow::enemy_holders())
-      if (h.actor == actor) return shadow::mood(h.comp).describe(p.name);
-  return p.name;
+  std::string who = p.name;
+  if (p.kind == Kind::Enemy) {
+    if (UObject* actor = p.obj.resolve())
+      for (const auto& h : shadow::enemy_holders())
+        if (h.actor == actor) { who = shadow::mood(h.comp).describe(p.name); break; }
+  }
+  if (!p.state.empty()) who += ", " + p.state;
+  return who;
 }
 
 std::string describe(const Poi& p) {
   // The name stands alone, a way into another area's too: it is where it leads, and its category says what it is
   // ("Gekkoukan High School exit" was taken for the way out of the school; the user's call, 2026-11-09).
-  std::string who = scan_name(p);
-  if (!p.state.empty()) who += ", " + p.state;
-  return std::format("{}, {}, {}", who, core::meters(p.dist / 100.0f), clock(p.bearing));
+  return std::format("{}, {}, {}", scan_name(p), core::meters(p.dist / 100.0f), clock(p.bearing));
 }
 
 // Tartarus' four first (number keys 1 to 4, beside WASD), then the town's, which a Tartarus floor never has (the

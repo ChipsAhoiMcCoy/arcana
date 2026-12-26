@@ -9,6 +9,13 @@
 
 ### Fixed
 
+- Auto-walk stops when the game takes control at an encounter, including on the way to a chest in a Monad Passage.
+- “Next” waits for a short vocal reaction to finish, even if it starts after the text appears. Turning Auto off while a voice plays keeps the end cue for that line.
+- The right stick now reads the same clues and status as the object list, including mirror reflections and Social Link readiness.
+- All ten ranks of the Devil Social Link have scene descriptions. The first and last now place you at the correct fountain.
+- Slash leaves out unread mail while the phone is unavailable, including during the Dark Hour.
+- Full Analysis now announces the navigator's remaining SP after the affinities.
+- A pickup drawn several times as it slides into view is announced once.
 - Spirit Drain and Soul Drain now announce SP lost and recovered. The casting cost stays out of the hit announcement. You also hear “Drain” when the attacker absorbs a reflected hit.
 - In battle submenus, both triggers plus the D-pad read party members and both triggers plus A reads the navigator's SP. Releasing the triggers first keeps the cursor in place.
 - Focusing a point with the right stick keeps its sonar rhythm through the route ping and when you let go. Other points go quiet while you hold the stick.

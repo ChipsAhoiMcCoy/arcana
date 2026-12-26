@@ -7,6 +7,26 @@
 using p3a::core::kIconByPlace;
 using p3a::core::kIconGlyph;
 
+TEST_CASE("A delayed reaction cannot claim a previous page's voice start") {
+  using p3a::core::claim_voice_start;
+  uint64_t used = 0;
+  CHECK_FALSE(claim_voice_start(0, used));
+  CHECK(claim_voice_start(3, used));
+  CHECK_FALSE(claim_voice_start(3, used));
+  CHECK_FALSE(claim_voice_start(2, used));
+  CHECK(used == 3);
+  CHECK(claim_voice_start(4, used));
+}
+
+TEST_CASE("Only a page that takes confirm can ask for an end cue") {
+  using p3a::core::page_takes_confirm;
+  CHECK(page_takes_confirm(false, "Message"));
+  CHECK_FALSE(page_takes_confirm(true, "Message"));
+  CHECK_FALSE(page_takes_confirm(true, "Mind"));
+  CHECK_FALSE(page_takes_confirm(false, "Tutorial"));
+  CHECK_FALSE(page_takes_confirm(false, "System"));
+}
+
 TEST_CASE("icon_key names a button for the keyboard or the controller") {
   using p3a::core::icon_key;
   CHECK(std::string(icon_key(113, false, false)) == "Space");

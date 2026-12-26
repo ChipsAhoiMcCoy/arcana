@@ -1,0 +1,2 @@
+#scene LS_Event_Cmmu_113_020_C
+0.000	0.000	-	President Tanaka stands with his arms folded by the fountain.

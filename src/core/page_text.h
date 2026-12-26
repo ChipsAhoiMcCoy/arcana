@@ -6,6 +6,20 @@
 #include <vector>
 
 namespace p3a::core {
+
+// Whether this page takes a confirm. Another window can block input in the same frame.
+inline bool page_takes_confirm(bool own_pace, std::string_view kind) {
+  return !own_pace && kind != "System" && kind != "Tutorial";
+}
+
+// A reaction can start after the page appears. A start already claimed by an older page
+// is not this one's, even when two lines use the same clip.
+inline bool claim_voice_start(uint64_t start, uint64_t& used) {
+  if (start <= used) return false;
+  used = start;
+  return true;
+}
+
 // The engine-free rules of reading a message page: the names of the buttons it draws as icons, pages that are a list,
 // and whether a page's data says the game will voice it.
 

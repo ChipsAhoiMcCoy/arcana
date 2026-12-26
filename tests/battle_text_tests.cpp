@@ -198,6 +198,12 @@ TEST_CASE("battle_text: why a row cannot be bought") {
   CHECK(std::string(cannot_buy_reason(99, -1, 0, 0)) == strings::kCannotBuy);         // free, owned count not known
 }
 
+TEST_CASE("Full Analysis reports remaining navigator SP once after affinities") {
+  CHECK(full_analysis({{4, "Ice"}, {0, "Fire"}}, "Fuuka, navigator, SP 0 of 35") ==
+        "Weak to Ice. The rest normal. Fuuka, navigator, SP 0 of 35");
+  CHECK(full_analysis({{6, "Slash"}}, "") == "Affinities unknown");
+}
+
 TEST_CASE("battle_text: Analyze's affinity panel") {
   auto panel = [](std::vector<int> states) {
     static const char* names[] = {"Slash", "Strike", "Pierce", "Fire", "Ice", "Elec", "Wind", "Light", "Dark", "Almighty"};

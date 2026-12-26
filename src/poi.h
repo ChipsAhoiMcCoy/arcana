@@ -36,7 +36,7 @@ std::vector<Poi> scan(float radius_cm = -1, bool events_anywhere = false);   // 
 // The walk checks nearby physical exits for collision, independently of their perceived distance.
 std::vector<Poi> scan_physical(float radius_cm, bool events_anywhere = false);
 std::string clock(float bearing_deg);                   // "12 o'clock" etc. (camera-relative)
-std::string scan_name(const Poi& p);                    // the name and any current Shadow ailment
+std::string scan_name(const Poi& p);                    // the name, current Shadow ailment and point state
 std::string describe(const Poi& p);                     // "Iwatodai Station, 6 meters, 2 o'clock"; a state after the name
 
 // The selection the review keys walk: next/previous within the current category (nearest first), categories cycle

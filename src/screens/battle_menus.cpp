@@ -26,6 +26,7 @@
 #include "core/look_text.h"
 #include "core/strings.h"
 #include "items.h"
+#include "party.h"
 #include "persona.h"
 #include <format>
 
@@ -627,9 +628,7 @@ class BattleAnalyze : public BattleList {
     bool now = playing && *playing;
     if (full_playing_ && !now && t) {
       BtlWords::AnalyzePanel p = w_.panel(t);
-      std::string s;
-      for (auto& l : core::analyze_affinities(p.attrs)) s += (s.empty() ? "" : ". ") + l;
-      if (!s.empty()) say(s, speech::Game);
+      say(core::full_analysis(p.attrs, party::navigator_sp()), speech::Game);
     }
     full_playing_ = now;
   }

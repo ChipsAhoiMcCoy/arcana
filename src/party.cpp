@@ -147,10 +147,10 @@ std::vector<std::string> summary_parts() {
   if (out.empty()) out.push_back(strings::kNoParty.c_str());
   // The navigator outside the party: her SP pays for Jamming, Sylphid Aura and the rest of her support in Tartarus,
   // and the game shows it beside her menu (Fuuka's "SP 248", 9/5, 2026-11-24).
-  else if (int nav = navigator(); joined(nav)) {
+  else {
     auto in = ids();
-    if (std::find(in.begin(), in.end(), nav) == in.end())
-      if (Member m; member(nav, m)) out.push_back(std::format("{}, {}, {} {}", m.name, strings::kNavigator, strings::kSP, m.max_sp > 0 ? strings::of(m.sp, m.max_sp) : std::to_string(m.sp)));
+    if (std::find(in.begin(), in.end(), navigator()) == in.end())
+      if (auto sp = navigator_sp(); !sp.empty()) out.push_back(sp);
   }
   return out;
 }
@@ -228,6 +228,10 @@ static void support_tick() {
 // was too long to sit through on every opening (the user, 2026-12-08). Shift+Apostrophe still reads it all.
 std::string support_panel_line() {
   if (screens::loading() || !panel_up(panel_state())) return {};
+  return navigator_sp();
+}
+
+std::string navigator_sp() {
   int nav = navigator();
   Member m;
   if (!joined(nav) || !member(nav, m)) return {};

@@ -1,0 +1,2 @@
+#scene LS_Event_Cmmu_113_050_C
+0.000	0.000	-	You and President Tanaka face each other by the fountain.

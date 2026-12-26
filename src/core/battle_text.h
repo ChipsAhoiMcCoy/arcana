@@ -35,6 +35,8 @@ std::vector<HitWord> hit_words(int popup, const std::vector<HitTarget>& targets,
 // of the normal and the unknown ones is shorter to name, the other as the rest: "Unknown: Dark", "The rest normal".
 // Nothing found yet: "Affinities unknown"; everything found and nothing special: "No weaknesses or resistances".
 std::vector<std::string> analyze_affinities(const std::vector<std::pair<int, std::string>>& attrs);
+// Full Analysis completion only. Keep manual affinity review and the party shortcut independent.
+std::string full_analysis(const std::vector<std::pair<int, std::string>>& attrs, const std::string& navigator_sp);
 // Enemies that fell together, in one line: "2 Cowardly Maya, Muttering Tiara defeated". The names in the order they
 // first fell; one that fell several times has its count before it.
 std::string defeated_line(const std::vector<std::string>& names);
