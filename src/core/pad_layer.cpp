@@ -52,6 +52,8 @@ void PadLayer::triggers(PadState& g, uint32_t trig, uint32_t pressed, uint64_t n
 }
 
 void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLayerOutput& out) {
+  const uint16_t physical = g.buttons;
+  g.buttons |= o.injected;
   // A trigger counts as held where the game counts it pressed (Unreal's XInput reader: past
   // XINPUT_GAMEPAD_TRIGGER_THRESHOLD, 30 of 255) and until it falls under 15 (no flicker at the threshold).
   uint32_t trig = 0;
@@ -85,6 +87,10 @@ void PadLayer::filter(PadState& g, uint64_t now, const PadLayerOptions& o, PadLa
   }
   prev = s;
   g.buttons &= ~(uint16_t)(hidden & 0xFFFF);
+  // The layer gets first pick even in a list. Keep its buttons out of both the navigator and
+  // the game through release, including when the player lets go of the triggers first.
+  out.physical = g.buttons & physical;
+  g.buttons &= ~o.menu_mask | o.injected;
   if (hidden & kPadLT) g.lt = 0;
   if (hidden & kPadRT) g.rt = 0;
 }

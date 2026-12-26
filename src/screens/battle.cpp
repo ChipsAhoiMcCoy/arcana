@@ -18,6 +18,7 @@
 #include "screens/battle_state.h"
 #include "screens/battle_words.h"
 #include "core/strings.h"
+#include "dat.h"
 #include "input.h"
 #include "keys.h"
 #include "items.h"
@@ -105,9 +106,9 @@ class BattleScreen : public Screen {
     return s + ". " + strings::kChangeTargetKeys();
   }
 
-  // ---- what happened: every unit's HP is watched, and the action banner (the skill name the game shows at the
+  // ---- what happened: each unit's HP and SP are watched, and the action banner (the skill name the game shows at the
   // top while someone acts, BP_BtlSkillNamePanel_C) is spoken with the actor's name. Damage numbers are sprites.
-  struct Unit { std::string name; int hp; bool enemy; uint32_t status = 0; };
+  struct Unit { std::string name; int hp, sp; bool enemy; uint32_t status = 0; };
   bool downed_since_turn_ = false;
   // The game's own "1 MORE" (BP_BtlGuiOneMore_C, made by BP_BtlGuiIcon.CreateOneMorePanel(IsEnemy, LifeTime) and gone
   // after its lifetime). A weakness hit that defeats its target gives a 1 More with no Down to see: an Agi that killed
@@ -174,7 +175,9 @@ class BattleScreen : public Screen {
       const auto* row = a + 0xa88 + i * 0x660;
       if (*(const uintptr_t*)(row + 0x640) != unit) continue;
       hit.result = *(const uint16_t*)(row + 0x304);
-      hit.reflected = *(const uint16_t*)(row + 0x320 + 0x304) != 0;
+      uint16_t returned = *(const uint16_t*)(row + 0x320 + 0x304);
+      hit.reflected = returned != 0;
+      hit.absorbed_return = recipient == action && returned == 0x400;
       break;
     }
     return hit;
@@ -428,7 +431,7 @@ class BattleScreen : public Screen {
     speech::speak(who.empty() ? b : std::format("{}: {}", who, b), speech::Callout);
   }
   // Everything that happened since the last tick, in the order it is said: Rush, the action's banner, what each hit
-  // was, then every unit's HP and ailments and who fell.
+  // was, then changes in HP, SP and ailments and who fell.
   void watch() {
     UObject* core = battle_core();
     if (!core) return;
@@ -623,6 +626,18 @@ class BattleScreen : public Screen {
   std::set<WeakObj::Key> fled_;
   bool retrying_ = false;   // a retry's restoring is under way (watch_units)
   WeakObj retry_phase_;     // the Game Over phase whose retry that is
+  // Both stories use DatSkillNormal for the SP effect, including enemy variants.
+  int skill_sp_type(UObject* action) {
+    if (call_ret<uint8_t>(action, "GetActionType") != 2) return 0;
+    static const int normal = watch::want("DatSkillNormalTable", true);
+    UObject* table = dat::find(normal, "DatSkillNormalDataAsset");
+    if (!table) return 0;
+    auto rows = table_rows(table);
+    if (!rows) return 0;
+    int col = offset_of(rows.row, "sptype");
+    auto* row = rows.at(call_ret<int32_t>(action, "GetSkillID"));
+    return row && col >= 0 ? row[col] : 0;
+  }
   bool paid_cost(UObject* u, UObject* action_now, int d) {
     if (!action_now || u != action_now || d >= 0 || WeakObj::of(u) == paid_) return false;
     if (call_ret<uint8_t>(action_now, "GetActionType") != 2) return false;
@@ -665,6 +680,7 @@ class BattleScreen : public Screen {
     } else if (!dead && st != 0) retrying_ = false;
     bool retry = retrying_;
     bool restored = false;
+    std::string sp_recovery;
     for (const char* list : {"PlayerList", "EnemyList"}) {
       auto* a = field<TArray<UObject*>>(core, list);
       for (int i = 0; a && i < a->num; ++i) {
@@ -672,7 +688,7 @@ class BattleScreen : public Screen {
         if (!u) continue;
         WeakObj w = WeakObj::of(u);
         auto key = w.key();
-        Unit cur{w_.unit_name(u), w_.unit_int("GetUnitHP", u), list[0] == 'E', 0};
+        Unit cur{w_.unit_name(u), w_.unit_int("GetUnitHP", u), w_.unit_int("GetUnitSP", u), list[0] == 'E'};
         // Once counted as defeated an enemy stays so: with the card taken the deal no longer says the battle is won,
         // and the HP they still hold read as "healed 54", "is down" and a second "defeated" (2026-11-10).
         if (cur.enemy && (won || won_enemies_.count(key))) { cur.hp = 0; won_enemies_.insert(key); }
@@ -715,6 +731,16 @@ class BattleScreen : public Screen {
           }
         }
         if (it != units_.end()) {
+          if (st == 0 && action_now && cur.sp != it->second.sp) {
+            bool caster = u == action_now;
+            int type = skill_sp_type(action_now);
+            if (type == core::kSpDrain && (caster || attacked(action_now) == u)) {
+              bool chosen = !caster && commanded_.resolve() == action_now;
+              auto line = core::sp_drain_line(type, caster, it->second.sp, cur.sp, chosen ? "" : cur.name);
+              if (caster) sp_recovery = line;
+              else if (!line.empty()) speech::speak(line, speech::Callout);
+            }
+          }
           uint32_t gained = cur.status & ~it->second.status;
           for (int t = 0; t <= 13; ++t)
             if (gained & (1u << t)) {
@@ -743,6 +769,8 @@ class BattleScreen : public Screen {
     }
     for (auto& [k, u] : units_)
       if (u.enemy && u.hp > 0 && !next.count(k) && !fled_.count(k)) { drop_hits(k); defeated.push_back(u.name); }
+    // When both gauges change together, say the loss before the recovery on either side.
+    if (!sp_recovery.empty()) speech::speak(sp_recovery, speech::Callout);
     units_.swap(next);
     if (retry && restored) {
       retrying_ = false;

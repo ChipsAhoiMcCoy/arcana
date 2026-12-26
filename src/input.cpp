@@ -29,7 +29,8 @@ static std::deque<Step> g_queue;
 static uint64_t g_step_start = 0;   // when the front step began (0 = not started)
 static uint32_t g_latched = 0;
 static bool g_vpad = false;
-static uint16_t g_real_buttons = 0, g_swallow = 0, g_swallow_prompt = 0;
+static uint16_t g_raw_buttons = 0, g_swallow_prompt = 0;
+static std::atomic<uint16_t> g_real_buttons{0}, g_swallow{0};
 static std::atomic<uint16_t> g_prompt_buttons{0};
 static bool g_real_connected = false;
 static uint64_t g_polls = 0, g_synth_polls = 0;
@@ -116,7 +117,7 @@ static void layer_event(const core::PadLayerEvent& e) { std::lock_guard lk(g_lay
 
 // One polled state through the layer: the game's copy is rewritten, the layer's buttons become events for tick(),
 // and a lone trigger a menu with sections claimed (slot 0 only) becomes its tap.
-static void layer_filter(core::PadLayer& L, XINPUT_GAMEPAD& g, bool scanning) {
+static void layer_filter(core::PadLayer& L, XINPUT_GAMEPAD& g, bool scanning, uint16_t injected) {
   core::PadState s{g.wButtons, g.bLeftTrigger, g.bRightTrigger, g.sThumbLX, g.sThumbLY, g.sThumbRX, g.sThumbRY};
   core::PadLayerOptions o;
   o.modal = g_modal || g_pad_capture;
@@ -124,9 +125,12 @@ static void layer_filter(core::PadLayer& L, XINPUT_GAMEPAD& g, bool scanning) {
   o.claim_taps = g_claim_taps && &L == &g_layer[0];
   o.scanning = scanning;
   o.delay_ms = g_trigger_delay;
+  if (&L == &g_layer[0]) o.menu_mask = g_swallow;
+  o.injected = injected;
   core::PadLayerOutput out;
   using namespace std::chrono;
   L.filter(s, duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count(), o, out);
+  if (&L == &g_layer[0]) g_real_buttons = out.physical;
   // A possible chord does not interrupt speech. Count the pull when its action reaches the player.
   if (out.trigger && &L == &g_layer[0]) speech::trigger_pulled(false);
   if (out.scan_go) g_stick_trigger = true;
@@ -155,10 +159,10 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
     if (r == ERROR_SUCCESS) {
       // A button the player presses stops the speech, as a key does with a screen reader (speech::player_pressed).
       // Here, as the game first reads the press: before anything the press makes the mod or the game say.
-      if (st->Gamepad.wButtons & ~g_real_buttons) speech::player_pressed(false);
-      g_real_buttons = st->Gamepad.wButtons;
-      st->Gamepad.wButtons &= ~g_swallow;
+      if (st->Gamepad.wButtons & ~g_raw_buttons) speech::player_pressed(false);
+      g_raw_buttons = st->Gamepad.wButtons;
     } else {
+      g_raw_buttons = 0;
       g_real_buttons = 0;
     }
     synth(mask, lx, ly, ry);
@@ -172,7 +176,6 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
   }
   if (active) {
     ++g_synth_polls;
-    st->Gamepad.wButtons |= (WORD)(mask & 0xFFFF);
     if (mask & 0x10000) st->Gamepad.bLeftTrigger = 255;
     if (mask & 0x20000) st->Gamepad.bRightTrigger = 255;
     if (lx || ly) { st->Gamepad.sThumbLX = (SHORT)(lx * 32767); st->Gamepad.sThumbLY = (SHORT)(ly * 32767); }
@@ -197,7 +200,7 @@ static DWORD WINAPI get_state_hook(DWORD user, XINPUT_STATE* st) {
     }
   }
   bool layer_was = g_layer[user].on;
-  layer_filter(g_layer[user], st->Gamepad, scanning);
+  layer_filter(g_layer[user], st->Gamepad, scanning, (uint16_t)mask);
   if (!user) {
     // A through release, including a press that closed the box on the previous frame.
     static uint16_t swallowed = 0;
@@ -373,7 +376,7 @@ bool layer_open() { return g_layer_open; }
 std::string status() {
   std::lock_guard lk(g_mu);
   return std::format("input hook={} polls={} synth={} queue={} latched={:#x} vpad={} real={} real_buttons={:#x} pad_seen={} pad_ms={} game_key_ms={} hints={} layer={}",
-                     g_get_state != nullptr, g_polls, g_synth_polls, g_queue.size(), g_latched, g_vpad, g_real_connected, g_real_buttons, g_pad_seen.load(),
+                     g_get_state != nullptr, g_polls, g_synth_polls, g_queue.size(), g_latched, g_vpad, g_real_connected, g_real_buttons.load(), g_pad_seen.load(),
                      g_pad_ms.load(), keys::game_key_ms(), pad_in_use() ? "pad" : "keyboard", g_layer_open.load());
 }
 }  // namespace p3a::input

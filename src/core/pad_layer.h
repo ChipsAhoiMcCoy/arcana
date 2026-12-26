@@ -31,6 +31,8 @@ struct PadLayerOptions {
   bool claim_taps = false;    // a lone trigger is the caller's (a menu's section jump): reported as a tap, never the game's
   bool scanning = false;      // the right stick is scanning points of interest: RT walks to the point
   unsigned delay_ms = kDefaultTriggerDelay;
+  uint16_t menu_mask = 0;     // physical buttons the menu takes from the game after the layer
+  uint16_t injected = 0;      // navigator and dev presses reach the layer but bypass menu navigation
 };
 
 struct PadLayerEvent { uint16_t button; bool repeat; bool layer; };   // button 0 = the layer opened; layer: both triggers held
@@ -40,6 +42,7 @@ struct PadLayerOutput {
   static constexpr int kMax = 20;   // at most: the opening, sixteen buttons, one repeat
   PadLayerEvent events[kMax];
   int count = 0;
+  uint16_t physical = 0;      // real buttons left for menu navigation, excluding held layer presses
   bool trigger = false;             // a lone trigger was delivered this poll (speech follows delivery)
   bool scan_go = false;             // RT while scanning, once per press
   int tap = 0;                      // a claimed trigger: -1 LT, +1 RT, 0 none

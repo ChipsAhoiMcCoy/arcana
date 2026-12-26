@@ -9,6 +9,8 @@
 
 ### Fixed
 
+- Spirit Drain and Soul Drain now announce SP lost and recovered. The casting cost stays out of the hit announcement. You also hear “Drain” when the attacker absorbs a reflected hit.
+- In battle submenus, both triggers plus the D-pad read party members and both triggers plus A reads the navigator's SP. Releasing the triggers first keeps the cursor in place.
 - Focusing a point with the right stick keeps its sonar rhythm through the route ping and when you let go. Other points go quiet while you hold the stick.
 - Shadow warnings keep playing while you focus on a point with the list or the right stick.
 - Arcana prepares field sounds before exploring and reuses its object index when a reader first asks for a class, reducing work on the game thread.

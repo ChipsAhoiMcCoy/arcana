@@ -225,6 +225,9 @@ Unknown	알 수 없음
 The rest normal	나머지는 보통
 The rest unknown	나머지는 알 수 없음
 damage	데미지
+{} SP drained	SP {} 흡수
+{} lost {} SP	{} SP {} 감소
+{} recovered {} SP	{} SP {} 회복
 healed	회복
 defeated	쓰러뜨림
 knocked out	전투 불능

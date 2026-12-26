@@ -16,7 +16,7 @@ void stick(float lx, float ly, unsigned ms);   // left stick, -1..1, held for ms
 void hold(uint32_t mask, bool on);             // latch on/off until released
 void clear();
 bool busy();                                   // queued steps remain
-// The real controller's state as of the game's last poll (for mod hotkeys on a pad).
+// Physical buttons left after layer handling, before the menu takes its buttons from the game.
 uint16_t real_buttons();
 uint16_t prompt_buttons();   // after layer handling, including the dev pad
 // Swallow these real pad buttons from the game (while the mod owns them, e.g. a mod menu is open).

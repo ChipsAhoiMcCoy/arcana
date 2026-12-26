@@ -225,6 +225,9 @@ Unknown	不明
 The rest normal	他は通常
 The rest unknown	他は不明
 damage	ダメージ
+{} SP drained	SPを{}吸収
+{} lost {} SP	{}のSPが{}減少
+{} recovered {} SP	{}のSPが{}回復
 healed	回復
 defeated	撃破
 knocked out	戦闘不能

@@ -225,6 +225,9 @@ Unknown	Desconocido
 The rest normal	El resto normal
 The rest unknown	El resto desconocido
 damage	de daño
+{} SP drained	{} PE absorbidos
+{} lost {} SP	{} pierde {} PE
+{} recovered {} SP	{} recupera {} PE
 healed	recupera
 defeated	derrotado
 knocked out	queda fuera de combate

@@ -225,6 +225,9 @@ Unknown	Inconnu
 The rest normal	Le reste normal
 The rest unknown	Le reste inconnu
 damage	dégâts
+{} SP drained	{} PC absorbés
+{} lost {} SP	{} perd {} PC
+{} recovered {} SP	{} récupère {} PC
 healed	soigné
 defeated	vaincu
 knocked out	hors de combat

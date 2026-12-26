@@ -14,12 +14,16 @@ constexpr int health_share(int hp, int max) { return (hp * 100 + max - 1) / max;
 std::string turns_text(int n);
 // The game's attack names are "Fire Attack", "Ice Attack": the word is dropped ("weak to Fire, Ice").
 std::string short_attack(std::string name);
+// DatSkillNormal.sptype and actual SP before and after the hit. Omit the chosen target's name.
+constexpr int kSpDrain = 13;
+std::string sp_drain_line(int sp_type, bool caster, int before, int after, std::string_view name);
 // One result per action target. A repelled attack puts its popup on the attacker, leaving the original target
 // with only a return hit. A negative target in the output means the unit under the popup itself.
 struct HitTarget {
   bool under_popup;
   uint16_t result;
   bool reflected;
+  bool absorbed_return = false;   // this popup is on the attacker and the return hit drained
 };
 struct HitWord {
   int target;

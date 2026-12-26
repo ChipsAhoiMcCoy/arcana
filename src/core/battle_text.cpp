@@ -32,12 +32,25 @@ std::string short_attack(std::string name) {
   return name;
 }
 
+std::string sp_drain_line(int sp_type, bool caster, int before, int after, std::string_view name) {
+  // Type 13 transfers SP. The caster's cost is a separate decrease, and their recovery
+  // can be smaller than the target's loss when they reach maximum SP.
+  if (sp_type != kSpDrain || before < 0 || after < 0) return {};
+  if (caster && after > before) return strings::fmt(strings::kRecoveredSpFmt, name, after - before);
+  if (caster || after >= before) return {};
+  return name.empty() ? strings::fmt(strings::kSpDrainedFmt, before - after)
+                      : strings::fmt(strings::kLostSpFmt, name, before - after);
+}
+
 std::vector<HitWord> hit_words(int popup, const std::vector<HitTarget>& targets, bool first_return) {
   std::vector<HitWord> words;
   uint16_t result = 0;
   for (int i = 0; i < (int)targets.size(); ++i) {
     const auto& t = targets[i];
     if (t.under_popup) result = t.result;
+    // The attacker's green HP popup can belong to a reflected hit. Use its own result,
+    // never the outgoing affinity or another target's damage popup.
+    if (t.absorbed_return && popup == 3) result = 0x400;
     if (first_return && t.reflected) words.push_back({i, strings::kHitRepel});
   }
   // ABtlActor's resolved hit, not the unit's base affinity. A drain looks like healing even at full HP.

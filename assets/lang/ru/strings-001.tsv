@@ -225,6 +225,9 @@ Unknown	Неизвестно
 The rest normal	Остальное обычно
 The rest unknown	Остальное неизвестно
 damage	урона
+{} SP drained	Поглощено {} ОД
+{} lost {} SP	{} теряет {} ОД
+{} recovered {} SP	{} восстанавливает {} ОД
 healed	восстановлено
 defeated	повержены
 knocked out	без сознания

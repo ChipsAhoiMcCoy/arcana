@@ -225,6 +225,9 @@ Unknown	Sconosciuto
 The rest normal	Il resto normale
 The rest unknown	Il resto sconosciuto
 damage	danni
+{} SP drained	{} SP assorbiti
+{} lost {} SP	{} perde {} SP
+{} recovered {} SP	{} recupera {} SP
 healed	cura
 defeated	sconfitto
 knocked out	è fuori combattimento

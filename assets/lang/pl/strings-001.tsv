@@ -225,6 +225,9 @@ Unknown	Nieznane
 The rest normal	Pozostałe normalnie
 The rest unknown	Pozostałe nieznane
 damage	obrażeń
+{} SP drained	Wyssano {} PE
+{} lost {} SP	{} traci {} PE
+{} recovered {} SP	{} odzyskuje {} PE
 healed	uleczono
 defeated	pokonano
 knocked out	traci przytomność

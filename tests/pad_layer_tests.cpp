@@ -73,6 +73,37 @@ TEST_CASE("pad layer: a button in the layer is the mod's and repeats while held"
   CHECK(p.out.count == 0);        // released: no more repeats
 }
 
+TEST_CASE("pad layer: battle submenus leave all party checks to the layer through release") {
+  constexpr uint16_t checks[] = {1, 8, 2, 4, kA};  // clockwise from up, then A
+  for (uint16_t button : checks) {
+    Pad p;
+    p.opt.menu_mask = 0xf | kA;
+    p.opt.claim_taps = true;
+    p.poll(0, 0, 255, 255);
+    CHECK(p.poll(10, button, 255, 255).buttons == 0);
+    CHECK(p.events() == Events{{button, false}});
+    CHECK(p.out.physical == 0);
+    CHECK(p.out.tap == 0);
+    CHECK(p.poll(20, button).buttons == 0);
+    CHECK(p.out.physical == 0);
+    p.poll(30, 0);
+    CHECK(p.poll(40, button).buttons == 0);
+    CHECK(p.out.physical == button);
+    CHECK(p.out.count == 0);
+  }
+}
+
+TEST_CASE("pad layer: navigator presses can reach the game without feeding back into the menu") {
+  Pad p;
+  p.opt.menu_mask = kDown | kA;
+  p.opt.injected = kDown;
+  CHECK(p.poll(0, kA).buttons == kDown);
+  CHECK(p.out.physical == kA);
+  p.poll(10, 0);
+  CHECK(p.out.physical == 0);
+  CHECK(p.seen.buttons == kDown);
+}
+
 TEST_CASE("pad layer: the sticks still reach the game in the layer") {
   Pad p;
   p.out = PadLayerOutput{};

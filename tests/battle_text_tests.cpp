@@ -7,6 +7,19 @@
 using namespace p3a::core;
 namespace strings = p3a::strings;
 
+TEST_CASE("battle_text: SP drain reports the actual loss and capped recovery, never the casting cost") {
+  CHECK(sp_drain_line(13, false, 45, 25, "") == "20 SP drained");
+  CHECK(sp_drain_line(13, false, 7, 0, "Junpei") == "Junpei lost 7 SP");
+  CHECK(sp_drain_line(13, true, 98, 95, "Makoto").empty());
+  CHECK(sp_drain_line(13, true, 95, 100, "Makoto") == "Makoto recovered 5 SP");
+  CHECK(sp_drain_line(13, true, 100, 100, "Makoto").empty());
+  CHECK(sp_drain_line(13, false, 0, 0, "").empty());
+  CHECK(sp_drain_line(13, false, 20, -1, "").empty());
+  CHECK(sp_drain_line(13, true, -1, 100, "Makoto").empty());
+  CHECK(sp_drain_line(5, true, 50, 100, "Makoto").empty());
+  CHECK(sp_drain_line(0, false, 50, 30, "").empty());
+}
+
 TEST_CASE("battle_text: one spell can be nulled, drained and repelled by different targets") {
   std::vector<HitTarget> targets{{true, 0x100, false}, {false, 0x400, false}, {false, 0, true}};
   auto words = hit_words(9, targets, false);
@@ -24,6 +37,18 @@ TEST_CASE("battle_text: one spell can be nulled, drained and repelled by differe
   CHECK(words[0].target == 2);
   CHECK(std::string(words[0].word) == "Repel");
   CHECK(hit_words(0, targets, false).empty());
+}
+
+TEST_CASE("battle_text: the attacker can drain a reflected spell even at full HP") {
+  std::vector<HitTarget> targets{{false, 0, true, true}, {false, 0x100, false}};
+  auto words = hit_words(3, targets, true);
+  REQUIRE(words.size() == 2);
+  CHECK(words[0].target == 0);
+  CHECK(std::string(words[0].word) == "Repel");
+  CHECK(words[1].target == -1);
+  CHECK(std::string(words[1].word) == "Drain");
+  CHECK(hit_words(0, targets, false).empty());
+  CHECK(hit_words(3, {{false, 0, true}}, false).empty());
 }
 
 TEST_CASE("battle_text: a repelled spell can be nulled on the way back") {

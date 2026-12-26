@@ -225,6 +225,9 @@ Unknown	Unbekannt
 The rest normal	Der Rest normal
 The rest unknown	Der Rest unbekannt
 damage	Schaden
+{} SP drained	{} SP entzogen
+{} lost {} SP	{} verliert {} SP
+{} recovered {} SP	{} erhält {} SP zurück
 healed	geheilt
 defeated	besiegt
 knocked out	kampfunfähig

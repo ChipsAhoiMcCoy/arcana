@@ -225,6 +225,9 @@ Unknown	不明
 The rest normal	其餘普通
 The rest unknown	其餘不明
 damage	點傷害
+{} SP drained	吸收了{}點SP
+{} lost {} SP	{}失去了{}點SP
+{} recovered {} SP	{}恢復了{}點SP
 healed	恢復
 defeated	被擊敗
 knocked out	倒下

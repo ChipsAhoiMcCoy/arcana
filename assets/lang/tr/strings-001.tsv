@@ -225,6 +225,9 @@ Unknown	Bilinmiyor
 The rest normal	Kalanlar normal
 The rest unknown	Kalanlar bilinmiyor
 damage	hasar
+{} SP drained	{} SP emildi
+{} lost {} SP	{} {} SP kaybetti
+{} recovered {} SP	{} {} SP yeniledi
 healed	iyileşti
 defeated	yenildi
 knocked out	bayıldı

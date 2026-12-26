@@ -216,6 +216,9 @@ inline constexpr Tr kRestNormal{"The rest normal"};
 inline constexpr Tr kRestUnknown{"The rest unknown"};
 inline constexpr Tr kDamage{"damage"};
 inline constexpr Tr kHealed{"healed"};
+inline constexpr Tr kSpDrainedFmt{"{} SP drained"};
+inline constexpr Tr kLostSpFmt{"{} lost {} SP"};
+inline constexpr Tr kRecoveredSpFmt{"{} recovered {} SP"};
 // One action's repeated hits on a unit: its last hit and what they all came to, on the unit the player chose, then on
 // anyone else ("Makoto 26 damage, 147 total").
 inline constexpr Tr kDamageThenTotalFmt{"{} damage, {} total"};
