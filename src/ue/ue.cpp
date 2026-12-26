@@ -513,6 +513,11 @@ UFunction* find_function(UClass* c, std::string_view name) {
   });
 }
 uint16_t params_size(UFunction* f) { return f ? rd<uint16_t>(f, off::kFuncParmsSize) : 0; }
+// A Blueprint function's field chain also includes locals beyond the parameter block.
+bool in_params(UFunction* f, FField* p) {
+  int off = prop_offset(p), size = prop_size(p);
+  return off >= 0 && size > 0 && off <= params_size(f) - size;
+}
 void* native_exec(UFunction* f) { return f ? rd<void*>(f, off::kFuncExec) : nullptr; }
 static uint32_t function_flags(UFunction* f) { return f ? rd<uint32_t>(f, off::kFuncFlags) : 0; }
 std::string describe_function(UFunction* f) {
@@ -520,6 +525,7 @@ std::string describe_function(UFunction* f) {
   std::string s = name_of(f) + "(";
   bool first = true;
   for (FField* p = first_prop(f); p; p = prop_next(p)) {
+    if (!in_params(f, p)) continue;
     s += std::format("{}{} {} @{:#x}", first ? "" : ", ", prop_type(p), prop_name(p), prop_offset(p));
     first = false;
   }

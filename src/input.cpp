@@ -639,12 +639,18 @@ bool install() {
     uint32_t vk = (uint32_t)dev::arg_int(r, "vk", VK_LCONTROL) & 0xFF;
     unsigned ms = (unsigned)dev::arg_int(r, "ms", 150);
     uint32_t generic = vk == VK_LCONTROL || vk == VK_RCONTROL ? VK_CONTROL : vk == VK_LSHIFT || vk == VK_RSHIFT ? VK_SHIFT : vk;
-    post_key(generic, true);   // first: Unreal treats a key already held when its message arrives as a repeat
-    Sleep(30);
-    g_keypage[vk] = g_keypage[generic] = 1;
+    // Unreal reads the side from the scan code (Shift) or extended flag (Ctrl).
+    // The polled state must already agree when the window receives the message.
+    auto send = [=](bool down) {
+      g_keypage[vk] = g_keypage[generic] = down;
+      LPARAM lp = 1 | ((MapVirtualKeyW(vk, MAPVK_VK_TO_VSC) & 0xff) << 16);
+      if (vk == VK_RCONTROL) lp |= 1u << 24;
+      if (!down) lp |= 3u << 30;
+      PostMessageW(hooks::game_window(), down ? WM_KEYDOWN : WM_KEYUP, generic, lp);
+    };
+    send(true);
     Sleep(ms);
-    post_key(generic, false);
-    g_keypage[vk] = g_keypage[generic] = 0;
+    send(false);
     return std::string("ok\n");
   }, "?vk=0xA2&ms=150 hold a modifier as the game polls it (dev)");
   log::writef("input: XInputGetState hook {}", ok ? "on" : "FAILED");

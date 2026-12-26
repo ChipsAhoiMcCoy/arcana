@@ -230,12 +230,27 @@ void test_tick() {
       t.since = now;
       break;
     case Test::WaitCue: {
-      if (!s || s->key != key || !s->ready || g_sched.size() != (size_t)t.cues) {   // restarting after the seek
-        if (now - t.since > 10000) { test_fail(std::format("{} cue {}: the movie did not come back after the seek", key, t.cue)); t.step = Test::Seek; }
+      if (t.full) {
+        // A short tail can close the movie and clear g_runs on the next frame. Count each
+        // finished cue while its samples are still available. Full playback never seeks.
+        if (s && s->key == key && s->ready && g_sched.size() == (size_t)t.cues) {
+          while (t.cue < t.cues) {
+            int i = t.cue;
+            auto state = g_sched.state(i);
+            if (state == sched::State::Pending || state == sched::State::Playing) break;
+            const Run& r = g_runs[i];
+            if (state == sched::State::Done && r.total > 0 && r.played == r.total) ++t.pass;
+            else test_fail(std::format("{} cue {} at {:.2f}: {} {}", key, i, t.ats[i], sched::state_name(state), g_sched.reason(i)));
+            ++t.cue;
+          }
+          if (t.status != 6) break;   // Mana PlayEnd
+        }
+        if (t.cue < t.cues) test_fail(std::format("{} closed with {} cues unfinished", key, t.cues - t.cue));
+        t.step = Test::Next;
         break;
       }
-      if (t.full) {   // wait for the whole movie; judge every cue at the end
-        if (now - t.since > 1000 * (ULONGLONG)(s->cues.empty() ? 5 : s->cues.back().at + s->cues.back().dur + 5)) t.step = Test::Next;
+      if (!s || s->key != key || !s->ready || g_sched.size() != (size_t)t.cues) {   // restarting after the seek
+        if (now - t.since > 10000) { test_fail(std::format("{} cue {}: the movie did not come back after the seek", key, t.cue)); t.step = Test::Seek; }
         break;
       }
       sched::State st = g_sched.state(t.cue);
@@ -267,12 +282,6 @@ void test_tick() {
       break;
     }
     case Test::Next:
-      if (t.full && s && s->key == key)
-        for (size_t i = 0; i < s->cues.size(); ++i) {
-          const Run& r = g_runs[i];
-          if (g_sched.state((int)i) == sched::State::Done && r.total > 0 && r.played == r.total) ++t.pass;
-          else test_fail(std::format("{} cue {} at {:.2f}: {} {}", key, i, s->cues[i].at, sched::state_name(g_sched.state((int)i)), g_sched.reason((int)i)));
-        }
       close_player(t);
       t.paused_at = 0;
       ++t.movies_done;

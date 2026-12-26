@@ -9,6 +9,7 @@ namespace p3a::keys {
 // The mod's own keys. Handlers run on the game thread from the window procedure; a bound key is swallowed (down,
 // repeat, char and up) so the game never sees it. Modifiers: exact match.
 enum Mods : int { None = 0, Shift = 1, Ctrl = 2, Alt = 4 };
+int current_mods();   // Shift and Ctrl, including dev input. Alt belongs to walking.
 using Handler = std::function<void()>;
 // in_help false: F1 leaves it out while it and its plain key are where the mod put them (a Shift variant the plain
 // key's help speaks for: "Shift goes back").

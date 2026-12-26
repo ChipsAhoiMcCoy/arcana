@@ -252,7 +252,9 @@ void register_routes() {
       }
       call(o, p);
       std::string out = "called " + describe_function(f) + "\n";
-      for (FField* q = first_prop(f); q; q = prop_next(q)) out += "  " + prop_name(q) + " = " + value_string(q, p.buf.data(), 1) + "\n";
+      for (FField* q = first_prop(f); q; q = prop_next(q)) {
+        if (in_params(f, q)) out += "  " + prop_name(q) + " = " + value_string(q, p.buf.data(), 1) + "\n";
+      }
       return out;
     });
   }, "?obj=N&fn=Name&args=P:int:1,Q:str:x call a UFunction");

@@ -488,9 +488,7 @@ static ui::GraphNavigator& nav() {
 }
 
 static int held_mods() {
-  int m = keys::None;
-  if (GetKeyState(VK_SHIFT) & 0x8000) m |= keys::Shift;
-  if (GetKeyState(VK_CONTROL) & 0x8000) m |= keys::Ctrl;
+  int m = keys::current_mods();
   if (GetKeyState(VK_MENU) & 0x8000) m |= keys::Alt;
   return m;
 }
@@ -548,14 +546,13 @@ static int focused_binding() {
 }
 
 // The key a binding waits for. Modifiers alone wait on (Shift+1 is Shift, then 1).
-static void capture_key(uint32_t vk, bool repeat) {
+static void capture_key(uint32_t vk, bool repeat, int mods) {
   if (repeat) return;
   switch (vk) {
     case VK_SHIFT: case VK_CONTROL: case VK_MENU: case VK_LSHIFT: case VK_RSHIFT: case VK_LCONTROL: case VK_RCONTROL:
     case VK_LMENU: case VK_RMENU: case VK_LWIN: case VK_RWIN: case VK_CAPITAL: case VK_NUMLOCK: case VK_SCROLL: return;
     default: break;
   }
-  const int mods = held_mods();
   const int i = g_capture;
   if (vk == VK_ESCAPE && mods == keys::None) {
     g_capture = -1;
@@ -586,11 +583,11 @@ static void capture_key(uint32_t vk, bool repeat) {
   speech::speak(keys::binding_key(i) + moved_text(moved), speech::Player);
 }
 
-static void on_key(uint32_t vk, bool repeat) {
+static void on_key(uint32_t vk, bool repeat, int mods) {
   using namespace ui::ui_actions;
-  if (g_capture >= 0) { capture_key(vk, repeat); return; }
+  if (g_capture >= 0) { capture_key(vk, repeat, mods); return; }
   // The settings key (F2, or where the player put it) closes the whole menu, from any page.
-  if (!repeat && keys::is_key("settings", vk, held_mods())) { close(); return; }
+  if (!repeat && keys::is_key("settings", vk, mods)) { close(); return; }
   if (g_page == Page::Keys) {
     switch (vk) {
       case VK_DELETE: if (!repeat && focused_binding() >= 0) reset_one(focused_binding()); return;
@@ -605,7 +602,7 @@ static void on_key(uint32_t vk, bool repeat) {
     case VK_RIGHT: action(Right); break;
     case VK_HOME: action(Home); break;
     case VK_END: action(End); break;
-    case VK_TAB: action(GetKeyState(VK_SHIFT) & 0x8000 ? Prev : Next); break;
+    case VK_TAB: action(mods & keys::Shift ? Prev : Next); break;
     case VK_NEXT: action(Next); break;
     case VK_PRIOR: action(Prev); break;
     case VK_SPACE: case VK_RETURN: if (!repeat) action(Activate); break;
@@ -659,7 +656,7 @@ void open() {
   g_page = Page::Main;
   g_capture = -1;
   if (still) screens::hold_pause(true);
-  keys::set_modal(on_key, on_pad);
+  keys::set_modal([](uint32_t vk, bool repeat) { on_key(vk, repeat, held_mods()); }, on_pad);
   input::set_modal(true);
   voice::play_system_sound(voice::CueMenuOpen);
   // Every opening starts on the first option: a fresh state, the title, then the focused item (queued after it).
@@ -698,16 +695,17 @@ void install() {
     int v = (int)dev::arg_int(r, "v", 0);
     bool op = dev::has(r, "open"), cl = dev::has(r, "close"), kp = dev::has(r, "keys");
     uint32_t vk = (uint32_t)dev::arg_int(r, "vk", 0);
+    bool shift = dev::arg_int(r, "shift", 0) != 0;
     return dev::on_game([=] {
       for (int i = 0; i < Count; ++i) if (!key.empty() && key == kDefs[i].key) set((Id)i, v);
       if (op) open();
       if (kp && g_open && g_page == Page::Main) open_page(Page::Keys);
-      if (vk && g_open) on_key(vk, false);
+      if (vk && g_open) on_key(vk, false, held_mods() | (shift ? keys::Shift : keys::None));
       if (cl) close();
       std::string s = std::format("open={} page={} capture={} focus={}\n", g_open, g_page == Page::Keys ? "keys" : g_page == Page::SonarVolumes ? "sonar_volumes" : "main", g_capture, focused_key());
       for (int i = 0; i < Count; ++i) s += std::format("{}={} ({})\n", kDefs[i].key, g_value[i], label((Id)i));
       return s;
     });
-  }, "?set=key&v=N ?open=1 ?close=1 the mod's settings");
+  }, "?set=key&v=N ?open=1 ?close=1 ?vk=N[&shift=1] the mod's settings");
 }
 }  // namespace p3a::settings
