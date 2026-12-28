@@ -21,7 +21,7 @@
 76.650	1.636	17.mp3	Mitsuru and Akihiko drop free.
 81.750	1.118	18.mp3	Ikutsuki faces them.
 88.200	2.183	19.mp3	Koromaru dashes in and snatches the remote.
-92.950	3.484	20.mp3	Koromaru bites down, sparks flying; the team circles Ikutsuki.
+92.950	3.466	20.mp3	Koromaru bites down. Sparks fly as you close in on Ikutsuki.
 111.200	4.672	21.mp3	Fuuka, Yukari, Ken, Junpei, you and Aigis stare at him; Akihiko frowns beside them.
 116.400	3.524	22.mp3	Ikutsuki coughs blood; bent double, he drops his gun, blood pooling.
 120.500	1.235	23.mp3	He looks up, a bloody grin.
@@ -29,6 +29,6 @@
 141.900	3.052	25.mp3	The dome rises against the stars, his figure tiny on top.
 145.500	1.703	26.mp3	He grins wide, blood at his mouth.
 148.000	3.358	27.mp3	He tips backward off the edge, arms spread, and drops into the dark.
-151.900	2.377	28.mp3	At the edge, Junpei and Akihiko close their eyes.
-154.700	3.364	29.mp3	Mitsuru kneels by her father, face down on the floor, blood under him.
-158.700	3.511	30.mp3	Tears on her cheeks, she closes her eyes, lips parted in a faint smile.
+151.700	1.881	28.mp3	Junpei reaches out beside Akihiko.
+154.100	3.686	29.mp3	Mitsuru kneels by her father. He lies curled on his side in a pool of blood.
+158.700	3.652	30.mp3	Tears roll down her cheeks. She squeezes her eyes shut and lowers her head.

@@ -22,5 +22,5 @@
 154.600	3.546	18.mp3	A memory: Chidori on a sunlit bench among flowers, sketchbook in hand.
 158.500	1.607	19.mp3	In a hospital gown, she smiles.
 163.500	1.590	20.mp3	A tear falls from his bowed face.
-165.900	3.519	21.mp3	From high above, the team stands in a ring around them on the paving stones.
+165.900	3.398	21.mp3	On the paving stones, you and the others form a semicircle around them.
 170.000	3.471	22.mp3	A green crescent moon glows through the clouds, the rest of its disc dim.

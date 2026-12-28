@@ -18,5 +18,5 @@
 139.22	0.18	0.14	He straightens, throwing his arms wide. There's a red stain spreading across the side of his tan coat. He reaches up, his open hand silhouetted against the yellow moon.
 143.77	0.34	0.31	His heels reach the rim. From far below, he's a speck at the very top of the dome against the stars.
 149.87	0.34	0.31	Teeth showing in a wide grin, he tips backwards over the edge. He falls away into the dark, arms still spread.
-156.34	0.34	0.31	Junpei and Akihiko shut their eyes. Behind you, Mitsuru kneels by her father. He lies face down in a pool of blood. She rests a hand on his arm.
-161.91	0.34	0.31	Tears well up along Mitsuru's lower lids. She closes her eyes and bows her head, the corners of her mouth turned slightly up.
+156.34	0.34	0.31	Junpei reaches out, Akihiko beside him. Behind you, Mitsuru kneels by her father. He lies curled on his side in a pool of blood, one arm stretched out towards her knees.
+161.91	0.34	0.31	Tears well up along Mitsuru's lower eyelids and spill down her cheeks. Her lips part, showing her teeth, as she squeezes her eyes shut and bows her head.

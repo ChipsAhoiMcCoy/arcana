@@ -23,8 +23,8 @@
 132.350	2.949	19.mp3	Eyes shut, blood at his mouth; Akihiko clenches his fist.
 136.600	4.311	20.mp3	Watching: you, Aigis, Fuuka crying, Koromaru, Yukari, Junpei, Mitsuru, Akihiko.
 141.600	3.068	21.mp3	Shinjiro's head slumps on Akihiko's arm; he does not move.
-145.100	3.683	22.mp3	Tears run down Ken's face; Fuuka stands behind him, hands clasped.
-149.400	2.502	23.mp3	He drops to his hands and knees, fists on the stones.
+145.100	3.705	22.mp3	Tears run down Ken's face. Fuuka kneels behind him, hands clasped.
+149.400	2.566	23.mp3	He bends forward and plants both fists on the stones.
 152.700	1.466	24.mp3	His tears drip onto the ground.
 154.640	3.191	25.mp3	Koromaru reaches out a paw. Ken looks up, mouth wide open.
 158.400	2.444	26.mp3	Koromaru raises his head and howls at the sky.

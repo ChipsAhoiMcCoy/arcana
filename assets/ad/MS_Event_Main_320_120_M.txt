@@ -10,5 +10,5 @@
 27.000	3.101	06.mp3	Painted eyes cover the golden door. The team gathers before it.
 35.200	1.739	07.mp3	Shafts of light fall on the stone figure.
 37.500	1.527	08.mp3	Barbed wire crosses its chest.
-40.000	3.152	09.mp3	The stone face is the blue-haired boy's, eyes closed, head bowed.
+40.000	2.928	09.mp3	It's the blue-haired boy's face. One blank stone eye shows.
 43.700	1.200	10.mp3	The light dims to black.

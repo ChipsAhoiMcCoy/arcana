@@ -9,6 +9,7 @@
 
 ### Fixed
 
+- Corrected descriptions of facial expressions, gestures and positions in nine movies and two 3D scenes. The fixes include extended descriptions for two movies.
 - Auto-walk stops when the game takes control at an encounter, including on the way to a chest in a Monad Passage.
 - “Next” waits for a short vocal reaction to finish, even if it starts after the text appears. Turning Auto off while a voice plays keeps the end cue for that line.
 - The right stick now reads the same clues and status as the object list, including mirror reflections and Social Link readiness.
