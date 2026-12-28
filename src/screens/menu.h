@@ -56,6 +56,7 @@ struct Mirror {
   // game's Shift cursor and the focus followed it, 2026-10-31). Off where an end's press is the game's (the calendar's
   // last day: the next month).
   bool keep_edges = false;
+  bool tab_closes = false;   // Tab closes this menu in the game. Keep it out while a confirm opens a submenu.
   // Whether a game list is behind this at all (Done on the contract has none: nothing to wait for, no cursor to tick).
   bool drives_game() const { return set || ready || widget; }
   // Whether the game's cursor rests on item i: seen there, and not on its way to another item the focus asked for.
@@ -87,7 +88,7 @@ class MenuScreen : public Screen, public ui::Screen {
   // The player moved: a new list's pending "focus follows the game's cursor" is dropped.
   void stop_following() { for (auto& m : mirrors_) m->follow = false; }
   // Whether the focused list takes input now (Mirror::ready, and its cursor is up): the menu waits for the game.
-  bool takes_input();
+  bool takes_input(uint32_t vk = 0);
   // The menu sits waiting for the player: opened and said, the focused list taking input, no confirm waiting for the
   // game; or the game's own page or prompt is over it (the player reads or answers it). Anything else (opening, a
   // transition, a list's slide) is the game at work: the menu speed runs only then (menuspeed.cpp), so what the game

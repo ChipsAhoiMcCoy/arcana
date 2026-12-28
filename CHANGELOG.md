@@ -9,6 +9,8 @@
 
 ### Fixed
 
+- Equipment with the same name now reads each variant's own effects, including HP bonuses in Episode Aigis.
+- Pressing Tab as you open Persona or another camp submenu no longer closes the whole menu.
 - Corrected descriptions of facial expressions, gestures and positions in nine movies and two 3D scenes, including who shows signs of embarrassment. The fixes include extended descriptions for two movies.
 - Auto-walk stops when the game takes control at an encounter, including on the way to a chest in a Monad Passage.
 - “Next” waits for a short vocal reaction to finish, even if it starts after the text appears. Turning Auto off while a voice plays keeps the end cue for that line.

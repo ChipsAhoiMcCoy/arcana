@@ -4,6 +4,12 @@
 #include <utility>
 
 namespace p3a::core {
+// A confirm first waits for the cursor, then travels to the game on the player's
+// device. During either phase the root can still look idle and accept a close key.
+constexpr bool confirm_in_flight(int pending_row, bool keyboard_held, bool pad_busy) {
+  return pending_row >= 0 || keyboard_held || pad_busy;
+}
+
 // One press: along left / right (`horizontal`) or up / down, +1 for right / down, -1 for left / up.
 struct MenuStep {
   bool horizontal = false;

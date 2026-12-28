@@ -231,10 +231,12 @@ static std::string member_combat(int who) {
     next = persona::exp_to_next(e);
   }
   if (next >= 0) out = std::format("{} {}", next, strings::kExpToNext);
-  auto worn = [u](int slot) { int id = u ? *(uint16_t*)(u + 0x28C + slot * 2) : 0x8000; return id == 0x8000 ? std::string() : items::name_of(id); };
+  auto worn = [u](int slot) {
+    int id = u ? *(uint16_t*)(u + 0x28C + slot * 2) : 0x8000;
+    return id == 0x8000 ? -1 : id;
+  };
   items::Info w, a;
-  std::string wn = worn(0), an = worn(1);
-  bool hw = !wn.empty() && items::find(wn, w), ha = !an.empty() && items::find(an, a);
+  bool hw = items::find(worn(0), w), ha = items::find(worn(1), a);
   std::string gear;
   if (hw && w.attr < std::size(strings::kAttrNames)) gear = std::format("{} {}", strings::kAttackType, strings::kAttrNames[w.attr].c_str());
   if (hw && w.attack) gear += std::format("{}{} {}", gear.empty() ? "" : ", ", strings::kAttack, w.attack);

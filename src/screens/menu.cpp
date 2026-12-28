@@ -250,7 +250,7 @@ bool on_key_inner(uint32_t vk, int mods, bool repeat, bool& reached) {
   bool nav_key = (mods == keys::None && (vk == VK_UP || vk == VK_DOWN || vk == VK_LEFT || vk == VK_RIGHT || vk == VK_HOME || vk == VK_END ||
                                          vk == VK_RETURN || vk == VK_SPACE || vk == VK_TAB || vk == VK_NEXT || vk == VK_PRIOR)) ||
                  (mods == keys::Shift && vk == VK_TAB);
-  if (nav_key && !g_active->takes_input()) {
+  if (nav_key && !g_active->takes_input(vk)) {
     ++g_dropped_keys;
     log::writef("menu: key {:#x} dropped, {} takes no input now", vk, g_active->id());
     return true;
@@ -643,12 +643,16 @@ void MenuScreen::confirm(Mirror& m, int i) {
 
 // The focused list is up and the game takes input on it. An item of no game list (a page's line, the mod's own row) has
 // nothing to wait for. A mirror that drives nothing (Done on the contract) is not a game list either.
-bool MenuScreen::takes_input() {
+bool MenuScreen::takes_input(uint32_t vk) {
   auto id = focused();
   std::string key;
   int i;
   Mirror* m = id && parse_slot(*id, key, i) ? mirror_of(key) : nullptr;
   if (!m || !m->drives_game()) return true;
+  // Check before player_moved() can cancel a confirm waiting for the cursor. Once
+  // posted, the confirm still belongs to this list until the game consumes it.
+  if (vk == VK_TAB && m->tab_closes &&
+      core::confirm_in_flight(pending_confirm_, input::injected_held(), input::busy())) return false;
   int c = -1;
   if (m->cursor) guarded([&] { c = m->cursor(); });
   return c >= 0 && MenuHost::ready(*m);

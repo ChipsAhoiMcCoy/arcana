@@ -6,6 +6,15 @@ using p3a::core::list_step;
 using p3a::core::MenuStep;
 using p3a::core::overshot;
 
+TEST_CASE("camp guards Tab through both phases of a submenu confirm") {
+  using p3a::core::confirm_in_flight;
+  CHECK(confirm_in_flight(3, false, false));  // Down, Enter, Tab before the cursor reaches Persona
+  CHECK(confirm_in_flight(0, false, false));
+  CHECK(confirm_in_flight(-1, true, false));  // Enter posted, game still on the root
+  CHECK(confirm_in_flight(-1, false, true));  // A queued
+  CHECK_FALSE(confirm_in_flight(-1, false, false));
+}
+
 TEST_CASE("menu_step: a vertical list steps down to a higher index, up to a lower one") {
   CHECK(list_step(2, 5, false, false, 0) == MenuStep{false, 1});
   CHECK(list_step(5, 2, false, false, 0) == MenuStep{false, -1});

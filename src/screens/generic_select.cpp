@@ -168,7 +168,7 @@ class GenericSelectScreen : public MenuScreen {
       if (int p = price(i); p >= 0) name += ", " + strings::count(p, strings::kYen);
       if (i < (int)items_.size()) {
         items::Info in;
-        if (items::find(name, in)) if (int o = items::owned(in); o >= 0) name += std::format(", {} {}", o, strings::kOwned);
+        if (items::find(items_[i], in)) if (int o = items::owned(in); o >= 0) name += std::format(", {} {}", o, strings::kOwned);
       } else if (int arcana = social::community_arcana(name)) {
         // The shrine's fortune lists the links by the game's label for each ("Classmate", "Track Team") beside the
         // partner's portrait: the person, the arcana and the rank, and whether the link is reversed (the fortune can

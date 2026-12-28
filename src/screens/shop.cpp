@@ -94,7 +94,7 @@ class ShopScreen : public MenuScreen {
     // The antique shop's NEW mark (fusion results and trades): bit 0 of the row's +0x20 (seen 2026-11-28: set on the
     // rows drawn NEW, clear on the others).
     items::Info in;
-    bool known = items::find(n, in);
+    bool known = items::find(id, in);
     if ((st == 0x11 || st == 0x13) && (e[0x20] & 1)) n += std::string(", ") + strings::kNew;
     if (st != 0x13 && st != 0x11 && price > 0) n += ", " + strings::count(price, strings::kYen);
     if (known) {
@@ -109,7 +109,7 @@ class ShopScreen : public MenuScreen {
         if (!nid || !num) continue;
         std::string nn = items::name_of(nid);
         items::Info ni;
-        int have = items::find(nn, ni) ? items::owned(ni) : -1;
+        int have = items::find(nid, ni) ? items::owned(ni) : -1;
         t += std::format("{} {} {}", t.empty() ? std::string(", ") + strings::kNeeds : ",", nn, num);
         if (have >= 0) t += std::format(", {} {}", strings::kYouHave, have);
       }
@@ -144,24 +144,6 @@ class ShopScreen : public MenuScreen {
     int id = *(uint16_t*)(u + 0x28C + (mode - 1) * 2);
     return id == 0x8000 ? 0 : id;
   }
-  // An item's name, stats (each with "up" / "down" against `against`, the arrows the compare view draws) and Effect.
-  static std::string compared(int id, int against) {
-    std::string n = items::name_of(id);
-    items::Info in, cur;
-    if (n.empty() || !items::find(n, in)) return n;
-    std::string w = against ? items::name_of(against) : std::string();
-    bool cmp = !w.empty() && items::find(w, cur);
-    auto stat = [&](const char* word, int v, int was) {
-      if (!v) return;
-      n += std::format(", {} {}", word, v);
-      if (cmp && v != was) n += std::string(" ") + (v > was ? strings::kStatUp.c_str() : strings::kStatDown.c_str());
-    };
-    stat(strings::kAttack, in.attack, cur.attack);
-    stat(strings::kAccuracy, in.accuracy, cur.accuracy);
-    stat(strings::kDefence, in.defence, cur.defence);
-    stat(strings::kEvasion, in.evasion, cur.evasion);
-    return n + items::effect(in);
-  }
   // The compare view (F: state 8 a buy list's, 0x12 the antique fusion list's): the row's item for one member, its
   // stats against what that member wears in its slot, then the worn piece. The member is the shop's member cursor
   // (+0x2E0 over the ids at +0x2D0; Q / E step it over those who can equip the item), the slot the item id's category
@@ -169,12 +151,9 @@ class ShopScreen : public MenuScreen {
   std::string compare_line(int who, int id) {
     int sl = id < 0x4000 ? id >> 12 : -1;
     int worn = sl >= 0 ? worn_id(who, sl + 1) : 0;
-    std::string l = std::format("{}: {}", party::name(who), compared(id, worn));
+    std::string l = std::format("{}: {}", party::name(who), items::gear_line(id, worn ? worn : -1));
     if (worn) {
-      std::string w = items::name_of(worn);
-      items::Info in;
-      if (!w.empty() && items::find(w, in)) w += items::stats(in);
-      l += std::format(". {} {}: {}", party::name(who), strings::kEquipped, w);
+      l += std::format(". {} {}: {}", party::name(who), strings::kEquipped, items::gear_line(worn));
     }
     return l;
   }
@@ -183,9 +162,7 @@ class ShopScreen : public MenuScreen {
     int who = member();
     int id = worn_id(who, mode);
     if (!id) return {};
-    std::string n = items::name_of(id);
-    items::Info in;
-    if (!n.empty() && items::find(n, in)) n += items::stats(in);
+    std::string n = items::gear_line(id);
     return n.empty() ? std::string() : std::format("{} {}: {}", party::name(who), strings::kEquipped, n);
   }
   // The row's own help line from the game's file (items::help), so a quick move never reads the last row's page.
@@ -196,7 +173,7 @@ class ShopScreen : public MenuScreen {
   // never by when it was built (that read nothing at all, 2026-11-03).
   static std::string drawn_help(int id) {
     items::Info in;
-    if (!items::find(items::name_of(id), in) || in.category.empty()) return {};
+    if (!items::find(id, in) || in.category.empty()) return {};
     const void* buf = bmdfile::buffer(std::format("BMD_Item{}Help", in.category).c_str());
     std::string d;
     if (buf) for (auto& p : msg::pages_of(buf)) if (p.dialog == (id & 0xFFF) && p.text.size() > d.size()) d = p.text;
@@ -408,7 +385,7 @@ class ShopScreen : public MenuScreen {
         int id = ids->data[i];
         std::string n = items::name_of(id);
         items::Info in;
-        if (!n.empty() && items::find(n, in)) {
+        if (!n.empty() && items::find(id, in)) {
           if (int o = items::owned(in); o >= 0) n += std::format(", {} {}", o, strings::kOwned);
           n += items::stats(in);
         }

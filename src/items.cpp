@@ -1,7 +1,8 @@
 // The game's item database: UDatItem holds, per category, a stats list (TableWeapon.Data: FWeaponItemList ...) and a
 // name list in the same order (TableWeaponName.Data: FString). Shops and menus draw prices and stats as sprites; this
-// gives them by item name.
+// keeps them by item id.
 #include "items.h"
+#include "ue/ue.h"
 #include "bmdfile.h"
 #include "core/outfit_text.h"
 #include "core/strings.h"
@@ -20,8 +21,7 @@
 namespace p3a::items {
 using namespace ue;
 
-static std::map<std::string, Info> g_cache;
-static std::map<int, std::string> g_names;   // by item id
+static core::ItemCatalog g_cache;
 static std::map<int, int> g_teaches;         // a skill card's id -> the battle skill it teaches (its row's skillId)
 static WeakObj g_loaded;   // the DatItem g_cache was read from
 
@@ -50,7 +50,6 @@ static void load() {
   tried_with = have;
   g_loaded = WeakObj::of(dat);
   g_cache.clear();
-  g_names.clear();
   g_teaches.clear();
   for (const Category& cat : kCategories) {
     const char* c = cat.name;
@@ -76,9 +75,7 @@ static void load() {
       for (int i = 0; i < rows.num && i < ns->num; ++i) {
         std::string n = to_utf8(ns->data[i]);
         if (n.empty() || n == "Unused") continue;
-        if (!g_names.count(code << 12 | i)) g_names[code << 12 | i] = n;
         if (oTeach >= 0 && !g_teaches.count(code << 12 | i)) g_teaches[code << 12 | i] = *(uint16_t*)(rows.at(i) + oTeach);
-        if (g_cache.count(n)) continue;
         uint8_t* r = rows.at(i);
         Info in;
         in.category = c;
@@ -93,7 +90,7 @@ static void load() {
         if (oSkill >= 0) in.skill = *(uint16_t*)(r + oSkill);
         for (int k = 0; k < 5; ++k) if (oBonus[k] >= 0) in.bonus[k] = *(uint16_t*)(r + oBonus[k]);
         if (oAttr >= 0) in.attr = *(uint16_t*)(r + oAttr);
-        g_cache[n] = in;
+        g_cache.add(std::move(n), std::move(in));
       }
     });
   }
@@ -101,16 +98,12 @@ static void load() {
 
 std::string name_of(int id) {
   load();
-  auto it = g_names.find(id);
-  return it == g_names.end() ? std::string() : it->second;
+  return g_cache.name_of(id);
 }
 
-bool find(const std::string& name, Info& out) {
+bool find(int id, Info& out) {
   load();
-  auto it = g_cache.find(name);
-  if (it == g_cache.end()) return false;
-  out = it->second;
-  return true;
+  return g_cache.find(id, out);
 }
 
 // UGlobalWork's item bag (p3rpc.nativetypes' ItemBag, 0x568 further on in this build: its money field, bag + 0x1D78,
@@ -123,14 +116,31 @@ int owned(const Info& in) {
   return n;
 }
 
-std::string stats(const Info& in) {
+// Equip and shop comparisons draw an arrow for each stat that differs from the worn piece.
+static std::string gear_stats(const Info& in, const Info* cur) {
   std::string s;
-  if (in.attack) s += std::format(", {} {}", strings::kAttack, in.attack);
-  if (in.accuracy) s += std::format(", {} {}", strings::kAccuracy, in.accuracy);
-  if (in.defence) s += std::format(", {} {}", strings::kDefence, in.defence);
-  if (in.evasion) s += std::format(", {} {}", strings::kEvasion, in.evasion);
+  auto stat = [&](const char* word, uint16_t Info::*field) {
+    int v = in.*field;
+    if (!v) return;
+    s += std::format(", {} {}", word, v);
+    if (cur && v != cur->*field) s += std::string(" ") + (v > cur->*field ? strings::kStatUp.c_str() : strings::kStatDown.c_str());
+  };
+  stat(strings::kAttack, &Info::attack);
+  stat(strings::kAccuracy, &Info::accuracy);
+  stat(strings::kDefence, &Info::defence);
+  stat(strings::kEvasion, &Info::evasion);
   return s + effect(in);
 }
+
+std::string stats(const Info& in) { return gear_stats(in, nullptr); }
+
+std::string gear_line(int id, int against) {
+  std::string name = name_of(id);
+  Info in, cur;
+  if (name.empty() || !find(id, in)) return name;
+  return name + gear_stats(in, against >= 0 && find(against, cur) ? &cur : nullptr);
+}
+
 // Gear's Effect panel as the game fills it: the add effect's line (BMD_ItemAddEffectHelp, dialog = the row's skillId:
 // Life Sash's 3 is "+30 HP"), then the stat bonuses the row gives.
 std::string effect(const Info& in) {
@@ -213,7 +223,8 @@ void install() {
     std::string name = dev::arg(r, "name");
     return dev::on_game([name] {
       Info in;
-      return find(name, in) ? std::format("{} {}: id {:#x}, bag {:#x} (GlobalWork +{:#x}), owned {}\n", in.category, name, in.id, in.bag,
+      load();
+      return g_cache.find(g_cache.first_named(name), in) ? std::format("{} {}: id {:#x}, bag {:#x} (GlobalWork +{:#x}), owned {}\n", in.category, name, in.id, in.bag,
                                           kBagBase + in.bag, owned(in)) : std::string("unknown item\n");
     });
   }, "?name= an item's id, bag slot and how many are carried (dev)");

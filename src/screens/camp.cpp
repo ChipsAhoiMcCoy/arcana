@@ -116,6 +116,7 @@ class CampScreen : public MenuScreen {
   CampScreen() {
     // The game takes input in states 1-3 (this screen is up in 2-4, active()); the list counts as ready, for moves and
     // the confirm alike, once the root's timer (+0x40) has run a third of a second, while the root runs (not closing).
+    list_.tab_closes = true;
     list_.ready = [this] {
       auto* r = (uint8_t*)root_.get();
       int st = r ? *(int32_t*)(r + 0x38) : 0;

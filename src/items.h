@@ -1,17 +1,14 @@
 #pragma once
 #include <string>
-#include "ue/ue.h"
+#include "core/item_catalog.h"
 
 namespace p3a::items {
-// id: the game's item id, category << 12 | index in the category's list (0x4003 = Common 3, Bead; 0x6045 = Material
-// 69, Turquoise; matched against DatAntiqueShopLineupDataAsset, 2026-10-28).
-// skill: gear's add effect (its BMD_ItemAddEffectHelp dialog, 0 none); bonus: Strength, Magic, Endurance, Agility, Luck;
-// attr: a weapon's attack type (AttrID: 0 Slash, 1 Strike, 2 Pierce, ... as strings::kAttrNames; 0xFFFF none).
-struct Info { std::string category; uint32_t price = 0, sell = 0; uint16_t attack = 0, accuracy = 0, defence = 0, evasion = 0; uint16_t skill = 0; uint16_t bonus[5] = {}; uint16_t attr = 0xFFFF; int bag = -1; int id = -1; };
-bool find(const std::string& name, Info& out);   // by the item's English name (game thread; cached)
+using Info = core::ItemInfo;
+bool find(int id, Info& out);                       // by the full game item id (game thread; cached)
+std::string gear_line(int id, int against = -1);    // name, stats compared with worn gear, and effect
 std::string stats(const Info& in);                // ", attack 60, accuracy 95" (only the stats the item has), then effect()
 std::string effect(const Info& in);               // the Effect panel: ", effect +30 HP, Strength +1", empty for none
-std::string name_of(int id);                      // an item's English name by id, empty if unknown
+std::string name_of(int id);                      // an item's display name by id, empty if unknown
 int owned(const Info& in);                         // how many the player carries, -1 if unknown
 std::string help(int id);                          // its help line (BMD_Item<category>Help; a skill card: its skill's, and cost), empty if unknown;
                                                    // an outfit's ends with outfit_look
