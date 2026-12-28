@@ -2,6 +2,6 @@
 1.000	0.000	-	A path along a riverbank in Kyoto, below a row of wooden terraces. Yukari walks a few steps ahead of Mitsuru.
 16.670	0.000	-	Yukari steps up to Mitsuru and slaps her across the face.
 20.000	0.000	-	Mitsuru holds her cheek. Yukari turns away toward the river as people stroll past.
-39.330	0.000	-	A sweat drop appears beside Yukari's head. She walks off along the path. Mitsuru stays where she is, one hand on her hip.
+39.330	0.000	-	A sweat drop of embarrassment appears beside Yukari's head. She walks off along the path. Mitsuru stays where she is, one hand on her hip.
 48.370	0.000	-	Mitsuru closes her eyes. Her Persona, Penthesilea, appears: an armored woman with a crown and blades for arms. It changes into Artemisia, a masked woman with spiked wings and a wide skirt, a whip in her hand.
 60.600	0.000	-	Back on the path, a few drifting flecks sink into Mitsuru's chest. She stands still as people pass, then smiles.
