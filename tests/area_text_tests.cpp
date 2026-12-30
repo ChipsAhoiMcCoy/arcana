@@ -45,9 +45,11 @@ TEST_CASE("the visible battle replaces the last Tartarus banner without field or
   CHECK(describe(s) == entrance);
   resolve_levels(s, {"LV_F201_102_BG", "LV_BF310_201_ENV", "LV_BF310_201_BG"});
   CHECK(has(describe(s), "top of Tartarus"));
+  CHECK_FALSE(has(describe(s), "You and your friends stand"));
   CHECK_FALSE(has(describe(s), "Entrance"));
   resolve_levels(s, {"LV_BF310_202_BG"});
   CHECK(has(describe(s), "golden egg"));
+  CHECK_FALSE(has(describe(s), "You stand"));
   CHECK_FALSE(has(describe(s), "full moon"));
 }
 
@@ -203,7 +205,12 @@ TEST_CASE("area every walkable area under every variant") {
   const int dates[][2] = {{4, 10}, {7, 20}, {10, 20}, {12, 24}, {1, 5}, {1, 20}};
   const char* path = std::getenv("P3A_AREA_DUMP");
   FILE* f = path ? std::fopen(path, "w") : nullptr;
-  for (auto& a : areas)
+  for (auto& a : areas) {
+    // The same description can be requested mid-conversation or from anywhere on this floor.
+    const auto base = describe(at(a[0], a[1], 0, 0, Light::Day, a[2]));
+    for (const char* arrival : {"You enter", "You walk in", "You come in", "You step in", "You arrive",
+                                "You step out", "You come out", "where you enter", "where you arrive", "entered through"})
+      CHECK_MESSAGE(!has(base, arrival), a[0], "_", a[1], ": ", arrival);
     for (auto& d : dates)
       for (Light l : {Light::Day, Light::Evening, Light::Night, Light::DarkHour}) {
         Scene s = at(a[0], a[1], d[0], d[1], l, a[2]);
@@ -211,5 +218,6 @@ TEST_CASE("area every walkable area under every variant") {
         CHECK_MESSAGE(!t.empty(), a[0], "_", a[1]);
         if (f) std::fprintf(f, "%d_%d floor %d, %d/%d, light %d: %s\n", a[0], a[1], a[2], d[0], d[1], (int)l, t.c_str());
       }
+  }
   if (f) std::fclose(f);
 }

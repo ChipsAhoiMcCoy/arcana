@@ -9,7 +9,7 @@
 ### Changed
 
 - New settings default to suppressing repeated 3D descriptions, including Theurgies. Existing settings stay as you chose them.
-- Area descriptions now use entrances and landmarks to describe the layout. The Velvet Room and several other places have more detail.
+- Area descriptions use fixed landmarks without assuming you've just arrived or are standing in a particular spot. This applies during dialogue and exploration in all supported languages. The Velvet Room and several other places have more detail.
 - Distant sonar points, Shadow growls and the edge of a Shadow's sight are easier to hear. Passing close to a point turns down other sonar sounds more gently.
 - Sonar now uses Grim Dark's staggered rhythm. Pings speed up most over the last few meters and repeat about seven times a second within 2 meters. Nearby points start at different times so you can hear them separately. The rhythm follows you while you move with the right stick held.
 

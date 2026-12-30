@@ -92,12 +92,12 @@ const Entry kEntries[] = {
          "2-F, with the computer room, the PA room and the student council room further along, and restrooms by the "
          "stairs. Stairs lead down to the lobby and up toward the third floor and the roof."},
 {.major = 101, .minor = 103, .outdoor = true,
- .base = "The gym hallway behind the school building, reached from the main building by an outdoor corridor of "
-         "stone-brick arches, past small gardens and a locked gate. Indoors it is a long, plain passage of pale "
-         "green walls and pale tiles, running straight to tall glass doors full of light, the gym's red double "
-         "doors at their centre, taped with club posters. Lockers, stacked folding chairs, a whiteboard of club "
-         "notices and racks of gear line the walls. The gym, the indoor swimming pool and the practice field are "
-         "all reached from here.",
+ .base = "The gym hallway runs behind the school building. An outdoor corridor links it to the main building. "
+         "Stone arches line the corridor beside small gardens and a locked gate. Inside, the long hallway has "
+         "pale green walls and pale floor tiles. Light fills the tall glass doors at the far end. Club posters "
+         "are taped to the gym's red double doors in the centre. Lockers, stacked folding chairs, a whiteboard of "
+         "club notices and racks of gear line the walls. The hallway leads to the gym, the indoor swimming pool "
+         "and the practice field.",
  .evening = "Pale evening light pours through the glass doors at the end of the hall, and shouts and whistles drift "
             "in from the practice field.",
  .spring = "", .autumn = "Fallen leaves gather in the corners of the arcade."},
@@ -142,15 +142,15 @@ const Entry kEntries[] = {
  .autumn = "The roadside trees have turned, and fallen leaves gather along the curb and the steps.",
  .winter = "The trees are bare, and dry leaves collect in drifts by the steps and along the curb."},
 {.major = 102, .minor = 102, .floor = 1,
- .base = "The dorm lounge, on the first floor. Just inside the front doors, on your left, is a curved wooden "
-         "reception counter with the dorm register you sign to save, a pen and a little bell. Ahead the room opens "
-         "out over a green and cream checked carpet. To the right, red velvet sofas and armchairs with carved "
-         "wooden frames gather around a low table on a patterned rug, with an old-fashioned TV in a wooden cabinet "
-         "beside them. Straight ahead, behind glass partitions on brass posts, is the dining room under a "
-         "chandelier, with the kitchen and its fridge beyond. On the left a red carpet runner leads past wooden "
-         "doors, a bulletin board and brass wall lamps to a red-carpeted staircase with a wooden banister climbing "
-         "to the rooms. Bookshelves, a computer desk and a post box stand about, and a storeroom and the rear "
-         "entrance are off to the side. Your dormmates often relax here in the evenings.",
+ .base = "The dorm lounge, on the first floor. A curved wooden reception counter stands just inside the front "
+         "doors on the left. The dorm register, a pen and a little bell sit on the counter. A green and cream "
+         "checked carpet covers the floor. To the right, red velvet sofas and armchairs with carved wooden frames "
+         "gather around a low table on a patterned rug, with an old-fashioned TV in a wooden cabinet beside them. "
+         "Straight ahead, behind glass partitions on brass posts, is the dining room under a chandelier, with the "
+         "kitchen and its fridge beyond. On the left a red carpet runner leads past wooden doors, a bulletin "
+         "board and brass wall lamps to a red-carpeted staircase with a wooden banister climbing to the rooms. "
+         "Bookshelves, a computer desk and a post box stand about, and a storeroom and the rear entrance are off "
+         "to the side. Your dormmates often relax here in the evenings.",
  .dark = "It is the Dark Hour. The lamps are dead and the lounge is washed in a sickly green glow; the clock has "
          "stopped, and nothing moves.",
  .christmas = "A tall Christmas tree stands in the lounge, hung with ornaments and twinkling lights."},
@@ -302,11 +302,11 @@ const Entry kEntries[] = {
  .night = "The restaurants' lit signs and warm windows glow along the walkway.",
  .spring = "", .summer = "", .autumn = "", .winter = ""},
 {.major = 105, .minor = 102, .floor = 3, .outdoor = true, .town = true,
- .base = "Iwatodai Strip Mall, third floor. The top walkway, reached by the iron spiral staircase. The MangaStar "
-         "net cafe has a purple sign scattered with stars, glass doors taped with posters for new games, and "
-         "windows plastered with a cartoon mascot girl. Umiushi Beef Bowls is up here too, under a long orange-red "
-         "sign, with an \"open 24 hours\" sign and people waiting outside. A drink vending machine stands nearby. "
-         "Over the railing you can look down on the floor below.",
+ .base = "Iwatodai Strip Mall, third floor. The iron spiral staircase leads to the top walkway. The MangaStar net "
+         "cafe has a purple sign scattered with stars, glass doors taped with posters for new games, and windows "
+         "plastered with a cartoon mascot girl. Umiushi Beef Bowls is up here too, under a long orange-red sign, "
+         "with an \"open 24 hours\" sign and people waiting outside. A drink vending machine stands nearby. Over "
+         "the railing you can look down on the floor below.",
  .night = "The net café's sign glows; it stays open late.",
  .spring = "", .summer = "", .autumn = "", .winter = ""},
 // ---- Naganaki Shrine (F106) ----
@@ -439,11 +439,11 @@ const Entry kEntries[] = {
          "Dark Hour washes it a sickly green.",
  .dark_only = true},
 {.major = 305, .minor = 101, .name = "Underground",
- .base = "An abandoned military base deep underground, entered through heavy riveted steel doors streaked with "
-         "rust. Cracked concrete floors are strewn with rubble, and timber posts and beams shore up the walls "
-         "against heaps of rock. Passages descend level by level, with signs marking 13 and then 17 meters "
-         "underground. Rusting military equipment, cannon and artillery parts lie about, and side rooms hold beds, "
-         "boxes, canned food, desks with diaries left behind, and a messy work area. It is dimly lit.", .dark_only = true},
+ .base = "An abandoned military base deep underground. Rust streaks the heavy riveted steel doors at the "
+         "entrance. Cracked concrete floors are strewn with rubble, and timber posts and beams shore up the walls "
+         "against heaps of rock. Passages descend level by level, with signs marking 13 and then 17 metres "
+         "underground. Rusting military equipment, cannon and artillery parts lie about, and side rooms hold "
+         "beds, boxes, canned food, desks with diaries left behind, and a messy work area. It is dimly lit.", .dark_only = true},
 {.major = 308, .minor = 101, .name = "Moonlight Bridge",
  .base = "The Moonlight Bridge, the suspension bridge linking Port Island to the mainland, in the Dark Hour. A "
          "broad roadway runs ahead between hanging cables to a great arched tower, an enormous moon hanging right "
@@ -524,20 +524,19 @@ const Entry kEntries[] = {
          "stone walls over checkered floors edged with green, where Shadows roam.", .dark_only = true},
 // Battlefields, identified by the visible LV_BF scenery. The field banner still names the last floor.
 {.major = 310, .minor = 201,
- .base = "The top of Tartarus. You and your friends stand on a broad round platform. Bright lines cross the "
-         "green floor under your feet. Tall black pillars ring the edge, each topped by a bird with its wings "
-         "spread. Straight ahead, an enormous yellow full moon fills the sky behind the four wings. Green "
-         "clouds stretch away on either side.", .dark_only = true},
+ .base = "The top of Tartarus. Bright lines cross the green floor of a broad round platform. Tall black pillars "
+         "ring the edge, each topped by a bird with its wings spread. An enormous yellow full moon fills the sky "
+         "behind the four wings. Green clouds stretch away on either side.", .dark_only = true},
 {.major = 310, .minor = 202,
- .base = "At the core. You stand alone on a rough stone platform lit gold from above. Jagged blue crystals "
-         "jut up around the edge. Beyond them, huge blocks of dark blue stone hang at every angle in the blackness. "
-         "High in front of you, the golden egg shines through a web of white arms.", .dark_only = true},
+ .base = "At the core. Golden light falls from above onto a rough stone platform. Jagged blue crystals jut up "
+         "around the edge. Beyond them, huge blocks of dark blue stone hang at every angle in the blackness. High "
+         "above the platform, the golden egg shines through a web of white arms.", .dark_only = true},
 // ---- Episode Aigis: the Abyss of Time ----
 {.major = 401, .minor = 102, .name = "Desert of Doors",
- .base = "The Desert of Doors, at the bottom of the Abyss of Time. An endless expanse of pale golden sand, rippled "
-         "in wide rings, under a hazy white sky. Tall cream-coloured doors trimmed with gold ornament stand alone "
-         "in the sand around you, each one leading into a labyrinth born of someone's past, with the blue door of "
-         "the Velvet Room among them and a glowing point of light that carries you onward.",
+ .base = "The Desert of Doors, at the bottom of the Abyss of Time. An endless expanse of pale golden sand, "
+         "rippled in wide rings, under a hazy white sky. Tall cream-coloured doors trimmed with gold ornament "
+         "stand alone in the sand. Each leads into a labyrinth born of someone's past. Among them are the blue "
+         "door of the Velvet Room and a glowing point of light that marks the way onward.",
  .dark_only = true},
 {.major = 402, .minor = -1,
  .base = "The landing at the gate of a labyrinth in the Abyss of Time: a raised platform of polished black and gold "
