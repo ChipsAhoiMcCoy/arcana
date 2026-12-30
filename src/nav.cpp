@@ -699,6 +699,13 @@ static void start_leg(WeakObj target, std::string name, bool use, int id, ULONGL
   FVector me;
   static const int battle = watch::want("BtlCoreComponent");
   if (!world::player_location(me) || watch::get(battle)) { finish("refused: not in the field"); speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
+  // A Monad door keeps the old section's targets alive while the game moves the party.
+  // Starting then let direct steering fight the door and follow a target across the wall.
+  // Require control from the first frame in dungeons, including before the first walking tick.
+  if (poi::tartarus_floor()) {
+    if (!world::in_control()) { finish("refused: field control lost"); speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
+    g_w.had_control = true;
+  }
   ue::UObject* t = target.resolve();
   // Past a closed door: the navmesh runs on under it, so there is a path, and it ends against the door ("Stuck",
   // the gym hallway, 2026-11-11).
