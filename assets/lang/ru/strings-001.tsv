@@ -522,7 +522,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	Язык игры
 Sound test	Проверка звука
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Тон для каждой стены рядом с вами: впереди, сзади, слева и справа. Каждый становится громче по мере приближения стены. Они звучат постоянно, только пока вы двигаетесь, или не звучат совсем.
-Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Каждая точка интереса рядом с вами повторяет свой звук оттуда, где она находится, тем быстрее и громче, чем она ближе. {sonar} тоже включает и выключает его.
+Nearby points sound faster and louder as you approach. Distant points sound less often and more quietly in Classic. {sonar} turns sonar off or restores your last mode.	Чем ближе вы к точке, тем чаще и громче она звучит. В классическом режиме далёкие точки звучат реже и тише. {sonar} выключает сонар или возвращает последний выбранный режим.
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Какие точки озвучивает сонар: всё поблизости, только категорию, выбранную в списке точек интереса, или только выбранную там точку на любом расстоянии.
 How far away a thing can be and still sound.	Как далеко может быть предмет, чтобы его ещё было слышно.
 Whether this kind of thing sounds. Changing it plays its sound.	Звучит ли такой вид объектов. При изменении проигрывается его звук.
@@ -601,8 +601,8 @@ The wall tone for a wall on your left.	Тон стены для стены сл�
 Controller layer	Слой управления на контроллере
 Both triggers are held: the mod's controller layer is open.	Оба триггера удерживаются: слой управления мода на контроллере открыт.
 Wall tones	Тоны стен
-Classic sonar	Классический сонар
-Use the original rhythm. Distant points sound less often and more quietly.	Возвращает исходный ритм. Далёкие точки звучат реже и тише.
+Classic	Классический
+New	Новый
 Plays	Звучат
 everything nearby	все поблизости
 the list's category only	только категория списка

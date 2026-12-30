@@ -4,6 +4,22 @@
 #include <vector>
 
 namespace p3a::core {
+// Keep sonar=1 as New for existing files. The menu orders Classic before New.
+enum SonarMode { SonarOff, SonarNew, SonarClassic };
+struct SonarPreference {
+  static std::vector<int> choices() { return {SonarOff, SonarClassic, SonarNew}; }
+  SonarMode last = SonarNew;
+  // The previous menu stored the choice independently of the on/off switch.
+  SonarMode restore(int saved, bool classic) {
+    last = classic || saved == SonarClassic ? SonarClassic : SonarNew;
+    return saved == SonarOff ? SonarOff : last;
+  }
+  void select(int mode) {
+    if (mode == SonarClassic || mode == SonarNew) last = (SonarMode)mode;
+  }
+  SonarMode toggle(int mode) const { return mode == SonarOff ? last : SonarOff; }
+};
+
 // Device names can repeat and enumeration order can change. Only the endpoint ID goes in the file.
 struct OutputDevice { std::string id, name; };
 // Put the default first and distinguish identically named devices in a stable order.

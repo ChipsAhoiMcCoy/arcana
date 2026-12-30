@@ -5,7 +5,7 @@ namespace p3a::settings {
 // mod settings menu that changes them: F2, or both triggers and View on a controller (the game's Config keys say so).
 // A new option: an Id here (in the menu's order: the table follows it), a row in settings.cpp's table, its name in strings.h, and its README line.
 enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
-          Sonar, ClassicSonar, SonarScope, SonarRange, SonarExits, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
+          Sonar, SonarScope, SonarRange, SonarExits, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,
           VoicedLines, ReadFieldVoices, VoiceEndSound, Subtitles,
@@ -32,6 +32,7 @@ enum Description { DescOff, DescAudio, DescReader };
 enum SceneMode { SceneOff, SceneOn, SceneOnce };
 // WallTones: when the tones play (walltones::set_mode). A saved 1 from the old on/off toggle is WallMoving.
 enum WallMode { WallOff, WallMoving, WallContinuous };
+void toggle_sonar();   // F3 and R3 restore the last active mode
 void set(Id id, int value);   // applies it (wall tones, volume) and saves
 
 // The menu: modal while open (the game gets no keys or buttons; the field keeps running).

@@ -522,7 +522,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	O idioma do jogo
 Sound test	Teste de som
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Um tom para cada parede perto de você: à frente, atrás, à esquerda e à direita. Cada um fica mais alto conforme a parede se aproxima. Eles tocam o tempo todo, só enquanto você se move, ou nunca.
-Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Cada ponto de interesse perto de você repete seu próprio som de onde está, mais rápido e mais alto quanto mais perto estiver. {sonar} também o liga e desliga.
+Nearby points sound faster and louder as you approach. Distant points sound less often and more quietly in Classic. {sonar} turns sonar off or restores your last mode.	À medida que você se aproxima de um ponto, o som fica mais rápido e mais alto. No modo clássico, os pontos distantes soam com menos frequência e em volume mais baixo. {sonar} desliga o sonar ou restaura o último modo usado.
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Quais pontos o sonar toca: tudo por perto, só a categoria em que a lista de pontos de interesse está, ou só o ponto que você selecionou nela, a qualquer distância.
 How far away a thing can be and still sound.	A que distância uma coisa pode estar e ainda soar.
 Whether this kind of thing sounds. Changing it plays its sound.	Se este tipo de coisa soa. Mudar isto toca o seu som.
@@ -601,8 +601,8 @@ The wall tone for a wall on your left.	O tom de parede para uma parede à sua es
 Controller layer	Camada do controle
 Both triggers are held: the mod's controller layer is open.	Os dois gatilhos estão pressionados: a camada do controle do mod está aberta.
 Wall tones	Tons de parede
-Classic sonar	Sonar clássico
-Use the original rhythm. Distant points sound less often and more quietly.	Usa o ritmo original. Os pontos distantes soam com menos frequência e em volume mais baixo.
+Classic	Clássico
+New	Novo
 Plays	Toca
 everything nearby	tudo por perto
 the list's category only	só a categoria da lista

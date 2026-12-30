@@ -88,8 +88,8 @@ static const Def kDefs[Count] = {
   // game shows people per destination only (the user's call, 2026-11-29)
   {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
   // every nearby point of interest sounds (sonar.cpp)
-  {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Toggle, {0, 1}, 1},
-  {"classic_sonar", strings::kSetClassicSonar, CatSonar, strings::kHelpClassicSonar, Unit::Toggle, {0, 1}, 0},
+  {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Choice, core::SonarPreference::choices(), core::SonarNew,
+   {strings::kOff, strings::kSonarNew, strings::kSonarClassic}},
   {"sonar_scope", strings::kSetSonarScope, CatSonar, strings::kHelpSonarScope, Unit::Choice, {ScopeSelected, ScopeCategory, ScopeAll}, ScopeAll,
    {strings::kScopeAll, strings::kScopeCategory, strings::kScopeSelected}},
   // 10 m (20 was tried for a day under the key sonar_distance: what made things seem late was the wait before a
@@ -166,6 +166,7 @@ static const Def kDefs[Count] = {
 };
 static int g_value[Count] = {};   // load() fills it from kDefs, then the file
 static std::vector<core::OutputDevice> g_outputs;
+static core::SonarPreference g_sonar;
 
 static void refresh_outputs() {
   g_outputs = audio::outputs();
@@ -191,6 +192,8 @@ static void save() {
     if (i == OutputDevice) fprintf(f, "%s=%s\n", kDefs[i].key, audio::output_id().c_str());
     else fprintf(f, "%s=%d\n", kDefs[i].key, g_value[i]);
   }
+  // Only Off needs a separate record of which mode to resume.
+  if (!on(Sonar) && g_sonar.last == core::SonarClassic) fprintf(f, "classic_sonar=1\n");
   fclose(f);
 }
 
@@ -199,7 +202,10 @@ static void apply(Id id) {
   if (id == WallRange) walltones::set_range(g_value[id] * 100.0f);
   if (id == MasterVolume) audio::set_master_volume(g_value[id] / 100.0f);
   if (id == SoundVolume) audio::set_bus_volume(audio::Bus::Cues, g_value[id] / 100.0f);
-  if (id == ClassicSonar) sonar::set_classic(on(id));
+  if (id == Sonar) {
+    g_sonar.select(g_value[id]);
+    sonar::set_classic(g_sonar.last == core::SonarClassic);
+  }
   if (id == SonarVolume) audio::set_bus_volume(audio::Bus::Sonar, g_value[id] / 100.0f);
   if (id == WallVolume) audio::set_bus_volume(audio::Bus::Walls, g_value[id] / 100.0f);
   if (id == DescriptionVolume) audio::set_bus_volume(audio::Bus::Narration, g_value[id] / 100.0f);
@@ -219,9 +225,12 @@ void set(Id id, int value) {
   save();
 }
 
+void toggle_sonar() { set(Sonar, g_sonar.toggle(get(Sonar))); }
+
 static void load() {
   for (int i = 0; i < Count; ++i) g_value[i] = kDefs[i].def;
   std::string output;
+  bool classic = false;
   if (FILE* f = _wfopen(file().c_str(), L"r")) {
     char line[256];
     std::vector<std::pair<std::string, int>> saved;
@@ -242,6 +251,7 @@ static void load() {
     const bool voice_saved = std::ranges::any_of(saved, [](const auto& kv) { return kv.first == "scene_voice"; });
     const bool theurgy_saved = std::ranges::any_of(saved, [](const auto& kv) { return kv.first == "theurgy_description"; });
     for (auto [key, v] : saved) {
+      if (key == "classic_sonar") { classic = v == 1; continue; }
       if (key == "scene_description" && v == 2 && !voice_saved && !theurgy_saved) {
         g_value[SceneDescription] = SceneOn;
         continue;
@@ -251,6 +261,7 @@ static void load() {
     }
     if (!theurgy_saved) g_value[TheurgyDescription] = g_value[AudioDescription] != DescOff;
   }
+  g_value[Sonar] = g_sonar.restore(g_value[Sonar], classic);
   audio::select_output(std::move(output));
   refresh_outputs();
   for (int i = 0; i < Count; ++i) apply((Id)i);
