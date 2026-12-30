@@ -135,7 +135,7 @@ static const Def kDefs[Count] = {
   // the 3D scenes: described, described once (a description heard is not read again), or not; always by the screen
   // reader. The saved scene_description=2 of the old row (Off / narrator / screen reader) meant the screen reader:
   // load() moves it.
-  {"scene_description", strings::kSetSceneDescription, CatDescription, strings::kHelpSceneDescription, Unit::Choice, {SceneOff, SceneOnce, SceneOn}, SceneOn,
+  {"scene_description", strings::kSetSceneDescription, CatDescription, strings::kHelpSceneDescription, Unit::Choice, {SceneOff, SceneOnce, SceneOn}, SceneOnce,
    {strings::kOff, strings::kOn, strings::kSceneOnce}},
   {"master_volume", strings::kSetMasterVolume, CatVolume, strings::kHelpMasterVolume, Unit::Percent, kPercents, 100},
   {"sonar_volume", strings::kSetSonarVolume, CatVolume, strings::kHelpSonarVolume, Unit::Percent, kPercents, 50},     // the Sonar bus

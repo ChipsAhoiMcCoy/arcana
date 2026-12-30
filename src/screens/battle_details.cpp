@@ -16,6 +16,8 @@
 #include "screens/battle_state.h"
 #include "screens/battle_words.h"
 #include "core/look_text.h"
+#include "core/area_text.h"
+#include "world.h"
 #include "devserver.h"
 #include "input.h"
 #include "msg.h"
@@ -69,10 +71,14 @@ MenuScreen* detail_menu() {
 WeakObj g_detail_unit;
 std::string g_detail_row;   // the menu row's identity, empty for a unit
 int g_detail_line = 0;
+int g_described_enemy = -1;
 void detail_landing(MenuScreen* m, UObject* u) {
   std::string row = m ? m->detail_key() : std::string();
   WeakObj w = m ? WeakObj() : WeakObj::of(u);
-  if (!(w == g_detail_unit) || row != g_detail_row) { g_detail_unit = w; g_detail_row = row; g_detail_line = 0; }
+  if (!(w == g_detail_unit) || row != g_detail_row) {
+    g_detail_unit = w; g_detail_row = row; g_detail_line = 0;
+    g_described_enemy = -1;
+  }
 }
 std::string detail_step(int dir) {
   MenuScreen* m = detail_menu();
@@ -104,8 +110,18 @@ std::string appearance() {
   guarded([&] {
     UObject* u = focused_unit();
     if (!u || msg::current().blocking) return;
-    if (ue::get_bool(u, "EnemyFlag")) out = core::look::enemy(btl_words().unit_int("GetUnitID", u));
-    else if (int pid = btl_words().unit_int("GetPersonaEquipID", u); pid > 0) out = core::look::persona(pid);
+    if (ue::get_bool(u, "EnemyFlag")) {
+      // Arcana Shift changes the id on the same actor. A new form always gets its look first.
+      int id = btl_words().unit_int("GetUnitID", u);
+      core::area::Scene scene;
+      if (id > 0 && id == g_described_enemy && core::area::battlefield(scene, world::visible_levels())) {
+        out = core::area::describe(scene);
+        g_described_enemy = -1;
+      } else {
+        out = core::look::enemy(id);
+        g_described_enemy = out.empty() ? -1 : id;
+      }
+    } else if (int pid = btl_words().unit_int("GetPersonaEquipID", u); pid > 0) out = core::look::persona(pid);
   });
   return out;
 }

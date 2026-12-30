@@ -37,6 +37,20 @@ static Scene at(int major, int minor, int month, int day, Light light = Light::D
   return s;
 }
 
+TEST_CASE("the visible battle replaces the last Tartarus banner without field or calendar text") {
+  Scene s = at(201, 102, 1, 31, Light::DarkHour);
+  s.name = "Tartarus: Entrance";
+  const auto entrance = describe(s);
+  resolve_levels(s, {"LV_BF310_200_BG", "LV_FMain_Gameplay"});
+  CHECK(describe(s) == entrance);
+  resolve_levels(s, {"LV_F201_102_BG", "LV_BF310_201_ENV", "LV_BF310_201_BG"});
+  CHECK(has(describe(s), "top of Tartarus"));
+  CHECK_FALSE(has(describe(s), "Entrance"));
+  resolve_levels(s, {"LV_BF310_202_BG"});
+  CHECK(has(describe(s), "golden egg"));
+  CHECK_FALSE(has(describe(s), "full moon"));
+}
+
 TEST_CASE("conversation sets identify the place without a field player or hit actors") {
   Scene room;
   room.name = "Fountain Square";   // the banner still names the place outside

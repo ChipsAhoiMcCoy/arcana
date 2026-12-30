@@ -1225,13 +1225,17 @@ const Model kModels[] = {
         "black hair, under a tall flat-crowned black hat with a gold band. Its fitted coat of black and gunmetal "
         "armour glows with the same blue veins, long blade-like panels hanging to a point in place of legs. One "
         "clawed hand holds a long, slim silver sword with a gold hilt."},
+  {"Em0581_000_Death",  // Nyx Avatar after the last Arcana Shift, same model with changed wings
+        "A towering figure spreads four black feathered wings. Crimson lines branch across the feathers, forming "
+        "rows of glowing red eyes. The lines turn blue where the wings meet its narrow waist. Spikes of black "
+        "hair frame a pale face with hollow black eyes and a fixed smile. A tall black hat flares out above it, "
+        "banded in gold. Long blades of black armour hang in place of legs. Pink sparks stream from the sword "
+        "in its right hand."},
   {"Em0582_000",  // Nyx Core
-        "A huge egg-shaped orb hanging at the heart of a vast black tangle, its shell a pearly swirl of pale sage "
-        "green and bronze streaked like feathers or marbled silk, split down one side by a stepped zigzag seam. "
-        "Long ribbons and torn sheets of jet-black matter spread from it like a burst flower or a ruined web, and "
-        "from their ends reach some twenty thin, bony black arms ending in skeletal clawed hands, grasping in every "
-        "direction. There is no face and no mask, only the cracked core and its many thin hands. In battle the "
-        "shell glows gold and the sheets show as translucent white."},
+        "A huge golden egg hangs high above you. Swirls of light curl across its shell on either side of a "
+        "bright zigzag seam. Translucent white ribbons crisscross beneath the egg and fan out around it. "
+        "They stretch into long, thin arms bent at sharp angles. At the tip of each arm a blue-white hand "
+        "reaches out, its bony fingers spread wide."},
   {"Em0601_000",  // ?
         "A gaunt, two-headed beast with a skull at each end of its body and no front or back. Each head is a long "
         "tan bone skull with a grin of jagged teeth and two bright red bead eyes, crowned with long horns that "
@@ -2818,7 +2822,10 @@ const Use kEnemies[] = {
   {381, "Em0532_000"}, {382, "Em0541_000"}, {383, "Em0542_000"}, {384, "Em0543_000"}, {385, "Em0551_000"},
   {386, "Em0561_000"}, {387, "Em0562_000"}, {388, "Em0571_000"}, {389, "Em0572_000"}, {390, "Em0572_000"},
   {391, "Em0572_000"}, {392, "Em0572_000"}, {393, "Em0572_000"}, {394, "Em0572_000"}, {395, "Em0572_000"},
-  {396, "Em0581_000"}, {410, "Em0582_000"}, {412, "Em0601_000"}, {413, "Em0601_000"}, {414, "Em0601_000"},
+  {396, "Em0581_000"}, {397, "Em0581_000"}, {398, "Em0581_000"}, {399, "Em0581_000"}, {400, "Em0581_000"},
+  {401, "Em0581_000"}, {402, "Em0581_000"}, {403, "Em0581_000"}, {404, "Em0581_000"}, {405, "Em0581_000"},
+  {406, "Em0581_000"}, {407, "Em0581_000"}, {408, "Em0581_000"}, {409, "Em0581_000_Death"},
+  {410, "Em0582_000"}, {412, "Em0601_000"}, {413, "Em0601_000"}, {414, "Em0601_000"},
   {415, "Em0601_000"}, {416, "Em0601_000"}, {430, "Em0083_003"}, {431, "Em0061_003"}, {432, "Em0081_002"},
   {433, "Em0081_001"}, {434, "Em0081_000"}, {435, "Em0104_001"}, {436, "Em0121_003"}, {437, "Em0082_002"},
   {438, "Em0122_002"}, {439, "Em0105_003"}, {440, "Em0043_003"}, {441, "Em0021_002"}, {442, "Em0011_003"},

@@ -24,6 +24,10 @@ bool holding();
 bool extended_event();   // an extended movie is bound to its story sequence
 bool movie_box_up();
 bool box_up();       // a scene description's box is up (it waits for Enter, Space or A)
+// A title design has no sequence clock. Hold its PressWait state until confirmation.
+bool begin_title(const char* english);
+bool title_up();
+void cancel_title();
 // The review key on a box: its description said again, by the screen reader or the narrator. False: no box up.
 bool repeat_box();
 // Most recent description actually played in the current scene, for sets without a field name.

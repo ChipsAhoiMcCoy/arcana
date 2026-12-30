@@ -32,6 +32,14 @@ TEST_CASE("the game's Personas, Shadows and bosses are described") {
   CHECK(look::enemy(-1).empty());
 }
 
+TEST_CASE("Nyx's Arcana Shifts change enemy id on the same actor") {
+  const auto first = look::enemy(396);
+  CHECK(first.find("electric-blue") != std::string::npos);
+  for (int id = 397; id <= 408; ++id) CHECK(look::enemy(id) == first);
+  CHECK(look::enemy(409).find("glowing red eyes") != std::string::npos);
+  CHECK(look::enemy(410).find("golden egg") != std::string::npos);
+}
+
 TEST_CASE("descriptions are clean prose") {
   auto check = [](const std::string& t) {
     CHECK(t.size() > 200);

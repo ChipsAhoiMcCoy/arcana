@@ -1,7 +1,24 @@
 #include "doctest.h"
 #include "core/heard_cues.h"
+#include "core/title_art.h"
 
 using p3a::core::HeardCues;
+
+TEST_CASE("each title design has its own persistent description in the active episode") {
+  using p3a::core::title_art;
+  HeardCues heard;
+  for (bool episode : {false, true}) {
+    CHECK_FALSE(*title_art(episode, {"LV_Title", "LV_Title_BG", "LV_Title_Before_Expansion"}).en);
+    for (std::string level : {"LV_Title_Before", "LV_Title_After"}) {
+      if (episode) level += "_Astrea";
+      CHECK_FALSE(*title_art(!episode, {level}).en);
+      auto art = title_art(episode, {"LV_Title", level});
+      REQUIRE(*art.en);
+      CHECK(heard.add(HeardCues::id("Title", art.en)));
+      CHECK(heard.heard("Title", title_art(episode, {level}).en));
+    }
+  }
+}
 
 TEST_CASE("heard_cues: a description heard is known by its scene and text") {
   HeardCues h;

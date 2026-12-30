@@ -10,7 +10,18 @@
 
 namespace p3a::core::area {
 
+bool battlefield(Scene& s, const std::vector<std::string>& levels) {
+  for (const auto& level : levels) {
+    if (level != "LV_BF310_201_BG" && level != "LV_BF310_202_BG") continue;
+    s.major = 310;
+    s.minor = level == "LV_BF310_201_BG" ? 201 : 202;
+    return true;
+  }
+  return false;
+}
+
 void resolve_levels(Scene& s, const std::vector<std::string>& levels) {
+  if (battlefield(s, levels)) return;
   if (s.major) return;
   std::map<std::pair<int, int>, int> votes;
   for (const auto& level : levels) {

@@ -45,6 +45,23 @@ struct Hint {
 // Title flow
 inline constexpr Tr kTitlePressAny{"Persona 3 Reload. Press any button."};
 inline constexpr Tr kTitlePressAnyAstrea{"Persona 3 Reload, Episode Aigis. Press any button."};
+inline constexpr Tr kTitleClassroom{
+    "A huge white moon fills the classroom window behind you. You stand with your hands in your pockets, "
+    "a bright blue silhouette with a red armband. As the title menu opens, more blue figures appear among "
+    "the desks. A girl sits sideways at the front left. A boy in a cap leans forward on the right. "
+    "Even the dog wears a red armband."};
+inline constexpr Tr kTitleDaylight{
+    "White clouds fill a bright blue sky beyond the classroom windows. Pink petals drift past. "
+    "As the title menu opens, sunlight falls across rows of empty desks. On a desk by the window lies "
+    "an Evoker beside a red armband that hangs over the edge."};
+inline constexpr Tr kTitleLounge{
+    "In the dark blue dorm lounge, you stand before the glass doors, a bright blue silhouette with a red armband. "
+    "A glowing butterfly flutters between your hands. As the title menu opens, the others come into view around "
+    "the sofas, all in shades of blue with red armbands. Koromaru lies on the floor to the left."};
+inline constexpr Tr kTitleDorm{
+    "Sunlight glints off the tall windows of Iwatodai Dorm. White bands run across the red brick between "
+    "floors. A leafy tree stands to the right. As the title menu opens, the view moves down the building "
+    "to the front steps. The wooden double doors are closed. A gold plaque hangs beside them."};
 inline constexpr Tr kTitleOpening{"Opening movie. Press any button to skip."};
 // The title menu's credits (Z or L1 on the title menu).
 inline constexpr Hint kCreditsRolling{"Credits. Tab twice skips them.", "Credits. The Menu button twice skips them."};

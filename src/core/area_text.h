@@ -19,6 +19,8 @@ struct Scene {
   bool christmas_tree = false;   // the dorm lounge's tree is up (an object the game shows in December)
 };
 
+// A battle with its own description takes precedence over the field behind it.
+bool battlefield(Scene& s, const std::vector<std::string>& levels);
 // With no field hit actors, identify the set by its visible scenery.
 void resolve_levels(Scene& s, const std::vector<std::string>& levels);
 std::string room_title(const Scene& s);   // a room without a place banner, for the status key

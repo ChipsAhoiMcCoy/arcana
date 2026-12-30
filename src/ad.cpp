@@ -350,11 +350,12 @@ core::HeardCues& heard() {
   return *h;
 }
 // A 3D scene's cue was heard: recorded (once).
-void mark_heard(const Scene& s, int cue) {
-  if (cue < 0 || cue >= (int)s.heard_ids.size()) return;
-  const std::string& id = s.heard_ids[cue];
+void mark_heard(const std::string& id) {
   if (!heard().add(id)) return;
   if (FILE* f = _wfopen(heard_file().c_str(), L"ab")) { fprintf(f, "%s\n", id.c_str()); fclose(f); }
+}
+void mark_heard(const Scene& s, int cue) {
+  if (cue >= 0 && cue < (int)s.heard_ids.size()) mark_heard(s.heard_ids[cue]);
 }
 
 // decode false: the descriptions go to the screen reader, as text; no clip is decoded.
@@ -684,14 +685,41 @@ void hold_source(bool on) {
   }
 }
 
-void open_box(int cue) {
-  g_box = cue;
+std::string g_title_id, g_title_text;
+
+void start_prompt() {
   g_box_go = false;
   g_box_ended = false;
   g_box_spoke = false;
   g_box_auto_ms = 0;
   g_box_time = -1;
   g_box_pad = pad_a() != 0;   // an A still down from the last message is not this box's press
+}
+
+bool prompt_pressed() {
+  const bool a = pad_a() != 0;
+  if (a && !g_box_pad) g_box_go = true;
+  g_box_pad = a;
+  return g_box_go;
+}
+
+void end_cue(bool reader, bool started, bool finished) {
+  if (g_box_ended || voice::playing()) return;
+  const bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
+  if (reader) {
+    const int sp = speech::speaking();
+    if (sp == 1) g_box_spoke = true;
+    finished = started && (next || sp == -1 || (sp == 0 && g_box_spoke));
+  }
+  if (!finished) return;
+  g_box_ended = true;
+  if (next) speech::speak(strings::kNext.c_str(), speech::Follow);
+  else voice::play_end_sound();
+}
+
+void open_box(int cue) {
+  g_box = cue;
+  start_prompt();
   // Over a battle line's window that waits for the player, the press that goes on is the window's too: it reaches
   // the game, so one press closes both, as one press turns a page.
   const msg::Current w = msg::current();
@@ -722,9 +750,31 @@ void close_box(bool resume, bool cut = true) {
 }  // namespace
 
 bool holding() { return g_box >= 0 || g_releasing; }
-bool box_up() { return g_box >= 0; }
+bool title_up() { return !g_title_id.empty(); }
+bool box_up() { return g_box >= 0 || title_up(); }
+
+bool begin_title(const char* english) {
+  if (!*english || box_up() || settings::get(settings::SceneDescription) == settings::SceneOff) return false;
+  if (heard().heard("Title", english)) return false;
+  g_title_id = core::HeardCues::id("Title", english);
+  g_title_text = core::lang::tr(english);
+  start_prompt();
+  input::set_swallow_prompt(a_mask());
+  msg::remember_line(g_title_text);
+  speech::speak(g_title_text, speech::Callout, speech::Protected);
+  return true;
+}
+
+void cancel_title() {
+  if (!title_up()) return;
+  input::set_swallow_prompt(0);
+  g_title_id.clear();
+  g_title_text.clear();
+  g_box_go = false;
+}
+
 bool extended_event() { return g_atom_movie && g_movie_sequence.valid(); }
-bool movie_box_up() { return box_up() && g_key.starts_with("MS_"); }
+bool movie_box_up() { return g_box >= 0 && g_key.starts_with("MS_"); }
 
 std::string scene_description() {
   if (!g_scene) return {};
@@ -737,6 +787,10 @@ std::string scene_description() {
 }
 
 bool repeat_box() {
+  if (title_up()) {
+    speech::speak(g_title_text, speech::Player, speech::Protected);
+    return true;
+  }
   std::shared_ptr<Scene> s = g_scene;
   if (g_box < 0 || !s || g_box >= (int)s->texts.size()) return false;
   if (g_mode == settings::DescReader || !s->pcm[g_box]) {
@@ -760,6 +814,7 @@ void unload() {
   hooks::run_on_game_thread([] {
     g_unloading = true;
     fade::stop();
+    cancel_title();
     close_box(true);
     hold_categories(0);
     keys::set_prompt(nullptr);
@@ -835,6 +890,15 @@ bool tick_scene();
 
 void tick() {
   if (g_unloading) return;   // unload set the sound back: nothing more of ours plays or dips
+  if (title_up()) {
+    if (prompt_pressed()) {
+      mark_heard(g_title_id);
+      speech::stop();
+      cancel_title();
+      screens::cursor_sound(9);
+    } else end_cue(true, true, false);
+    return;
+  }
   test_tick();
   const bool duck = tick_scene();
   if (g_atom_movie) {
@@ -1015,10 +1079,7 @@ bool tick_scene() {
       sc.paused = false;
     } else {
       if (g_box_time < 0 && c.paused) g_box_time = c.time;
-      const bool a = pad_a() != 0;
-      if (a && !g_box_pad) g_box_go = true;
-      g_box_pad = a;
-      const bool pressed = g_box_go;
+      const bool pressed = prompt_pressed();
       // A box put up before its cue (a Theurgy's, at its load) has nothing of its own said yet: no Auto, no end cue.
       const bool started = g_sched.state(g_box) != sched::State::Pending;
       bool by_auto = false;
@@ -1052,22 +1113,7 @@ bool tick_scene() {
         // "Next" or the chosen sound; none under Auto, which goes on by itself. The narrator: once its clip ended.
         // The screen reader: "Next" is speech, queued behind the description at once; a sound waits until the reader
         // has reported it under way and then quiet (one that cannot tell, NVDA: at once).
-        if (!pages && !g_box_ended && !msg::auto_on() && !voice::playing()) {
-          const bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
-          bool said = false;
-          if (reader) {
-            const int sp = speech::speaking();
-            if (sp == 1) g_box_spoke = true;
-            said = started && (next || sp == -1 || (sp == 0 && g_box_spoke));
-          } else {
-            said = ours && n.ended;
-          }
-          if (said) {
-            g_box_ended = true;
-            if (next) speech::speak(strings::kNext.c_str(), speech::Follow);
-            else voice::play_end_sound();
-          }
-        }
+        if (!pages && !msg::auto_on()) end_cue(reader, started, ours && n.ended);
       }
     }
   }
@@ -1123,7 +1169,7 @@ void register_routes() {
   install_theurgy_gate();
   keys::set_prompt([](uint32_t vk, bool repeat) {
     if (g_box >= 0 && g_battle && vk == VK_TAB) return true;   // no battle menu behind a held battle scene (open_box)
-    if (g_box < 0 || (vk != VK_RETURN && vk != VK_SPACE)) return false;
+    if (!box_up() || (vk != VK_RETURN && vk != VK_SPACE)) return false;
     if (!repeat) g_box_go = true;
     // over a battle line's waiting window the press goes on to it too (open_box), while that window is still up (a
     // battle line in its forced mode closes itself once said)
@@ -1175,7 +1221,7 @@ void register_routes() {
   }, "Outer sequence time, pause, held categories, dip and BGM, SE, event and battle levels");
   // /ad/box: the description box up (its cue) or -1: the dev flows press Enter on it as on a message page.
   dev::route("/ad/box", [](const dev::Request&, int&) {
-    return dev::on_game([] { return std::format("box={}\n", g_box); });
+    return dev::on_game([] { return std::format("box={}\n", title_up() ? 0 : g_box); });
   }, "the scene description box's cue, or -1 (dev flows press Enter on it)");
   dev::route("/ad/status", [](const dev::Request&, int&) {
     return dev::on_game([] {

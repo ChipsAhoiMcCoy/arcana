@@ -522,6 +522,16 @@ const Entry kEntries[] = {
 {.name = "Tartarus",
  .base = "Tartarus, the tower of the Dark Hour. A maze of corridors that reshapes itself every night: dark blue "
          "stone walls over checkered floors edged with green, where Shadows roam.", .dark_only = true},
+// Battlefields, identified by the visible LV_BF scenery. The field banner still names the last floor.
+{.major = 310, .minor = 201,
+ .base = "The top of Tartarus. You and your friends stand on a broad round platform. Bright lines cross the "
+         "green floor under your feet. Tall black pillars ring the edge, each topped by a bird with its wings "
+         "spread. Straight ahead, an enormous yellow full moon fills the sky behind the four wings. Green "
+         "clouds stretch away on either side.", .dark_only = true},
+{.major = 310, .minor = 202,
+ .base = "At the core. You stand alone on a rough stone platform lit gold from above. Jagged blue crystals "
+         "jut up around the edge. Beyond them, huge blocks of dark blue stone hang at every angle in the blackness. "
+         "High in front of you, the golden egg shines through a web of white arms.", .dark_only = true},
 // ---- Episode Aigis: the Abyss of Time ----
 {.major = 401, .minor = 102, .name = "Desert of Doors",
  .base = "The Desert of Doors, at the bottom of the Abyss of Time. An endless expanse of pale golden sand, rippled "

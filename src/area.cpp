@@ -172,7 +172,7 @@ void install() {
       static const char* lights[] = {"day", "evening", "night", "dark hour"};
       std::string out = std::format("ids {} {} name '{}' date {}/{} light {} z {:.0f} floor {} tree {}\n", s.major, s.minor, s.name,
                                     s.month, s.day, lights[(int)s.light], me.z, s.floor, s.christmas_tree);
-      for (auto& l : levels) if (l.starts_with("LV_F")) out += "  " + l + "\n";
+      for (auto& l : levels) if (l.starts_with("LV_F") || l.starts_with("LV_BF") || l.starts_with("LV_Title")) out += "  " + l + "\n";
       return out + ca::describe(s) + "\n";
     });
   }, "the area key's scene (ids, light, storey, visible levels) and its description");

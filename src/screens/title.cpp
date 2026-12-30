@@ -4,6 +4,10 @@
 // the last index at UTitleStateSelect +0xa0 (3 with the Episode Aigis DLC installed).
 #include "screens/menu.h"
 #include "screens/util.h"
+#include "ad.h"
+#include "core/title_art.h"
+#include "hooks.h"
+#include "world.h"
 #include "bmdfile.h"
 #include "core/strings.h"
 #include "core/text_clean.h"
@@ -68,6 +72,12 @@ static void hold_notice(UObject* s, bool caution, UObject* actor, bool& pressed)
   for (auto& r : datatable_rows(t)) *(float*)(r.data + off) = 0.0f;
 }
 
+// Both PressWait updates (0x1556cf0 and 0x15571c0) ask the same any-button
+// predicate, even for mouse clicks. Keep the title up while the description
+// owns confirm. Its idle clock at +0x40 would otherwise restart the movie.
+static bool (*g_any_button)(UObject*);
+static bool title_button(UObject* state) { return !ad::title_up() && g_any_button(state); }
+
 class TitleScreen : public Screen {
   std::string state_;
   int cursor_ = -1;
@@ -79,10 +89,12 @@ class TitleScreen : public Screen {
   bool active() override { return title_state_obj() != nullptr; }
   // Entering again reads the state again (after a message window).
   void enter() override { state_.clear(); cursor_ = -1; }
+  void leave() override { ad::cancel_title(); }
   void tick() override {
     UObject* s = title_state_obj();
     std::string st = title_state(s);
     if (st != state_) {
+      ad::cancel_title();
       state_ = st;
       cursor_ = -1;
       notice_pressed_ = false;
@@ -104,8 +116,16 @@ class TitleScreen : public Screen {
     // takes no key until it ends (ATitleActor +0x3da, inside CurvePressAnyButtonBlueRect, cleared on the way in), 2.7 s
     // after the state starts; the line used to come with the state, and a key pressed on hearing it did nothing
     // (measured and read from both states' tick, 2026-10-29). cursor_ 1 = said.
-    if ((st == "PressWait" || st == "PressWait_Astrea") && cursor_ < 0 && *((uint8_t*)s + 0x4c) &&
+    if ((st == "PressWait" || st == "PressWait_Astrea") && cursor_ != 1 && *((uint8_t*)s + 0x4c) &&
         *((uint8_t*)g_title_actor().get() + 0x3da)) {
+      if (cursor_ < 0 && g_any_button) {
+        cursor_ = 0;
+        ad::begin_title(core::title_art(st == "PressWait_Astrea", world::visible_levels()).en);
+      }
+      if (ad::title_up()) {
+        *(float*)((uint8_t*)s + 0x40) = 0;
+        return;
+      }
       screens::set_keys(strings::kPressAnyKey);
       speech::speak(st == "PressWait" ? strings::kTitlePressAny.c_str() : strings::kTitlePressAnyAstrea.c_str(), speech::Game);   // _Astrea: Episode Aigis
       cursor_ = 1;
@@ -204,7 +224,13 @@ class DifficultyScreen : public MenuScreen {
   }
 };
 
-std::unique_ptr<Screen> make_title() { return std::make_unique<TitleScreen>(); }
+std::unique_ptr<Screen> make_title() {
+  if (ue::known_build()) {
+    g_any_button = (decltype(g_any_button))(scan::exe_base() + 0x154a5b0);
+    if (!hooks::attach((void**)&g_any_button, (void*)title_button, "Title any button")) g_any_button = nullptr;
+  }
+  return std::make_unique<TitleScreen>();
+}
 std::unique_ptr<Screen> make_title_menu() { return std::make_unique<TitleMenuScreen>(); }
 std::unique_ptr<Screen> make_difficulty() { return std::make_unique<DifficultyScreen>(); }
 }  // namespace p3a::screens
