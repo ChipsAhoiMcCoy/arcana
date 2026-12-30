@@ -625,6 +625,7 @@ inline constexpr Tr kCatSoundTest{"Sound test"};
 // What each setting does: read with its row, after the position.
 inline constexpr Tr kHelpWallTones{"A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all."};
 inline constexpr Tr kHelpSonar{"Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it."};
+inline constexpr Tr kHelpClassicSonar{"Use the original rhythm. Distant points sound less often and more quietly."};
 inline constexpr Tr kHelpSonarScope{"Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance."};
 inline constexpr Tr kHelpSonarRange{"How far away a thing can be and still sound."};
 inline constexpr Tr kHelpSonarKind{"Whether this kind of thing sounds. Changing it plays its sound."};
@@ -653,7 +654,6 @@ inline constexpr Tr kHelpVoicedLines{"What the screen reader does with a line th
 inline constexpr Tr kHelpReadFieldVoices{"Reads aloud the voiced lines of Fuuka and the party while you explore, such as in Tartarus and before a full moon's battle, even though their voice plays: for a translation of Japanese voices. Off, they follow Voiced dialogue. Lines in battle are not read either way."};
 inline constexpr Tr kHelpVoiceEndSound{"What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing."};
 inline constexpr Tr kHelpSubtitles{"The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way."};
-inline constexpr Tr kHelpReadEmoji{"Read each emoji by name, including repeats. Turn off to skip all emoji."};
 inline constexpr Tr kHelpAudioDescription{"What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader."};
 inline constexpr Tr kHelpTheurgyDescription{"A Theurgy's scene in battle waits on its first moment while your screen reader reads a description of all of it; Enter, Space or A plays it."};
 inline constexpr Tr kSetExtendedMovies{"Extended movie descriptions"};
@@ -706,6 +706,7 @@ inline constexpr SoundTest kSoundTests[] = {
 };
 inline constexpr Tr kSetWallTones{"Wall tones"};
 inline constexpr Tr kSetSonar{"Sonar"};
+inline constexpr Tr kSetClassicSonar{"Classic sonar"};
 inline constexpr Tr kSetSonarScope{"Plays"};
 inline constexpr Tr kScopeAll{"everything nearby"};
 inline constexpr Tr kScopeCategory{"the list's category only"};
@@ -749,7 +750,6 @@ inline constexpr Tr kVoicedSilent{"not read, the voice plays alone"};
 inline constexpr Tr kSetVoiceEndSound{"When a line ends"};
 inline constexpr Tr kSetReadFieldVoices{"Read voiced exploring lines"};
 inline constexpr Tr kSetSubtitles{"Read subtitles"};
-inline constexpr Tr kSetReadEmoji{"Read emoji"};
 inline constexpr Tr kSetAudioDescription{"Movies"};
 inline constexpr Tr kSetTheurgyDescription{"Theurgies"};
 inline constexpr Tr kSetSceneDescription{"3D scenes"};

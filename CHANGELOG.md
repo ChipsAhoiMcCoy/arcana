@@ -4,14 +4,16 @@
 
 ### Added
 
+- Turn on Classic sonar under Sonar in F2 to bring back the rhythm, volume at different distances and right-stick behavior from Arcana 0.13.0. Shadow warnings stay audible in both modes.
 - With 3D scenes enabled, Arcana describes all four title screen designs, with details about the classroom silhouettes, the sunlight and shadows, and the group around the sofas in the dorm lounge. Each description plays once. Press Enter, Space or A to continue to the usual title prompt.
 
 ### Changed
 
+- Arcana always reads emoji by name in messages and dialogue, including repeats. The Read emoji setting is gone.
 - New settings default to suppressing repeated 3D descriptions, including Theurgies. Existing settings stay as you chose them.
 - Area descriptions use fixed landmarks without assuming you've just arrived or are standing in a particular spot. This applies during dialogue and exploration in all supported languages. The Velvet Room and several other places have more detail.
-- Distant sonar points, Shadow growls and the edge of a Shadow's sight are easier to hear. Passing close to a point turns down other sonar sounds more gently.
-- Sonar now uses Grim Dark's staggered rhythm. Pings speed up most over the last few meters and repeat about seven times a second within 2 meters. Nearby points start at different times so you can hear them separately. The rhythm follows you while you move with the right stick held.
+- Shadow growls and the edge of a Shadow's sight are easier to hear. With Classic sonar off, distant points are louder and passing close to a point turns down other sonar sounds more gently.
+- Sonar now uses Grim Dark's staggered rhythm by default. Pings speed up most over the last few meters and repeat about seven times a second within 2 meters. Nearby points start at different times so you can hear them separately. The rhythm follows you while you move with the right stick held.
 
 ### Fixed
 
@@ -37,7 +39,7 @@
 - A pickup drawn several times as it slides into view is announced once.
 - Spirit Drain and Soul Drain now announce SP lost and recovered. The casting cost stays out of the hit announcement. You also hear “Drain” when the attacker absorbs a reflected hit.
 - In battle submenus, both triggers plus the D-pad read party members and both triggers plus A reads the navigator's SP. Releasing the triggers first keeps the cursor in place.
-- Focusing a point with the right stick keeps its sonar rhythm through the route ping and when you let go. Other points go quiet while you hold the stick.
+- With Classic sonar off, focusing a point with the right stick keeps its sonar rhythm through the route ping and when you let go. Other points go quiet while you hold the stick.
 - Shadow warnings keep playing while you focus on a point with the list or the right stick.
 - Arcana prepares field sounds before exploring and reuses its object index when a reader first asks for a class, reducing work on the game thread.
 

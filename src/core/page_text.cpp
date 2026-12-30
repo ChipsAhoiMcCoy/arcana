@@ -90,7 +90,7 @@ std::string finish_icons(std::string out, bool pad, bool battle) {
   return t;
 }
 
-std::string clean_message(std::string_view page, bool read_emoji) {
+std::string clean_message(std::string_view page) {
   size_t at = page.find(kIconEmoji);
   if (at == std::string_view::npos) return clean_text(page);
   std::string out;
@@ -100,12 +100,10 @@ std::string clean_message(std::string_view page, bool read_emoji) {
     if (!page.empty() && is_emoji((unsigned char)page.front())) {
       int id = (unsigned char)page.front();
       page.remove_prefix(1);
-      if (read_emoji) {
-        // Consecutive emoji have no spaces in the game. Give each its own word, even in an emoji-only title.
-        out += ' ';
-        out += strings::kEmojiNames[id - kFirstEmoji].c_str();
-        out += ' ';
-      }
+      // Consecutive emoji have no spaces in the game. Give each its own word, even in an emoji-only title.
+      out += ' ';
+      out += strings::kEmojiNames[id - kFirstEmoji].c_str();
+      out += ' ';
     }
     at = page.find(kIconEmoji);
   }

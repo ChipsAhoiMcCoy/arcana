@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	Yuka
 Up and down choose, A goes, X town info, B back to the map.	Yukarı ve aşağı seçer, A gider, X şehir bilgisi, B haritaya döner.
 Mail	Mesajlar
 new	yeni
-Read emoji	Emojileri oku
-Read each emoji by name, including repeats. Turn off to skip all emoji.	Tekrarlananlar dahil her emojinin adını okur. Tüm emojileri atlamak için bu seçeneği kapat.
 heart	kalp
 broken heart	kırık kalp
 kiss mark	öpücük izi
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	Solundaki bir duvarın duvar tonu.
 Controller layer	Kontrolcü katmanı
 Both triggers are held: the mod's controller layer is open.	İki tetik de basılı: modun kontrolcü katmanı açık.
 Wall tones	Duvar tonları
+Classic sonar	Klasik sonar
+Use the original rhythm. Distant points sound less often and more quietly.	Eski ritmi kullanır. Uzaktaki noktaların sesi daha seyrek ve daha kısık duyulur.
 Plays	Çalınanlar
 everything nearby	yakındaki her şey
 the list's category only	yalnızca listenin kategorisi

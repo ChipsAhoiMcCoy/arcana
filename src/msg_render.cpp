@@ -6,7 +6,6 @@
 #include "core/text_clean.h"
 #include "core/strings.h"
 #include "screens/screen.h"
-#include "settings.h"
 #include "log.h"
 #include "seh.h"
 #include <climits>
@@ -105,7 +104,7 @@ std::string page_string(void* page, std::string* emoji_source) {
     out = take_fstring(s);
   });
   if (emoji_source && out.find(core::kIconEmoji) != std::string::npos) *emoji_source = out;
-  out = core::clean_message(out, settings::on(settings::ReadEmoji));
+  out = core::clean_message(out);
   if (first && !out.empty()) {
     std::string list;
     guarded([&] { list = as_list(first, out); });
@@ -126,7 +125,7 @@ static std::string line_text(void* line) {
     g_page_to_string(&s, line);
     out = take_fstring(s);
   });
-  return core::clean_message(out, settings::on(settings::ReadEmoji));
+  return core::clean_message(out);
 }
 std::vector<std::string> choices_of(UObject* sel) {
   std::vector<std::string> out;

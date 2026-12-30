@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	Strz
 Up and down choose, A goes, X town info, B back to the map.	Góra i dół wybierają, A przenosi, X informacje o mieście, B wraca do mapy.
 Mail	Poczta
 new	nowa
-Read emoji	Czytaj emoji
-Read each emoji by name, including repeats. Turn off to skip all emoji.	Odczytuje nazwę każdego emoji, także gdy się powtarza. Wyłącz tę opcję, aby pomijać wszystkie emoji.
 heart	serce
 broken heart	złamane serce
 kiss mark	ślad pocałunku
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	Ton ściany po twojej lewej.
 Controller layer	Warstwa kontrolera
 Both triggers are held: the mod's controller layer is open.	Oba spusty są wciśnięte: warstwa kontrolera moda jest otwarta.
 Wall tones	Tony ścian
+Classic sonar	Klasyczny sonar
+Use the original rhythm. Distant points sound less often and more quietly.	Przywraca pierwotny rytm. Odległe punkty słychać rzadziej i ciszej.
 Plays	Odtwarza
 everything nearby	wszystko w pobliżu
 the list's category only	tylko kategorię listy

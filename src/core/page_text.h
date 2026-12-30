@@ -44,9 +44,9 @@ inline constexpr char kIconByPlace = '\x02';
 inline constexpr char kIconGlyph = '\x01';
 std::string finish_icons(std::string page, bool pad, bool battle);
 
-// Keep emoji as id pairs through finish_icons so a cached message can follow the current setting and language.
+// Keep emoji as id pairs through finish_icons so a cached message can follow the current language.
 inline constexpr char kIconEmoji = '\x03';
-std::string clean_message(std::string_view page, bool read_emoji);
+std::string clean_message(std::string_view page);
 
 // A page whose rows are a list of names ("P4G EX BGM Set" / "P5R EX BGM Set" / ...), joined with commas; "" when it
 // is not one. Rows are cleaned and empty ones dropped; a list has two rows or more, no punctuation in any, and every

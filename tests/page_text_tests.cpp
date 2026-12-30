@@ -92,7 +92,7 @@ TEST_CASE("finish_icons names a button from its own sentence") {
   std::string accent = std::string("Caf\xC3\xA9: open the menu with ") + kIconByPlace + (char)112;
   CHECK(finish_icons(accent, false, false) == "Caf\xC3\xA9: open the menu with Tab");
 }
-TEST_CASE("message emoji follow the setting independently of real buttons") {
+TEST_CASE("message emoji are always named alongside keyboard and controller buttons") {
   using namespace p3a::core;
   std::string page = "Win! ";
   CHECK(append_icon(page, 146));   // Game Parade
@@ -103,31 +103,26 @@ TEST_CASE("message emoji follow the setting independently of real buttons") {
   page += " to play.";
   const auto keyboard = finish_icons(page, false, false);
   const auto pad = finish_icons(page, true, false);
-  CHECK(clean_message(keyboard, true) == "Win! star Have fun smiling face with friends! Press Space to play.");
-  CHECK(clean_message(keyboard, false) == "Win! Have fun with friends! Press Space to play.");
-  CHECK(clean_message(pad, true) == "Win! star Have fun smiling face with friends! Press A to play.");
-  CHECK(clean_message(pad, false) == "Win! Have fun with friends! Press A to play.");
+  CHECK(clean_message(keyboard) == "Win! star Have fun smiling face with friends! Press Space to play.");
+  CHECK(clean_message(pad) == "Win! star Have fun smiling face with friends! Press A to play.");
 }
 TEST_CASE("message emoji keep their order and repetitions, including emoji-only subjects") {
   using namespace p3a::core;
   std::string stars;
   for (int i = 0; i < 3; ++i) CHECK(append_icon(stars, 146));
   auto title = finish_icons(stars + " GAMES " + stars, false, false);
-  CHECK(clean_message(title, true) == "star star star GAMES star star star");
-  CHECK(clean_message(title, false) == "GAMES");
+  CHECK(clean_message(title) == "star star star GAMES star star star");
   std::string icons;
   for (int id = 132; id <= 158; ++id) CHECK(append_icon(icons, id));
-  CHECK(clean_message(icons, true) == "heart broken heart kiss mark up arrow thumbs up smiling face worried face with sweat "
+  CHECK(clean_message(icons) == "heart broken heart kiss mark up arrow thumbs up smiling face worried face with sweat "
         "surprised face sun cloud umbrella lightning bolt snowman rainbow star full moon crescent moon hamburger cup of coffee "
         "movie camera pill mail envelope gift yen sign house dog face cat face");
-  CHECK(clean_message(icons, false).empty());
   std::string text = "Here's a ";
   CHECK(append_icon(text, 154));
   text += "!";
   CHECK(append_icon(text, 158));
-  CHECK(clean_message(text, true) == "Here's a gift! cat face");
-  CHECK(clean_message(text, false) == "Here's a!");
-  CHECK(clean_message(text + kIconEmoji, true) == "Here's a gift! cat face");
+  CHECK(clean_message(text) == "Here's a gift! cat face");
+  CHECK(clean_message(text + kIconEmoji) == "Here's a gift! cat face");
 }
 TEST_CASE("finish_icons: an icon with no name") {
   using p3a::core::finish_icons;

@@ -34,8 +34,10 @@ SpatialCue spatial_cue(float east, float north, float pan_width, int sample_rate
   return c;
 }
 
-float distance_gain(float dist_m) {
-  return std::max(kMinGain, std::sqrt(kRefDistanceM / (kRefDistanceM + std::max(dist_m, 0.0f))));
+float distance_gain(float dist_m, Falloff curve) {
+  if (curve == Falloff::None) return 1.0f;
+  const float gain = kRefDistanceM / (kRefDistanceM + std::max(dist_m, 0.0f));
+  return std::max(kMinGain, curve == Falloff::Classic ? gain : std::sqrt(gain));
 }
 
 void spatial_pan_gains(float pan, float& left, float& right) {

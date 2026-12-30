@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	위�
 Up and down choose, A goes, X town info, B back to the map.	위아래 선택, A 이동, X 마을 정보, B 지도로 돌아가기.
 Mail	메시지
 new	새 메시지
-Read emoji	이모지 읽기
-Read each emoji by name, including repeats. Turn off to skip all emoji.	반복되는 이모지까지 하나씩 이름을 읽습니다. 끄면 모든 이모지를 건너뜁니다.
 heart	하트
 broken heart	깨진 하트
 kiss mark	입술 자국
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	왼쪽에 있는 벽의 벽 음.
 Controller layer	컨트롤러 레이어
 Both triggers are held: the mod's controller layer is open.	양쪽 트리거를 누르고 있습니다: 모드의 컨트롤러 레이어가 열려 있습니다.
 Wall tones	벽 음
+Classic sonar	클래식 소나
+Use the original rhythm. Distant points sound less often and more quietly.	이전 리듬을 사용합니다. 먼 지점의 소리는 더 긴 간격으로 더 작게 들립니다.
 Plays	재생 대상
 everything nearby	주변의 모든 것
 the list's category only	목록의 분류만

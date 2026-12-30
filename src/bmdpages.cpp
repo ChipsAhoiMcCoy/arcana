@@ -2,7 +2,6 @@
 // later pages from, and what screens ask for ("which help line appeared since the cursor moved").
 #include "msg.h"
 #include "core/page_text.h"
-#include "settings.h"
 #include "devserver.h"
 #include "hooks.h"
 #include "log.h"
@@ -40,7 +39,7 @@ struct LivePage {
   void* layout = nullptr;
   void* line = nullptr;
   uint64_t seq = 0, built_frame = 0, file = 0;
-  std::string emoji_source;   // Mail is laid out once when the inbox opens, before the player may toggle emoji.
+  std::string emoji_source;   // Mail is laid out once when the inbox opens, so keep emoji IDs for language changes.
 };
 static std::map<std::pair<void*, void*>, LivePage> g_live;
 // Which message file a buffer holds now: its header (size, dialog count) and dialog table hashed. A buffer's address
@@ -146,7 +145,7 @@ std::vector<Created> pages_of(const void* buf) {
   std::vector<Created> out;
   for (auto& [k, v] : g_live) {
     if (k.first != buf || v.file != file) continue;
-    std::string text = v.emoji_source.empty() ? v.text : core::clean_message(v.emoji_source, settings::on(settings::ReadEmoji));
+    std::string text = v.emoji_source.empty() ? v.text : core::clean_message(v.emoji_source);
     if (!text.empty()) out.push_back(Created{v.seq, v.first_ms, v.wrapper, v.dialog, v.page, std::move(text), k.first, k.second});
   }
   return out;

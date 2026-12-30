@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	上�
 Up and down choose, A goes, X town info, B back to the map.	上下選擇，A 前往，X 城鎮資訊，B 返回地圖。
 Mail	訊息
 new	新
-Read emoji	朗讀表情符號
-Read each emoji by name, including repeats. Turn off to skip all emoji.	逐一朗讀表情符號的名稱，包含重複的表情符號。關閉後會略過所有表情符號。
 heart	愛心
 broken heart	碎心
 kiss mark	唇印
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	左方牆壁的牆壁音調。
 Controller layer	控制器層
 Both triggers are held: the mod's controller layer is open.	正按住兩個扳機鍵：模組的控制器層已開啟。
 Wall tones	牆壁音調
+Classic sonar	經典聲納
+Use the original rhythm. Distant points sound less often and more quietly.	使用原來的節奏。遠處的興趣點發聲間隔更長，音量更小。
 Plays	播放範圍
 everything nearby	附近的全部
 the list's category only	只有列表的類別

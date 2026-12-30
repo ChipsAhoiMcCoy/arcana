@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	Flè
 Up and down choose, A goes, X town info, B back to the map.	Haut et bas pour choisir, A pour y aller, X infos du quartier, B retour à la carte.
 Mail	Courrier
 new	nouveau
-Read emoji	Lire les émojis
-Read each emoji by name, including repeats. Turn off to skip all emoji.	Lit le nom de chaque émoji, même s’il se répète. Désactivez cette option pour ignorer tous les émojis.
 heart	cœur
 broken heart	cœur brisé
 kiss mark	trace de baiser
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	Le son de mur pour un mur à votre gauche
 Controller layer	Couche manette
 Both triggers are held: the mod's controller layer is open.	Les deux gâchettes sont maintenues : la couche manette du mod est ouverte.
 Wall tones	Sons des murs
+Classic sonar	Sonar classique
+Use the original rhythm. Distant points sound less often and more quietly.	Utilise le rythme d’origine. Les points éloignés sonnent moins souvent et moins fort.
 Plays	Joue
 everything nearby	tout ce qui est proche
 the list's category only	seulement la catégorie de la liste

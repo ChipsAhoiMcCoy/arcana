@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	上�
 Up and down choose, A goes, X town info, B back to the map.	上下で選択、Aで移動、Xで街の情報、Bでマップに戻ります。
 Mail	メール
 new	新着
-Read emoji	絵文字を読み上げる
-Read each emoji by name, including repeats. Turn off to skip all emoji.	繰り返しも含めて、絵文字の名前を一つずつ読み上げます。オフにするとすべての絵文字を飛ばします。
 heart	ハート
 broken heart	割れたハート
 kiss mark	キスマーク
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	左側の壁の音。
 Controller layer	コントローラーレイヤー
 Both triggers are held: the mod's controller layer is open.	両トリガーを押しています：MODのコントローラーレイヤーが開いています。
 Wall tones	壁の音
+Classic sonar	クラシックソナー
+Use the original rhythm. Distant points sound less often and more quietly.	以前のリズムに戻します。遠くの地点ほど、音の間隔が長くなり、音量も小さくなります。
 Plays	鳴らす対象
 everything nearby	近くのすべて
 the list's category only	リストのカテゴリのみ

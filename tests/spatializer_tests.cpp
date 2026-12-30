@@ -32,6 +32,15 @@ TEST_CASE("spatial_cue: within the pan width the sideways offset itself pans") {
   CHECK(c.pan == doctest::Approx(std::pow(1.0f / 3.0f, 0.82f)).epsilon(0.01));
 }
 
+TEST_CASE("Classic sonar halves the level at the reference distance without changing other cues") {
+  CHECK(distance_gain(0, Falloff::Classic) == 1);
+  CHECK(distance_gain(kRefDistanceM, Falloff::Classic) == doctest::Approx(0.5f));
+  CHECK(distance_gain(9.144f, Falloff::Classic) == doctest::Approx(0.25f));
+  CHECK(distance_gain(1000, Falloff::Classic) == doctest::Approx(0.08f));
+  CHECK(distance_gain(9.144f, Falloff::None) == 1);
+  CHECK(distance_gain(9.144f) == doctest::Approx(0.5f));
+}
+
 TEST_CASE("distance_gain: audible at the limits of sonar and Shadow range") {
   CHECK(distance_gain(-1) == 1);
   CHECK(distance_gain(0) == 1);

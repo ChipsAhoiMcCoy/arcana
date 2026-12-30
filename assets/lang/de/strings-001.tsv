@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	Pfei
 Up and down choose, A goes, X town info, B back to the map.	Hoch und runter wählen, A geht hin, X Stadtinfo, B zurück zur Karte.
 Mail	Mail
 new	neu
-Read emoji	Emojis vorlesen
-Read each emoji by name, including repeats. Turn off to skip all emoji.	Liest den Namen jedes Emojis vor, auch bei Wiederholungen. Schalte diese Option aus, um alle Emojis zu überspringen.
 heart	Herz
 broken heart	gebrochenes Herz
 kiss mark	Kussmund
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	Der Wandton für eine Wand links von dir.
 Controller layer	Controller-Ebene
 Both triggers are held: the mod's controller layer is open.	Beide Trigger sind gehalten: Die Controller-Ebene der Mod ist offen.
 Wall tones	Wandtöne
+Classic sonar	Klassisches Sonar
+Use the original rhythm. Distant points sound less often and more quietly.	Verwende den ursprünglichen Rhythmus. Weiter entfernte Punkte erklingen seltener und leiser.
 Plays	Spielt ab
 everything nearby	alles in der Nähe
 the list's category only	nur die Kategorie der Liste

@@ -29,7 +29,8 @@ SpatialCue spatial_cue(float east, float north, float pan_width, int sample_rate
 inline constexpr float kPanWidthM = 3.048f;
 inline constexpr float kRefDistanceM = 3.048f;
 inline constexpr float kMinGain = 0.08f;
-float distance_gain(float dist_m);
+enum class Falloff { None, Standard, Classic };
+float distance_gain(float dist_m, Falloff curve = Falloff::Standard);
 // Stereo gains for a pan: constant power, the level difference capped at 12 dB, centre 0.707 / 0.707.
 void spatial_pan_gains(float pan, float& left, float& right);
 

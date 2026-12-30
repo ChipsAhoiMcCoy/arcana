@@ -91,6 +91,7 @@ bool g_focus_layer = false;      // the list's choice with the controller's laye
 bool g_focus_stick = false;      // the right stick is on a direction
 FVector g_focus_from{};          // where the hero was at the list's choice
 double g_focus_last = 0;        // previous pulse, or zero until the route ping finishes
+double g_focus_next = 0;        // Classic fixes the next interval at the start of each pulse
 constexpr ULONGLONG kFocusMs = 3000;
 constexpr float kFocusWalkM = 1.0f;          // the hero walked this far from the choice: the field comes back
 std::vector<Source> g_sources;
@@ -160,18 +161,27 @@ Voice voice(int kind, const audio::Spot& at) {
   return v;
 }
 
+core::Falloff falloff() {
+  return g_field.params().classic ? core::Falloff::Classic : core::Falloff::Standard;
+}
+
+// Classic recalculates the next beat as the player moves, up to one frame ahead.
+double horizon_s() {
+  return g_field.params().classic ? audio::tick_interval_s() : audio::schedule_horizon_s();
+}
+
 float range_m() { return (float)settings::get(settings::SonarRange); }
 // The mixer follows distance throughout each sound. start_s is on audio::now_s.
 void emit(int kind, const FVector& me, core::Vec3 at, bool focus = false, float background = 1.0f, double start_s = 0, int id = -1, bool inside = false) {
   const float gain = level(kind);
   if (gain <= 0) return;
-  audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at));   // inside it: ahead and centred, at full level, and it stays so
+  audio::Spot s = inside ? audio::Spot{} : audio::fading(world::map_spot(me, at), falloff());   // inside it: ahead and centred, at full level, and it stays so
   Voice v = voice(kind, s);
   if (!v.pcm) return;
   float vol = gain * background * std::pow(10.0f, g_trim_db[kind] / 20.0f);
   audio::play(std::move(v.pcm), vol, s, audio::Bus::Sonar, v.rate, focus, start_s, id);
   if (g_trace) log::writef("sonar trace: {} #{} yaw {:.0f} me ({:.0f}, {:.0f}, {:.0f}) map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} up {:+.2f} {:.1f} m vol {:.2f} rate {:.2f}",
-                          kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * (s.falloff ? core::distance_gain(s.dist_m) : 1.0f), v.rate);
+                          kind_name(kind), id, world::north_up() ? world::move_yaw() : world::camera_yaw(), me.x, me.y, me.z, at.x, at.y, at.z, s.right, s.ahead, s.up, s.dist_m, vol * core::distance_gain(s.dist_m, s.falloff), v.rate);
   ++g_fired;
 }
 
@@ -266,12 +276,16 @@ void sound_focus(const FVector& me) {
   if (!g_focus.has || g_solo.field) return;
   const Place pl = place_of(place_now(g_focus.obj, g_focus.kind, g_focus.loc, me), g_focus.body, me);
   const double now = now_s();
-  const double due = g_focus_last ? g_focus_last + g_field.params().period_for(pl.dist_m) : g_ping_end;
-  if (due > now + audio::schedule_horizon_s()) return;
+  const auto& params = g_field.params();
+  const double period = params.focus_period(pl.dist_m);
+  double due = g_ping_end;
+  if (g_focus_last) due = params.classic ? g_focus_next : g_focus_last + period;
+  if (due > now + horizon_s()) return;
   const double start = std::max(due, now);
   if (g_focus.shadow) audio::signal((int)core::SignalCue::Shadow, 1.0f, audio::fading(world::map_spot(me, pl.at)), 1.0f, true, start);
   else emit(g_focus.kind, me, pl.at, true, 1.0f, start, g_focus.obj.index, pl.inside);
   g_focus_last = start;
+  g_focus_next = start + period;
 }
 
 // A scan with no target still silences background sonar until the stick returns to center.
@@ -282,13 +296,14 @@ void focus_on(const poi::Poi* p, bool stick) {
     g_focus = {p->obj, cue_of(p->kind), p->kind == poi::Kind::Enemy, p->loc, false, p->body};
     g_focus.has = g_focus.kind >= 0 || g_focus.shadow;
   }
-  // The stick isolates an existing point all the way through the mixer, including
-  // its overlapping tails and the next beat already queued for the audio thread.
-  g_solo = stick && settings::on(settings::Sonar)
+  // Classic and list selections start a separate rhythm after the route ping.
+  // Otherwise the stick can isolate a playing point, including its queued beats.
+  const bool keep_field = stick && !g_field.params().classic;
+  g_solo = keep_field && settings::on(settings::Sonar)
       ? core::SonarField::stick_solo(g_audible, g_focus.obj.index, g_focus.kind)
       : core::SonarSolo{true, g_focus.obj.index, false};
   audio::solo(g_solo);
-  if (!stick) silence();
+  if (!keep_field) silence();
   g_focus_last = 0;
   FVector me;
   if (!g_solo.field && world::player_location(me)) sound_focus(me);
@@ -314,8 +329,8 @@ void focus_off() {
   audio::solo(g_solo);
 }
 
-// Only list focus suspends the field. Keep every clock running through stick
-// movement so matching cues still stagger the same way on hold and release.
+// Classic starts the field over after either kind of focus. By default the
+// stick keeps all clocks running so the same beat continues on release.
 bool focus_tick() {
   if (!g_solo.active) return false;
   if (!in_field() || !focus_held()) { focus_off(); return false; }
@@ -323,7 +338,8 @@ bool focus_tick() {
     g_solo.field = false;
     audio::solo(g_solo);
   }
-  if (g_solo.field || !g_focus.has) return !g_focus_stick;
+  const bool suspend = !g_focus_stick || g_field.params().classic;
+  if (g_solo.field || !g_focus.has) return suspend;
   FVector me;
   if (!world::player_location(me)) return true;
   poi::Poi sel;   // the list's choice is followed where it goes (a person walking)
@@ -332,9 +348,17 @@ bool focus_tick() {
     g_focus.body = sel.body;
   }
   sound_focus(me);
-  return !g_focus_stick;
+  return suspend;
 }
 }  // namespace
+
+void set_classic(bool classic) {
+  if (g_field.params().classic == classic) return;
+  focus_off();
+  g_field.set_classic(classic);
+  g_audible.clear();
+  g_scan_at = 0;
+}
 
 void tick() {
   if (focus_tick()) return;
@@ -372,8 +396,7 @@ void tick() {
   // early the player could have heard it).
   static std::vector<unsigned> heard;
   std::erase_if(heard, [&](unsigned id) { return std::none_of(items.begin(), items.end(), [&](const auto& it) { return it.id == id; }); });
-  // Queue through the next tick and its mixer block, keeping the intended onset.
-  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), audio::schedule_horizon_s())) {
+  for (const core::SonarField::Ping& p : g_field.update(items, now_s(), horizon_s())) {
     if (beyond && p.id == (unsigned)g_solo.point) {
       emit(g_focus.kind, me, held.at, false, 1.0f, p.at, g_solo.point, held.inside);
       continue;
@@ -382,7 +405,7 @@ void tick() {
       if ((unsigned)s.obj.index == p.id) {
         // Something is beside the hero and this is not it (a metre's leeway: two things side by side both stay).
         const Place pl = place_of(place_now(s.obj, s.kind, s.loc, me), s.body, me);
-        float background = core::background_gain(nearest, pl.dist_m);
+        float background = g_field.params().background_gain(nearest, pl.dist_m);
         emit(s.kind, me, pl.at, false, background, p.at, s.obj.index, pl.inside);
         if (g_solo.allows((int)p.id, false) && std::find(heard.begin(), heard.end(), p.id) == heard.end()) {
           heard.push_back(p.id);
@@ -408,7 +431,7 @@ void ping(const poi::Poi& p) {
   const Place pl = place_of(p.loc, p.body, me);
   const double len = (double)pcm->size() / audio::sample_rate();
   // Dark Vision's review ping: the sonar's own distance curve and pan (SonarSystem.PlayPathCue).
-  audio::play(std::move(pcm), 1.0f, pl.inside ? audio::Spot{} : audio::fading(world::map_spot(me, pl.at)), audio::Bus::Cues, 1.0f, true);
+  audio::play(std::move(pcm), 1.0f, pl.inside ? audio::Spot{} : audio::fading(world::map_spot(me, pl.at), falloff()), audio::Bus::Cues, 1.0f, true);
   g_ping_end = now_s() + len;
   log::writef("sonar: route ping {} for {} at {:.1f} m", kind, p.name, pl.dist_m);
 }
@@ -518,7 +541,7 @@ void install() {
                                                         src.body.box.extent.y / 50.0f, place_of(src.loc, {}, me).dist_m, d == 0.0f ? ", inside" : "")
                                           : std::format("  no body (box {:.1f} x {:.1f} m)", src.body.box.extent.x / 50.0f, src.body.box.extent.y / 50.0f);
           s += std::format("  {:<7} {:5.1f} m  every {:.2f} s  gain {:.2f}  right {:+.2f} ahead {:+.2f} up {:+.2f}{}{}  #{}\n", kind_name(src.kind), d,
-                           g_field.params().period_for(d), core::distance_gain(d), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
+                           g_field.params().period_for(d), core::distance_gain(d, falloff()), at.right, at.ahead, at.up, body, src.selected ? "  selected" : "", src.obj.index);
         }
       return s;
     });

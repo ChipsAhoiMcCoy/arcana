@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	Las 
 Up and down choose, A goes, X town info, B back to the map.	Arriba y abajo eligen, A va, X información de la zona, B vuelve al mapa.
 Mail	Correo
 new	nuevo
-Read emoji	Leer emojis
-Read each emoji by name, including repeats. Turn off to skip all emoji.	Lee el nombre de cada emoji, incluso si se repite. Desactiva esta opción para omitir todos los emojis.
 heart	corazón
 broken heart	corazón roto
 kiss mark	marca de beso
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	El tono de pared para una pared a tu izqu
 Controller layer	Capa del mando
 Both triggers are held: the mod's controller layer is open.	Ambos gatillos están pulsados: la capa del mando del mod está abierta.
 Wall tones	Tonos de pared
+Classic sonar	Sonar clásico
+Use the original rhythm. Distant points sound less often and more quietly.	Usa el ritmo original. Los puntos lejanos suenan con menos frecuencia y a menor volumen.
 Plays	Reproduce
 everything nearby	todo lo cercano
 the list's category only	solo la categoría de la lista

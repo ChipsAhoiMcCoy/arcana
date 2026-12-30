@@ -45,8 +45,7 @@ class MailScreen : public MenuScreen {
       if (title) { buf = *(void**)((uint8_t*)title + 0x18); data = *(void**)((uint8_t*)title + 0x20); }
     });
     if (title) m.title = msg::page_string(title);
-    // The title's dialog from its own page: a title that is only a picture (a text message's emoji, two of Maiko's,
-    // 2026-11-30) renders to no text, so it is not among the pages with text, and its body was lost with it.
+    // Get the dialog from the title's own page so even a picture with no spoken name keeps its body.
     int td = title ? msg::page_info(title).dialog : -1;
     auto pages = buf ? msg::pages_of(buf) : std::vector<msg::Created>{};
     if (td < 0) for (auto& c : pages) if (c.data == data) td = c.dialog;
@@ -91,7 +90,6 @@ class MailScreen : public MenuScreen {
     for (auto* part : {&m.sender, &m.title, &m.body}) if (!part->empty()) s += (s.empty() ? "" : ". ") + *part;
     return s;
   }
-  // With emoji off an all-emoji subject disappears. Keep the sender and read status.
   static std::string line(const Mail& m) {
     std::string s = m.sender;
     if (!m.title.empty()) s += (s.empty() ? "" : ": ") + m.title;
@@ -228,7 +226,6 @@ class MailScreen : public MenuScreen {
     if (int c = list_.cursor(); c >= 0) b.set_start(slot("mail", c));
   }
   std::string describe() override {
-    // Review follows changes to Read emoji even while the same mail is open.
     if (reading_) {
       UObject* d = draw_.get();
       if (auto* si = d ? field<int32_t>(d, "SelectedIndex") : nullptr) return full_text(mail(d, *si));

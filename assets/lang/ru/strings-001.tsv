@@ -123,8 +123,6 @@ Up and down arrows choose, Space goes, F town info, Escape back to the map.	Ст
 Up and down choose, A goes, X town info, B back to the map.	Вверх и вниз выбирают, A отправляет туда, X показывает сведения о районе, B возвращает к карте.
 Mail	Почта
 new	новое
-Read emoji	Читать эмодзи
-Read each emoji by name, including repeats. Turn off to skip all emoji.	Озвучивает название каждого эмодзи, включая повторы. Отключите эту настройку, чтобы пропускать все эмодзи.
 heart	сердце
 broken heart	разбитое сердце
 kiss mark	след от поцелуя
@@ -603,6 +601,8 @@ The wall tone for a wall on your left.	Тон стены для стены сл�
 Controller layer	Слой управления на контроллере
 Both triggers are held: the mod's controller layer is open.	Оба триггера удерживаются: слой управления мода на контроллере открыт.
 Wall tones	Тоны стен
+Classic sonar	Классический сонар
+Use the original rhythm. Distant points sound less often and more quietly.	Возвращает исходный ритм. Далёкие точки звучат реже и тише.
 Plays	Звучат
 everything nearby	все поблизости
 the list's category only	только категория списка

@@ -89,6 +89,7 @@ static const Def kDefs[Count] = {
   {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
   // every nearby point of interest sounds (sonar.cpp)
   {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Toggle, {0, 1}, 1},
+  {"classic_sonar", strings::kSetClassicSonar, CatSonar, strings::kHelpClassicSonar, Unit::Toggle, {0, 1}, 0},
   {"sonar_scope", strings::kSetSonarScope, CatSonar, strings::kHelpSonarScope, Unit::Choice, {ScopeSelected, ScopeCategory, ScopeAll}, ScopeAll,
    {strings::kScopeAll, strings::kScopeCategory, strings::kScopeSelected}},
   // 10 m (20 was tried for a day under the key sonar_distance: what made things seem late was the wait before a
@@ -122,7 +123,6 @@ static const Def kDefs[Count] = {
    {strings::kEndNext, strings::kEndPage, strings::kEndMessage, strings::kEndCursor, strings::kOff}},
   // the screen reader reads a cutscene's subtitles (msg.cpp)
   {"subtitles", strings::kSetSubtitles, CatDialogue, strings::kHelpSubtitles, Unit::Toggle, {0, 1}, 0},
-  {"read_emoji", strings::kSetReadEmoji, CatDialogue, strings::kHelpReadEmoji, Unit::Toggle, {0, 1}, 1},
   // the descriptions of the animated story movies (ad.cpp): the narrator's voice or the screen reader. A saved 1 from
   // the old on/off toggle is DescAudio.
   {"audio_description", strings::kSetAudioDescription, CatDescription, strings::kHelpAudioDescription, Unit::Choice, {DescOff, DescAudio, DescReader}, DescAudio,
@@ -199,6 +199,7 @@ static void apply(Id id) {
   if (id == WallRange) walltones::set_range(g_value[id] * 100.0f);
   if (id == MasterVolume) audio::set_master_volume(g_value[id] / 100.0f);
   if (id == SoundVolume) audio::set_bus_volume(audio::Bus::Cues, g_value[id] / 100.0f);
+  if (id == ClassicSonar) sonar::set_classic(on(id));
   if (id == SonarVolume) audio::set_bus_volume(audio::Bus::Sonar, g_value[id] / 100.0f);
   if (id == WallVolume) audio::set_bus_volume(audio::Bus::Walls, g_value[id] / 100.0f);
   if (id == DescriptionVolume) audio::set_bus_volume(audio::Bus::Narration, g_value[id] / 100.0f);

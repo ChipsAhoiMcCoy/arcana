@@ -78,6 +78,64 @@ TEST_CASE("sonar field: doubling distance adds the same time to each beat") {
   CHECK(p.period_for(3) - p.period_for(2) > p.period_for(10) - p.period_for(9));
 }
 
+TEST_CASE("Classic sonar uses the 0.13.0 rhythm and turns down distant points by 10 dB") {
+  SonarField field;
+  field.set_classic(true);
+  const auto& p = field.params();
+  CHECK(p.period_for(0) == doctest::Approx(0.15));
+  CHECK(p.period_for(1) == doctest::Approx(0.15));
+  CHECK(p.period_for(2) == doctest::Approx(0.269913));
+  CHECK(p.period_for(5) == doctest::Approx(0.586799));
+  CHECK(p.period_for(10) == doctest::Approx(1.055897));
+  CHECK(p.period_for(20) == doctest::Approx(1.90));
+  CHECK(p.period_for(40) == doctest::Approx(1.90));
+  CHECK(p.focus_period(0) == doctest::Approx(0.25));
+  CHECK(p.focus_period(5) == p.period_for(5));
+  CHECK(p.background_gain(2.5f, 3.5f) == 1);
+  CHECK(p.background_gain(2.5f, 3.51f) == doctest::Approx(0.316228));
+  CHECK(p.background_gain(2.51f, 10) == 1);
+}
+
+TEST_CASE("Classic sonar staggers the opening set, then plays arrivals immediately and follows an approach") {
+  for (int fps : {30, 60, 120}) {
+    CAPTURE(fps);
+    SonarField field;
+    field.set_classic(true);
+    CHECK(field.update({{7, 20, 0}}, 0).empty());
+    field.reset();
+    field.update({}, 0);
+    const double frame = 1.0 / fps;
+    auto first = field.update({{9, 10, 0}}, 1, frame);
+    REQUIRE(first.size() == 1);
+    CHECK(first[0].at == 1);
+    std::vector<double> starts;
+    for (int i = 1; i <= fps; ++i)
+      for (const auto& ping : field.update({{9, 1, 0}}, 1 + i * frame, frame)) starts.push_back(ping.at);
+    REQUIRE(starts.size() == 6);
+    for (size_t i = 0; i < starts.size(); ++i) CHECK(starts[i] == doctest::Approx(1 + (i + 1) * 0.15));
+    field.set_classic(false);
+    CHECK(field.tracked() == 0);
+    CHECK(field.params().focus_period(1) == doctest::Approx(0.14));
+    field.update({}, 3);
+    CHECK(field.update({{9, 10, 0}}, 4).empty());
+  }
+}
+
+TEST_CASE("Classic sonar gives nearer arrivals priority and keeps matching sounds 60 ms apart") {
+  SonarField field;
+  field.set_classic(true);
+  field.update({}, 0);
+  const std::vector<SonarField::Item> items = {{1, 10, 0}, {2, 2, 0}, {3, 5, 1}};
+  auto heard = field.update(items, 1);
+  REQUIRE(heard.size() == 2);
+  CHECK(heard[0].id == 2);
+  CHECK(heard[1].id == 3);
+  CHECK(field.update(items, 1.059).empty());
+  heard = field.update(items, 1.06);
+  REQUIRE(heard.size() == 1);
+  CHECK(heard[0].id == 1);
+}
+
 TEST_CASE("sonar: approaching a chest at walking, running and dash speeds") {
   for (int fps : {30, 60, 120}) for (float speed : {4.45f, 8.9f, 11.8f}) {
     CAPTURE(fps);
@@ -116,12 +174,13 @@ TEST_CASE("sonar: approaching a chest at walking, running and dash speeds") {
 }
 
 TEST_CASE("sonar: a close point reduces more distant sounds gradually") {
-  CHECK(background_gain(0, 1) == 1);
-  CHECK(background_gain(2.5f, 10) == 1);
-  CHECK(background_gain(2.49f, 10) > 0.99f);
-  CHECK(background_gain(1, 2.01f) > 0.99f);
-  CHECK(background_gain(1, 5) < background_gain(1, 3));
-  CHECK(background_gain(0, 40) == doctest::Approx(0.65));
+  const FieldParams p;
+  CHECK(p.background_gain(0, 1) == 1);
+  CHECK(p.background_gain(2.5f, 10) == 1);
+  CHECK(p.background_gain(2.49f, 10) > 0.99f);
+  CHECK(p.background_gain(1, 2.01f) > 0.99f);
+  CHECK(p.background_gain(1, 5) < p.background_gain(1, 3));
+  CHECK(p.background_gain(0, 40) == doctest::Approx(0.65));
 }
 
 TEST_CASE("sonar: stick focus keeps a nearby door on its existing beat through hold and release") {
