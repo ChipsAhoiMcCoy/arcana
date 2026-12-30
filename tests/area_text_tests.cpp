@@ -1,6 +1,7 @@
 #include "doctest.h"
 #include "core/area_banner.h"
 #include "core/area_text.h"
+#include <array>
 #include <cstdio>
 #include <cstdlib>
 
@@ -47,6 +48,46 @@ TEST_CASE("conversation sets identify the place without a field player or hit ac
   CHECK(has(describe(mall), "Christmas trees"));
   resolve_levels(mall, {"LV_F201_103_001_BG"});
   CHECK(mall.major == 103);   // a known field wins
+}
+
+TEST_CASE("a room scene replaces the last field, independently of the speaker and calendar") {
+  for (auto [level, title, detail] : {
+           std::array{"102_122", "Junpei's Room.", "guitar"},
+           std::array{"102_123", "Amada's Room.", "wire cage"},
+           std::array{"102_124", "Sanada's Room.", "punching bag"},
+           std::array{"102_131", "Yukari's Room.", "handbags"},
+           std::array{"102_132", "Aigis's Room.", "reclining chair"},
+           std::array{"122_132", "Your room.", "reclining chair"},
+           std::array{"102_133", "Fuuka's Room.", "laptop"},
+           std::array{"102_134", "Mitsuru's Room.", "sofas"},
+           std::array{"150_104", "Yuko's Room.", "paw prints"},
+           std::array{"150_105", "Chihiro's Room.", "bookcase"},
+           std::array{"201_103", "The Velvet Room.", "gold hands"},
+           std::array{"401_103", "The Velvet Room.", "lyre"}}) {
+    Scene s = at(0, 0, 1, 22);
+    s.name = "Classroom 2-F";
+    std::string prefix = std::string("LV_F") + level;
+    resolve_levels(s, {prefix + "_BG_Noon_Only", "LV_FMain_Gameplay", prefix + "_Sound", prefix + "_001_BG"});
+    CHECK(room_title(s) == title);
+    auto text = describe(s);
+    CHECK(text.starts_with(title));
+    CHECK(has(text, detail));
+    CHECK_FALSE(has(text, "Classroom"));
+    CHECK_FALSE(has(text, "January"));
+    CHECK_FALSE(has(text, "Daylight"));
+  }
+  CHECK(room_title(at(101, 121, 1, 22)).empty());
+}
+
+TEST_CASE("a walkable bedroom keeps its field lighting when a scene uses it") {
+  Scene s = at(0, 0, 1, 5, Light::Night);
+  s.name = "Classroom 2-F";
+  resolve_levels(s, {"LV_F102_125_001_BG", "LV_F102_125_BG_Night_Only"});
+  CHECK(room_title(s) == "Aragaki's Room.");
+  auto text = describe(s);
+  CHECK(has(text, "Aragaki's Room"));
+  CHECK(has(text, "ceiling lights"));
+  CHECK(has(text, "washed toward grey"));
 }
 
 TEST_CASE("area seasons follow the game's variant dates") {

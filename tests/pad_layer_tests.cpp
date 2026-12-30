@@ -54,6 +54,18 @@ TEST_CASE("pad layer: both triggers open it once and hide themselves from the ga
   CHECK(p.layer.on);
 }
 
+TEST_CASE("pad layer: describe fires on the B press even during a pending trigger delay") {
+  Pad p;
+  p.opt.delay_ms = 150;
+  p.poll(0, 0, 255, 0);
+  CHECK(p.poll(10, kB, 255, 255).buttons == 0);
+  CHECK(p.events() == Events{{0, false}, {kB, false}});
+  CHECK(p.out.events[1].layer);
+  p.poll(20, 0, 255, 255);
+  CHECK(p.poll(30, kB, 255, 255).buttons == 0);
+  CHECK(p.events() == Events{{kB, false}});
+}
+
 TEST_CASE("pad layer: a button in the layer is the mod's and repeats while held") {
   Pad p;
   p.poll(0, 0, 255, 255);

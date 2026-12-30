@@ -126,14 +126,19 @@ std::string area_name() {
   static const int battle = watch::want("BtlCoreComponent");
   if (a == strings::kUnknownArea && !last.empty() && watch::get(battle)) return last;
   if (world::player()) { if (a != strings::kUnknownArea) last = a; return a; }
+  // A conversation can unload the field and put up a different set with no banner or hit actors.
+  // The cached place (e.g. Classroom 2-F) still names the field the player left.
+  core::area::Scene set;
+  core::area::resolve_levels(set, world::visible_levels());
+  if (auto title = core::area::room_title(set); !title.empty()) return title;
+  if (set.major && world::scene_playing()) {
+    auto name = area_name_of(set.major, set.minor);
+    return name.empty() ? strings::kUnknownArea.c_str() : name;
+  }
   if (a != strings::kUnknownArea || last.empty()) return a;
   // Only while a field's set is loaded (none at the title: the last place is another game's). The shop's set has no
   // hit actors (area_ids finds none): its streamed levels name it (LV_F103_119_001_BG).
-  for (auto& l : world::visible_levels()) {
-    int ma = 0, mi = 0;
-    if (sscanf(l.c_str(), "LV_F%d_%d", &ma, &mi) == 2 && ma >= 100) return last;
-  }
-  return a;
+  return set.major ? last : a;
 }
 
 // The banner's number: a floor ("Hotel Hallway 2F"), but a depth in meters in the August full moon's underground base

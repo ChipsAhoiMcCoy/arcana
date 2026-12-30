@@ -864,6 +864,19 @@ inline constexpr Tr kFloor{"floor"};
 inline constexpr Tr kBasementN{"basement {0}"};   // the banner's "B3": a floor counted down from an Abyss block's door
 inline constexpr Tr kTartarus{"Tartarus"};
 inline constexpr Tr kUnknownArea{"Unknown area"};
+// Short place names for scenes without a field banner.
+inline constexpr Tr kJunpeiRoom{"Junpei's Room."};
+inline constexpr Tr kAmadaRoom{"Amada's Room."};
+inline constexpr Tr kSanadaRoom{"Sanada's Room."};
+inline constexpr Tr kAragakiRoom{"Aragaki's Room."};
+inline constexpr Tr kYukariRoom{"Yukari's Room."};
+inline constexpr Tr kAigisRoom{"Aigis's Room."};
+inline constexpr Tr kYourRoom{"Your room."};
+inline constexpr Tr kFuukaRoom{"Fuuka's Room."};
+inline constexpr Tr kMitsuruRoom{"Mitsuru's Room."};
+inline constexpr Tr kYukoRoom{"Yuko's Room."};
+inline constexpr Tr kChihiroRoom{"Chihiro's Room."};
+inline constexpr Tr kVelvetRoom{"The Velvet Room."};
 // Velvet Room (the menus are pictures: the mod's own words)
 inline constexpr Tr kVelvetMenu[] = {"Fusion", "Summon from the Compendium", "Register to the Compendium"};
 inline constexpr Tr kVelvetTop{"What do you wish for?"};

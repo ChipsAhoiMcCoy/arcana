@@ -4,11 +4,13 @@
 
 ### Changed
 
+- Area descriptions now use entrances and landmarks to describe the layout. The Velvet Room and several other places have more detail.
 - Distant sonar points, Shadow growls and the edge of a Shadow's sight are easier to hear. Passing close to a point turns down other sonar sounds more gently.
 - Sonar now uses Grim Dark's staggered rhythm. Pings speed up most over the last few meters and repeat about seven times a second within 2 meters. Nearby points start at different times so you can hear them separately. The rhythm follows you while you move with the right stick held.
 
 ### Fixed
 
+- The description and status keys identify character bedrooms during scenes, even when the last place you visited was a classroom or another part of town.
 - Auto-walk continues through the Back Alley fade in Paulownia Mall. You can reach Elizabeth or the Velvet Room from Fountain Square and walk back to the shops without selecting your destination again. During story events that move the alley entrance, directions and distances now follow that layout too.
 - Auto-walk to “Head Up” in Tartarus finds the front steps when the route to the staircase ends against a side wall.
 - Starting auto-walk while crossing a Monad door no longer pulls you toward a destination on the other side.

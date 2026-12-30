@@ -2,6 +2,7 @@
 // evening, night, the Dark Hour), the season outdoors, Christmas, and January's decline.
 #include "core/area_text.h"
 #include "core/lang.h"
+#include "core/strings.h"
 #include <algorithm>
 #include <cstdio>
 #include <map>
@@ -42,6 +43,12 @@ int january(int month, int day) {
 int canonical(int major) { return major == 122 ? 102 : major == 123 ? 103 : major; }
 
 namespace {
+struct Room {
+  int major, minor;
+  strings::Tr title;
+  const char* description;
+};
+
 struct Entry {
   int major = 0, minor = 0;      // field ids; 0 = matched by name
   int floor = 0;                 // a storey of a multi-storey area; 0 = any
@@ -62,6 +69,12 @@ struct Entry {
 };
 
 #include "core/area_entries.inc"
+
+const Room* room(const Scene& s) {
+  for (const Room& r : kRooms)
+    if (r.major == s.major && r.minor == s.minor) return &r;
+  return nullptr;
+}
 
 // A storey's floor heights (cm) in each multi-storey area, lowest first; measured in the game.
 struct Storeys { int major, minor; float tops[5]; };
@@ -106,7 +119,19 @@ int floor_of(int major, int minor, float z) {
   return 0;
 }
 
+std::string room_title(const Scene& s) {
+  // This bedroom is also a walkable field. Its description uses the normal field variants.
+  if (s.major == 102 && s.minor == 125) return strings::kAragakiRoom.c_str();
+  if (const Room* r = room(s)) return r->title.c_str();
+  return {};
+}
+
 std::string describe(const Scene& s) {
+  if (const Room* r = room(s)) {
+    std::string out = r->title.c_str();
+    add(out, r->description);
+    return out;
+  }
   const Entry* e = find(s);
   if (!e) return {};
   std::string out;
