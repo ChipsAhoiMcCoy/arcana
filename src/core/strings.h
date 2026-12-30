@@ -46,24 +46,28 @@ struct Hint {
 inline constexpr Tr kTitlePressAny{"Persona 3 Reload. Press any button."};
 inline constexpr Tr kTitlePressAnyAstrea{"Persona 3 Reload, Episode Aigis. Press any button."};
 inline constexpr Tr kTitleClassroom{
-    "A huge white moon fills the classroom window behind you. You stand with your hands in your pockets, "
-    "a bright blue silhouette with a red armband. As the title menu opens, more blue figures appear among "
-    "the desks. On the left, a girl sits sideways with one arm over the back of her chair. On the right, "
-    "a boy in a cap leans forward. A few rows back, a dog with pointed ears sits upright on a chair. "
-    "A red band circles one front leg."};
+    "A huge white moon fills the classroom window behind you. You're a bright blue silhouette, hands in "
+    "your pockets. As the title menu opens, faceless figures in shades of blue appear among the desks. Like "
+    "you, they wear vivid red armbands. A girl on the left sits sideways, one arm over her chair back. A "
+    "boy in a cap leans forward on the right. A few rows back, a dog with pointed ears sits upright on a "
+    "chair. A red band circles one front leg."};
 inline constexpr Tr kTitleDaylight{
-    "White clouds fill a bright blue sky beyond the classroom windows. Pink petals drift past. "
-    "As the title menu opens, sunlight falls across rows of empty desks. On a desk by the window, "
-    "an Evoker rests on a red armband. One end of the band hangs over the edge."};
+    "White clouds fill a bright blue sky beyond the classroom windows. Pink petals drift past. As the title "
+    "menu opens, sunlight falls across rows of empty desks. Grey chairs face the blackboard. The window "
+    "frames cast long shadows across the tiled floor. On a desk by the window, an Evoker rests on a red "
+    "armband. One end of the band hangs over the edge."};
 inline constexpr Tr kTitleLounge{
-    "In the dark blue dorm lounge, you stand before the glass doors, a bright blue silhouette with a red armband. "
-    "A glowing butterfly flutters between your hands. As the title menu opens, your friends appear around "
-    "the sofas in shades of blue, their armbands bright red. On the left, Koromaru lies on the floor "
-    "with his front paws stretched out."};
+    "In the dark blue dorm lounge, you stand before the glass doors, a bright blue silhouette with a red "
+    "armband. A glowing butterfly flutters between your hands. As the title menu opens, pale blue lines "
+    "trace the armour plates on your forearms. Your mechanical legs taper to points. Two friends sit "
+    "opposite each other across a low table. The others stand around the sofas, red armbands bright against "
+    "blue silhouettes. On the left, Koromaru lies on the floor with his front paws stretched out."};
 inline constexpr Tr kTitleDorm{
-    "Sunlight glints off the tall windows of Iwatodai Dorm. White bands run across the red brick between "
-    "floors. A leafy tree stands to the right. As the title menu opens, the entrance comes into view. "
-    "Steps lead up to closed wooden double doors with arched glass panes. A gold plaque hangs to the right."};
+    "Sunlight glints off the tall windows of Iwatodai Dorm. White clouds dot the blue sky above the roof. "
+    "Broad white bands run across the red brick between floors. A leafy tree stands to the right. As the "
+    "title menu opens, the entrance comes into view. A low metal fence borders the hedges on either side of "
+    "the steps. At the top, wooden double doors with arched glass panes stand closed. A gold plaque hangs "
+    "to the right."};
 inline constexpr Tr kTitleOpening{"Opening movie. Press any button to skip."};
 // The title menu's credits (Z or L1 on the title menu).
 inline constexpr Hint kCreditsRolling{"Credits. Tab twice skips them.", "Credits. The Menu button twice skips them."};

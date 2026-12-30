@@ -4,7 +4,7 @@
 
 ### Added
 
-- With 3D scenes enabled, Arcana describes all four title screen designs, including the figures in the classroom and dorm lounge. Each description plays once. Press Enter, Space or A to continue to the usual title prompt.
+- With 3D scenes enabled, Arcana describes all four title screen designs, with details about the classroom silhouettes, the sunlight and shadows, and the group around the sofas in the dorm lounge. Each description plays once. Press Enter, Space or A to continue to the usual title prompt.
 
 ### Changed
 
