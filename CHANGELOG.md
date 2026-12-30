@@ -2,46 +2,45 @@
 
 ## Unreleased
 
-### Added
+## 0.14.0
 
-- In F2, the Sonar row offers Off, Classic and New. Classic brings back the rhythm, volume and right-stick behavior of Arcana 0.13.0. New is the default. F3 or R3 turns sonar off or restores the last mode you used. Shadow warnings stay audible in both modes.
-- With 3D scenes enabled, Arcana describes all four title screen designs, with details about the classroom silhouettes, the sunlight and shadows, and the group around the sofas in the dorm lounge. Each description plays once. Press Enter, Space or A to continue to the usual title prompt.
+### Sonar and navigation
 
-### Changed
+- In F2 under Sonar, choose Off, Classic or New. If sonar was on, you'll hear New after updating. If it was off, it stays off. Press F3 or hold both triggers and press R3 to turn sonar off or bring back the last mode you used.
+- New mode uses Grim Dark's rhythm. At 10 meters you hear about two pings a second. At 2 meters or closer you hear about seven. Nearby points start at different times so you can pick them out. Distant points are louder and fade more gently when you walk close to something else.
+- In New mode, tilt the right stick toward a point you can already hear. Its sound keeps the same beat through the route ping and when you let go. Other sonar points go quiet while you hold the stick. Choose Classic for the timing, volume and right-stick behavior of Arcana 0.13.0.
+- Shadow growls and the sound at the edge of a Shadow's sight are easier to hear. Both keep playing while you focus on a point with the list or right stick, in either sonar mode.
+- The right stick now gives the same clues as the object list, including what you see in a mirror and whether a Social Link is ready to rank up.
+- Auto-walk continues through the Back Alley fade in Paulownia Mall. You can walk from Fountain Square to Elizabeth or the Velvet Room and back to the shops without choosing your destination again during the crossing. Directions and distances follow the alley entrance when it moves for an event.
+- In Tartarus, auto-walk to “Head Up” finds the front steps when the route to the staircase ends at a side wall. Auto-walk stops when an encounter takes control and ignores requests while you're crossing a Monad door.
+- Arcana prepares field sounds before you start exploring and reuses its index of game objects to reduce work during play.
 
-- Arcana always reads emoji by name in messages and dialogue, including repeats. The Read emoji setting is gone.
-- New settings default to suppressing repeated 3D descriptions, including Theurgies. Existing settings stay as you chose them.
-- Area descriptions use fixed landmarks without assuming you've just arrived or are standing in a particular spot. This applies during dialogue and exploration in all supported languages. The Velvet Room and several other places have more detail.
-- Shadow growls and the edge of a Shadow's sight are easier to hear. In New mode, distant points are louder and passing close to a point turns down other sonar sounds more gently.
-- Sonar now uses Grim Dark's staggered rhythm by default. Pings speed up most over the last few meters and repeat about seven times a second within 2 meters. Nearby points start at different times so you can hear them separately. The rhythm follows you while you move with the right stick held.
+### Audio description
 
-### Fixed
+- With 3D scenes enabled, Arcana describes each of the four title screen designs across the main story and Episode Aigis once. Press Backslash or both triggers and X to hear it again. Press Enter, Space or A to continue to “Press any button”.
+- On a new installation, 3D scenes now default to Suppress repeated descriptions. This includes Theurgies. Updating keeps your saved choice.
+- Area descriptions use landmarks such as entrances and stairs so you can follow them from anywhere in the room. The Velvet Room and several other locations have more detail in all supported languages.
+- While a portrait is on screen, press Semicolon or hold both triggers and press B to describe the speaker. Press again on the same line to hear the setting, even when your character is out of view. This works in the Velvet Room and during seasonal events. The description and status keys also identify bedrooms during scenes instead of giving your previous location.
+- All ten ranks of the Devil Social Link now have scene descriptions. The descriptions for ranks 1 and 10 now place you at the correct fountain.
+- In one late-game battle, Semicolon or both triggers and B describes the boss's current form. Press again on the same target to hear your surroundings. A story reveal also has its own description, and you can ask about the character's appearance during the conversation.
+- Corrected facial expressions, gestures and positions in nine movies and two 3D scenes, including extended descriptions for two movies.
 
-- “You can now fuse…” and other system notices that wait for OK now say “Next” or play your chosen end sound when you can continue, even with dialogue Auto on.
-- Semicolon or both triggers and B now describes a late-game boss through its changes of form. Press again on the same target to hear the surroundings.
-- The description and status keys identify character bedrooms during scenes, even when the last place you visited was a classroom or another part of town.
-- Auto-walk continues through the Back Alley fade in Paulownia Mall. You can reach Elizabeth or the Velvet Room from Fountain Square and walk back to the shops without selecting your destination again. During story events that move the alley entrance, directions and distances now follow that layout too.
-- Auto-walk to “Head Up” in Tartarus finds the front steps when the route to the staircase ends against a side wall.
-- Starting auto-walk while crossing a Monad door no longer pulls you toward a destination on the other side.
-- Pressing Semicolon or both triggers and B again during dialogue describes the setting even when the game hides your character, including the Velvet Room and Paulownia Mall at Christmas.
-- A story transformation now has a separate description at the reveal. You can also ask for the figure’s appearance during the conversation.
-- Backslash or both triggers and X repeats new Characteristic and Theurgy cards, includes the tutorial page number, and keeps menu focus ahead of background chatter. With no window open, it repeats the last message or card.
-- Arcana reads the written gatekeeper and Monad warnings when the navigator’s voice clip says something different.
-- Equipment with the same name now reads each variant's own effects, including HP bonuses in Episode Aigis.
-- Pressing Tab as you open Persona or another camp submenu no longer closes the whole menu.
-- Corrected descriptions of facial expressions, gestures and positions in nine movies and two 3D scenes, including who shows signs of embarrassment. The fixes include extended descriptions for two movies.
-- Auto-walk stops when the game takes control at an encounter, including on the way to a chest in a Monad Passage.
-- “Next” waits for a short vocal reaction to finish, even if it starts after the text appears. Turning Auto off while a voice plays keeps the end cue for that line.
-- The right stick now reads the same clues and status as the object list, including mirror reflections and Social Link readiness.
-- All ten ranks of the Devil Social Link have scene descriptions. The first and last now place you at the correct fountain.
-- Slash leaves out unread mail while the phone is unavailable, including during the Dark Hour.
-- Full Analysis now announces the navigator's remaining SP after the affinities.
-- A pickup drawn several times as it slides into view is announced once.
-- Spirit Drain and Soul Drain now announce SP lost and recovered. The casting cost stays out of the hit announcement. You also hear “Drain” when the attacker absorbs a reflected hit.
-- In battle submenus, both triggers plus the D-pad read party members and both triggers plus A reads the navigator's SP. Releasing the triggers first keeps the cursor in place.
-- In New mode, focusing a point with the right stick keeps its sonar rhythm through the route ping and when you let go. Other points go quiet while you hold the stick.
-- Shadow warnings keep playing while you focus on a point with the list or the right stick.
-- Arcana prepares field sounds before exploring and reuses its object index when a reader first asks for a class, reducing work on the game thread.
+### Speech and menus
+
+- Press Backslash or hold both triggers and press X to repeat a new Characteristic or Theurgy card. Reviewing a tutorial now includes the page number. In a menu you hear the focused item even if someone is talking in the background. With no window or menu open, you hear the last message or card.
+- “Next” waits for short vocal reactions to finish, even when the voice starts after the text appears. Turning Auto off while someone is speaking keeps the end cue for that line.
+- Notices such as “You can now fuse…” say “Next” or play your chosen sound when you can press OK, even with Auto on.
+- Arcana reads the written gatekeeper and Monad warnings when the navigator's voice clip says something different.
+- Arcana always names each emoji in mail and dialogue, including repeats. The Read emoji setting has been removed.
+- Slash leaves out unread mail when you can't open the phone. You hear each pickup once, even if the game redraws the notice as it slides into view.
+- Gear with the same name can have different effects. Equip, Stats, item lists and shops now read the effect of the actual piece, including HP bonuses in Episode Aigis.
+- Pressing Tab while Persona or another camp submenu opens no longer closes camp.
+
+### Battle
+
+- Spirit Drain and Soul Drain announce how much SP the target lost and how much the caster recovered. The casting cost stays out of the hit announcement. You also hear “Drain” when the attacker absorbs a reflected hit.
+- Full Analysis reads the affinities and then the navigator's remaining SP.
+- In battle submenus, hold both triggers and use the D-pad to check party members or A to hear the navigator's SP. The cursor stays in place even if you release the triggers first.
 
 ## 0.13.0
 

@@ -20,9 +20,14 @@ You need the Steam version of Persona 3 Reload on Windows, already installed. Th
 
 ## Update
 
-Quit the game and copy the new `dsound.dll` and `Arcana` folder over the old ones. Your settings are kept separately.
+If you have Arcana 0.8.0 or newer, you can update in the game.
 
-From 0.8.0 on, the mod can update itself: when a newer version is out it says so as the game starts, and F2 (both triggers and View on a controller), then Updates, downloads it. It installs the next time you start the game. Updating by hand as above still works.
+1. Press F2 or hold both triggers and press View. Use Tab or RB to reach Updates.
+2. If the first row offers to check for updates, press Enter or controller A. Once a version is available, you can move down one row and press Enter or A to hear what's new.
+3. On the first row, press Enter or A to download the available version. You can keep playing. Return to that row to check progress.
+4. Once Arcana says the download is ready, restart the game to install it.
+
+To update by hand, quit the game and copy the new `dsound.dll` and `Arcana` folder over the old ones. Your settings are kept separately.
 
 Coming from a version named Persona 3 Access (0.2.0 or older)? Delete the old `Win64\P3RAccess` folder; the new `Arcana` folder replaces it. Your settings move over by themselves the first time the game starts.
 
@@ -54,6 +59,7 @@ Check that you have the full Steam game and the [latest Arcana release](https://
 ### Speech works, but no wall tones, sonar or narrator
 
 - Press F2 (both triggers and View on a controller), then open Volume. Check Master and the volume for the sound you are missing. Under Output device, choose Windows default or the device you are listening to. If you just reconnected it, reopen F2 to refresh the list. Your screen reader and game audio have their own outputs.
+- If sonar is silent, open Sonar in F2 and set the Sonar row to Classic or New. Press F3 or hold both triggers and press R3 to turn sonar off or restore the last mode you used.
 - If only one sonar sound is missing, check its switch under Sonar and its level under Sonar volumes. The Exits switch covers doors and stairs, but stairs have their own volume.
 - Check these exist:
   - `Win64\Arcana\assets\audio\walltones\2\north.wav`

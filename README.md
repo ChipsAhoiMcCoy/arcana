@@ -29,9 +29,11 @@ To uninstall, delete those two from `Win64`. Settings and logs are in `%LOCALAPP
 
 ## First run
 
-The game takes a while to start; you will hear "Arcana loaded". The caution and photosensitivity notices each stay up until you press Space or A. Then comes the title menu: up and down arrows or the D-pad, Enter or A to choose.
+Wait for “Arcana loaded”. Press Space or controller A at each of the caution and photosensitivity notices.
 
-Learn two keys first: F1 reads the controls of the screen you are on, and F2 opens the mod's settings. On a controller, hold both triggers and press Menu or View.
+With 3D scenes enabled, Arcana pauses to describe each title screen design the first time you see it. Press Backslash or hold both triggers and press X to hear it again. Press Enter, Space or A to finish the description. When you hear “Press any button”, press again to open the title menu. Use Up and Down or the D-pad to move and Enter or A to choose.
+
+F1 reads the controls for the current screen. F2 opens Arcana's settings. On a controller, hold both triggers and press Menu or View.
 
 ## Keys
 
@@ -156,7 +158,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 
 **Sonar**
 
-- **Sonar** offers Off, Classic and New, in that order. New is the default. F3 or R3 turns sonar off or brings back your last active mode.
+- **Sonar** offers Off, Classic and New, in that order. New is the default. Press F3 or hold both triggers and press R3 to turn sonar off or bring back your last active mode. If you are updating from 0.13.0, On becomes New and Off stays Off.
   - **Classic** uses the rhythm and volume of Arcana 0.13.0. At 10 meters you hear a point about once a second. At 5 meters it repeats about twice a second. New points sound as soon as they come into range. Matching sounds stay at least 60 milliseconds apart. Within 2.5 meters of a point, anything more than a meter farther away drops by 10 dB.
   - **New** makes distant points louder and more frequent. Each point starts partway through its first beat. The right stick keeps a point on its existing beat.
 - Plays: the selected point only (at any distance), the list's category only, or everything nearby
@@ -219,9 +221,10 @@ If the selected device is unavailable, Arcana uses the Windows default and remem
 
 **Updates**
 
-- The first row says which version you have and whether a newer one is out, and Enter acts on it: it checks GitHub's releases, downloads a newer version ("Arcana 0.13.0 is available. Enter downloads it."), or says how far the download has got. The download runs in the background while you play, is checked against the checksum GitHub lists for it, and is unpacked into `Arcana\update`. It installs by itself the next time you start the game, before the mod loads ("Updated to Arcana 0.13.0"). If anything fails, the installed version is left as it was
-- What's new in (version): shown once a newer version is found. Enter reads its release notes
-- Check at startup: on or off. Each time the game starts, the mod asks GitHub whether a newer version is out and, if so, says it once ("Arcana 0.13.0 is available") and not again for that version. Nothing is downloaded unless you choose to. The check is an ordinary request with nothing about you or your game in it (GitHub sees your IP address, as any website does). Off sends nothing. On by default
+- The first row tells you which version you have. If you hear “Enter checks for updates”, press Enter or controller A to check. When you hear that a version is available, press Enter or A on that row to download it.
+- To hear the release notes first, move down to the “What's new” row and press Enter or A.
+- You can keep playing during the download. Return to the first row to check progress. Arcana checks the download against GitHub's checksum and unpacks it into `Arcana\update`. Once you hear that the update is downloaded, restart the game to install it. If the update fails, the installed version stays in place.
+- Check at startup is on by default. Arcana checks GitHub when the game starts and announces each new version once. You choose when to download it. GitHub sees your IP address. Arcana sends no details about you or your game. Turn this setting off to check manually.
 
 **Mod keys** lists every keyboard key of the mod as a row: what it does, then its key ("Walk to the selected point of interest, Apostrophe"). Keys that go back with Shift (Shift+Comma, Shift with a number key) are not listed: they move with their key, so if Comma becomes K, Shift+K goes back. Enter (A) on a row, then press the new key, with Shift if you like (not for a key that goes back with Shift): it is said and saved at once to `%LOCALAPPDATA%\Arcana\keys.ini`. A key another of the mod's actions already uses swaps with it (that action takes your old key, and you hear where it went). The keys the game needs (W A S D and the arrows, Space, Enter, Escape, Backspace, Tab) and Ctrl or Alt chords are refused with the game's buzz, and the row waits for another key. Escape (B) cancels. Delete (X) puts the focused key back on its default; the last row, Reset all keys to default, puts every one back. The first row, Read all keys, reads them all at once, as Shift+F1 does. Escape or Backspace (B) goes back to the settings, on Mod keys; F2 (View) closes the settings. This document names the default keys. The controller's keys (both triggers held) are fixed.
 
