@@ -24,7 +24,19 @@ TEST_CASE("Only a page that takes confirm can ask for an end cue") {
   CHECK_FALSE(page_takes_confirm(true, "Message"));
   CHECK_FALSE(page_takes_confirm(true, "Mind"));
   CHECK_FALSE(page_takes_confirm(false, "Tutorial"));
-  CHECK_FALSE(page_takes_confirm(false, "System"));
+  CHECK(page_takes_confirm(false, "System"));
+  CHECK_FALSE(page_takes_confirm(false, "System", true));
+  CHECK_FALSE(page_takes_confirm(true, "System"));
+}
+
+TEST_CASE("A fusion unlock waits for the system window to take OK") {
+  using p3a::core::system_notice_ready;
+  CHECK_FALSE(system_notice_ready(9, false, false, 0));   // sliding in
+  CHECK(system_notice_ready(10, false, false, 0));
+  CHECK_FALSE(system_notice_ready(10, true, false, 0));
+  CHECK_FALSE(system_notice_ready(10, false, true, 0));
+  CHECK_FALSE(system_notice_ready(10, false, false, 1));  // yes/no without a question mark
+  CHECK_FALSE(system_notice_ready(11, false, false, 0));  // already advanced
 }
 
 TEST_CASE("icon_key names a button for the keyboard or the controller") {

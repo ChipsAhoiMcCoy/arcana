@@ -120,7 +120,7 @@ Key hints are only spoken when you press F1 (or triggers + Menu): the keys of th
 
 Hints follow what you play with: after a controller button they name Xbox buttons ("A reads, B closes"), after a game key they name keyboard keys again, and tutorial button icons switch the same way. The mod's own keys don't switch them. With a controller connected and nothing pressed yet, hints start on the controller.
 
-In a conversation, Auto (Shift, or X) and Fast-forward (Tab, or Menu) are announced on and off. While Auto is on, the "When a line ends" cue is not played. During fast-forward, lines are not read but still go in the log (B); when it stops, the line on screen is read.
+In a conversation, Auto (Shift, or X) and Fast-forward (Tab, or Menu) are announced on and off. Auto skips the "When a line ends" cue for dialogue it advances. System notices such as “You can now fuse…” still say “Next” or play your chosen sound once they accept OK, even with Auto on. During fast-forward, lines are not read but still go in the log (B); when it stops, the line on screen is read.
 
 ### More keys on particular screens
 

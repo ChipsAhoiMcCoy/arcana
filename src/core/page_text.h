@@ -7,9 +7,14 @@
 
 namespace p3a::core {
 
-// Whether this page takes a confirm. Another window can block input in the same frame.
-inline bool page_takes_confirm(bool own_pace, std::string_view kind) {
-  return !own_pace && kind != "System" && kind != "Tutorial";
+// A system notice can wait for OK even while the conversation behind it has Auto on.
+// Exclude questions up front. The window's own input state is checked again before speaking.
+inline bool page_takes_confirm(bool own_pace, std::string_view kind, bool question = false) {
+  return !own_pace && kind != "Tutorial" && !(kind == "System" && question);
+}
+
+inline bool system_notice_ready(int state, bool input_disabled, bool input_locked, int answer_mode) {
+  return state == 10 && !input_disabled && !input_locked && answer_mode == 0;
 }
 
 // A reaction can start after the page appears. A start already claimed by an older page

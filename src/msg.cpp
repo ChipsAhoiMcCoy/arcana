@@ -186,8 +186,7 @@ static bool g_ffwd = false;
 // the last one (speech::Game) and never cuts it off before the screen reader finished it.
 static std::string g_ffwd_line, g_ffwd_text;
 
-// cue: the window waits for a key after this page (dialogue and thoughts; not system notices, tutorials or the
-// navigator's and subtitles' windows, which go on by themselves).
+// cue: the window waits for a key after this page (dialogue, thoughts and OK notices).
 // The windows that go on by themselves in battle (the navigator's support lines, the party's remarks: BMD_BtlSupport*)
 // and the party's voiced chatter in the field (MsgAssist, BMD_FldSupport_DungeonTalk_*) talk over what matters: they go
 // to the log unspoken (the player's calls, 2026-11-01 for battle, 2026-11-06 for the field: "Thebel, floor 4" and "Junpei,
@@ -246,7 +245,7 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
   else { g_voiced_page = nullptr; g_voiced_done = false; }
   g_carried_page = nullptr;
   g_ffwd_line.clear();
-  if (g_ffwd && cue) {   // dialogue and thoughts only: navigator lines and subtitles are read as ever
+  if (g_ffwd && cue && kind != "System") {   // dialogue and thoughts only
     g_pending.active = false;
     g_ffwd_line = line;
     // the page's own text, compared with what the window shows when fast-forward ends
@@ -334,6 +333,7 @@ struct Tick {
   Current cur;
   bool in_battle = false;
   bool wait_showing = false, pending_showing = false, choosing = false;
+  bool wait_system = false, notice_ready = false;
   UObject* sel_now = nullptr;
   void* cur_page = nullptr;
 };
@@ -369,6 +369,16 @@ static std::string assist_speaker(void* page) {
   return core::clean_text(name);
 }
 
+// UMsgSystem update (exe+0x125b9f0): state 9 finishes the opening animation. State 10 takes
+// OK only with both input locks clear. The window's +0xE0 copies the answer mode used to
+// distinguish OK from yes/no, including prompts without a question mark.
+static bool system_notice_ready(UObject* item) {
+  if (!ue::known_build()) return false;
+  auto* win = (uint8_t*)get<UObject*>(item, "mpMsgProcWindow");
+  auto* p = (uint8_t*)item;
+  return win && core::system_notice_ready(*(int16_t*)(p + 0x3c), p[0x5c], p[0x5d], *(int32_t*)(win + 0xe0));
+}
+
 // One window's page: what it shows goes into the tick's state and what is new in it is said. Returns whether the
 // window has text.
 static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
@@ -393,7 +403,6 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   // Hushed lines still reach the log. Cutscene subtitles are read only if the player turned them on.
   bool subtitle = ic == "MsgSubtitles" || ic == "MsgMindSubtitles";
   g_hush = (ic == "MsgAssist" && !settings::on(settings::ReadFieldVoices) && voices_whole_line(page, text)) || (own_pace && tk.in_battle) || (subtitle && !settings::on(settings::Subtitles));
-  bool cue = core::page_takes_confirm(own_pace, cur.kind);
   if (who.empty() && cur.kind == "Mind") who = strings::kThinking;   // a thought bubble with no speaker line
   cur.speaker = who;
   // A tutorial's closing frames show its title alone as a page of a new window (no speaker): said already.
@@ -405,9 +414,12 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   // CurrentPage: then it is not said again (the shrine fortune's thoughts, 2026-10-28).
   bool echo = page != s.page && !s.spoken.empty() && text == s.spoken;
   if (echo) s.page = page;
-  // System questions answer with the key-help buttons, not a choice list (TODO: the window's own yes/no flag).
+  // System questions answer with the key-help buttons, not a choice list.
   auto hinted = [&](const std::string& t) {
     return !sel && cur.kind == "System" && core::is_question(t) ? t + " " + strings::kYesNoHint() : with_who_asked(t, t);
+  };
+  auto cue = [&](const std::string& t) {
+    return core::page_takes_confirm(own_pace, cur.kind, cur.kind == "System" && (sel || core::is_question(t)));
   };
   // A tutorial turns its pages (Q and E) without replacing CurrentPage: the window keeps the shown page's index
   // (MsgProcWindow_Tutorial +0x74, the one before at +0x70, the page count at +0xA4; measured 2026-10-29), and
@@ -443,7 +455,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
     if (cur.kind == "Tutorial") tutorial_picture(line);
     if (cur.kind != "System" || !just_said(line)) {   // dialogue may repeat a line ("...") on purpose
       // The log always names the speaker (and never holds a System question, so the key hint is not in it).
-      say_page(s, line, named ? who : std::string(), spoken_line(who, text), text, cur.kind, page, cue, page);
+      say_page(s, line, named ? who : std::string(), spoken_line(who, text), text, cur.kind, page, cue(text), page);
       if (!g_hush) g_last_speaker = who;   // an unspoken line named nobody: the next line still names its speaker
     } else {
       s.spoken = text;
@@ -490,7 +502,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
         if (tut_page > 0 && tut_page < tut_pages && tut_pages < 64) said = core::position(said, (size_t)tut_page + 1, (size_t)tut_pages);
         // The same speaker goes on: not named again. The page object the ring recorded may be gone by now: its
         // icons are looked at only when it is the page the window holds.
-        say_page(s, said, {}, spoken_line(who, c.text), c.text, cur.kind, page, cue, c.obj == page ? page : nullptr);
+        say_page(s, said, {}, spoken_line(who, c.text), c.text, cur.kind, page, cue(c.text), c.obj == page ? page : nullptr);
         cur.text = c.text;
       } else if (buf && c.buf == buf && no_digits(c.text) == no_digits(s.spoken)) {
         s.spoken = c.text;   // a countdown ticked: keep the current number for a re-read
@@ -499,7 +511,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
     // The current page's own text changed in place (a tutorial's page 2 in the Velvet Room, 2026-10-27).
     bool title = text == last_who;
     if (text != s.spoken && !s.said.count(no_digits(text)) && !title) {
-      say_page(s, hinted(text), {}, spoken_line(who, text), text, cur.kind, page, cue, nullptr);
+      say_page(s, hinted(text), {}, spoken_line(who, text), text, cur.kind, page, cue(text), nullptr);
     } else if (text != s.spoken && no_digits(text) == no_digits(s.spoken)) {
       s.spoken = text;   // a countdown ticked
     }
@@ -509,7 +521,11 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   // laid out, and marking it seen then silenced it for good (the dorm arrival thought, 2026-10-27).
   cur.tutorial_line = cur.kind == "Tutorial" ? s.tutorial_line : std::string();
   s.page = page; s.tut_page = tut_page;
-  if (page == g_wait_page) tk.wait_showing = true;   // after this page's own say_dialogue, which may arm it
+  if (page == g_wait_page) {   // after this page's own say_dialogue, which may arm it
+    tk.wait_showing = true;
+    tk.wait_system = cur.kind == "System";
+    if (tk.wait_system) tk.notice_ready = ic == "MsgSystem" && system_notice_ready(item);
+  }
   if (page == g_pending.page) tk.pending_showing = true;
   return true;
 }
@@ -602,7 +618,10 @@ static void end_cue_tick(const Tick& tk, uint32_t autov) {
   bool next = settings::get(settings::VoiceEndSound) == settings::EndNext;
   bool reading_done = !g_wait_speech || sp == -1 || (g_wait_spoke && sp == 0);
   if (!tk.wait_showing || tk.choosing) g_wait_page = nullptr;
-  else if (choice_follows(g_wait_page)) {
+  else if (tk.wait_system) {
+    // The notice has its own OK handler. Neither dialogue Auto nor the dialogue page flags advance it.
+    if (!tk.notice_ready) return;
+  } else if (choice_follows(g_wait_page)) {
     log::writef("msg: page goes on by itself: no end cue");
     g_wait_page = nullptr;
   }
@@ -613,7 +632,7 @@ static void end_cue_tick(const Tick& tk, uint32_t autov) {
   }
   // Keep the cue armed in case the player switches Auto off before the voice ends.
   if (voice::playing()) return;
-  if (autov) { g_wait_page = nullptr; return; }
+  if (autov && !tk.wait_system) { g_wait_page = nullptr; return; }
   // Nor over a scene's description: "Next" fell on "Two Shadows close in from behind" (2026-11-15); it waits for the
   // narrator as it waits for the voice.
   if (!narrating() && (next || reading_done)) {

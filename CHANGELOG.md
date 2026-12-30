@@ -15,6 +15,7 @@
 
 ### Fixed
 
+- “You can now fuse…” and other system notices that wait for OK now say “Next” or play your chosen end sound when you can continue, even with dialogue Auto on.
 - Semicolon or both triggers and B now describes a late-game boss through its changes of form. Press again on the same target to hear the surroundings.
 - The description and status keys identify character bedrooms during scenes, even when the last place you visited was a classroom or another part of town.
 - Auto-walk continues through the Back Alley fade in Paulownia Mall. You can reach Elizabeth or the Velvet Room from Fountain Square and walk back to the shops without selecting your destination again. During story events that move the alley entrance, directions and distances now follow that layout too.
