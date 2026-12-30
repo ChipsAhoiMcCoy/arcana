@@ -12,13 +12,15 @@ void tick();   // game thread
 // The current message window, for the review keys and generic screens.
 // open: any window has text; blocking: one that stops the player (party chatter and subtitles do not).
 // voice_done: the page on screen was voiced and its voice has ended (the game's log lists such a page already).
-struct Current { bool open = false, blocking = false, voice_done = false; std::string speaker, text; std::vector<std::string> choices; int choice = -1; std::string kind; };
+struct Current { bool open = false, blocking = false, voice_done = false; std::string speaker, text; std::vector<std::string> choices; int choice = -1; std::string kind, tutorial_line; };
 Current current();
 bool session_open();   // a notice or conversation is still under way (another window may follow; game thread)
 void window_opened();         // a window came up over a screen: procs already between windows are not its session
 bool window_session_open();   // session_open for that window's session alone
 ue::UObject* sel_item();   // the choice list up now (USelItem), or null (game thread)
 bool side_by_side(ue::UObject* sel);   // two answers side by side: +0x40 is the answer (-1 none yet), not the ListCursor
+void remember_review(const std::string& line);   // last page or reward card, game thread
+std::string last_page();
 void repeat();   // speak the current page again
 // A line with who it means, when the game asks about someone by place only (core::bar_customer_asked): the line,
 // then "That's the Unemotional Woman." Any other line comes back as it is.

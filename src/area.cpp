@@ -7,6 +7,7 @@
 // - the season, Christmas and January's decline: the calendar, on the dates DT_FldVariationSubLevelTable streams
 //   their sets; the dorm's Christmas tree is its own object (BP_F102_102_Christmas, shown or hidden by the game).
 #include "area.h"
+#include "ad.h"
 #include "flow.h"
 #include "msg.h"
 #include "core/area_text.h"
@@ -25,9 +26,7 @@
 #include "ue/scan.h"
 #include "watch.h"
 #include "world.h"
-#include <algorithm>
 #include <format>
-#include <map>
 
 namespace p3a::area {
 using namespace ue;
@@ -61,26 +60,15 @@ static ca::Scene scene(std::vector<std::string>* levels_out = nullptr) {
   if (calendar::Now n = calendar::now(); n.valid) { s.month = n.month; s.day = n.day; }
   std::vector<std::string> levels = world::visible_levels();
   s.light = light_of(levels);
-  // A field with no hit actors loaded (150_211, 201_103 in the Dark Hour, the sweep of 2026-11-02): its own streamed
-  // levels name it (LV_F150_211_001_BG).
-  if (!s.major) {
-    std::map<std::pair<int, int>, int> votes;
-    for (auto& l : levels) {
-      int ma = 0, mi = 0;
-      if (sscanf(l.c_str(), "LV_F%d_%d", &ma, &mi) == 2 && ma >= 100) ++votes[{ma, mi}];
-    }
-    if (!votes.empty()) {
-      auto best = std::max_element(votes.begin(), votes.end(), [](auto& a, auto& b) { return a.second < b.second; })->first;
-      s.major = best.first; s.minor = best.second;
-    }
-  }
+  ca::resolve_levels(s, levels);
   world::FVector me{};
-  if (world::player_location(me)) s.floor = ca::floor_of(s.major, s.minor, me.z);
+  bool placed = world::player_location(me);
+  if (placed) s.floor = ca::floor_of(s.major, s.minor, me.z);
   s.christmas_tree = s.major == 102 && tree_shown();
   // A Monad door's area is a section of the same floor far above it (z ~7600 on Adamah 250F, 2026-11-02); the banner
   // keeps the block's name there. Its return door (BP_DHIT_FORBIDDEN_DOOR_RET) stands in that section.
   static const int ret_id = watch::want("BP_DHIT_FORBIDDEN_DOOR_RET_C", true);
-  for (UObject* d : watch::all(ret_id)) {
+  if (placed) for (UObject* d : watch::all(ret_id)) {
     if (!world::actor_visible_level(d)) continue;
     world::FVector at = world::actor_location(d);
     if (std::abs(at.z - me.z) < 1500.0f) {
@@ -124,9 +112,17 @@ void describe() {
   // A message window over a Persona page (a fusion's level up asking which skill to forget): the page's Persona.
   if (screens::MenuScreen* m = screens::menu::under())
     if (std::string a = m->appearance(); !a.empty()) { speech::speak(a, speech::Player); return; }
-  if (!world::player()) { speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
-  std::string d = ca::describe(scene());
-  speech::speak(d.empty() ? std::string(strings::kNoAreaDescription) + " " + poi::area_name() : d, speech::Player);
+  // Scenes and the Velvet Room unload the field pawn. Their streamed scenery still identifies the place.
+  auto s = scene();
+  std::string d = ca::describe(s);
+  if (d.empty() && s.major) d = poi::area_name_of(s.major, s.minor);
+  if (d.empty() && s.name != strings::kUnknownArea) d = s.name;
+  if (d.empty()) d = ad::scene_description();
+  if (d.empty()) {
+    if (auto* screen = screens::current()) d = screen->describe();
+    if (d.empty()) d = strings::kUnknownArea.c_str();
+  }
+  speech::speak(d, speech::Player);
 }
 
 // Field change state (P3R.exe 0x69ce3439, read 2026-11-12). UFldManagerSubsystem +0x48 holds the field manager's

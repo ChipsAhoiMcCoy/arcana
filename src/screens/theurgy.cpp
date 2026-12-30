@@ -10,6 +10,7 @@
 #include "screens/camp_util.h"
 #include "seh.h"
 #include "log.h"
+#include "msg.h"
 #include "bmdfile.h"
 #include "core/bmd.h"
 #include "core/strings.h"
@@ -50,30 +51,22 @@ std::string characteristic_line(int skill) {
   return s;
 }
 
-class TheurgyMenu : public MenuScreen {
+// Reward cards are read-only screens. Keep the announced text through the OK state,
+// even after the game clears the new flag, without giving the carousel input focus.
+class TheurgyCard : public Screen {
   Finder ui_{"UITheurgia"};
-  uint8_t* u() { UObject* o = ui_.get(); return o && (i32(o, 0x34) == 0xF || i32(o, 0x34) == 0x10) ? (uint8_t*)o : nullptr; }
-  bool personality() { UObject* o = ui_.get(); return o && i32(o, 0x34) == 0x10; }
-  int personality_said_ = 0;   // the member whose page was said
-  Mirror& list_ = mirror("theurgy", [this] { uint8_t* p = u(); return p ? i32(p, 0x114) : -1; });
-  int who() { uint8_t* p = u(); return p ? i32(p, 0xCC) : 0; }
- public:
-  // The game's own select-entry handler (FUN_14151b180, an input delegate): the index, the sound, the carousel laid
-  // out again, the entry left marked seen. Not on the index already there (it buzzes) nor while closing (+0xDD).
-  TheurgyMenu() {
-    list_.keep_edges = true;   // the game's row wraps
-    list_.ready = [this] { uint8_t* p = u(); return p && i32(p, 0x34) == 0xF && !p[0xDD]; };
-    list_.set = [this](int i) {
-      uint8_t* p = u();
-      auto* a = p ? arr<uint8_t>(p, 0x140) : nullptr;
-      if (!a || i32(p, 0x34) != 0xF || p[0xDD] || i < 0 || i >= a->num) return false;
-      if (i32(p, 0x114) == i) return true;
-      return fn<bool (*)(void*, void*, int)>(0x151b180)(p, nullptr, i);
-    };
+  std::string line_;
+  void announce(std::string line) {
+    line_ = std::move(line);
+    msg::remember_review(line_);
+    speech::speak(line_, speech::Callout);
   }
-  const char* id() const override { return "theurgy"; }
-  int priority() const override { return 18; }
-  bool active() override { uint8_t* p = u(); return p && arr<uint8_t>(p, 0x140); }
+ public:
+  const char* id() const override { return "theurgy_card"; }
+  int priority() const override { return 30; }
+  bool active() override { return !line_.empty(); }
+  void enter() override { screens::set_keys(strings::kSpaceContinues); }
+  std::string describe() override { return line_; }
   // States 2 to 0xD: the "Theurgy obtained" scenes (MASTERY_THEURGIA_DRAW 2-6, GET_THEURGIA_SKILL_DRAW 7-0xD), each
   // card said once. The scene's on-enter (FUN_141530ee0, switch on state - 2): state 7 lays out the Theurgies the
   // character already knows, the cursor on the first; entering 8 pops one id off the queue the script filled
@@ -99,7 +92,7 @@ class TheurgyMenu : public MenuScreen {
     }
     if (!scene) next_.disarm();
     next_.tick(waits, true);
-    if (!scene) { if (st == 0 || st >= 0x11) obtained_said_ = 0; return; }
+    if (!scene || st == 7) { line_.clear(); obtained_said_ = 0; return; }
     auto* a = arr<uint8_t>(o, 0x140);
     // States 2-6: the PERSONALITY card a hangout ends on (MASTERY_THEURGIA_DRAW, used by the hangouts alone, after
     // ADD_SPECIAL_SKILL(member, 901-920); Akihiko's hotpot: 907 Buff Boost, measured 2026-11-24): the character
@@ -114,7 +107,7 @@ class TheurgyMenu : public MenuScreen {
       obtained_said_ = -(who * 0x10000 + skill);
       std::string s = std::format("{}: {}.", strings::kPersonality, party::name(who));
       if (std::string g = theurgy_personality(who); !g.empty()) s += std::format(" {}: {}", strings::kTheurgyGauge, g);
-      speech::speak(s + " " + c, speech::Callout);
+      announce(s + " " + c);
       return;
     }
     if (st < 8 || !a || a->num <= 0) return;
@@ -125,8 +118,36 @@ class TheurgyMenu : public MenuScreen {
     obtained_said_ = id;
     std::string d = persona::skill_help(id);
     // Queued: the scene's own line is not cut off (nothing of the player's moved; no screen was entered).
-    speech::speak(std::format("{}: {}{}", strings::kTheurgyObtained, persona::skill_name(id), d.empty() ? "" : ". " + d), speech::Callout);
+    announce(std::format("{}: {}{}", strings::kTheurgyObtained, persona::skill_name(id), d.empty() ? "" : ". " + d));
   }
+};
+
+std::unique_ptr<Screen> make_theurgy_card() { return std::make_unique<TheurgyCard>(); }
+
+class TheurgyMenu : public MenuScreen {
+  Finder ui_{"UITheurgia"};
+  uint8_t* u() { UObject* o = ui_.get(); return o && (i32(o, 0x34) == 0xF || i32(o, 0x34) == 0x10) ? (uint8_t*)o : nullptr; }
+  bool personality() { UObject* o = ui_.get(); return o && i32(o, 0x34) == 0x10; }
+  int personality_said_ = 0;   // the member whose page was said
+  Mirror& list_ = mirror("theurgy", [this] { uint8_t* p = u(); return p ? i32(p, 0x114) : -1; });
+  int who() { uint8_t* p = u(); return p ? i32(p, 0xCC) : 0; }
+ public:
+  // The game's own select-entry handler (FUN_14151b180, an input delegate): the index, the sound, the carousel laid
+  // out again, the entry left marked seen. Not on the index already there (it buzzes) nor while closing (+0xDD).
+  TheurgyMenu() {
+    list_.keep_edges = true;   // the game's row wraps
+    list_.ready = [this] { uint8_t* p = u(); return p && i32(p, 0x34) == 0xF && !p[0xDD]; };
+    list_.set = [this](int i) {
+      uint8_t* p = u();
+      auto* a = p ? arr<uint8_t>(p, 0x140) : nullptr;
+      if (!a || i32(p, 0x34) != 0xF || p[0xDD] || i < 0 || i >= a->num) return false;
+      if (i32(p, 0x114) == i) return true;
+      return fn<bool (*)(void*, void*, int)>(0x151b180)(p, nullptr, i);
+    };
+  }
+  const char* id() const override { return "theurgy"; }
+  int priority() const override { return 18; }
+  bool active() override { uint8_t* p = u(); return p && arr<uint8_t>(p, 0x140); }
   std::string title() override { return strings::kTheurgy.c_str(); }
   void on_enter() override { screens::set_keys([this] { return std::string(personality() ? strings::kCBack() : strings::kTheurgyListKeys()); }); }
   bool holds_keys() override { return !personality(); }
@@ -134,11 +155,17 @@ class TheurgyMenu : public MenuScreen {
     if (!personality()) { personality_said_ = 0; return; }
     if (personality_said_ == who()) return;   // said again for another member (Q / E)
     personality_said_ = who();
+    if (std::string t = personality_text(); !t.empty()) say(t, speech::Player);
+  }
+  std::string describe() override {
+    return personality() ? personality_text() : MenuScreen::describe();
+  }
+  std::string personality_text() {
     // The page (F) shows the gauge condition and the member's characteristic (the game's CHARACTERISTIC_NAME / _HELP).
     std::string t = theurgy_personality(who());
     if (!t.empty()) t = std::format("{}: {}", strings::kTheurgyGauge, t);
     if (std::string c = characteristic_line(theurgy_characteristic(who())); !c.empty()) t += (t.empty() ? "" : " ") + c;
-    if (!t.empty()) say(t, speech::Player);
+    return t;
   }
   void build(ui::GraphBuilder& b) override {
     uint8_t* p = u();

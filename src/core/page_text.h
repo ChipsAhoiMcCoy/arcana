@@ -54,21 +54,26 @@ std::string rows_as_list(const std::vector<std::string>& rows, std::string_view 
 // 0x61 (table 3, function 1) with four arguments or more: its first argument 1 (bytes 02 01) marks a voiced line, and
 // its fourth is the cue, where 0 (bytes 01 01) means no voice. `any`: any first argument counts (support talk).
 // Reads at most `size` bytes and the first 96 bytes' worth of functions.
-bool declares_voice(const uint8_t* data, size_t size, bool any = false);
-// The cue that voice function names (its fourth argument: first byte - 1, plus 255 times the second byte - 1), 0 when
-// the page declares no voice.
-int declared_cue(const uint8_t* data, size_t size, bool any = false);
-// The voice function's first argument (its type) when it names a cue, -1 when the page declares no voice. Read from
-// the field's support talk (BMD_FldSupport_*) against the cue sheets' durations (2026-11-15): types 1 and 2 play from
-// Voice_Dungeon (whole lines); type 3 (bytes 04 01, with a third argument stored 00 00) plays from voice_singleword,
-// a reaction of half a second to a second and a half ("Hm!", a laugh) whose cue serves unrelated sentences.
-int declared_voice_type(const uint8_t* data, size_t size);
-constexpr int kReactionVoice = 3;
-// A page whose voice speaks its whole line: it declares one, of any type but a reaction.
-inline bool voices_whole_line(const uint8_t* data, size_t size) {
-  int t = declared_voice_type(data, size);
-  return t >= 0 && t != kReactionVoice;
+constexpr int kReactionVoice = 3;   // voice_singleword, e.g. a grunt or laugh
+struct PageVoice {
+  int type = -1, bank = -1, cue = 0;
+  bool whole_line() const {
+    // DungeonTalk_Common supplies the type 2 recording. In both stories the floor
+    // warnings, treasure hints, gatekeepers and Monad questions reuse it with type 1
+    // and different text. Even a long clip need not say what the player sees.
+    if (type == 1 && bank == 1 && (cue == 5216 || cue == 5256 || cue == 5302 || cue == 5343)) return false;
+    return cue != 0 && type != kReactionVoice;
+  }
+};
+PageVoice page_voice(const uint8_t* data, size_t size, bool any = false);
+inline int declared_cue(const uint8_t* data, size_t size, bool any = false) {
+  return page_voice(data, size, any).cue;
 }
+inline bool declares_voice(const uint8_t* data, size_t size, bool any = false) {
+  return declared_cue(data, size, any) != 0;
+}
+inline int declared_voice_type(const uint8_t* data, size_t size) { return page_voice(data, size, true).type; }
+inline bool voices_whole_line(const uint8_t* data, size_t size) { return page_voice(data, size, true).whole_line(); }
 // Whether a voice `ms` long can say the whole of `text`. Types 1 and 2 play short reactions too: Fuuka's "A dead end.
 // Looks like we can't progress any further for now..." on a border floor and her support menu's "Did you need
 // something?" declare Voice_Dungeon cues 20134 and 20131, 0.81 s and 0.74 s (2026-12-02), and the lines went unread.

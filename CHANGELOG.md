@@ -9,6 +9,10 @@
 
 ### Fixed
 
+- Pressing Semicolon or both triggers and B again during dialogue describes the setting even when the game hides your character, including the Velvet Room and Paulownia Mall at Christmas.
+- A story transformation now has a separate description at the reveal. You can also ask for the figure’s appearance during the conversation.
+- Backslash or both triggers and X repeats new Characteristic and Theurgy cards, includes the tutorial page number, and keeps menu focus ahead of background chatter. With no window open, it repeats the last message or card.
+- Arcana reads the written gatekeeper and Monad warnings when the navigator’s voice clip says something different.
 - Equipment with the same name now reads each variant's own effects, including HP bonuses in Episode Aigis.
 - Pressing Tab as you open Persona or another camp submenu no longer closes the whole menu.
 - Corrected descriptions of facial expressions, gestures and positions in nine movies and two 3D scenes, including who shows signs of embarrassment. The fixes include extended descriptions for two movies.

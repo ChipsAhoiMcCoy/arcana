@@ -65,9 +65,14 @@ static void review() {
   bool over = s && s->over_messages();
   // A scene description's box is modal over the scene (and over a battle line it came up on): it is what is read.
   if (!over && ad::repeat_box()) return;
-  if (msg::current().open && !over) { msg::repeat(); return; }
+  // Passive chatter can coexist with a menu. The navigator's focused row takes precedence.
+  auto page = msg::current();
+  if (page.blocking && !over) { msg::repeat(); return; }
   if (s) { std::string d = s->describe(); if (!d.empty()) { speech::speak(d, speech::Player); return; } }
-  if (msg::current().open) { msg::repeat(); return; }
+  if (page.open) { msg::repeat(); return; }
+  if (!s && !screens::loading()) {
+    if (auto last = msg::last_page(); !last.empty()) { speech::speak(last, speech::Player); return; }
+  }
   speech::speak(strings::kNothingToReview.c_str(), speech::Player);
 }
 

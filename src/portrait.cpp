@@ -8,6 +8,7 @@
 //   from its character +0xB8 and outfit +0xC0; +0xBC is the face). The texture loads a frame or so after the object
 //   is made: until then the two ints are read (this build's layout only).
 #include "portrait.h"
+#include "core/look_text.h"
 #include "core/portrait_text.h"
 #include "core/strings.h"
 #include "devserver.h"
@@ -16,6 +17,7 @@
 #include "seh.h"
 #include "speech.h"
 #include "watch.h"
+#include "world.h"
 #include <format>
 
 namespace p3a::portrait {
@@ -51,7 +53,16 @@ std::string description() {
   msg::Current c = msg::current();
   if (!c.open && !msg::session_open()) return "";
   std::vector<Found> found = shown_now();
-  if (found.empty()) return "";
+  // The scene uses the 3D model itself in place of a portrait. It is loaded even
+  // before the reveal and hidden again on both branches, so check the actor.
+  if (found.empty() && c.open && world::scene_playing()) {
+    static const int model = watch::want("BP_Ps1005_010_C", true);
+    for (UObject* actor : watch::all(model)) {
+      if (world::actor_visible_level(actor) && !get_bool(actor, "bHidden") &&
+          name_of(outer_of(outer_of(actor))) == "LV_Event_Main_200_250_C")
+        return core::look::persona(128);
+    }
+  }
   std::string said;
   for (auto& f : found) {
     std::string d = cp::describe(f.shown);

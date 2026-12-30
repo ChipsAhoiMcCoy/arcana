@@ -2,9 +2,25 @@
 // evening, night, the Dark Hour), the season outdoors, Christmas, and January's decline.
 #include "core/area_text.h"
 #include "core/lang.h"
+#include <algorithm>
+#include <cstdio>
+#include <map>
 #include <string_view>
 
 namespace p3a::core::area {
+
+void resolve_levels(Scene& s, const std::vector<std::string>& levels) {
+  if (s.major) return;
+  std::map<std::pair<int, int>, int> votes;
+  for (const auto& level : levels) {
+    int major = 0, minor = 0;
+    if (sscanf(level.c_str(), "LV_F%d_%d", &major, &minor) == 2 && major >= 100) ++votes[{major, minor}];
+  }
+  if (votes.empty()) return;
+  auto best = std::max_element(votes.begin(), votes.end(), [](auto& a, auto& b) { return a.second < b.second; });
+  s.major = best->first.first;
+  s.minor = best->first.second;
+}
 
 Season season(int month, int day) {
   // DT_FldVariationSubLevelTable: Spring 4/1-4/26 and March, Summer 4/27-9/30, Autumn 10/1-12/3, Winter 12/4-1/31

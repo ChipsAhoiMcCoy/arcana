@@ -726,6 +726,16 @@ bool box_up() { return g_box >= 0; }
 bool extended_event() { return g_atom_movie && g_movie_sequence.valid(); }
 bool movie_box_up() { return box_up() && g_key.starts_with("MS_"); }
 
+std::string scene_description() {
+  if (!g_scene) return {};
+  Clock c = clock();
+  if (!c.playing || !c.event || g_scene->key != key_of(c.movie)) return {};
+  // A branch may have skipped earlier cues. Only use one that actually played.
+  for (size_t i = g_runs.size(); i-- > 0;)
+    if (g_runs[i].started >= 0 && g_runs[i].started <= c.time) return g_scene->texts[i];
+  return {};
+}
+
 bool repeat_box() {
   std::shared_ptr<Scene> s = g_scene;
   if (g_box < 0 || !s || g_box >= (int)s->texts.size()) return false;

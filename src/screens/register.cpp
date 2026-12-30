@@ -37,6 +37,7 @@ namespace p3a::screens {
   X(camp_system) \
   X(camp_calendar) \
   X(camp_social_details) \
+  X(theurgy_card) \
   X(theurgy_menu) \
   X(camp_stats_page) \
   X(shuffle) \

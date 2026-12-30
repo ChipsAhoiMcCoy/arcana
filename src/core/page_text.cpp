@@ -128,29 +128,23 @@ std::string rows_as_list(const std::vector<std::string>& rows, std::string_view 
   return spaced == joined ? listed : std::string{};
 }
 
-int declared_cue(const uint8_t* d, size_t size, bool any) {
-  if (!d) return 0;
+PageVoice page_voice(const uint8_t* d, size_t size, bool any) {
+  if (!d) return {};
   for (size_t i = 0; i < 96 && i + 2 < size && d[i] == 0xFE;) {
     uint8_t f = d[i + 1];
     int argc = (f & 0x0F) - 1;
-    if ((f & 0xF0) != 0xF0 || argc < 0) return 0;
+    if ((f & 0xF0) != 0xF0 || argc < 0) return {};
     if (d[i + 2] == 0x61 && argc >= 4) {
-      if (i + 10 >= size) return 0;
-      if (any || (d[i + 3] == 0x02 && d[i + 4] == 0x01)) return (d[i + 9] - 1) + (d[i + 10] - 1) * 256;   // low byte, then high byte, each stored plus one
+      if (i + 10 >= size) return {};
+      auto arg = [&](size_t n) { return (d[i + 3 + 2 * n] - 1) + (d[i + 4 + 2 * n] - 1) * 256; };
+      if (any || arg(0) == 1) {
+        if (!arg(3)) return {};
+        return {arg(0), arg(2), arg(3)};
+      }
     }
     i += 3 + (size_t)argc * 2;
   }
-  return 0;
-}
-bool declares_voice(const uint8_t* d, size_t size, bool any) { return declared_cue(d, size, any) != 0; }
-int declared_voice_type(const uint8_t* d, size_t size) {
-  if (declared_cue(d, size, true) == 0) return -1;
-  for (size_t i = 0; i + 4 < size && d[i] == 0xFE;) {   // the same walk: find the function declared_cue found
-    int argc = (d[i + 1] & 0x0F) - 1;
-    if (d[i + 2] == 0x61 && argc >= 4) return (d[i + 3] - 1) + (d[i + 4] - 1) * 256;
-    i += 3 + (size_t)argc * 2;
-  }
-  return -1;
+  return {};
 }
 bool voice_says_text(int ms, std::string_view text) {
   int units = 0;

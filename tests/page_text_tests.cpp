@@ -218,6 +218,23 @@ TEST_CASE("declared_voice_type tells a reaction from a whole voiced line") {
   CHECK(declared_voice_type(nullptr, 0) == -1);
 }
 
+TEST_CASE("a reused dungeon warning still has a voice start but needs its own text read") {
+  using namespace p3a::core;
+  // The clip is long enough for the short Monad question. Duration alone would suppress it.
+  CHECK(voice_says_text(2584, "Are you ready for this fight?"));
+  for (int cue : {5216, 5256, 5302, 5343}) {
+    uint8_t page[] = {0xFE, 0xF7, 0x61, 2, 1, 1, 1, 2, 1, uint8_t(1 + cue % 256), uint8_t(1 + cue / 256), 1, 1, 1, 1};
+    CHECK(declared_cue(page, sizeof page) == cue);
+    CHECK_FALSE(page_voice(page, sizeof page).whole_line());
+    CHECK_FALSE(voices_whole_line(page, sizeof page));
+    page[3] = 3;   // the matching type 2 chatter
+    CHECK(voices_whole_line(page, sizeof page));
+    page[3] = 2;
+    page[7] = 1;   // same number in an event
+    CHECK(voices_whole_line(page, sizeof page));
+  }
+}
+
 TEST_CASE("voice_says_text tells a short reaction from a voice that says the line") {
   using p3a::core::voice_says_text;
   // Fuuka on a border floor and in her support menu: Voice_Dungeon cues 20134 (807 ms) and 20131 (739 ms).

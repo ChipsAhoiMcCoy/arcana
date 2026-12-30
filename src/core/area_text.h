@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <vector>
 
 namespace p3a::core::area {
 // Written descriptions of every field area (the area key: controller layer + B), engine-free.
@@ -18,6 +19,8 @@ struct Scene {
   bool christmas_tree = false;   // the dorm lounge's tree is up (an object the game shows in December)
 };
 
+// With no field hit actors, identify the set by its visible scenery.
+void resolve_levels(Scene& s, const std::vector<std::string>& levels);
 Season season(int month, int day);   // the game's own season dates (4/27, 10/1, 12/4)
 int january(int month, int day);     // January's decline: 1 for the 1st-14th, 2 from the 15th, else 0
 int floor_of(int major, int minor, float z);   // the storey at height z (cm) in a multi-storey area, else 0

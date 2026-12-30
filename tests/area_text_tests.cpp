@@ -36,6 +36,19 @@ static Scene at(int major, int minor, int month, int day, Light light = Light::D
   return s;
 }
 
+TEST_CASE("conversation sets identify the place without a field player or hit actors") {
+  Scene room;
+  room.name = "Fountain Square";   // the banner still names the place outside
+  resolve_levels(room, {"LV_FMain_Gameplay", "LV_F201_103_001_BG"});
+  CHECK(has(describe(room), "velvet blue"));
+  Scene mall = at(0, 0, 12, 24, Light::Night);
+  resolve_levels(mall, {"LV_FMain_Gameplay", "LV_F103_101_BG_Night_Only", "LV_F103_101_BG_Christmas"});
+  CHECK(has(describe(mall), "Paulownia Mall"));
+  CHECK(has(describe(mall), "Christmas trees"));
+  resolve_levels(mall, {"LV_F201_103_001_BG"});
+  CHECK(mall.major == 103);   // a known field wins
+}
+
 TEST_CASE("area seasons follow the game's variant dates") {
   CHECK(season(4, 26) == Season::Spring);
   CHECK(season(4, 27) == Season::Summer);

@@ -21,6 +21,7 @@
 #include "devserver.h"
 #include "hooks.h"
 #include "screens/util.h"
+#include "screens/screen.h"
 #include "party.h"
 #include "stats.h"
 #include "input.h"
@@ -48,10 +49,15 @@ static void** g_gmalloc;   // FMalloc** (GMalloc)
 static int g_free_slot = -1;
 static std::mutex g_mu;
 static Current g_current;
+// The last page outlives its window for review. Keep it apart from the backlog, which
+// omits notices and tutorials and includes choices and scene descriptions.
+static std::string g_last_page;
+void remember_review(const std::string& line) { g_last_page = line; }
+std::string last_page() { return g_last_page; }
 // What the mod has read of one window. `page` is the address of the page read last, only ever compared with the
 // window's current one; `sel_obj` is the choice list read last (index -1: none).
 struct Seen { void* page = nullptr; WeakObj sel_obj; uint64_t seq = 0; std::string spoken, chosen; std::set<std::string> said;
-              int tut_page = -1; std::string tut_picture, assist_name; };
+              int tut_page = -1; std::string tut_picture, tutorial_line, assist_name; };
 // What a window said is forgotten when it closes (tick): the game reuses its proc and page for the next notice (the
 // camp Persona list's "already equipped", the same text each Enter, was read only the first time, 2026-10-31).
 static std::map<WeakObj::Key, Seen> g_seen;   // by UMsgProcItem (its index and name, not its address)
@@ -198,13 +204,13 @@ static bool g_hush = false;
 // FE F7 61 02 01 01 01 01 01 01 01..., where the Mysterious Boy's lines count 02, 03, ...; 2026-11-03).
 // The field's support talk (MsgAssist) opens with the same function and another first argument (FE F7 61 03 ..): `any`
 // takes any first argument, so that a line of chatter with a cue counts as voiced (2026-11-06).
-// The walk itself is core::declares_voice; the data has no length here, and the walk looks at its first 96 bytes'
+// The walk itself is core::page_voice; the data has no length here, and the walk looks at its first 96 bytes'
 // worth of functions (each read stays within 128 bytes).
-static int declared_cue(void* page, bool any = false) {
-  int v = 0;
+static core::PageVoice page_voice(void* page, bool any = false) {
+  core::PageVoice v;
   guarded([&] {
     uint8_t* d = page ? *(uint8_t**)((uint8_t*)page + 0x20) : nullptr;
-    if (d) v = core::declared_cue(d, 128, any);
+    if (d) v = core::page_voice(d, 128, any);
   });
   return v;
 }
@@ -229,12 +235,8 @@ static bool too_short_for(int cue, const std::string& text) {
   return last = true;
 }
 static bool voices_whole_line(void* page, const std::string& text) {
-  bool v = false;
-  guarded([&] {
-    uint8_t* d = page ? *(uint8_t**)((uint8_t*)page + 0x20) : nullptr;
-    if (d) v = core::voices_whole_line(d, 128);
-  });
-  return v && !too_short_for(declared_cue(page, true), text);
+  auto v = page_voice(page, true);
+  return v.whole_line() && !too_short_for(v.cue, text);
 }
 
 static void say_dialogue(const std::string& line, const std::string& who, const std::string& kind, void* page, bool cue) {
@@ -254,14 +256,15 @@ static void say_dialogue(const std::string& line, const std::string& who, const 
   // A line the game will not voice (its page declares none) is read at once; only a declared voice is waited for. A
   // cue the scene's voice sheets do not have never plays (the arcade hangout's stat-up page declares Junpei's 37, his
   // sheet ends at 36: the line stayed silent, 2026-11-17).
-  int cue_declared = declared_cue(page);
+  auto voice_info = page_voice(page);
+  int cue_declared = voice_info.cue;
   bool unvoiced = cue_declared && voice::event_has_cue(cue_declared) == 0;
   if (unvoiced) log::writef("msg: page declares voice cue {}, which no event voice sheet has: read", cue_declared);
   // The setting ReadFieldVoices reads a voiced line of the field's sheet (Fuuka's lines in Tartarus) as well.
   bool field_read = cue_declared && !unvoiced && settings::on(settings::ReadFieldVoices) && voice::field_cue(cue_declared);
   if (field_read) log::writef("msg: page declares field voice cue {}: read (Read voiced exploring lines)", cue_declared);
   const bool expect_voice = cue_declared && !unvoiced && (may_be_voiced(kind) || field_read);
-  if (!expect_voice || field_read ||
+  if (!expect_voice || field_read || !voice_info.whole_line() ||
       too_short_for(cue_declared, !who.empty() && line.rfind(who + ": ", 0) == 0 ? line.substr(who.size() + 2) : line)) {
     g_pending.active = false;
     speech::speak(line, speech::Game);
@@ -344,6 +347,8 @@ static void say_page(Seen& s, const std::string& line, const std::string& who, c
   say_dialogue(line, who, kind, page, cue);
   mark_said(line);
   remember(kind, log_line);
+  if (kind == "Tutorial") s.tutorial_line = line;
+  if (!log_line.empty()) remember_review(kind == "Tutorial" ? line : log_line);
   if (icons) log_if_icons((uintptr_t)icons, text);
   s.spoken = text;
   s.said.insert(no_digits(text));
@@ -460,6 +465,8 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
         ++g_pages_spoken;
         speech::speak(line, speech::Player);
         mark_said(line);
+        s.tutorial_line = spoken_line(who, line);
+        remember_review(s.tutorial_line);
         s.spoken = t;
         s.said.insert(no_digits(t));
       }
@@ -500,6 +507,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   }
   // Only a page that had text counts as seen: a fresh page is often empty for a frame or two before its text is
   // laid out, and marking it seen then silenced it for good (the dorm arrival thought, 2026-10-27).
+  cur.tutorial_line = cur.kind == "Tutorial" ? s.tutorial_line : std::string();
   s.page = page; s.tut_page = tut_page;
   if (page == g_wait_page) tk.wait_showing = true;   // after this page's own say_dialogue, which may arm it
   if (page == g_pending.page) tk.pending_showing = true;
@@ -616,6 +624,7 @@ static void end_cue_tick(const Tick& tk, uint32_t autov) {
 }
 
 void tick() {
+  if (screens::loading()) g_last_page.clear();
   pad_press_tick();
   pending_tick();
   UObject* m = manager();
@@ -643,7 +652,7 @@ void tick() {
     int proc_state = 0;
     guarded([&] { proc_state = *(int32_t*)((uint8_t*)proc + 0x30); });
     if (!has_text && s.page && (!item || !is_live(item) || proc_state >= 7)) {
-      s.page = nullptr; s.spoken.clear(); s.said.clear(); s.tut_page = -1; s.tut_picture.clear();
+      s.page = nullptr; s.spoken.clear(); s.said.clear(); s.tut_page = -1; s.tut_picture.clear(); s.tutorial_line.clear();
     }
     read_choices(tk, s, sel);
     next[key] = s;
@@ -736,7 +745,7 @@ std::string with_who_asked(const std::string& line, const std::string& game_text
 void repeat() {
   Current c = current();
   if (!c.open) { speech::speak(strings::kNoMessage.c_str(), speech::Player); return; }
-  std::string line = with_who_asked(spoken_line(c.speaker, c.text), c.text);
+  std::string line = c.tutorial_line.empty() ? with_who_asked(spoken_line(c.speaker, c.text), c.text) : c.tutorial_line;
   if (c.choice >= 0 && c.choice < (int)c.choices.size()) line += ". " + choice_line(c.choices, c.choice);
   speech::speak(line, speech::Player);
 }
