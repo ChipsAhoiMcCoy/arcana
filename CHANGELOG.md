@@ -4,7 +4,7 @@
 
 ### Added
 
-- With 3D scenes enabled, each new title screen design is described once. Press Enter, Space or A to continue to the usual title prompt.
+- With 3D scenes enabled, Arcana describes all four title screen designs, including the figures in the classroom and dorm lounge. Each description plays once. Press Enter, Space or A to continue to the usual title prompt.
 
 ### Changed
 
