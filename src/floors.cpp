@@ -70,13 +70,12 @@ core::FieldSpace field_space() {
   // Check the streamed layout only when the visible levels change.
   world::actor_visible_level(world::player());   // refresh visibility for this frame
   static uint64_t stamp = ~0ull;
-  static bool standard = false;
+  static auto layout = core::MallLayout::Unknown;
   if (stamp != world::levels_stamp()) {
-    const auto levels = world::visible_levels();
+    layout = core::mall_layout(world::visible_levels());
     stamp = world::levels_stamp();
-    standard = std::ranges::find(levels, "LV_F103_101_AreaChange") != levels.end();
   }
-  return core::field_space(major, minor, part, standard);
+  return core::field_space(major, minor, part, layout);
 }
 
 int sets(UObject* hit) { return hit ? core::part_box(name_of(get<UObject*>(hit, "mOverlapBluePrint_"))) : 0; }

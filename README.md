@@ -279,7 +279,7 @@ In Tartarus, stairs, teleporters, doors and the Gatekeeper are listed at any dis
 
 Auto-walk sets off without a word. Arcana skips prompts for things you pass. At your destination you hear the prompt unless Shift+Period or RT activates it for you. Auto-walk turns you to face what you walked to. In Tartarus, it stops facing a breakable object as soon as you hear the strike-reach ring. For “Head Up,” it looks for a way onto the steps if the route ends against a side wall. Stairs and doors end the walk on the far side.
 
-In Paulownia Mall, you can walk to Elizabeth or the Velvet Room from Fountain Square in one command. Auto-walk pauses during the Back Alley fade and continues when you regain control. It also works on the way back to the square.
+In Paulownia Mall, you can walk to Elizabeth or the Velvet Room from Fountain Square in one command when they're available. Auto-walk pauses during the Back Alley fade and continues when you regain control. This works in both directions, including during story events that use a different alley entrance.
 
 With the sonar on, landing on a point (or Shift+Semicolon) plays its sound at any distance. Its rhythm follows your distance to it. Other sonar points go quiet for about 3 seconds or while you hold the triggers. Walking ends this focus. You can still hear wall tones and Shadow warnings.
 

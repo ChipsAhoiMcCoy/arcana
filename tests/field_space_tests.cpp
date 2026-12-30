@@ -11,8 +11,8 @@ constexpr Vec3 square{-135, -1590, 87}, alley{45, -2190, 87};
 constexpr Box door{{770, -2189, 95}, {48, 72, 96}, 180};
 constexpr Vec3 npc{686, -2300, -4};
 constexpr Box talk{{713.4f, -2316.5f, -4}, {}, 0, 120};
-const auto outside = field_space(103, 101, 1, true);
-const auto inside = field_space(103, 101, 3, true);
+const auto outside = field_space(103, 101, 1, MallLayout::Standard);
+const auto inside = field_space(103, 101, 3, MallLayout::Standard);
 }  // namespace
 
 TEST_CASE("field space: rotate about a physical anchor and translate, with a true inverse") {
@@ -58,11 +58,70 @@ TEST_CASE("auto-walk crosses the mall passage only on a route to the other side"
   CHECK(outside.crossing({-125, 1270, 87}, npc) == AlleyCrossing::None);
   CHECK(outside.crossing({-125, -1635, 435}, npc) == AlleyCrossing::None);
   CHECK(outside.crossing(entrance, {100, -2030, 420}) == AlleyCrossing::None);
-  for (auto space : {field_space(103, 101, 1, false), field_space(103, 101, 2, true),
-                     field_space(103, 111, 1, true), FieldSpace{}}) {
+  for (auto space : {field_space(103, 101, 1, MallLayout::Unknown), field_space(103, 101, 2, MallLayout::Standard),
+                     field_space(103, 111, 1, MallLayout::Standard), FieldSpace{}}) {
     CHECK(space.crossing(entrance, npc) == AlleyCrossing::None);
     CHECK_FALSE(space.landed(leave, square));
   }
+}
+
+TEST_CASE("mall layout follows only a single verified AreaChange level") {
+  const std::string normal = "LV_F103_101_AreaChange", event = normal + "_KeyFree_Event_";
+  CHECK(mall_layout({normal}) == MallLayout::Standard);
+  CHECK(mall_layout({}) == MallLayout::Unknown);
+  CHECK(mall_layout({"LV_F123_101_AreaChange"}) == MallLayout::Unknown);
+  CHECK(mall_layout({event + "300"}) == MallLayout::Unknown);
+  CHECK(mall_layout({event + "3500"}) == MallLayout::Unknown);
+  CHECK(mall_layout({normal, event + "475"}) == MallLayout::Unknown);
+  CHECK(mall_layout({event + "600", normal}) == MallLayout::Unknown);
+  CHECK_FALSE(field_space(123, 101, 3, MallLayout::Event).segment);
+}
+
+TEST_CASE("event mall crossings use start 3011 and the return trigger farther west") {
+  const Vec3 landing{-35, -2190, 87}, back{-105, -2190, 87}, shop{-580, -1215, 70};
+  for (const std::string id : {"350", "475", "600"}) {
+    const auto layout = mall_layout({"LV_FMain_Gameplay", "LV_F103_101_AreaChange_KeyFree_Event_" + id});
+    REQUIRE(layout == MallLayout::Event);
+    const auto plaza = field_space(103, 101, 1, layout), passage = field_space(103, 101, 3, layout);
+    const auto step = plaza.place(square, landing, nullptr);
+    CHECK(step.dist_m == doctest::Approx(6.08276));
+    CHECK(step.at.x == square.x);
+    CHECK(dist3(passage.listener.apply(landing), step.at) < .001f);
+    CHECK(passage.place(landing, square, nullptr).dist_m == doctest::Approx(step.dist_m));
+    for (Vec3 target : {Vec3{311, -2376, 40}, Vec3{588, -2171, 50}, Vec3{820, -2190, 70}}) {
+      const auto enter = plaza.crossing({-130, -1635, 87}, target);
+      CHECK(enter == AlleyCrossing::Enter);
+      CHECK(passage.landed(enter, landing));
+      CHECK_FALSE(plaza.landed(enter, landing));
+      CHECK_FALSE(passage.landed(enter, {landing.x, landing.y, 430}));
+    }
+    CHECK(plaza.crossing({-130, -1635, 87}, {100, -2030, 420}) == AlleyCrossing::None);
+    CHECK(passage.crossing({32, -2190, 87}, shop) == AlleyCrossing::None);
+    // Coming back from the door meets the angled end, farther east than from the landing.
+    CHECK(passage.crossing({-48, -2074, 87}, shop) == AlleyCrossing::Leave);
+    const auto leave = passage.crossing(back, shop);
+    CHECK(leave == AlleyCrossing::Leave);
+    CHECK(plaza.landed(leave, square));
+    CHECK(passage.crossing(back, {-170, -2190, 70}) == AlleyCrossing::None);
+    CHECK(std::abs(passage.listener.bearing_to(landing, square, 0)) == doctest::Approx(180));
+  }
+}
+
+TEST_CASE("the event door stays straight ahead through the fade and enters sonar range on landing") {
+  const auto plaza = field_space(103, 101, 1, MallLayout::Event);
+  const auto passage = field_space(103, 101, 3, MallLayout::Event);
+  const Vec3 landing{-35, -2190, 87};
+  const Box event_door{{820, -2190, 70}, {96, 58, 64}, 180};
+  const auto before = plaza.place(square, event_door.center, &event_door);
+  const auto after = passage.place(landing, event_door.center, &event_door);
+  CHECK(dist3(before.at, after.at) < .001f);
+  CHECK(plaza.listener.bearing_to(square, before.at, -90) == doctest::Approx(0));
+  CHECK(passage.listener.hear(landing, before.at, 0).ahead == doctest::Approx(1));
+  CHECK(after.dist_m == doctest::Approx(7.59f));
+  std::vector<SonarField::Item> items{{1, before.dist_m, 0}, {2, after.dist_m, 0}};
+  SonarField::choose(items, 10);
+  REQUIRE(items.size() == 1);
+  CHECK(items.front().id == 2);
 }
 
 TEST_CASE("field space: turn the whole doorway and preserve the offset talk sphere") {
@@ -119,9 +178,9 @@ TEST_CASE("field space: the same playing ping stays ahead on entry and return") 
 }
 
 TEST_CASE("field space: other floors, fields and unverified layouts stay physical") {
-  for (auto space : {field_space(101, 141, 3, true), field_space(103, 111, 1, true),
-                     field_space(123, 101, 3, true), field_space(103, 101, -1, true),
-                     field_space(103, 101, 3, false)}) {
+  for (auto space : {field_space(101, 141, 3, MallLayout::Standard), field_space(103, 111, 1, MallLayout::Standard),
+                     field_space(123, 101, 3, MallLayout::Standard), field_space(103, 101, -1, MallLayout::Standard),
+                     field_space(103, 101, 3, MallLayout::Unknown)}) {
     CHECK(dist3(space.listener.apply(alley), alley) == 0);
     CHECK(dist3(space.place(square, door.center, &door).at, trigger_nearest(door, square)) == 0);
   }

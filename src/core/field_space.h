@@ -1,5 +1,7 @@
 #pragma once
 #include "core/listener.h"
+#include <string>
+#include <vector>
 
 namespace p3a::core {
 // Physical to accessibility coordinates, in cm. Rotate about the physical anchor
@@ -38,6 +40,8 @@ struct FieldSpace {
   bool landed(AlleyCrossing crossing, Vec3 me) const;
 };
 
-// Only the standard layout has the verified pair of starts. Unknown = identity.
-FieldSpace field_space(int major, int minor, int part, bool standard_layout);
+// Identify the pair of landings by the visible AreaChange level. Unknown = identity.
+enum class MallLayout { Unknown, Standard, Event };
+MallLayout mall_layout(const std::vector<std::string>& levels);
+FieldSpace field_space(int major, int minor, int part, MallLayout layout);
 }  // namespace p3a::core

@@ -3,7 +3,7 @@
 
 namespace p3a::core {
 namespace {
-constexpr Vec3 square{-135, -1590}, alley{45, -2190};
+constexpr Vec3 square{-135, -1590};
 
 Vec3 transform(Vec3 p, Vec3 from, Vec3 to, float yaw) {
   const float x = p.x - from.x, y = p.y - from.y;
@@ -32,31 +32,42 @@ ListenerSpot FieldTransform::hear(Vec3 me, Vec3 target, float facing) const {
 }
 
 struct FieldSpace::Segment {
-  int major, minor, part;
   Vec3 low, high;  // actor origins, never individual edges of a trigger
   FieldTransform transform;
+  Box return_slab;
   bool contains(Vec3 p) const {
     return p.x >= low.x && p.x <= high.x && p.y >= low.y && p.y <= high.y && p.z >= low.z && p.z <= high.z;
   }
 };
 
-FieldSpace field_space(int major, int minor, int part, bool standard_layout) {
-  if (!standard_layout || part < 1 || part > 3) return {};
-  // BF_OBJ_103_101_015. Start 1010 faces south, 1011 east. Lay 1011
-  // due north of 1010, keeping their ground separation through the fade.
-  // The triggers (square y=-1700, alley x=-30) are 110 and 75 cm from
-  // their respective landings. Snapping either to the opposite landing
-  // would discard the skipped distance and cannot fit the return trip.
-  static const FieldSpace::Segment segments[] = {
-    // The Hit and Npc levels span both parts. This footprint covers the
-    // ground-level alley from its return slab to the door, below the shops.
-    {103, 101, 3, {-60, -2420, -100}, {900, -1960, 200},
-     {alley, {square.x, square.y - flat(square, alley)}, -kAlleyTurn}},
+MallLayout mall_layout(const std::vector<std::string>& levels) {
+  MallLayout layout = MallLayout::Unknown;
+  for (const auto& level : levels) {
+    if (!level.starts_with("LV_F103_101_AreaChange")) continue;
+    // During a layout change don't mix an old entrance with a new landing.
+    if (layout != MallLayout::Unknown) return MallLayout::Unknown;
+    if (level == "LV_F103_101_AreaChange") layout = MallLayout::Standard;
+    else if (level == "LV_F103_101_AreaChange_KeyFree_Event_350" ||
+             level == "LV_F103_101_AreaChange_KeyFree_Event_475" ||
+             level == "LV_F103_101_AreaChange_KeyFree_Event_600") layout = MallLayout::Event;
+    else return MallLayout::Unknown;
+  }
+  return layout;
+}
+
+FieldSpace field_space(int major, int minor, int part, MallLayout layout) {
+  if (major != 103 || minor != 101 || part < 1 || part > 3 || layout == MallLayout::Unknown) return {};
+  // Lay the east-facing alley start due north of 1010, keeping the distance
+  // skipped by the fade. The return trigger and the landing move independently.
+  auto passage = [](Vec3 alley, float return_x, float yaw) {
+    return FieldSpace::Segment{{return_x - 30, -2420, -100}, {900, -1960, 200},
+      {alley, {square.x, square.y - flat(square, alley)}, -kAlleyTurn},
+      {{return_x, -2190, 70}, {224, 26, 64}, yaw}};
   };
-  for (const auto& s : segments)
-    if (major == s.major && minor == s.minor)
-      return {&s, part == s.part ? s.transform : FieldTransform{}, part};
-  return {};
+  static const auto standard = passage({45, -2190}, -30, 90);  // 1011
+  static const auto event = passage({-35, -2190}, -170, 60);   // 3011, including event 600 via 475's script
+  const auto& s = layout == MallLayout::Event ? event : standard;
+  return {&s, part == 3 ? s.transform : FieldTransform{}, part};
 }
 
 const FieldTransform& FieldSpace::source(Vec3 p) const {
@@ -66,12 +77,11 @@ const FieldTransform& FieldSpace::source(Vec3 p) const {
 
 AlleyCrossing FieldSpace::crossing(Vec3 from, Vec3 target) const {
   if (!segment || (part != 1 && part != 3)) return AlleyCrossing::None;
-  // The two walk-in slabs of BF_OBJ_103_101_015. Allow for the capsule and the
+  // The passage's two walk-in slabs. Allow for the capsule and the
   // last step before input was disabled. A detour into the wrong exit still ends the walk.
   const bool in_alley = part == 3;
   if (in_alley == segment->contains(target)) return AlleyCrossing::None;
-  const Box slab = in_alley ? Box{{-30, -2190, 70}, {26, 224, 64}}
-                            : Box{{-190, -1700, 80}, {176, 26, 64}};
+  const Box slab = in_alley ? segment->return_slab : Box{{-190, -1700, 80}, {176, 26, 64}};
   if (!box_holds(slab, from, 75, 85)) return AlleyCrossing::None;
   return in_alley ? AlleyCrossing::Leave : AlleyCrossing::Enter;
 }
@@ -79,7 +89,7 @@ AlleyCrossing FieldSpace::crossing(Vec3 from, Vec3 target) const {
 bool FieldSpace::landed(AlleyCrossing crossing, Vec3 me) const {
   if (!segment || crossing == AlleyCrossing::None) return false;
   const bool entering = crossing == AlleyCrossing::Enter;
-  return part == (entering ? 3 : 1) && flat(me, entering ? alley : square) < 100 &&
+  return part == (entering ? 3 : 1) && flat(me, entering ? segment->transform.physical : square) < 100 &&
          me.z >= segment->low.z && me.z <= segment->high.z;
 }
 
