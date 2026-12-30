@@ -16,6 +16,7 @@ struct FieldTransform {
 };
 
 inline constexpr float kAlleyTurn = 90.0f;  // physical turn of north, shared with the camera
+enum class AlleyCrossing { None, Enter, Leave };
 
 // A place in accessibility coordinates. Inside a trigger, listen at the hero
 // (centred) but point the compass and stick toward the trigger's centre.
@@ -29,8 +30,12 @@ struct FieldSpace {
   struct Segment;
   const Segment* segment = nullptr;
   FieldTransform listener{};
+  int part = 0;
   const FieldTransform& source(Vec3 actor) const;
   FieldPlace place(Vec3 me, Vec3 actor, const Box* trigger) const;
+  // Physical coordinates just before the field takes control and when it gives control back.
+  AlleyCrossing crossing(Vec3 from, Vec3 target) const;
+  bool landed(AlleyCrossing crossing, Vec3 me) const;
 };
 
 // Only the standard layout has the verified pair of starts. Unknown = identity.

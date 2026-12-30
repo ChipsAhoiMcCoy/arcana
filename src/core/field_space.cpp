@@ -3,6 +3,8 @@
 
 namespace p3a::core {
 namespace {
+constexpr Vec3 square{-135, -1590}, alley{45, -2190};
+
 Vec3 transform(Vec3 p, Vec3 from, Vec3 to, float yaw) {
   const float x = p.x - from.x, y = p.y - from.y;
   if (yaw == 0) return {to.x + x, to.y + y, p.z};
@@ -33,6 +35,9 @@ struct FieldSpace::Segment {
   int major, minor, part;
   Vec3 low, high;  // actor origins, never individual edges of a trigger
   FieldTransform transform;
+  bool contains(Vec3 p) const {
+    return p.x >= low.x && p.x <= high.x && p.y >= low.y && p.y <= high.y && p.z >= low.z && p.z <= high.z;
+  }
 };
 
 FieldSpace field_space(int major, int minor, int part, bool standard_layout) {
@@ -42,7 +47,6 @@ FieldSpace field_space(int major, int minor, int part, bool standard_layout) {
   // The triggers (square y=-1700, alley x=-30) are 110 and 75 cm from
   // their respective landings. Snapping either to the opposite landing
   // would discard the skipped distance and cannot fit the return trip.
-  constexpr Vec3 square{-135, -1590}, alley{45, -2190};
   static const FieldSpace::Segment segments[] = {
     // The Hit and Npc levels span both parts. This footprint covers the
     // ground-level alley from its return slab to the door, below the shops.
@@ -51,16 +55,32 @@ FieldSpace field_space(int major, int minor, int part, bool standard_layout) {
   };
   for (const auto& s : segments)
     if (major == s.major && minor == s.minor)
-      return {&s, part == s.part ? s.transform : FieldTransform{}};
+      return {&s, part == s.part ? s.transform : FieldTransform{}, part};
   return {};
 }
 
 const FieldTransform& FieldSpace::source(Vec3 p) const {
   static constexpr FieldTransform identity{};
-  if (!segment) return identity;
-  const auto& s = *segment;
-  return p.x >= s.low.x && p.x <= s.high.x && p.y >= s.low.y && p.y <= s.high.y &&
-         p.z >= s.low.z && p.z <= s.high.z ? s.transform : identity;
+  return segment && segment->contains(p) ? segment->transform : identity;
+}
+
+AlleyCrossing FieldSpace::crossing(Vec3 from, Vec3 target) const {
+  if (!segment || (part != 1 && part != 3)) return AlleyCrossing::None;
+  // The two walk-in slabs of BF_OBJ_103_101_015. Allow for the capsule and the
+  // last step before input was disabled. A detour into the wrong exit still ends the walk.
+  const bool in_alley = part == 3;
+  if (in_alley == segment->contains(target)) return AlleyCrossing::None;
+  const Box slab = in_alley ? Box{{-30, -2190, 70}, {26, 224, 64}}
+                            : Box{{-190, -1700, 80}, {176, 26, 64}};
+  if (!box_holds(slab, from, 75, 85)) return AlleyCrossing::None;
+  return in_alley ? AlleyCrossing::Leave : AlleyCrossing::Enter;
+}
+
+bool FieldSpace::landed(AlleyCrossing crossing, Vec3 me) const {
+  if (!segment || crossing == AlleyCrossing::None) return false;
+  const bool entering = crossing == AlleyCrossing::Enter;
+  return part == (entering ? 3 : 1) && flat(me, entering ? alley : square) < 100 &&
+         me.z >= segment->low.z && me.z <= segment->high.z;
 }
 
 FieldPlace FieldSpace::place(Vec3 me, Vec3 actor, const Box* trigger) const {

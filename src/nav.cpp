@@ -3,6 +3,7 @@
 #include "core/approach.h"
 #include "core/body_path.h"
 #include "core/boxes.h"
+#include "core/path_rules.h"
 #include "core/strings.h"
 #include "devserver.h"
 #include "doors.h"
@@ -39,6 +40,8 @@ struct Walk {
   ULONGLONG path_at = 0, progress_at = 0;
   FVector progress_pos{};
   bool had_control = false;
+  core::AlleyCrossing crossing = core::AlleyCrossing::None;
+  FVector last{};
   bool last_valid = false;   // the hero position of the previous walking tick is known
   FVector detour{};
   bool detour_on = false;
@@ -358,9 +361,12 @@ static std::vector<FVector> target_path(const FVector& from, ue::UObject* thing,
   auto path = world::find_path(from, at, &partial);
   if (!partial || path.empty() || !thing || !ue::is_a(thing, "BP_DHIT_STAIRS_C")) return path;
   Box box{};
-  if (!trigger_box(thing, box) || box.sphere <= 0 || end_in_trigger(box, path.back())) return path;
+  if (!trigger_box(thing, box) || box.sphere <= 0) return path;
   float radius, half;
   hero_body(radius, half);
+  // The reachability estimate allows 50 cm of slack. On Adamah 251 that accepted
+  // the wall beside the flight and skipped the usable approach at the front.
+  if (core::stair_overlap(box, world::vec3(path.back()), radius, half)) return path;
   for (int i = 0; i < 8; ++i) {
     const float angle = i * core::kPi / 4;
     const float r = box.sphere - radius;
@@ -368,8 +374,7 @@ static std::vector<FVector> target_path(const FVector& from, ue::UObject* thing,
     bool cut = false;
     auto approach = world::find_path(from, edge, &cut);
     if (cut || approach.empty()) continue;
-    const FVector end = approach.back();
-    if (!in_trigger(box, FVector{end.x, end.y, end.z + half})) continue;
+    if (!core::stair_overlap(box, world::vec3(approach.back()), radius, half)) continue;
     partial = false;
     return approach;
   }
@@ -684,15 +689,13 @@ Goal goal_of(ue::UObject* t) {
 
 void dev_past_now() { if (g_walking) g_w.past_now = true; }
 
-void walk_to(const WeakObj& target, const std::string& name, bool use) {
-  g_use_until = 0;
-  static int walks = 0;
-  if (g_walking) stop(false);   // the walk under way gives way to this one (or ends, if this one is refused)
-  g_w = Walk{};   // a new walk's plan starts empty; the keys held and g_walking are not part of it
-  g_w.id = ++walks;
+// Rebuild the whole plan after crossing the alley, including approaches and nearby exits.
+static void start_leg(WeakObj target, std::string name, bool use, int id, ULONGLONG started) {
+  g_w = Walk{};
+  g_w.id = id;
   g_w.target = target;
   g_w.name = name;
-  g_w.started_at = GetTickCount64();
+  g_w.started_at = started;
   FVector me;
   static const int battle = watch::want("BtlCoreComponent");
   if (!world::player_location(me) || watch::get(battle)) { finish("refused: not in the field"); speech::speak(strings::kNotInField.c_str(), speech::Player); return; }
@@ -766,6 +769,13 @@ void walk_to(const WeakObj& target, const std::string& name, bool use) {
   restart_progress(me, GetTickCount64());
   // Nothing is said on starting: "Auto-pathing" was (2026-11-14), and was dropped as redundant (the user's call,
   // 2026-11-15). Arriving has no word of its own either: the target's prompt says it.
+}
+
+void walk_to(const WeakObj& target, const std::string& name, bool use) {
+  g_use_until = 0;
+  static int walks = 0;
+  if (g_walking) stop(false);
+  start_leg(target, name, use, ++walks, GetTickCount64());
 }
 
 // ---- round what the path runs into ----
@@ -1054,22 +1064,33 @@ void tick() {
     // ("the girl runs on, farther up the path"), with no message window; the walk pushed on against the scene and said
     // "Stuck" over its description (2026-11-28).
     if (world::scene_playing()) { log::write("nav: stopped, a story scene began"); finish("scene"); stop(false); return; }
-    // The game can take the field keys well before it opens a message. Direct steering still
-    // moves the hero during that interval (past the encounter box on a route to a Monad chest).
-    // A walk started as a menu closes has not had control yet.
-    if (world::in_control()) g_w.had_control = true;
-    else if (g_w.had_control) { finish("field control lost"); stop(false); return; }
+    // Direct steering can push past an encounter before its message opens. Stop on loss of
+    // field control, except at the mall passage on a route across it. A walk started as a
+    // menu closes hasn't had control yet.
+    const bool control = world::in_control();
+    ue::UObject* t = g_w.target.resolve();
+    if (control) g_w.had_control = true;
+    else if (g_w.had_control && g_w.crossing == core::AlleyCrossing::None) {
+      const auto& space = world::field_space();
+      if (space.segment && t && g_w.last_valid)
+        g_w.crossing = space.crossing(world::vec3(g_w.last), world::vec3(world::actor_location(t)));
+      if (g_w.crossing == core::AlleyCrossing::None) { finish("field control lost"); stop(false); return; }
+      release();
+    }
     if (keys::movement_key_down()) { log::write("nav: stopped, a movement key is held"); stop(true); return; }   // the player took over
     if (input::pad_moving()) { log::write("nav: stopped, the controller's stick is pushed"); stop(true); return; }
-    // Stairs and doors are area changes that move the hero to another part of the map in one frame; the walk ends
-    // there (otherwise it re-paths from the new floor and runs on through the next staircase).
-    static FVector last{};
-    bool jumped = g_w.last_valid && std::fabs(me.x - last.x) + std::fabs(me.y - last.y) + std::fabs(me.z - last.z) > 400.0f;
-    FVector before = last;
-    last = me; g_w.last_valid = true;
-    ue::UObject* t = g_w.target.resolve();
     if (!t) { log::write("nav: stopped, the target is gone"); finish("target gone"); stop(false); speech::speak(strings::kStopped.c_str(), speech::Game); return; }
+    if (g_w.crossing != core::AlleyCrossing::None) {
+      if (!control) return;
+      if (!world::field_space().landed(g_w.crossing, world::vec3(me))) { finish("unexpected landing"); stop(false); return; }
+      g_walking = false;
+      start_leg(g_w.target, g_w.name, g_w.use, g_w.id, g_w.started_at);
+      return;
+    }
     FVector goal = world::actor_location(t);
+    FVector before = g_w.last;
+    bool jumped = g_w.last_valid && std::fabs(me.x - before.x) + std::fabs(me.y - before.y) + std::fabs(me.z - before.z) > 400.0f;
+    g_w.last = me; g_w.last_valid = true;
     // A teleport taken next to the target was the target (stairs); one taken on the way (the path crossed another
     // exit, the back alley's, 2026-10-27) only moved the hero: plan again from there. Where the hero stood before the
     // jump decides, not where he landed: the alley's exit drops him 7 m from the Velvet Room's door, which ended the

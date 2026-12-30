@@ -38,6 +38,33 @@ TEST_CASE("field space: both landings share a north-south axis and keep the skip
   CHECK(dist3(inside.listener.inverse(forward.at), alley) < 0.001f);
 }
 
+TEST_CASE("auto-walk crosses the mall passage only on a route to the other side") {
+  const Vec3 entrance{-125, -1635, 87}, back{32, -2180, 87};
+  const auto enter = outside.crossing(entrance, npc);
+  CHECK(enter == AlleyCrossing::Enter);
+  CHECK(outside.crossing(entrance, door.center) == enter);
+  CHECK(inside.landed(enter, alley));
+  CHECK_FALSE(outside.landed(enter, alley));
+  CHECK_FALSE(inside.landed(enter, square));
+  CHECK_FALSE(inside.landed(enter, {45, -2190, 435}));
+  const auto leave = inside.crossing(back, square);
+  CHECK(leave == AlleyCrossing::Leave);
+  CHECK(outside.landed(leave, square));
+  CHECK_FALSE(inside.landed(leave, alley));
+  CHECK_FALSE(outside.landed(AlleyCrossing::None, square));
+
+  CHECK(outside.crossing(entrance, square) == AlleyCrossing::None);
+  CHECK(inside.crossing(back, npc) == AlleyCrossing::None);
+  CHECK(outside.crossing({-125, 1270, 87}, npc) == AlleyCrossing::None);
+  CHECK(outside.crossing({-125, -1635, 435}, npc) == AlleyCrossing::None);
+  CHECK(outside.crossing(entrance, {100, -2030, 420}) == AlleyCrossing::None);
+  for (auto space : {field_space(103, 101, 1, false), field_space(103, 101, 2, true),
+                     field_space(103, 111, 1, true), FieldSpace{}}) {
+    CHECK(space.crossing(entrance, npc) == AlleyCrossing::None);
+    CHECK_FALSE(space.landed(leave, square));
+  }
+}
+
 TEST_CASE("field space: turn the whole doorway and preserve the offset talk sphere") {
   const auto& t = outside.source(door.center);
   const Box b = t.body(door);

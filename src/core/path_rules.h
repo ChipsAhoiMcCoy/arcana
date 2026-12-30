@@ -11,4 +11,6 @@ namespace p3a::core {
 //    right under 2F's "Your Room" exit, the path was 2 points, 4 m straight up, 2026-11-24).
 // An empty path walks nowhere.
 bool walks_to(const std::vector<Vec3>& path, const Vec3& target);
+// Does the hero standing on this navmesh endpoint actually trigger a dungeon staircase?
+bool stair_overlap(const Box& stairs, Vec3 floor, float radius, float half);
 }  // namespace p3a::core

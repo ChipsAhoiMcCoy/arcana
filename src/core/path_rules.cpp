@@ -2,6 +2,11 @@
 #include <cmath>
 
 namespace p3a::core {
+bool stair_overlap(const Box& stairs, Vec3 floor, float radius, float half) {
+  floor.z += half;
+  return sphere_meets_body(stairs.center, stairs.sphere, floor, radius, half, 5.0f);
+}
+
 bool walks_to(const std::vector<Vec3>& path, const Vec3& v) {
   bool ok = !path.empty() && path.back().z - v.z > -250.0f && path.back().z - v.z < 100.0f &&
             std::hypot(path.back().x - v.x, path.back().y - v.y) < 300.0f;

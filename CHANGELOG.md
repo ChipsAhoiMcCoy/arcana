@@ -9,6 +9,8 @@
 
 ### Fixed
 
+- Auto-walk continues through the Back Alley fade in Paulownia Mall. You can reach Elizabeth or the Velvet Room from Fountain Square and walk back to the shops without selecting your destination again.
+- Auto-walk to “Head Up” in Tartarus finds the front steps when the route to the staircase ends against a side wall.
 - Pressing Semicolon or both triggers and B again during dialogue describes the setting even when the game hides your character, including the Velvet Room and Paulownia Mall at Christmas.
 - A story transformation now has a separate description at the reveal. You can also ask for the figure’s appearance during the conversation.
 - Backslash or both triggers and X repeats new Characteristic and Theurgy cards, includes the tutorial page number, and keeps menu focus ahead of background chatter. With no window open, it repeats the last message or card.

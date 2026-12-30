@@ -3,6 +3,17 @@
 
 using namespace p3a::core;
 
+TEST_CASE("stair approaches require real capsule overlap, even for a partial path close to the flight") {
+  const Box stairs{{-3554, 3151, 170}, {280, 280, 280}, 0, 400};
+  // Floor 251: the 50 cm route estimate accepts the side wall. Only the front starts the climb.
+  CHECK(sphere_meets_body(stairs.center, stairs.sphere + 50, {-3610, 3620, 95}, 26.5f, 85));
+  CHECK_FALSE(stair_overlap(stairs, {-3610, 3620, 10}, 26.5f, 85));
+  CHECK(stair_overlap(stairs, {-3180, 3151, 136}, 26.5f, 85));
+  CHECK_FALSE(stair_overlap(stairs, {-3180, 3151, -300}, 26.5f, 85));
+  // A diagonal arrival outside the inscribed square is still on the stairs.
+  CHECK(stair_overlap(stairs, {-3264, 3441, 100}, 26.5f, 85));
+}
+
 TEST_CASE("walks_to: the path's end on the thing's floor, near it") {
   const Vec3 thing{1000, 0, 100};
   CHECK(walks_to({{0, 0, 90}, {500, 0, 90}, {990, 0, 90}}, thing));
