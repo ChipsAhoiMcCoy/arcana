@@ -8,6 +8,13 @@ constexpr bool difficulty_active(int step, int cursor, bool title_new_game, bool
   return (title_new_game || from_clear_data) && (step == 1 || step == 2) && cursor >= 0 && cursor < 5;
 }
 
+// A canceled Merciless prompt can leave only the mouse path locked.
+enum class DifficultyInput { blocked, keys, direct };
+constexpr DifficultyInput difficulty_input(int step, bool enabled, bool locked, bool mouse_locked) {
+  if (step != 2 || !enabled || locked) return DifficultyInput::blocked;
+  return mouse_locked ? DifficultyInput::keys : DifficultyInput::direct;
+}
+
 // Review already includes the focused row, which ends with the first sentence.
 inline std::string difficulty_details(std::string_view description) {
   description.remove_prefix(first_sentence(description).size());

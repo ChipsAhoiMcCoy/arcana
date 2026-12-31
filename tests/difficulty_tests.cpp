@@ -3,6 +3,16 @@
 
 using p3a::core::difficulty_active;
 
+TEST_CASE("declining Merciless restores key and pad navigation while mouse selection is locked") {
+  using namespace p3a::core;
+  CHECK(difficulty_input(1, true, false, false) == DifficultyInput::blocked);
+  CHECK(difficulty_input(2, true, false, false) == DifficultyInput::direct);
+  CHECK(difficulty_input(2, false, false, true) == DifficultyInput::blocked);
+  CHECK(difficulty_input(2, true, false, true) == DifficultyInput::keys);
+  CHECK(difficulty_input(2, true, true, true) == DifficultyInput::blocked);
+  CHECK(difficulty_input(3, true, false, true) == DifficultyInput::blocked);
+}
+
 TEST_CASE("difficulty review adds the rules without repeating the combat summary") {
   using namespace p3a::core;
   std::string full = "Challenging combat. You cannot return. Choose carefully.";

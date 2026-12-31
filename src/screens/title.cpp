@@ -136,8 +136,8 @@ class TitleScreen : public Screen {
 };
 
 // The title and difficulty menus share one native select-cursor struct (title ATitleActor +0x478, difficulty
-// ADifficultySelectionActor +0x3D0): +0x08 input locked, +0x18 step (2 takes input), +0x54 the cursor, +0x191 set once
-// confirmed. exe+0x153f040(struct, nullptr, i) is its mouse path: the cursor, the sound and the items' highlight, as a
+// ADifficultySelectionActor +0x3D0): +0x08 input locked, +0x18 step (2 takes input), +0x54 the cursor, +0x191 mouse
+// lock. exe+0x153f040(struct, nullptr, i) is its mouse path: the cursor, the sound and the items' highlight, as a
 // key's move does (it refuses when the struct takes no input).
 static bool select_ready(uint8_t* s) { return s && *(int32_t*)(s + 0x18) == 2 && !s[0x08] && !s[0x191]; }
 static bool select_set(uint8_t* s, int i) { return s && ((bool (*)(void*, void*, int))(scan::exe_base() + 0x153f040))(s, nullptr, i); }
@@ -182,6 +182,20 @@ class DifficultyScreen : public MenuScreen {
   Finder inheritance_{"UIDataInheritanceActor"};
   Mirror& list_ = mirror("difficulty", [this] { UObject* a = actor_.get(); return a ? *(int*)((uint8_t*)a + 0x424) : -1; });
   uint8_t* sel() { UObject* a = actor_.get(); return a ? (uint8_t*)a + 0x3D0 : nullptr; }
+  // The actor resumes input at +0x2dc after No. On the last Merciless prompt
+  // +0x561 stays set. Only the mouse setter checks it. The game's key and pad
+  // update (exe+0x15539d0) still accepts moves and confirm at step 2.
+  core::DifficultyInput input_mode() {
+    auto* a = (uint8_t*)actor_.get();
+    if (!a || !ue::known_build()) return core::DifficultyInput::blocked;
+    return core::difficulty_input(*(int*)(a + 0x3e8), a[0x2dc], a[0x3d8], a[0x561]);
+  }
+  void sync_input() {
+    auto mode = input_mode();
+    if (mode == core::DifficultyInput::keys) list_.set = {};
+    else if (mode == core::DifficultyInput::direct && !list_.set)
+      list_.set = [this](int i) { return select_set(sel(), i); };
+  }
   // The page the game laid out, else the file's text.
   std::string description(int c) {
     const bool aigis = dat::astrea();
@@ -195,8 +209,7 @@ class DifficultyScreen : public MenuScreen {
   }
  public:
   DifficultyScreen() {
-    list_.ready = [this] { return select_ready(sel()); };
-    list_.set = [this](int i) { return select_set(sel(), i); };
+    list_.ready = [this] { return input_mode() != core::DifficultyInput::blocked; };
   }
   const char* id() const override { return "difficulty"; }
   int priority() const override { return 10; }
@@ -216,7 +229,8 @@ class DifficultyScreen : public MenuScreen {
     return core::difficulty_active(step, cursor, title_state_is("NewGame"), from_clear_data);
   }
   std::string title() override { return strings::kSelectDifficulty.c_str(); }
-  void on_enter() override { screens::set_keys(strings::kChooseKeys); }
+  void on_enter() override { screens::set_keys(strings::kChooseKeys); sync_input(); }
+  void on_tick() override { sync_input(); }
   void build(ui::GraphBuilder& b) override {
     b.begin_stop("difficulty");
     for (int i = 0; i < 5; ++i) {
