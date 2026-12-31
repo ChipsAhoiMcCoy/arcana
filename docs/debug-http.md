@@ -6,6 +6,7 @@ any screen in seconds and checking what the mod says on it, from src/devtools.cp
 
 ## Who gets them
 
+- Run dev games separately from player sessions. A background game can receive the same controller presses and overwrite the same saves. The launcher checks all ports and allows concurrent games only when the others are identified as dev sessions.
 - **Built only in dev builds.** CMake option `P3A_DEV_TOOLS`: on by default, off when `P3A_VERSION` is set (a release).
   `tools/package.py` also passes `-DP3A_DEV_TOOLS=OFF`. Without it the routes do not exist.
 - **Only with the dev server.** A Steam launch never starts the server.

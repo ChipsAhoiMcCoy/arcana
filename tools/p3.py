@@ -1,7 +1,8 @@
 """Arcana dev client (stdlib only; `shot` needs Pillow).
 
 A dev launch starts the game unfocused and muted. This client drives and inspects it through the mod's
-loopback HTTP server on P3A_PORT (default 8793).
+loopback HTTP server on P3A_PORT (default 8793). Separate ports share controllers and saves.
+Only dev games may run alongside one another.
 
   python tools/p3.py launch [--speak] [--sound] [--nobuild]   build, deploy the proxy, start the game unfocused
   python tools/p3.py play [--nobuild]          for the player: build, then start the game normally with the server on
@@ -421,7 +422,34 @@ class PROCESS_INFORMATION(ctypes.Structure):
     _fields_ = [("hProcess", wt.HANDLE), ("hThread", wt.HANDLE), ("dwProcessId", wt.DWORD), ("dwThreadId", wt.DWORD)]
 
 
+def check_launch_sessions(dev):
+    """Background games also receive real controller presses, including save confirmations."""
+    running = set(all_pids())
+    if not running:
+        return
+    if not dev:
+        sys.exit("another game is running; play needs exclusive access to the controller and saves")
+    # Only count a dev log belonging to the current PID on its own port. An unrecognized
+    # process (including a normal Steam launch) may be the player's game.
+    for path in glob.glob(os.path.join(ROOT, "build", "instance-*.pid")):
+        try:
+            port = int(os.path.basename(path)[len("instance-"):-len(".pid")])
+            with open(path) as f:
+                pid = int(f.read().strip())
+            if pid not in running:
+                continue
+            name = "arcana.log" if port == DEFAULT_PORT else f"arcana.{port}.log"
+            with open(os.path.join(os.path.dirname(LOG), name), encoding="utf-8", errors="replace") as f:
+                if f.readline().strip() == f"arcana log pid={pid} mode=dev":
+                    running.remove(pid)
+        except (ValueError, OSError):
+            continue
+    if running:
+        sys.exit("refusing to launch alongside a player or unidentified game: controller input and saves are shared")
+
+
 def start_game(env, show):
+    check_launch_sessions("P3A_NOFOCUS" in env)
     block = "".join(f"{k}={v}\0" for k, v in env.items()) + "\0"
     si = STARTUPINFO()
     si.cb = ctypes.sizeof(si)
