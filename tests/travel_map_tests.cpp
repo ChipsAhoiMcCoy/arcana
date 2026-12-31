@@ -4,12 +4,12 @@
 using p3a::core::MapPoint;
 using p3a::core::nearest_shortcut;
 
-TEST_CASE("Travel map: a card by the faculty office goes to one hallway on either list") {
-  // The school entrance list includes a third 1F pin. M starts with Town Map instead.
+TEST_CASE("Travel map: a card by the faculty office goes to the nearest hallway on the same floor") {
+  // Check both a third 1F pin and a Town Map row without a position.
   MapPoint stops[] = {{101, 102, 1, 0, 44}, {101, 102, 1, -58, 27}, {101, 102, 1, 400, -35},
                       {101, 102, 2, -145, 23}, {101, 121, 0, 49, 34}};
-  for (bool town : {true, false}) {
-    if (!town) stops[0] = {-1, -1, 0, 0, 0};
+  for (bool extra_pin : {true, false}) {
+    if (!extra_pin) stops[0] = {-1, -1, 0, 0, 0};
     CHECK(nearest_shortcut(stops, {101, 102, 1, -135, 59}) == 1);
     CHECK(nearest_shortcut(stops, {101, 102, 1, 280, 37}) == 2);
     CHECK(nearest_shortcut(stops, {101, 102, 2, -58, 27}) == 3);
@@ -36,7 +36,15 @@ TEST_CASE("Travel map: pins announce icon types and Town Info gives the names on
   CHECK(town_people(people) == "Social Links here: MAX Teacher. Linked Episode: Student");
   MapMarker requests[] = {{MapIcon::Request, "", {}}, {MapIcon::Request, "Cat", {}}};
   CHECK(map_icons(requests, MapView::Town) == "request");
-  CHECK(town_people(requests) == "Requests here: Cat");
+  CHECK(town_people(requests).empty());
   CHECK(map_icons({}, MapView::Shortcut).empty());
   CHECK(town_people({}).empty());
+}
+
+TEST_CASE("Town Info preserves the displayed card order and leaves request targets off the panel") {
+  using namespace p3a::core;
+  MapMarker cards[] = {{MapIcon::Link, "Zoe", {}}, {MapIcon::Link, "MAX Ana", {}},
+                       {MapIcon::Request, "Cat", {}}, {MapIcon::Episode, "Sam", {}}};
+  CHECK(map_icons(cards, MapView::Town) == "request, Social Link, Linked Episode");
+  CHECK(town_people(cards) == "Social Links here: Zoe; MAX Ana. Linked Episode: Sam");
 }

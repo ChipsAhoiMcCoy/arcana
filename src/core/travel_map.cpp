@@ -38,7 +38,7 @@ std::string town_people(std::span<const MapMarker> ps) {
       names.push_back(p.text);
     }
   };
-  group(MapIcon::Request, strings::kTownRequest);
+  // A request marks the destination but has no row in the Social Links panel.
   group(MapIcon::Link, strings::kTownLinks);
   group(MapIcon::Episode, strings::kIconEpisode);
   group(MapIcon::Dormitory, strings::kTownOthers);
