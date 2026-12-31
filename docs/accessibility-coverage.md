@@ -99,7 +99,7 @@ changed since; *live (2026-11-25 sweep)* = heard in the earlier overnight sweep;
 | Name entry (the contract) | ANameEntry | screens/name_entry.cpp | full | live (2026-11-30) | "First name, blank, 1 of 3" heard (/open?screen=name_entry) |
 | Item get, money get | AUIMiscGetItemDraw, money | screens/get_item.cpp, stats.cpp | full | live (2026-11-30) | "Got Power Incense I", "Got 100 yen" heard |
 | Stats up | AUIGetHeroParameterDraw | screens/stats_up.cpp | full | live (2026-11-30) | "Academics up to rank 2, Average" heard (ADD_HERO_PARAM_EXP) |
-| Social Link rank up, points | AUICmmRankUpDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | live (2026-11-24 fix) | The rank-up cards were fixed and checked on 2026-11-24 (MAX card, reversal and recovery cards). Since 2026-12-01 a new link's poem and the card give the Next cue once they take OK |
+| Social Link rank up, points | AUICmmRankUpDraw, AUIPoetryDraw, AUIGetCommunityPointDraw | screens/rank_up.cpp, social.cpp | full | live (2026-12-31) | New and MAX poems have two and four reviewable passages in the game's text language. Checked English and Russian speech logs, voice starts, confirm and rank cards. Reversal and recovery cards checked 2026-11-24. |
 | Theurgy list, Theurgy obtained, Personality card | UITheurgia | screens/theurgy.cpp | full | live (2026-11-28 table) | Since 2026-12-01 a Theurgy or Combat Characteristic obtained gives the Next cue once it takes OK |
 | Day and time change | AUIDayChange, AUITimeChange | calendar.cpp | full | live (2026-11-30) | "Wednesday Morning, April 22nd", "Waning crescent moon" heard |
 | Pictures | AUIMiscPictureDraw | picture.cpp | full | live (2026-11-30) | Picture 0's description heard (/open?screen=picture) |

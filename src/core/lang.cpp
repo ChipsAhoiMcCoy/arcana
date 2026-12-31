@@ -207,12 +207,14 @@ int plural_index(long long n, int forms) {
   return n == 1 ? 0 : 1;
 }
 
-const char* tr(const char* en) {
-  const Table* t = g_live.load(std::memory_order_acquire);
+static const char* lookup(const Table* t, const char* en) {
   if (!t || !en || !*en) return plain(en);
   auto it = t->find(en);
   return it == t->end() ? plain(en) : it->second.c_str();
 }
+
+const char* tr(const char* en) { return lookup(g_live.load(std::memory_order_acquire), en); }
+const char* game_text(const char* en) { return lookup(g_game_live.load(std::memory_order_acquire), en); }
 
 std::string tr(std::string_view en) {
   const Table* t = g_live.load(std::memory_order_acquire);

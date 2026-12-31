@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The screen reader now reads new and MAX Social Link poems in the game's text language alongside the selected voice track. Space, Enter or controller A advances a passage. Backslash or both triggers and X repeats it.
 - Menu animation speed now speeds up the opening and closing of ordinary dialogue choices, so you can confirm sooner. Voices, scenes and Social Link rank cards keep their usual pace.
 - Side-by-side dialogue choices now speak when the game accepts either answer. Previously, a long opening animation could leave a confirm waiting in silence until you moved away and canceled it.
 - Two choices near the end of the main story no longer cut off the narrator. The ending and credits have clearer descriptions of gestures, portraits and the scenes within them, with revised English pronunciation for several names.

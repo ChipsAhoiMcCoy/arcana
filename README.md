@@ -316,7 +316,8 @@ Tab opens and closes it; Escape backs out of a submenu. Each entry reads with it
 ### Social stats and Social Links
 
 - "Stats up" screens: each stat that rises, and rank ups with the game's rank names.
-- A new link in two parts: "New Social Link" as the poem appears, then the link and rank once the card turns ("Strength Social Link, Yuko Nishiwaki, rank 1"). A rank up with no poem says it in one line.
+- When you form a Social Link or reach MAX, Arcana announces the change and reads the poem in the game's text language. The game's narration still plays in your chosen voice language. The poem has two passages for a new link and four for MAX. Space or Enter (A) advances one passage, even while the voice plays. Backslash (both triggers and X) repeats the current passage. The usual end cue plays when a passage finishes. With Auto on, the passages follow the game's narration.
+- When the card turns, Arcana reads the link, partner and rank. A rank up with no poem still comes in one line.
 - Points earned in a conversation: "Bond deepened: Magician, 3 points", with "ready to rank up" when the next rank is reached.
 
 ### Battles

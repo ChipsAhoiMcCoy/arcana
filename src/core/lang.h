@@ -33,6 +33,7 @@ int plural_index(long long n, int forms);
 // The game's own language (its culture: the text the game shows), which a player may set apart from the mod's.
 void set_game(int lang);
 int game();
+const char* game_text(const char* en);   // text drawn as pictures, in the game's language even with a mod override
 // Whether the game's text `shown` names a place written `en` in English: in English, or as the game's tables write it
 // in the game's language (assets/lang/<code>/places.tsv: "@place:Thebel<TAB>Тевель", alternatives "|"-separated).
 bool names_place(std::string_view shown, const char* en);

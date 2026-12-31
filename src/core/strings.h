@@ -402,6 +402,15 @@ inline constexpr Tr kArcana[] = {"", "Fool", "Magician", "Priestess", "Empress",
 inline constexpr Tr kSocialLinks{"Social Links"};
 inline constexpr Tr kNoSocialLinks{"No Social Links yet"};
 inline constexpr Tr kNewSocialLink{"New Social Link"};
+// Social Link poems in voice order. The game draws these as pictures in the game's text language.
+inline constexpr Tr kLinkPoem[] = {
+    "I am thou... Thou art I... Thou hast established a new bond...",
+    "Thou shalt have our blessing when thou choosest to create a Persona of the {} Arcana...",
+    "I am thou... Thou art I... The bond thou hast nurtured hath finally matured.",
+    "The innermost power of the {} Arcana hath been set free.",
+    "We now bestow upon thee...",
+    "The ultimate form of the {} within thyself...",
+};
 inline constexpr Tr kSocialLinkUp{"Social Link rank up"};
 inline constexpr Tr kSocialLinkMaxed{"Social Link at max rank"};
 inline constexpr Tr kSocialLink{"Social Link"};

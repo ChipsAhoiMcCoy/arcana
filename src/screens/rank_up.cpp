@@ -10,7 +10,7 @@
 // timeline starts, so a plain rank up (no poem) gets what happened and the card in one line.
 // The poem is BP_UIPoetryDraw (UIRankUpDraw.PoetryActor -> AUIPoetryActor.pUIPoetryDraw; ArcanaID, ModeID,
 // UIPoetryIsRankMaxPoetry): lines drawn as pictures (DT UIPoetryDataAsset rows 0-4 a new link, 5-11 rank MAX, the
-// arcana's name a picture in the gap). The game's voice reads it, so the mod does not speak its words.
+// arcana's name a picture in the gap). The reader follows the game's narration in the text language.
 // A game over's poem is the same screen: the script's EVT_GAMEOVER_POEM sends the rank-up message with link 1 and
 // mode 5, and the AnimManager's GameOverAllAnime brings four lines in as pictures (rows 12-15), unvoiced, for some
 // 10 s before the list of what to do. Their text is dialog 0 of the event's message file, read out as it starts.
@@ -19,20 +19,67 @@
 #include "screens/next_cue.h"
 #include "bmdfile.h"
 #include "dat.h"
+#include "core/link_poem.h"
+#include "core/strings.h"
+#include "hooks.h"
 #include "input.h"
+#include "log.h"
 #include "menuspeed.h"
 #include "msg.h"
-#include "core/strings.h"
-#include "log.h"
 #include "seh.h"
 #include "social.h"
 #include "speech.h"
+#include "ue/scan.h"
+#include "world.h"
 #include <windows.h>
 #include <xinput.h>
 #include <format>
 
 namespace p3a::screens {
 using namespace ue;
+
+namespace {
+// AUIPoetryDraw::Update (exe+0x1510480) sets a done byte (+0x89B..0x8A0) when a voice ends.
+// The game's own confirm (exe+0x1516F10) sets the same byte OUTSIDE Update and positions
+// the next passage. Hold only natural completions, so a delivered press advances exactly
+// once with the game's own keyboard, pad, animation and voice handling. No hold on the
+// final passage: the game itself waits there before the rank card.
+void (*update_poem)(uint8_t*, float) = nullptr;
+void (*confirm_poem)(uint8_t*) = nullptr;
+WeakObj reading;
+int ended = -1;
+void poem_update(uint8_t* d, float dt) {
+  if (d[0x710] != 4 || d != reinterpret_cast<uint8_t*>(reading.resolve()) || msg::auto_on()) {
+    update_poem(d, dt);
+    return;
+  }
+  auto poem = core::LinkPoem::for_mode(*reinterpret_cast<int*>(d + 0x2C4));
+  auto* done = d + 0x89B;
+  int page = poem.page(done);
+  // MAX's second and third voices share a clock. The third starts on that clock
+  // even without the second's done flag. Keep it on the second until confirm.
+  auto& clock = *reinterpret_cast<float*>(d + 0x820);
+  float before = clock;
+  bool second = page == 3 && before >= *reinterpret_cast<float*>(d + 0x828) / 30.f;
+  update_poem(d, dt);
+  if (d[0x5E0] || d[0x710] != 4 || page < 0 || page == poem.last) return;   // fast-forward or finished
+  if (second) clock = before;
+  if (done[page]) {
+    ended = page;
+    done[page] = 0;
+  }
+}
+// The manager checks +0x2BA immediately after its confirm handler. On an early
+// press the last voice is skipped, but Update normally publishes that flag a
+// frame later. Let the game finish that transition on this press, without
+// advancing the animation or sending another key to the card.
+void poem_confirm(uint8_t* d) {
+  confirm_poem(d);
+  if (d[0x710] != 4 || d[0x5E0] || d != reinterpret_cast<uint8_t*>(reading.resolve())) return;
+  auto poem = core::LinkPoem::for_mode(*reinterpret_cast<int*>(d + 0x2C4));
+  if (poem.last >= 0 && d[0x89B + poem.last]) update_poem(d, 0.f);
+}
+}  // namespace
 
 class RankUpScreen : public Screen {
   Finder draw_{"UICmmRankUpDraw"};
@@ -42,10 +89,8 @@ class RankUpScreen : public Screen {
   WeakObj spoken_;   // the card last read out: a message window closing re-enters it (a later card can reuse its address)
   bool what_said_ = false, card_said_ = false;
   // Its OK (next_cue.h), from the manager's state (byte +0x2B0, set by exe+0x138bec0; its handler exe+0x13a04e0):
-  // 3 the poem (a new link, rank MAX), which takes OK once its lines are all in (the poem draw's +0x2BA: OK then brings
-  // the card; before that OK only hurries the line coming in); 4 the card turning in (no OK); 5 the card waiting for
-  // OK; 7-9 a broken link's card (mode 3), waiting in 9. A new link has two OKs, each with its cue (the user's
-  // report, 2026-12-01: the poem waited for OK in silence, only the card had the cue).
+  // 3 the poem (a cue for each passage); 4 the card turning in (no OK); 5 the card waiting for
+  // OK; 7-9 a broken link's card (mode 3), waiting in 9.
   NextCue next_{"rank_up"};
   int state_ = -1;
   int state() {
@@ -54,14 +99,41 @@ class RankUpScreen : public Screen {
     if (m) guarded([&] { st = *((uint8_t*)m + 0x2B0); });
     return st;
   }
-  // The poem's lines are all in: AUIRankUpDraw.PoetryActor (+0x2B8) -> pUIPoetryDraw (+0x2B8), its flag +0x2BA.
+  int page_ = -1;
+  std::string passage_;
   bool poem_waits() {
     UObject* m = manager();
     UObject* a = m ? get<UObject*>(m, "PoetryActor") : nullptr;
     UObject* d = a && is_live(a) ? get<UObject*>(a, "pUIPoetryDraw") : nullptr;
-    bool done = false;
-    if (d && is_live(d)) guarded([&] { done = *((uint8_t*)d + 0x2BA) != 0; });
-    return done;
+    if (!d || !is_live(d)) return false;
+    auto* p = reinterpret_cast<uint8_t*>(d);
+    // The manager marks the draw outgoing in the very press that accepted the
+    // poem. +0x2BA stays set through the fade, even when that press skipped the last voice.
+    if (p[0x2B9]) {
+      next_.disarm();
+      return false;
+    }
+    bool waits = p[0x2BA] != 0;
+    auto poem = core::LinkPoem::for_mode(mode_);
+    if (poem.first < 0 || arcana_ < 1 || arcana_ > 22 || world::scene_fast() || p[0x5E0]) {
+      reading = {};
+      return waits;
+    }
+    if (reading.resolve() != d) {
+      reading = WeakObj::of(d);
+      ended = -1;
+    }
+    if (p[0x710] != 4 && !waits) return false;
+    int page = poem.page(p + 0x89B);
+    if (page != page_) {
+      page_ = page;
+      passage_ = core::LinkPoem::text(page, arcana_);
+      log::writef("rank_up: poem page {} of {}", page - poem.first + 1, poem.last - poem.first + 1);
+      msg::remember_line(passage_);
+      speech::speak(passage_, speech::Game, speech::Protected);
+      next_.arm();
+    }
+    return waits || (!msg::auto_on() && ended == page);
   }
 
   // Reads the card's rank and link (every read tells the social module the card is up).
@@ -201,7 +273,7 @@ class RankUpScreen : public Screen {
   const char* id() const override { return "rank_up"; }
   int priority() const override { return 20; }
   bool over_messages() const override { return true; }
-  bool active() override { return draw_.get() != nullptr; }
+  bool active() override { return known_build() && draw_.get() != nullptr; }
   void enter() override {
     WeakObj d = WeakObj::of(draw_.get());
     // Back over the same draw (a message window closed over it): the Game Over poem's keys are still its own.
@@ -209,6 +281,8 @@ class RankUpScreen : public Screen {
     if (d == spoken_) return;
     spoken_ = d;
     rank_ = -1; arcana_ = 0; state_ = -1;
+    page_ = ended = -1;
+    passage_.clear();
     what_said_ = card_said_ = false;
     skipping_ = was_paused_ = false;
     presses_ = msg::press_count();
@@ -216,6 +290,7 @@ class RankUpScreen : public Screen {
     next_.arm();
   }
   void leave() override {
+    reading = {};
     msg::fast_forward_ours(false);
     if (!active()) next_.disarm();
   }
@@ -236,7 +311,7 @@ class RankUpScreen : public Screen {
     UObject* card = card_timeline();
     // The poem: when its own timeline starts and the card has not (a new link, rank MAX).
     if (!what_said_ && !card && started(timeline("CardInAnime"))) {
-      speech::speak(card_.what, speech::Game);   // the game's voice reads the poem itself
+      speech::speak(card_.what, speech::Game);
       what_said_ = true;
     }
     if (!card_said_) {
@@ -248,7 +323,10 @@ class RankUpScreen : public Screen {
     // The poem's cue given, the card's is due once the poem has gone.
     int st = state();
     if (st != state_) {
-      if (state_ == 3 && next_.armed()) next_.arm();
+      if (state_ == 3) {
+        reading = {};
+        next_.arm();
+      }
       state_ = st;
     }
     bool waits = (st == 3 && poem_waits()) || (card_said_ && (st == 5 || st == 9));
@@ -257,9 +335,18 @@ class RankUpScreen : public Screen {
   std::string describe() override {
     if (mode_ == 5) return line_;
     if (card_said_) return card_.line;
-    return card_.what;
+    return passage_.empty() ? card_.what : passage_;
   }
 };
 
-std::unique_ptr<Screen> make_rank_up() { return std::make_unique<RankUpScreen>(); }
+std::unique_ptr<Screen> make_rank_up() {
+  if (known_build()) {
+    update_poem = reinterpret_cast<decltype(update_poem)>(scan::exe_base() + 0x1510480);
+    if (hooks::attach((void**)&update_poem, (void*)poem_update, "Social Link poem")) {
+      confirm_poem = reinterpret_cast<decltype(confirm_poem)>(scan::exe_base() + 0x1516F10);
+      hooks::attach((void**)&confirm_poem, (void*)poem_confirm, "Social Link poem confirm");
+    }
+  }
+  return std::make_unique<RankUpScreen>();
+}
 }  // namespace p3a::screens
