@@ -5,6 +5,7 @@
 #include "screens/menu.h"
 #include "screens/util.h"
 #include "ad.h"
+#include "core/difficulty.h"
 #include "core/title_art.h"
 #include "hooks.h"
 #include "world.h"
@@ -178,6 +179,7 @@ class TitleMenuScreen : public MenuScreen {
 // is Heartless). The labels are sprites: their names are DT_SystemTextName rows 2000..2004 (game::difficulty_name).
 class DifficultyScreen : public MenuScreen {
   Finder actor_{"DifficultySelectionActor"};
+  Finder inheritance_{"UIDataInheritanceActor"};
   Mirror& list_ = mirror("difficulty", [this] { UObject* a = actor_.get(); return a ? *(int*)((uint8_t*)a + 0x424) : -1; });
   uint8_t* sel() { UObject* a = actor_.get(); return a ? (uint8_t*)a + 0x3D0 : nullptr; }
   // The page the game laid out, else the file's text.
@@ -200,14 +202,18 @@ class DifficultyScreen : public MenuScreen {
   int priority() const override { return 10; }
   bool active() override {
     UObject* a = actor_.get();
+    if (!a || is_cdo(a) || !get<UObject*>(a, "AssetLoader")) return false;
+    // Loading clear data removes the title actor. The inheritance screen holds
+    // its own list in DifficultySelection, even when there is no title state.
+    bool from_clear_data = get<UObject*>(inheritance_.get(), "DifficultySelection") == a;
     // +0x3E8 is the actor's step: 2 while the list takes input (a cancelled "Begin the game at ...?" leaves it at 2),
     // 3 from the moment that question is confirmed. The actor stays up for a second after that, and the question's
     // window closing re-entered the screen and read it again just before the DLC notice (2026-10-29).
     // The actor is made at step 0 with the cursor on Peaceful; step 1 (the opening) already has the game's default
     // (Normal, or the last choice; measured 2026-11-03): the list is up from step 1.
-    int step = a && !is_cdo(a) ? *(int*)((uint8_t*)a + 0x3E8) : -1;
-    return a && !is_cdo(a) && get<UObject*>(a, "AssetLoader") != nullptr && *(int*)((uint8_t*)a + 0x424) >= 0 &&
-           *(int*)((uint8_t*)a + 0x424) < 5 && (step == 1 || step == 2) && title_state_is("NewGame");
+    int step = *(int*)((uint8_t*)a + 0x3E8);
+    int cursor = *(int*)((uint8_t*)a + 0x424);
+    return core::difficulty_active(step, cursor, title_state_is("NewGame"), from_clear_data);
   }
   std::string title() override { return strings::kSelectDifficulty.c_str(); }
   void on_enter() override { screens::set_keys(strings::kChooseKeys); }
@@ -215,8 +221,8 @@ class DifficultyScreen : public MenuScreen {
     b.begin_stop("difficulty");
     for (int i = 0; i < 5; ++i) {
       std::string label = difficulty_name(i);
-      // On a move, only the part that differs: every description ends with the same "Your choice of difficulty..."
-      auto v = game_item(list_, i, [label] { return label; }, [this, i] { return description(i); });
+      // Read the combat summary on a move. Review adds the rules for changing difficulty.
+      auto v = game_item(list_, i, [label] { return label; }, [this, i] { return core::difficulty_details(description(i)); });
       describe_with(v, [this, i] { return core::first_sentence(description(i)); });
       b.add_item(slot("difficulty", i), v);
     }

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New Game+ now announces the difficulty menu, the highlighted difficulty and its description after you load clear data. Reviewing a difficulty reads the combat description once, followed by the rules for changing difficulty.
 - The screen reader now reads new and MAX Social Link poems in the game's text language alongside the selected voice track. Space, Enter or controller A advances a passage. Backslash or both triggers and X repeats it.
 - Menu animation speed now speeds up the opening and closing of ordinary dialogue choices, so you can confirm sooner. Voices, scenes and Social Link rank cards keep their usual pace.
 - Side-by-side dialogue choices now speak when the game accepts either answer. Previously, a long opening animation could leave a confirm waiting in silence until you moved away and canceled it.
