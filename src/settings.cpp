@@ -84,9 +84,6 @@ static const Def kDefs[Count] = {
    {strings::kOff, strings::kWallMoving, strings::kWallContinuous}},
   // how far each wall tone reaches, in meters, in either mode (walltones.cpp; Dark Vision's is 15 ft, 1 to 40)
   {"wall_range", strings::kSetWallRange, CatExploring, strings::kHelpWallRange, Unit::Meters, {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5},
-  // the town map and M's list name the area of a destination each person is in (town_map.cpp). Off by default: the
-  // game shows people per destination only (the user's call, 2026-11-29)
-  {"town_areas", strings::kSetTownAreas, CatExploring, strings::kHelpTownAreas, Unit::Toggle, {0, 1}, 0},
   // every nearby point of interest sounds (sonar.cpp)
   {"sonar", strings::kSetSonar, CatSonar, strings::kHelpSonar, Unit::Choice, core::SonarPreference::choices(), core::SonarNew,
    {strings::kOff, strings::kSonarNew, strings::kSonarClassic}},

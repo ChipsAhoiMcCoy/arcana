@@ -4,7 +4,7 @@ namespace p3a::settings {
 // The mod's options, saved to %LOCALAPPDATA%\Arcana\settings.ini (settings-dev.ini for dev launches), and the
 // mod settings menu that changes them: F2, or both triggers and View on a controller (the game's Config keys say so).
 // A new option: an Id here (in the menu's order: the table follows it), a row in settings.cpp's table, its name in strings.h, and its README line.
-enum Id { PoiRange, FloorOnly, WallTones, WallRange, TownAreas,
+enum Id { PoiRange, FloorOnly, WallTones, WallRange,
           Sonar, SonarScope, SonarRange, SonarExits, SonarPeople, SonarShops, SonarThings, SonarEvents, SonarFragments,
           SightRange, StrikeAssist, RelaxedReaper, SlowerReactions,
           AlwaysAdvantage, TurnSummary,

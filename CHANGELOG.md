@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Quick travel (M) and town map entrances now announce nearby Social Links, Linked Episodes and requests automatically. When hallways share a floor, you hear each marker at the closest stop. The town map announces marker types. Open Town Info (F or controller X) to hear names and the status shown on each card. The Town map areas setting has been removed from F2.
+
 ## 0.14.0
 
 ### Sonar and navigation
