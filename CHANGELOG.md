@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Two choices near the end of the main story no longer cut off the narrator. The ending and credits have clearer descriptions of gestures, portraits and the scenes within them, with revised English pronunciation for several names.
 - Quick travel (M) now announces and counts nearby Social Links, Linked Episodes and requests automatically. When hallways share a floor, you hear each marker at the closest stop. The town map announces marker types. Town Info (F or controller X) reads the visible panel in order and keeps request targets unnamed. The Town map areas setting has been removed from F2.
 
 ## 0.14.0

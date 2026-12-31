@@ -2,14 +2,14 @@
  "movie": "MS_Event_main_220_040_A_Movi2",
  "title": "On the rooftop, part 2",
  "cues": [
-  {"at": 0.10, "text": "Through your eyes, Aigis's face tilts above you and blurs as darkness closes in."},
-  {"at": 5.70, "text": "In the black, a glowing blue butterfly flutters across, trailing sparks, and flies off into the dark."},
-  {"at": 13.25, "text": "From far away, the empty rooftop fades in: Aigis on the bench, you lying still."},
-  {"at": 26.25, "text": "Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest."},
+  {"at": 0.43, "text": "Above you, Aigis comes into focus. Your eyelids slowly close."},
+  {"at": 6.48, "text": "A blue butterfly flutters through the darkness, leaving a trail of sparks."},
+  {"at": 13.83, "text": "The rooftop fades back in. You lie still, your head in her lap."},
+  {"at": 26.43, "text": "Aigis smiles down at you. Her hand rests on yours, over your chest."},
   {"at": 34.33, "text": "Light floods a stairwell through the doors at the top."},
   {"at": 37.93, "text": "On the wide rooftop, Aigis looks back over her shoulder."},
-  {"at": 41.53, "text": "Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up."},
-  {"at": 50.73, "text": "Aigis looks at them, petals drifting past, and blinks slowly."},
+  {"at": 41.28, "text": "Your friends step out onto the roof. Junpei adjusts his cap and Ken scoops up Koromaru."},
+  {"at": 48.68, "text": "Aigis blinks slowly as petals float past her face."},
   {"at": 55.63, "text": "Light washes everything to white."}
  ]
 }

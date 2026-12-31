@@ -2,39 +2,37 @@
 #asset /Game/Xrd777/Movies/MediaFrameWork/MediaPlayer/MovieSource_VP9/Event/MS_Event_main_220_040_A_Movi0_VP9.MS_Event_main_220_040_A_Movi0_VP9
 #id 64
 0.300	5.583	00.mp3	Cherry trees in full bloom fill a school courtyard, petals drifting past a stone gatepost topped with a ball.
-6.600	5.113	01.mp3	From below, the iron gate's scrolled ironwork rises against blossoms, blue sky and the school building.
-12.000	6.173	02.mp3	A white hand with jointed fingers and dark fingertips reaches up into the sky among the falling petals, then closes.
+7.050	3.934	01.mp3	Beyond the wrought iron gates, pink blossoms frame the school against a blue sky.
+12.400	5.505	02.mp3	A white hand with dark fingertips reaches up among the petals. The jointed fingers curl, then open again.
 19.600	5.828	03.mp3	Aigis stands at the rooftop railing, one arm raised, wind turbines turning behind her. She closes her eyes.
-30.400	5.875	04.mp3	Eyes closed, she lets her raised hand sway in the breeze, then opens her eyes and slowly lowers her arm to her side.
-45.350	1.981	05.mp3	She smiles faintly, your head in her lap.
-54.800	5.286	06.mp3	Cherry blossoms sway close by, then wind turbines turn against the city skyline across the water.
+33.300	2.919	04.mp3	She slowly lowers her arm, opens her eyes and looks down.
+45.550	2.103	05.mp3	You look up at her, your head resting in her lap.
+55.450	3.056	06.mp3	Beyond the cherry blossoms, wind turbines turn along the shore.
 60.590	1.162	07.mp3	Aigis in battle again.
 84.900	1.506	08.mp3	She shuts her eyes, then looks up.
-108.040	1.291	09.mp3	Friends' faces flash by.
-113.300	1.501	10.mp3	In her lap, your eyes half close.
-118.600	1.085	11.mp3	She holds your Evoker.
-139.450	0.962	12.mp3	Hand to her chest.
-147.520	1.289	13.mp3	A memory. You turn back.
-149.750	0.910	14.mp3	Her hand drops.
-159.850	1.452	15.mp3	She lays her hand over yours.
-170.700	1.045	16.mp3	She lowers her gaze.
-183.450	1.013	17.mp3	She looks down at you.
-186.800	5.593	18.mp3	Lying with your head in her lap, you look up at her face, then reach up and gently wipe a tear from the corner of her eye.
-193.400	1.426	19.mp3	She clasps your hand to her cheek.
-204.700	1.463	20.mp3	On the bench, you lie in her lap.
-209.750	1.168	21.mp3	She looks out over the sea.
-231.880	1.216	22.mp3	Your friends race upstairs.
-241.850	4.814	23.mp3	Your eyes are closed. Petals drift past the iron spikes of the school gate, against blue sky.
-248.300	4.966	24.mp3	Cherry trees in bloom frame the school building, then its columned front, framed between the gateposts.
-259.150	1.124	25.mp3	Your eyes barely open.
-269.500	4.933	26.mp3	From behind, Aigis sits on the bench with you lying along it, solar panels and city towers beyond.
-276.000	1.582	27.mp3	Blossoms sway, and she looks down.
-281.900	5.341	28.mp3	Through your eyes, Aigis's face tilts above you and blurs, as darkness closes in from top and bottom.
-288.300	5.063	29.mp3	In the black, a glowing blue butterfly flutters across, trailing sparks, and flies off into the dark.
-295.900	3.905	30.mp3	From far away, the empty rooftop fades in: Aigis on the bench, you lying still.
-308.900	5.637	31.mp3	Aigis smiles down at you, leaning closer, then her white-gloved hand comes to rest on your hand, on your chest.
-317.000	2.184	32.mp3	Light floods a stairwell through the doors at the top.
-320.600	2.746	33.mp3	On the wide rooftop, Aigis looks back over her shoulder.
-324.200	7.969	34.mp3	Your friends stand in the doorway: Mitsuru, Yukari, Akihiko in his red vest, Junpei with a hand on his cap, Fuuka, and Ken, who lifts Koromaru up.
-333.400	3.099	35.mp3	Aigis looks at them, petals drifting past, and blinks slowly.
-338.300	1.526	36.mp3	Light washes everything to white.
+113.270	1.428	09.mp3	Your friends' faces flash by.
+123.350	1.085	10.mp3	She holds your Evoker.
+139.460	1.032	11.mp3	She clutches her ribbon.
+149.730	1.119	12.mp3	In a flashback, you turn.
+159.850	1.452	13.mp3	She lays her hand over yours.
+170.700	1.045	14.mp3	She lowers her gaze.
+183.470	1.126	15.mp3	Her eyes fill with tears.
+189.250	2.528	16.mp3	You reach up and wipe a tear from her eye. She smiles.
+194.250	1.024	17.mp3	She clasps your hand.
+204.800	1.465	18.mp3	Turbines turn behind the bench.
+209.850	1.217	19.mp3	She looks up, eyes wide.
+231.990	1.216	20.mp3	Your friends race upstairs.
+241.950	3.910	21.mp3	Your eyelids flutter. Pink petals drift past the pointed tips of the school gates.
+248.400	4.280	22.mp3	Two rows of cherry trees in full bloom lead to the tall columns at the school entrance.
+259.150	1.124	23.mp3	Your eyes barely open.
+270.050	4.744	24.mp3	You lie across the bench beside a box of flowers. Rows of blue solar panels face the city.
+276.000	1.582	25.mp3	Blossoms sway, and she looks down.
+283.100	3.224	26.mp3	Above you, Aigis comes into focus. Your eyelids slowly close.
+289.150	3.502	27.mp3	A blue butterfly flutters through the darkness, leaving a trail of sparks.
+296.500	3.122	28.mp3	The rooftop fades back in. You lie still, your head in her lap.
+309.100	3.353	29.mp3	Aigis smiles down at you. Her hand rests on yours, over your chest.
+317.000	2.184	30.mp3	Light floods a stairwell through the doors at the top.
+320.600	2.746	31.mp3	On the wide rooftop, Aigis looks back over her shoulder.
+323.950	4.564	32.mp3	Your friends step out onto the roof. Junpei adjusts his cap and Ken scoops up Koromaru.
+331.350	2.670	33.mp3	Aigis blinks slowly as petals float past her face.
+338.300	1.526	34.mp3	Light washes everything to white.
