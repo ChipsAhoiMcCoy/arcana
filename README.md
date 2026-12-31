@@ -99,7 +99,7 @@ Every menu (title, camp, shops, the Velvet Room, battle lists and the rest) is t
 - Up / Down (D-pad): Move through the list, with its position ("3 of 9"); at either end the item is read again
 - Left / Right (D-pad) move along a row, change a value, or open or close a group. In the Tartarus terminal, camp Items, gear lists and the dialogue log, Left jumps several entries up and Right jumps down. You hear the destination once. Jumps stay inside the current item filter and stop at either end. Up and Down still move one entry at a time.
 - Home / End: First / last item
-- Enter or Space (A): Choose
+- Enter or Space (A): Choose. When two dialogue answers appear side by side, Arcana reads the first answer as soon as the game accepts a choice. Use Up or Down to switch answers.
 - Tab / Shift+Tab (RT / LT): On a page in sections (a Persona's status page, a member's Stats page), next / previous section with its title ("Stats, Strength 54, 1 of 5"). Page Down / Page Up do the same, also where Tab is the game's.
 - Tab / Shift+Tab: Next / previous panel, on screens with more than one
 - When item filters are available in camp or battle, Tab or Page Down (tap RT) switches to the next filter. Shift+Tab or Page Up (tap LT) goes back. These use the same trigger delay as other menus.

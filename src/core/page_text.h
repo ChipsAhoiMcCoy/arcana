@@ -17,6 +17,12 @@ inline bool system_notice_ready(int state, bool input_disabled, bool input_locke
   return state == 10 && !input_disabled && !input_locked && answer_mode == 0;
 }
 
+// Regular lists take moves during opening and queue OK. A side-by-side prompt
+// can spend several seconds in state 5 before even a move registers.
+inline bool choice_ready(bool side_by_side, int state, bool input_locked) {
+  return !input_locked && (state == 6 || (!side_by_side && state == 5));
+}
+
 // A reaction can start after the page appears. A start already claimed by an older page
 // is not this one's, even when two lines use the same clip.
 inline bool claim_voice_start(uint64_t start, uint64_t& used) {

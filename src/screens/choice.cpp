@@ -16,14 +16,9 @@ class ChoiceScreen : public MenuScreen {
     return c.open && c.choice >= 0 && c.choice < (int)c.choices.size() ? c.choice : -1;
   });
  public:
-  // The USelItem's ListCursor (+0x60) written, then the cursor sound, as its tick's move does. It takes moves in its
-  // states 5 and 6 while the global input lock (exe+0x56ac964) is off. (One subclass's tick plays cue 0x13 instead.)
+  // The USelItem's ListCursor (+0x60) written, then the cursor sound, as its tick's move does.
   ChoiceScreen() {
-    list_.ready = [] {
-      auto* s = (uint8_t*)msg::sel_item();
-      int st = s ? *(int32_t*)(s + 0x28) : 0;
-      return (st == 5 || st == 6) && !*(uint8_t*)(scan::exe_base() + 0x56ac964);
-    };
+    list_.ready = [] { return msg::choice_ready(msg::sel_item()); };
     // OK only in state 6: state 5 is the box's opening (its widget's vtable +0x298 not done yet), where the tick
     // (FUN_14125e6f0, FUN_14125ed00) moves the cursor but never reads the decision. An Enter there was lost (Fuuka's
     // "Let's talk", confirmed 0.23 s after the list was read, 2026-11-30): it waits for state 6.

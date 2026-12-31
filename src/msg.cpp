@@ -535,6 +535,12 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
 // ListCursor still on 0).
 bool side_by_side(UObject* sel) { return sel && ue::is_a(sel, "SelAEventTypeB"); }
 
+bool choice_ready(UObject* sel) {
+  if (!sel || !ue::known_build()) return false;
+  return core::choice_ready(side_by_side(sel), *(int32_t*)((uint8_t*)sel + 0x28),
+                            *(uint8_t*)(scan::exe_base() + 0x56ac964));
+}
+
 // A window's choice list: its answers and cursor go into the tick's state, a new list's focused answer is said once,
 // and the answer under the cursor when the list closes goes in the log.
 static void read_choices(Tick& tk, Seen& s, UObject* sel) {
@@ -542,15 +548,21 @@ static void read_choices(Tick& tk, Seen& s, UObject* sel) {
   if (sel && is_live(sel)) {
     tk.choosing = true;
     tk.sel_now = sel;
+    cur.open = true; cur.blocking = true;
+    WeakObj list = WeakObj::of(sel);
+    bool side = side_by_side(sel);
+    // USelAEventTypeB builds both answers well before it checks Decide (state 6).
+    // Keep the message modal but publish the answers and focus together once OK works.
+    // Keep following the selected answer through the closing animation.
+    if (side && !(s.sel_obj == list) && ue::known_build() && !choice_ready(sel)) return;
     // The answer under the cursor: the ListCursor at +0x60 (7 rows shown; +0x40 is only its row on screen). Two answers
     // side by side (side_by_side) are the exception: +0x40 is the answer and the ListCursor stays on 0; it opens at -1,
     // nothing picked, which the choice screen settles on the first answer as soon as the list takes input.
     int32_t row = *(int32_t*)((uint8_t*)sel + 0x40);
-    uint32_t idx = side_by_side(sel) ? (uint32_t)(row < 0 ? 0 : row)
-                                     : (uint32_t)screens::ListCursor((uint8_t*)sel + 0x60).index();
+    uint32_t idx = side ? (uint32_t)(row < 0 ? 0 : row)
+                        : (uint32_t)screens::ListCursor((uint8_t*)sel + 0x60).index();
     auto ch = choices_of(sel);
-    cur.open = true; cur.blocking = true; cur.choices = ch; cur.choice = (int)idx;
-    WeakObj list = WeakObj::of(sel);
+    cur.choices = ch; cur.choice = (int)idx;
     if (!(s.sel_obj == list)) {
       // A new choice list: the focused entry with its position, once (after the page it answers), when every entry
       // has its text -- the entries are empty for a frame or two after the list appears, like pages.

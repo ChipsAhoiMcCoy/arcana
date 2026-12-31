@@ -29,6 +29,18 @@ TEST_CASE("Only a page that takes confirm can ask for an end cue") {
   CHECK_FALSE(page_takes_confirm(true, "System"));
 }
 
+TEST_CASE("Side-by-side answers open for navigation and confirm together") {
+  using p3a::core::choice_ready;
+  CHECK_FALSE(choice_ready(true, 5, false));
+  CHECK_FALSE(choice_ready(true, 6, true));
+  CHECK(choice_ready(true, 6, false));
+  CHECK_FALSE(choice_ready(true, 8, false));
+  CHECK(choice_ready(false, 5, false));  // ordinary list opening, OK can still queue
+  CHECK(choice_ready(false, 6, false));
+  CHECK_FALSE(choice_ready(false, 5, true));
+  CHECK_FALSE(choice_ready(false, 7, false));
+}
+
 TEST_CASE("A fusion unlock waits for the system window to take OK") {
   using p3a::core::system_notice_ready;
   CHECK_FALSE(system_notice_ready(9, false, false, 0));   // sliding in

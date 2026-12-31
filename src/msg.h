@@ -19,6 +19,7 @@ void window_opened();         // a window came up over a screen: procs already b
 bool window_session_open();   // session_open for that window's session alone
 ue::UObject* sel_item();   // the choice list up now (USelItem), or null (game thread)
 bool side_by_side(ue::UObject* sel);   // two answers side by side: +0x40 is the answer (-1 none yet), not the ListCursor
+bool choice_ready(ue::UObject* sel);   // shared by the opening announcement and the menu
 void remember_review(const std::string& line);   // last page or reward card, game thread
 std::string last_page();
 void repeat();   // speak the current page again
