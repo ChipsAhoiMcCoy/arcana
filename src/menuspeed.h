@@ -13,8 +13,9 @@ namespace p3a::menuspeed {
 //  - The game's own value is given back when the menu closes; a value the game set meanwhile is left alone.
 //  - The game over, once the player has ended its poem: the poem's fade, the event between and the list of what to do
 //    opening, until that list takes input (it runs inside a story scene, which is otherwise left alone).
+// Ordinary dialogue choices use only the window's own animation tick, never the world's time.
 void game_over_skipped();   // rank_up: the player ended the game over poem
 void tick();       // game thread, after the screens
-void install();    // dev route /menuspeed
+void install();    // choice window ticks and dev route /menuspeed
 void shutdown();   // the unload: the game's value given back
 }  // namespace p3a::menuspeed

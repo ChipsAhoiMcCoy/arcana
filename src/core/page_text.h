@@ -23,6 +23,21 @@ inline bool choice_ready(bool side_by_side, int state, bool input_locked) {
   return !input_locked && (state == 6 || (!side_by_side && state == 5));
 }
 
+// The choice window starts each transition in the same tick that consumes its request.
+// Status 2 without a close request is normal browsing, including cursor movement.
+inline float choice_window_delta(uint8_t status, uint8_t requests, float delta, float scale) {
+  bool opening = (status == 0 && (requests & 1)) || status == 1;
+  bool closing = (status == 2 && (requests & 2)) || status == 3;
+  return (opening || closing) && scale > 1.f ? delta * scale : delta;
+}
+
+// The thought bubble closes in four fixed steps. Leave the final step and
+// completion to the game's tick, even at the highest menu speed.
+inline float thought_close_elapsed(float elapsed, float scale) {
+  constexpr float last_step = 3.f / 30.f;
+  return scale >= 4.f && elapsed < last_step ? last_step : elapsed;
+}
+
 // A reaction can start after the page appears. A start already claimed by an older page
 // is not this one's, even when two lines use the same clip.
 inline bool claim_voice_start(uint64_t start, uint64_t& used) {

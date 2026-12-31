@@ -535,7 +535,7 @@ Every sound the mod plays. The game's own sounds follow the game's settings.	模
 The Shadow sounds and the controller layer's tick.	陰影的聲音，以及控制器層的滴答聲。
 How loud the wall tones are.	牆壁音調有多大聲。
 How far away a wall starts to sound. Shorter keeps the tones for walls close by.	牆壁在多遠時開始發出聲音。越短，就只有近處的牆會發出音調。
-Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. Not in story scenes or conversations.	選單的開啟、關閉與切換變快，能更快接受你的按鍵。遊戲的選單音效仍會播放。戰鬥中只在指令輪盤和列表開啟時加速，行動不會加速。劇情場景和對話中不適用。
+Menus open, close and change faster, so they take your keys sooner. The game's menu sounds still play. In battle, only the command wheel and the battle's lists as they open, never an action. In conversations, only ordinary choice lists open and close faster.	選單的開啟、關閉與切換變快，能更快接受你的按鍵。遊戲的選單音效仍會播放。戰鬥中只在指令輪盤和列表開啟時加速，行動不會加速。對話中，只有一般選項清單的開啟和關閉速度會加快。
 What the screen reader does with a line the game voices: stay silent, say only who speaks, or read it aloud. Unvoiced lines are always read.	遊戲有配音的台詞，螢幕閱讀器要怎麼處理：保持安靜、只說出說話者，或朗讀出來。沒有配音的台詞一定會朗讀。
 What tells you a line has finished and waits for you: the word Next, one of the game's sounds, or nothing.	用什麼告訴你一句台詞已結束並在等你：說出「下一句」、遊戲的某個音效，或什麼都沒有。
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	螢幕閱讀器會在影片與過場動畫的字幕出現時朗讀。無論如何，字幕都會記錄在紀錄中。

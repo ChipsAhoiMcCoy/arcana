@@ -1,4 +1,5 @@
 #include "menuspeed.h"
+#include "core/page_text.h"
 #include "devserver.h"
 #include "hooks.h"
 #include "log.h"
@@ -12,10 +13,13 @@
 #include "screens/camp.h"
 #include "screens/menu.h"
 #include "screens/screen.h"
+#include "ue/scan.h"
 #include "ue/ue.h"
 #include <cmath>
 #include <cstdlib>
+#include <cstring>
 #include <format>
+#include <string_view>
 #include <vector>
 
 namespace p3a::menuspeed {
@@ -35,6 +39,57 @@ static float scale_wanted() {
   if (g_dev_scale > 0) return g_dev_scale;
   int i = settings::get(settings::MenuSpeed);
   return i > 0 && i < (int)std::size(kScale) ? kScale[i] : 1.f;
+}
+
+// Ordinary choices have their own window ticks (vtable +0x2C0). Simple opens in 0.4 s,
+// Mind in 0.2 s. Both close in 2/30 s. Pass the window a larger delta only during
+// those animations. The scene, voices and message processor keep their own clocks.
+// The game still finishes the animation and enables Decide itself. Cinematic
+// side-by-side choices use a different renderer and never enter these ticks.
+using ChoiceTick = void (*)(uint8_t* window, float delta);
+static ChoiceTick g_simple_tick, g_mind_tick;
+
+static void simple_tick(uint8_t* window, float delta) {
+  g_simple_tick(window, core::choice_window_delta(window[0x88], window[0x184], delta, scale_wanted()));
+}
+static void mind_tick(uint8_t* window, float delta) {
+  g_mind_tick(window, core::choice_window_delta(window[0x88], window[0x19C], delta, scale_wanted()));
+}
+
+// The question behind the list closes separately (Simple +0x144, Mind +0x18C).
+// Only its exit (status 3) is part of answering. Don't hurry the question itself.
+static ChoiceTick g_message_tick, g_thought_tick;
+static bool prompt_closing(uint8_t* window) {
+  return window[0x88] == 3 && msg::is_choice_prompt(reinterpret_cast<UObject*>(window));
+}
+static void message_tick(uint8_t* window, float delta) {
+  float scale = prompt_closing(window) ? scale_wanted() : 1.f;
+  g_message_tick(window, scale > 1.f ? delta * scale : delta);
+}
+static void thought_tick(uint8_t* window, float delta) {
+  // FUN_14149a860 adds a fixed 1/30 s in status 3 regardless of delta.
+  if (delta > 0 && prompt_closing(window)) {
+    auto& elapsed = *reinterpret_cast<float*>(window + 0x18C);
+    elapsed = core::thought_close_elapsed(elapsed, scale_wanted());
+  }
+  g_thought_tick(window, delta);
+}
+
+static void install_choice_ticks() {
+  if (!ue::known_build()) return;
+  auto install = [](uintptr_t rva, std::string_view prefix, ChoiceTick& original, ChoiceTick hook, const char* name) {
+    auto* fn = reinterpret_cast<void*>(scan::exe_base() + rva);
+    if (std::memcmp(fn, prefix.data(), prefix.size()) != 0) {
+      log::writef("menuspeed: {} not as expected, left alone", name);
+      return;
+    }
+    original = reinterpret_cast<ChoiceTick>(fn);
+    hooks::attach((void**)&original, (void*)hook, name);
+  };
+  install(0x14BBB10, "\x40\x57\x48\x81\xec\xd0", g_simple_tick, simple_tick, "MsgProcWindow_Select_Simple tick");
+  install(0x149B1E0, "\x40\x55\x53\x48\x8d\x6c\x24\xc8", g_mind_tick, mind_tick, "MsgProcWindow_Select_Mind tick");
+  install(0x14BC200, "\x40\x53\x48\x81\xec\xa0", g_message_tick, message_tick, "MsgProcWindow_Simple tick");
+  install(0x149A860, "\x48\x89\x5c\x24\x18\x55\x48\x8d", g_thought_tick, thought_tick, "MsgProcWindow_Mind tick");
 }
 
 // In a battle, only a menu opening before it has ever taken a key: nothing acts then (a turn's actions start from a
@@ -212,6 +267,7 @@ void tick() {
 void shutdown() { release(gworld(), "unload"); }
 
 void install() {
+  install_choice_ticks();
   dev::route("/menuspeed", [](const dev::Request& r, int&) {
     std::string s = dev::arg(r, "scale");
     return dev::on_game([s] {
