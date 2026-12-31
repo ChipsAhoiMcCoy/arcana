@@ -182,21 +182,6 @@ class DifficultyScreen : public MenuScreen {
   Finder inheritance_{"UIDataInheritanceActor"};
   Mirror& list_ = mirror("difficulty", [this] { UObject* a = actor_.get(); return a ? *(int*)((uint8_t*)a + 0x424) : -1; });
   uint8_t* sel() { UObject* a = actor_.get(); return a ? (uint8_t*)a + 0x3D0 : nullptr; }
-  // The game's Merciless check (exe+0x13a60b0) tests +0x2df, copied from
-  // UIDataInheritanceActor's carry-over choice at +0x27c. Loading a clear
-  // save alone isn't enough: the player can decline to carry anything over.
-  std::string summary(int i) {
-    std::string out = core::first_sentence(description(i));
-    if (i != 4 || dat::astrea() || !ue::known_build()) return out;
-    UObject* a = actor_.get();
-    if (!a || get<UObject*>(inheritance_.get(), "DifficultySelection") != a || !((uint8_t*)a)[0x2df]) return out;
-    auto file = bmdfile::load("BMD_DataInheritance");
-    if (file) {
-      std::string warning = core::merciless_warning(*file);
-      if (!warning.empty()) out += (out.empty() ? "" : " ") + warning;
-    }
-    return out;
-  }
   // The page the game laid out, else the file's text.
   std::string description(int c) {
     const bool aigis = dat::astrea();
@@ -238,7 +223,7 @@ class DifficultyScreen : public MenuScreen {
       std::string label = difficulty_name(i);
       // Read the combat summary on a move. Review adds the rules for changing difficulty.
       auto v = game_item(list_, i, [label] { return label; }, [this, i] { return core::difficulty_details(description(i)); });
-      describe_with(v, [this, i] { return summary(i); });
+      describe_with(v, [this, i] { return core::first_sentence(description(i)); });
       b.add_item(slot("difficulty", i), v);
     }
     if (int c = list_.cursor(); c >= 0) b.set_start(slot("difficulty", c));
