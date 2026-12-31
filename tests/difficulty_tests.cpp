@@ -3,6 +3,20 @@
 
 using p3a::core::difficulty_active;
 
+TEST_CASE("Merciless previews the localized carryover list without asking for confirmation") {
+  using namespace p3a::core;
+  bmd::File file;
+  file.ok = true;
+  file.dialogs.resize(9);
+  file.dialogs[6].pages.push_back({"Solo se conserva lo siguiente:\n", {}});
+  file.dialogs[8].pages.push_back({"Proceed?", {}});
+  CHECK(merciless_warning(file).empty());
+  file.dialogs[7].pages.push_back({"Trajes\nRecuerdos\nTiempo de juego\n", {}});
+  CHECK(merciless_warning(file) == "Solo se conserva lo siguiente: Trajes. Recuerdos. Tiempo de juego");
+  file.dialogs.resize(12);  // Episode Aigis
+  CHECK(merciless_warning(file).empty());
+}
+
 TEST_CASE("difficulty review adds the rules without repeating the combat summary") {
   using namespace p3a::core;
   std::string full = "Challenging combat. You cannot return. Choose carefully.";
