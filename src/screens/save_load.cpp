@@ -4,6 +4,7 @@
 // are the autosaved days to go back to (AllSlotNum keeps the save list's 15; measured 2026-10-28).
 #include "screens/menu.h"
 #include "screens/util.h"
+#include "core/save_slot.h"
 #include "core/strings.h"
 #include "calendar.h"
 #include "core/text_clean.h"
@@ -104,21 +105,23 @@ class SaveLoadScreen : public MenuScreen {
     // and Config says Peaceful). Rewind's days are all this game's: no difficulty there.
     int diff = i32("Diff");
     std::string level_diff = std::format("{} {}", strings::kLevel, i32("PLV"));
-    // Episode Aigis's saves draw 4 as Heartless (GetDifficultSprId): difficulty_name reads the story's own name table.
-    if (!head.empty() && diff >= 0 && diff < (int)std::size(strings::kDifficulties))
-      level_diff += ", " + strings::fmt(strings::kDifficultyFmt, difficulty_name(diff));
+    // The carry-over picker can show main-story slots while Episode Aigis is running.
+    // GetDifficultSprId and the completion badges follow the save list's story.
+    Params saves = call_static("AstreaFuncLib", "IsUsingAstreaSavedata");
+    bool episode = saves.fn ? saves.ret<bool>() : dat::astrea() && !get<bool>(d, "bIsInheritanceLoad");
+    if (!head.empty() && diff >= 0 && diff < (int)std::size(strings::kDifficulties)) {
+      std::string name = diff == 4 && !episode && dat::astrea() ? strings::kDifficulties[4].c_str() : difficulty_name(diff);
+      level_diff += ", " + strings::fmt(strings::kDifficultyFmt, name);
+    }
     // Rewind's points are all this game's: the day leads, without the player's name.
     // The name as drawn: Episode Aigis's has an empty last name, a full-width space (U+3000) after "Aigis".
     std::string who = head.empty() ? std::string() : head + ": " + core::clean_text(str("PlayerName")) + ", ";
-    // A finished game's save (bIsGoodEnd / bIsBadEnd, Episode Aigis' two): its row shows "CLEAR DATA, START A NEW
-    // GAME" and the play time, no date, level or place (seen on the save made after the credits, 2026-11-11).
-    if (flag("bIsGoodEnd") || flag("bIsBadEnd") || flag("bIsAstreaClear") || flag("bIsAstreaManiacsClear"))
-      return std::format("{}{}, {} {} {}", who, strings::kClearData, strings::kPlayTime,
-                         strings::count(i32("PTimeHour"), strings::kHour, strings::kHoursAnd),
-                         strings::count(i32("PTimeMin"), strings::kMinute, strings::kMinutes));
-    return std::format("{}{}, {}, {}, {} {} {}", who, when, level_diff,
-                       str("LocationName"), strings::kPlayTime, strings::count(i32("PTimeHour"), strings::kHour, strings::kHoursAnd),
-                       strings::count(i32("PTimeMin"), strings::kMinute, strings::kMinutes));
+    core::SaveProgress progress{n.month, n.day, flag("bIsGoodEnd"), flag("bIsBadEnd"),
+                                episode, flag("bIsAstreaClear"), flag("bIsAstreaManiacsClear")};
+    std::string play_time = std::format("{} {} {}", strings::kPlayTime,
+        strings::count(i32("PTimeHour"), strings::kHour, strings::kHoursAnd),
+        strings::count(i32("PTimeMin"), strings::kMinute, strings::kMinutes));
+    return core::save_slot_text(progress, who, std::format("{}, {}, {}", when, level_diff, str("LocationName")), play_time);
   }
  public:
   const char* id() const override { return "save_load"; }

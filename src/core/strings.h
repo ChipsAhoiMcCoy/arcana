@@ -121,6 +121,9 @@ inline constexpr Tr kEmpty{"empty"};
 inline constexpr Tr kLevel{"level"};
 inline constexpr Tr kPlayTime{"play time"};
 inline constexpr Tr kClearData{"Clear data, start a new game"};   // a slot holding a finished game, as its row says
+inline constexpr Tr kNewGamePlus{"New Game Plus"};   // spell out the symbol for speech
+inline constexpr Tr kGameCleared{"Game cleared"};
+inline constexpr Tr kHeartlessClear{"Game cleared on Heartless"};
 inline constexpr Tr kHoursAnd{"hours"};
 inline constexpr Tr kMinutes{"minutes"};
 inline constexpr Tr kHour{"hour"};
