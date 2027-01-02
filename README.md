@@ -33,6 +33,8 @@ Wait for “Arcana loaded”. Press Space or controller A at each of the caution
 
 With 3D scenes enabled, Arcana pauses to describe each title screen design the first time you see it. Press Backslash or hold both triggers and press X to hear it again. Press Enter, Space or A to finish the description. When you hear “Press any button”, press again to open the title menu. Use Up and Down or the D-pad to move and Enter or A to choose.
 
+Once the title menu opens, press Semicolon or hold both triggers and press B (Circle on PlayStation) to hear the current artwork described. This works even with 3D scenes turned off.
+
 F1 reads the controls for the current screen. F2 opens Arcana's settings. On a controller, hold both triggers and press Menu or View.
 
 ## Keys
@@ -59,7 +61,7 @@ The game's own controls work as usual. The mod adds:
 - Period: Walk to the selected point of interest, as Apostrophe does (press again, or move, to stop)
 - Shift+Period: Walk to the selected point and use it: Space is pressed for you once its prompt (check, talk, open) comes up. Arcana skips the prompt announcement when it presses Space for you. If you only walk there with Period, you still hear the prompt. Nothing is pressed where no prompt comes, as at an exit
 - Shift+Apostrophe: Party: each member's level, HP and SP, then the navigator's SP
-- Semicolon: Describe the area, or while someone talks, describe them; on a Persona or a Shadow in focus (a battle target, a fusion, the compendium, a new Persona speaking after its fusion), describe it; on an outfit in the Equip menu, describe it; on a Social Link in the camp menu, describe its picture
+- Semicolon: Describe the title menu artwork or the current area. During dialogue, describe the speaker. On a Persona or Shadow in focus (a battle target, a fusion, the compendium, a new Persona speaking after its fusion), describe it. In the Equip menu, describe the outfit. On a Social Link in the camp menu, describe its picture
 - Shift+Semicolon: The selected point of interest again, from where you stand, with its sound
 
 ### On a controller
@@ -70,7 +72,7 @@ Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the f
 - D-pad up / down: Previous (nearer) / next (farther) point of interest
 - In a battle, the D-pad is your party instead, as 1 to 4 on the keyboard: up the first slot (you), right the second, down the third, left the fourth; each press of the same direction says the next part. A says the navigator's SP
 - A: Walk to the selected point (again, or push the left stick, to stop)
-- B (Circle on PlayStation): Describe the area, the person talking, the Persona or Shadow in focus, or a Social Link's picture
+- B (Circle on PlayStation): Describe the title menu artwork, the area, the person talking, the Persona or Shadow in focus, or a Social Link's picture
 - X: Repeat the message, card or description, or read the focused menu item, like Backslash.
 - Y: Where am I
 - LB: Social stats

@@ -121,7 +121,7 @@ class TitleScreen : public Screen {
         *((uint8_t*)g_title_actor().get() + 0x3da)) {
       if (cursor_ < 0 && g_any_button) {
         cursor_ = 0;
-        ad::begin_title(core::title_art(st == "PressWait_Astrea", world::visible_levels()).en);
+        ad::begin_title(core::title_art(st, world::visible_levels()).en);
       }
       if (ad::title_up()) {
         *(float*)((uint8_t*)s + 0x40) = 0;
@@ -161,6 +161,9 @@ class TitleMenuScreen : public MenuScreen {
     return s && title_state_is("Select") && *(int32_t*)(s + 0x18) == 2;   // the menu's step: ATitleActor +0x490
   }
   std::string title() override { return strings::kTitleMenu.c_str(); }
+  std::string appearance() override {
+    return core::title_art(title_state(title_state_obj()), world::visible_levels()).c_str();
+  }
   void on_enter() override { screens::set_keys(strings::kTitleMenuKeys); }
   void build(ui::GraphBuilder& b) override {
     b.begin_stop("title");

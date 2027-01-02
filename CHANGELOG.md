@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- On the title menu, press Semicolon or hold both triggers and press B (Circle on PlayStation) to hear the current artwork described in the main story or Episode Aigis. Your selection stays in place.
 - Sonar now has two settings, On and Off. Both Classic and New carry over as On, with Classic's timing, volume and right-stick behavior. Off stays Off. Press F3 or hold both triggers and press R3 to switch sonar on or off.
 - Pressing Semicolon a second time during dialogue now describes 21 more interiors, including Hagakure Ramen. If Arcana cannot identify the place, it no longer repeats an earlier scene action. Automatic scene descriptions are unchanged.
 - You can turn off Story cut-ins under Audio description in the F2 menu. These descriptions are on by default.
