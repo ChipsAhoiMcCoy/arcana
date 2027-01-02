@@ -8,7 +8,7 @@ Arcana is made by ChipsAhoiMcCoy, with Claude Code (Anthropic) writing most of t
 - Bradley Renshaw, for Dark Vision, the Wrath of the Righteous mod where the navigator and the wall tones began: https://github.com/bradjrenshaw/darkvision-wotr
 - Rashad Naqeeb, for OniAccess, where the mod's earlier type-ahead search began: https://github.com/rashadnaqeeb/VisionNotIncluded
 - Ethin Probst and contributors, for Prism, which speaks through your screen reader.
-- Valve, for Steam Audio, the 3D sound.
+- Valve, for the Steam Audio library included in the download.
 - Microsoft, for Detours.
 - David Reid, for miniaudio.
 - Viktor Kirilov, for doctest.

@@ -59,7 +59,7 @@ About the LGPL file in that folder: Prism includes NVDA controller client RPC de
 
 ## Steam Audio
 
-Steam Audio provides the 3D sound for headphones, by Valve Corporation: https://github.com/ValveSoftware/steam-audio
+Arcana bundles [Steam Audio by Valve Corporation](https://github.com/ValveSoftware/steam-audio). In-game positional cues use the stereo model adapted from Dark Vision.
 
 - Version 4.8.1, unmodified.
 - Ships in the player zip: yes, as `phonon.dll`.

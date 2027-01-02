@@ -46,7 +46,7 @@ You can play entirely with a **keyboard or gamepad**. Arcana supports **all 13 o
 
 Once you can move freely, up is north. Try finding a door.
 
-- **Keyboard.** Press 1 to hear the nearest exit. Press 1 again to cycle through exits. Press Period to walk to the one you want. Press Period again or move to stop.
+- **Keyboard.** Press 1 to select an exit. With no exit selected, you start at the nearest one. Press 1 again to cycle through exits. Press Period to walk there. Press Period again or move to stop.
 - **Gamepad.** Hold both triggers. Use D-pad Left or Right to find Exits, then Up or Down to choose a destination. Press A to start walking and release the triggers. Move the left stick to stop.
 
 ## Player guide
@@ -54,6 +54,7 @@ Once you can move freely, up is north. Try finding a door.
 - [Keyboard controls](#keys), [gamepad controls](#on-a-controller) and [menu navigation](#in-menus)
 - [Mod settings](#mod-settings), [audio description](#audio-description), [language](#language) and [updates](#updates)
 - [Exploration](#top-down-exploration), [points of interest](#points-of-interest) and [sound cues](#sounds)
+- [Sonar settings](#sonar), [route pings](#route-pings), [volume](#volume) and [Sound test](#sound-test)
 - [Story and dialogue](#story-messages-and-movies), [Social Links](#social-stats-and-social-links) and [shops](#shops)
 - [Tartarus](#tartarus), [battles](#battles), [battle rewards](#after-battles) and [Persona fusion](#velvet-room)
 - [Troubleshooting](INSTALL.md#troubleshooting), [known issues](KNOWN_ISSUES.md) and [reporting bugs](#reporting-bugs)
@@ -78,17 +79,17 @@ These are the default keyboard controls. You can change Arcana's shortcuts under
 
 ### Find a destination
 
-- **1** finds exits and doors, **2** objects, **3** events, **4** Shadows, **5** NPCs and **6** shops. The first press selects the nearest match. Keep pressing to move farther away and wrap to the nearest. Hold Shift to go in reverse, starting with the farthest. You hear the category name only when the list is empty, such as “No Shadows”.
+- **1** finds exits and doors, **2** objects, **3** events, **4** Shadows, **5** NPCs and **6** shops. Entering a category selects its nearest point. If you already have a selection in that category, the key moves to the next point and wraps at the end. Hold Shift to go backwards, starting at the farthest point when entering a category. An empty category says, for example, “No Shadows” and keeps your previous selection.
 - **Right bracket** selects the next, farther point in that category. **Left bracket** moves back toward you. Hold Shift with either key to change categories and start at the nearest point.
 - **Comma** cycles through all categories together, nearest first. For example, “Vending Machine, 3 meters, north, 1 of 9”. **Shift+Comma** goes back, starting at the farthest.
-- **Shift+Semicolon** repeats the selected point and its sound from where you stand.
+- **Shift+Semicolon** repeats the selected point's name, distance and direction with a route ping. With sonar on, its sound repeats after the ping.
 
 ### Walk and interact
 
 - **Period** or **Apostrophe** walks to your selection. Press again or move to stop. Auto-walk also stops when an encounter begins.
 - **Shift+Period** walks there and presses Space when the interaction prompt appears. You won't hear the prompt when Arcana acts for you. At destinations without a prompt, such as exits, Arcana only walks.
 - **Alt** makes the movement keys walk. You can use Arcana's shortcuts while holding it. On a controller, push the stick gently to walk.
-- **Shift** changes speed. Outside dungeons you dash by default and Shift makes you run. In Tartarus and the Episode Aigis dungeon you run by default and Shift makes you dash, which can alert Shadows. Shift overrides Alt to dash. Auto-walk follows your running or dashing speed.
+- **Shift** or **RT** changes speed. In town you dash by default and holding either makes you run. In Tartarus and the Episode Aigis dungeon you run by default and holding either makes you dash, which can alert Shadows. Shift with Alt still dashes. Auto-walk follows your running or dashing speed. When the right stick is on a destination, RT walks there and uses it.
 - For a field attack, check **Config**, **Key Configuration Settings**, **Keyboard**, **Field and dungeon**, **Mail**, **Attack**. The game distinguishes Left Ctrl and Right Ctrl.
 
 ### Check your party in battle
@@ -179,16 +180,16 @@ In a conversation, Auto (Shift, or X) and Fast-forward (Tab, or Menu) are announ
 
 ### More keys on particular screens
 
-F1 always gives the current screen's keys. These are not described elsewhere here:
+Press F1 or hold both triggers and press Menu to hear the available controls. For the gamepad actions below, release the triggers first.
 
 - Stats: F (controller: X, Square on PlayStation) adds or removes the focused member: "Junpei joins the party", "Junpei leaves the party". The game allows it only in some places (the dorm, Tartarus's entrance hall, and a few others); elsewhere, such as on Tartarus's floors, it says "The party can't be changed here", and a member who can't join or leave is said so ("Colton can't leave the party"). The change is saved when you close Stats.
-- Camp Persona: H releases a Persona.
-- Quest: X sorts.
-- Compendium: Q and E sort (by Arcana, level or compendium order; a new sort is said), Tab shows registered Personas only (Y on a controller; said as it changes), F locks.
-- Registration: Tab marks, F registers.
-- Fusion Search: Q and E sort (Personas not in the compendium first, by level, or by Arcana; a new sort is said).
-- Shops: Q and E switch member or category, and in a trade list between cards and items.
-- Area map: Tab zooms.
+- **Camp Persona.** H or the Menu button releases a Persona.
+- **Quest.** X on the keyboard or RT on the controller sorts requests. F or controller X opens the details.
+- **Compendium.** Q and E or LB and RB sort by Arcana, level or compendium order. Tab or Y toggles registered Personas only. F or controller X locks a Persona when available. In Episode Aigis, use X on the keyboard or RT on the controller to switch compendiums when offered.
+- **Registration.** Tab or Y marks a Persona. F or controller X registers the marked Personas, or all of them if none are marked.
+- **Fusion Search.** Q and E or LB and RB change the sort order. You can put unregistered Personas first or sort by level or Arcana.
+- **Shops.** Q and E or LB and RB switch member or category. In a trade list they switch between cards and items.
+- **Area map.** Tab or Y zooms.
 - With Network Functions on, press N (View on a controller) in town to hear what other players did today. Arcana reads the date, then each kind of activity (daily life, Social Links, Tartarus) with its share and the activities listed under it. Up and Down read them. Tab (RT) jumps to the next kind. The board opens at your Menu animation speed. Pressing Escape, C or B during opening closes it as soon as the game allows.
 - On a class question’s answers, N (View) opens how other players answered, with a percentage for each answer. Focus starts on your current answer. On either online screen, Up or Down while waiting says “Getting other players' data.” Arcana reads the first focused row when the figures arrive. N, C or Escape (View or B) closes either screen.
 - Battle: Q on the target list analyzes; A and D, or Q and E (LB and RB), switch target in Analyze. Analyze is a page like a Persona's status: up and down go through the enemy's name, arcana, level, maximum HP and SP, each affinity ("Fire: weak", "Dark: unknown"), its attack type and skills, and its drops; Tab jumps between those sections. Once Fuuka can, N (the pad's View) runs her Full Analysis, as the game shows it, and you hear the affinities it found followed by her remaining SP.
@@ -206,48 +207,49 @@ Arcana always keeps your heading through passages, makes sounds behind you lower
 
 ### Exploring
 
-- Points of interest range: 60 meters; 20, 40, 100 or 150
-- Same floor only: off, on. In a place with several floors (the Strip Mall, Paulownia Mall, the dorm), the points of interest list and the sonar leave out everything on the other floors; the stairs between floors stay
-- Wall tones: only while moving; off or continuous (standing still too)
-- Wall tone range: 5 meters; 1 to 10 in steps of 1
+- **Points of interest range** controls how far the list reaches. Choose 20, 40, 60 (default), 100 or 150 meters. The [sonar range](#sonar) is separate.
+- **Same floor only** is off by default. Turn it on to leave other floors out of the list and background sonar. Stairs between floors stay available.
+- **Wall tones** play only while moving by default. Choose Continuous to hear them while standing still, or Off to silence them.
+- **Wall tone range** defaults to 5 meters. Choose 1 to 10 meters in steps of 1.
 
 ### Sonar
 
-- **Sonar** is on by default. Press F3 or hold both triggers and press R3 to turn it on or off. If you used Classic or New, sonar stays on with the Classic rhythm and volume. If you turned it off, it stays off. You can still point the right stick at a destination to hear it while sonar is off.
-- Plays: the selected point only (at any distance), the list's category only, or everything nearby
-- Range: 10 meters by default. Choose 5, 10, 15, 20, 30 or 40. Sonar uses the exact distance. At 10 meters a point still sounds. Just beyond that it goes quiet, even if the list rounds the distance to 10 meters. Events and selected-only guidance still sound at any distance.
-- Exits (including doors and stairs), NPCs, Shops, Objects, Events, Twilight Fragments: off, on, each kind on its own. Changing one plays its sound
-- **Sonar volumes** opens with Space, Enter or controller A. Use Up and Down to choose a sound. Escape, Backspace or B returns to this row.
+**Sonar** is either **On** (the default) or **Off**. Press F3 or hold both triggers and press R3 to switch between them. With sonar off, you can still hear route pings and scan with the right stick. Wall tones and Shadow warnings work independently.
 
-Set separate levels for Exits (including doors), NPCs, Shops, Objects, Events, Twilight Fragments and Stairs to another floor. Each starts at 100 percent of the overall Sonar volume. Left and Right change it in steps of 10 percent and play a preview. For example, at 50 percent for Sonar and 60 percent for NPCs, the whistle plays at 30 percent before Master and distance adjustments.
+Under **Sonar** in F2, you can choose which points you hear while exploring.
 
-Zero silences that sound in the field, when focusing a point and in Sound test. The route ping still plays. The Exits switch under Sonar still controls both doors and stairs for background sonar.
+- **Plays** defaults to “everything nearby”. Choose “the list's category only” to hear the current category from your points of interest list. Choose “the selected point only, at any distance” to follow one destination.
+- **Range** defaults to 10 meters. Choose 5, 10, 15, 20, 30 or 40 meters. Arcana uses the exact distance, even if the spoken distance rounds down. Event sounds and the “selected point only” option can reach beyond this range.
+- **Exits, NPCs, Shops, Objects, Events and Twilight Fragments** each have an On/Off switch for background sonar. All start on. Changing a switch previews its sound. The Exits switch covers both doors and stairs. You can still select a point and hear it when its category is off.
+- **Sonar volumes** opens with Space, Enter or A. Use Up and Down to choose a sound, then Left and Right to adjust it in steps of 10 percent. You can adjust “Stairs to another floor” separately from Exits. Escape, Backspace or B takes you back.
+
+Each sound starts at 100 percent of the overall Sonar volume. For example, with Sonar at 50 percent and NPCs at 60 percent, the whistle plays at 30 percent before Master and distance adjustments. Setting a sound to zero silences it even when you select a point or use Sound test. The [route ping](#route-pings) shares the Shadow sounds volume.
 
 ### Tartarus settings
 
-- Shadow sight range: 10 meters; 2 to 16 in steps of 2. How far from the edge of a Shadow's sight you start to hear it
-- Strike assist: off, on. In Tartarus, when you attack, you turn to the Shadow your strike can reach, whichever way it is (with no Shadow in reach, to a breakable object)
-- Relaxed Reaper rate: off, on. In Tartarus, you can stay on a floor twice as long before the Reaper comes (about six minutes on a normal floor instead of three); Fuuka's warning still comes shortly before it. Turned on while on a floor, the time left there doubles (and halves when turned off)
-- Slower Shadow reactions: off, on. In Tartarus, a Shadow that spots you waits a full second before it chases you, or before a rare Shadow runs away. The game's own wait is 0.8 seconds, and half a second for a rare Shadow
+- **Shadow sight range** defaults to 10 meters. Choose 2 to 16 meters in steps of 2. This measures distance from the edge of a Shadow's sight.
+- **Strike assist** is on by default. When you swing, you turn toward a Shadow within reach, or a breakable object if there's no Shadow in reach.
+- **Relaxed Reaper rate** is off by default. Turn it on to double the time before the Reaper arrives. Toggling it on a floor doubles or halves the time left. Fuuka still warns you shortly before it arrives.
+- **Slower Shadow reactions** is on by default. A Shadow that spots you waits at least a second before chasing you or fleeing. With it off, the usual waits are 0.8 seconds for a normal Shadow and half a second for a rare one.
 
 ### Battle
 
-- Always advantage: off, on. Every battle you start by touching a Shadow begins with your advantage, as if you had struck it from behind: also when you strike it face to face and when it reaches you first. Boss and story battles stay as the game has them.
+- **Always advantage** is off by default. Turn it on to start with the advantage whenever you make contact with a roaming Shadow, even head-on or when it reaches you first. Boss and story battles are unchanged.
 - HP and SP at each turn: off, on. Each turn says the acting member's HP and SP after their name. Off, a turn says whose it is and the target; 1 to 4 (triggers + D-pad) read your party's HP and SP, and Backslash the whole summary. Off by default
 
 ### Dialogue
 
 - Voiced dialogue: not read (the voice plays alone), speaker's name only, read aloud. Unvoiced lines are always read. A voiced line is not read even if its voice is silent (voice volume at zero): choose read aloud then. A speaker is named only on the first of their lines in a row
 - Read voiced exploring lines: off, on. Fuuka's and the party's voiced lines while you explore (Tartarus, the full moon operations) are read aloud as their voice plays, whatever Voiced dialogue says: useful with Japanese voices. Lines in battle are not read. Off by default
-- When a line ends: off, say Next, page turn sound, message chime sound, cursor tick sound. The cue when a line waits for you to continue: on a voiced line when the voice finishes, on an unvoiced one after the reading (a sound plays as the reading begins on screen readers that can't report its end, such as NVDA)
+- **When a line ends** defaults to “say Next”. You can also choose Off, the page turn sound, the message chime or the cursor tick. For a voiced line the cue follows the voice. For an unvoiced line it follows the reading. If your screen reader can't report when it finishes, a sound cue plays as reading begins.
 - Read subtitles: off, on. The screen reader reads the subtitles of movies and cutscenes. They are in the log (B) either way. Off by default
 
 ### Audio description
 
 - Movies can be off, read by the narrator or read by your screen reader. The narrator lowers the movie sound while speaking. Turning Movies off also disables extended descriptions.
 - Extended movie descriptions are off by default. Turn them on for more detail at 342 moments in 28 movies across the main story and Episode Aigis. The soundtrack fades out as the movie pauses for your screen reader to describe the action, even if you chose the narrator. The fades are shorter near dialogue. Press Backslash or both triggers and X to repeat it. F1 lists the controls. Press Enter, Space or controller A to continue, even while the reader is speaking. You'll hear the same continue sound as in a 3D scene, then the soundtrack fades back in. With the game's Auto on, the movie continues after the same reading time as a 3D scene. Tab or the Menu button opens the game's pause prompt, even during a description. Follow the spoken prompt to resume or press the same button again to skip. Other movies, including openings and credits, keep your regular Movies setting.
-- Theurgies can be turned on or off. When a description plays, the battle music continues while the screen reader describes the whole Theurgy. Press Enter, Space or A to play it. Tab and the controller's Menu button do nothing during the description. With the default 3D setting, each Theurgy is described once. Choose On for 3D scenes to hear it every time.
-- 3D scenes default to Suppress repeated descriptions. The screen reader describes each scene once, including repeated activities and Theurgies. Choose On to hear repeats or Off to skip 3D story and battle scene descriptions. Your saved choice is preserved. Arcana remembers confirmed descriptions in seen-descriptions.txt beside settings.ini. Delete that file to hear them all again.
+- **Theurgies** is on by default. The battle music continues while your screen reader describes the Theurgy. Press Enter, Space or A to play it. Tab and the controller's Menu button do nothing during the description. With “Suppress repeated descriptions” you hear each Theurgy once. Otherwise you hear it every time, even with 3D scenes off. Turn off Theurgies to skip these descriptions.
+- **3D scenes** defaults to “Suppress repeated descriptions”. The screen reader describes repeated activities such as meals and jobs once. Choose On to hear repeats or Off to skip 3D story and battle scene descriptions. Arcana remembers confirmed descriptions in `seen-descriptions.txt` beside `settings.ini`. Delete that file to hear them again.
 - With 3D scenes enabled, Arcana describes the title screen and how the scene changes when the menu opens. You'll hear each of the four descriptions across the main story and Episode Aigis once, even if you choose On. If the wording changes in an update, you'll hear the revised description once. Press Backslash or both triggers and X to repeat the description while it waits. Press Enter, Space or A to finish it, then follow the game's usual “Press any button” prompt.
 - Each description in a 3D story scene pauses the scene like a message window, with its sounds, and your screen reader reads it; once it is said you hear "Next" (or the sound chosen in "When a line ends"), and Enter, Space or A goes on. A press also stops the reading, as it does in a message window. With the game's Auto on, it goes on by itself after about the time a screen reader takes to read it (2 seconds, or 0.06 seconds per character for a longer one). Backslash reads the description again, and F1 names the box's key. Fast-forward skips descriptions. These descriptions are in the log (B). A battle's posed moments wait the same way, with a full description: a boss's entrance (what it looks like), a big reveal mid-fight and a member's first summon; while such a box is up, Tab and the pad's Menu button do nothing. Theurgies wait the same way (see Theurgies). A battle's quick moments (a boss falling, the monorail speeding up) are read as they play
 - Story cut-ins are on by default. Turn them off to skip the brief descriptions of facial expressions before dialogue. Dialogue, full-screen pictures and 3D scene descriptions keep their own behaviour.
@@ -259,7 +261,7 @@ Use Left and Right to adjust each volume from 0 to 100 percent in steps of 10.
 - Master: 100 percent. Every sound the mod plays, not the game's own
 - Sonar: 50 percent. Changing it plays a sonar sound
 - Wall tones: 50 percent
-- Shadow sounds: 50 percent. The Shadow cues and the controller layer's tick
+- **Shadow sounds** defaults to 50 percent. It controls Shadow cues, strike cues, route pings and the tick when you hold both triggers.
 - Audio description: 100 percent. The narrator of the animated movies
 - **Output device** starts on Windows default. Use Left and Right to choose a playback device by name. A tick plays on the new device at the Shadow sounds volume. This routes Arcana’s sounds and recorded movie descriptions together. Game audio, including the game’s menu sounds, and screen reader speech keep their own outputs.
 
@@ -298,9 +300,9 @@ Delete or X restores the selected default. The last row, Reset all keys to defau
 
 ### Sound test
 
-Press Space, Enter or A to hear a sound and what it means. Try the sonar cues, a sound from behind you, the Shadow growl and alarm, the sound of losing a Shadow, the sight sizzle and the hum when a wall hides you. You can also hear both strike cues, all four wall tones, the controller tick and the knocks for stairs.
+Move through the list to hear what each cue means. Press Space, Enter or A to play it. Try the sonar cues, the whistle from behind you, and the sounds of a Shadow facing you, hunting you, turning its back or losing you. You can also hear the sight sizzle, the hum when a wall hides you, both strike cues, all four wall tones, the controller tick and the knocks for stairs.
 
-You can preview sounds even when their switches are off. If a sound is silent, check its volume.
+You can preview sounds even when their switches are off. If a sound is silent, check its volume. The whistle in “A sound behind you” always plays at a lower pitch. There's no setting to change that pitch.
 
 ## What is covered
 
@@ -350,7 +352,9 @@ Points of interest come in categories, each listed nearest first, empty ones ski
 - NPCs: by name. Social Link partners with their arcana ("Yukari Takeba (Lovers)"), or as the camp describes them before you meet ("Jersey-Wearing Student (Chariot)"). After the name, what the icon over their head says: "something to say" (the game's speech bubble: the students guides tell you to talk to), "overhear" (an ear over people chatting: listen in), "already spoken to" and "already heard" once you have, "Social Link", "Social Link, reversed", "hangout", "Linked Episode", "request", "study group", "walk". Nothing after the name means the game shows no icon over them.
 - Shops include the Police Station, other businesses, places to eat, vendors, vending machines and Monetary Offering at Naganaki Shrine.
 
-A point is read with its name, distance, clock direction (12 o'clock is where pushing forward walks; in top-down mode, the compass) and position: "Iwatodai Station, 6 meters, 2 o'clock, 1 of 3". The category is said first when you change it or open the controller layer. The list includes your floor and other floors you can walk to by stairs, such as Mandragora above Paulownia Mall's fountain. Things past a closed door appear once you go through.
+While you walk freely, the list gives the name, any status, distance, compass direction and position. For example, “Iwatodai Station, 6 meters, north-east, 1 of 3”. Up is north. Changing categories with Shift and the brackets or the D-pad also announces the category, as does opening the controller layer. Comma and the number keys skip the category name when they find a point.
+
+By default, the list includes other floors you can walk to by stairs, such as Mandragora above Paulownia Mall's fountain. Turn on Same floor only to hide them. Things beyond a closed door appear once you go through.
 
 In Tartarus, stairs, teleporters, doors and the Gatekeeper are listed at any distance in your section. At a Monad Passage, use Exits to find "Enter Door" on the main floor. Once inside, the list, right stick and sonar follow you through each door. Only points in your current section appear. Press 3 (Events) to find an unbeaten boss by the name "Large Shadow". Walk toward it to reach the prompt asking whether to fight. After crossing a door, wait until you regain control before choosing a new point. Auto-walk ignores requests made during the crossing.
 
@@ -358,7 +362,7 @@ Auto-walk sets off without a word. Arcana skips prompts for things you pass. At 
 
 In Paulownia Mall, you can walk to Elizabeth or the Velvet Room from Fountain Square in one command when they're available. Auto-walk pauses during the Back Alley fade and continues when you regain control. This works in both directions, including during story events that use a different alley entrance.
 
-With the sonar on, landing on a point (or Shift+Semicolon) plays its sound at any distance. Its rhythm follows your distance to it. Other sonar points go quiet for about 3 seconds or while you hold the triggers. Walking ends this focus. You can still hear wall tones and Shadow warnings.
+Selecting a point or pressing Shift+Semicolon plays a [route ping](#route-pings). With sonar on, the point's own sound then repeats at any distance while other sonar points go quiet. This lasts about three seconds, or longer if you keep holding both triggers. Moving more than a meter ends this focus. Wall tones and Shadow warnings continue.
 
 ### Tartarus
 
@@ -380,7 +384,7 @@ Tab opens and closes it; Escape backs out of a submenu. Each entry reads with it
 - Stats: each member with level, HP, SP and Persona ("Yukari, level 3, HP 74 of 74, SP 61 of 61, 2 of 3, Io, Lovers, level 3"). Once you have more members than the party holds, each says whether they are in party, reserve or the navigator ("Yukari, reserve, level 90, ..."), here and in the member lists of Skill, Item, Equip and the shops. Space opens their page as lines in sections that Tab and Shift+Tab (RT and LT) jump between: the member, their EXP to next level, attack type, attack and defense ("7698 EXP to next level. Attack type Slash, attack 188, defense 186"), your social stats with how far each is from its next rank ("Academics 4 Smart, 1 point to the next rank"), their Persona, its stats, skills, affinities, and once they know one, their Theurgies (each with its effect) and what fills their gauge; Q and E switch member, or to Tactics ("Yukari: Direct Commands"; Space opens it).
 - Theurgy: once someone knows one, Z on a member's page opens the list (on a pad, the page's Theurgy section reads the same) ("Makoto, Cadenza, 1 of 2" and its effect): left and right choose, Q and E (LB and RB) switch character, F (X) reads what fills their gauge and their Combat Characteristic. A Social Link event that grants one says so ("New Theurgy: Cyclone Arrow. ..."), and the Personality card a hangout ends on is read: the member, their gauge condition and the characteristic gained ("Characteristic: Buff Boost. Increases the effects of buffs on self."). A member's Stats page lists their characteristic in its Theurgy section.
 - Social Links: the list says when a link is reversed or ready to rank up. Space opens its page on the link and its latest memo, then each person's profile; Q and E switch link.
-- Quest: Elizabeth's requests (from May 10, also at her counter): title, "new", status and deadline, then task; F (Info) reads the request in full: task, progress ("Progress 120 of 200"), reward, Elizabeth's details and difficulty ("Difficulty 3 of 5"), and Up/Down there step through them; Space accepts. Missing Persons (E): each case with its number, name once known, status and deadline, and the profile of each person identified.
+- **Quest.** From May 10, browse Elizabeth's requests in camp or at her counter. Each row gives the title, whether it's new, status, deadline and task. Press F or controller X for progress, reward, Elizabeth's details and difficulty. Up and Down switch requests. At Elizabeth's counter, use Space or A to accept or report a request. In camp, Q and E or LB and RB switch between requests and Missing Persons. Each case includes its number, name when known, status, deadline and any available profile.
 - Calendar: left and right move a day, up and down a week, each day read with its weekday and plans (a day with nothing planned says only its date, moon and jobs); Q and E change month; F opens the part-time jobs, each with its time, pay, place and whether that day takes it. The calendar on the wall of your dorm room opens the same calendar.
 - System: Config (each page, then each setting with its value and position, "Vibration: on, 1 of 24"; left and right change it; Space saves, H restores defaults; Key Configuration reads each binding, Q and E (LB and RB) switch between Keyboard, Mouse and Gamepad, left and right between its categories, and F (X) changes a key; BGM rows open a playlist with Space or the right arrow, in two sections that Tab and Shift+Tab jump between: Modes (Default, Random, Favorited, each said with what it does) and Tracks; Space sets one, said as "current"; F (X) plays or stops a track, said as "playing" and "stopped"; E (RB) marks or unmarks a favorite), Dictionary, Tutorial (tabs Q and E switch; button icons read as key names), Save and load, and Rewind (each day you can go back to).
 - Save and load announce the name, date, holiday, time of day, moon, level, difficulty, location and play time where shown. A save that starts another playthrough says “Clear data, start a new game.” Once that playthrough is underway, its saves say “New Game Plus” and include the full slot details. Episode Aigis saves keep their details alongside any completion badge.
@@ -432,27 +436,54 @@ Each turn uses the game's own keys (F1 names those open this turn). A turn opens
 
 ## Top-down exploration
 
-The game's camera sits behind the hero and turns, so a sound "ahead" kept changing direction. Top-down mode (always on while you walk freely) presents the field the way Dark Vision does:
+While you walk freely, Arcana keeps the camera and sound oriented to the map. Up is north, even when you change direction. This also applies in places where the camera would normally switch angles, such as the station or your room.
 
-- While you walk freely the camera faces north, even when you move sideways or the game tries to swing the camera behind you. The scene cameras some places switch to (by the Velvet Room's door, the station, your room) are turned off, so the north camera shows everywhere. Up always walks north.
 - The game's sounds and the mod's are heard from where you stand with north ahead, as if from above.
 - North is the corner map's up, place by place: where the game draws a map turned (Port Island Station, your room, the Command Room), north turns with it.
 - Where the game moves you into a room turned around, that room is turned so the way you walked in stays up. The back alley to the Velvet Room: walk north up the passage from Fountain Square, and up keeps leading along the alley to the door while down leads back out. The school rooftop: its stairs turn back on themselves, so on the roof up leads away from the stairwell door and down leads back to it. Compass words in a turned room follow the turn. Only rooms with a single way in whose turn the game's own data gives exactly are turned.
 - In Paulownia Mall, aim straight up at the Back Alley entrance to find the Velvet Room. Elizabeth is a little to the left of the door. Inside the alley, Fountain Square is behind you. The list, right stick, route pings and sonar count the distance the game moves you during the fade, so the door gets closer in one step. From the spot where you return to the square, use the stick or list to hear the door beyond the default 10-meter sonar range.
-- The wall tones are a compass: north, east, south and west, reaching as far as the Wall tone range setting (5 m by default). All four sound while you move, the wall behind you too; standing still, they sound with Wall tones on Continuous.
+- Wall tones cover north, east, south and west. Each tone sounds only if there's a wall within the configured range in that direction. Choose Continuous to hear nearby walls while standing still.
 - Points of interest give compass directions ("north-east"), and the right stick scans (see On a controller).
 
 Conversations, story scenes, menus and battles keep the game's own camera and sound.
 
 ## Sounds
 
-- **Wall tones:** four looping tones for how close walls are: ahead and behind (centered, different pitches), right and left. Louder is closer; silence is open space. By default they play only while you move (the stick, the keys or the auto-walk, even pushing into a wall) and are quiet while you stand still; set Wall tones to Continuous to hear them all the time. Each measures how far you could actually go that way, so a wall you would slide along stays quiet.
-- **Sonar:** every point of interest in range (10 m by default), and every event however far, repeats its own sound from where it is, faster and louder as you get closer. At 10 meters you hear a point about once a second, at 5 meters about twice a second and within 1 meter nearly seven times a second. Sonar, the list and the right stick measure to the nearest edge of a doorway, counter or other interaction area. For a person, that’s the edge of the area where you can talk to them. Inside the area you hear the sound in the center at the quickest rhythm. Sounds play whole, overlapping when fast. Exits, including doors, use Grim Dark's dungeon entrance sound. The Exits setting also controls the stairway sound. Objects, events and Twilight Fragments use Grim Dark's interactable, ruined shrine and loot sounds. People whistle "yoo-hoo" and shops sound like a till. Directions follow the camera (or north, in top-down mode). In a crowd, you hear every point in range for the categories you have enabled, including each person and shop. When sonar starts, the first pulses are staggered. As you walk, new points sound as soon as they come into range. Matching sounds stay at least 60 milliseconds apart. Within 2.5 meters of a point, anything more than a meter farther away drops by 10 dB. Things on another floor or past a closed door are left out until you can reach them. Stairs to another floor of the same place (the Strip Mall, Paulownia Mall, Club Escapade, and the tunnels between the underground base's levels) have their own sound: four wooden knocks climbing like rungs, from where you step onto the stairs (walk at it and you are on them; on the stairs it stays a couple of metres ahead, round their turns), at the same quickening rhythm as everything else. The sonar is silent in menus, conversations, story scenes and battles.
-- **Focus ping:** whenever something is focused (chosen in the list with the bracket keys, Comma or a number key, said again with Shift+Semicolon, or found with the right stick), Grim Dark's route ping plays once from where it is: one sound when you can see it and walk straight there, another when the way goes round something, and a third when there is no way from here (another floor, or behind a closed door). The right stick starts the point's own sound after the ping, even with sonar off.
-- **Shadow sound:** in Tartarus, the nearest Shadow within 30 m snarls steadily from where it is, louder as it gets closer and higher while it hunts you. Its facing changes the sound, not its pitch: bright when it faces you, duller as it turns away, and once you are behind it (more than 90 degrees off its front, where a strike brings the advantage) muffled and wobbling. Follow the wobble to sneak up on it. The game's own sound tells you when one notices you; a soft falling note means it lost you. Within 4 m you also hear whether it has its back turned or is facing you, followed by any ailment.
-- **Strike reach:** while a Shadow is inside your strike's reach (the game's own hit area: the moment any of the Shadow's body touches it), a quick steel ring repeats in the middle of your head: attack now and it connects. With Strike assist on, this counts every side, since the assist turns you to the Shadow as you swing: a Shadow closing in from behind rings as soon as a strike would reach it. When you are also behind it, a glassy upward tick plays instead: the strike gives the advantage. A breakable object rings the same way.
-- **Shadow sight:** in Tartarus, each nearby Shadow's sight is a zone on the ground, and it sizzles from its edge nearest you, heard from where that edge is. While the edge is within the Shadow sight range (10 m by default) it plays all the time, louder and higher by an even step for every metre nearer, loudest at the edge, so you hear it close in or fall away as you walk; step over it and the Shadow notices you. The three nearest zones sound at once. The zone is the game's own: how far and how wide each Shadow sees for its mood (an angry one sees farther, but only to its front), the wider sight it has while you dash (holding Shift), so the edge audibly pulls back when you slow to a run, and the walls that block its view, which cut the zone. Turning moves it too: walk round a Shadow and you hear its sight swing with it. While you stand where a Shadow would see you but a wall blocks its view, a muffled hum plays: step out past the corner and it sees you. Only Shadows that are wandering, and so looking, are heard: one chasing you already knows where you are. Nothing sounds while Fuuka's Jamming hides you. The sounds are Grim Dark's harmful-ground sounds (its sizzle, and its "standing in it" bed, played muffled).
-- **Strike assist:** in Tartarus, when you attack with a Shadow close enough that your strike would reach it if you faced it, from any side, you turn to face it as the swing starts. Your reach stays the same: it only aims. A Shadow hunting you comes first, then the nearest. With no Shadow in reach it turns you to the nearest breakable object your strike would reach, and the ring counts every side for those too.
+### Wall tones
+
+Four tones tell you how close walls are. North and south are centered at different pitches. East is on the right and west on the left. Louder means closer. A wall you can slide along stays quiet in that direction.
+
+By default the tones play while you move, including during auto-walk and when you push against a wall. Select Continuous under [Exploring](#exploring) to hear them while standing still.
+
+### Sonar sounds
+
+With [sonar](#sonar) on, nearby points repeat their sounds from where they are. Facing north, you hear east on the right and west on the left. A sound to the south plays at a lower pitch. Background sonar stops in menus, conversations, story scenes and battles.
+
+- Doors and exits use Grim Dark's dungeon entrance sound. Stairs between floors in the same place make four rising wooden knocks. Follow them to the foot of the stairs. As you climb, the sound moves ahead of you around turns.
+- Objects, events and Twilight Fragments use Grim Dark's interactable, ruined shrine and loot sounds.
+- A rising and falling whistle marks a person. Two small bells mark a shop.
+
+The closer you get, the faster and louder the sound. Background sonar plays about once a second at 10 meters, twice a second at 5 meters and nearly seven times a second within 1 meter. When you focus on a point with the list or right stick, its cue repeats at most four times a second.
+
+The list, sonar and right stick measure to the nearest edge of the area where you can interact. For example, a person's distance tells you how far you need to walk before you can talk. Inside that area the cue is centered.
+
+In a crowd, the first sounds are staggered. Matching cues start at least 60 milliseconds apart and can overlap. Once you're within 2.5 meters of a point, sounds more than a meter farther away drop by 10 dB. Points on other floors can sound if you can walk to them and Same floor only is off. Points behind closed doors stay quiet until you go through.
+
+### Route pings
+
+Selecting a point with the list or right stick plays one of three sounds from that direction. They tell you whether you can walk straight there, need to go around something or have no route from here. Shift+Semicolon repeats the ping for the list selection.
+
+Route pings work even with sonar off. Adjust them with **Shadow sounds** under Volume. The right stick also repeats the point's own sound after the ping while you keep pointing at it.
+
+### Shadow and strike cues
+
+- **Shadow sound.** The nearest Shadow within 30 meters snarls from its location. It gets louder as it approaches and higher when it hunts you. A bright snarl means it faces you. A muffled, wobbling snarl means its back is turned. Within 4 meters, Arcana announces which way it faces and any ailment.
+- **Pursuit.** The game sounds an alarm when a Shadow notices you. A falling note means it lost you. For a nearby Rare Shadow, listen for “Rare Shadow fleeing” and “Rare Shadow got away”.
+- **Strike reach.** A repeating steel ring in the center means a Shadow or breakable object is in reach. A rising glassy tick means you're in reach behind the Shadow and can strike for the advantage.
+- **Shadow sight.** A sizzle comes from the closest edge of a Shadow's field of view. It rises in pitch and volume as you near the edge. Up to three zones sound at once. Dashing with Shift or RT widens the area where Shadows can see you. A muffled hum means a wall is hiding you. These cues use Grim Dark's harmful-ground sounds and stop for a Shadow that's already chasing you. Jamming silences the sight cues.
+- **Strike assist.** When you swing, you turn toward a Shadow within reach, whichever side it's on. Shadows hunting you take priority, then distance decides. If no Shadow is in reach, you turn toward the nearest breakable object you can hit. This affects aim only. The reach cue accounts for the turn.
+
+### Distance and direction
 
 Placed sounds shift in your ears as you walk or turn. You hear them to the left or right by the volume and timing at each ear. Sounds behind you are darker. Sonar and route pings reach half volume at about 3 meters and a quarter at 9 meters. The Shadow growl reaches half volume at about 10 meters and a third at 30 meters.
 
@@ -468,7 +499,7 @@ If you can, [include the log](INSTALL.md#finding-the-log). The current session i
 
 ## Credits
 
-Arcana builds on Grim Dark by Austin Hicks and Dark Vision by Bradley Renshaw. It uses Prism, Steam Audio, Microsoft Detours and miniaudio. The movie narrator is the Kokoro voice model's af_heart voice. Thanks to the Persona 3 Reload modding community. See [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Arcana builds on Grim Dark by Austin Hicks and Dark Vision by Bradley Renshaw. It uses Dark Vision's stereo positioning, Prism, Microsoft Detours and miniaudio. The movie narrator is the Kokoro voice model's af_heart voice. Thanks to the Persona 3 Reload modding community. See [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The [player guide](README.md#player-guide) now links directly to controls, settings and gameplay topics. The first-run instructions cover finding a door with the keyboard or gamepad and learning the sound cues.
+- The guide now explains which sounds you hear with sonar off, where to adjust route ping volume and how to use compass directions. It also clarifies gamepad shortcuts, quest controls and the separate Theurgies setting.
 
 ## 0.15.0
 
@@ -13,7 +14,7 @@ Arcana's first full release supports the main story and Episode Aigis, keyboard 
 - Press F1 or hold both triggers and press Menu to browse the controls for the current screen. Release the triggers and use Up and Down or the D-pad to hear one control at a time. Enter or A repeats it. Escape or B takes you back without moving your selection. Shift+F1 still reads all the mod's keys at once.
 - Open quick travel with M to hear how many Social Links, Linked Episodes and requests are near each stop. When several hallways share a floor, each marker goes to the closest stop.
 - The town map announces the types of markers at each destination. Press F or controller X for Town Info to hear the names and status of Social Links or the shops and places in the Facility Guide, in the order shown. Request targets stay unnamed. The Town map areas setting is gone from F2.
-- Sonar is back to On and Off. Both Classic and New carry over as On with Classic's timing, volume and right-stick behavior. Off stays Off. Press F3 or hold both triggers and press R3 to switch sonar on or off. You can still scan with the right stick when sonar is off.
+- Sonar has two choices, On and Off. Your on or off preference carries over when you update. Press F3 or hold both triggers and press R3 to switch. Route pings and right-stick scanning still work with sonar off.
 - At Naganaki Shrine, look for Monetary Offering under Shops on 6. It moved from Objects on 2 and now uses the shop sonar sound.
 
 ### Dialogue and Social Links

@@ -66,13 +66,16 @@ Check that you have the full Steam game and the [latest Arcana release](https://
 ### Speech works, but no wall tones, sonar or narrator
 
 - Press F2 (both triggers and View on a controller), then open Volume. Check Master and the volume for the sound you are missing. Under Output device, choose Windows default or the device you are listening to. If you just reconnected it, reopen F2 to refresh the list. Your screen reader and game audio have their own outputs.
-- If sonar is silent, open Sonar in F2 and check that the Sonar row is set to On. Press F3 or hold both triggers and press R3 to switch sonar on or off.
-- If only one sonar sound is missing, check its switch under Sonar and its level under Sonar volumes. The Exits switch covers doors and stairs, but stairs have their own volume.
+- To check a cue, open **Sound test** in F2. Move to a sound and press Enter or A. If it plays here but you don't hear it in the field, check the settings below while you're free to explore.
+- **Sonar** switches between On and Off with F3 or both triggers and R3. If you hear only one destination or one category, check **Plays** under Sonar. Choose “everything nearby” and check **Range**. You can still use the right stick and hear route pings with sonar off.
+- If one sonar sound is missing, check its switch under **Sonar** and its level under **Sonar volumes**. The Exits switch covers doors and stairs, but stairs have their own volume. A level of zero also silences that sound in Sound test.
+- For missing route pings, check **Shadow sounds** under Volume. For wall tones, check **Wall tones** under Exploring. By default they play only while moving near a wall.
+- For movie descriptions, check **Movies** under Audio description. The recorded narrator speaks English. Other languages and extended descriptions use your screen reader.
 - Check these exist:
   - `Win64\Arcana\assets\audio\walltones\2\north.wav`
   - `Win64\Arcana\assets\audio\sonar`
   - `Win64\Arcana\assets\ad`
-  - `Win64\Arcana\phonon.dll` (no longer used: the "3D for headphones" sound placement is gone)
+  - `Win64\Arcana\assets\audio\review_straight.wav`, `review_path.wav` and `review_unreachable.wav` for route pings
 
 ### The game crashes
 
