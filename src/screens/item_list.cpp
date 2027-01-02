@@ -46,7 +46,7 @@ std::string ItemList::key() const {
 
 std::string ItemList::keys(const strings::Hint& base) const {
   std::string hint = base();
-  if (can_filter()) hint += std::string(" ") + strings::kItemFilterKeys();
+  if (can_filter()) hint += std::string("\n") + strings::kItemFilterKeys();
   return hint;
 }
 

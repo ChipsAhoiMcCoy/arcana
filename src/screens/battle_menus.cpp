@@ -301,7 +301,7 @@ class BattleTargets : public BattleList {
         std::string what = command_name();
         std::string ask = what.empty() ? strings::fmt(strings::kUseOnSideFmt, side)
                                        : strings::fmt(strings::kUseOnFmt, what, side);
-        return std::format("{} {}", ask, strings::kAllTargetsKeys());
+        return std::format("{} {}", ask, strings::inline_hint(strings::kAllTargetsKeys()));
       });
       v->speaks_own_position = true;   // one thing to answer: no "1 of 1"
       b.add_item(slot("targets.all", 0), v);
@@ -614,7 +614,7 @@ class BattleAnalyze : public BattleList {
       std::string k = strings::kAnalyzeKeys();
       UObject* a = list_.get();
       bool* full = a ? field<bool>(a, "isShowHighAnalyze") : nullptr;
-      return full && *full ? k + " " + strings::kKeyFullAnalysis() + "." : k;
+      return full && *full ? k + "\n" + strings::kKeyFullAnalysis() : k;
     });
   }
   void on_tick() override {

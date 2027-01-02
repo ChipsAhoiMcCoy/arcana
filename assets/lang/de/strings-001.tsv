@@ -6,8 +6,8 @@ Credits. The Menu button twice skips them.	Abspann. Zweimal die Menütaste über
 Credits paused. Tab skips them, Enter resumes.	Abspann pausiert. Tab überspringt ihn, Enter setzt fort.
 Credits paused. The Menu button skips them, A resumes.	Abspann pausiert. Die Menütaste überspringt ihn, A setzt fort.
 Credits resumed.	Abspann läuft weiter.
-Enter pauses and resumes the credits. Tab, while they are paused, skips them.	Enter pausiert den Abspann und setzt ihn fort. Tab überspringt ihn, solange er pausiert ist.
-A pauses and resumes the credits. The Menu button, while they are paused, skips them.	A pausiert den Abspann und setzt ihn fort. Die Menütaste überspringt ihn, solange er pausiert ist.
+Enter pauses and resumes the credits\nTab, while they are paused, skips them.	Enter pausiert den Abspann und setzt ihn fort\nTab überspringt ihn, solange er pausiert ist.
+A pauses and resumes the credits\nThe Menu button, while they are paused, skips them.	A pausiert den Abspann und setzt ihn fort\nDie Menütaste überspringt ihn, solange er pausiert ist.
 Caution. The game shows violence, bullying and suicide, so please take care and take breaks when you need them. It is fiction: any likeness to real people, groups, events or terms is coincidence.	Achtung. Das Spiel zeigt Gewalt, Mobbing und Suizid. Pass bitte auf dich auf und mach Pausen, wenn du sie brauchst. Es ist Fiktion: Ähnlichkeiten mit realen Personen, Gruppen, Ereignissen oder Begriffen sind zufällig.
 Photosensitivity warning. The game has flashing screens and bright effects. Rarely, strong or flashing light or a TV screen can cause brief muscle cramps, loss of consciousness or other symptoms in some people. If that has ever happened to you, ask your doctor before playing. If it happens while you play, stop right away and get medical help.	Warnung zur Lichtempfindlichkeit. Das Spiel enthält blinkende Bilder und helle Effekte. In seltenen Fällen können starkes oder blinkendes Licht oder ein Fernsehbild bei manchen Menschen kurze Muskelkrämpfe, Bewusstlosigkeit oder andere Beschwerden auslösen. Falls dir das schon einmal passiert ist, frag vor dem Spielen deinen Arzt. Falls es beim Spielen passiert, hör sofort auf und hol dir ärztliche Hilfe.
 Atlus	Atlus
@@ -28,7 +28,7 @@ Contract.	Vertrag.
 First name	Vorname
 Last name	Nachname
 Type it, then press Enter.	Tippe ihn ein und drücke dann Enter.
-D-pad chooses a key, A types it, B erases, Y capitals, X reads the name, Start confirms. B with nothing typed closes.	Das Steuerkreuz wählt eine Taste, A tippt sie, B löscht, Y Großbuchstaben, X liest den Namen vor, Start bestätigt. B ohne Eingabe schließt.
+D-pad chooses a key\nA types it\nB erases\nY capitals\nX reads the name\nStart confirms\nB with nothing typed closes.	Das Steuerkreuz wählt eine Taste\nA tippt sie\nB löscht\nY Großbuchstaben\nX liest den Namen vor\nStart bestätigt\nB ohne Eingabe schließt.
 space	Leerzeichen
 capital	groß
 dash	Bindestrich
@@ -45,8 +45,8 @@ blank	leer
 Both names are needed first.	Zuerst werden beide Namen gebraucht.
 Any key continues.	Eine beliebige Taste setzt fort.
 Any button continues.	Eine beliebige Taste setzt fort.
-Up and down choose a name or Done. Enter retypes a name, or signs on Done.	Hoch und runter wählen einen Namen oder Fertig. Enter tippt einen Namen neu oder unterschreibt bei Fertig.
-Up and down choose a name or Done. A retypes a name, or signs on Done.	Hoch und runter wählen einen Namen oder Fertig. A tippt einen Namen neu oder unterschreibt bei Fertig.
+Up and down choose a name or Done\nEnter retypes a name, or signs on Done.	Hoch und runter wählen einen Namen oder Fertig\nEnter tippt einen Namen neu oder unterschreibt bei Fertig.
+Up and down choose a name or Done\nA retypes a name, or signs on Done.	Hoch und runter wählen einen Namen oder Fertig\nA tippt einen Namen neu oder unterschreibt bei Fertig.
 Save game	Spiel speichern
 Load game	Spiel laden
 Choose the save data to carry over	Wähle den Spielstand, der übernommen werden soll
@@ -107,8 +107,8 @@ Movie paused. Tab skips it, Enter resumes.	Film pausiert. Tab überspringt ihn, 
 Movie paused. The Menu button skips it, A resumes.	Film pausiert. Die Menütaste überspringt ihn, A setzt fort.
 Resumed	Fortgesetzt
 Credits	Abspann
-Enter pauses and resumes the movie. Tab, while it is paused, skips it.	Enter pausiert den Film und setzt ihn fort. Tab überspringt ihn, solange er pausiert ist.
-A pauses and resumes the movie. The Menu button, while it is paused, skips it.	A pausiert den Film und setzt ihn fort. Die Menütaste überspringt ihn, solange er pausiert ist.
+Enter pauses and resumes the movie\nTab, while it is paused, skips it.	Enter pausiert den Film und setzt ihn fort\nTab überspringt ihn, solange er pausiert ist.
+A pauses and resumes the movie\nThe Menu button, while it is paused, skips it.	A pausiert den Film und setzt ihn fort\nDie Menütaste überspringt ihn, solange er pausiert ist.
 Any key skips the movie.	Eine beliebige Taste überspringt den Film.
 Any button skips the movie.	Eine beliebige Taste überspringt den Film.
 Movie playing. Enter pauses, Tab twice skips it.	Film läuft. Enter pausiert, zweimal Tab überspringt ihn.
@@ -120,10 +120,10 @@ Paulownia Mall	Paulownia-Einkaufszentrum
 Port Island Station	Port Island Station
 Iwatodai Station Strip Mall	Iwatodai: Einkaufsstraße
 Naganaki Shrine	Naganaki-Schrein
-Up and down arrows choose, Space goes, Tab zooms the map, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste geht hin, Tab zoomt die Karte, Escape schließt.
-Up and down choose, A goes, Y zooms the map, B closes.	Hoch und runter wählen, A geht hin, Y zoomt die Karte, B schließt.
-Up and down arrows choose, Space goes, F town info, Escape back to the map.	Pfeiltasten hoch und runter wählen, Leertaste geht hin, F Stadtinfo, Escape zurück zur Karte.
-Up and down choose, A goes, X town info, B back to the map.	Hoch und runter wählen, A geht hin, X Stadtinfo, B zurück zur Karte.
+Up and down arrows choose\nSpace goes\nTab zooms the map\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste geht hin\nTab zoomt die Karte\nEscape schließt.
+Up and down choose\nA goes\nY zooms the map\nB closes.	Hoch und runter wählen\nA geht hin\nY zoomt die Karte\nB schließt.
+Up and down arrows choose\nSpace goes\nF town info\nEscape back to the map.	Pfeiltasten hoch und runter wählen\nLeertaste geht hin\nF Stadtinfo\nEscape zurück zur Karte.
+Up and down choose\nA goes\nX town info\nB back to the map.	Hoch und runter wählen\nA geht hin\nX Stadtinfo\nB zurück zur Karte.
 Mail	Mail
 new	neu
 heart	Herz
@@ -154,17 +154,17 @@ house	Haus
 dog face	Hundegesicht
 cat face	Katzengesicht
 No messages	Keine Nachrichten
-Up and down arrows choose, Space reads, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste liest, Escape schließt.
-Up and down choose, A reads, B closes.	Hoch und runter wählen, A liest, B schließt.
-Space replies when the text takes a reply, otherwise goes back; Escape goes back.	Die Leertaste antwortet, wenn der Text eine Antwort erlaubt, sonst geht sie zurück; Escape geht zurück.
-A replies when the text takes a reply, otherwise goes back; B goes back.	A antwortet, wenn der Text eine Antwort erlaubt, sonst geht es zurück; B geht zurück.
+Up and down arrows choose\nSpace reads\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste liest\nEscape schließt.
+Up and down choose\nA reads\nB closes.	Hoch und runter wählen\nA liest\nB schließt.
+Space replies when the text takes a reply, otherwise goes back\nEscape goes back.	Die Leertaste antwortet, wenn der Text eine Antwort erlaubt, sonst geht sie zurück\nEscape geht zurück.
+A replies when the text takes a reply, otherwise goes back\nB goes back.	A antwortet, wenn der Text eine Antwort erlaubt, sonst geht es zurück\nB geht zurück.
 Where should I go?	Wohin soll ich gehen?
 Area map	Gebietskarte
 No shortcuts found yet. Find the stairs, a teleporter or a return device to travel to it from here.	Noch keine Abkürzungen gefunden. Finde die Treppe, einen Teleporter oder ein Rückkehrgerät, um von hier dorthin zu reisen.
-Tab zooms, Escape closes.	Tab zoomt, Escape schließt.
-Y zooms, B closes.	Y zoomt, B schließt.
-Up and down arrows choose, Space opens its entrances, F town info, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste öffnet die Eingänge, F Stadtinfo, Escape schließt.
-The D-pad goes through the list, the stick moves on the map, A opens its entrances, X town info, B closes.	Das Steuerkreuz geht durch die Liste, der Stick bewegt sich auf der Karte, A öffnet die Eingänge, X Stadtinfo, B schließt.
+Tab zooms\nEscape closes.	Tab zoomt\nEscape schließt.
+Y zooms\nB closes.	Y zoomt\nB schließt.
+Up and down arrows choose\nSpace opens its entrances\nF town info\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet die Eingänge\nF Stadtinfo\nEscape schließt.
+The D-pad goes through the list\nthe stick moves on the map\nA opens its entrances\nX town info\nB closes.	Das Steuerkreuz geht durch die Liste\nder Stick bewegt sich auf der Karte\nA öffnet die Eingänge\nX Stadtinfo\nB schließt.
 Academics	Wissen
 Charm	Charme
 Courage	Mut
@@ -175,8 +175,8 @@ A continues.	A setzt fort.
 Space skips to the choices.	Die Leertaste springt zu den Auswahlmöglichkeiten.
 A skips to the choices.	A springt zu den Auswahlmöglichkeiten.
 Game Over	Game Over
-The up and down arrows go through the results, Space continues.	Die Pfeiltasten hoch und runter gehen durch die Ergebnisse, Leertaste setzt fort.
-Up and down go through the results, A continues.	Hoch und runter gehen durch die Ergebnisse, A setzt fort.
+The up and down arrows go through the results\nSpace continues.	Die Pfeiltasten hoch und runter gehen durch die Ergebnisse\nLeertaste setzt fort.
+Up and down go through the results\nA continues.	Hoch und runter gehen durch die Ergebnisse\nA setzt fort.
 Battle	Kampf
 HP	HP
 SP	SP
@@ -192,8 +192,8 @@ Choose target	Ziel wählen
 all enemies	alle Gegner
 all allies	alle Verbündeten
 everyone	alle
-Space to confirm, Escape to cancel.	Leertaste bestätigt, Escape bricht ab.
-A to confirm, B to cancel.	A bestätigt, B bricht ab.
+Space to confirm\nEscape to cancel.	Leertaste bestätigt\nEscape bricht ab.
+A to confirm\nB to cancel.	A bestätigt\nB bricht ab.
 Slash	Hieb
 Strike	Schlag
 Pierce	Durchbohren
@@ -292,25 +292,25 @@ Learned	Gelernt
 Escape goes back.	Escape geht zurück.
 B goes back.	B geht zurück.
 Empty slot	Leerer Platz
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Die Leertaste lernt. Soll einer vergessen werden, bewegen die Pfeiltasten über die Plätze, zwei Spalten zu vier; Escape geht zurück.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	A lernt. Soll einer vergessen werden, bewegt das Steuerkreuz über die Plätze, zwei Spalten zu vier; B geht zurück.
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; up from the top row is the new skill, where Space gives it up.	Die Leertaste lernt. Soll einer vergessen werden, bewegen die Pfeiltasten über die Plätze, zwei Spalten zu vier; über der obersten Reihe liegt die neue Fähigkeit, dort verzichtet die Leertaste auf sie.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; up from the top row is the new skill, where A gives it up.	A lernt. Soll einer vergessen werden, bewegt das Steuerkreuz über die Plätze, zwei Spalten zu vier; über der obersten Reihe liegt die neue Fähigkeit, dort verzichtet A auf sie.
-Q and E switch Persona, Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Q und E wechseln die Persona, Leertaste lernt. Soll einer vergessen werden, bewegen die Pfeiltasten über die Plätze, zwei Spalten zu vier; Escape geht zurück.
-LB and RB switch Persona, A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	LB und RB wechseln die Persona, A lernt. Soll einer vergessen werden, bewegt das Steuerkreuz über die Plätze, zwei Spalten zu vier; B geht zurück.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Die Leertaste lernt\nSoll einer vergessen werden, bewegen die Pfeiltasten über die Plätze, zwei Spalten zu vier\nEscape geht zurück.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	A lernt\nSoll einer vergessen werden, bewegt das Steuerkreuz über die Plätze, zwei Spalten zu vier\nB geht zurück.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nup from the top row is the new skill, where Space gives it up.	Die Leertaste lernt\nSoll einer vergessen werden, bewegen die Pfeiltasten über die Plätze, zwei Spalten zu vier\nüber der obersten Reihe liegt die neue Fähigkeit, dort verzichtet die Leertaste auf sie.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nup from the top row is the new skill, where A gives it up.	A lernt\nSoll einer vergessen werden, bewegt das Steuerkreuz über die Plätze, zwei Spalten zu vier\nüber der obersten Reihe liegt die neue Fähigkeit, dort verzichtet A auf sie.
+Q and E switch Persona\nSpace learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Q und E wechseln die Persona\nLeertaste lernt\nSoll einer vergessen werden, bewegen die Pfeiltasten über die Plätze, zwei Spalten zu vier\nEscape geht zurück.
+LB and RB switch Persona\nA learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	LB und RB wechseln die Persona\nA lernt\nSoll einer vergessen werden, bewegt das Steuerkreuz über die Plätze, zwei Spalten zu vier\nB geht zurück.
 Shuffle Time	Shuffle Time
-Left and right arrows choose a card, Space takes it.	Pfeiltasten links und rechts wählen eine Karte, Leertaste nimmt sie.
-Left and right choose a card, A takes it.	Links und rechts wählen eine Karte, A nimmt sie.
+Left and right arrows choose a card\nSpace takes it.	Pfeiltasten links und rechts wählen eine Karte\nLeertaste nimmt sie.
+Left and right choose a card\nA takes it.	Links und rechts wählen eine Karte\nA nimmt sie.
 choose	wähle
 Arcana Burst	Arkana-Schub
 Persona overstock. Choose a Persona to release	Zu viele Personas. Wähle eine Persona zum Freilassen
 Gain	Neu
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space releases it, Escape back to the list.	Pfeiltasten hoch und runter gehen durch die Zeilen, Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln die Persona, Leertaste lässt sie frei, Escape zurück zur Liste.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A releases it, B back to the list.	Hoch und runter gehen durch die Zeilen, RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, A lässt sie frei, B zurück zur Liste.
-Up and down arrows choose a Persona, Space releases it, F shows its stats.	Pfeiltasten hoch und runter wählen eine Persona, Leertaste lässt sie frei, F zeigt ihre Werte.
-Up and down choose a Persona, A releases it, X shows its stats.	Hoch und runter wählen eine Persona, A lässt sie frei, X zeigt ihre Werte.
-Space confirms, Q and E change Persona, F Persona stats, Escape back.	Leertaste bestätigt, Q und E wechseln die Persona, F Persona-Werte, Escape zurück.
-A confirms, LB and RB change Persona, X Persona stats, B back.	A bestätigt, LB und RB wechseln die Persona, X Persona-Werte, B zurück.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace releases it\nEscape back to the list.	Pfeiltasten hoch und runter gehen durch die Zeilen\nTab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln die Persona\nLeertaste lässt sie frei\nEscape zurück zur Liste.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA releases it\nB back to the list.	Hoch und runter gehen durch die Zeilen\nRT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nA lässt sie frei\nB zurück zur Liste.
+Up and down arrows choose a Persona\nSpace releases it\nF shows its stats.	Pfeiltasten hoch und runter wählen eine Persona\nLeertaste lässt sie frei\nF zeigt ihre Werte.
+Up and down choose a Persona\nA releases it\nX shows its stats.	Hoch und runter wählen eine Persona\nA lässt sie frei\nX zeigt ihre Werte.
+Space confirms\nQ and E change Persona\nF Persona stats\nEscape back.	Leertaste bestätigt\nQ und E wechseln die Persona\nF Persona-Werte\nEscape zurück.
+A confirms\nLB and RB change Persona\nX Persona stats\nB back.	A bestätigt\nLB und RB wechseln die Persona\nX Persona-Werte\nB zurück.
 Space attack	Leertaste Angriff
 A attack	A Angriff
 E skills	E Skills
@@ -335,20 +335,20 @@ F assist	F Helfen
 RB assist	RB Helfen
 A and D or the left and right arrows change target.	A und D oder die Pfeiltasten links und rechts wechseln das Ziel.
 Left and right change target.	Links und rechts wechseln das Ziel.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E or A and D change target, Escape closes.	Pfeiltasten hoch und runter gehen durch die Zeilen, Tab und Shift Tab springen zwischen Abschnitten, Q und E oder A und D wechseln das Ziel, Escape schließt.
-Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Hoch und runter gehen durch die Zeilen, RT und LT springen zwischen Abschnitten, LB und RB wechseln das Ziel, B schließt.
-Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Pfeiltasten links und rechts wählen ein Ziel, Leertaste bestätigt, Q analysiert es, Escape zurück.
-Left and right choose a target, A confirms, LB analyzes it, B back.	Links und rechts wählen ein Ziel, A bestätigt, LB analysiert es, B zurück.
-Left and right arrows choose, Space uses it, F personality, Escape back.	Pfeiltasten links und rechts wählen, Leertaste setzt es ein, F Persönlichkeit, Escape zurück.
-Left and right choose, A uses it, X personality, B back.	Links und rechts wählen, A setzt es ein, X Persönlichkeit, B zurück.
-Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Pfeiltasten links und rechts wählen, wer den Zug bekommt, Leertaste übergibt ihn, F Persona-Werte, Escape zurück.
-Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Links und rechts wählen, wer den Zug bekommt, A übergibt ihn, X Persona-Werte, B zurück.
-Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Pfeiltasten hoch und runter gehen durch alle, Leertaste analysiert einen Gegner oder öffnet den Status eines Mitglieds, Escape zurück.
-Up and down go through everyone, A analyzes a foe or opens a member's status, B back.	Hoch und runter gehen durch alle, A analysiert einen Gegner oder öffnet den Status eines Mitglieds, B zurück.
-Space to attack, Escape to hold back.	Leertaste greift an, Escape hält sich zurück.
-A to attack, B to hold back.	A greift an, B hält sich zurück.
-Space to guard, Escape to cancel.	Leertaste geht in Deckung, Escape bricht ab.
-A to guard, B to cancel.	A geht in Deckung, B bricht ab.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E or A and D change target\nEscape closes.	Pfeiltasten hoch und runter gehen durch die Zeilen\nTab und Shift Tab springen zwischen Abschnitten\nQ und E oder A und D wechseln das Ziel\nEscape schließt.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB change target\nB closes.	Hoch und runter gehen durch die Zeilen\nRT und LT springen zwischen Abschnitten\nLB und RB wechseln das Ziel\nB schließt.
+Left and right arrows choose a target\nSpace confirms\nQ analyzes it\nEscape back.	Pfeiltasten links und rechts wählen ein Ziel\nLeertaste bestätigt\nQ analysiert es\nEscape zurück.
+Left and right choose a target\nA confirms\nLB analyzes it\nB back.	Links und rechts wählen ein Ziel\nA bestätigt\nLB analysiert es\nB zurück.
+Left and right arrows choose\nSpace uses it\nF personality\nEscape back.	Pfeiltasten links und rechts wählen\nLeertaste setzt es ein\nF Persönlichkeit\nEscape zurück.
+Left and right choose\nA uses it\nX personality\nB back.	Links und rechts wählen\nA setzt es ein\nX Persönlichkeit\nB zurück.
+Left and right arrows choose who takes the turn\nSpace passes it\nF Persona stats\nEscape back.	Pfeiltasten links und rechts wählen, wer den Zug bekommt\nLeertaste übergibt ihn\nF Persona-Werte\nEscape zurück.
+Left and right choose who takes the turn\nA passes it\nX Persona stats\nB back.	Links und rechts wählen, wer den Zug bekommt\nA übergibt ihn\nX Persona-Werte\nB zurück.
+Up and down arrows go through everyone\nSpace analyzes a foe or opens a member's status\nEscape back.	Pfeiltasten hoch und runter gehen durch alle\nLeertaste analysiert einen Gegner oder öffnet den Status eines Mitglieds\nEscape zurück.
+Up and down go through everyone\nA analyzes a foe or opens a member's status\nB back.	Hoch und runter gehen durch alle\nA analysiert einen Gegner oder öffnet den Status eines Mitglieds\nB zurück.
+Space to attack\nEscape to hold back.	Leertaste greift an\nEscape hält sich zurück.
+A to attack\nB to hold back.	A greift an\nB hält sich zurück.
+Space to guard\nEscape to cancel.	Leertaste geht in Deckung\nEscape bricht ab.
+A to guard\nB to cancel.	A geht in Deckung\nB bricht ab.
 Analyze	Analyse
 Arcana	Arkana
 Drops	Beute
@@ -426,30 +426,30 @@ Trade Card	Karte tauschen
 Trade Item	Item tauschen
 needs	benötigt
 you have	du hast
-How many? Up and down change it by one, left and right by ten, Space confirms, Escape back.	Wie viele? Hoch und runter ändern um eins, links und rechts um zehn, Leertaste bestätigt, Escape zurück.
-How many? Up and down change it by one, left and right by ten, A confirms, B back.	Wie viele? Hoch und runter ändern um eins, links und rechts um zehn, A bestätigt, B zurück.
-Up and down arrows choose, Space buys, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste kauft, Escape zurück.
-Up and down choose, A buys, B back.	Hoch und runter wählen, A kauft, B zurück.
-Up and down arrows choose, Space buys, Escape leaves.	Pfeiltasten hoch und runter wählen, Leertaste kauft, Escape verlässt den Laden.
-Up and down choose, A buys, B leaves.	Hoch und runter wählen, A kauft, B verlässt den Laden.
-Up and down arrows choose, Space opens, Escape leaves.	Pfeiltasten hoch und runter wählen, Leertaste öffnet, Escape verlässt den Laden.
-Up and down choose, A opens, B leaves.	Hoch und runter wählen, A öffnet, B verlässt den Laden.
-Up and down arrows choose, Space buys, Q and E switch member, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste kauft, Q und E wechseln das Mitglied, Escape zurück.
-Up and down choose, A buys, LB and RB switch member, B back.	Hoch und runter wählen, A kauft, LB und RB wechseln das Mitglied, B zurück.
-Up and down arrows choose, Space sells, Q and E switch category, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste verkauft, Q und E wechseln die Kategorie, Escape zurück.
-Up and down choose, A sells, LB and RB switch category, B back.	Hoch und runter wählen, A verkauft, LB und RB wechseln die Kategorie, B zurück.
-Up and down arrows choose, Space trades, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste tauscht, Escape zurück.
-Up and down choose, A trades, B back.	Hoch und runter wählen, A tauscht, B zurück.
-Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste fusioniert, F zeigt, wer es ausrüsten kann, Escape zurück.
-Up and down choose, A fuses, X shows who can equip it, B back.	Hoch und runter wählen, A fusioniert, X zeigt, wer es ausrüsten kann, B zurück.
-Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.	Pfeiltasten hoch und runter wählen, Q und E wechseln zwischen Mitgliedern, die es ausrüsten können, Leertaste fusioniert, F oder Escape zurück zur Liste.
-Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list.	Hoch und runter wählen, LB und RB wechseln zwischen Mitgliedern, die es ausrüsten können, A fusioniert, X oder B zurück zur Liste.
-Up and down arrows choose, Space buys, F or Escape back to the list.	Pfeiltasten hoch und runter wählen, Leertaste kauft, F oder Escape zurück zur Liste.
-Up and down choose, A buys, X or B back to the list.	Hoch und runter wählen, A kauft, X oder B zurück zur Liste.
-Up and down arrows choose, Q and E switch member, Space buys, F or Escape back to the list.	Pfeiltasten hoch und runter wählen, Q und E wechseln das Mitglied, Leertaste kauft, F oder Escape zurück zur Liste.
-Up and down choose, LB and RB switch member, A buys, X or B back to the list.	Hoch und runter wählen, LB und RB wechseln das Mitglied, A kauft, X oder B zurück zur Liste.
-Left and right arrows choose, Space confirms.	Pfeiltasten links und rechts wählen, Leertaste bestätigt.
-Left and right choose, A confirms.	Links und rechts wählen, A bestätigt.
+How many? Up and down change it by one\nleft and right by ten\nSpace confirms\nEscape back.	Wie viele? Hoch und runter ändern um eins\nlinks und rechts um zehn\nLeertaste bestätigt\nEscape zurück.
+How many? Up and down change it by one\nleft and right by ten\nA confirms\nB back.	Wie viele? Hoch und runter ändern um eins\nlinks und rechts um zehn\nA bestätigt\nB zurück.
+Up and down arrows choose\nSpace buys\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste kauft\nEscape zurück.
+Up and down choose\nA buys\nB back.	Hoch und runter wählen\nA kauft\nB zurück.
+Up and down arrows choose\nSpace buys\nEscape leaves.	Pfeiltasten hoch und runter wählen\nLeertaste kauft\nEscape verlässt den Laden.
+Up and down choose\nA buys\nB leaves.	Hoch und runter wählen\nA kauft\nB verlässt den Laden.
+Up and down arrows choose\nSpace opens\nEscape leaves.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet\nEscape verlässt den Laden.
+Up and down choose\nA opens\nB leaves.	Hoch und runter wählen\nA öffnet\nB verlässt den Laden.
+Up and down arrows choose\nSpace buys\nQ and E switch member\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste kauft\nQ und E wechseln das Mitglied\nEscape zurück.
+Up and down choose\nA buys\nLB and RB switch member\nB back.	Hoch und runter wählen\nA kauft\nLB und RB wechseln das Mitglied\nB zurück.
+Up and down arrows choose\nSpace sells\nQ and E switch category\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste verkauft\nQ und E wechseln die Kategorie\nEscape zurück.
+Up and down choose\nA sells\nLB and RB switch category\nB back.	Hoch und runter wählen\nA verkauft\nLB und RB wechseln die Kategorie\nB zurück.
+Up and down arrows choose\nSpace trades\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste tauscht\nEscape zurück.
+Up and down choose\nA trades\nB back.	Hoch und runter wählen\nA tauscht\nB zurück.
+Up and down arrows choose\nSpace fuses\nF shows who can equip it\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste fusioniert\nF zeigt, wer es ausrüsten kann\nEscape zurück.
+Up and down choose\nA fuses\nX shows who can equip it\nB back.	Hoch und runter wählen\nA fusioniert\nX zeigt, wer es ausrüsten kann\nB zurück.
+Up and down arrows choose\nQ and E switch between members who can equip it\nSpace fuses\nF or Escape back to the list.	Pfeiltasten hoch und runter wählen\nQ und E wechseln zwischen Mitgliedern, die es ausrüsten können\nLeertaste fusioniert\nF oder Escape zurück zur Liste.
+Up and down choose\nLB and RB switch between members who can equip it\nA fuses\nX or B back to the list.	Hoch und runter wählen\nLB und RB wechseln zwischen Mitgliedern, die es ausrüsten können\nA fusioniert\nX oder B zurück zur Liste.
+Up and down arrows choose\nSpace buys\nF or Escape back to the list.	Pfeiltasten hoch und runter wählen\nLeertaste kauft\nF oder Escape zurück zur Liste.
+Up and down choose\nA buys\nX or B back to the list.	Hoch und runter wählen\nA kauft\nX oder B zurück zur Liste.
+Up and down arrows choose\nQ and E switch member\nSpace buys\nF or Escape back to the list.	Pfeiltasten hoch und runter wählen\nQ und E wechseln das Mitglied\nLeertaste kauft\nF oder Escape zurück zur Liste.
+Up and down choose\nLB and RB switch member\nA buys\nX or B back to the list.	Hoch und runter wählen\nLB und RB wechseln das Mitglied\nA kauft\nX oder B zurück zur Liste.
+Left and right arrows choose\nSpace confirms.	Pfeiltasten links und rechts wählen\nLeertaste bestätigt.
+Left and right choose\nA confirms.	Links und rechts wählen\nA bestätigt.
 attack	Angriff
 accuracy	Treffsicherheit
 defense	Verteidigung
@@ -466,8 +466,8 @@ Daily Life	Alltag
 Fusion	Fusion
 No message	Keine Nachricht
 a key	eine Taste
-Space for yes, C for no.	Leertaste für Ja, C für Nein.
-A for yes, B for no.	A für Ja, B für Nein.
+Space for yes\nC for no.	Leertaste für Ja\nC für Nein.
+A for yes\nB for no.	A für Ja\nB für Nein.
 Thinking	Gedanken
 D-pad up	Steuerkreuz hoch
 D-pad down	Steuerkreuz runter
@@ -494,25 +494,28 @@ Backslash	Backslash
 Right bracket	Eckige Klammer rechts
 Apostrophe	Apostroph
 Title screen	Titelbildschirm
-Q and E turn the pages, Space goes on.	Q und E blättern um, Leertaste geht weiter.
-LB and RB turn the pages, A goes on.	LB und RB blättern um, A geht weiter.
-Conversation keys: Space next, B log, Shift auto, Tab fast-forwards.	Gesprächstasten: Leertaste weiter, B Verlauf, Shift Auto, Tab spult vor.
-Conversation keys: A next, L3 log, X auto, Menu button fast-forwards.	Gesprächstasten: A weiter, L3 Verlauf, X Auto, Menütaste spult vor.
-Field keys: Space checks and talks, Tab menu, M map, B log, Ctrl messages or attack, Shift dash, hold Alt to walk, H saves.	Feldtasten: Leertaste untersucht und spricht, Tab Menü, M Karte, B Verlauf, Strg Nachrichten oder Angriff, Shift Sprint, Alt halten zum Gehen, H speichert.
-Field keys: A checks and talks, Y menu, LB map, L3 log, X messages or attack, RT dash, Menu button saves.	Feldtasten: A untersucht und spricht, Y Menü, LB Karte, L3 Verlauf, X Nachrichten oder Angriff, RT Sprint, Menütaste speichert.
-In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.	Im Tartarus: Y Auto-Heilung, N die Unterstützungs-Skills der Navigatorin, etwa Fluchtroute.
-In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route.	Im Tartarus: RB Auto-Heilung, View die Unterstützungs-Skills der Navigatorin, etwa Fluchtroute.
-{help.mod} lists the mod's keys, {settings} opens its settings, where Mod keys changes them.	{help.mod} nennt die Tasten der Mod, {settings} öffnet ihre Einstellungen, wo Mod-Tasten sie ändert.
+Q and E turn the pages\nSpace goes on.	Q und E blättern um\nLeertaste geht weiter.
+LB and RB turn the pages\nA goes on.	LB und RB blättern um\nA geht weiter.
+Conversation keys: Space next\nB log\nShift auto\nTab fast-forwards.	Gesprächstasten: Leertaste weiter\nB Verlauf\nShift Auto\nTab spult vor.
+Conversation keys: A next\nL3 log\nX auto\nMenu button fast-forwards.	Gesprächstasten: A weiter\nL3 Verlauf\nX Auto\nMenütaste spult vor.
+Field keys: Space checks and talks\nTab menu\nM map\nB log\nCtrl messages or attack\nShift dash\nhold Alt to walk\nH saves.	Feldtasten: Leertaste untersucht und spricht\nTab Menü\nM Karte\nB Verlauf\nStrg Nachrichten oder Angriff\nShift Sprint\nAlt halten zum Gehen\nH speichert.
+Field keys: A checks and talks\nY menu\nLB map\nL3 log\nX messages or attack\nRT dash\nMenu button saves.	Feldtasten: A untersucht und spricht\nY Menü\nLB Karte\nL3 Verlauf\nX Nachrichten oder Angriff\nRT Sprint\nMenütaste speichert.
+In Tartarus: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.	Im Tartarus: Y Auto-Heilung\nN die Unterstützungs-Skills der Navigatorin, etwa Fluchtroute.
+In Tartarus: RB Auto-Recover\nView the navigator's support skills, such as Escape Route.	Im Tartarus: RB Auto-Heilung\nView die Unterstützungs-Skills der Navigatorin, etwa Fluchtroute.
+{help.mod} lists the mod's keys\n{settings} opens its settings, where Mod keys changes them.	{help.mod} nennt die Tasten der Mod\n{settings} öffnet ihre Einstellungen, wo Mod-Tasten sie ändert.
 Both triggers and View open the mod's settings; Mod keys there lists the mod's keys.	Beide Trigger und View öffnen die Einstellungen der Mod; Mod-Tasten dort nennt die Tasten der Mod.
+Controls. Up and down to browse, Escape to close.	Steuerung. Mit den Pfeiltasten hoch und runter blättern, mit Escape schließen.
+Controls. D-pad up and down to browse, B to close.	Steuerung. Mit dem Steuerkreuz hoch und runter blättern, mit B schließen.
+Controls closed	Steuerung geschlossen
 No keys to tell here.	Hier gibt es keine Tasten zu nennen.
 Mod keys	Mod-Tasten
 Hold both triggers, then	Beide Trigger halten, dann
-Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it.	Ohne die Trigger, in der Draufsicht: Der rechte Stick findet den nächsten Ort von Interesse in diese Richtung; RT, während er auf einem ist, geht dorthin und benutzt ihn.
-{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again.	{nav.walk.period} geht zum gewählten Ort von Interesse, {nav.use} geht dorthin und benutzt ihn; {poi.nearest} wählt den nächstgelegenen, dann den nächsten, {poi.nearest.prev} geht zurück; {poi.again} nennt den gewählten noch einmal.
+Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way\nRT while it is on one walks there and uses it.	Ohne die Trigger, in der Draufsicht: Der rechte Stick findet den nächsten Ort von Interesse in diese Richtung\nRT, während er auf einem ist, geht dorthin und benutzt ihn.
+{nav.walk.period} walks to the selected point of interest\n{nav.use} walks there and uses it\n{poi.nearest} selects the nearest one, then the next nearest\n{poi.nearest.prev} goes back\n{poi.again} says the selected one again.	{nav.walk.period} geht zum gewählten Ort von Interesse\n{nav.use} geht dorthin und benutzt ihn\n{poi.nearest} wählt den nächstgelegenen, dann den nächsten\n{poi.nearest.prev} geht zurück\n{poi.again} nennt den gewählten noch einmal.
 Mod settings	Mod-Einstellungen
 Mod settings closed	Mod-Einstellungen geschlossen
-Up and down arrows choose, Tab and Shift+Tab change category, left and right arrows change, Space changes, reads or plays, Escape closes.	Pfeiltasten hoch und runter wählen, Tab und Shift+Tab wechseln die Kategorie, Pfeiltasten links und rechts ändern, Leertaste ändert, liest oder spielt ab, Escape schließt.
-Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Hoch und runter wählen, LB und RB wechseln die Kategorie, links und rechts ändern, A ändert, liest oder spielt ab, B schließt.
+Up and down arrows choose\nTab and Shift+Tab change category\nleft and right arrows change\nSpace changes, reads or plays\nEscape closes.	Pfeiltasten hoch und runter wählen\nTab und Shift+Tab wechseln die Kategorie\nPfeiltasten links und rechts ändern\nLeertaste ändert, liest oder spielt ab\nEscape schließt.
+Up and down choose\nLB and RB change category\nleft and right change\nA changes, reads or plays\nB closes.	Hoch und runter wählen\nLB und RB wechseln die Kategorie\nlinks und rechts ändern\nA ändert, liest oder spielt ab\nB schließt.
 Exploring	Erkunden
 Sonar	Sonar
 Volume	Lautstärke
@@ -561,8 +564,8 @@ Press another key, or Escape.	Drücke eine andere Taste oder Escape.
 moves to	wandert auf
 back on its default	wieder auf Standard
 already its default	schon auf Standard
-Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Pfeiltasten hoch und runter wählen, Enter ändert die Taste: dann die neue drücken. Entf setzt eine Taste auf ihren Standard zurück, Escape geht zurück zu den Einstellungen.
-Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Hoch und runter wählen, A ändert die Taste: dann die neue auf der Tastatur drücken. X setzt eine Taste auf ihren Standard zurück, B geht zurück zu den Einstellungen.
+Up and down arrows choose\nEnter changes the key: then press the new one\nDelete puts a key back on its default\nEscape goes back to the settings.	Pfeiltasten hoch und runter wählen\nEnter ändert die Taste: dann die neue drücken\nEntf setzt eine Taste auf ihren Standard zurück\nEscape geht zurück zu den Einstellungen.
+Up and down choose\nA changes the key: then press the new one on the keyboard\nX puts a key back on its default\nB goes back to the settings.	Hoch und runter wählen\nA ändert die Taste: dann die neue auf der Tastatur drücken\nX setzt eine Taste auf ihren Standard zurück\nB geht zurück zu den Einstellungen.
 Exit	Ausgang
 A door or a way into another area.	Eine Tür oder ein Weg in einen anderen Bereich.
 Person	Person
@@ -656,20 +659,20 @@ meters	Meter
 meter	Meter
 less than 1 meter	weniger als 1 Meter
 percent	Prozent
-Up and down arrows choose, Space confirms, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste bestätigt, Escape zurück.
-Up and down choose, A confirms, B back.	Hoch und runter wählen, A bestätigt, B zurück.
-Up and down arrows choose, Q and E switch tabs, Space opens, Escape back.	Pfeiltasten hoch und runter wählen, Q und E wechseln den Reiter, Leertaste öffnet, Escape zurück.
-Up and down choose, LB and RB switch tabs, A opens, B back.	Hoch und runter wählen, LB und RB wechseln den Reiter, A öffnet, B zurück.
-Up and down arrows choose, Space confirms.	Pfeiltasten hoch und runter wählen, Leertaste bestätigt.
-Up and down choose, A confirms.	Hoch und runter wählen, A bestätigt.
+Up and down arrows choose\nSpace confirms\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste bestätigt\nEscape zurück.
+Up and down choose\nA confirms\nB back.	Hoch und runter wählen\nA bestätigt\nB zurück.
+Up and down arrows choose\nQ and E switch tabs\nSpace opens\nEscape back.	Pfeiltasten hoch und runter wählen\nQ und E wechseln den Reiter\nLeertaste öffnet\nEscape zurück.
+Up and down choose\nLB and RB switch tabs\nA opens\nB back.	Hoch und runter wählen\nLB und RB wechseln den Reiter\nA öffnet\nB zurück.
+Up and down arrows choose\nSpace confirms.	Pfeiltasten hoch und runter wählen\nLeertaste bestätigt.
+Up and down choose\nA confirms.	Hoch und runter wählen\nA bestätigt.
 N shows how other players answered.	N zeigt, wie andere Spieler geantwortet haben.
 View shows how other players answered.	View zeigt, wie andere Spieler geantwortet haben.
 N what other players did today.	N, was andere Spieler heute gemacht haben.
 View what other players did today.	View, was andere Spieler heute gemacht haben.
-Up and down arrows read the answers, N or Escape closes.	Pfeiltasten hoch und runter lesen die Antworten, N oder Escape schließt.
-Up and down read the answers, View or B closes.	Hoch und runter lesen die Antworten, View oder B schließt.
-Up and down arrows read, Tab jumps to the next kind of activity, N or Escape closes.	Pfeiltasten hoch und runter lesen, Tab springt zur nächsten Art von Aktivität, N oder Escape schließt.
-Up and down read, RT jumps to the next kind of activity, View or B closes.	Hoch und runter lesen, RT springt zur nächsten Art von Aktivität, View oder B schließt.
+Up and down arrows read the answers\nN or Escape closes.	Pfeiltasten hoch und runter lesen die Antworten\nN oder Escape schließt.
+Up and down read the answers\nView or B closes.	Hoch und runter lesen die Antworten\nView oder B schließt.
+Up and down arrows read\nTab jumps to the next kind of activity\nN or Escape closes.	Pfeiltasten hoch und runter lesen\nTab springt zur nächsten Art von Aktivität\nN oder Escape schließt.
+Up and down read\nRT jumps to the next kind of activity\nView or B closes.	Hoch und runter lesen\nRT springt zur nächsten Art von Aktivität\nView oder B schließt.
 Other players' answers	Antworten anderer Spieler
 What other players did today	Was andere Spieler heute gemacht haben
 Getting other players' data.	Daten anderer Spieler werden abgerufen.
@@ -677,8 +680,8 @@ Other players' data could not be fetched.	Die Daten anderer Spieler konnten nich
 {}, {} percent	{}, {} Prozent
 Daily life	Alltag
 Tartarus	Tartarus
-Up and down arrows choose, Space opens, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste öffnet, Escape schließt.
-Up and down choose, A opens, B closes.	Hoch und runter wählen, A öffnet, B schließt.
+Up and down arrows choose\nSpace opens\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet\nEscape schließt.
+Up and down choose\nA opens\nB closes.	Hoch und runter wählen\nA öffnet\nB schließt.
 Go to	Gehen zu
 Talk	Reden
 Listen	Zuhören
@@ -757,8 +760,8 @@ Choose the second Persona.	Wähle die zweite Persona.
 Fusion Search. Choose a Persona to fuse.	Fusionssuche. Wähle eine Persona zum Fusionieren.
 from	aus
 and	und
-Space confirms, Q and E sort, Escape back.	Leertaste bestätigt, Q und E sortieren, Escape zurück.
-A confirms, LB and RB sort, B back.	A bestätigt, LB und RB sortieren, B zurück.
+Space confirms\nQ and E sort\nEscape back.	Leertaste bestätigt\nQ und E sortieren\nEscape zurück.
+A confirms\nLB and RB sort\nB back.	A bestätigt\nLB und RB sortieren\nB zurück.
 No Persona can be fused.	Keine Persona kann fusioniert werden.
 Special Fusion. Choose a Persona to fuse.	Spezialfusion. Wähle eine Persona zum Fusionieren.
 ready to fuse	bereit zur Fusion
@@ -766,22 +769,22 @@ Compendium. Select a Persona.	Kompendium. Wähle eine Persona.
 Who shall you register?	Wen möchtest du registrieren?
 Register this Persona?	Diese Persona registrieren?
 Summon this Persona?	Diese Persona rufen?
-Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.	Leertaste registriert sie, Bild ab und Bild auf springen zwischen Abschnitten, Q und E wechseln die Persona, F Skills und Affinitäten, Tab registrierte Werte, Escape zurück.
-A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back.	A registriert sie, RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, X Skills und Affinitäten, Y registrierte Werte, B zurück.
-Up and down arrows choose, Space opens its status, Tab marks it, F registers the marked ones or all, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste öffnet ihren Status, Tab markiert sie, F registriert die markierten oder alle, Escape zurück.
-Up and down choose, A opens its status, Y marks it, X registers the marked ones or all, B back.	Hoch und runter wählen, A öffnet ihren Status, Y markiert sie, X registriert die markierten oder alle, B zurück.
-Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Leertaste ruft sie, Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln die Persona, F Skills und Affinitäten, Escape zurück.
-A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	A ruft sie, RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, X Skills und Affinitäten, B zurück.
-Tab and Shift Tab jump between sections, Space continues.	Tab und Shift Tab springen zwischen Abschnitten, Leertaste setzt fort.
-RT and LT jump between sections, A continues.	RT und LT springen zwischen Abschnitten, A setzt fort.
-Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste öffnet ihre Seite, Q und E sortieren, Tab nur registrierte, F sperren, Escape zurück.
-Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back.	Hoch und runter wählen, A öffnet ihre Seite, LB und RB sortieren, Y nur registrierte, X sperren, B zurück.
+Space registers it\nPage Down and Page Up jump between sections\nQ and E switch Persona\nF skills and affinities\nTab registered stats\nEscape back.	Leertaste registriert sie\nBild ab und Bild auf springen zwischen Abschnitten\nQ und E wechseln die Persona\nF Skills und Affinitäten\nTab registrierte Werte\nEscape zurück.
+A registers it\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nY registered stats\nB back.	A registriert sie\nRT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nX Skills und Affinitäten\nY registrierte Werte\nB zurück.
+Up and down arrows choose\nSpace opens its status\nTab marks it\nF registers the marked ones or all\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet ihren Status\nTab markiert sie\nF registriert die markierten oder alle\nEscape zurück.
+Up and down choose\nA opens its status\nY marks it\nX registers the marked ones or all\nB back.	Hoch und runter wählen\nA öffnet ihren Status\nY markiert sie\nX registriert die markierten oder alle\nB zurück.
+Space summons\nTab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Leertaste ruft sie\nTab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln die Persona\nF Skills und Affinitäten\nEscape zurück.
+A summons\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	A ruft sie\nRT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nX Skills und Affinitäten\nB zurück.
+Tab and Shift Tab jump between sections\nSpace continues.	Tab und Shift Tab springen zwischen Abschnitten\nLeertaste setzt fort.
+RT and LT jump between sections\nA continues.	RT und LT springen zwischen Abschnitten\nA setzt fort.
+Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet ihre Seite\nQ und E sortieren\nTab nur registrierte\nF sperren\nEscape zurück.
+Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nB back.	Hoch und runter wählen\nA öffnet ihre Seite\nLB und RB sortieren\nY nur registrierte\nX sperren\nB zurück.
 makes	ergibt
 cannot fuse	nicht fusionierbar
 above your level	über deiner Stufe
 already in your stock	schon in deinem Bestand
-Space confirms, F Persona stats, Escape back.	Leertaste bestätigt, F Persona-Werte, Escape zurück.
-A confirms, X Persona stats, B back.	A bestätigt, X Persona-Werte, B zurück.
+Space confirms\nF Persona stats\nEscape back.	Leertaste bestätigt\nF Persona-Werte\nEscape zurück.
+A confirms\nX Persona stats\nB back.	A bestätigt\nX Persona-Werte\nB zurück.
 equipped	ausgerüstet
 Result	Ergebnis
 Material	Material
@@ -801,23 +804,23 @@ picks	Auswahlen
 Inherits	Erbt
 not chosen	nicht gewählt
 Fusing.	Fusion läuft.
-Up and down arrows move, Space takes a skill or puts it back, Escape back.	Pfeiltasten hoch und runter bewegen, Leertaste nimmt einen Skill oder legt ihn zurück, Escape zurück.
-Up and down move, A takes a skill or puts it back, B back.	Hoch und runter bewegen, A nimmt einen Skill oder legt ihn zurück, B zurück.
-Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.	Leertaste fusioniert, Tab und Shift Tab springen zwischen Abschnitten, Q und E blättern durch das Ergebnis und seine Materialien, F Skills und Affinitäten, Escape zurück.
-A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back.	A fusioniert, RT und LT springen zwischen Abschnitten, LB und RB blättern durch das Ergebnis und seine Materialien, X Skills und Affinitäten, B zurück.
+Up and down arrows move\nSpace takes a skill or puts it back\nEscape back.	Pfeiltasten hoch und runter bewegen\nLeertaste nimmt einen Skill oder legt ihn zurück\nEscape zurück.
+Up and down move\nA takes a skill or puts it back\nB back.	Hoch und runter bewegen\nA nimmt einen Skill oder legt ihn zurück\nB zurück.
+Space fuses\nTab and Shift Tab jump between sections\nQ and E page through the result and its materials\nF skills and affinities\nEscape back.	Leertaste fusioniert\nTab und Shift Tab springen zwischen Abschnitten\nQ und E blättern durch das Ergebnis und seine Materialien\nF Skills und Affinitäten\nEscape zurück.
+A fuses\nRT and LT jump between sections\nLB and RB page through the result and its materials\nX skills and affinities\nB back.	A fusioniert\nRT und LT springen zwischen Abschnitten\nLB und RB blättern durch das Ergebnis und seine Materialien\nX Skills und Affinitäten\nB zurück.
 on	an
 @target:on	auf
 off	aus
 unavailable	nicht verfügbar
 This copy of Persona 3 Reload is not the version Arcana was made for, such as the demo or an older update. To keep the game from freezing, menus are not read. Messages and the field still are.	Diese Kopie von Persona 3 Reload ist nicht die Version, für die Arcana gemacht wurde, etwa die Demo oder ein älteres Update. Damit das Spiel nicht einfriert, werden Menüs nicht gelesen. Nachrichten und das Feld schon.
-Up and down arrows choose, Space opens, Escape back. {settings} opens the mod's settings.	Pfeiltasten hoch und runter wählen, Leertaste öffnet, Escape zurück. {settings} öffnet die Einstellungen der Mod.
-Up and down choose, A opens, B back. Both triggers and View open the mod's settings.	Hoch und runter wählen, A öffnet, B zurück. Beide Trigger und View öffnen die Einstellungen der Mod.
-Up and down arrows choose, Tab and Shift Tab jump between modes and tracks, Space sets it, F plays or stops a track, E marks or unmarks a favorite, Escape back.	Pfeiltasten hoch und runter wählen, Tab und Shift Tab springen zwischen Modi und Titeln, Leertaste stellt ein, F spielt einen Titel ab oder stoppt ihn, E markiert einen Favoriten oder hebt ihn auf, Escape zurück.
-Up and down choose, RT and LT jump between modes and tracks, A sets it, X plays or stops a track, RB marks or unmarks a favorite, B back.	Hoch und runter wählen, RT und LT springen zwischen Modi und Titeln, A stellt ein, X spielt einen Titel ab oder stoppt ihn, RB markiert einen Favoriten oder hebt ihn auf, B zurück.
-Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.	Pfeiltasten hoch und runter wählen, Leertaste oder die Pfeiltasten links und rechts öffnen die Playlist, H stellt die Standards wieder her, Escape zurück. {settings} öffnet die Einstellungen der Mod.
-Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	Hoch und runter wählen, A oder links und rechts öffnen die Playlist, Menütaste stellt die Standards wieder her, B zurück. Beide Trigger und View öffnen die Einstellungen der Mod.
-Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.	Pfeiltasten hoch und runter wählen, Pfeiltasten links und rechts ändern, Leertaste speichert die Änderungen, H stellt die Standards wieder her, Escape zurück. {settings} öffnet die Einstellungen der Mod.
-Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	Hoch und runter wählen, links und rechts ändern, A speichert die Änderungen, Menütaste stellt die Standards wieder her, B zurück. Beide Trigger und View öffnen die Einstellungen der Mod.
+Up and down arrows choose\nSpace opens\nEscape back\n{settings} opens the mod's settings.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet\nEscape zurück\n{settings} öffnet die Einstellungen der Mod.
+Up and down choose\nA opens\nB back\nBoth triggers and View open the mod's settings.	Hoch und runter wählen\nA öffnet\nB zurück\nBeide Trigger und View öffnen die Einstellungen der Mod.
+Up and down arrows choose\nTab and Shift Tab jump between modes and tracks\nSpace sets it\nF plays or stops a track\nE marks or unmarks a favorite\nEscape back.	Pfeiltasten hoch und runter wählen\nTab und Shift Tab springen zwischen Modi und Titeln\nLeertaste stellt ein\nF spielt einen Titel ab oder stoppt ihn\nE markiert einen Favoriten oder hebt ihn auf\nEscape zurück.
+Up and down choose\nRT and LT jump between modes and tracks\nA sets it\nX plays or stops a track\nRB marks or unmarks a favorite\nB back.	Hoch und runter wählen\nRT und LT springen zwischen Modi und Titeln\nA stellt ein\nX spielt einen Titel ab oder stoppt ihn\nRB markiert einen Favoriten oder hebt ihn auf\nB zurück.
+Up and down arrows choose\nSpace or the left and right arrows open the playlist\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	Pfeiltasten hoch und runter wählen\nLeertaste oder die Pfeiltasten links und rechts öffnen die Playlist\nH stellt die Standards wieder her\nEscape zurück\n{settings} öffnet die Einstellungen der Mod.
+Up and down choose\nA or left and right open the playlist\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	Hoch und runter wählen\nA oder links und rechts öffnen die Playlist\nMenütaste stellt die Standards wieder her\nB zurück\nBeide Trigger und View öffnen die Einstellungen der Mod.
+Up and down arrows choose\nleft and right arrows change\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	Pfeiltasten hoch und runter wählen\nPfeiltasten links und rechts ändern\nLeertaste speichert die Änderungen\nH stellt die Standards wieder her\nEscape zurück\n{settings} öffnet die Einstellungen der Mod.
+Up and down choose\nleft and right change\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	Hoch und runter wählen\nlinks und rechts ändern\nA speichert die Änderungen\nMenütaste stellt die Standards wieder her\nB zurück\nBeide Trigger und View öffnen die Einstellungen der Mod.
 key code	Tastencode
 Playlist	Playlist
 Modes	Modi
@@ -864,35 +867,35 @@ Number	Nummer
 found	gefunden
 discontinued	eingestellt
 searching	wird gesucht
-Up and down arrows choose, Space accepts or reports, F info, X sorts, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste nimmt an oder meldet, F Info, X sortiert, Escape schließt.
-Up and down choose, A accepts or reports, X info, RT sorts, B closes.	Hoch und runter wählen, A nimmt an oder meldet, X Info, RT sortiert, B schließt.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips the one shown, Escape back.	Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln die Persona, Leertaste rüstet die gezeigte aus, Escape zurück.
-RT and LT jump between sections, LB and RB switch Persona, A equips the one shown, B back.	RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, A rüstet die gezeigte aus, B zurück.
-Tab and Shift Tab jump between sections, Q and E switch member, Escape back.	Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln das Mitglied, Escape zurück.
-RT and LT jump between sections, LB and RB switch member, B back.	RT und LT springen zwischen Abschnitten, LB und RB wechseln das Mitglied, B zurück.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, Escape closes Persona status.	Pfeiltasten hoch und runter gehen durch die Zeilen, Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln das Mitglied, Escape schließt den Persona-Status.
-Up and down go through the lines, LB and RB switch member, B closes Persona status.	Hoch und runter gehen durch die Zeilen, LB und RB wechseln das Mitglied, B schließt den Persona-Status.
+Up and down arrows choose\nSpace accepts or reports\nF info\nX sorts\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste nimmt an oder meldet\nF Info\nX sortiert\nEscape schließt.
+Up and down choose\nA accepts or reports\nX info\nRT sorts\nB closes.	Hoch und runter wählen\nA nimmt an oder meldet\nX Info\nRT sortiert\nB schließt.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips the one shown\nEscape back.	Tab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln die Persona\nLeertaste rüstet die gezeigte aus\nEscape zurück.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips the one shown\nB back.	RT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nA rüstet die gezeigte aus\nB zurück.
+Tab and Shift Tab jump between sections\nQ and E switch member\nEscape back.	Tab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln das Mitglied\nEscape zurück.
+RT and LT jump between sections\nLB and RB switch member\nB back.	RT und LT springen zwischen Abschnitten\nLB und RB wechseln das Mitglied\nB zurück.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nEscape closes Persona status.	Pfeiltasten hoch und runter gehen durch die Zeilen\nTab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln das Mitglied\nEscape schließt den Persona-Status.
+Up and down go through the lines\nLB and RB switch member\nB closes Persona status.	Hoch und runter gehen durch die Zeilen\nLB und RB wechseln das Mitglied\nB schließt den Persona-Status.
 Tab or C stops Rush.	Tab oder C beendet Rush.
 The Menu button or B stops Rush.	Die Menütaste oder B beendet Rush.
-Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln die Persona, F Skills und Affinitäten, Escape zurück.
-RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, X Skills und Affinitäten, B zurück.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Tab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln die Persona\nF Skills und Affinitäten\nEscape zurück.
+RT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	RT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nX Skills und Affinitäten\nB zurück.
 Tactics	Taktik
 Terminal. Where do you want to go?	Terminal. Wohin möchtest du?
-Up and down arrows choose, Space travels, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste reist, Escape schließt.
-Up and down choose, A travels, B closes.	Hoch und runter wählen, A reist, B schließt.
+Up and down arrows choose\nSpace travels\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste reist\nEscape schließt.
+Up and down choose\nA travels\nB closes.	Hoch und runter wählen\nA reist\nB schließt.
 Entrance	Eingang
 Floor	Ebene
 furthest floor reached	höchste erreichte Ebene
-Up and down arrows choose, Space confirms, Z plays the credits.	Pfeiltasten hoch und runter wählen, Leertaste bestätigt, Z spielt den Abspann.
-Up and down choose, A confirms, LT plays the credits.	Hoch und runter wählen, A bestätigt, LT spielt den Abspann.
-Up and down arrows switch request, F or Escape back to the list.	Pfeiltasten hoch und runter wechseln den Auftrag, F oder Escape zurück zur Liste.
-Up and down switch request, X or B back to the list.	Hoch und runter wechseln den Auftrag, X oder B zurück zur Liste.
-Up and down arrows switch request, Space accepts, F or Escape back to the list.	Pfeiltasten hoch und runter wechseln den Auftrag, Leertaste nimmt an, F oder Escape zurück zur Liste.
-Up and down switch request, A accepts, X or B back to the list.	Hoch und runter wechseln den Auftrag, A nimmt an, X oder B zurück zur Liste.
-Up and down arrows choose, Space confirms, Escape closes.	Pfeiltasten hoch und runter wählen, Leertaste bestätigt, Escape schließt.
-Up and down choose, A confirms, B closes.	Hoch und runter wählen, A bestätigt, B schließt.
-Up and down arrows scroll, Space replays the voice, Escape closes.	Pfeiltasten hoch und runter blättern, Leertaste spielt die Stimme erneut ab, Escape schließt.
-Up and down scroll, A replays the voice, B closes.	Hoch und runter blättern, A spielt die Stimme erneut ab, B schließt.
+Up and down arrows choose\nSpace confirms\nZ plays the credits.	Pfeiltasten hoch und runter wählen\nLeertaste bestätigt\nZ spielt den Abspann.
+Up and down choose\nA confirms\nLT plays the credits.	Hoch und runter wählen\nA bestätigt\nLT spielt den Abspann.
+Up and down arrows switch request\nF or Escape back to the list.	Pfeiltasten hoch und runter wechseln den Auftrag\nF oder Escape zurück zur Liste.
+Up and down switch request\nX or B back to the list.	Hoch und runter wechseln den Auftrag\nX oder B zurück zur Liste.
+Up and down arrows switch request\nSpace accepts\nF or Escape back to the list.	Pfeiltasten hoch und runter wechseln den Auftrag\nLeertaste nimmt an\nF oder Escape zurück zur Liste.
+Up and down switch request\nA accepts\nX or B back to the list.	Hoch und runter wechseln den Auftrag\nA nimmt an\nX oder B zurück zur Liste.
+Up and down arrows choose\nSpace confirms\nEscape closes.	Pfeiltasten hoch und runter wählen\nLeertaste bestätigt\nEscape schließt.
+Up and down choose\nA confirms\nB closes.	Hoch und runter wählen\nA bestätigt\nB schließt.
+Up and down arrows scroll\nSpace replays the voice\nEscape closes.	Pfeiltasten hoch und runter blättern\nLeertaste spielt die Stimme erneut ab\nEscape schließt.
+Up and down scroll\nA replays the voice\nB closes.	Hoch und runter blättern\nA spielt die Stimme erneut ab\nB schließt.
 An earlier line, from before this session	Eine frühere Zeile, aus einer früheren Sitzung
 None	Keine
 Shift. Pass the turn to	Tauschen. Den Zug übergeben an
@@ -902,36 +905,36 @@ Swords	Schwerter
 Coins	Münzen
 Cups	Kelche
 Wands	Stäbe
-Up and down arrows choose, Q and E switch category, Space uses, Escape back.	Pfeiltasten hoch und runter wählen, Q und E wechseln die Kategorie, Leertaste benutzt, Escape zurück.
-Up and down choose, LB and RB switch category, A uses, B back.	Hoch und runter wählen, LB und RB wechseln die Kategorie, A benutzt, B zurück.
-Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.	Pfeiltasten hoch und runter wählen einen Platz, Leertaste ändert ihn, Q und E wechseln das Mitglied, Escape zurück.
-Up and down choose a slot, A changes it, LB and RB switch member, B back.	Hoch und runter wählen einen Platz, A ändert ihn, LB und RB wechseln das Mitglied, B zurück.
-Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste rüstet aus, Q und E wechseln das Mitglied, F liest es erneut, Escape zurück.
-Up and down choose, A equips, LB and RB switch member, X reads it again, B back.	Hoch und runter wählen, A rüstet aus, LB und RB wechseln das Mitglied, X liest es erneut, B zurück.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space on its name equips it, F reads it again, H releases, Escape back.	Pfeiltasten hoch und runter gehen durch die Zeilen, Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln die Persona, Leertaste auf ihrem Namen rüstet sie aus, F liest es erneut, H lässt frei, Escape zurück.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A on its name equips it, X reads it again, Menu button releases, B back.	Hoch und runter gehen durch die Zeilen, RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, A auf ihrem Namen rüstet sie aus, X liest es erneut, Menütaste lässt frei, B zurück.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips it, Escape back.	Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln die Persona, Leertaste rüstet sie aus, Escape zurück.
-RT and LT jump between sections, LB and RB switch Persona, A equips it, B back.	RT und LT springen zwischen Abschnitten, LB und RB wechseln die Persona, A rüstet sie aus, B zurück.
-Up and down arrows choose, Space opens their page, Q and E tactics, F joins or leaves the party, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste öffnet die Seite, Q und E Taktik, F nimmt in die Gruppe auf oder entfernt, Escape zurück.
-Up and down choose, A opens their page, LB and RB tactics, X joins or leaves the party, B back.	Hoch und runter wählen, A öffnet die Seite, LB und RB Taktik, X nimmt in die Gruppe auf oder entfernt, B zurück.
-Up and down arrows choose, Space changes their tactic, Q and E back to stats, F joins or leaves the party, Escape back.	Pfeiltasten hoch und runter wählen, Leertaste ändert die Taktik, Q und E zurück zu den Werten, F nimmt in die Gruppe auf oder entfernt, Escape zurück.
-Up and down choose, A changes their tactic, LB and RB back to stats, X joins or leaves the party, B back.	Hoch und runter wählen, A ändert die Taktik, LB und RB zurück zu den Werten, X nimmt in die Gruppe auf oder entfernt, B zurück.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, X Persona status, Z Theurgy, F joins or leaves the party, Escape back.	Pfeiltasten hoch und runter gehen durch die Zeilen, Tab und Shift Tab springen zwischen Abschnitten, Q und E wechseln das Mitglied, X Persona-Status, Z Theurgie, F nimmt in die Gruppe auf oder entfernt, Escape zurück.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch member, X joins or leaves the party, B back.	Hoch und runter gehen durch die Zeilen, RT und LT springen zwischen Abschnitten, LB und RB wechseln das Mitglied, X nimmt in die Gruppe auf oder entfernt, B zurück.
-Up and down arrows choose, F info, X sorts, Q and E switch tabs, Escape closes.	Pfeiltasten hoch und runter wählen, F Info, X sortiert, Q und E wechseln den Reiter, Escape schließt.
-Up and down choose, X info, RT sorts, LB and RB switch tabs, B closes.	Hoch und runter wählen, X Info, RT sortiert, LB und RB wechseln den Reiter, B schließt.
-Up and down arrows choose, F reads it again, X sorts, Q and E switch tabs, Escape closes.	Pfeiltasten hoch und runter wählen, F liest es erneut, X sortiert, Q und E wechseln den Reiter, Escape schließt.
-Up and down choose, X reads it again, RT sorts, LB and RB switch tabs, B closes.	Hoch und runter wählen, X liest es erneut, RT sortiert, LB und RB wechseln den Reiter, B schließt.
-Up and down arrows choose, F reads it again, X sorts, Escape closes.	Pfeiltasten hoch und runter wählen, F liest es erneut, X sortiert, Escape schließt.
-Up and down choose, X reads it again, RT sorts, B closes.	Hoch und runter wählen, X liest es erneut, RT sortiert, B schließt.
-Left and right arrows move a day, up and down arrows a week, Q and E change month, F opens the part-time jobs, Escape closes.	Pfeiltasten links und rechts gehen einen Tag, Pfeiltasten hoch und runter eine Woche, Q und E wechseln den Monat, F öffnet die Nebenjobs, Escape schließt.
-Left and right move a day, up and down a week, LB and RB change month, X opens the part-time jobs, B closes.	Links und rechts gehen einen Tag, hoch und runter eine Woche, LB und RB wechseln den Monat, X öffnet die Nebenjobs, B schließt.
-Up and down arrows go through the jobs, F or Escape closes them.	Pfeiltasten hoch und runter gehen durch die Jobs, F oder Escape schließt sie.
-Up and down go through the jobs, X or B closes them.	Hoch und runter gehen durch die Jobs, X oder B schließt sie.
-Up and down arrows choose, Q and E switch link, Escape back.	Pfeiltasten hoch und runter wählen, Q und E wechseln den Link, Escape zurück.
-Up and down choose, LB and RB switch link, B back.	Hoch und runter wählen, LB und RB wechseln den Link, B zurück.
-Left and right arrows choose, Q and E switch character, F personality, Escape back.	Pfeiltasten links und rechts wählen, Q und E wechseln die Figur, F Persönlichkeit, Escape zurück.
-Left and right choose, LB and RB switch character, X personality, B back.	Links und rechts wählen, LB und RB wechseln die Figur, X Persönlichkeit, B zurück.
+Up and down arrows choose\nQ and E switch category\nSpace uses\nEscape back.	Pfeiltasten hoch und runter wählen\nQ und E wechseln die Kategorie\nLeertaste benutzt\nEscape zurück.
+Up and down choose\nLB and RB switch category\nA uses\nB back.	Hoch und runter wählen\nLB und RB wechseln die Kategorie\nA benutzt\nB zurück.
+Up and down arrows choose a slot\nSpace changes it\nQ and E switch member\nEscape back.	Pfeiltasten hoch und runter wählen einen Platz\nLeertaste ändert ihn\nQ und E wechseln das Mitglied\nEscape zurück.
+Up and down choose a slot\nA changes it\nLB and RB switch member\nB back.	Hoch und runter wählen einen Platz\nA ändert ihn\nLB und RB wechseln das Mitglied\nB zurück.
+Up and down arrows choose\nSpace equips\nQ and E switch member\nF reads it again\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste rüstet aus\nQ und E wechseln das Mitglied\nF liest es erneut\nEscape zurück.
+Up and down choose\nA equips\nLB and RB switch member\nX reads it again\nB back.	Hoch und runter wählen\nA rüstet aus\nLB und RB wechseln das Mitglied\nX liest es erneut\nB zurück.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace on its name equips it\nF reads it again\nH releases\nEscape back.	Pfeiltasten hoch und runter gehen durch die Zeilen\nTab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln die Persona\nLeertaste auf ihrem Namen rüstet sie aus\nF liest es erneut\nH lässt frei\nEscape zurück.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA on its name equips it\nX reads it again\nMenu button releases\nB back.	Hoch und runter gehen durch die Zeilen\nRT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nA auf ihrem Namen rüstet sie aus\nX liest es erneut\nMenütaste lässt frei\nB zurück.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips it\nEscape back.	Tab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln die Persona\nLeertaste rüstet sie aus\nEscape zurück.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips it\nB back.	RT und LT springen zwischen Abschnitten\nLB und RB wechseln die Persona\nA rüstet sie aus\nB zurück.
+Up and down arrows choose\nSpace opens their page\nQ and E tactics\nF joins or leaves the party\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste öffnet die Seite\nQ und E Taktik\nF nimmt in die Gruppe auf oder entfernt\nEscape zurück.
+Up and down choose\nA opens their page\nLB and RB tactics\nX joins or leaves the party\nB back.	Hoch und runter wählen\nA öffnet die Seite\nLB und RB Taktik\nX nimmt in die Gruppe auf oder entfernt\nB zurück.
+Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nF joins or leaves the party\nEscape back.	Pfeiltasten hoch und runter wählen\nLeertaste ändert die Taktik\nQ und E zurück zu den Werten\nF nimmt in die Gruppe auf oder entfernt\nEscape zurück.
+Up and down choose\nA changes their tactic\nLB and RB back to stats\nX joins or leaves the party\nB back.	Hoch und runter wählen\nA ändert die Taktik\nLB und RB zurück zu den Werten\nX nimmt in die Gruppe auf oder entfernt\nB zurück.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nX Persona status\nZ Theurgy\nF joins or leaves the party\nEscape back.	Pfeiltasten hoch und runter gehen durch die Zeilen\nTab und Shift Tab springen zwischen Abschnitten\nQ und E wechseln das Mitglied\nX Persona-Status\nZ Theurgie\nF nimmt in die Gruppe auf oder entfernt\nEscape zurück.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch member\nX joins or leaves the party\nB back.	Hoch und runter gehen durch die Zeilen\nRT und LT springen zwischen Abschnitten\nLB und RB wechseln das Mitglied\nX nimmt in die Gruppe auf oder entfernt\nB zurück.
+Up and down arrows choose\nF info\nX sorts\nQ and E switch tabs\nEscape closes.	Pfeiltasten hoch und runter wählen\nF Info\nX sortiert\nQ und E wechseln den Reiter\nEscape schließt.
+Up and down choose\nX info\nRT sorts\nLB and RB switch tabs\nB closes.	Hoch und runter wählen\nX Info\nRT sortiert\nLB und RB wechseln den Reiter\nB schließt.
+Up and down arrows choose\nF reads it again\nX sorts\nQ and E switch tabs\nEscape closes.	Pfeiltasten hoch und runter wählen\nF liest es erneut\nX sortiert\nQ und E wechseln den Reiter\nEscape schließt.
+Up and down choose\nX reads it again\nRT sorts\nLB and RB switch tabs\nB closes.	Hoch und runter wählen\nX liest es erneut\nRT sortiert\nLB und RB wechseln den Reiter\nB schließt.
+Up and down arrows choose\nF reads it again\nX sorts\nEscape closes.	Pfeiltasten hoch und runter wählen\nF liest es erneut\nX sortiert\nEscape schließt.
+Up and down choose\nX reads it again\nRT sorts\nB closes.	Hoch und runter wählen\nX liest es erneut\nRT sortiert\nB schließt.
+Left and right arrows move a day\nup and down arrows a week\nQ and E change month\nF opens the part-time jobs\nEscape closes.	Pfeiltasten links und rechts gehen einen Tag\nPfeiltasten hoch und runter eine Woche\nQ und E wechseln den Monat\nF öffnet die Nebenjobs\nEscape schließt.
+Left and right move a day\nup and down a week\nLB and RB change month\nX opens the part-time jobs\nB closes.	Links und rechts gehen einen Tag\nhoch und runter eine Woche\nLB und RB wechseln den Monat\nX öffnet die Nebenjobs\nB schließt.
+Up and down arrows go through the jobs\nF or Escape closes them.	Pfeiltasten hoch und runter gehen durch die Jobs\nF oder Escape schließt sie.
+Up and down go through the jobs\nX or B closes them.	Hoch und runter gehen durch die Jobs\nX oder B schließt sie.
+Up and down arrows choose\nQ and E switch link\nEscape back.	Pfeiltasten hoch und runter wählen\nQ und E wechseln den Link\nEscape zurück.
+Up and down choose\nLB and RB switch link\nB back.	Hoch und runter wählen\nLB und RB wechseln den Link\nB zurück.
+Left and right arrows choose\nQ and E switch character\nF personality\nEscape back.	Pfeiltasten links und rechts wählen\nQ und E wechseln die Figur\nF Persönlichkeit\nEscape zurück.
+Left and right choose\nLB and RB switch character\nX personality\nB back.	Links und rechts wählen\nLB und RB wechseln die Figur\nX Persönlichkeit\nB zurück.
 Order Obtained	Befehl erhalten
 Consumable Items	Verbrauchs-Items
 Skill Cards	Skillkarten
@@ -1085,7 +1088,7 @@ Ag	Ag
 Lu	Gl
 Large Shadow	Großer Schatten
 Relearn a skill	Eine Fähigkeit neu erlernen
-Up and down choose a forgotten skill, Enter relearns it; then the arrows move over the slots, two columns of four, to choose the skill it replaces. Escape goes back.	Hoch und runter wählen eine vergessene Fähigkeit, Enter erlernt sie neu; dann bewegen die Pfeiltasten sich über die Plätze, zwei Spalten zu je vier, um die Fähigkeit zu wählen, die sie ersetzt. Escape geht zurück.
-Up and down choose a forgotten skill, A relearns it; then the D-pad moves over the slots, two columns of four, to choose the skill it replaces. B goes back.	Hoch und runter wählen eine vergessene Fähigkeit, A erlernt sie neu; dann bewegt das Steuerkreuz sich über die Plätze, zwei Spalten zu je vier, um die Fähigkeit zu wählen, die sie ersetzt. B geht zurück.
+Up and down choose a forgotten skill\nEnter relearns it\nthen the arrows move over the slots, two columns of four, to choose the skill it replaces\nEscape goes back.	Hoch und runter wählen eine vergessene Fähigkeit\nEnter erlernt sie neu\ndann bewegen die Pfeiltasten sich über die Plätze, zwei Spalten zu je vier, um die Fähigkeit zu wählen, die sie ersetzt\nEscape geht zurück.
+Up and down choose a forgotten skill\nA relearns it\nthen the D-pad moves over the slots, two columns of four, to choose the skill it replaces\nB goes back.	Hoch und runter wählen eine vergessene Fähigkeit\nA erlernt sie neu\ndann bewegt das Steuerkreuz sich über die Plätze, zwei Spalten zu je vier, um die Fähigkeit zu wählen, die sie ersetzt\nB geht zurück.
 Into the monorail	In die Einschienenbahn
 {} skill card	Skillkarte {}

@@ -2,8 +2,8 @@ In a place with several floors, the points of interest list and the sonar leave 
 Stairs to another floor	다른 층으로 가는 계단
 Stairs you walk to another floor of the same place. Four wooden knocks climbing like rungs, from the middle of the stairway.	같은 장소의 다른 층으로 걸어가는 계단입니다. 사다리 단처럼 올라가는 나무 두드림 네 번이 계단 한가운데에서 울립니다.
 Same floor only	같은 층만
-Tab pauses the animation and offers to skip it, Tab again skips it.	Tab으로 애니메이션을 일시 정지하고 건너뛸지 묻고, Tab을 다시 누르면 건너뜁니다.
-The Menu button pauses the animation and offers to skip it, the Menu button again skips it.	Menu 버튼으로 애니메이션을 일시 정지하고 건너뛸지 묻고, Menu 버튼을 다시 누르면 건너뜁니다.
+Tab pauses the animation and offers to skip it\nTab again skips it.	Tab으로 애니메이션을 일시 정지하고 건너뛸지 묻고\nTab을 다시 누르면 건너뜁니다.
+The Menu button pauses the animation and offers to skip it\nthe Menu button again skips it.	Menu 버튼으로 애니메이션을 일시 정지하고 건너뛸지 묻고\nMenu 버튼을 다시 누르면 건너뜁니다.
 Paused. Tab skips, Escape resumes.	일시 정지. Tab으로 건너뛰기, Escape로 계속.
 Paused. The Menu button skips, B resumes.	일시 정지. Menu 버튼으로 건너뛰기, B로 계속.
 Resumed.	계속합니다.

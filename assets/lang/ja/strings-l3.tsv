@@ -2,8 +2,8 @@ In a place with several floors, the points of interest list and the sonar leave 
 Stairs to another floor	別の階への階段
 Stairs you walk to another floor of the same place. Four wooden knocks climbing like rungs, from the middle of the stairway.	同じ場所の別の階へ歩いて行く階段です。はしごの段のように上がっていく四つの木の音が、階段の中央から鳴ります。
 Same floor only	同じ階のみ
-Tab pauses the animation and offers to skip it, Tab again skips it.	Tabでアニメーションを一時停止してスキップを確認し、もう一度Tabでスキップします。
-The Menu button pauses the animation and offers to skip it, the Menu button again skips it.	メニューボタンでアニメーションを一時停止してスキップを確認し、もう一度メニューボタンでスキップします。
+Tab pauses the animation and offers to skip it\nTab again skips it.	Tabでアニメーションを一時停止してスキップを確認し\nもう一度Tabでスキップします。
+The Menu button pauses the animation and offers to skip it\nthe Menu button again skips it.	メニューボタンでアニメーションを一時停止してスキップを確認し\nもう一度メニューボタンでスキップします。
 Paused. Tab skips, Escape resumes.	一時停止。Tabでスキップ、Escapeで再開。
 Paused. The Menu button skips, B resumes.	一時停止。メニューボタンでスキップ、Bで再開。
 Resumed.	再開しました。

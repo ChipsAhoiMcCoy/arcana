@@ -235,6 +235,8 @@ def cmd_check(a):
                 all(p == "{}" for p in PH.findall(en))
             if not numbered and sorted(PH.findall(en)) != sorted(PH.findall(tr)) and not (en == "{month} {day}{th}" and set(PH.findall(tr)) <= {"{month}", "{day}", "{th}"} and "{day}" in tr and "{month}" in tr):
                 print(f"{code} {f}:{k}: placeholders differ: {en!r} -> {tr!r}"); bad += 1
+            if "\n" in en and (en.count("\n") != tr.count("\n") or any(not row.strip() for row in tr.split("\n"))):
+                print(f"{code} {f}:{k}: missing, extra or empty row"); bad += 1
             if not tr.strip():
                 print(f"{code} {f}:{k}: empty"); bad += 1
         if stale:

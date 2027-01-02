@@ -1,4 +1,5 @@
 #pragma once
+#include <string_view>
 
 namespace p3a::settings {
 // The mod's options, saved to %LOCALAPPDATA%\Arcana\settings.ini (settings-dev.ini for dev launches), and the
@@ -34,7 +35,8 @@ enum SceneMode { SceneOff, SceneOn, SceneOnce };
 enum WallMode { WallOff, WallMoving, WallContinuous };
 void set(Id id, int value);   // applies it (wall tones, volume) and saves
 
-// The menu: modal while open (the game gets no keys or buttons; the field keeps running).
+// Both menus take the keyboard and controller and hold the field pause while open.
+void open_controls(std::string_view hints);
 void open();
 void close();
 void install();   // loads and applies the file, binds nothing (commands.cpp binds F2), dev route /settings

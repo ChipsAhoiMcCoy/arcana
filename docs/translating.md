@@ -42,6 +42,8 @@ Everything is heard through a screen reader, often at speed, by a player who can
   language has them. Menu names as the game's menus call them.
 - **Short and spoken.** Plain words, short sentences, no abbreviations a screen reader would spell out. Keep each
   line's meaning and nothing more: no added explanation, nothing left out.
+- **Controls.** In F1 hints, each `\n` starts a new menu row. Keep one control and its explanation together
+  on each row. Keep the same number of rows as the English text.
 - **Placeholders.** `{}`, `{sonar}` and every other `{...}` stay as they are, as many as the English has. The `{}` are
   filled in the English order; to put them in another, number them all from 0 in that order: "Use {} on {}?" can
   become "{1}: {0}?" (Agi is `{0}`, all enemies `{1}`). Numbers come from the mod.

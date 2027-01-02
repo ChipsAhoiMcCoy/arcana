@@ -2,8 +2,8 @@ In a place with several floors, the points of interest list and the sonar leave 
 Stairs to another floor	Лестница на другой этаж
 Stairs you walk to another floor of the same place. Four wooden knocks climbing like rungs, from the middle of the stairway.	Лестница, по которой вы идёте на другой этаж того же места. Четыре стука по дереву, поднимающиеся как ступеньки, из середины лестницы.
 Same floor only	Только этот этаж
-Tab pauses the animation and offers to skip it, Tab again skips it.	Tab ставит анимацию на паузу и предлагает её пропустить, повторный Tab пропускает.
-The Menu button pauses the animation and offers to skip it, the Menu button again skips it.	Кнопка Menu ставит анимацию на паузу и предлагает её пропустить, повторное нажатие кнопки Menu пропускает.
+Tab pauses the animation and offers to skip it\nTab again skips it.	Tab ставит анимацию на паузу и предлагает её пропустить\nповторный Tab пропускает.
+The Menu button pauses the animation and offers to skip it\nthe Menu button again skips it.	Кнопка Menu ставит анимацию на паузу и предлагает её пропустить\nповторное нажатие кнопки Menu пропускает.
 Paused. Tab skips, Escape resumes.	Пауза. Tab пропускает, Escape продолжает.
 Paused. The Menu button skips, B resumes.	Пауза. Кнопка Menu пропускает, B продолжает.
 Resumed.	Продолжено.

@@ -6,8 +6,8 @@ Credits. The Menu button twice skips them.	Jenerik. Menu düğmesine iki kez bas
 Credits paused. Tab skips them, Enter resumes.	Jenerik duraklatıldı. Tab geçer, Enter sürdürür.
 Credits paused. The Menu button skips them, A resumes.	Jenerik duraklatıldı. Menu düğmesi geçer, A sürdürür.
 Credits resumed.	Jenerik sürüyor.
-Enter pauses and resumes the credits. Tab, while they are paused, skips them.	Enter jeneriği duraklatır ve sürdürür. Duraklatılmışken Tab geçer.
-A pauses and resumes the credits. The Menu button, while they are paused, skips them.	A jeneriği duraklatır ve sürdürür. Duraklatılmışken Menu düğmesi geçer.
+Enter pauses and resumes the credits\nTab, while they are paused, skips them.	Enter jeneriği duraklatır ve sürdürür\nDuraklatılmışken Tab geçer.
+A pauses and resumes the credits\nThe Menu button, while they are paused, skips them.	A jeneriği duraklatır ve sürdürür\nDuraklatılmışken Menu düğmesi geçer.
 Caution. The game shows violence, bullying and suicide, so please take care and take breaks when you need them. It is fiction: any likeness to real people, groups, events or terms is coincidence.	Dikkat. Oyunda şiddet, zorbalık ve intihar yer alıyor; lütfen kendine dikkat et ve gerektiğinde ara ver. Bu bir kurgudur: gerçek kişiler, gruplar, olaylar veya terimlerle her türlü benzerlik tesadüftür.
 Photosensitivity warning. The game has flashing screens and bright effects. Rarely, strong or flashing light or a TV screen can cause brief muscle cramps, loss of consciousness or other symptoms in some people. If that has ever happened to you, ask your doctor before playing. If it happens while you play, stop right away and get medical help.	Işığa duyarlılık uyarısı. Oyunda yanıp sönen ekranlar ve parlak efektler var. Nadiren, güçlü ya da yanıp sönen ışık veya bir TV ekranı bazı kişilerde kısa kas kasılmalarına, bilinç kaybına ya da başka belirtilere yol açabilir. Bu daha önce başına geldiyse oynamadan önce doktoruna danış. Oynarken olursa hemen bırak ve tıbbi yardım al.
 Atlus	Atlus
@@ -28,7 +28,7 @@ Contract.	Sözleşme.
 First name	Ad
 Last name	Soyad
 Type it, then press Enter.	Yaz, sonra Enter'a bas.
-D-pad chooses a key, A types it, B erases, Y capitals, X reads the name, Start confirms. B with nothing typed closes.	Yön tuşları bir tuş seçer, A onu yazar, B siler, Y büyük harf, X adı okur, Start onaylar. Hiçbir şey yazılmamışken B kapatır.
+D-pad chooses a key\nA types it\nB erases\nY capitals\nX reads the name\nStart confirms\nB with nothing typed closes.	Yön tuşları bir tuş seçer\nA onu yazar\nB siler\nY büyük harf\nX adı okur\nStart onaylar\nHiçbir şey yazılmamışken B kapatır.
 space	boşluk
 capital	büyük
 dash	kısa çizgi
@@ -45,8 +45,8 @@ blank	boş
 Both names are needed first.	Önce iki ad da gerekli.
 Any key continues.	Herhangi bir tuş devam eder.
 Any button continues.	Herhangi bir düğme devam eder.
-Up and down choose a name or Done. Enter retypes a name, or signs on Done.	Yukarı ve aşağı bir ad ya da Tamam'ı seçer. Enter bir adı yeniden yazdırır ya da Tamam'da imzalar.
-Up and down choose a name or Done. A retypes a name, or signs on Done.	Yukarı ve aşağı bir ad ya da Tamam'ı seçer. A bir adı yeniden yazdırır ya da Tamam'da imzalar.
+Up and down choose a name or Done\nEnter retypes a name, or signs on Done.	Yukarı ve aşağı bir ad ya da Tamam'ı seçer\nEnter bir adı yeniden yazdırır ya da Tamam'da imzalar.
+Up and down choose a name or Done\nA retypes a name, or signs on Done.	Yukarı ve aşağı bir ad ya da Tamam'ı seçer\nA bir adı yeniden yazdırır ya da Tamam'da imzalar.
 Save game	Oyunu kaydet
 Load game	Oyun yükle
 Choose the save data to carry over	Aktarılacak kayıt verisini seç
@@ -107,8 +107,8 @@ Movie paused. Tab skips it, Enter resumes.	Video duraklatıldı. Tab geçer, Ent
 Movie paused. The Menu button skips it, A resumes.	Video duraklatıldı. Menu düğmesi geçer, A sürdürür.
 Resumed	Sürüyor
 Credits	Jenerik
-Enter pauses and resumes the movie. Tab, while it is paused, skips it.	Enter videoyu duraklatır ve sürdürür. Duraklatılmışken Tab geçer.
-A pauses and resumes the movie. The Menu button, while it is paused, skips it.	A videoyu duraklatır ve sürdürür. Duraklatılmışken Menu düğmesi geçer.
+Enter pauses and resumes the movie\nTab, while it is paused, skips it.	Enter videoyu duraklatır ve sürdürür\nDuraklatılmışken Tab geçer.
+A pauses and resumes the movie\nThe Menu button, while it is paused, skips it.	A videoyu duraklatır ve sürdürür\nDuraklatılmışken Menu düğmesi geçer.
 Any key skips the movie.	Herhangi bir tuş videoyu geçer.
 Any button skips the movie.	Herhangi bir düğme videoyu geçer.
 Movie playing. Enter pauses, Tab twice skips it.	Video oynuyor. Enter duraklatır, Tab'a iki kez basmak geçer.
@@ -120,10 +120,10 @@ Paulownia Mall	Paulownia Alışveriş Merkezi
 Port Island Station	Liman Adası İstasyonu
 Iwatodai Station Strip Mall	Iwatodai İstasyonu Alışveriş Caddesi
 Naganaki Shrine	Naganaki Mabedi
-Up and down arrows choose, Space goes, Tab zooms the map, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk gider, Tab haritayı yakınlaştırır, Escape kapatır.
-Up and down choose, A goes, Y zooms the map, B closes.	Yukarı ve aşağı seçer, A gider, Y haritayı yakınlaştırır, B kapatır.
-Up and down arrows choose, Space goes, F town info, Escape back to the map.	Yukarı ve aşağı ok tuşları seçer, Boşluk gider, F şehir bilgisi, Escape haritaya döner.
-Up and down choose, A goes, X town info, B back to the map.	Yukarı ve aşağı seçer, A gider, X şehir bilgisi, B haritaya döner.
+Up and down arrows choose\nSpace goes\nTab zooms the map\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk gider\nTab haritayı yakınlaştırır\nEscape kapatır.
+Up and down choose\nA goes\nY zooms the map\nB closes.	Yukarı ve aşağı seçer\nA gider\nY haritayı yakınlaştırır\nB kapatır.
+Up and down arrows choose\nSpace goes\nF town info\nEscape back to the map.	Yukarı ve aşağı ok tuşları seçer\nBoşluk gider\nF şehir bilgisi\nEscape haritaya döner.
+Up and down choose\nA goes\nX town info\nB back to the map.	Yukarı ve aşağı seçer\nA gider\nX şehir bilgisi\nB haritaya döner.
 Mail	Mesajlar
 new	yeni
 heart	kalp
@@ -154,17 +154,17 @@ house	ev
 dog face	köpek yüzü
 cat face	kedi yüzü
 No messages	Mesaj yok
-Up and down arrows choose, Space reads, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk okur, Escape kapatır.
-Up and down choose, A reads, B closes.	Yukarı ve aşağı seçer, A okur, B kapatır.
-Space replies when the text takes a reply, otherwise goes back; Escape goes back.	Mesaj yanıt alıyorsa Boşluk yanıtlar, yoksa geri döner; Escape geri döner.
-A replies when the text takes a reply, otherwise goes back; B goes back.	Mesaj yanıt alıyorsa A yanıtlar, yoksa geri döner; B geri döner.
+Up and down arrows choose\nSpace reads\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk okur\nEscape kapatır.
+Up and down choose\nA reads\nB closes.	Yukarı ve aşağı seçer\nA okur\nB kapatır.
+Space replies when the text takes a reply, otherwise goes back\nEscape goes back.	Mesaj yanıt alıyorsa Boşluk yanıtlar, yoksa geri döner\nEscape geri döner.
+A replies when the text takes a reply, otherwise goes back\nB goes back.	Mesaj yanıt alıyorsa A yanıtlar, yoksa geri döner\nB geri döner.
 Where should I go?	Nereye gitmeliyim?
 Area map	Bölge haritası
 No shortcuts found yet. Find the stairs, a teleporter or a return device to travel to it from here.	Henüz kısayol bulunmadı. Buradan oraya gitmek için merdivenleri, bir ışınlayıcıyı ya da bir dönüş cihazını bul.
-Tab zooms, Escape closes.	Tab yakınlaştırır, Escape kapatır.
-Y zooms, B closes.	Y yakınlaştırır, B kapatır.
-Up and down arrows choose, Space opens its entrances, F town info, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk girişlerini açar, F şehir bilgisi, Escape kapatır.
-The D-pad goes through the list, the stick moves on the map, A opens its entrances, X town info, B closes.	Yön tuşları listede gezer, çubuk haritada hareket eder, A girişlerini açar, X şehir bilgisi, B kapatır.
+Tab zooms\nEscape closes.	Tab yakınlaştırır\nEscape kapatır.
+Y zooms\nB closes.	Y yakınlaştırır\nB kapatır.
+Up and down arrows choose\nSpace opens its entrances\nF town info\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk girişlerini açar\nF şehir bilgisi\nEscape kapatır.
+The D-pad goes through the list\nthe stick moves on the map\nA opens its entrances\nX town info\nB closes.	Yön tuşları listede gezer\nçubuk haritada hareket eder\nA girişlerini açar\nX şehir bilgisi\nB kapatır.
 Academics	Akademik
 Charm	Cazibe
 Courage	Cesaret
@@ -175,8 +175,8 @@ A continues.	A devam eder.
 Space skips to the choices.	Boşluk seçeneklere atlar.
 A skips to the choices.	A seçeneklere atlar.
 Game Over	Oyun Bitti
-The up and down arrows go through the results, Space continues.	Yukarı ve aşağı ok tuşları sonuçlarda gezer, Boşluk devam eder.
-Up and down go through the results, A continues.	Yukarı ve aşağı sonuçlarda gezer, A devam eder.
+The up and down arrows go through the results\nSpace continues.	Yukarı ve aşağı ok tuşları sonuçlarda gezer\nBoşluk devam eder.
+Up and down go through the results\nA continues.	Yukarı ve aşağı sonuçlarda gezer\nA devam eder.
 Battle	Savaş
 HP	HP
 SP	SP
@@ -192,8 +192,8 @@ Choose target	Hedef seç
 all enemies	tüm düşmanlar
 all allies	tüm müttefikler
 everyone	herkes
-Space to confirm, Escape to cancel.	Onaylamak için Boşluk, iptal için Escape.
-A to confirm, B to cancel.	Onaylamak için A, iptal için B.
+Space to confirm\nEscape to cancel.	Onaylamak için Boşluk\niptal için Escape.
+A to confirm\nB to cancel.	Onaylamak için A\niptal için B.
 Slash	Kesik
 Strike	Vuruş
 Pierce	Delme
@@ -292,25 +292,25 @@ Learned	Öğrenildi
 Escape goes back.	Escape geri döner.
 B goes back.	B geri döner.
 Empty slot	Boş yuva
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Boşluk öğrenir. Birini unutman istendiğinde ok tuşları yuvalar arasında gezer, dörderli iki sütun; Escape geri döner.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	A öğrenir. Birini unutman istendiğinde yön tuşları yuvalar arasında gezer, dörderli iki sütun; B geri döner.
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; up from the top row is the new skill, where Space gives it up.	Boşluk öğrenir. Birini unutman istendiğinde ok tuşları yuvalar arasında gezer, dörderli iki sütun; en üst sıranın üstünde yeni yetenek vardır, orada Boşluk ondan vazgeçer.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; up from the top row is the new skill, where A gives it up.	A öğrenir. Birini unutman istendiğinde yön tuşları yuvalar arasında gezer, dörderli iki sütun; en üst sıranın üstünde yeni yetenek vardır, orada A ondan vazgeçer.
-Q and E switch Persona, Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Q ve E Persona değiştirir, Boşluk öğrenir. Birini unutman istendiğinde ok tuşları yuvalar arasında gezer, dörderli iki sütun; Escape geri döner.
-LB and RB switch Persona, A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	LB ve RB Persona değiştirir, A öğrenir. Birini unutman istendiğinde yön tuşları yuvalar arasında gezer, dörderli iki sütun; B geri döner.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Boşluk öğrenir\nBirini unutman istendiğinde ok tuşları yuvalar arasında gezer, dörderli iki sütun\nEscape geri döner.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	A öğrenir\nBirini unutman istendiğinde yön tuşları yuvalar arasında gezer, dörderli iki sütun\nB geri döner.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nup from the top row is the new skill, where Space gives it up.	Boşluk öğrenir\nBirini unutman istendiğinde ok tuşları yuvalar arasında gezer, dörderli iki sütun\nen üst sıranın üstünde yeni yetenek vardır, orada Boşluk ondan vazgeçer.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nup from the top row is the new skill, where A gives it up.	A öğrenir\nBirini unutman istendiğinde yön tuşları yuvalar arasında gezer, dörderli iki sütun\nen üst sıranın üstünde yeni yetenek vardır, orada A ondan vazgeçer.
+Q and E switch Persona\nSpace learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Q ve E Persona değiştirir\nBoşluk öğrenir\nBirini unutman istendiğinde ok tuşları yuvalar arasında gezer, dörderli iki sütun\nEscape geri döner.
+LB and RB switch Persona\nA learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	LB ve RB Persona değiştirir\nA öğrenir\nBirini unutman istendiğinde yön tuşları yuvalar arasında gezer, dörderli iki sütun\nB geri döner.
 Shuffle Time	Karıştırma Zamanı
-Left and right arrows choose a card, Space takes it.	Sol ve sağ ok tuşları bir kart seçer, Boşluk onu alır.
-Left and right choose a card, A takes it.	Sol ve sağ bir kart seçer, A onu alır.
+Left and right arrows choose a card\nSpace takes it.	Sol ve sağ ok tuşları bir kart seçer\nBoşluk onu alır.
+Left and right choose a card\nA takes it.	Sol ve sağ bir kart seçer\nA onu alır.
 choose	seçilecek:
 Arcana Burst	Arkana Yağmuru
 Persona overstock. Choose a Persona to release	Persona fazlası. Serbest bırakılacak bir Persona seç
 Gain	Kazanılan
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space releases it, Escape back to the list.	Yukarı ve aşağı ok tuşları satırlarda gezer, Tab ve Shift Tab bölümler arasında atlar, Q ve E Persona değiştirir, Boşluk onu serbest bırakır, Escape listeye döner.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A releases it, B back to the list.	Yukarı ve aşağı satırlarda gezer, RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, A onu serbest bırakır, B listeye döner.
-Up and down arrows choose a Persona, Space releases it, F shows its stats.	Yukarı ve aşağı ok tuşları bir Persona seçer, Boşluk onu serbest bırakır, F istatistiklerini gösterir.
-Up and down choose a Persona, A releases it, X shows its stats.	Yukarı ve aşağı bir Persona seçer, A onu serbest bırakır, X istatistiklerini gösterir.
-Space confirms, Q and E change Persona, F Persona stats, Escape back.	Boşluk onaylar, Q ve E Persona değiştirir, F Persona istatistikleri, Escape geri.
-A confirms, LB and RB change Persona, X Persona stats, B back.	A onaylar, LB ve RB Persona değiştirir, X Persona istatistikleri, B geri.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace releases it\nEscape back to the list.	Yukarı ve aşağı ok tuşları satırlarda gezer\nTab ve Shift Tab bölümler arasında atlar\nQ ve E Persona değiştirir\nBoşluk onu serbest bırakır\nEscape listeye döner.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA releases it\nB back to the list.	Yukarı ve aşağı satırlarda gezer\nRT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nA onu serbest bırakır\nB listeye döner.
+Up and down arrows choose a Persona\nSpace releases it\nF shows its stats.	Yukarı ve aşağı ok tuşları bir Persona seçer\nBoşluk onu serbest bırakır\nF istatistiklerini gösterir.
+Up and down choose a Persona\nA releases it\nX shows its stats.	Yukarı ve aşağı bir Persona seçer\nA onu serbest bırakır\nX istatistiklerini gösterir.
+Space confirms\nQ and E change Persona\nF Persona stats\nEscape back.	Boşluk onaylar\nQ ve E Persona değiştirir\nF Persona istatistikleri\nEscape geri.
+A confirms\nLB and RB change Persona\nX Persona stats\nB back.	A onaylar\nLB ve RB Persona değiştirir\nX Persona istatistikleri\nB geri.
 Space attack	Boşluk saldırı
 A attack	A saldırı
 E skills	E yetenekler
@@ -335,20 +335,20 @@ F assist	F destek
 RB assist	RB destek
 A and D or the left and right arrows change target.	A ve D ya da sol ve sağ ok tuşları hedef değiştirir.
 Left and right change target.	Sol ve sağ hedef değiştirir.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E or A and D change target, Escape closes.	Yukarı ve aşağı ok tuşları satırlarda gezer, Tab ve Shift Tab bölümler arasında atlar, Q ve E ya da A ve D hedef değiştirir, Escape kapatır.
-Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Yukarı ve aşağı satırlarda gezer, RT ve LT bölümler arasında atlar, LB ve RB hedef değiştirir, B kapatır.
-Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Sol ve sağ ok tuşları bir hedef seçer, Boşluk onaylar, Q onu analiz eder, Escape geri.
-Left and right choose a target, A confirms, LB analyzes it, B back.	Sol ve sağ bir hedef seçer, A onaylar, LB onu analiz eder, B geri.
-Left and right arrows choose, Space uses it, F personality, Escape back.	Sol ve sağ ok tuşları seçer, Boşluk onu kullanır, F kişilik, Escape geri.
-Left and right choose, A uses it, X personality, B back.	Sol ve sağ seçer, A onu kullanır, X kişilik, B geri.
-Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Sol ve sağ ok tuşları sırayı kimin alacağını seçer, Boşluk sırayı devreder, F Persona istatistikleri, Escape geri.
-Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Sol ve sağ sırayı kimin alacağını seçer, A sırayı devreder, X Persona istatistikleri, B geri.
-Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Yukarı ve aşağı ok tuşları herkeste gezer, Boşluk bir düşmanı analiz eder ya da bir üyenin durumunu açar, Escape geri.
-Up and down go through everyone, A analyzes a foe or opens a member's status, B back.	Yukarı ve aşağı herkeste gezer, A bir düşmanı analiz eder ya da bir üyenin durumunu açar, B geri.
-Space to attack, Escape to hold back.	Saldırmak için Boşluk, geri durmak için Escape.
-A to attack, B to hold back.	Saldırmak için A, geri durmak için B.
-Space to guard, Escape to cancel.	Korunmak için Boşluk, iptal için Escape.
-A to guard, B to cancel.	Korunmak için A, iptal için B.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E or A and D change target\nEscape closes.	Yukarı ve aşağı ok tuşları satırlarda gezer\nTab ve Shift Tab bölümler arasında atlar\nQ ve E ya da A ve D hedef değiştirir\nEscape kapatır.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB change target\nB closes.	Yukarı ve aşağı satırlarda gezer\nRT ve LT bölümler arasında atlar\nLB ve RB hedef değiştirir\nB kapatır.
+Left and right arrows choose a target\nSpace confirms\nQ analyzes it\nEscape back.	Sol ve sağ ok tuşları bir hedef seçer\nBoşluk onaylar\nQ onu analiz eder\nEscape geri.
+Left and right choose a target\nA confirms\nLB analyzes it\nB back.	Sol ve sağ bir hedef seçer\nA onaylar\nLB onu analiz eder\nB geri.
+Left and right arrows choose\nSpace uses it\nF personality\nEscape back.	Sol ve sağ ok tuşları seçer\nBoşluk onu kullanır\nF kişilik\nEscape geri.
+Left and right choose\nA uses it\nX personality\nB back.	Sol ve sağ seçer\nA onu kullanır\nX kişilik\nB geri.
+Left and right arrows choose who takes the turn\nSpace passes it\nF Persona stats\nEscape back.	Sol ve sağ ok tuşları sırayı kimin alacağını seçer\nBoşluk sırayı devreder\nF Persona istatistikleri\nEscape geri.
+Left and right choose who takes the turn\nA passes it\nX Persona stats\nB back.	Sol ve sağ sırayı kimin alacağını seçer\nA sırayı devreder\nX Persona istatistikleri\nB geri.
+Up and down arrows go through everyone\nSpace analyzes a foe or opens a member's status\nEscape back.	Yukarı ve aşağı ok tuşları herkeste gezer\nBoşluk bir düşmanı analiz eder ya da bir üyenin durumunu açar\nEscape geri.
+Up and down go through everyone\nA analyzes a foe or opens a member's status\nB back.	Yukarı ve aşağı herkeste gezer\nA bir düşmanı analiz eder ya da bir üyenin durumunu açar\nB geri.
+Space to attack\nEscape to hold back.	Saldırmak için Boşluk\ngeri durmak için Escape.
+A to attack\nB to hold back.	Saldırmak için A\ngeri durmak için B.
+Space to guard\nEscape to cancel.	Korunmak için Boşluk\niptal için Escape.
+A to guard\nB to cancel.	Korunmak için A\niptal için B.
 Analyze	Analiz Et
 Arcana	Arkana
 Drops	Düşürdükleri
@@ -426,30 +426,30 @@ Trade Card	Kart Takas Et
 Trade Item	Öğe Takas Et
 needs	gerekli:
 you have	elindeki:
-How many? Up and down change it by one, left and right by ten, Space confirms, Escape back.	Kaç tane? Yukarı ve aşağı birer birer, sol ve sağ onar onar değiştirir, Boşluk onaylar, Escape geri.
-How many? Up and down change it by one, left and right by ten, A confirms, B back.	Kaç tane? Yukarı ve aşağı birer birer, sol ve sağ onar onar değiştirir, A onaylar, B geri.
-Up and down arrows choose, Space buys, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk satın alır, Escape geri.
-Up and down choose, A buys, B back.	Yukarı ve aşağı seçer, A satın alır, B geri.
-Up and down arrows choose, Space buys, Escape leaves.	Yukarı ve aşağı ok tuşları seçer, Boşluk satın alır, Escape çıkar.
-Up and down choose, A buys, B leaves.	Yukarı ve aşağı seçer, A satın alır, B çıkar.
-Up and down arrows choose, Space opens, Escape leaves.	Yukarı ve aşağı ok tuşları seçer, Boşluk açar, Escape çıkar.
-Up and down choose, A opens, B leaves.	Yukarı ve aşağı seçer, A açar, B çıkar.
-Up and down arrows choose, Space buys, Q and E switch member, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk satın alır, Q ve E üye değiştirir, Escape geri.
-Up and down choose, A buys, LB and RB switch member, B back.	Yukarı ve aşağı seçer, A satın alır, LB ve RB üye değiştirir, B geri.
-Up and down arrows choose, Space sells, Q and E switch category, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk satar, Q ve E kategori değiştirir, Escape geri.
-Up and down choose, A sells, LB and RB switch category, B back.	Yukarı ve aşağı seçer, A satar, LB ve RB kategori değiştirir, B geri.
-Up and down arrows choose, Space trades, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk takas eder, Escape geri.
-Up and down choose, A trades, B back.	Yukarı ve aşağı seçer, A takas eder, B geri.
-Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk birleştirir, F kimin donanabileceğini gösterir, Escape geri.
-Up and down choose, A fuses, X shows who can equip it, B back.	Yukarı ve aşağı seçer, A birleştirir, X kimin donanabileceğini gösterir, B geri.
-Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.	Yukarı ve aşağı ok tuşları seçer, Q ve E onu donanabilecek üyeler arasında geçer, Boşluk birleştirir, F ya da Escape listeye döner.
-Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list.	Yukarı ve aşağı seçer, LB ve RB onu donanabilecek üyeler arasında geçer, A birleştirir, X ya da B listeye döner.
-Up and down arrows choose, Space buys, F or Escape back to the list.	Yukarı ve aşağı ok tuşları seçer, Boşluk satın alır, F ya da Escape listeye döner.
-Up and down choose, A buys, X or B back to the list.	Yukarı ve aşağı seçer, A satın alır, X ya da B listeye döner.
-Up and down arrows choose, Q and E switch member, Space buys, F or Escape back to the list.	Yukarı ve aşağı ok tuşları seçer, Q ve E üye değiştirir, Boşluk satın alır, F ya da Escape listeye döner.
-Up and down choose, LB and RB switch member, A buys, X or B back to the list.	Yukarı ve aşağı seçer, LB ve RB üye değiştirir, A satın alır, X ya da B listeye döner.
-Left and right arrows choose, Space confirms.	Sol ve sağ ok tuşları seçer, Boşluk onaylar.
-Left and right choose, A confirms.	Sol ve sağ seçer, A onaylar.
+How many? Up and down change it by one\nleft and right by ten\nSpace confirms\nEscape back.	Kaç tane? Yukarı ve aşağı birer birer\nsol ve sağ onar onar değiştirir\nBoşluk onaylar\nEscape geri.
+How many? Up and down change it by one\nleft and right by ten\nA confirms\nB back.	Kaç tane? Yukarı ve aşağı birer birer\nsol ve sağ onar onar değiştirir\nA onaylar\nB geri.
+Up and down arrows choose\nSpace buys\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk satın alır\nEscape geri.
+Up and down choose\nA buys\nB back.	Yukarı ve aşağı seçer\nA satın alır\nB geri.
+Up and down arrows choose\nSpace buys\nEscape leaves.	Yukarı ve aşağı ok tuşları seçer\nBoşluk satın alır\nEscape çıkar.
+Up and down choose\nA buys\nB leaves.	Yukarı ve aşağı seçer\nA satın alır\nB çıkar.
+Up and down arrows choose\nSpace opens\nEscape leaves.	Yukarı ve aşağı ok tuşları seçer\nBoşluk açar\nEscape çıkar.
+Up and down choose\nA opens\nB leaves.	Yukarı ve aşağı seçer\nA açar\nB çıkar.
+Up and down arrows choose\nSpace buys\nQ and E switch member\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk satın alır\nQ ve E üye değiştirir\nEscape geri.
+Up and down choose\nA buys\nLB and RB switch member\nB back.	Yukarı ve aşağı seçer\nA satın alır\nLB ve RB üye değiştirir\nB geri.
+Up and down arrows choose\nSpace sells\nQ and E switch category\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk satar\nQ ve E kategori değiştirir\nEscape geri.
+Up and down choose\nA sells\nLB and RB switch category\nB back.	Yukarı ve aşağı seçer\nA satar\nLB ve RB kategori değiştirir\nB geri.
+Up and down arrows choose\nSpace trades\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk takas eder\nEscape geri.
+Up and down choose\nA trades\nB back.	Yukarı ve aşağı seçer\nA takas eder\nB geri.
+Up and down arrows choose\nSpace fuses\nF shows who can equip it\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk birleştirir\nF kimin donanabileceğini gösterir\nEscape geri.
+Up and down choose\nA fuses\nX shows who can equip it\nB back.	Yukarı ve aşağı seçer\nA birleştirir\nX kimin donanabileceğini gösterir\nB geri.
+Up and down arrows choose\nQ and E switch between members who can equip it\nSpace fuses\nF or Escape back to the list.	Yukarı ve aşağı ok tuşları seçer\nQ ve E onu donanabilecek üyeler arasında geçer\nBoşluk birleştirir\nF ya da Escape listeye döner.
+Up and down choose\nLB and RB switch between members who can equip it\nA fuses\nX or B back to the list.	Yukarı ve aşağı seçer\nLB ve RB onu donanabilecek üyeler arasında geçer\nA birleştirir\nX ya da B listeye döner.
+Up and down arrows choose\nSpace buys\nF or Escape back to the list.	Yukarı ve aşağı ok tuşları seçer\nBoşluk satın alır\nF ya da Escape listeye döner.
+Up and down choose\nA buys\nX or B back to the list.	Yukarı ve aşağı seçer\nA satın alır\nX ya da B listeye döner.
+Up and down arrows choose\nQ and E switch member\nSpace buys\nF or Escape back to the list.	Yukarı ve aşağı ok tuşları seçer\nQ ve E üye değiştirir\nBoşluk satın alır\nF ya da Escape listeye döner.
+Up and down choose\nLB and RB switch member\nA buys\nX or B back to the list.	Yukarı ve aşağı seçer\nLB ve RB üye değiştirir\nA satın alır\nX ya da B listeye döner.
+Left and right arrows choose\nSpace confirms.	Sol ve sağ ok tuşları seçer\nBoşluk onaylar.
+Left and right choose\nA confirms.	Sol ve sağ seçer\nA onaylar.
 attack	saldırı
 accuracy	isabet
 defense	savunma
@@ -466,8 +466,8 @@ Daily Life	Günlük Yaşam
 Fusion	Birleştirme
 No message	Mesaj yok
 a key	bir tuş
-Space for yes, C for no.	Evet için Boşluk, hayır için C.
-A for yes, B for no.	Evet için A, hayır için B.
+Space for yes\nC for no.	Evet için Boşluk\nhayır için C.
+A for yes\nB for no.	Evet için A\nhayır için B.
 Thinking	Düşünüyor
 D-pad up	Yön tuşu yukarı
 D-pad down	Yön tuşu aşağı
@@ -494,25 +494,28 @@ Backslash	Ters eğik çizgi
 Right bracket	Sağ köşeli parantez
 Apostrophe	Kesme işareti
 Title screen	Başlık ekranı
-Q and E turn the pages, Space goes on.	Q ve E sayfaları çevirir, Boşluk devam eder.
-LB and RB turn the pages, A goes on.	LB ve RB sayfaları çevirir, A devam eder.
-Conversation keys: Space next, B log, Shift auto, Tab fast-forwards.	Konuşma tuşları: Boşluk sonraki, B kayıt, Shift otomatik, Tab hızlı ileri sarar.
-Conversation keys: A next, L3 log, X auto, Menu button fast-forwards.	Konuşma tuşları: A sonraki, L3 kayıt, X otomatik, Menu düğmesi hızlı ileri sarar.
-Field keys: Space checks and talks, Tab menu, M map, B log, Ctrl messages or attack, Shift dash, hold Alt to walk, H saves.	Alan tuşları: Boşluk inceler ve konuşur, Tab menü, M harita, B kayıt, Ctrl mesajlar ya da saldırı, Shift koşu, yürümek için Alt'ı basılı tut, H kaydeder.
-Field keys: A checks and talks, Y menu, LB map, L3 log, X messages or attack, RT dash, Menu button saves.	Alan tuşları: A inceler ve konuşur, Y menü, LB harita, L3 kayıt, X mesajlar ya da saldırı, RT koşu, Menu düğmesi kaydeder.
-In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.	Tartarus'ta: Y Otomatik İyileştirme, N rehberin Kaçış Yolu gibi destek yetenekleri.
-In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route.	Tartarus'ta: RB Otomatik İyileştirme, View rehberin Kaçış Yolu gibi destek yetenekleri.
-{help.mod} lists the mod's keys, {settings} opens its settings, where Mod keys changes them.	{help.mod} modun tuşlarını listeler, {settings} ayarlarını açar; oradaki Mod tuşları onları değiştirir.
+Q and E turn the pages\nSpace goes on.	Q ve E sayfaları çevirir\nBoşluk devam eder.
+LB and RB turn the pages\nA goes on.	LB ve RB sayfaları çevirir\nA devam eder.
+Conversation keys: Space next\nB log\nShift auto\nTab fast-forwards.	Konuşma tuşları: Boşluk sonraki\nB kayıt\nShift otomatik\nTab hızlı ileri sarar.
+Conversation keys: A next\nL3 log\nX auto\nMenu button fast-forwards.	Konuşma tuşları: A sonraki\nL3 kayıt\nX otomatik\nMenu düğmesi hızlı ileri sarar.
+Field keys: Space checks and talks\nTab menu\nM map\nB log\nCtrl messages or attack\nShift dash\nhold Alt to walk\nH saves.	Alan tuşları: Boşluk inceler ve konuşur\nTab menü\nM harita\nB kayıt\nCtrl mesajlar ya da saldırı\nShift koşu\nyürümek için Alt'ı basılı tut\nH kaydeder.
+Field keys: A checks and talks\nY menu\nLB map\nL3 log\nX messages or attack\nRT dash\nMenu button saves.	Alan tuşları: A inceler ve konuşur\nY menü\nLB harita\nL3 kayıt\nX mesajlar ya da saldırı\nRT koşu\nMenu düğmesi kaydeder.
+In Tartarus: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.	Tartarus'ta: Y Otomatik İyileştirme\nN rehberin Kaçış Yolu gibi destek yetenekleri.
+In Tartarus: RB Auto-Recover\nView the navigator's support skills, such as Escape Route.	Tartarus'ta: RB Otomatik İyileştirme\nView rehberin Kaçış Yolu gibi destek yetenekleri.
+{help.mod} lists the mod's keys\n{settings} opens its settings, where Mod keys changes them.	{help.mod} modun tuşlarını listeler\n{settings} ayarlarını açar; oradaki Mod tuşları onları değiştirir.
 Both triggers and View open the mod's settings; Mod keys there lists the mod's keys.	İki tetik ve View modun ayarlarını açar; oradaki Mod tuşları modun tuşlarını listeler.
+Controls. Up and down to browse, Escape to close.	Kontroller. Gezinmek için yukarı ve aşağı oklar, kapatmak için Escape.
+Controls. D-pad up and down to browse, B to close.	Kontroller. Gezinmek için yön tuşlarında yukarı ve aşağı, kapatmak için B.
+Controls closed	Kontrol listesi kapatıldı
 No keys to tell here.	Burada söylenecek tuş yok.
 Mod keys	Mod tuşları
 Hold both triggers, then	İki tetiği de basılı tut, sonra
-Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it.	Tetikler olmadan, yukarıdan görünüm modunda: sağ çubuk o yöndeki en yakın ilgi noktasını bulur; biri üzerindeyken RT oraya yürür ve onu kullanır.
-{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again.	{nav.walk.period} seçili ilgi noktasına yürür, {nav.use} oraya yürür ve onu kullanır; {poi.nearest} en yakınını, sonra bir sonraki en yakını seçer, {poi.nearest.prev} geri gider; {poi.again} seçili olanı yeniden söyler.
+Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way\nRT while it is on one walks there and uses it.	Tetikler olmadan, yukarıdan görünüm modunda: sağ çubuk o yöndeki en yakın ilgi noktasını bulur\nbiri üzerindeyken RT oraya yürür ve onu kullanır.
+{nav.walk.period} walks to the selected point of interest\n{nav.use} walks there and uses it\n{poi.nearest} selects the nearest one, then the next nearest\n{poi.nearest.prev} goes back\n{poi.again} says the selected one again.	{nav.walk.period} seçili ilgi noktasına yürür\n{nav.use} oraya yürür ve onu kullanır\n{poi.nearest} en yakınını, sonra bir sonraki en yakını seçer\n{poi.nearest.prev} geri gider\n{poi.again} seçili olanı yeniden söyler.
 Mod settings	Mod ayarları
 Mod settings closed	Mod ayarları kapatıldı
-Up and down arrows choose, Tab and Shift+Tab change category, left and right arrows change, Space changes, reads or plays, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Tab ve Shift+Tab kategori değiştirir, sol ve sağ ok tuşları değiştirir, Boşluk değiştirir, okur ya da çalar, Escape kapatır.
-Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Yukarı ve aşağı seçer, LB ve RB kategori değiştirir, sol ve sağ değiştirir, A değiştirir, okur ya da çalar, B kapatır.
+Up and down arrows choose\nTab and Shift+Tab change category\nleft and right arrows change\nSpace changes, reads or plays\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nTab ve Shift+Tab kategori değiştirir\nsol ve sağ ok tuşları değiştirir\nBoşluk değiştirir, okur ya da çalar\nEscape kapatır.
+Up and down choose\nLB and RB change category\nleft and right change\nA changes, reads or plays\nB closes.	Yukarı ve aşağı seçer\nLB ve RB kategori değiştirir\nsol ve sağ değiştirir\nA değiştirir, okur ya da çalar\nB kapatır.
 Exploring	Keşif
 Sonar	Sonar
 Volume	Ses düzeyi
@@ -561,8 +564,8 @@ Press another key, or Escape.	Başka bir tuşa bas ya da Escape.
 moves to	şu tuşa taşındı:
 back on its default	varsayılanına döndü
 already its default	zaten varsayılanı
-Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Yukarı ve aşağı ok tuşları seçer, Enter tuşu değiştirir: ardından yenisine bas. Delete bir tuşu varsayılanına döndürür, Escape ayarlara geri döner.
-Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Yukarı ve aşağı seçer, A tuşu değiştirir: ardından klavyede yenisine bas. X bir tuşu varsayılanına döndürür, B ayarlara geri döner.
+Up and down arrows choose\nEnter changes the key: then press the new one\nDelete puts a key back on its default\nEscape goes back to the settings.	Yukarı ve aşağı ok tuşları seçer\nEnter tuşu değiştirir: ardından yenisine bas\nDelete bir tuşu varsayılanına döndürür\nEscape ayarlara geri döner.
+Up and down choose\nA changes the key: then press the new one on the keyboard\nX puts a key back on its default\nB goes back to the settings.	Yukarı ve aşağı seçer\nA tuşu değiştirir: ardından klavyede yenisine bas\nX bir tuşu varsayılanına döndürür\nB ayarlara geri döner.
 Exit	Çıkış
 A door or a way into another area.	Bir kapı veya başka bir alana geçiş.
 Person	Kişi
@@ -656,20 +659,20 @@ meters	metre
 meter	metre
 less than 1 meter	1 metreden az
 percent	yüzde
-Up and down arrows choose, Space confirms, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk onaylar, Escape geri.
-Up and down choose, A confirms, B back.	Yukarı ve aşağı seçer, A onaylar, B geri.
-Up and down arrows choose, Q and E switch tabs, Space opens, Escape back.	Yukarı ve aşağı ok tuşları seçer, Q ve E sekme değiştirir, Boşluk açar, Escape geri.
-Up and down choose, LB and RB switch tabs, A opens, B back.	Yukarı ve aşağı seçer, LB ve RB sekme değiştirir, A açar, B geri.
-Up and down arrows choose, Space confirms.	Yukarı ve aşağı ok tuşları seçer, Boşluk onaylar.
-Up and down choose, A confirms.	Yukarı ve aşağı seçer, A onaylar.
+Up and down arrows choose\nSpace confirms\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk onaylar\nEscape geri.
+Up and down choose\nA confirms\nB back.	Yukarı ve aşağı seçer\nA onaylar\nB geri.
+Up and down arrows choose\nQ and E switch tabs\nSpace opens\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nQ ve E sekme değiştirir\nBoşluk açar\nEscape geri.
+Up and down choose\nLB and RB switch tabs\nA opens\nB back.	Yukarı ve aşağı seçer\nLB ve RB sekme değiştirir\nA açar\nB geri.
+Up and down arrows choose\nSpace confirms.	Yukarı ve aşağı ok tuşları seçer\nBoşluk onaylar.
+Up and down choose\nA confirms.	Yukarı ve aşağı seçer\nA onaylar.
 N shows how other players answered.	N diğer oyuncuların nasıl cevap verdiğini gösterir.
 View shows how other players answered.	View diğer oyuncuların nasıl cevap verdiğini gösterir.
 N what other players did today.	N diğer oyuncuların bugün ne yaptığı.
 View what other players did today.	View diğer oyuncuların bugün ne yaptığı.
-Up and down arrows read the answers, N or Escape closes.	Yukarı ve aşağı ok tuşları cevapları okur, N ya da Escape kapatır.
-Up and down read the answers, View or B closes.	Yukarı ve aşağı cevapları okur, View ya da B kapatır.
-Up and down arrows read, Tab jumps to the next kind of activity, N or Escape closes.	Yukarı ve aşağı ok tuşları okur, Tab bir sonraki etkinlik türüne atlar, N ya da Escape kapatır.
-Up and down read, RT jumps to the next kind of activity, View or B closes.	Yukarı ve aşağı okur, RT bir sonraki etkinlik türüne atlar, View ya da B kapatır.
+Up and down arrows read the answers\nN or Escape closes.	Yukarı ve aşağı ok tuşları cevapları okur\nN ya da Escape kapatır.
+Up and down read the answers\nView or B closes.	Yukarı ve aşağı cevapları okur\nView ya da B kapatır.
+Up and down arrows read\nTab jumps to the next kind of activity\nN or Escape closes.	Yukarı ve aşağı ok tuşları okur\nTab bir sonraki etkinlik türüne atlar\nN ya da Escape kapatır.
+Up and down read\nRT jumps to the next kind of activity\nView or B closes.	Yukarı ve aşağı okur\nRT bir sonraki etkinlik türüne atlar\nView ya da B kapatır.
 Other players' answers	Diğer oyuncuların cevapları
 What other players did today	Diğer oyuncuların bugün yaptıkları
 Getting other players' data.	Diğer oyuncuların verileri alınıyor.
@@ -677,8 +680,8 @@ Other players' data could not be fetched.	Diğer oyuncuların verileri alınamad
 {}, {} percent	{}, yüzde {}
 Daily life	Günlük yaşam
 Tartarus	Tartarus
-Up and down arrows choose, Space opens, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk açar, Escape kapatır.
-Up and down choose, A opens, B closes.	Yukarı ve aşağı seçer, A açar, B kapatır.
+Up and down arrows choose\nSpace opens\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk açar\nEscape kapatır.
+Up and down choose\nA opens\nB closes.	Yukarı ve aşağı seçer\nA açar\nB kapatır.
 Go to	Git
 Talk	Konuş
 Listen	Dinle
@@ -757,8 +760,8 @@ Choose the second Persona.	İkinci Personayı seç.
 Fusion Search. Choose a Persona to fuse.	Birleştirme Arama. Birleştirilecek bir Persona seç.
 from	malzemeler:
 and	ve
-Space confirms, Q and E sort, Escape back.	Boşluk onaylar, Q ve E sıralar, Escape geri.
-A confirms, LB and RB sort, B back.	A onaylar, LB ve RB sıralar, B geri.
+Space confirms\nQ and E sort\nEscape back.	Boşluk onaylar\nQ ve E sıralar\nEscape geri.
+A confirms\nLB and RB sort\nB back.	A onaylar\nLB ve RB sıralar\nB geri.
 No Persona can be fused.	Birleştirilebilecek Persona yok.
 Special Fusion. Choose a Persona to fuse.	Özel Birleştirme. Birleştirilecek bir Persona seç.
 ready to fuse	birleştirmeye hazır
@@ -766,22 +769,22 @@ Compendium. Select a Persona.	Derleme. Bir Persona seç.
 Who shall you register?	Kimi kaydedeceksin?
 Register this Persona?	Bu Persona kaydedilsin mi?
 Summon this Persona?	Bu Persona çağrılsın mı?
-Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.	Boşluk onu kaydeder, Page Down ve Page Up bölümler arasında atlar, Q ve E Persona değiştirir, F yetenekler ve yatkınlıklar, Tab kayıtlı istatistikler, Escape geri.
-A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back.	A onu kaydeder, RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, X yetenekler ve yatkınlıklar, Y kayıtlı istatistikler, B geri.
-Up and down arrows choose, Space opens its status, Tab marks it, F registers the marked ones or all, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk durumunu açar, Tab onu işaretler, F işaretlileri ya da hepsini kaydeder, Escape geri.
-Up and down choose, A opens its status, Y marks it, X registers the marked ones or all, B back.	Yukarı ve aşağı seçer, A durumunu açar, Y onu işaretler, X işaretlileri ya da hepsini kaydeder, B geri.
-Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Boşluk çağırır, Tab ve Shift Tab bölümler arasında atlar, Q ve E Persona değiştirir, F yetenekler ve yatkınlıklar, Escape geri.
-A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	A çağırır, RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, X yetenekler ve yatkınlıklar, B geri.
-Tab and Shift Tab jump between sections, Space continues.	Tab ve Shift Tab bölümler arasında atlar, Boşluk devam eder.
-RT and LT jump between sections, A continues.	RT ve LT bölümler arasında atlar, A devam eder.
-Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk sayfasını açar, Q ve E sıralar, Tab yalnızca kayıtlılar, F kilit, Escape geri.
-Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back.	Yukarı ve aşağı seçer, A sayfasını açar, LB ve RB sıralar, Y yalnızca kayıtlılar, X kilit, B geri.
+Space registers it\nPage Down and Page Up jump between sections\nQ and E switch Persona\nF skills and affinities\nTab registered stats\nEscape back.	Boşluk onu kaydeder\nPage Down ve Page Up bölümler arasında atlar\nQ ve E Persona değiştirir\nF yetenekler ve yatkınlıklar\nTab kayıtlı istatistikler\nEscape geri.
+A registers it\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nY registered stats\nB back.	A onu kaydeder\nRT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nX yetenekler ve yatkınlıklar\nY kayıtlı istatistikler\nB geri.
+Up and down arrows choose\nSpace opens its status\nTab marks it\nF registers the marked ones or all\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk durumunu açar\nTab onu işaretler\nF işaretlileri ya da hepsini kaydeder\nEscape geri.
+Up and down choose\nA opens its status\nY marks it\nX registers the marked ones or all\nB back.	Yukarı ve aşağı seçer\nA durumunu açar\nY onu işaretler\nX işaretlileri ya da hepsini kaydeder\nB geri.
+Space summons\nTab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Boşluk çağırır\nTab ve Shift Tab bölümler arasında atlar\nQ ve E Persona değiştirir\nF yetenekler ve yatkınlıklar\nEscape geri.
+A summons\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	A çağırır\nRT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nX yetenekler ve yatkınlıklar\nB geri.
+Tab and Shift Tab jump between sections\nSpace continues.	Tab ve Shift Tab bölümler arasında atlar\nBoşluk devam eder.
+RT and LT jump between sections\nA continues.	RT ve LT bölümler arasında atlar\nA devam eder.
+Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk sayfasını açar\nQ ve E sıralar\nTab yalnızca kayıtlılar\nF kilit\nEscape geri.
+Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nB back.	Yukarı ve aşağı seçer\nA sayfasını açar\nLB ve RB sıralar\nY yalnızca kayıtlılar\nX kilit\nB geri.
 makes	sonuç:
 cannot fuse	birleştirilemez
 above your level	seviyenin üstünde
 already in your stock	zaten elinde
-Space confirms, F Persona stats, Escape back.	Boşluk onaylar, F Persona istatistikleri, Escape geri.
-A confirms, X Persona stats, B back.	A onaylar, X Persona istatistikleri, B geri.
+Space confirms\nF Persona stats\nEscape back.	Boşluk onaylar\nF Persona istatistikleri\nEscape geri.
+A confirms\nX Persona stats\nB back.	A onaylar\nX Persona istatistikleri\nB geri.
 equipped	donanılmış
 Result	Sonuç
 Material	Malzeme
@@ -801,23 +804,23 @@ picks	seçim
 Inherits	Aktarılanlar
 not chosen	seçilmedi
 Fusing.	Birleştiriliyor.
-Up and down arrows move, Space takes a skill or puts it back, Escape back.	Yukarı ve aşağı ok tuşları gezer, Boşluk bir yeteneği alır ya da geri koyar, Escape geri.
-Up and down move, A takes a skill or puts it back, B back.	Yukarı ve aşağı gezer, A bir yeteneği alır ya da geri koyar, B geri.
-Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.	Boşluk birleştirir, Tab ve Shift Tab bölümler arasında atlar, Q ve E sonuç ve malzemeleri arasında sayfa çevirir, F yetenekler ve yatkınlıklar, Escape geri.
-A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back.	A birleştirir, RT ve LT bölümler arasında atlar, LB ve RB sonuç ve malzemeleri arasında sayfa çevirir, X yetenekler ve yatkınlıklar, B geri.
+Up and down arrows move\nSpace takes a skill or puts it back\nEscape back.	Yukarı ve aşağı ok tuşları gezer\nBoşluk bir yeteneği alır ya da geri koyar\nEscape geri.
+Up and down move\nA takes a skill or puts it back\nB back.	Yukarı ve aşağı gezer\nA bir yeteneği alır ya da geri koyar\nB geri.
+Space fuses\nTab and Shift Tab jump between sections\nQ and E page through the result and its materials\nF skills and affinities\nEscape back.	Boşluk birleştirir\nTab ve Shift Tab bölümler arasında atlar\nQ ve E sonuç ve malzemeleri arasında sayfa çevirir\nF yetenekler ve yatkınlıklar\nEscape geri.
+A fuses\nRT and LT jump between sections\nLB and RB page through the result and its materials\nX skills and affinities\nB back.	A birleştirir\nRT ve LT bölümler arasında atlar\nLB ve RB sonuç ve malzemeleri arasında sayfa çevirir\nX yetenekler ve yatkınlıklar\nB geri.
 on	açık
 @target:on	hedef
 off	kapalı
 unavailable	kullanılamaz
 This copy of Persona 3 Reload is not the version Arcana was made for, such as the demo or an older update. To keep the game from freezing, menus are not read. Messages and the field still are.	Persona 3 Reload'un bu kopyası, Arcana'nın yapıldığı sürüm değil; örneğin demo ya da daha eski bir güncelleme. Oyunun donmasını önlemek için menüler okunmuyor. Mesajlar ve alan yine okunuyor.
-Up and down arrows choose, Space opens, Escape back. {settings} opens the mod's settings.	Yukarı ve aşağı ok tuşları seçer, Boşluk açar, Escape geri. {settings} modun ayarlarını açar.
-Up and down choose, A opens, B back. Both triggers and View open the mod's settings.	Yukarı ve aşağı seçer, A açar, B geri. İki tetik ve View modun ayarlarını açar.
-Up and down arrows choose, Tab and Shift Tab jump between modes and tracks, Space sets it, F plays or stops a track, E marks or unmarks a favorite, Escape back.	Yukarı ve aşağı ok tuşları seçer, Tab ve Shift Tab modlar ve parçalar arasında atlar, Boşluk onu ayarlar, F bir parçayı çalar ya da durdurur, E bir favoriyi işaretler ya da işaretini kaldırır, Escape geri.
-Up and down choose, RT and LT jump between modes and tracks, A sets it, X plays or stops a track, RB marks or unmarks a favorite, B back.	Yukarı ve aşağı seçer, RT ve LT modlar ve parçalar arasında atlar, A onu ayarlar, X bir parçayı çalar ya da durdurur, RB bir favoriyi işaretler ya da işaretini kaldırır, B geri.
-Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.	Yukarı ve aşağı ok tuşları seçer, Boşluk ya da sol ve sağ ok tuşları çalma listesini açar, H varsayılanları geri yükler, Escape geri. {settings} modun ayarlarını açar.
-Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	Yukarı ve aşağı seçer, A ya da sol ve sağ çalma listesini açar, Menu düğmesi varsayılanları geri yükler, B geri. İki tetik ve View modun ayarlarını açar.
-Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.	Yukarı ve aşağı ok tuşları seçer, sol ve sağ ok tuşları değiştirir, Boşluk değişiklikleri kaydeder, H varsayılanları geri yükler, Escape geri. {settings} modun ayarlarını açar.
-Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	Yukarı ve aşağı seçer, sol ve sağ değiştirir, A değişiklikleri kaydeder, Menu düğmesi varsayılanları geri yükler, B geri. İki tetik ve View modun ayarlarını açar.
+Up and down arrows choose\nSpace opens\nEscape back\n{settings} opens the mod's settings.	Yukarı ve aşağı ok tuşları seçer\nBoşluk açar\nEscape geri\n{settings} modun ayarlarını açar.
+Up and down choose\nA opens\nB back\nBoth triggers and View open the mod's settings.	Yukarı ve aşağı seçer\nA açar\nB geri\nİki tetik ve View modun ayarlarını açar.
+Up and down arrows choose\nTab and Shift Tab jump between modes and tracks\nSpace sets it\nF plays or stops a track\nE marks or unmarks a favorite\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nTab ve Shift Tab modlar ve parçalar arasında atlar\nBoşluk onu ayarlar\nF bir parçayı çalar ya da durdurur\nE bir favoriyi işaretler ya da işaretini kaldırır\nEscape geri.
+Up and down choose\nRT and LT jump between modes and tracks\nA sets it\nX plays or stops a track\nRB marks or unmarks a favorite\nB back.	Yukarı ve aşağı seçer\nRT ve LT modlar ve parçalar arasında atlar\nA onu ayarlar\nX bir parçayı çalar ya da durdurur\nRB bir favoriyi işaretler ya da işaretini kaldırır\nB geri.
+Up and down arrows choose\nSpace or the left and right arrows open the playlist\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	Yukarı ve aşağı ok tuşları seçer\nBoşluk ya da sol ve sağ ok tuşları çalma listesini açar\nH varsayılanları geri yükler\nEscape geri\n{settings} modun ayarlarını açar.
+Up and down choose\nA or left and right open the playlist\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	Yukarı ve aşağı seçer\nA ya da sol ve sağ çalma listesini açar\nMenu düğmesi varsayılanları geri yükler\nB geri\nİki tetik ve View modun ayarlarını açar.
+Up and down arrows choose\nleft and right arrows change\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	Yukarı ve aşağı ok tuşları seçer\nsol ve sağ ok tuşları değiştirir\nBoşluk değişiklikleri kaydeder\nH varsayılanları geri yükler\nEscape geri\n{settings} modun ayarlarını açar.
+Up and down choose\nleft and right change\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	Yukarı ve aşağı seçer\nsol ve sağ değiştirir\nA değişiklikleri kaydeder\nMenu düğmesi varsayılanları geri yükler\nB geri\nİki tetik ve View modun ayarlarını açar.
 key code	tuş kodu
 Playlist	Çalma listesi
 Modes	Modlar
@@ -864,35 +867,35 @@ Number	Numara
 found	bulundu
 discontinued	sonlandırıldı
 searching	aranıyor
-Up and down arrows choose, Space accepts or reports, F info, X sorts, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk kabul eder ya da bildirir, F bilgi, X sıralar, Escape kapatır.
-Up and down choose, A accepts or reports, X info, RT sorts, B closes.	Yukarı ve aşağı seçer, A kabul eder ya da bildirir, X bilgi, RT sıralar, B kapatır.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips the one shown, Escape back.	Tab ve Shift Tab bölümler arasında atlar, Q ve E Persona değiştirir, Boşluk gösterileni donanır, Escape geri.
-RT and LT jump between sections, LB and RB switch Persona, A equips the one shown, B back.	RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, A gösterileni donanır, B geri.
-Tab and Shift Tab jump between sections, Q and E switch member, Escape back.	Tab ve Shift Tab bölümler arasında atlar, Q ve E üye değiştirir, Escape geri.
-RT and LT jump between sections, LB and RB switch member, B back.	RT ve LT bölümler arasında atlar, LB ve RB üye değiştirir, B geri.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, Escape closes Persona status.	Yukarı ve aşağı ok tuşları satırlarda gezer, Tab ve Shift Tab bölümler arasında atlar, Q ve E üye değiştirir, Escape Persona durumunu kapatır.
-Up and down go through the lines, LB and RB switch member, B closes Persona status.	Yukarı ve aşağı satırlarda gezer, LB ve RB üye değiştirir, B Persona durumunu kapatır.
+Up and down arrows choose\nSpace accepts or reports\nF info\nX sorts\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk kabul eder ya da bildirir\nF bilgi\nX sıralar\nEscape kapatır.
+Up and down choose\nA accepts or reports\nX info\nRT sorts\nB closes.	Yukarı ve aşağı seçer\nA kabul eder ya da bildirir\nX bilgi\nRT sıralar\nB kapatır.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips the one shown\nEscape back.	Tab ve Shift Tab bölümler arasında atlar\nQ ve E Persona değiştirir\nBoşluk gösterileni donanır\nEscape geri.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips the one shown\nB back.	RT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nA gösterileni donanır\nB geri.
+Tab and Shift Tab jump between sections\nQ and E switch member\nEscape back.	Tab ve Shift Tab bölümler arasında atlar\nQ ve E üye değiştirir\nEscape geri.
+RT and LT jump between sections\nLB and RB switch member\nB back.	RT ve LT bölümler arasında atlar\nLB ve RB üye değiştirir\nB geri.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nEscape closes Persona status.	Yukarı ve aşağı ok tuşları satırlarda gezer\nTab ve Shift Tab bölümler arasında atlar\nQ ve E üye değiştirir\nEscape Persona durumunu kapatır.
+Up and down go through the lines\nLB and RB switch member\nB closes Persona status.	Yukarı ve aşağı satırlarda gezer\nLB ve RB üye değiştirir\nB Persona durumunu kapatır.
 Tab or C stops Rush.	Tab ya da C Acele'yi durdurur.
 The Menu button or B stops Rush.	Menu düğmesi ya da B Acele'yi durdurur.
-Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Tab ve Shift Tab bölümler arasında atlar, Q ve E Persona değiştirir, F yetenekler ve yatkınlıklar, Escape geri.
-RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, X yetenekler ve yatkınlıklar, B geri.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Tab ve Shift Tab bölümler arasında atlar\nQ ve E Persona değiştirir\nF yetenekler ve yatkınlıklar\nEscape geri.
+RT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	RT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nX yetenekler ve yatkınlıklar\nB geri.
 Tactics	Taktikler
 Terminal. Where do you want to go?	Terminal. Nereye gitmek istiyorsun?
-Up and down arrows choose, Space travels, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk yolculuk eder, Escape kapatır.
-Up and down choose, A travels, B closes.	Yukarı ve aşağı seçer, A yolculuk eder, B kapatır.
+Up and down arrows choose\nSpace travels\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk yolculuk eder\nEscape kapatır.
+Up and down choose\nA travels\nB closes.	Yukarı ve aşağı seçer\nA yolculuk eder\nB kapatır.
 Entrance	Giriş
 Floor	Kat
 furthest floor reached	ulaşılan en uzak kat
-Up and down arrows choose, Space confirms, Z plays the credits.	Yukarı ve aşağı ok tuşları seçer, Boşluk onaylar, Z jeneriği oynatır.
-Up and down choose, A confirms, LT plays the credits.	Yukarı ve aşağı seçer, A onaylar, LT jeneriği oynatır.
-Up and down arrows switch request, F or Escape back to the list.	Yukarı ve aşağı ok tuşları istek değiştirir, F ya da Escape listeye döner.
-Up and down switch request, X or B back to the list.	Yukarı ve aşağı istek değiştirir, X ya da B listeye döner.
-Up and down arrows switch request, Space accepts, F or Escape back to the list.	Yukarı ve aşağı ok tuşları istek değiştirir, Boşluk kabul eder, F ya da Escape listeye döner.
-Up and down switch request, A accepts, X or B back to the list.	Yukarı ve aşağı istek değiştirir, A kabul eder, X ya da B listeye döner.
-Up and down arrows choose, Space confirms, Escape closes.	Yukarı ve aşağı ok tuşları seçer, Boşluk onaylar, Escape kapatır.
-Up and down choose, A confirms, B closes.	Yukarı ve aşağı seçer, A onaylar, B kapatır.
-Up and down arrows scroll, Space replays the voice, Escape closes.	Yukarı ve aşağı ok tuşları kaydırır, Boşluk sesi yeniden çalar, Escape kapatır.
-Up and down scroll, A replays the voice, B closes.	Yukarı ve aşağı kaydırır, A sesi yeniden çalar, B kapatır.
+Up and down arrows choose\nSpace confirms\nZ plays the credits.	Yukarı ve aşağı ok tuşları seçer\nBoşluk onaylar\nZ jeneriği oynatır.
+Up and down choose\nA confirms\nLT plays the credits.	Yukarı ve aşağı seçer\nA onaylar\nLT jeneriği oynatır.
+Up and down arrows switch request\nF or Escape back to the list.	Yukarı ve aşağı ok tuşları istek değiştirir\nF ya da Escape listeye döner.
+Up and down switch request\nX or B back to the list.	Yukarı ve aşağı istek değiştirir\nX ya da B listeye döner.
+Up and down arrows switch request\nSpace accepts\nF or Escape back to the list.	Yukarı ve aşağı ok tuşları istek değiştirir\nBoşluk kabul eder\nF ya da Escape listeye döner.
+Up and down switch request\nA accepts\nX or B back to the list.	Yukarı ve aşağı istek değiştirir\nA kabul eder\nX ya da B listeye döner.
+Up and down arrows choose\nSpace confirms\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nBoşluk onaylar\nEscape kapatır.
+Up and down choose\nA confirms\nB closes.	Yukarı ve aşağı seçer\nA onaylar\nB kapatır.
+Up and down arrows scroll\nSpace replays the voice\nEscape closes.	Yukarı ve aşağı ok tuşları kaydırır\nBoşluk sesi yeniden çalar\nEscape kapatır.
+Up and down scroll\nA replays the voice\nB closes.	Yukarı ve aşağı kaydırır\nA sesi yeniden çalar\nB kapatır.
 An earlier line, from before this session	Daha önceki bir satır, bu oturumdan önce
 None	Yok
 Shift. Pass the turn to	Değişim. Sırayı devret:
@@ -902,36 +905,36 @@ Swords	Kılıçlar
 Coins	Sikkeler
 Cups	Kupalar
 Wands	Asalar
-Up and down arrows choose, Q and E switch category, Space uses, Escape back.	Yukarı ve aşağı ok tuşları seçer, Q ve E kategori değiştirir, Boşluk kullanır, Escape geri.
-Up and down choose, LB and RB switch category, A uses, B back.	Yukarı ve aşağı seçer, LB ve RB kategori değiştirir, A kullanır, B geri.
-Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.	Yukarı ve aşağı ok tuşları bir yuva seçer, Boşluk onu değiştirir, Q ve E üye değiştirir, Escape geri.
-Up and down choose a slot, A changes it, LB and RB switch member, B back.	Yukarı ve aşağı bir yuva seçer, A onu değiştirir, LB ve RB üye değiştirir, B geri.
-Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk donanır, Q ve E üye değiştirir, F onu yeniden okur, Escape geri.
-Up and down choose, A equips, LB and RB switch member, X reads it again, B back.	Yukarı ve aşağı seçer, A donanır, LB ve RB üye değiştirir, X onu yeniden okur, B geri.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space on its name equips it, F reads it again, H releases, Escape back.	Yukarı ve aşağı ok tuşları satırlarda gezer, Tab ve Shift Tab bölümler arasında atlar, Q ve E Persona değiştirir, adının üstünde Boşluk onu donanır, F onu yeniden okur, H serbest bırakır, Escape geri.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A on its name equips it, X reads it again, Menu button releases, B back.	Yukarı ve aşağı satırlarda gezer, RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, adının üstünde A onu donanır, X onu yeniden okur, Menu düğmesi serbest bırakır, B geri.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips it, Escape back.	Tab ve Shift Tab bölümler arasında atlar, Q ve E Persona değiştirir, Boşluk onu donanır, Escape geri.
-RT and LT jump between sections, LB and RB switch Persona, A equips it, B back.	RT ve LT bölümler arasında atlar, LB ve RB Persona değiştirir, A onu donanır, B geri.
-Up and down arrows choose, Space opens their page, Q and E tactics, F joins or leaves the party, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk sayfasını açar, Q ve E taktikler, F ekibe katar ya da ekipten çıkarır, Escape geri.
-Up and down choose, A opens their page, LB and RB tactics, X joins or leaves the party, B back.	Yukarı ve aşağı seçer, A sayfasını açar, LB ve RB taktikler, X ekibe katar ya da ekipten çıkarır, B geri.
-Up and down arrows choose, Space changes their tactic, Q and E back to stats, F joins or leaves the party, Escape back.	Yukarı ve aşağı ok tuşları seçer, Boşluk taktiğini değiştirir, Q ve E istatistiklere döner, F ekibe katar ya da ekipten çıkarır, Escape geri.
-Up and down choose, A changes their tactic, LB and RB back to stats, X joins or leaves the party, B back.	Yukarı ve aşağı seçer, A taktiğini değiştirir, LB ve RB istatistiklere döner, X ekibe katar ya da ekipten çıkarır, B geri.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, X Persona status, Z Theurgy, F joins or leaves the party, Escape back.	Yukarı ve aşağı ok tuşları satırlarda gezer, Tab ve Shift Tab bölümler arasında atlar, Q ve E üye değiştirir, X Persona durumu, Z Teürji, F ekibe katar ya da ekipten çıkarır, Escape geri.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch member, X joins or leaves the party, B back.	Yukarı ve aşağı satırlarda gezer, RT ve LT bölümler arasında atlar, LB ve RB üye değiştirir, X ekibe katar ya da ekipten çıkarır, B geri.
-Up and down arrows choose, F info, X sorts, Q and E switch tabs, Escape closes.	Yukarı ve aşağı ok tuşları seçer, F bilgi, X sıralar, Q ve E sekme değiştirir, Escape kapatır.
-Up and down choose, X info, RT sorts, LB and RB switch tabs, B closes.	Yukarı ve aşağı seçer, X bilgi, RT sıralar, LB ve RB sekme değiştirir, B kapatır.
-Up and down arrows choose, F reads it again, X sorts, Q and E switch tabs, Escape closes.	Yukarı ve aşağı ok tuşları seçer, F onu yeniden okur, X sıralar, Q ve E sekme değiştirir, Escape kapatır.
-Up and down choose, X reads it again, RT sorts, LB and RB switch tabs, B closes.	Yukarı ve aşağı seçer, X onu yeniden okur, RT sıralar, LB ve RB sekme değiştirir, B kapatır.
-Up and down arrows choose, F reads it again, X sorts, Escape closes.	Yukarı ve aşağı ok tuşları seçer, F onu yeniden okur, X sıralar, Escape kapatır.
-Up and down choose, X reads it again, RT sorts, B closes.	Yukarı ve aşağı seçer, X onu yeniden okur, RT sıralar, B kapatır.
-Left and right arrows move a day, up and down arrows a week, Q and E change month, F opens the part-time jobs, Escape closes.	Sol ve sağ ok tuşları bir gün, yukarı ve aşağı ok tuşları bir hafta ilerler, Q ve E ay değiştirir, F yarı zamanlı işleri açar, Escape kapatır.
-Left and right move a day, up and down a week, LB and RB change month, X opens the part-time jobs, B closes.	Sol ve sağ bir gün, yukarı ve aşağı bir hafta ilerler, LB ve RB ay değiştirir, X yarı zamanlı işleri açar, B kapatır.
-Up and down arrows go through the jobs, F or Escape closes them.	Yukarı ve aşağı ok tuşları işlerde gezer, F ya da Escape onları kapatır.
-Up and down go through the jobs, X or B closes them.	Yukarı ve aşağı işlerde gezer, X ya da B onları kapatır.
-Up and down arrows choose, Q and E switch link, Escape back.	Yukarı ve aşağı ok tuşları seçer, Q ve E bağ değiştirir, Escape geri.
-Up and down choose, LB and RB switch link, B back.	Yukarı ve aşağı seçer, LB ve RB bağ değiştirir, B geri.
-Left and right arrows choose, Q and E switch character, F personality, Escape back.	Sol ve sağ ok tuşları seçer, Q ve E karakter değiştirir, F kişilik, Escape geri.
-Left and right choose, LB and RB switch character, X personality, B back.	Sol ve sağ seçer, LB ve RB karakter değiştirir, X kişilik, B geri.
+Up and down arrows choose\nQ and E switch category\nSpace uses\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nQ ve E kategori değiştirir\nBoşluk kullanır\nEscape geri.
+Up and down choose\nLB and RB switch category\nA uses\nB back.	Yukarı ve aşağı seçer\nLB ve RB kategori değiştirir\nA kullanır\nB geri.
+Up and down arrows choose a slot\nSpace changes it\nQ and E switch member\nEscape back.	Yukarı ve aşağı ok tuşları bir yuva seçer\nBoşluk onu değiştirir\nQ ve E üye değiştirir\nEscape geri.
+Up and down choose a slot\nA changes it\nLB and RB switch member\nB back.	Yukarı ve aşağı bir yuva seçer\nA onu değiştirir\nLB ve RB üye değiştirir\nB geri.
+Up and down arrows choose\nSpace equips\nQ and E switch member\nF reads it again\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk donanır\nQ ve E üye değiştirir\nF onu yeniden okur\nEscape geri.
+Up and down choose\nA equips\nLB and RB switch member\nX reads it again\nB back.	Yukarı ve aşağı seçer\nA donanır\nLB ve RB üye değiştirir\nX onu yeniden okur\nB geri.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace on its name equips it\nF reads it again\nH releases\nEscape back.	Yukarı ve aşağı ok tuşları satırlarda gezer\nTab ve Shift Tab bölümler arasında atlar\nQ ve E Persona değiştirir\nadının üstünde Boşluk onu donanır\nF onu yeniden okur\nH serbest bırakır\nEscape geri.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA on its name equips it\nX reads it again\nMenu button releases\nB back.	Yukarı ve aşağı satırlarda gezer\nRT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nadının üstünde A onu donanır\nX onu yeniden okur\nMenu düğmesi serbest bırakır\nB geri.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips it\nEscape back.	Tab ve Shift Tab bölümler arasında atlar\nQ ve E Persona değiştirir\nBoşluk onu donanır\nEscape geri.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips it\nB back.	RT ve LT bölümler arasında atlar\nLB ve RB Persona değiştirir\nA onu donanır\nB geri.
+Up and down arrows choose\nSpace opens their page\nQ and E tactics\nF joins or leaves the party\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk sayfasını açar\nQ ve E taktikler\nF ekibe katar ya da ekipten çıkarır\nEscape geri.
+Up and down choose\nA opens their page\nLB and RB tactics\nX joins or leaves the party\nB back.	Yukarı ve aşağı seçer\nA sayfasını açar\nLB ve RB taktikler\nX ekibe katar ya da ekipten çıkarır\nB geri.
+Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nF joins or leaves the party\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nBoşluk taktiğini değiştirir\nQ ve E istatistiklere döner\nF ekibe katar ya da ekipten çıkarır\nEscape geri.
+Up and down choose\nA changes their tactic\nLB and RB back to stats\nX joins or leaves the party\nB back.	Yukarı ve aşağı seçer\nA taktiğini değiştirir\nLB ve RB istatistiklere döner\nX ekibe katar ya da ekipten çıkarır\nB geri.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nX Persona status\nZ Theurgy\nF joins or leaves the party\nEscape back.	Yukarı ve aşağı ok tuşları satırlarda gezer\nTab ve Shift Tab bölümler arasında atlar\nQ ve E üye değiştirir\nX Persona durumu\nZ Teürji\nF ekibe katar ya da ekipten çıkarır\nEscape geri.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch member\nX joins or leaves the party\nB back.	Yukarı ve aşağı satırlarda gezer\nRT ve LT bölümler arasında atlar\nLB ve RB üye değiştirir\nX ekibe katar ya da ekipten çıkarır\nB geri.
+Up and down arrows choose\nF info\nX sorts\nQ and E switch tabs\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nF bilgi\nX sıralar\nQ ve E sekme değiştirir\nEscape kapatır.
+Up and down choose\nX info\nRT sorts\nLB and RB switch tabs\nB closes.	Yukarı ve aşağı seçer\nX bilgi\nRT sıralar\nLB ve RB sekme değiştirir\nB kapatır.
+Up and down arrows choose\nF reads it again\nX sorts\nQ and E switch tabs\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nF onu yeniden okur\nX sıralar\nQ ve E sekme değiştirir\nEscape kapatır.
+Up and down choose\nX reads it again\nRT sorts\nLB and RB switch tabs\nB closes.	Yukarı ve aşağı seçer\nX onu yeniden okur\nRT sıralar\nLB ve RB sekme değiştirir\nB kapatır.
+Up and down arrows choose\nF reads it again\nX sorts\nEscape closes.	Yukarı ve aşağı ok tuşları seçer\nF onu yeniden okur\nX sıralar\nEscape kapatır.
+Up and down choose\nX reads it again\nRT sorts\nB closes.	Yukarı ve aşağı seçer\nX onu yeniden okur\nRT sıralar\nB kapatır.
+Left and right arrows move a day\nup and down arrows a week\nQ and E change month\nF opens the part-time jobs\nEscape closes.	Sol ve sağ ok tuşları bir gün\nyukarı ve aşağı ok tuşları bir hafta ilerler\nQ ve E ay değiştirir\nF yarı zamanlı işleri açar\nEscape kapatır.
+Left and right move a day\nup and down a week\nLB and RB change month\nX opens the part-time jobs\nB closes.	Sol ve sağ bir gün\nyukarı ve aşağı bir hafta ilerler\nLB ve RB ay değiştirir\nX yarı zamanlı işleri açar\nB kapatır.
+Up and down arrows go through the jobs\nF or Escape closes them.	Yukarı ve aşağı ok tuşları işlerde gezer\nF ya da Escape onları kapatır.
+Up and down go through the jobs\nX or B closes them.	Yukarı ve aşağı işlerde gezer\nX ya da B onları kapatır.
+Up and down arrows choose\nQ and E switch link\nEscape back.	Yukarı ve aşağı ok tuşları seçer\nQ ve E bağ değiştirir\nEscape geri.
+Up and down choose\nLB and RB switch link\nB back.	Yukarı ve aşağı seçer\nLB ve RB bağ değiştirir\nB geri.
+Left and right arrows choose\nQ and E switch character\nF personality\nEscape back.	Sol ve sağ ok tuşları seçer\nQ ve E karakter değiştirir\nF kişilik\nEscape geri.
+Left and right choose\nLB and RB switch character\nX personality\nB back.	Sol ve sağ seçer\nLB ve RB karakter değiştirir\nX kişilik\nB geri.
 Order Obtained	Sipariş Alındı
 Consumable Items	Sarf Malzemeleri
 Skill Cards	Yetenek Kartları
@@ -1085,7 +1088,7 @@ Ag	Çeviklik
 Lu	Şans
 Large Shadow	Büyük Gölge
 Relearn a skill	Bir beceriyi yeniden öğren
-Up and down choose a forgotten skill, Enter relearns it; then the arrows move over the slots, two columns of four, to choose the skill it replaces. Escape goes back.	Yukarı ve aşağı unutulmuş bir beceri seçer, Enter onu yeniden öğretir; sonra oklar dörtlü iki sütundaki yuvalarda gezinir ve yerine geçeceği beceriyi seçersiniz. Escape geri döner.
-Up and down choose a forgotten skill, A relearns it; then the D-pad moves over the slots, two columns of four, to choose the skill it replaces. B goes back.	Yukarı ve aşağı unutulmuş bir beceri seçer, A onu yeniden öğretir; sonra yön tuşları dörtlü iki sütundaki yuvalarda gezinir ve yerine geçeceği beceriyi seçersiniz. B geri döner.
+Up and down choose a forgotten skill\nEnter relearns it\nthen the arrows move over the slots, two columns of four, to choose the skill it replaces\nEscape goes back.	Yukarı ve aşağı unutulmuş bir beceri seçer\nEnter onu yeniden öğretir\nsonra oklar dörtlü iki sütundaki yuvalarda gezinir ve yerine geçeceği beceriyi seçersiniz\nEscape geri döner.
+Up and down choose a forgotten skill\nA relearns it\nthen the D-pad moves over the slots, two columns of four, to choose the skill it replaces\nB goes back.	Yukarı ve aşağı unutulmuş bir beceri seçer\nA onu yeniden öğretir\nsonra yön tuşları dörtlü iki sütundaki yuvalarda gezinir ve yerine geçeceği beceriyi seçersiniz\nB geri döner.
 Into the monorail	Monoraya
 {} skill card	{} Yetenek Kartı

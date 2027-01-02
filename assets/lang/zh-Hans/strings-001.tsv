@@ -6,8 +6,8 @@ Credits. The Menu button twice skips them.	制作人员名单。按两次 Menu �
 Credits paused. Tab skips them, Enter resumes.	制作人员名单已暂停。Tab 跳过，Enter 继续。
 Credits paused. The Menu button skips them, A resumes.	制作人员名单已暂停。Menu 键跳过，A 继续。
 Credits resumed.	制作人员名单继续播放。
-Enter pauses and resumes the credits. Tab, while they are paused, skips them.	Enter 暂停或继续播放制作人员名单。暂停时按 Tab 跳过。
-A pauses and resumes the credits. The Menu button, while they are paused, skips them.	A 暂停或继续播放制作人员名单。暂停时按 Menu 键跳过。
+Enter pauses and resumes the credits\nTab, while they are paused, skips them.	Enter 暂停或继续播放制作人员名单\n暂停时按 Tab 跳过。
+A pauses and resumes the credits\nThe Menu button, while they are paused, skips them.	A 暂停或继续播放制作人员名单\n暂停时按 Menu 键跳过。
 Caution. The game shows violence, bullying and suicide, so please take care and take breaks when you need them. It is fiction: any likeness to real people, groups, events or terms is coincidence.	注意。本游戏含有暴力、霸凌和自杀的内容，请多加留意，需要时请适当休息。本作纯属虚构，与真实的人物、团体、事件或用语如有雷同，纯属巧合。
 Photosensitivity warning. The game has flashing screens and bright effects. Rarely, strong or flashing light or a TV screen can cause brief muscle cramps, loss of consciousness or other symptoms in some people. If that has ever happened to you, ask your doctor before playing. If it happens while you play, stop right away and get medical help.	光敏性癫痫警告。本游戏含有闪烁画面和强烈的光效。极少数情况下，强光、闪光或电视画面可能使部分人出现短暂的肌肉痉挛、意识丧失或其他症状。如果你曾有过这种情况，请在游戏前咨询医生。如果在游戏中出现这种情况，请立即停止并就医。
 Atlus	Atlus
@@ -28,7 +28,7 @@ Contract.	契约。
 First name	名字
 Last name	姓氏
 Type it, then press Enter.	请输入，然后按 Enter。
-D-pad chooses a key, A types it, B erases, Y capitals, X reads the name, Start confirms. B with nothing typed closes.	十字键选择按键，A 输入，B 删除，Y 切换大写，X 读出名字，Start 确认。未输入时按 B 关闭。
+D-pad chooses a key\nA types it\nB erases\nY capitals\nX reads the name\nStart confirms\nB with nothing typed closes.	十字键选择按键\nA 输入\nB 删除\nY 切换大写\nX 读出名字\nStart 确认\n未输入时按 B 关闭。
 space	空格
 capital	大写
 dash	连字符
@@ -45,8 +45,8 @@ blank	空白
 Both names are needed first.	需要先填好姓和名。
 Any key continues.	按任意键继续。
 Any button continues.	按任意按钮继续。
-Up and down choose a name or Done. Enter retypes a name, or signs on Done.	上下选择名字或完成。Enter 重新输入名字，在完成上则签名。
-Up and down choose a name or Done. A retypes a name, or signs on Done.	上下选择名字或完成。A 重新输入名字，在完成上则签名。
+Up and down choose a name or Done\nEnter retypes a name, or signs on Done.	上下选择名字或完成\nEnter 重新输入名字，在完成上则签名。
+Up and down choose a name or Done\nA retypes a name, or signs on Done.	上下选择名字或完成\nA 重新输入名字，在完成上则签名。
 Save game	保存游戏
 Load game	读取游戏
 Choose the save data to carry over	选择要继承的存档
@@ -107,8 +107,8 @@ Movie paused. Tab skips it, Enter resumes.	动画已暂停。Tab 跳过，Enter 
 Movie paused. The Menu button skips it, A resumes.	动画已暂停。Menu 键跳过，A 继续。
 Resumed	已继续
 Credits	制作人员名单
-Enter pauses and resumes the movie. Tab, while it is paused, skips it.	Enter 暂停或继续播放动画。暂停时按 Tab 跳过。
-A pauses and resumes the movie. The Menu button, while it is paused, skips it.	A 暂停或继续播放动画。暂停时按 Menu 键跳过。
+Enter pauses and resumes the movie\nTab, while it is paused, skips it.	Enter 暂停或继续播放动画\n暂停时按 Tab 跳过。
+A pauses and resumes the movie\nThe Menu button, while it is paused, skips it.	A 暂停或继续播放动画\n暂停时按 Menu 键跳过。
 Any key skips the movie.	按任意键跳过动画。
 Any button skips the movie.	按任意按钮跳过动画。
 Movie playing. Enter pauses, Tab twice skips it.	动画播放中。Enter 暂停，按两次 Tab 跳过。
@@ -120,10 +120,10 @@ Paulownia Mall	桐叶购物中心
 Port Island Station	辰巳港湾人工岛站前
 Iwatodai Station Strip Mall	严户台站前商店街
 Naganaki Shrine	长鸣神社
-Up and down arrows choose, Space goes, Tab zooms the map, Escape closes.	上下方向键选择，空格键前往，Tab 缩放地图，Esc 关闭。
-Up and down choose, A goes, Y zooms the map, B closes.	上下选择，A 前往，Y 缩放地图，B 关闭。
-Up and down arrows choose, Space goes, F town info, Escape back to the map.	上下方向键选择，空格键前往，F 城镇信息，Esc 返回地图。
-Up and down choose, A goes, X town info, B back to the map.	上下选择，A 前往，X 城镇信息，B 返回地图。
+Up and down arrows choose\nSpace goes\nTab zooms the map\nEscape closes.	上下方向键选择\n空格键前往\nTab 缩放地图\nEsc 关闭。
+Up and down choose\nA goes\nY zooms the map\nB closes.	上下选择\nA 前往\nY 缩放地图\nB 关闭。
+Up and down arrows choose\nSpace goes\nF town info\nEscape back to the map.	上下方向键选择\n空格键前往\nF 城镇信息\nEsc 返回地图。
+Up and down choose\nA goes\nX town info\nB back to the map.	上下选择\nA 前往\nX 城镇信息\nB 返回地图。
 Mail	短信
 new	新
 heart	爱心
@@ -154,17 +154,17 @@ house	房子
 dog face	狗脸
 cat face	猫脸
 No messages	没有消息
-Up and down arrows choose, Space reads, Escape closes.	上下方向键选择，空格键阅读，Esc 关闭。
-Up and down choose, A reads, B closes.	上下选择，A 阅读，B 关闭。
-Space replies when the text takes a reply, otherwise goes back; Escape goes back.	可以回复时空格键回复，否则返回；Esc 返回。
-A replies when the text takes a reply, otherwise goes back; B goes back.	可以回复时 A 回复，否则返回；B 返回。
+Up and down arrows choose\nSpace reads\nEscape closes.	上下方向键选择\n空格键阅读\nEsc 关闭。
+Up and down choose\nA reads\nB closes.	上下选择\nA 阅读\nB 关闭。
+Space replies when the text takes a reply, otherwise goes back\nEscape goes back.	可以回复时空格键回复，否则返回\nEsc 返回。
+A replies when the text takes a reply, otherwise goes back\nB goes back.	可以回复时 A 回复，否则返回\nB 返回。
 Where should I go?	该去哪里呢？
 Area map	区域地图
 No shortcuts found yet. Find the stairs, a teleporter or a return device to travel to it from here.	还没有找到捷径。找到楼梯、传送装置或返回装置后，就能从这里前往。
-Tab zooms, Escape closes.	Tab 缩放，Esc 关闭。
-Y zooms, B closes.	Y 缩放，B 关闭。
-Up and down arrows choose, Space opens its entrances, F town info, Escape closes.	上下方向键选择，空格键打开它的入口，F 城镇信息，Esc 关闭。
-The D-pad goes through the list, the stick moves on the map, A opens its entrances, X town info, B closes.	十字键浏览列表，摇杆在地图上移动，A 打开它的入口，X 城镇信息，B 关闭。
+Tab zooms\nEscape closes.	Tab 缩放\nEsc 关闭。
+Y zooms\nB closes.	Y 缩放\nB 关闭。
+Up and down arrows choose\nSpace opens its entrances\nF town info\nEscape closes.	上下方向键选择\n空格键打开它的入口\nF 城镇信息\nEsc 关闭。
+The D-pad goes through the list\nthe stick moves on the map\nA opens its entrances\nX town info\nB closes.	十字键浏览列表\n摇杆在地图上移动\nA 打开它的入口\nX 城镇信息\nB 关闭。
 Academics	学力
 Charm	魅力
 Courage	勇气
@@ -175,8 +175,8 @@ A continues.	A 继续。
 Space skips to the choices.	空格键跳到选项。
 A skips to the choices.	A 跳到选项。
 Game Over	Game Over
-The up and down arrows go through the results, Space continues.	上下方向键浏览结果，空格键继续。
-Up and down go through the results, A continues.	上下浏览结果，A 继续。
+The up and down arrows go through the results\nSpace continues.	上下方向键浏览结果\n空格键继续。
+Up and down go through the results\nA continues.	上下浏览结果\nA 继续。
 Battle	战斗
 HP	HP
 SP	SP
@@ -192,8 +192,8 @@ Choose target	选择目标
 all enemies	所有敌人
 all allies	所有同伴
 everyone	所有人
-Space to confirm, Escape to cancel.	空格键确认，Esc 取消。
-A to confirm, B to cancel.	A 确认，B 取消。
+Space to confirm\nEscape to cancel.	空格键确认\nEsc 取消。
+A to confirm\nB to cancel.	A 确认\nB 取消。
 Slash	斩击
 Strike	打击
 Pierce	贯穿
@@ -292,25 +292,25 @@ Learned	已学会
 Escape goes back.	Esc 返回。
 B goes back.	B 返回。
 Empty slot	空技能栏
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	空格键学习。要求遗忘技能时，用方向键在技能栏间移动，共两列，每列四个；Esc 返回。
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	A 学习。要求遗忘技能时，用十字键在技能栏间移动，共两列，每列四个；B 返回。
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; up from the top row is the new skill, where Space gives it up.	空格键学习。要求遗忘技能时，用方向键在技能栏间移动，共两列，每列四个；最上一行再往上是新技能，在那里按空格键放弃学习。
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; up from the top row is the new skill, where A gives it up.	A 学习。要求遗忘技能时，用十字键在技能栏间移动，共两列，每列四个；最上一行再往上是新技能，在那里按 A 放弃学习。
-Q and E switch Persona, Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Q 和 E 切换人格面具，空格键学习。要求遗忘技能时，用方向键在技能栏间移动，共两列，每列四个；Esc 返回。
-LB and RB switch Persona, A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	LB 和 RB 切换人格面具，A 学习。要求遗忘技能时，用十字键在技能栏间移动，共两列，每列四个；B 返回。
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	空格键学习\n要求遗忘技能时，用方向键在技能栏间移动，共两列，每列四个\nEsc 返回。
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	A 学习\n要求遗忘技能时，用十字键在技能栏间移动，共两列，每列四个\nB 返回。
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nup from the top row is the new skill, where Space gives it up.	空格键学习\n要求遗忘技能时，用方向键在技能栏间移动，共两列，每列四个\n最上一行再往上是新技能，在那里按空格键放弃学习。
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nup from the top row is the new skill, where A gives it up.	A 学习\n要求遗忘技能时，用十字键在技能栏间移动，共两列，每列四个\n最上一行再往上是新技能，在那里按 A 放弃学习。
+Q and E switch Persona\nSpace learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Q 和 E 切换人格面具\n空格键学习\n要求遗忘技能时，用方向键在技能栏间移动，共两列，每列四个\nEsc 返回。
+LB and RB switch Persona\nA learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	LB 和 RB 切换人格面具\nA 学习\n要求遗忘技能时，用十字键在技能栏间移动，共两列，每列四个\nB 返回。
 Shuffle Time	洗牌时间
-Left and right arrows choose a card, Space takes it.	左右方向键选择卡牌，空格键拿取。
-Left and right choose a card, A takes it.	左右选择卡牌，A 拿取。
+Left and right arrows choose a card\nSpace takes it.	左右方向键选择卡牌\n空格键拿取。
+Left and right choose a card\nA takes it.	左右选择卡牌\nA 拿取。
 choose	选择
 Arcana Burst	阿尔卡那爆发
 Persona overstock. Choose a Persona to release	人格面具已满。请选择要释放的人格面具
 Gain	获得
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space releases it, Escape back to the list.	上下方向键浏览各行，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换人格面具，空格键释放，Esc 返回列表。
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A releases it, B back to the list.	上下浏览各行，RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，A 释放，B 返回列表。
-Up and down arrows choose a Persona, Space releases it, F shows its stats.	上下方向键选择人格面具，空格键释放，F 显示能力值。
-Up and down choose a Persona, A releases it, X shows its stats.	上下选择人格面具，A 释放，X 显示能力值。
-Space confirms, Q and E change Persona, F Persona stats, Escape back.	空格键确认，Q 和 E 切换人格面具，F 人格面具能力值，Esc 返回。
-A confirms, LB and RB change Persona, X Persona stats, B back.	A 确认，LB 和 RB 切换人格面具，X 人格面具能力值，B 返回。
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace releases it\nEscape back to the list.	上下方向键浏览各行\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换人格面具\n空格键释放\nEsc 返回列表。
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA releases it\nB back to the list.	上下浏览各行\nRT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\nA 释放\nB 返回列表。
+Up and down arrows choose a Persona\nSpace releases it\nF shows its stats.	上下方向键选择人格面具\n空格键释放\nF 显示能力值。
+Up and down choose a Persona\nA releases it\nX shows its stats.	上下选择人格面具\nA 释放\nX 显示能力值。
+Space confirms\nQ and E change Persona\nF Persona stats\nEscape back.	空格键确认\nQ 和 E 切换人格面具\nF 人格面具能力值\nEsc 返回。
+A confirms\nLB and RB change Persona\nX Persona stats\nB back.	A 确认\nLB 和 RB 切换人格面具\nX 人格面具能力值\nB 返回。
 Space attack	空格键 攻击
 A attack	A 攻击
 E skills	E 技能
@@ -335,20 +335,20 @@ F assist	F 辅助
 RB assist	RB 辅助
 A and D or the left and right arrows change target.	A 和 D 或左右方向键切换目标。
 Left and right change target.	左右切换目标。
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E or A and D change target, Escape closes.	上下方向键浏览各行，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 或 A 和 D 切换目标，Esc 关闭。
-Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	上下浏览各行，RT 和 LT 在各部分间跳转，LB 和 RB 切换目标，B 关闭。
-Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	左右方向键选择目标，空格键确认，Q 分析，Esc 返回。
-Left and right choose a target, A confirms, LB analyzes it, B back.	左右选择目标，A 确认，LB 分析，B 返回。
-Left and right arrows choose, Space uses it, F personality, Escape back.	左右方向键选择，空格键使用，F 性格，Esc 返回。
-Left and right choose, A uses it, X personality, B back.	左右选择，A 使用，X 性格，B 返回。
-Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	左右方向键选择接手回合的人，空格键交接，F 人格面具能力值，Esc 返回。
-Left and right choose who takes the turn, A passes it, X Persona stats, B back.	左右选择接手回合的人，A 交接，X 人格面具能力值，B 返回。
-Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	上下方向键浏览所有人，空格键分析敌人或打开同伴的状态，Esc 返回。
-Up and down go through everyone, A analyzes a foe or opens a member's status, B back.	上下浏览所有人，A 分析敌人或打开同伴的状态，B 返回。
-Space to attack, Escape to hold back.	空格键攻击，Esc 暂缓。
-A to attack, B to hold back.	A 攻击，B 暂缓。
-Space to guard, Escape to cancel.	空格键防御，Esc 取消。
-A to guard, B to cancel.	A 防御，B 取消。
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E or A and D change target\nEscape closes.	上下方向键浏览各行\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 或 A 和 D 切换目标\nEsc 关闭。
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB change target\nB closes.	上下浏览各行\nRT 和 LT 在各部分间跳转\nLB 和 RB 切换目标\nB 关闭。
+Left and right arrows choose a target\nSpace confirms\nQ analyzes it\nEscape back.	左右方向键选择目标\n空格键确认\nQ 分析\nEsc 返回。
+Left and right choose a target\nA confirms\nLB analyzes it\nB back.	左右选择目标\nA 确认\nLB 分析\nB 返回。
+Left and right arrows choose\nSpace uses it\nF personality\nEscape back.	左右方向键选择\n空格键使用\nF 性格\nEsc 返回。
+Left and right choose\nA uses it\nX personality\nB back.	左右选择\nA 使用\nX 性格\nB 返回。
+Left and right arrows choose who takes the turn\nSpace passes it\nF Persona stats\nEscape back.	左右方向键选择接手回合的人\n空格键交接\nF 人格面具能力值\nEsc 返回。
+Left and right choose who takes the turn\nA passes it\nX Persona stats\nB back.	左右选择接手回合的人\nA 交接\nX 人格面具能力值\nB 返回。
+Up and down arrows go through everyone\nSpace analyzes a foe or opens a member's status\nEscape back.	上下方向键浏览所有人\n空格键分析敌人或打开同伴的状态\nEsc 返回。
+Up and down go through everyone\nA analyzes a foe or opens a member's status\nB back.	上下浏览所有人\nA 分析敌人或打开同伴的状态\nB 返回。
+Space to attack\nEscape to hold back.	空格键攻击\nEsc 暂缓。
+A to attack\nB to hold back.	A 攻击\nB 暂缓。
+Space to guard\nEscape to cancel.	空格键防御\nEsc 取消。
+A to guard\nB to cancel.	A 防御\nB 取消。
 Analyze	分析
 Arcana	阿尔卡那
 Drops	掉落
@@ -426,30 +426,30 @@ Trade Card	交换卡牌
 Trade Item	交换道具
 needs	需要
 you have	你持有
-How many? Up and down change it by one, left and right by ten, Space confirms, Escape back.	数量？上下增减一，左右增减十，空格键确认，Esc 返回。
-How many? Up and down change it by one, left and right by ten, A confirms, B back.	数量？上下增减一，左右增减十，A 确认，B 返回。
-Up and down arrows choose, Space buys, Escape back.	上下方向键选择，空格键购买，Esc 返回。
-Up and down choose, A buys, B back.	上下选择，A 购买，B 返回。
-Up and down arrows choose, Space buys, Escape leaves.	上下方向键选择，空格键购买，Esc 离开。
-Up and down choose, A buys, B leaves.	上下选择，A 购买，B 离开。
-Up and down arrows choose, Space opens, Escape leaves.	上下方向键选择，空格键打开，Esc 离开。
-Up and down choose, A opens, B leaves.	上下选择，A 打开，B 离开。
-Up and down arrows choose, Space buys, Q and E switch member, Escape back.	上下方向键选择，空格键购买，Q 和 E 切换成员，Esc 返回。
-Up and down choose, A buys, LB and RB switch member, B back.	上下选择，A 购买，LB 和 RB 切换成员，B 返回。
-Up and down arrows choose, Space sells, Q and E switch category, Escape back.	上下方向键选择，空格键出售，Q 和 E 切换类别，Esc 返回。
-Up and down choose, A sells, LB and RB switch category, B back.	上下选择，A 出售，LB 和 RB 切换类别，B 返回。
-Up and down arrows choose, Space trades, Escape back.	上下方向键选择，空格键交换，Esc 返回。
-Up and down choose, A trades, B back.	上下选择，A 交换，B 返回。
-Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.	上下方向键选择，空格键合成，F 显示谁能装备，Esc 返回。
-Up and down choose, A fuses, X shows who can equip it, B back.	上下选择，A 合成，X 显示谁能装备，B 返回。
-Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.	上下方向键选择，Q 和 E 在能装备的成员间切换，空格键合成，F 或 Esc 返回列表。
-Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list.	上下选择，LB 和 RB 在能装备的成员间切换，A 合成，X 或 B 返回列表。
-Up and down arrows choose, Space buys, F or Escape back to the list.	上下方向键选择，空格键购买，F 或 Esc 返回列表。
-Up and down choose, A buys, X or B back to the list.	上下选择，A 购买，X 或 B 返回列表。
-Up and down arrows choose, Q and E switch member, Space buys, F or Escape back to the list.	上下方向键选择，Q 和 E 切换成员，空格键购买，F 或 Esc 返回列表。
-Up and down choose, LB and RB switch member, A buys, X or B back to the list.	上下选择，LB 和 RB 切换成员，A 购买，X 或 B 返回列表。
-Left and right arrows choose, Space confirms.	左右方向键选择，空格键确认。
-Left and right choose, A confirms.	左右选择，A 确认。
+How many? Up and down change it by one\nleft and right by ten\nSpace confirms\nEscape back.	数量？上下增减一\n左右增减十\n空格键确认\nEsc 返回。
+How many? Up and down change it by one\nleft and right by ten\nA confirms\nB back.	数量？上下增减一\n左右增减十\nA 确认\nB 返回。
+Up and down arrows choose\nSpace buys\nEscape back.	上下方向键选择\n空格键购买\nEsc 返回。
+Up and down choose\nA buys\nB back.	上下选择\nA 购买\nB 返回。
+Up and down arrows choose\nSpace buys\nEscape leaves.	上下方向键选择\n空格键购买\nEsc 离开。
+Up and down choose\nA buys\nB leaves.	上下选择\nA 购买\nB 离开。
+Up and down arrows choose\nSpace opens\nEscape leaves.	上下方向键选择\n空格键打开\nEsc 离开。
+Up and down choose\nA opens\nB leaves.	上下选择\nA 打开\nB 离开。
+Up and down arrows choose\nSpace buys\nQ and E switch member\nEscape back.	上下方向键选择\n空格键购买\nQ 和 E 切换成员\nEsc 返回。
+Up and down choose\nA buys\nLB and RB switch member\nB back.	上下选择\nA 购买\nLB 和 RB 切换成员\nB 返回。
+Up and down arrows choose\nSpace sells\nQ and E switch category\nEscape back.	上下方向键选择\n空格键出售\nQ 和 E 切换类别\nEsc 返回。
+Up and down choose\nA sells\nLB and RB switch category\nB back.	上下选择\nA 出售\nLB 和 RB 切换类别\nB 返回。
+Up and down arrows choose\nSpace trades\nEscape back.	上下方向键选择\n空格键交换\nEsc 返回。
+Up and down choose\nA trades\nB back.	上下选择\nA 交换\nB 返回。
+Up and down arrows choose\nSpace fuses\nF shows who can equip it\nEscape back.	上下方向键选择\n空格键合成\nF 显示谁能装备\nEsc 返回。
+Up and down choose\nA fuses\nX shows who can equip it\nB back.	上下选择\nA 合成\nX 显示谁能装备\nB 返回。
+Up and down arrows choose\nQ and E switch between members who can equip it\nSpace fuses\nF or Escape back to the list.	上下方向键选择\nQ 和 E 在能装备的成员间切换\n空格键合成\nF 或 Esc 返回列表。
+Up and down choose\nLB and RB switch between members who can equip it\nA fuses\nX or B back to the list.	上下选择\nLB 和 RB 在能装备的成员间切换\nA 合成\nX 或 B 返回列表。
+Up and down arrows choose\nSpace buys\nF or Escape back to the list.	上下方向键选择\n空格键购买\nF 或 Esc 返回列表。
+Up and down choose\nA buys\nX or B back to the list.	上下选择\nA 购买\nX 或 B 返回列表。
+Up and down arrows choose\nQ and E switch member\nSpace buys\nF or Escape back to the list.	上下方向键选择\nQ 和 E 切换成员\n空格键购买\nF 或 Esc 返回列表。
+Up and down choose\nLB and RB switch member\nA buys\nX or B back to the list.	上下选择\nLB 和 RB 切换成员\nA 购买\nX 或 B 返回列表。
+Left and right arrows choose\nSpace confirms.	左右方向键选择\n空格键确认。
+Left and right choose\nA confirms.	左右选择\nA 确认。
 attack	攻击力
 accuracy	命中率
 defense	防御力
@@ -466,8 +466,8 @@ Daily Life	日常生活
 Fusion	合体
 No message	没有消息
 a key	某个键
-Space for yes, C for no.	空格键选是，C 选否。
-A for yes, B for no.	A 选是，B 选否。
+Space for yes\nC for no.	空格键选是\nC 选否。
+A for yes\nB for no.	A 选是\nB 选否。
 Thinking	思考中
 D-pad up	十字键上
 D-pad down	十字键下
@@ -494,25 +494,28 @@ Backslash	反斜杠
 Right bracket	右方括号
 Apostrophe	撇号
 Title screen	标题画面
-Q and E turn the pages, Space goes on.	Q 和 E 翻页，空格键继续。
-LB and RB turn the pages, A goes on.	LB 和 RB 翻页，A 继续。
-Conversation keys: Space next, B log, Shift auto, Tab fast-forwards.	对话按键：空格键下一句，B 回顾，Shift 自动，Tab 快进。
-Conversation keys: A next, L3 log, X auto, Menu button fast-forwards.	对话按键：A 下一句，L3 回顾，X 自动，Menu 键快进。
-Field keys: Space checks and talks, Tab menu, M map, B log, Ctrl messages or attack, Shift dash, hold Alt to walk, H saves.	场景按键：空格键调查和交谈，Tab 菜单，M 地图，B 回顾，Ctrl 短信或攻击，Shift 冲刺，按住 Alt 步行，H 保存。
-Field keys: A checks and talks, Y menu, LB map, L3 log, X messages or attack, RT dash, Menu button saves.	场景按键：A 调查和交谈，Y 菜单，LB 地图，L3 回顾，X 短信或攻击，RT 冲刺，Menu 键保存。
-In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.	在塔尔塔罗斯中：Y 自动恢复，N 领航员的辅助技能，例如逃离路线。
-In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route.	在塔尔塔罗斯中：RB 自动恢复，View 领航员的辅助技能，例如逃离路线。
-{help.mod} lists the mod's keys, {settings} opens its settings, where Mod keys changes them.	{help.mod} 列出模组的按键，{settings} 打开模组设置，其中的“模组按键”可以更改按键。
+Q and E turn the pages\nSpace goes on.	Q 和 E 翻页\n空格键继续。
+LB and RB turn the pages\nA goes on.	LB 和 RB 翻页\nA 继续。
+Conversation keys: Space next\nB log\nShift auto\nTab fast-forwards.	对话按键：空格键下一句\nB 回顾\nShift 自动\nTab 快进。
+Conversation keys: A next\nL3 log\nX auto\nMenu button fast-forwards.	对话按键：A 下一句\nL3 回顾\nX 自动\nMenu 键快进。
+Field keys: Space checks and talks\nTab menu\nM map\nB log\nCtrl messages or attack\nShift dash\nhold Alt to walk\nH saves.	场景按键：空格键调查和交谈\nTab 菜单\nM 地图\nB 回顾\nCtrl 短信或攻击\nShift 冲刺\n按住 Alt 步行\nH 保存。
+Field keys: A checks and talks\nY menu\nLB map\nL3 log\nX messages or attack\nRT dash\nMenu button saves.	场景按键：A 调查和交谈\nY 菜单\nLB 地图\nL3 回顾\nX 短信或攻击\nRT 冲刺\nMenu 键保存。
+In Tartarus: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.	在塔尔塔罗斯中：Y 自动恢复\nN 领航员的辅助技能，例如逃离路线。
+In Tartarus: RB Auto-Recover\nView the navigator's support skills, such as Escape Route.	在塔尔塔罗斯中：RB 自动恢复\nView 领航员的辅助技能，例如逃离路线。
+{help.mod} lists the mod's keys\n{settings} opens its settings, where Mod keys changes them.	{help.mod} 列出模组的按键\n{settings} 打开模组设置，其中的“模组按键”可以更改按键。
 Both triggers and View open the mod's settings; Mod keys there lists the mod's keys.	同时按住两个扳机键再按 View 打开模组设置；其中的“模组按键”列出模组的按键。
+Controls. Up and down to browse, Escape to close.	操作说明。按上下方向键浏览，按 Esc 关闭。
+Controls. D-pad up and down to browse, B to close.	操作说明。按十字键上下浏览，按 B 关闭。
+Controls closed	操作说明已关闭
 No keys to tell here.	这里没有可说明的按键。
 Mod keys	模组按键
 Hold both triggers, then	按住两个扳机键，再按
-Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it.	不按扳机键时，在俯视模式下：右摇杆寻找该方向上最近的兴趣点；停在兴趣点上时按 RT，会走过去并使用它。
-{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again.	{nav.walk.period} 走到选中的兴趣点，{nav.use} 走过去并使用它；{poi.nearest} 选中最近的兴趣点，再按则选下一个较近的，{poi.nearest.prev} 往回选；{poi.again} 再说一遍选中的兴趣点。
+Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way\nRT while it is on one walks there and uses it.	不按扳机键时，在俯视模式下：右摇杆寻找该方向上最近的兴趣点\n停在兴趣点上时按 RT，会走过去并使用它。
+{nav.walk.period} walks to the selected point of interest\n{nav.use} walks there and uses it\n{poi.nearest} selects the nearest one, then the next nearest\n{poi.nearest.prev} goes back\n{poi.again} says the selected one again.	{nav.walk.period} 走到选中的兴趣点\n{nav.use} 走过去并使用它\n{poi.nearest} 选中最近的兴趣点，再按则选下一个较近的\n{poi.nearest.prev} 往回选\n{poi.again} 再说一遍选中的兴趣点。
 Mod settings	模组设置
 Mod settings closed	模组设置已关闭
-Up and down arrows choose, Tab and Shift+Tab change category, left and right arrows change, Space changes, reads or plays, Escape closes.	上下方向键选择，Tab 和 Shift+Tab 切换类别，左右方向键更改，空格键更改、阅读或播放，Esc 关闭。
-Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	上下选择，LB 和 RB 切换类别，左右更改，A 更改、阅读或播放，B 关闭。
+Up and down arrows choose\nTab and Shift+Tab change category\nleft and right arrows change\nSpace changes, reads or plays\nEscape closes.	上下方向键选择\nTab 和 Shift+Tab 切换类别\n左右方向键更改\n空格键更改、阅读或播放\nEsc 关闭。
+Up and down choose\nLB and RB change category\nleft and right change\nA changes, reads or plays\nB closes.	上下选择\nLB 和 RB 切换类别\n左右更改\nA 更改、阅读或播放\nB 关闭。
 Exploring	探索
 Sonar	声呐
 Volume	音量
@@ -561,8 +564,8 @@ Press another key, or Escape.	请按其他键，或按 Esc。
 moves to	改为
 back on its default	已恢复默认
 already its default	本来就是默认
-Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	上下方向键选择，Enter 更改按键：然后按下新键。Delete 将按键恢复默认，Esc 返回设置。
-Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	上下选择，A 更改按键：然后在键盘上按下新键。X 将按键恢复默认，B 返回设置。
+Up and down arrows choose\nEnter changes the key: then press the new one\nDelete puts a key back on its default\nEscape goes back to the settings.	上下方向键选择\nEnter 更改按键：然后按下新键\nDelete 将按键恢复默认\nEsc 返回设置。
+Up and down choose\nA changes the key: then press the new one on the keyboard\nX puts a key back on its default\nB goes back to the settings.	上下选择\nA 更改按键：然后在键盘上按下新键\nX 将按键恢复默认\nB 返回设置。
 Exit	出口
 A door or a way into another area.	门或通往其他区域的通道。
 Person	人物
@@ -656,20 +659,20 @@ meters	米
 meter	米
 less than 1 meter	不到 1 米
 percent	百分之
-Up and down arrows choose, Space confirms, Escape back.	上下方向键选择，空格键确认，Esc 返回。
-Up and down choose, A confirms, B back.	上下选择，A 确认，B 返回。
-Up and down arrows choose, Q and E switch tabs, Space opens, Escape back.	上下方向键选择，Q 和 E 切换标签页，空格键打开，Esc 返回。
-Up and down choose, LB and RB switch tabs, A opens, B back.	上下选择，LB 和 RB 切换标签页，A 打开，B 返回。
-Up and down arrows choose, Space confirms.	上下方向键选择，空格键确认。
-Up and down choose, A confirms.	上下选择，A 确认。
+Up and down arrows choose\nSpace confirms\nEscape back.	上下方向键选择\n空格键确认\nEsc 返回。
+Up and down choose\nA confirms\nB back.	上下选择\nA 确认\nB 返回。
+Up and down arrows choose\nQ and E switch tabs\nSpace opens\nEscape back.	上下方向键选择\nQ 和 E 切换标签页\n空格键打开\nEsc 返回。
+Up and down choose\nLB and RB switch tabs\nA opens\nB back.	上下选择\nLB 和 RB 切换标签页\nA 打开\nB 返回。
+Up and down arrows choose\nSpace confirms.	上下方向键选择\n空格键确认。
+Up and down choose\nA confirms.	上下选择\nA 确认。
 N shows how other players answered.	N 查看其他玩家的回答。
 View shows how other players answered.	View 查看其他玩家的回答。
 N what other players did today.	N 查看其他玩家今天做了什么。
 View what other players did today.	View 查看其他玩家今天做了什么。
-Up and down arrows read the answers, N or Escape closes.	上下方向键阅读回答，N 或 Esc 关闭。
-Up and down read the answers, View or B closes.	上下阅读回答，View 或 B 关闭。
-Up and down arrows read, Tab jumps to the next kind of activity, N or Escape closes.	上下方向键阅读，Tab 跳到下一种活动，N 或 Esc 关闭。
-Up and down read, RT jumps to the next kind of activity, View or B closes.	上下阅读，RT 跳到下一种活动，View 或 B 关闭。
+Up and down arrows read the answers\nN or Escape closes.	上下方向键阅读回答\nN 或 Esc 关闭。
+Up and down read the answers\nView or B closes.	上下阅读回答\nView 或 B 关闭。
+Up and down arrows read\nTab jumps to the next kind of activity\nN or Escape closes.	上下方向键阅读\nTab 跳到下一种活动\nN 或 Esc 关闭。
+Up and down read\nRT jumps to the next kind of activity\nView or B closes.	上下阅读\nRT 跳到下一种活动\nView 或 B 关闭。
 Other players' answers	其他玩家的回答
 What other players did today	其他玩家今天做了什么
 Getting other players' data.	正在获取其他玩家的数据。
@@ -677,8 +680,8 @@ Other players' data could not be fetched.	无法获取其他玩家的数据。
 {}, {} percent	{}，百分之 {}
 Daily life	日常生活
 Tartarus	塔尔塔罗斯
-Up and down arrows choose, Space opens, Escape closes.	上下方向键选择，空格键打开，Esc 关闭。
-Up and down choose, A opens, B closes.	上下选择，A 打开，B 关闭。
+Up and down arrows choose\nSpace opens\nEscape closes.	上下方向键选择\n空格键打开\nEsc 关闭。
+Up and down choose\nA opens\nB closes.	上下选择\nA 打开\nB 关闭。
 Go to	前往
 Talk	交谈
 Listen	倾听
@@ -757,8 +760,8 @@ Choose the second Persona.	请选择第二个人格面具。
 Fusion Search. Choose a Persona to fuse.	合体检索。请选择要合体的人格面具。
 from	来自
 and	和
-Space confirms, Q and E sort, Escape back.	空格键确认，Q 和 E 排序，Esc 返回。
-A confirms, LB and RB sort, B back.	A 确认，LB 和 RB 排序，B 返回。
+Space confirms\nQ and E sort\nEscape back.	空格键确认\nQ 和 E 排序\nEsc 返回。
+A confirms\nLB and RB sort\nB back.	A 确认\nLB 和 RB 排序\nB 返回。
 No Persona can be fused.	没有可以合体的人格面具。
 Special Fusion. Choose a Persona to fuse.	特殊合体。请选择要合体的人格面具。
 ready to fuse	可以合体
@@ -766,22 +769,22 @@ Compendium. Select a Persona.	全书。请选择人格面具。
 Who shall you register?	要登记谁？
 Register this Persona?	登记这个人格面具吗？
 Summon this Persona?	召唤这个人格面具吗？
-Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.	空格键登记，Page Down 和 Page Up 在各部分间跳转，Q 和 E 切换人格面具，F 技能和属性，Tab 已登记的能力值，Esc 返回。
-A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back.	A 登记，RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，X 技能和属性，Y 已登记的能力值，B 返回。
-Up and down arrows choose, Space opens its status, Tab marks it, F registers the marked ones or all, Escape back.	上下方向键选择，空格键打开状态，Tab 标记，F 登记标记的或全部，Esc 返回。
-Up and down choose, A opens its status, Y marks it, X registers the marked ones or all, B back.	上下选择，A 打开状态，Y 标记，X 登记标记的或全部，B 返回。
-Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	空格键召唤，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换人格面具，F 技能和属性，Esc 返回。
-A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	A 召唤，RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，X 技能和属性，B 返回。
-Tab and Shift Tab jump between sections, Space continues.	Tab 和 Shift Tab 在各部分间跳转，空格键继续。
-RT and LT jump between sections, A continues.	RT 和 LT 在各部分间跳转，A 继续。
-Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.	上下方向键选择，空格键打开页面，Q 和 E 排序，Tab 只看已登记，F 锁定，Esc 返回。
-Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back.	上下选择，A 打开页面，LB 和 RB 排序，Y 只看已登记，X 锁定，B 返回。
+Space registers it\nPage Down and Page Up jump between sections\nQ and E switch Persona\nF skills and affinities\nTab registered stats\nEscape back.	空格键登记\nPage Down 和 Page Up 在各部分间跳转\nQ 和 E 切换人格面具\nF 技能和属性\nTab 已登记的能力值\nEsc 返回。
+A registers it\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nY registered stats\nB back.	A 登记\nRT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\nX 技能和属性\nY 已登记的能力值\nB 返回。
+Up and down arrows choose\nSpace opens its status\nTab marks it\nF registers the marked ones or all\nEscape back.	上下方向键选择\n空格键打开状态\nTab 标记\nF 登记标记的或全部\nEsc 返回。
+Up and down choose\nA opens its status\nY marks it\nX registers the marked ones or all\nB back.	上下选择\nA 打开状态\nY 标记\nX 登记标记的或全部\nB 返回。
+Space summons\nTab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	空格键召唤\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换人格面具\nF 技能和属性\nEsc 返回。
+A summons\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	A 召唤\nRT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\nX 技能和属性\nB 返回。
+Tab and Shift Tab jump between sections\nSpace continues.	Tab 和 Shift Tab 在各部分间跳转\n空格键继续。
+RT and LT jump between sections\nA continues.	RT 和 LT 在各部分间跳转\nA 继续。
+Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nEscape back.	上下方向键选择\n空格键打开页面\nQ 和 E 排序\nTab 只看已登记\nF 锁定\nEsc 返回。
+Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nB back.	上下选择\nA 打开页面\nLB 和 RB 排序\nY 只看已登记\nX 锁定\nB 返回。
 makes	得到
 cannot fuse	无法合体
 above your level	超过你的等级
 already in your stock	已经持有
-Space confirms, F Persona stats, Escape back.	空格键确认，F 人格面具能力值，Esc 返回。
-A confirms, X Persona stats, B back.	A 确认，X 人格面具能力值，B 返回。
+Space confirms\nF Persona stats\nEscape back.	空格键确认\nF 人格面具能力值\nEsc 返回。
+A confirms\nX Persona stats\nB back.	A 确认\nX 人格面具能力值\nB 返回。
 equipped	已装备
 Result	结果
 Material	素材
@@ -801,23 +804,23 @@ picks	个
 Inherits	继承
 not chosen	未选择
 Fusing.	合体中。
-Up and down arrows move, Space takes a skill or puts it back, Escape back.	上下方向键移动，空格键选取或放回技能，Esc 返回。
-Up and down move, A takes a skill or puts it back, B back.	上下移动，A 选取或放回技能，B 返回。
-Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.	空格键合体，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 翻看结果和素材，F 技能和属性，Esc 返回。
-A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back.	A 合体，RT 和 LT 在各部分间跳转，LB 和 RB 翻看结果和素材，X 技能和属性，B 返回。
+Up and down arrows move\nSpace takes a skill or puts it back\nEscape back.	上下方向键移动\n空格键选取或放回技能\nEsc 返回。
+Up and down move\nA takes a skill or puts it back\nB back.	上下移动\nA 选取或放回技能\nB 返回。
+Space fuses\nTab and Shift Tab jump between sections\nQ and E page through the result and its materials\nF skills and affinities\nEscape back.	空格键合体\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 翻看结果和素材\nF 技能和属性\nEsc 返回。
+A fuses\nRT and LT jump between sections\nLB and RB page through the result and its materials\nX skills and affinities\nB back.	A 合体\nRT 和 LT 在各部分间跳转\nLB 和 RB 翻看结果和素材\nX 技能和属性\nB 返回。
 on	开
 @target:on	对
 off	关
 unavailable	不可用
 This copy of Persona 3 Reload is not the version Arcana was made for, such as the demo or an older update. To keep the game from freezing, menus are not read. Messages and the field still are.	这份女神异闻录３ Reload 不是 Arcana 所针对的版本，例如体验版或较旧的更新。为了避免游戏卡死，不会朗读菜单。消息和场景仍会朗读。
-Up and down arrows choose, Space opens, Escape back. {settings} opens the mod's settings.	上下方向键选择，空格键打开，Esc 返回。{settings} 打开模组设置。
-Up and down choose, A opens, B back. Both triggers and View open the mod's settings.	上下选择，A 打开，B 返回。同时按住两个扳机键再按 View 打开模组设置。
-Up and down arrows choose, Tab and Shift Tab jump between modes and tracks, Space sets it, F plays or stops a track, E marks or unmarks a favorite, Escape back.	上下方向键选择，Tab 和 Shift Tab 在模式和曲目间跳转，空格键设定，F 播放或停止曲目，E 标记或取消收藏，Esc 返回。
-Up and down choose, RT and LT jump between modes and tracks, A sets it, X plays or stops a track, RB marks or unmarks a favorite, B back.	上下选择，RT 和 LT 在模式和曲目间跳转，A 设定，X 播放或停止曲目，RB 标记或取消收藏，B 返回。
-Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.	上下方向键选择，空格键或左右方向键打开播放列表，H 恢复默认，Esc 返回。{settings} 打开模组设置。
-Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	上下选择，A 或左右打开播放列表，Menu 键恢复默认，B 返回。同时按住两个扳机键再按 View 打开模组设置。
-Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.	上下方向键选择，左右方向键更改，空格键保存更改，H 恢复默认，Esc 返回。{settings} 打开模组设置。
-Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	上下选择，左右更改，A 保存更改，Menu 键恢复默认，B 返回。同时按住两个扳机键再按 View 打开模组设置。
+Up and down arrows choose\nSpace opens\nEscape back\n{settings} opens the mod's settings.	上下方向键选择\n空格键打开\nEsc 返回\n{settings} 打开模组设置。
+Up and down choose\nA opens\nB back\nBoth triggers and View open the mod's settings.	上下选择\nA 打开\nB 返回\n同时按住两个扳机键再按 View 打开模组设置。
+Up and down arrows choose\nTab and Shift Tab jump between modes and tracks\nSpace sets it\nF plays or stops a track\nE marks or unmarks a favorite\nEscape back.	上下方向键选择\nTab 和 Shift Tab 在模式和曲目间跳转\n空格键设定\nF 播放或停止曲目\nE 标记或取消收藏\nEsc 返回。
+Up and down choose\nRT and LT jump between modes and tracks\nA sets it\nX plays or stops a track\nRB marks or unmarks a favorite\nB back.	上下选择\nRT 和 LT 在模式和曲目间跳转\nA 设定\nX 播放或停止曲目\nRB 标记或取消收藏\nB 返回。
+Up and down arrows choose\nSpace or the left and right arrows open the playlist\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	上下方向键选择\n空格键或左右方向键打开播放列表\nH 恢复默认\nEsc 返回\n{settings} 打开模组设置。
+Up and down choose\nA or left and right open the playlist\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	上下选择\nA 或左右打开播放列表\nMenu 键恢复默认\nB 返回\n同时按住两个扳机键再按 View 打开模组设置。
+Up and down arrows choose\nleft and right arrows change\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	上下方向键选择\n左右方向键更改\n空格键保存更改\nH 恢复默认\nEsc 返回\n{settings} 打开模组设置。
+Up and down choose\nleft and right change\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	上下选择\n左右更改\nA 保存更改\nMenu 键恢复默认\nB 返回\n同时按住两个扳机键再按 View 打开模组设置。
 key code	键码
 Playlist	播放列表
 Modes	模式
@@ -864,35 +867,35 @@ Number	编号
 found	已找到
 discontinued	已中止
 searching	搜索中
-Up and down arrows choose, Space accepts or reports, F info, X sorts, Escape closes.	上下方向键选择，空格键接受或报告，F 信息，X 排序，Esc 关闭。
-Up and down choose, A accepts or reports, X info, RT sorts, B closes.	上下选择，A 接受或报告，X 信息，RT 排序，B 关闭。
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips the one shown, Escape back.	Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换人格面具，空格键装备显示的这个，Esc 返回。
-RT and LT jump between sections, LB and RB switch Persona, A equips the one shown, B back.	RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，A 装备显示的这个，B 返回。
-Tab and Shift Tab jump between sections, Q and E switch member, Escape back.	Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换成员，Esc 返回。
-RT and LT jump between sections, LB and RB switch member, B back.	RT 和 LT 在各部分间跳转，LB 和 RB 切换成员，B 返回。
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, Escape closes Persona status.	上下方向键浏览各行，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换成员，Esc 关闭人格面具状态。
-Up and down go through the lines, LB and RB switch member, B closes Persona status.	上下浏览各行，LB 和 RB 切换成员，B 关闭人格面具状态。
+Up and down arrows choose\nSpace accepts or reports\nF info\nX sorts\nEscape closes.	上下方向键选择\n空格键接受或报告\nF 信息\nX 排序\nEsc 关闭。
+Up and down choose\nA accepts or reports\nX info\nRT sorts\nB closes.	上下选择\nA 接受或报告\nX 信息\nRT 排序\nB 关闭。
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips the one shown\nEscape back.	Tab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换人格面具\n空格键装备显示的这个\nEsc 返回。
+RT and LT jump between sections\nLB and RB switch Persona\nA equips the one shown\nB back.	RT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\nA 装备显示的这个\nB 返回。
+Tab and Shift Tab jump between sections\nQ and E switch member\nEscape back.	Tab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换成员\nEsc 返回。
+RT and LT jump between sections\nLB and RB switch member\nB back.	RT 和 LT 在各部分间跳转\nLB 和 RB 切换成员\nB 返回。
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nEscape closes Persona status.	上下方向键浏览各行\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换成员\nEsc 关闭人格面具状态。
+Up and down go through the lines\nLB and RB switch member\nB closes Persona status.	上下浏览各行\nLB 和 RB 切换成员\nB 关闭人格面具状态。
 Tab or C stops Rush.	Tab 或 C 停止 RUSH。
 The Menu button or B stops Rush.	Menu 键或 B 停止 RUSH。
-Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换人格面具，F 技能和属性，Esc 返回。
-RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，X 技能和属性，B 返回。
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Tab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换人格面具\nF 技能和属性\nEsc 返回。
+RT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	RT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\nX 技能和属性\nB 返回。
 Tactics	作战指示
 Terminal. Where do you want to go?	终端。你想去哪里？
-Up and down arrows choose, Space travels, Escape closes.	上下方向键选择，空格键移动，Esc 关闭。
-Up and down choose, A travels, B closes.	上下选择，A 移动，B 关闭。
+Up and down arrows choose\nSpace travels\nEscape closes.	上下方向键选择\n空格键移动\nEsc 关闭。
+Up and down choose\nA travels\nB closes.	上下选择\nA 移动\nB 关闭。
 Entrance	出入口
 Floor	楼层
 furthest floor reached	到达过的最远楼层
-Up and down arrows choose, Space confirms, Z plays the credits.	上下方向键选择，空格键确认，Z 播放制作人员名单。
-Up and down choose, A confirms, LT plays the credits.	上下选择，A 确认，LT 播放制作人员名单。
-Up and down arrows switch request, F or Escape back to the list.	上下方向键切换委托，F 或 Esc 返回列表。
-Up and down switch request, X or B back to the list.	上下切换委托，X 或 B 返回列表。
-Up and down arrows switch request, Space accepts, F or Escape back to the list.	上下方向键切换委托，空格键接受，F 或 Esc 返回列表。
-Up and down switch request, A accepts, X or B back to the list.	上下切换委托，A 接受，X 或 B 返回列表。
-Up and down arrows choose, Space confirms, Escape closes.	上下方向键选择，空格键确认，Esc 关闭。
-Up and down choose, A confirms, B closes.	上下选择，A 确认，B 关闭。
-Up and down arrows scroll, Space replays the voice, Escape closes.	上下方向键滚动，空格键重放语音，Esc 关闭。
-Up and down scroll, A replays the voice, B closes.	上下滚动，A 重放语音，B 关闭。
+Up and down arrows choose\nSpace confirms\nZ plays the credits.	上下方向键选择\n空格键确认\nZ 播放制作人员名单。
+Up and down choose\nA confirms\nLT plays the credits.	上下选择\nA 确认\nLT 播放制作人员名单。
+Up and down arrows switch request\nF or Escape back to the list.	上下方向键切换委托\nF 或 Esc 返回列表。
+Up and down switch request\nX or B back to the list.	上下切换委托\nX 或 B 返回列表。
+Up and down arrows switch request\nSpace accepts\nF or Escape back to the list.	上下方向键切换委托\n空格键接受\nF 或 Esc 返回列表。
+Up and down switch request\nA accepts\nX or B back to the list.	上下切换委托\nA 接受\nX 或 B 返回列表。
+Up and down arrows choose\nSpace confirms\nEscape closes.	上下方向键选择\n空格键确认\nEsc 关闭。
+Up and down choose\nA confirms\nB closes.	上下选择\nA 确认\nB 关闭。
+Up and down arrows scroll\nSpace replays the voice\nEscape closes.	上下方向键滚动\n空格键重放语音\nEsc 关闭。
+Up and down scroll\nA replays the voice\nB closes.	上下滚动\nA 重放语音\nB 关闭。
 An earlier line, from before this session	较早的一句，来自本次运行之前
 None	无
 Shift. Pass the turn to	交接。把回合交给
@@ -902,36 +905,36 @@ Swords	剑
 Coins	钱币
 Cups	圣杯
 Wands	令牌
-Up and down arrows choose, Q and E switch category, Space uses, Escape back.	上下方向键选择，Q 和 E 切换类别，空格键使用，Esc 返回。
-Up and down choose, LB and RB switch category, A uses, B back.	上下选择，LB 和 RB 切换类别，A 使用，B 返回。
-Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.	上下方向键选择装备栏，空格键更换，Q 和 E 切换成员，Esc 返回。
-Up and down choose a slot, A changes it, LB and RB switch member, B back.	上下选择装备栏，A 更换，LB 和 RB 切换成员，B 返回。
-Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.	上下方向键选择，空格键装备，Q 和 E 切换成员，F 再读一遍，Esc 返回。
-Up and down choose, A equips, LB and RB switch member, X reads it again, B back.	上下选择，A 装备，LB 和 RB 切换成员，X 再读一遍，B 返回。
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space on its name equips it, F reads it again, H releases, Escape back.	上下方向键浏览各行，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换人格面具，在名字上按空格键装备它，F 再读一遍，H 释放，Esc 返回。
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A on its name equips it, X reads it again, Menu button releases, B back.	上下浏览各行，RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，在名字上按 A 装备它，X 再读一遍，Menu 键释放，B 返回。
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips it, Escape back.	Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换人格面具，空格键装备它，Esc 返回。
-RT and LT jump between sections, LB and RB switch Persona, A equips it, B back.	RT 和 LT 在各部分间跳转，LB 和 RB 切换人格面具，A 装备它，B 返回。
-Up and down arrows choose, Space opens their page, Q and E tactics, F joins or leaves the party, Escape back.	上下方向键选择，空格键打开其页面，Q 和 E 作战指示，F 加入或离开队伍，Esc 返回。
-Up and down choose, A opens their page, LB and RB tactics, X joins or leaves the party, B back.	上下选择，A 打开其页面，LB 和 RB 作战指示，X 加入或离开队伍，B 返回。
-Up and down arrows choose, Space changes their tactic, Q and E back to stats, F joins or leaves the party, Escape back.	上下方向键选择，空格键更改其作战，Q 和 E 返回能力值，F 加入或离开队伍，Esc 返回。
-Up and down choose, A changes their tactic, LB and RB back to stats, X joins or leaves the party, B back.	上下选择，A 更改其作战，LB 和 RB 返回能力值，X 加入或离开队伍，B 返回。
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, X Persona status, Z Theurgy, F joins or leaves the party, Escape back.	上下方向键浏览各行，Tab 和 Shift Tab 在各部分间跳转，Q 和 E 切换成员，X 人格面具状态，Z 神通法，F 加入或离开队伍，Esc 返回。
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch member, X joins or leaves the party, B back.	上下浏览各行，RT 和 LT 在各部分间跳转，LB 和 RB 切换成员，X 加入或离开队伍，B 返回。
-Up and down arrows choose, F info, X sorts, Q and E switch tabs, Escape closes.	上下方向键选择，F 信息，X 排序，Q 和 E 切换标签页，Esc 关闭。
-Up and down choose, X info, RT sorts, LB and RB switch tabs, B closes.	上下选择，X 信息，RT 排序，LB 和 RB 切换标签页，B 关闭。
-Up and down arrows choose, F reads it again, X sorts, Q and E switch tabs, Escape closes.	上下方向键选择，F 再读一遍，X 排序，Q 和 E 切换标签页，Esc 关闭。
-Up and down choose, X reads it again, RT sorts, LB and RB switch tabs, B closes.	上下选择，X 再读一遍，RT 排序，LB 和 RB 切换标签页，B 关闭。
-Up and down arrows choose, F reads it again, X sorts, Escape closes.	上下方向键选择，F 再读一遍，X 排序，Esc 关闭。
-Up and down choose, X reads it again, RT sorts, B closes.	上下选择，X 再读一遍，RT 排序，B 关闭。
-Left and right arrows move a day, up and down arrows a week, Q and E change month, F opens the part-time jobs, Escape closes.	左右方向键移动一天，上下方向键移动一周，Q 和 E 切换月份，F 打开打工列表，Esc 关闭。
-Left and right move a day, up and down a week, LB and RB change month, X opens the part-time jobs, B closes.	左右移动一天，上下移动一周，LB 和 RB 切换月份，X 打开打工列表，B 关闭。
-Up and down arrows go through the jobs, F or Escape closes them.	上下方向键浏览打工，F 或 Esc 关闭。
-Up and down go through the jobs, X or B closes them.	上下浏览打工，X 或 B 关闭。
-Up and down arrows choose, Q and E switch link, Escape back.	上下方向键选择，Q 和 E 切换社群，Esc 返回。
-Up and down choose, LB and RB switch link, B back.	上下选择，LB 和 RB 切换社群，B 返回。
-Left and right arrows choose, Q and E switch character, F personality, Escape back.	左右方向键选择，Q 和 E 切换角色，F 性格，Esc 返回。
-Left and right choose, LB and RB switch character, X personality, B back.	左右选择，LB 和 RB 切换角色，X 性格，B 返回。
+Up and down arrows choose\nQ and E switch category\nSpace uses\nEscape back.	上下方向键选择\nQ 和 E 切换类别\n空格键使用\nEsc 返回。
+Up and down choose\nLB and RB switch category\nA uses\nB back.	上下选择\nLB 和 RB 切换类别\nA 使用\nB 返回。
+Up and down arrows choose a slot\nSpace changes it\nQ and E switch member\nEscape back.	上下方向键选择装备栏\n空格键更换\nQ 和 E 切换成员\nEsc 返回。
+Up and down choose a slot\nA changes it\nLB and RB switch member\nB back.	上下选择装备栏\nA 更换\nLB 和 RB 切换成员\nB 返回。
+Up and down arrows choose\nSpace equips\nQ and E switch member\nF reads it again\nEscape back.	上下方向键选择\n空格键装备\nQ 和 E 切换成员\nF 再读一遍\nEsc 返回。
+Up and down choose\nA equips\nLB and RB switch member\nX reads it again\nB back.	上下选择\nA 装备\nLB 和 RB 切换成员\nX 再读一遍\nB 返回。
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace on its name equips it\nF reads it again\nH releases\nEscape back.	上下方向键浏览各行\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换人格面具\n在名字上按空格键装备它\nF 再读一遍\nH 释放\nEsc 返回。
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA on its name equips it\nX reads it again\nMenu button releases\nB back.	上下浏览各行\nRT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\n在名字上按 A 装备它\nX 再读一遍\nMenu 键释放\nB 返回。
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips it\nEscape back.	Tab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换人格面具\n空格键装备它\nEsc 返回。
+RT and LT jump between sections\nLB and RB switch Persona\nA equips it\nB back.	RT 和 LT 在各部分间跳转\nLB 和 RB 切换人格面具\nA 装备它\nB 返回。
+Up and down arrows choose\nSpace opens their page\nQ and E tactics\nF joins or leaves the party\nEscape back.	上下方向键选择\n空格键打开其页面\nQ 和 E 作战指示\nF 加入或离开队伍\nEsc 返回。
+Up and down choose\nA opens their page\nLB and RB tactics\nX joins or leaves the party\nB back.	上下选择\nA 打开其页面\nLB 和 RB 作战指示\nX 加入或离开队伍\nB 返回。
+Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nF joins or leaves the party\nEscape back.	上下方向键选择\n空格键更改其作战\nQ 和 E 返回能力值\nF 加入或离开队伍\nEsc 返回。
+Up and down choose\nA changes their tactic\nLB and RB back to stats\nX joins or leaves the party\nB back.	上下选择\nA 更改其作战\nLB 和 RB 返回能力值\nX 加入或离开队伍\nB 返回。
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nX Persona status\nZ Theurgy\nF joins or leaves the party\nEscape back.	上下方向键浏览各行\nTab 和 Shift Tab 在各部分间跳转\nQ 和 E 切换成员\nX 人格面具状态\nZ 神通法\nF 加入或离开队伍\nEsc 返回。
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch member\nX joins or leaves the party\nB back.	上下浏览各行\nRT 和 LT 在各部分间跳转\nLB 和 RB 切换成员\nX 加入或离开队伍\nB 返回。
+Up and down arrows choose\nF info\nX sorts\nQ and E switch tabs\nEscape closes.	上下方向键选择\nF 信息\nX 排序\nQ 和 E 切换标签页\nEsc 关闭。
+Up and down choose\nX info\nRT sorts\nLB and RB switch tabs\nB closes.	上下选择\nX 信息\nRT 排序\nLB 和 RB 切换标签页\nB 关闭。
+Up and down arrows choose\nF reads it again\nX sorts\nQ and E switch tabs\nEscape closes.	上下方向键选择\nF 再读一遍\nX 排序\nQ 和 E 切换标签页\nEsc 关闭。
+Up and down choose\nX reads it again\nRT sorts\nLB and RB switch tabs\nB closes.	上下选择\nX 再读一遍\nRT 排序\nLB 和 RB 切换标签页\nB 关闭。
+Up and down arrows choose\nF reads it again\nX sorts\nEscape closes.	上下方向键选择\nF 再读一遍\nX 排序\nEsc 关闭。
+Up and down choose\nX reads it again\nRT sorts\nB closes.	上下选择\nX 再读一遍\nRT 排序\nB 关闭。
+Left and right arrows move a day\nup and down arrows a week\nQ and E change month\nF opens the part-time jobs\nEscape closes.	左右方向键移动一天\n上下方向键移动一周\nQ 和 E 切换月份\nF 打开打工列表\nEsc 关闭。
+Left and right move a day\nup and down a week\nLB and RB change month\nX opens the part-time jobs\nB closes.	左右移动一天\n上下移动一周\nLB 和 RB 切换月份\nX 打开打工列表\nB 关闭。
+Up and down arrows go through the jobs\nF or Escape closes them.	上下方向键浏览打工\nF 或 Esc 关闭。
+Up and down go through the jobs\nX or B closes them.	上下浏览打工\nX 或 B 关闭。
+Up and down arrows choose\nQ and E switch link\nEscape back.	上下方向键选择\nQ 和 E 切换社群\nEsc 返回。
+Up and down choose\nLB and RB switch link\nB back.	上下选择\nLB 和 RB 切换社群\nB 返回。
+Left and right arrows choose\nQ and E switch character\nF personality\nEscape back.	左右方向键选择\nQ 和 E 切换角色\nF 性格\nEsc 返回。
+Left and right choose\nLB and RB switch character\nX personality\nB back.	左右选择\nLB 和 RB 切换角色\nX 性格\nB 返回。
 Order Obtained	获得顺序
 Consumable Items	消耗道具
 Skill Cards	技能卡
@@ -1085,7 +1088,7 @@ Ag	速
 Lu	运
 Large Shadow	大型暗影
 Relearn a skill	重新学会技能
-Up and down choose a forgotten skill, Enter relearns it; then the arrows move over the slots, two columns of four, to choose the skill it replaces. Escape goes back.	上下选择遗忘的技能，Enter重新学会；然后用方向键在两列各四个的栏位间移动，选择要替换的技能。Escape返回。
-Up and down choose a forgotten skill, A relearns it; then the D-pad moves over the slots, two columns of four, to choose the skill it replaces. B goes back.	上下选择遗忘的技能，A重新学会；然后用十字键在两列各四个的栏位间移动，选择要替换的技能。B返回。
+Up and down choose a forgotten skill\nEnter relearns it\nthen the arrows move over the slots, two columns of four, to choose the skill it replaces\nEscape goes back.	上下选择遗忘的技能\nEnter重新学会\n然后用方向键在两列各四个的栏位间移动，选择要替换的技能\nEscape返回。
+Up and down choose a forgotten skill\nA relearns it\nthen the D-pad moves over the slots, two columns of four, to choose the skill it replaces\nB goes back.	上下选择遗忘的技能\nA重新学会\n然后用十字键在两列各四个的栏位间移动，选择要替换的技能\nB返回。
 Into the monorail	进入单轨电车
 {} skill card	技能卡「{}」

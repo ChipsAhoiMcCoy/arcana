@@ -2,8 +2,8 @@ In a place with several floors, the points of interest list and the sonar leave 
 Stairs to another floor	Başka bir kata merdiven
 Stairs you walk to another floor of the same place. Four wooden knocks climbing like rungs, from the middle of the stairway.	Aynı yerin başka bir katına yürüdüğün merdiven. Basamak gibi yükselen dört tahta vuruşu, merdivenin ortasından gelir.
 Same floor only	Yalnızca aynı kat
-Tab pauses the animation and offers to skip it, Tab again skips it.	Tab animasyonu duraklatır ve geçmeyi önerir, yeniden Tab animasyonu geçer.
-The Menu button pauses the animation and offers to skip it, the Menu button again skips it.	Menu düğmesi animasyonu duraklatır ve geçmeyi önerir, yeniden Menu düğmesi animasyonu geçer.
+Tab pauses the animation and offers to skip it\nTab again skips it.	Tab animasyonu duraklatır ve geçmeyi önerir\nyeniden Tab animasyonu geçer.
+The Menu button pauses the animation and offers to skip it\nthe Menu button again skips it.	Menu düğmesi animasyonu duraklatır ve geçmeyi önerir\nyeniden Menu düğmesi animasyonu geçer.
 Paused. Tab skips, Escape resumes.	Duraklatıldı. Tab geçer, Escape sürdürür.
 Paused. The Menu button skips, B resumes.	Duraklatıldı. Menu düğmesi geçer, B sürdürür.
 Resumed.	Sürdürüldü.

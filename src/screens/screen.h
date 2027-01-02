@@ -44,7 +44,7 @@ void tick();                // picks the current screen, runs enter/leave/tick
 Screen* current();
 Screen* animating();        // a screen playing its opening or closing while not active (Screen::animating), or null
 // The current screen's keys for F1: the latest a screen named while it was current (a screen with steps names each
-// step's keys as it enters it).
+// step's keys as it enters it). Separate controls with newlines.
 void set_keys(const strings::Hint& h);
 void set_keys(std::function<std::string()> keys);
 std::string keys();   // "" when the current screen named none

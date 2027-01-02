@@ -31,7 +31,7 @@ Screen* animating() {
 }
 static Screen* g_keys_screen;
 static std::function<std::string()> g_keys;
-void set_keys(const strings::Hint& h) { set_keys([&h] { return std::string(h()); }); }
+void set_keys(const strings::Hint& h) { set_keys([h] { return std::string(h()); }); }
 void set_keys(std::function<std::string()> keys) {
   g_keys_screen = g_current;
   g_keys = std::move(keys);

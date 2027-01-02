@@ -424,7 +424,7 @@ static bool read_window(Tick& tk, Seen& s, UObject* item, UObject* sel) {
   if (echo) s.page = page;
   // System questions answer with the key-help buttons, not a choice list.
   auto hinted = [&](const std::string& t) {
-    return !sel && cur.kind == "System" && core::is_question(t) ? t + " " + strings::kYesNoHint() : with_who_asked(t, t);
+    return !sel && cur.kind == "System" && core::is_question(t) ? t + " " + strings::inline_hint(strings::kYesNoHint()) : with_who_asked(t, t);
   };
   auto cue = [&](const std::string& t) {
     return core::page_takes_confirm(own_pace, cur.kind, cur.kind == "System" && (sel || core::is_question(t)));

@@ -40,7 +40,7 @@ class MovieScreen : public Screen {
   }
   // The opening movie is skipped by a press, not Tab, and Enter skips rather than pauses it (seen live, 2026-10-29).
   std::string describe() override {
-    if (ad::box_up()) return strings::kMovieBoxKeys.c_str();
+    if (ad::box_up()) return strings::inline_hint(strings::kMovieBoxKeys.c_str());
     if (paused_ != 1 && title_opening()) return strings::kTitleOpening.c_str();
     return paused_ == 1 ? strings::kMoviePaused() : strings::kMoviePlaying();
   }

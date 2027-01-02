@@ -58,7 +58,7 @@ class ChoiceScreen : public MenuScreen {
   void on_enter() override {
     screens::set_keys([] {
       std::string k = strings::kChooseKeys();
-      if (net_answer_offered()) k += std::string(" ") + strings::kNetAnswerKey();
+      if (net_answer_offered()) k += std::string("\n") + strings::kNetAnswerKey();
       return k;
     });
   }

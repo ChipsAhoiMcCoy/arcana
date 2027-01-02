@@ -6,8 +6,8 @@ Credits. The Menu button twice skips them.	Riconoscimenti. Il tasto Menu due vol
 Credits paused. Tab skips them, Enter resumes.	Riconoscimenti in pausa. Tab li salta, Enter riprende.
 Credits paused. The Menu button skips them, A resumes.	Riconoscimenti in pausa. Il tasto Menu li salta, A riprende.
 Credits resumed.	Riconoscimenti ripresi.
-Enter pauses and resumes the credits. Tab, while they are paused, skips them.	Enter mette in pausa e riprende i riconoscimenti. Tab, mentre sono in pausa, li salta.
-A pauses and resumes the credits. The Menu button, while they are paused, skips them.	A mette in pausa e riprende i riconoscimenti. Il tasto Menu, mentre sono in pausa, li salta.
+Enter pauses and resumes the credits\nTab, while they are paused, skips them.	Enter mette in pausa e riprende i riconoscimenti\nTab, mentre sono in pausa, li salta.
+A pauses and resumes the credits\nThe Menu button, while they are paused, skips them.	A mette in pausa e riprende i riconoscimenti\nIl tasto Menu, mentre sono in pausa, li salta.
 Caution. The game shows violence, bullying and suicide, so please take care and take breaks when you need them. It is fiction: any likeness to real people, groups, events or terms is coincidence.	Attenzione. Il gioco mostra violenza, bullismo e suicidio: fai attenzione e prenditi delle pause quando ne hai bisogno. È un'opera di fantasia: ogni somiglianza con persone, gruppi, eventi o termini reali è casuale.
 Photosensitivity warning. The game has flashing screens and bright effects. Rarely, strong or flashing light or a TV screen can cause brief muscle cramps, loss of consciousness or other symptoms in some people. If that has ever happened to you, ask your doctor before playing. If it happens while you play, stop right away and get medical help.	Avviso di fotosensibilità. Il gioco contiene schermate lampeggianti ed effetti luminosi intensi. In rari casi, luci forti o lampeggianti o uno schermo TV possono causare in alcune persone brevi crampi muscolari, perdita di coscienza o altri sintomi. Se ti è mai successo, consulta il tuo medico prima di giocare. Se succede mentre giochi, smetti subito e chiedi assistenza medica.
 Atlus	Atlus
@@ -28,7 +28,7 @@ Contract.	Contratto.
 First name	Nome
 Last name	Cognome
 Type it, then press Enter.	Scrivilo, poi premi Enter.
-D-pad chooses a key, A types it, B erases, Y capitals, X reads the name, Start confirms. B with nothing typed closes.	La croce direzionale sceglie un tasto, A lo scrive, B cancella, Y maiuscole, X legge il nome, Start conferma. B senza nulla scritto chiude.
+D-pad chooses a key\nA types it\nB erases\nY capitals\nX reads the name\nStart confirms\nB with nothing typed closes.	La croce direzionale sceglie un tasto\nA lo scrive\nB cancella\nY maiuscole\nX legge il nome\nStart conferma\nB senza nulla scritto chiude.
 space	spazio
 capital	maiuscola
 dash	trattino
@@ -45,8 +45,8 @@ blank	vuoto
 Both names are needed first.	Servono prima entrambi i nomi.
 Any key continues.	Un tasto qualsiasi per continuare.
 Any button continues.	Un pulsante qualsiasi per continuare.
-Up and down choose a name or Done. Enter retypes a name, or signs on Done.	Su e giù scelgono un nome o Fatto. Enter riscrive un nome, o firma su Fatto.
-Up and down choose a name or Done. A retypes a name, or signs on Done.	Su e giù scelgono un nome o Fatto. A riscrive un nome, o firma su Fatto.
+Up and down choose a name or Done\nEnter retypes a name, or signs on Done.	Su e giù scelgono un nome o Fatto\nEnter riscrive un nome, o firma su Fatto.
+Up and down choose a name or Done\nA retypes a name, or signs on Done.	Su e giù scelgono un nome o Fatto\nA riscrive un nome, o firma su Fatto.
 Save game	Salva partita
 Load game	Carica partita
 Choose the save data to carry over	Scegli i dati di salvataggio da trasferire
@@ -107,8 +107,8 @@ Movie paused. Tab skips it, Enter resumes.	Filmato in pausa. Tab lo salta, Enter
 Movie paused. The Menu button skips it, A resumes.	Filmato in pausa. Il tasto Menu lo salta, A riprende.
 Resumed	Ripreso
 Credits	Riconoscimenti
-Enter pauses and resumes the movie. Tab, while it is paused, skips it.	Enter mette in pausa e riprende il filmato. Tab, mentre è in pausa, lo salta.
-A pauses and resumes the movie. The Menu button, while it is paused, skips it.	A mette in pausa e riprende il filmato. Il tasto Menu, mentre è in pausa, lo salta.
+Enter pauses and resumes the movie\nTab, while it is paused, skips it.	Enter mette in pausa e riprende il filmato\nTab, mentre è in pausa, lo salta.
+A pauses and resumes the movie\nThe Menu button, while it is paused, skips it.	A mette in pausa e riprende il filmato\nIl tasto Menu, mentre è in pausa, lo salta.
 Any key skips the movie.	Un tasto qualsiasi salta il filmato.
 Any button skips the movie.	Un pulsante qualsiasi salta il filmato.
 Movie playing. Enter pauses, Tab twice skips it.	Filmato in corso. Enter mette in pausa, Tab due volte lo salta.
@@ -120,10 +120,10 @@ Paulownia Mall	Centro commerciale Paulownia
 Port Island Station	Stazione di Port Island
 Iwatodai Station Strip Mall	Area commerciale della stazione di Iwatodai
 Naganaki Shrine	Santuario Naganaki
-Up and down arrows choose, Space goes, Tab zooms the map, Escape closes.	Frecce su e giù scelgono, Spazio va, Tab ingrandisce la mappa, Esc chiude.
-Up and down choose, A goes, Y zooms the map, B closes.	Su e giù scelgono, A va, Y ingrandisce la mappa, B chiude.
-Up and down arrows choose, Space goes, F town info, Escape back to the map.	Frecce su e giù scelgono, Spazio va, F informazioni sulla città, Esc torna alla mappa.
-Up and down choose, A goes, X town info, B back to the map.	Su e giù scelgono, A va, X informazioni sulla città, B torna alla mappa.
+Up and down arrows choose\nSpace goes\nTab zooms the map\nEscape closes.	Frecce su e giù scelgono\nSpazio va\nTab ingrandisce la mappa\nEsc chiude.
+Up and down choose\nA goes\nY zooms the map\nB closes.	Su e giù scelgono\nA va\nY ingrandisce la mappa\nB chiude.
+Up and down arrows choose\nSpace goes\nF town info\nEscape back to the map.	Frecce su e giù scelgono\nSpazio va\nF informazioni sulla città\nEsc torna alla mappa.
+Up and down choose\nA goes\nX town info\nB back to the map.	Su e giù scelgono\nA va\nX informazioni sulla città\nB torna alla mappa.
 Mail	Posta
 new	nuovo
 heart	cuore
@@ -154,17 +154,17 @@ house	casa
 dog face	muso di cane
 cat face	muso di gatto
 No messages	Nessun messaggio
-Up and down arrows choose, Space reads, Escape closes.	Frecce su e giù scelgono, Spazio legge, Esc chiude.
-Up and down choose, A reads, B closes.	Su e giù scelgono, A legge, B chiude.
-Space replies when the text takes a reply, otherwise goes back; Escape goes back.	Spazio risponde se il messaggio accetta una risposta, altrimenti torna indietro; Esc torna indietro.
-A replies when the text takes a reply, otherwise goes back; B goes back.	A risponde se il messaggio accetta una risposta, altrimenti torna indietro; B torna indietro.
+Up and down arrows choose\nSpace reads\nEscape closes.	Frecce su e giù scelgono\nSpazio legge\nEsc chiude.
+Up and down choose\nA reads\nB closes.	Su e giù scelgono\nA legge\nB chiude.
+Space replies when the text takes a reply, otherwise goes back\nEscape goes back.	Spazio risponde se il messaggio accetta una risposta, altrimenti torna indietro\nEsc torna indietro.
+A replies when the text takes a reply, otherwise goes back\nB goes back.	A risponde se il messaggio accetta una risposta, altrimenti torna indietro\nB torna indietro.
 Where should I go?	Dove dovrei andare?
 Area map	Mappa dell'area
 No shortcuts found yet. Find the stairs, a teleporter or a return device to travel to it from here.	Nessuna scorciatoia ancora trovata. Trova le scale, un teletrasporto o un dispositivo di ritorno per viaggiarci da qui.
-Tab zooms, Escape closes.	Tab ingrandisce, Esc chiude.
-Y zooms, B closes.	Y ingrandisce, B chiude.
-Up and down arrows choose, Space opens its entrances, F town info, Escape closes.	Frecce su e giù scelgono, Spazio apre i suoi ingressi, F informazioni sulla città, Esc chiude.
-The D-pad goes through the list, the stick moves on the map, A opens its entrances, X town info, B closes.	La croce direzionale scorre l'elenco, la levetta si muove sulla mappa, A apre i suoi ingressi, X informazioni sulla città, B chiude.
+Tab zooms\nEscape closes.	Tab ingrandisce\nEsc chiude.
+Y zooms\nB closes.	Y ingrandisce\nB chiude.
+Up and down arrows choose\nSpace opens its entrances\nF town info\nEscape closes.	Frecce su e giù scelgono\nSpazio apre i suoi ingressi\nF informazioni sulla città\nEsc chiude.
+The D-pad goes through the list\nthe stick moves on the map\nA opens its entrances\nX town info\nB closes.	La croce direzionale scorre l'elenco\nla levetta si muove sulla mappa\nA apre i suoi ingressi\nX informazioni sulla città\nB chiude.
 Academics	Sapere
 Charm	Fascino
 Courage	Coraggio
@@ -175,8 +175,8 @@ A continues.	A continua.
 Space skips to the choices.	Spazio salta alle scelte.
 A skips to the choices.	A salta alle scelte.
 Game Over	Game Over
-The up and down arrows go through the results, Space continues.	Le frecce su e giù scorrono i risultati, Spazio continua.
-Up and down go through the results, A continues.	Su e giù scorrono i risultati, A continua.
+The up and down arrows go through the results\nSpace continues.	Le frecce su e giù scorrono i risultati\nSpazio continua.
+Up and down go through the results\nA continues.	Su e giù scorrono i risultati\nA continua.
 Battle	Battaglia
 HP	HP
 SP	SP
@@ -192,8 +192,8 @@ Choose target	Scegli il bersaglio
 all enemies	tutti i nemici
 all allies	tutti gli alleati
 everyone	tutti
-Space to confirm, Escape to cancel.	Spazio per confermare, Esc per annullare.
-A to confirm, B to cancel.	A per confermare, B per annullare.
+Space to confirm\nEscape to cancel.	Spazio per confermare\nEsc per annullare.
+A to confirm\nB to cancel.	A per confermare\nB per annullare.
 Slash	Taglio
 Strike	Colpo
 Pierce	Perforazione
@@ -292,25 +292,25 @@ Learned	Imparata:
 Escape goes back.	Esc torna indietro.
 B goes back.	B torna indietro.
 Empty slot	Slot vuoto
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Spazio impara. Quando ti chiede di dimenticarne una, le frecce si muovono sugli slot, due colonne da quattro; Esc torna indietro.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	A impara. Quando ti chiede di dimenticarne una, la croce direzionale si muove sugli slot, due colonne da quattro; B torna indietro.
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; up from the top row is the new skill, where Space gives it up.	Spazio impara. Quando ti chiede di dimenticarne una, le frecce si muovono sugli slot, due colonne da quattro; sopra la prima riga c'è la nuova abilità, dove Spazio vi rinuncia.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; up from the top row is the new skill, where A gives it up.	A impara. Quando ti chiede di dimenticarne una, la croce direzionale si muove sugli slot, due colonne da quattro; sopra la prima riga c'è la nuova abilità, dove A vi rinuncia.
-Q and E switch Persona, Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Q ed E cambiano Persona, Spazio impara. Quando ti chiede di dimenticarne una, le frecce si muovono sugli slot, due colonne da quattro; Esc torna indietro.
-LB and RB switch Persona, A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	LB e RB cambiano Persona, A impara. Quando ti chiede di dimenticarne una, la croce direzionale si muove sugli slot, due colonne da quattro; B torna indietro.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Spazio impara\nQuando ti chiede di dimenticarne una, le frecce si muovono sugli slot, due colonne da quattro\nEsc torna indietro.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	A impara\nQuando ti chiede di dimenticarne una, la croce direzionale si muove sugli slot, due colonne da quattro\nB torna indietro.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nup from the top row is the new skill, where Space gives it up.	Spazio impara\nQuando ti chiede di dimenticarne una, le frecce si muovono sugli slot, due colonne da quattro\nsopra la prima riga c'è la nuova abilità, dove Spazio vi rinuncia.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nup from the top row is the new skill, where A gives it up.	A impara\nQuando ti chiede di dimenticarne una, la croce direzionale si muove sugli slot, due colonne da quattro\nsopra la prima riga c'è la nuova abilità, dove A vi rinuncia.
+Q and E switch Persona\nSpace learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Q ed E cambiano Persona\nSpazio impara\nQuando ti chiede di dimenticarne una, le frecce si muovono sugli slot, due colonne da quattro\nEsc torna indietro.
+LB and RB switch Persona\nA learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	LB e RB cambiano Persona\nA impara\nQuando ti chiede di dimenticarne una, la croce direzionale si muove sugli slot, due colonne da quattro\nB torna indietro.
 Shuffle Time	Mano arcana
-Left and right arrows choose a card, Space takes it.	Frecce sinistra e destra scelgono una carta, Spazio la prende.
-Left and right choose a card, A takes it.	Sinistra e destra scelgono una carta, A la prende.
+Left and right arrows choose a card\nSpace takes it.	Frecce sinistra e destra scelgono una carta\nSpazio la prende.
+Left and right choose a card\nA takes it.	Sinistra e destra scelgono una carta\nA la prende.
 choose	scegli
 Arcana Burst	Impeto dell'Arcano
 Persona overstock. Choose a Persona to release	Troppe Personae. Scegli una Persona da liberare
 Gain	Ottieni
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space releases it, Escape back to the list.	Frecce su e giù scorrono le righe, Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano Persona, Spazio la libera, Esc torna all'elenco.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A releases it, B back to the list.	Su e giù scorrono le righe, RT e LT saltano tra le sezioni, LB e RB cambiano Persona, A la libera, B torna all'elenco.
-Up and down arrows choose a Persona, Space releases it, F shows its stats.	Frecce su e giù scelgono una Persona, Spazio la libera, F mostra le sue statistiche.
-Up and down choose a Persona, A releases it, X shows its stats.	Su e giù scelgono una Persona, A la libera, X mostra le sue statistiche.
-Space confirms, Q and E change Persona, F Persona stats, Escape back.	Spazio conferma, Q ed E cambiano Persona, F statistiche della Persona, Esc indietro.
-A confirms, LB and RB change Persona, X Persona stats, B back.	A conferma, LB e RB cambiano Persona, X statistiche della Persona, B indietro.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace releases it\nEscape back to the list.	Frecce su e giù scorrono le righe\nTab e Shift Tab saltano tra le sezioni\nQ ed E cambiano Persona\nSpazio la libera\nEsc torna all'elenco.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA releases it\nB back to the list.	Su e giù scorrono le righe\nRT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nA la libera\nB torna all'elenco.
+Up and down arrows choose a Persona\nSpace releases it\nF shows its stats.	Frecce su e giù scelgono una Persona\nSpazio la libera\nF mostra le sue statistiche.
+Up and down choose a Persona\nA releases it\nX shows its stats.	Su e giù scelgono una Persona\nA la libera\nX mostra le sue statistiche.
+Space confirms\nQ and E change Persona\nF Persona stats\nEscape back.	Spazio conferma\nQ ed E cambiano Persona\nF statistiche della Persona\nEsc indietro.
+A confirms\nLB and RB change Persona\nX Persona stats\nB back.	A conferma\nLB e RB cambiano Persona\nX statistiche della Persona\nB indietro.
 Space attack	Spazio attacco
 A attack	A attacco
 E skills	E abilità
@@ -335,20 +335,20 @@ F assist	F supporto
 RB assist	RB supporto
 A and D or the left and right arrows change target.	A e D o le frecce sinistra e destra cambiano bersaglio.
 Left and right change target.	Sinistra e destra cambiano bersaglio.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E or A and D change target, Escape closes.	Frecce su e giù scorrono le righe, Tab e Shift Tab saltano tra le sezioni, Q ed E o A e D cambiano bersaglio, Esc chiude.
-Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	Su e giù scorrono le righe, RT e LT saltano tra le sezioni, LB e RB cambiano bersaglio, B chiude.
-Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	Frecce sinistra e destra scelgono un bersaglio, Spazio conferma, Q lo analizza, Esc indietro.
-Left and right choose a target, A confirms, LB analyzes it, B back.	Sinistra e destra scelgono un bersaglio, A conferma, LB lo analizza, B indietro.
-Left and right arrows choose, Space uses it, F personality, Escape back.	Frecce sinistra e destra scelgono, Spazio la usa, F personalità, Esc indietro.
-Left and right choose, A uses it, X personality, B back.	Sinistra e destra scelgono, A la usa, X personalità, B indietro.
-Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	Frecce sinistra e destra scelgono a chi passare il turno, Spazio lo passa, F statistiche della Persona, Esc indietro.
-Left and right choose who takes the turn, A passes it, X Persona stats, B back.	Sinistra e destra scelgono a chi passare il turno, A lo passa, X statistiche della Persona, B indietro.
-Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	Frecce su e giù scorrono tutti, Spazio analizza un nemico o apre lo stato di un membro, Esc indietro.
-Up and down go through everyone, A analyzes a foe or opens a member's status, B back.	Su e giù scorrono tutti, A analizza un nemico o apre lo stato di un membro, B indietro.
-Space to attack, Escape to hold back.	Spazio per attaccare, Esc per trattenerti.
-A to attack, B to hold back.	A per attaccare, B per trattenerti.
-Space to guard, Escape to cancel.	Spazio per difenderti, Esc per annullare.
-A to guard, B to cancel.	A per difenderti, B per annullare.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E or A and D change target\nEscape closes.	Frecce su e giù scorrono le righe\nTab e Shift Tab saltano tra le sezioni\nQ ed E o A e D cambiano bersaglio\nEsc chiude.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB change target\nB closes.	Su e giù scorrono le righe\nRT e LT saltano tra le sezioni\nLB e RB cambiano bersaglio\nB chiude.
+Left and right arrows choose a target\nSpace confirms\nQ analyzes it\nEscape back.	Frecce sinistra e destra scelgono un bersaglio\nSpazio conferma\nQ lo analizza\nEsc indietro.
+Left and right choose a target\nA confirms\nLB analyzes it\nB back.	Sinistra e destra scelgono un bersaglio\nA conferma\nLB lo analizza\nB indietro.
+Left and right arrows choose\nSpace uses it\nF personality\nEscape back.	Frecce sinistra e destra scelgono\nSpazio la usa\nF personalità\nEsc indietro.
+Left and right choose\nA uses it\nX personality\nB back.	Sinistra e destra scelgono\nA la usa\nX personalità\nB indietro.
+Left and right arrows choose who takes the turn\nSpace passes it\nF Persona stats\nEscape back.	Frecce sinistra e destra scelgono a chi passare il turno\nSpazio lo passa\nF statistiche della Persona\nEsc indietro.
+Left and right choose who takes the turn\nA passes it\nX Persona stats\nB back.	Sinistra e destra scelgono a chi passare il turno\nA lo passa\nX statistiche della Persona\nB indietro.
+Up and down arrows go through everyone\nSpace analyzes a foe or opens a member's status\nEscape back.	Frecce su e giù scorrono tutti\nSpazio analizza un nemico o apre lo stato di un membro\nEsc indietro.
+Up and down go through everyone\nA analyzes a foe or opens a member's status\nB back.	Su e giù scorrono tutti\nA analizza un nemico o apre lo stato di un membro\nB indietro.
+Space to attack\nEscape to hold back.	Spazio per attaccare\nEsc per trattenerti.
+A to attack\nB to hold back.	A per attaccare\nB per trattenerti.
+Space to guard\nEscape to cancel.	Spazio per difenderti\nEsc per annullare.
+A to guard\nB to cancel.	A per difenderti\nB per annullare.
 Analyze	Analisi
 Arcana	Arcano
 Drops	Bottino
@@ -426,30 +426,30 @@ Trade Card	Scambia carte
 Trade Item	Scambia oggetti
 needs	richiede
 you have	ne hai
-How many? Up and down change it by one, left and right by ten, Space confirms, Escape back.	Quanti? Su e giù cambiano di uno, sinistra e destra di dieci, Spazio conferma, Esc indietro.
-How many? Up and down change it by one, left and right by ten, A confirms, B back.	Quanti? Su e giù cambiano di uno, sinistra e destra di dieci, A conferma, B indietro.
-Up and down arrows choose, Space buys, Escape back.	Frecce su e giù scelgono, Spazio compra, Esc indietro.
-Up and down choose, A buys, B back.	Su e giù scelgono, A compra, B indietro.
-Up and down arrows choose, Space buys, Escape leaves.	Frecce su e giù scelgono, Spazio compra, Esc esce.
-Up and down choose, A buys, B leaves.	Su e giù scelgono, A compra, B esce.
-Up and down arrows choose, Space opens, Escape leaves.	Frecce su e giù scelgono, Spazio apre, Esc esce.
-Up and down choose, A opens, B leaves.	Su e giù scelgono, A apre, B esce.
-Up and down arrows choose, Space buys, Q and E switch member, Escape back.	Frecce su e giù scelgono, Spazio compra, Q ed E cambiano membro, Esc indietro.
-Up and down choose, A buys, LB and RB switch member, B back.	Su e giù scelgono, A compra, LB e RB cambiano membro, B indietro.
-Up and down arrows choose, Space sells, Q and E switch category, Escape back.	Frecce su e giù scelgono, Spazio vende, Q ed E cambiano categoria, Esc indietro.
-Up and down choose, A sells, LB and RB switch category, B back.	Su e giù scelgono, A vende, LB e RB cambiano categoria, B indietro.
-Up and down arrows choose, Space trades, Escape back.	Frecce su e giù scelgono, Spazio scambia, Esc indietro.
-Up and down choose, A trades, B back.	Su e giù scelgono, A scambia, B indietro.
-Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.	Frecce su e giù scelgono, Spazio fonde, F mostra chi può equipaggiarlo, Esc indietro.
-Up and down choose, A fuses, X shows who can equip it, B back.	Su e giù scelgono, A fonde, X mostra chi può equipaggiarlo, B indietro.
-Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.	Frecce su e giù scelgono, Q ed E passano tra i membri che possono equipaggiarlo, Spazio fonde, F o Esc torna all'elenco.
-Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list.	Su e giù scelgono, LB e RB passano tra i membri che possono equipaggiarlo, A fonde, X o B torna all'elenco.
-Up and down arrows choose, Space buys, F or Escape back to the list.	Frecce su e giù scelgono, Spazio compra, F o Esc torna all'elenco.
-Up and down choose, A buys, X or B back to the list.	Su e giù scelgono, A compra, X o B torna all'elenco.
-Up and down arrows choose, Q and E switch member, Space buys, F or Escape back to the list.	Frecce su e giù scelgono, Q ed E cambiano membro, Spazio compra, F o Esc torna all'elenco.
-Up and down choose, LB and RB switch member, A buys, X or B back to the list.	Su e giù scelgono, LB e RB cambiano membro, A compra, X o B torna all'elenco.
-Left and right arrows choose, Space confirms.	Frecce sinistra e destra scelgono, Spazio conferma.
-Left and right choose, A confirms.	Sinistra e destra scelgono, A conferma.
+How many? Up and down change it by one\nleft and right by ten\nSpace confirms\nEscape back.	Quanti? Su e giù cambiano di uno\nsinistra e destra di dieci\nSpazio conferma\nEsc indietro.
+How many? Up and down change it by one\nleft and right by ten\nA confirms\nB back.	Quanti? Su e giù cambiano di uno\nsinistra e destra di dieci\nA conferma\nB indietro.
+Up and down arrows choose\nSpace buys\nEscape back.	Frecce su e giù scelgono\nSpazio compra\nEsc indietro.
+Up and down choose\nA buys\nB back.	Su e giù scelgono\nA compra\nB indietro.
+Up and down arrows choose\nSpace buys\nEscape leaves.	Frecce su e giù scelgono\nSpazio compra\nEsc esce.
+Up and down choose\nA buys\nB leaves.	Su e giù scelgono\nA compra\nB esce.
+Up and down arrows choose\nSpace opens\nEscape leaves.	Frecce su e giù scelgono\nSpazio apre\nEsc esce.
+Up and down choose\nA opens\nB leaves.	Su e giù scelgono\nA apre\nB esce.
+Up and down arrows choose\nSpace buys\nQ and E switch member\nEscape back.	Frecce su e giù scelgono\nSpazio compra\nQ ed E cambiano membro\nEsc indietro.
+Up and down choose\nA buys\nLB and RB switch member\nB back.	Su e giù scelgono\nA compra\nLB e RB cambiano membro\nB indietro.
+Up and down arrows choose\nSpace sells\nQ and E switch category\nEscape back.	Frecce su e giù scelgono\nSpazio vende\nQ ed E cambiano categoria\nEsc indietro.
+Up and down choose\nA sells\nLB and RB switch category\nB back.	Su e giù scelgono\nA vende\nLB e RB cambiano categoria\nB indietro.
+Up and down arrows choose\nSpace trades\nEscape back.	Frecce su e giù scelgono\nSpazio scambia\nEsc indietro.
+Up and down choose\nA trades\nB back.	Su e giù scelgono\nA scambia\nB indietro.
+Up and down arrows choose\nSpace fuses\nF shows who can equip it\nEscape back.	Frecce su e giù scelgono\nSpazio fonde\nF mostra chi può equipaggiarlo\nEsc indietro.
+Up and down choose\nA fuses\nX shows who can equip it\nB back.	Su e giù scelgono\nA fonde\nX mostra chi può equipaggiarlo\nB indietro.
+Up and down arrows choose\nQ and E switch between members who can equip it\nSpace fuses\nF or Escape back to the list.	Frecce su e giù scelgono\nQ ed E passano tra i membri che possono equipaggiarlo\nSpazio fonde\nF o Esc torna all'elenco.
+Up and down choose\nLB and RB switch between members who can equip it\nA fuses\nX or B back to the list.	Su e giù scelgono\nLB e RB passano tra i membri che possono equipaggiarlo\nA fonde\nX o B torna all'elenco.
+Up and down arrows choose\nSpace buys\nF or Escape back to the list.	Frecce su e giù scelgono\nSpazio compra\nF o Esc torna all'elenco.
+Up and down choose\nA buys\nX or B back to the list.	Su e giù scelgono\nA compra\nX o B torna all'elenco.
+Up and down arrows choose\nQ and E switch member\nSpace buys\nF or Escape back to the list.	Frecce su e giù scelgono\nQ ed E cambiano membro\nSpazio compra\nF o Esc torna all'elenco.
+Up and down choose\nLB and RB switch member\nA buys\nX or B back to the list.	Su e giù scelgono\nLB e RB cambiano membro\nA compra\nX o B torna all'elenco.
+Left and right arrows choose\nSpace confirms.	Frecce sinistra e destra scelgono\nSpazio conferma.
+Left and right choose\nA confirms.	Sinistra e destra scelgono\nA conferma.
 attack	attacco
 accuracy	precisione
 defense	difesa
@@ -466,8 +466,8 @@ Daily Life	Vita quotidiana
 Fusion	Fusione
 No message	Nessun messaggio
 a key	un tasto
-Space for yes, C for no.	Spazio per sì, C per no.
-A for yes, B for no.	A per sì, B per no.
+Space for yes\nC for no.	Spazio per sì\nC per no.
+A for yes\nB for no.	A per sì\nB per no.
 Thinking	Pensiero
 D-pad up	Croce direzionale su
 D-pad down	Croce direzionale giù
@@ -494,25 +494,28 @@ Backslash	Barra rovesciata
 Right bracket	Parentesi quadra chiusa
 Apostrophe	Apostrofo
 Title screen	Schermata del titolo
-Q and E turn the pages, Space goes on.	Q ed E girano le pagine, Spazio prosegue.
-LB and RB turn the pages, A goes on.	LB e RB girano le pagine, A prosegue.
-Conversation keys: Space next, B log, Shift auto, Tab fast-forwards.	Tasti del dialogo: Spazio avanti, B registro, Shift automatico, Tab avanti veloce.
-Conversation keys: A next, L3 log, X auto, Menu button fast-forwards.	Tasti del dialogo: A avanti, L3 registro, X automatico, tasto Menu avanti veloce.
-Field keys: Space checks and talks, Tab menu, M map, B log, Ctrl messages or attack, Shift dash, hold Alt to walk, H saves.	Tasti dell'esplorazione: Spazio esamina e parla, Tab menu, M mappa, B registro, Ctrl messaggi o attacco, Shift scatto, tieni premuto Alt per camminare, H salva.
-Field keys: A checks and talks, Y menu, LB map, L3 log, X messages or attack, RT dash, Menu button saves.	Tasti dell'esplorazione: A esamina e parla, Y menu, LB mappa, L3 registro, X messaggi o attacco, RT scatto, tasto Menu salva.
-In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.	Nel Tartaro: Y Auto-guarigione, N le abilità di supporto del navigatore, come Via di fuga.
-In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route.	Nel Tartaro: RB Auto-guarigione, View le abilità di supporto del navigatore, come Via di fuga.
-{help.mod} lists the mod's keys, {settings} opens its settings, where Mod keys changes them.	{help.mod} elenca i tasti della mod, {settings} apre le sue impostazioni, dove Tasti della mod li cambia.
+Q and E turn the pages\nSpace goes on.	Q ed E girano le pagine\nSpazio prosegue.
+LB and RB turn the pages\nA goes on.	LB e RB girano le pagine\nA prosegue.
+Conversation keys: Space next\nB log\nShift auto\nTab fast-forwards.	Tasti del dialogo: Spazio avanti\nB registro\nShift automatico\nTab avanti veloce.
+Conversation keys: A next\nL3 log\nX auto\nMenu button fast-forwards.	Tasti del dialogo: A avanti\nL3 registro\nX automatico\ntasto Menu avanti veloce.
+Field keys: Space checks and talks\nTab menu\nM map\nB log\nCtrl messages or attack\nShift dash\nhold Alt to walk\nH saves.	Tasti dell'esplorazione: Spazio esamina e parla\nTab menu\nM mappa\nB registro\nCtrl messaggi o attacco\nShift scatto\ntieni premuto Alt per camminare\nH salva.
+Field keys: A checks and talks\nY menu\nLB map\nL3 log\nX messages or attack\nRT dash\nMenu button saves.	Tasti dell'esplorazione: A esamina e parla\nY menu\nLB mappa\nL3 registro\nX messaggi o attacco\nRT scatto\ntasto Menu salva.
+In Tartarus: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.	Nel Tartaro: Y Auto-guarigione\nN le abilità di supporto del navigatore, come Via di fuga.
+In Tartarus: RB Auto-Recover\nView the navigator's support skills, such as Escape Route.	Nel Tartaro: RB Auto-guarigione\nView le abilità di supporto del navigatore, come Via di fuga.
+{help.mod} lists the mod's keys\n{settings} opens its settings, where Mod keys changes them.	{help.mod} elenca i tasti della mod\n{settings} apre le sue impostazioni, dove Tasti della mod li cambia.
 Both triggers and View open the mod's settings; Mod keys there lists the mod's keys.	Entrambi i grilletti e View aprono le impostazioni della mod; lì Tasti della mod elenca i tasti della mod.
+Controls. Up and down to browse, Escape to close.	Comandi. Frecce su e giù per scorrere, Esc per chiudere.
+Controls. D-pad up and down to browse, B to close.	Comandi. Su e giù sulla croce direzionale per scorrere, B per chiudere.
+Controls closed	Elenco dei comandi chiuso
 No keys to tell here.	Nessun tasto da indicare qui.
 Mod keys	Tasti della mod
 Hold both triggers, then	Tieni premuti entrambi i grilletti, poi
-Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it.	Senza i grilletti, in modalità dall'alto: la levetta destra trova il punto d'interesse più vicino in quella direzione; RT mentre è su uno ci cammina e lo usa.
-{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again.	{nav.walk.period} cammina fino al punto d'interesse selezionato, {nav.use} ci cammina e lo usa; {poi.nearest} seleziona il più vicino, poi il successivo più vicino, {poi.nearest.prev} torna indietro; {poi.again} ripete quello selezionato.
+Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way\nRT while it is on one walks there and uses it.	Senza i grilletti, in modalità dall'alto: la levetta destra trova il punto d'interesse più vicino in quella direzione\nRT mentre è su uno ci cammina e lo usa.
+{nav.walk.period} walks to the selected point of interest\n{nav.use} walks there and uses it\n{poi.nearest} selects the nearest one, then the next nearest\n{poi.nearest.prev} goes back\n{poi.again} says the selected one again.	{nav.walk.period} cammina fino al punto d'interesse selezionato\n{nav.use} ci cammina e lo usa\n{poi.nearest} seleziona il più vicino, poi il successivo più vicino\n{poi.nearest.prev} torna indietro\n{poi.again} ripete quello selezionato.
 Mod settings	Impostazioni della mod
 Mod settings closed	Impostazioni della mod chiuse
-Up and down arrows choose, Tab and Shift+Tab change category, left and right arrows change, Space changes, reads or plays, Escape closes.	Frecce su e giù scelgono, Tab e Shift+Tab cambiano categoria, frecce sinistra e destra modificano, Spazio modifica, legge o riproduce, Esc chiude.
-Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	Su e giù scelgono, LB e RB cambiano categoria, sinistra e destra modificano, A modifica, legge o riproduce, B chiude.
+Up and down arrows choose\nTab and Shift+Tab change category\nleft and right arrows change\nSpace changes, reads or plays\nEscape closes.	Frecce su e giù scelgono\nTab e Shift+Tab cambiano categoria\nfrecce sinistra e destra modificano\nSpazio modifica, legge o riproduce\nEsc chiude.
+Up and down choose\nLB and RB change category\nleft and right change\nA changes, reads or plays\nB closes.	Su e giù scelgono\nLB e RB cambiano categoria\nsinistra e destra modificano\nA modifica, legge o riproduce\nB chiude.
 Exploring	Esplorazione
 Sonar	Sonar
 Volume	Volume
@@ -561,8 +564,8 @@ Press another key, or Escape.	Premi un altro tasto, o Esc.
 moves to	passa a
 back on its default	tornato al predefinito
 already its default	già al predefinito
-Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	Frecce su e giù scelgono, Enter cambia il tasto: poi premi quello nuovo. Canc riporta un tasto al predefinito, Esc torna alle impostazioni.
-Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	Su e giù scelgono, A cambia il tasto: poi premi quello nuovo sulla tastiera. X riporta un tasto al predefinito, B torna alle impostazioni.
+Up and down arrows choose\nEnter changes the key: then press the new one\nDelete puts a key back on its default\nEscape goes back to the settings.	Frecce su e giù scelgono\nEnter cambia il tasto: poi premi quello nuovo\nCanc riporta un tasto al predefinito\nEsc torna alle impostazioni.
+Up and down choose\nA changes the key: then press the new one on the keyboard\nX puts a key back on its default\nB goes back to the settings.	Su e giù scelgono\nA cambia il tasto: poi premi quello nuovo sulla tastiera\nX riporta un tasto al predefinito\nB torna alle impostazioni.
 Exit	Uscita
 A door or a way into another area.	Una porta o un passaggio verso un’altra area.
 Person	Personaggio
@@ -656,20 +659,20 @@ meters	metri
 meter	metro
 less than 1 meter	meno di 1 metro
 percent	percento
-Up and down arrows choose, Space confirms, Escape back.	Frecce su e giù scelgono, Spazio conferma, Esc indietro.
-Up and down choose, A confirms, B back.	Su e giù scelgono, A conferma, B indietro.
-Up and down arrows choose, Q and E switch tabs, Space opens, Escape back.	Frecce su e giù scelgono, Q ed E cambiano scheda, Spazio apre, Esc indietro.
-Up and down choose, LB and RB switch tabs, A opens, B back.	Su e giù scelgono, LB e RB cambiano scheda, A apre, B indietro.
-Up and down arrows choose, Space confirms.	Frecce su e giù scelgono, Spazio conferma.
-Up and down choose, A confirms.	Su e giù scelgono, A conferma.
+Up and down arrows choose\nSpace confirms\nEscape back.	Frecce su e giù scelgono\nSpazio conferma\nEsc indietro.
+Up and down choose\nA confirms\nB back.	Su e giù scelgono\nA conferma\nB indietro.
+Up and down arrows choose\nQ and E switch tabs\nSpace opens\nEscape back.	Frecce su e giù scelgono\nQ ed E cambiano scheda\nSpazio apre\nEsc indietro.
+Up and down choose\nLB and RB switch tabs\nA opens\nB back.	Su e giù scelgono\nLB e RB cambiano scheda\nA apre\nB indietro.
+Up and down arrows choose\nSpace confirms.	Frecce su e giù scelgono\nSpazio conferma.
+Up and down choose\nA confirms.	Su e giù scelgono\nA conferma.
 N shows how other players answered.	N mostra come hanno risposto gli altri giocatori.
 View shows how other players answered.	View mostra come hanno risposto gli altri giocatori.
 N what other players did today.	N cosa hanno fatto oggi gli altri giocatori.
 View what other players did today.	View cosa hanno fatto oggi gli altri giocatori.
-Up and down arrows read the answers, N or Escape closes.	Frecce su e giù leggono le risposte, N o Esc chiude.
-Up and down read the answers, View or B closes.	Su e giù leggono le risposte, View o B chiude.
-Up and down arrows read, Tab jumps to the next kind of activity, N or Escape closes.	Frecce su e giù leggono, Tab salta al tipo di attività successivo, N o Esc chiude.
-Up and down read, RT jumps to the next kind of activity, View or B closes.	Su e giù leggono, RT salta al tipo di attività successivo, View o B chiude.
+Up and down arrows read the answers\nN or Escape closes.	Frecce su e giù leggono le risposte\nN o Esc chiude.
+Up and down read the answers\nView or B closes.	Su e giù leggono le risposte\nView o B chiude.
+Up and down arrows read\nTab jumps to the next kind of activity\nN or Escape closes.	Frecce su e giù leggono\nTab salta al tipo di attività successivo\nN o Esc chiude.
+Up and down read\nRT jumps to the next kind of activity\nView or B closes.	Su e giù leggono\nRT salta al tipo di attività successivo\nView o B chiude.
 Other players' answers	Risposte degli altri giocatori
 What other players did today	Cosa hanno fatto oggi gli altri giocatori
 Getting other players' data.	Recupero dei dati degli altri giocatori.
@@ -677,8 +680,8 @@ Other players' data could not be fetched.	Impossibile recuperare i dati degli al
 {}, {} percent	{}, {} percento
 Daily life	Vita quotidiana
 Tartarus	Tartaro
-Up and down arrows choose, Space opens, Escape closes.	Frecce su e giù scelgono, Spazio apre, Esc chiude.
-Up and down choose, A opens, B closes.	Su e giù scelgono, A apre, B chiude.
+Up and down arrows choose\nSpace opens\nEscape closes.	Frecce su e giù scelgono\nSpazio apre\nEsc chiude.
+Up and down choose\nA opens\nB closes.	Su e giù scelgono\nA apre\nB chiude.
 Go to	Vai a
 Talk	Parla
 Listen	Ascolta
@@ -757,8 +760,8 @@ Choose the second Persona.	Scegli la seconda Persona.
 Fusion Search. Choose a Persona to fuse.	Ricerca fusione. Scegli una Persona da fondere.
 from	da
 and	e
-Space confirms, Q and E sort, Escape back.	Spazio conferma, Q ed E ordinano, Esc indietro.
-A confirms, LB and RB sort, B back.	A conferma, LB e RB ordinano, B indietro.
+Space confirms\nQ and E sort\nEscape back.	Spazio conferma\nQ ed E ordinano\nEsc indietro.
+A confirms\nLB and RB sort\nB back.	A conferma\nLB e RB ordinano\nB indietro.
 No Persona can be fused.	Nessuna Persona può essere fusa.
 Special Fusion. Choose a Persona to fuse.	Fusione speciale. Scegli una Persona da fondere.
 ready to fuse	pronta per la fusione
@@ -766,22 +769,22 @@ Compendium. Select a Persona.	Grimorio. Seleziona una Persona.
 Who shall you register?	Chi vuoi registrare?
 Register this Persona?	Registrare questa Persona?
 Summon this Persona?	Evocare questa Persona?
-Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.	Spazio la registra, Pagina giù e Pagina su saltano tra le sezioni, Q ed E cambiano Persona, F abilità e affinità, Tab statistiche registrate, Esc indietro.
-A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back.	A la registra, RT e LT saltano tra le sezioni, LB e RB cambiano Persona, X abilità e affinità, Y statistiche registrate, B indietro.
-Up and down arrows choose, Space opens its status, Tab marks it, F registers the marked ones or all, Escape back.	Frecce su e giù scelgono, Spazio apre il suo stato, Tab la segna, F registra quelle segnate o tutte, Esc indietro.
-Up and down choose, A opens its status, Y marks it, X registers the marked ones or all, B back.	Su e giù scelgono, A apre il suo stato, Y la segna, X registra quelle segnate o tutte, B indietro.
-Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Spazio evoca, Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano Persona, F abilità e affinità, Esc indietro.
-A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	A evoca, RT e LT saltano tra le sezioni, LB e RB cambiano Persona, X abilità e affinità, B indietro.
-Tab and Shift Tab jump between sections, Space continues.	Tab e Shift Tab saltano tra le sezioni, Spazio continua.
-RT and LT jump between sections, A continues.	RT e LT saltano tra le sezioni, A continua.
-Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.	Frecce su e giù scelgono, Spazio apre la sua pagina, Q ed E ordinano, Tab solo registrate, F blocca, Esc indietro.
-Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back.	Su e giù scelgono, A apre la sua pagina, LB e RB ordinano, Y solo registrate, X blocca, B indietro.
+Space registers it\nPage Down and Page Up jump between sections\nQ and E switch Persona\nF skills and affinities\nTab registered stats\nEscape back.	Spazio la registra\nPagina giù e Pagina su saltano tra le sezioni\nQ ed E cambiano Persona\nF abilità e affinità\nTab statistiche registrate\nEsc indietro.
+A registers it\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nY registered stats\nB back.	A la registra\nRT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nX abilità e affinità\nY statistiche registrate\nB indietro.
+Up and down arrows choose\nSpace opens its status\nTab marks it\nF registers the marked ones or all\nEscape back.	Frecce su e giù scelgono\nSpazio apre il suo stato\nTab la segna\nF registra quelle segnate o tutte\nEsc indietro.
+Up and down choose\nA opens its status\nY marks it\nX registers the marked ones or all\nB back.	Su e giù scelgono\nA apre il suo stato\nY la segna\nX registra quelle segnate o tutte\nB indietro.
+Space summons\nTab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Spazio evoca\nTab e Shift Tab saltano tra le sezioni\nQ ed E cambiano Persona\nF abilità e affinità\nEsc indietro.
+A summons\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	A evoca\nRT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nX abilità e affinità\nB indietro.
+Tab and Shift Tab jump between sections\nSpace continues.	Tab e Shift Tab saltano tra le sezioni\nSpazio continua.
+RT and LT jump between sections\nA continues.	RT e LT saltano tra le sezioni\nA continua.
+Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nEscape back.	Frecce su e giù scelgono\nSpazio apre la sua pagina\nQ ed E ordinano\nTab solo registrate\nF blocca\nEsc indietro.
+Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nB back.	Su e giù scelgono\nA apre la sua pagina\nLB e RB ordinano\nY solo registrate\nX blocca\nB indietro.
 makes	crea
 cannot fuse	fusione impossibile
 above your level	sopra il tuo livello
 already in your stock	già in tuo possesso
-Space confirms, F Persona stats, Escape back.	Spazio conferma, F statistiche della Persona, Esc indietro.
-A confirms, X Persona stats, B back.	A conferma, X statistiche della Persona, B indietro.
+Space confirms\nF Persona stats\nEscape back.	Spazio conferma\nF statistiche della Persona\nEsc indietro.
+A confirms\nX Persona stats\nB back.	A conferma\nX statistiche della Persona\nB indietro.
 equipped	equipaggiata
 Result	Risultato
 Material	Materiale
@@ -801,23 +804,23 @@ picks	scelte
 Inherits	Eredita
 not chosen	non scelta
 Fusing.	Fusione in corso.
-Up and down arrows move, Space takes a skill or puts it back, Escape back.	Frecce su e giù si muovono, Spazio prende un'abilità o la rimette, Esc indietro.
-Up and down move, A takes a skill or puts it back, B back.	Su e giù si muovono, A prende un'abilità o la rimette, B indietro.
-Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.	Spazio fonde, Tab e Shift Tab saltano tra le sezioni, Q ed E scorrono il risultato e i suoi materiali, F abilità e affinità, Esc indietro.
-A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back.	A fonde, RT e LT saltano tra le sezioni, LB e RB scorrono il risultato e i suoi materiali, X abilità e affinità, B indietro.
+Up and down arrows move\nSpace takes a skill or puts it back\nEscape back.	Frecce su e giù si muovono\nSpazio prende un'abilità o la rimette\nEsc indietro.
+Up and down move\nA takes a skill or puts it back\nB back.	Su e giù si muovono\nA prende un'abilità o la rimette\nB indietro.
+Space fuses\nTab and Shift Tab jump between sections\nQ and E page through the result and its materials\nF skills and affinities\nEscape back.	Spazio fonde\nTab e Shift Tab saltano tra le sezioni\nQ ed E scorrono il risultato e i suoi materiali\nF abilità e affinità\nEsc indietro.
+A fuses\nRT and LT jump between sections\nLB and RB page through the result and its materials\nX skills and affinities\nB back.	A fonde\nRT e LT saltano tra le sezioni\nLB e RB scorrono il risultato e i suoi materiali\nX abilità e affinità\nB indietro.
 on	attivo
 @target:on	su
 off	disattivo
 unavailable	non disponibile
 This copy of Persona 3 Reload is not the version Arcana was made for, such as the demo or an older update. To keep the game from freezing, menus are not read. Messages and the field still are.	Questa copia di Persona 3 Reload non è la versione per cui è stato creato Arcana, come la demo o un aggiornamento precedente. Per evitare che il gioco si blocchi, i menu non vengono letti. I messaggi e l'esplorazione sì.
-Up and down arrows choose, Space opens, Escape back. {settings} opens the mod's settings.	Frecce su e giù scelgono, Spazio apre, Esc indietro. {settings} apre le impostazioni della mod.
-Up and down choose, A opens, B back. Both triggers and View open the mod's settings.	Su e giù scelgono, A apre, B indietro. Entrambi i grilletti e View aprono le impostazioni della mod.
-Up and down arrows choose, Tab and Shift Tab jump between modes and tracks, Space sets it, F plays or stops a track, E marks or unmarks a favorite, Escape back.	Frecce su e giù scelgono, Tab e Shift Tab saltano tra modalità e brani, Spazio lo imposta, F riproduce o ferma un brano, E lo segna o toglie dai preferiti, Esc indietro.
-Up and down choose, RT and LT jump between modes and tracks, A sets it, X plays or stops a track, RB marks or unmarks a favorite, B back.	Su e giù scelgono, RT e LT saltano tra modalità e brani, A lo imposta, X riproduce o ferma un brano, RB lo segna o toglie dai preferiti, B indietro.
-Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.	Frecce su e giù scelgono, Spazio o le frecce sinistra e destra aprono la playlist, H ripristina i predefiniti, Esc indietro. {settings} apre le impostazioni della mod.
-Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	Su e giù scelgono, A o sinistra e destra aprono la playlist, il tasto Menu ripristina i predefiniti, B indietro. Entrambi i grilletti e View aprono le impostazioni della mod.
-Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.	Frecce su e giù scelgono, frecce sinistra e destra modificano, Spazio salva le modifiche, H ripristina i predefiniti, Esc indietro. {settings} apre le impostazioni della mod.
-Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	Su e giù scelgono, sinistra e destra modificano, A salva le modifiche, il tasto Menu ripristina i predefiniti, B indietro. Entrambi i grilletti e View aprono le impostazioni della mod.
+Up and down arrows choose\nSpace opens\nEscape back\n{settings} opens the mod's settings.	Frecce su e giù scelgono\nSpazio apre\nEsc indietro\n{settings} apre le impostazioni della mod.
+Up and down choose\nA opens\nB back\nBoth triggers and View open the mod's settings.	Su e giù scelgono\nA apre\nB indietro\nEntrambi i grilletti e View aprono le impostazioni della mod.
+Up and down arrows choose\nTab and Shift Tab jump between modes and tracks\nSpace sets it\nF plays or stops a track\nE marks or unmarks a favorite\nEscape back.	Frecce su e giù scelgono\nTab e Shift Tab saltano tra modalità e brani\nSpazio lo imposta\nF riproduce o ferma un brano\nE lo segna o toglie dai preferiti\nEsc indietro.
+Up and down choose\nRT and LT jump between modes and tracks\nA sets it\nX plays or stops a track\nRB marks or unmarks a favorite\nB back.	Su e giù scelgono\nRT e LT saltano tra modalità e brani\nA lo imposta\nX riproduce o ferma un brano\nRB lo segna o toglie dai preferiti\nB indietro.
+Up and down arrows choose\nSpace or the left and right arrows open the playlist\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	Frecce su e giù scelgono\nSpazio o le frecce sinistra e destra aprono la playlist\nH ripristina i predefiniti\nEsc indietro\n{settings} apre le impostazioni della mod.
+Up and down choose\nA or left and right open the playlist\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	Su e giù scelgono\nA o sinistra e destra aprono la playlist\nil tasto Menu ripristina i predefiniti\nB indietro\nEntrambi i grilletti e View aprono le impostazioni della mod.
+Up and down arrows choose\nleft and right arrows change\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	Frecce su e giù scelgono\nfrecce sinistra e destra modificano\nSpazio salva le modifiche\nH ripristina i predefiniti\nEsc indietro\n{settings} apre le impostazioni della mod.
+Up and down choose\nleft and right change\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	Su e giù scelgono\nsinistra e destra modificano\nA salva le modifiche\nil tasto Menu ripristina i predefiniti\nB indietro\nEntrambi i grilletti e View aprono le impostazioni della mod.
 key code	codice tasto
 Playlist	Playlist
 Modes	Modalità
@@ -864,35 +867,35 @@ Number	Numero
 found	trovata
 discontinued	ricerca interrotta
 searching	in ricerca
-Up and down arrows choose, Space accepts or reports, F info, X sorts, Escape closes.	Frecce su e giù scelgono, Spazio accetta o consegna, F informazioni, X ordina, Esc chiude.
-Up and down choose, A accepts or reports, X info, RT sorts, B closes.	Su e giù scelgono, A accetta o consegna, X informazioni, RT ordina, B chiude.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips the one shown, Escape back.	Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano Persona, Spazio equipaggia quella mostrata, Esc indietro.
-RT and LT jump between sections, LB and RB switch Persona, A equips the one shown, B back.	RT e LT saltano tra le sezioni, LB e RB cambiano Persona, A equipaggia quella mostrata, B indietro.
-Tab and Shift Tab jump between sections, Q and E switch member, Escape back.	Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano membro, Esc indietro.
-RT and LT jump between sections, LB and RB switch member, B back.	RT e LT saltano tra le sezioni, LB e RB cambiano membro, B indietro.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, Escape closes Persona status.	Frecce su e giù scorrono le righe, Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano membro, Esc chiude lo stato Persona.
-Up and down go through the lines, LB and RB switch member, B closes Persona status.	Su e giù scorrono le righe, LB e RB cambiano membro, B chiude lo stato Persona.
+Up and down arrows choose\nSpace accepts or reports\nF info\nX sorts\nEscape closes.	Frecce su e giù scelgono\nSpazio accetta o consegna\nF informazioni\nX ordina\nEsc chiude.
+Up and down choose\nA accepts or reports\nX info\nRT sorts\nB closes.	Su e giù scelgono\nA accetta o consegna\nX informazioni\nRT ordina\nB chiude.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips the one shown\nEscape back.	Tab e Shift Tab saltano tra le sezioni\nQ ed E cambiano Persona\nSpazio equipaggia quella mostrata\nEsc indietro.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips the one shown\nB back.	RT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nA equipaggia quella mostrata\nB indietro.
+Tab and Shift Tab jump between sections\nQ and E switch member\nEscape back.	Tab e Shift Tab saltano tra le sezioni\nQ ed E cambiano membro\nEsc indietro.
+RT and LT jump between sections\nLB and RB switch member\nB back.	RT e LT saltano tra le sezioni\nLB e RB cambiano membro\nB indietro.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nEscape closes Persona status.	Frecce su e giù scorrono le righe\nTab e Shift Tab saltano tra le sezioni\nQ ed E cambiano membro\nEsc chiude lo stato Persona.
+Up and down go through the lines\nLB and RB switch member\nB closes Persona status.	Su e giù scorrono le righe\nLB e RB cambiano membro\nB chiude lo stato Persona.
 Tab or C stops Rush.	Tab o C ferma lo Sprint.
 The Menu button or B stops Rush.	Il tasto Menu o B ferma lo Sprint.
-Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano Persona, F abilità e affinità, Esc indietro.
-RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	RT e LT saltano tra le sezioni, LB e RB cambiano Persona, X abilità e affinità, B indietro.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Tab e Shift Tab saltano tra le sezioni\nQ ed E cambiano Persona\nF abilità e affinità\nEsc indietro.
+RT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	RT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nX abilità e affinità\nB indietro.
 Tactics	Tattiche
 Terminal. Where do you want to go?	Terminale. Dove vuoi andare?
-Up and down arrows choose, Space travels, Escape closes.	Frecce su e giù scelgono, Spazio viaggia, Esc chiude.
-Up and down choose, A travels, B closes.	Su e giù scelgono, A viaggia, B chiude.
+Up and down arrows choose\nSpace travels\nEscape closes.	Frecce su e giù scelgono\nSpazio viaggia\nEsc chiude.
+Up and down choose\nA travels\nB closes.	Su e giù scelgono\nA viaggia\nB chiude.
 Entrance	Ingresso
 Floor	Piano
 furthest floor reached	piano più lontano raggiunto
-Up and down arrows choose, Space confirms, Z plays the credits.	Frecce su e giù scelgono, Spazio conferma, Z riproduce i riconoscimenti.
-Up and down choose, A confirms, LT plays the credits.	Su e giù scelgono, A conferma, LT riproduce i riconoscimenti.
-Up and down arrows switch request, F or Escape back to the list.	Frecce su e giù cambiano richiesta, F o Esc torna all'elenco.
-Up and down switch request, X or B back to the list.	Su e giù cambiano richiesta, X o B torna all'elenco.
-Up and down arrows switch request, Space accepts, F or Escape back to the list.	Frecce su e giù cambiano richiesta, Spazio accetta, F o Esc torna all'elenco.
-Up and down switch request, A accepts, X or B back to the list.	Su e giù cambiano richiesta, A accetta, X o B torna all'elenco.
-Up and down arrows choose, Space confirms, Escape closes.	Frecce su e giù scelgono, Spazio conferma, Esc chiude.
-Up and down choose, A confirms, B closes.	Su e giù scelgono, A conferma, B chiude.
-Up and down arrows scroll, Space replays the voice, Escape closes.	Frecce su e giù scorrono, Spazio riascolta la voce, Esc chiude.
-Up and down scroll, A replays the voice, B closes.	Su e giù scorrono, A riascolta la voce, B chiude.
+Up and down arrows choose\nSpace confirms\nZ plays the credits.	Frecce su e giù scelgono\nSpazio conferma\nZ riproduce i riconoscimenti.
+Up and down choose\nA confirms\nLT plays the credits.	Su e giù scelgono\nA conferma\nLT riproduce i riconoscimenti.
+Up and down arrows switch request\nF or Escape back to the list.	Frecce su e giù cambiano richiesta\nF o Esc torna all'elenco.
+Up and down switch request\nX or B back to the list.	Su e giù cambiano richiesta\nX o B torna all'elenco.
+Up and down arrows switch request\nSpace accepts\nF or Escape back to the list.	Frecce su e giù cambiano richiesta\nSpazio accetta\nF o Esc torna all'elenco.
+Up and down switch request\nA accepts\nX or B back to the list.	Su e giù cambiano richiesta\nA accetta\nX o B torna all'elenco.
+Up and down arrows choose\nSpace confirms\nEscape closes.	Frecce su e giù scelgono\nSpazio conferma\nEsc chiude.
+Up and down choose\nA confirms\nB closes.	Su e giù scelgono\nA conferma\nB chiude.
+Up and down arrows scroll\nSpace replays the voice\nEscape closes.	Frecce su e giù scorrono\nSpazio riascolta la voce\nEsc chiude.
+Up and down scroll\nA replays the voice\nB closes.	Su e giù scorrono\nA riascolta la voce\nB chiude.
 An earlier line, from before this session	Una battuta precedente, di prima di questa sessione
 None	Nessuno
 Shift. Pass the turn to	Cambio. Passa il turno a
@@ -902,36 +905,36 @@ Swords	Spade
 Coins	Denari
 Cups	Coppe
 Wands	Bastoni
-Up and down arrows choose, Q and E switch category, Space uses, Escape back.	Frecce su e giù scelgono, Q ed E cambiano categoria, Spazio usa, Esc indietro.
-Up and down choose, LB and RB switch category, A uses, B back.	Su e giù scelgono, LB e RB cambiano categoria, A usa, B indietro.
-Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.	Frecce su e giù scelgono uno slot, Spazio lo cambia, Q ed E cambiano membro, Esc indietro.
-Up and down choose a slot, A changes it, LB and RB switch member, B back.	Su e giù scelgono uno slot, A lo cambia, LB e RB cambiano membro, B indietro.
-Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.	Frecce su e giù scelgono, Spazio equipaggia, Q ed E cambiano membro, F lo rilegge, Esc indietro.
-Up and down choose, A equips, LB and RB switch member, X reads it again, B back.	Su e giù scelgono, A equipaggia, LB e RB cambiano membro, X lo rilegge, B indietro.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space on its name equips it, F reads it again, H releases, Escape back.	Frecce su e giù scorrono le righe, Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano Persona, Spazio sul suo nome la equipaggia, F la rilegge, H la libera, Esc indietro.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A on its name equips it, X reads it again, Menu button releases, B back.	Su e giù scorrono le righe, RT e LT saltano tra le sezioni, LB e RB cambiano Persona, A sul suo nome la equipaggia, X la rilegge, il tasto Menu la libera, B indietro.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips it, Escape back.	Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano Persona, Spazio la equipaggia, Esc indietro.
-RT and LT jump between sections, LB and RB switch Persona, A equips it, B back.	RT e LT saltano tra le sezioni, LB e RB cambiano Persona, A la equipaggia, B indietro.
-Up and down arrows choose, Space opens their page, Q and E tactics, F joins or leaves the party, Escape back.	Frecce su e giù scelgono, Spazio apre la sua pagina, Q ed E tattiche, F entra o esce dal gruppo, Esc indietro.
-Up and down choose, A opens their page, LB and RB tactics, X joins or leaves the party, B back.	Su e giù scelgono, A apre la sua pagina, LB e RB tattiche, X entra o esce dal gruppo, B indietro.
-Up and down arrows choose, Space changes their tactic, Q and E back to stats, F joins or leaves the party, Escape back.	Frecce su e giù scelgono, Spazio cambia la sua tattica, Q ed E tornano alle statistiche, F entra o esce dal gruppo, Esc indietro.
-Up and down choose, A changes their tactic, LB and RB back to stats, X joins or leaves the party, B back.	Su e giù scelgono, A cambia la sua tattica, LB e RB tornano alle statistiche, X entra o esce dal gruppo, B indietro.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, X Persona status, Z Theurgy, F joins or leaves the party, Escape back.	Frecce su e giù scorrono le righe, Tab e Shift Tab saltano tra le sezioni, Q ed E cambiano membro, X stato Persona, Z Teurgia, F entra o esce dal gruppo, Esc indietro.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch member, X joins or leaves the party, B back.	Su e giù scorrono le righe, RT e LT saltano tra le sezioni, LB e RB cambiano membro, X entra o esce dal gruppo, B indietro.
-Up and down arrows choose, F info, X sorts, Q and E switch tabs, Escape closes.	Frecce su e giù scelgono, F informazioni, X ordina, Q ed E cambiano scheda, Esc chiude.
-Up and down choose, X info, RT sorts, LB and RB switch tabs, B closes.	Su e giù scelgono, X informazioni, RT ordina, LB e RB cambiano scheda, B chiude.
-Up and down arrows choose, F reads it again, X sorts, Q and E switch tabs, Escape closes.	Frecce su e giù scelgono, F la rilegge, X ordina, Q ed E cambiano scheda, Esc chiude.
-Up and down choose, X reads it again, RT sorts, LB and RB switch tabs, B closes.	Su e giù scelgono, X la rilegge, RT ordina, LB e RB cambiano scheda, B chiude.
-Up and down arrows choose, F reads it again, X sorts, Escape closes.	Frecce su e giù scelgono, F la rilegge, X ordina, Esc chiude.
-Up and down choose, X reads it again, RT sorts, B closes.	Su e giù scelgono, X la rilegge, RT ordina, B chiude.
-Left and right arrows move a day, up and down arrows a week, Q and E change month, F opens the part-time jobs, Escape closes.	Frecce sinistra e destra spostano di un giorno, frecce su e giù di una settimana, Q ed E cambiano mese, F apre i lavori part-time, Esc chiude.
-Left and right move a day, up and down a week, LB and RB change month, X opens the part-time jobs, B closes.	Sinistra e destra spostano di un giorno, su e giù di una settimana, LB e RB cambiano mese, X apre i lavori part-time, B chiude.
-Up and down arrows go through the jobs, F or Escape closes them.	Frecce su e giù scorrono i lavori, F o Esc li chiude.
-Up and down go through the jobs, X or B closes them.	Su e giù scorrono i lavori, X o B li chiude.
-Up and down arrows choose, Q and E switch link, Escape back.	Frecce su e giù scelgono, Q ed E cambiano affinità, Esc indietro.
-Up and down choose, LB and RB switch link, B back.	Su e giù scelgono, LB e RB cambiano affinità, B indietro.
-Left and right arrows choose, Q and E switch character, F personality, Escape back.	Frecce sinistra e destra scelgono, Q ed E cambiano personaggio, F personalità, Esc indietro.
-Left and right choose, LB and RB switch character, X personality, B back.	Sinistra e destra scelgono, LB e RB cambiano personaggio, X personalità, B indietro.
+Up and down arrows choose\nQ and E switch category\nSpace uses\nEscape back.	Frecce su e giù scelgono\nQ ed E cambiano categoria\nSpazio usa\nEsc indietro.
+Up and down choose\nLB and RB switch category\nA uses\nB back.	Su e giù scelgono\nLB e RB cambiano categoria\nA usa\nB indietro.
+Up and down arrows choose a slot\nSpace changes it\nQ and E switch member\nEscape back.	Frecce su e giù scelgono uno slot\nSpazio lo cambia\nQ ed E cambiano membro\nEsc indietro.
+Up and down choose a slot\nA changes it\nLB and RB switch member\nB back.	Su e giù scelgono uno slot\nA lo cambia\nLB e RB cambiano membro\nB indietro.
+Up and down arrows choose\nSpace equips\nQ and E switch member\nF reads it again\nEscape back.	Frecce su e giù scelgono\nSpazio equipaggia\nQ ed E cambiano membro\nF lo rilegge\nEsc indietro.
+Up and down choose\nA equips\nLB and RB switch member\nX reads it again\nB back.	Su e giù scelgono\nA equipaggia\nLB e RB cambiano membro\nX lo rilegge\nB indietro.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace on its name equips it\nF reads it again\nH releases\nEscape back.	Frecce su e giù scorrono le righe\nTab e Shift Tab saltano tra le sezioni\nQ ed E cambiano Persona\nSpazio sul suo nome la equipaggia\nF la rilegge\nH la libera\nEsc indietro.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA on its name equips it\nX reads it again\nMenu button releases\nB back.	Su e giù scorrono le righe\nRT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nA sul suo nome la equipaggia\nX la rilegge\nil tasto Menu la libera\nB indietro.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips it\nEscape back.	Tab e Shift Tab saltano tra le sezioni\nQ ed E cambiano Persona\nSpazio la equipaggia\nEsc indietro.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips it\nB back.	RT e LT saltano tra le sezioni\nLB e RB cambiano Persona\nA la equipaggia\nB indietro.
+Up and down arrows choose\nSpace opens their page\nQ and E tactics\nF joins or leaves the party\nEscape back.	Frecce su e giù scelgono\nSpazio apre la sua pagina\nQ ed E tattiche\nF entra o esce dal gruppo\nEsc indietro.
+Up and down choose\nA opens their page\nLB and RB tactics\nX joins or leaves the party\nB back.	Su e giù scelgono\nA apre la sua pagina\nLB e RB tattiche\nX entra o esce dal gruppo\nB indietro.
+Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nF joins or leaves the party\nEscape back.	Frecce su e giù scelgono\nSpazio cambia la sua tattica\nQ ed E tornano alle statistiche\nF entra o esce dal gruppo\nEsc indietro.
+Up and down choose\nA changes their tactic\nLB and RB back to stats\nX joins or leaves the party\nB back.	Su e giù scelgono\nA cambia la sua tattica\nLB e RB tornano alle statistiche\nX entra o esce dal gruppo\nB indietro.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nX Persona status\nZ Theurgy\nF joins or leaves the party\nEscape back.	Frecce su e giù scorrono le righe\nTab e Shift Tab saltano tra le sezioni\nQ ed E cambiano membro\nX stato Persona\nZ Teurgia\nF entra o esce dal gruppo\nEsc indietro.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch member\nX joins or leaves the party\nB back.	Su e giù scorrono le righe\nRT e LT saltano tra le sezioni\nLB e RB cambiano membro\nX entra o esce dal gruppo\nB indietro.
+Up and down arrows choose\nF info\nX sorts\nQ and E switch tabs\nEscape closes.	Frecce su e giù scelgono\nF informazioni\nX ordina\nQ ed E cambiano scheda\nEsc chiude.
+Up and down choose\nX info\nRT sorts\nLB and RB switch tabs\nB closes.	Su e giù scelgono\nX informazioni\nRT ordina\nLB e RB cambiano scheda\nB chiude.
+Up and down arrows choose\nF reads it again\nX sorts\nQ and E switch tabs\nEscape closes.	Frecce su e giù scelgono\nF la rilegge\nX ordina\nQ ed E cambiano scheda\nEsc chiude.
+Up and down choose\nX reads it again\nRT sorts\nLB and RB switch tabs\nB closes.	Su e giù scelgono\nX la rilegge\nRT ordina\nLB e RB cambiano scheda\nB chiude.
+Up and down arrows choose\nF reads it again\nX sorts\nEscape closes.	Frecce su e giù scelgono\nF la rilegge\nX ordina\nEsc chiude.
+Up and down choose\nX reads it again\nRT sorts\nB closes.	Su e giù scelgono\nX la rilegge\nRT ordina\nB chiude.
+Left and right arrows move a day\nup and down arrows a week\nQ and E change month\nF opens the part-time jobs\nEscape closes.	Frecce sinistra e destra spostano di un giorno\nfrecce su e giù di una settimana\nQ ed E cambiano mese\nF apre i lavori part-time\nEsc chiude.
+Left and right move a day\nup and down a week\nLB and RB change month\nX opens the part-time jobs\nB closes.	Sinistra e destra spostano di un giorno\nsu e giù di una settimana\nLB e RB cambiano mese\nX apre i lavori part-time\nB chiude.
+Up and down arrows go through the jobs\nF or Escape closes them.	Frecce su e giù scorrono i lavori\nF o Esc li chiude.
+Up and down go through the jobs\nX or B closes them.	Su e giù scorrono i lavori\nX o B li chiude.
+Up and down arrows choose\nQ and E switch link\nEscape back.	Frecce su e giù scelgono\nQ ed E cambiano affinità\nEsc indietro.
+Up and down choose\nLB and RB switch link\nB back.	Su e giù scelgono\nLB e RB cambiano affinità\nB indietro.
+Left and right arrows choose\nQ and E switch character\nF personality\nEscape back.	Frecce sinistra e destra scelgono\nQ ed E cambiano personaggio\nF personalità\nEsc indietro.
+Left and right choose\nLB and RB switch character\nX personality\nB back.	Sinistra e destra scelgono\nLB e RB cambiano personaggio\nX personalità\nB indietro.
 Order Obtained	Ordine d'acquisizione
 Consumable Items	Oggetti consumabili
 Skill Cards	Carte abilità
@@ -1085,7 +1088,7 @@ Ag	Agi
 Lu	Fort
 Large Shadow	Ombra grande
 Relearn a skill	Riapprendere un'abilità
-Up and down choose a forgotten skill, Enter relearns it; then the arrows move over the slots, two columns of four, to choose the skill it replaces. Escape goes back.	Su e giù scelgono un'abilità dimenticata, Invio la riapprende; poi le frecce si spostano tra gli slot, due colonne da quattro, per scegliere l'abilità da sostituire. Esc torna indietro.
-Up and down choose a forgotten skill, A relearns it; then the D-pad moves over the slots, two columns of four, to choose the skill it replaces. B goes back.	Su e giù scelgono un'abilità dimenticata, A la riapprende; poi la croce direzionale si sposta tra gli slot, due colonne da quattro, per scegliere l'abilità da sostituire. B torna indietro.
+Up and down choose a forgotten skill\nEnter relearns it\nthen the arrows move over the slots, two columns of four, to choose the skill it replaces\nEscape goes back.	Su e giù scelgono un'abilità dimenticata\nInvio la riapprende\npoi le frecce si spostano tra gli slot, due colonne da quattro, per scegliere l'abilità da sostituire\nEsc torna indietro.
+Up and down choose a forgotten skill\nA relearns it\nthen the D-pad moves over the slots, two columns of four, to choose the skill it replaces\nB goes back.	Su e giù scelgono un'abilità dimenticata\nA la riapprende\npoi la croce direzionale si sposta tra gli slot, due colonne da quattro, per scegliere l'abilità da sostituire\nB torna indietro.
 Into the monorail	Nella monorotaia
 {} skill card	carta abilità {}

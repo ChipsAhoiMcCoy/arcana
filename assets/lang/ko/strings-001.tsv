@@ -6,8 +6,8 @@ Credits. The Menu button twice skips them.	크레딧. Menu 버튼을 두 번 누
 Credits paused. Tab skips them, Enter resumes.	크레딧 일시 정지. Tab 건너뛰기, Enter 재개.
 Credits paused. The Menu button skips them, A resumes.	크레딧 일시 정지. Menu 버튼 건너뛰기, A 재개.
 Credits resumed.	크레딧 재개.
-Enter pauses and resumes the credits. Tab, while they are paused, skips them.	Enter로 크레딧을 일시 정지하고 재개합니다. 일시 정지 중에 Tab을 누르면 건너뜁니다.
-A pauses and resumes the credits. The Menu button, while they are paused, skips them.	A로 크레딧을 일시 정지하고 재개합니다. 일시 정지 중에 Menu 버튼을 누르면 건너뜁니다.
+Enter pauses and resumes the credits\nTab, while they are paused, skips them.	Enter로 크레딧을 일시 정지하고 재개합니다\n일시 정지 중에 Tab을 누르면 건너뜁니다.
+A pauses and resumes the credits\nThe Menu button, while they are paused, skips them.	A로 크레딧을 일시 정지하고 재개합니다\n일시 정지 중에 Menu 버튼을 누르면 건너뜁니다.
 Caution. The game shows violence, bullying and suicide, so please take care and take breaks when you need them. It is fiction: any likeness to real people, groups, events or terms is coincidence.	주의. 이 게임에는 폭력, 괴롭힘, 자살 묘사가 있으니 주의하시고, 필요할 때는 휴식을 취해 주세요. 이 작품은 픽션이며, 실제 인물, 단체, 사건, 용어와 닮은 점이 있더라도 우연입니다.
 Photosensitivity warning. The game has flashing screens and bright effects. Rarely, strong or flashing light or a TV screen can cause brief muscle cramps, loss of consciousness or other symptoms in some people. If that has ever happened to you, ask your doctor before playing. If it happens while you play, stop right away and get medical help.	광과민성 경고. 이 게임에는 깜박이는 화면과 밝은 효과가 있습니다. 드물게 강한 빛이나 깜박이는 빛, TV 화면 때문에 일시적인 근육 경련, 의식 상실 등의 증상이 나타나는 사람이 있습니다. 그런 일을 겪은 적이 있다면 플레이 전에 의사와 상담하세요. 플레이 중에 증상이 나타나면 즉시 멈추고 의료 도움을 받으세요.
 Atlus	아틀라스
@@ -28,7 +28,7 @@ Contract.	계약.
 First name	이름
 Last name	성
 Type it, then press Enter.	입력한 뒤 Enter를 누르세요.
-D-pad chooses a key, A types it, B erases, Y capitals, X reads the name, Start confirms. B with nothing typed closes.	방향 패드로 키 선택, A 입력, B 지우기, Y 대문자, X 이름 읽기, Start 확정. 아무것도 입력하지 않고 B를 누르면 닫힙니다.
+D-pad chooses a key\nA types it\nB erases\nY capitals\nX reads the name\nStart confirms\nB with nothing typed closes.	방향 패드로 키 선택\nA 입력\nB 지우기\nY 대문자\nX 이름 읽기\nStart 확정\n아무것도 입력하지 않고 B를 누르면 닫힙니다.
 space	스페이스
 capital	대문자
 dash	대시
@@ -45,8 +45,8 @@ blank	비어 있음
 Both names are needed first.	먼저 성과 이름을 모두 입력해야 합니다.
 Any key continues.	아무 키나 누르면 계속합니다.
 Any button continues.	아무 버튼이나 누르면 계속합니다.
-Up and down choose a name or Done. Enter retypes a name, or signs on Done.	위아래로 이름 또는 완료 선택. Enter로 이름을 다시 입력하거나, 완료에서 서명합니다.
-Up and down choose a name or Done. A retypes a name, or signs on Done.	위아래로 이름 또는 완료 선택. A로 이름을 다시 입력하거나, 완료에서 서명합니다.
+Up and down choose a name or Done\nEnter retypes a name, or signs on Done.	위아래로 이름 또는 완료 선택\nEnter로 이름을 다시 입력하거나, 완료에서 서명합니다.
+Up and down choose a name or Done\nA retypes a name, or signs on Done.	위아래로 이름 또는 완료 선택\nA로 이름을 다시 입력하거나, 완료에서 서명합니다.
 Save game	세이브
 Load game	로드
 Choose the save data to carry over	이어받을 세이브 데이터를 선택하세요
@@ -107,8 +107,8 @@ Movie paused. Tab skips it, Enter resumes.	영상 일시 정지. Tab 건너뛰�
 Movie paused. The Menu button skips it, A resumes.	영상 일시 정지. Menu 버튼 건너뛰기, A 재개.
 Resumed	재개
 Credits	크레딧
-Enter pauses and resumes the movie. Tab, while it is paused, skips it.	Enter로 영상을 일시 정지하고 재개합니다. 일시 정지 중에 Tab을 누르면 건너뜁니다.
-A pauses and resumes the movie. The Menu button, while it is paused, skips it.	A로 영상을 일시 정지하고 재개합니다. 일시 정지 중에 Menu 버튼을 누르면 건너뜁니다.
+Enter pauses and resumes the movie\nTab, while it is paused, skips it.	Enter로 영상을 일시 정지하고 재개합니다\n일시 정지 중에 Tab을 누르면 건너뜁니다.
+A pauses and resumes the movie\nThe Menu button, while it is paused, skips it.	A로 영상을 일시 정지하고 재개합니다\n일시 정지 중에 Menu 버튼을 누르면 건너뜁니다.
 Any key skips the movie.	아무 키나 누르면 영상을 건너뜁니다.
 Any button skips the movie.	아무 버튼이나 누르면 영상을 건너뜁니다.
 Movie playing. Enter pauses, Tab twice skips it.	영상 재생 중. Enter 일시 정지, Tab 두 번 건너뛰기.
@@ -120,10 +120,10 @@ Paulownia Mall	폴로니안 몰
 Port Island Station	타츠미 포트 아일랜드 역 앞
 Iwatodai Station Strip Mall	이와토다이 역 앞 상점가
 Naganaki Shrine	나가나키 신사
-Up and down arrows choose, Space goes, Tab zooms the map, Escape closes.	위아래 방향키 선택, 스페이스 이동, Tab 지도 확대, Escape 닫기.
-Up and down choose, A goes, Y zooms the map, B closes.	위아래 선택, A 이동, Y 지도 확대, B 닫기.
-Up and down arrows choose, Space goes, F town info, Escape back to the map.	위아래 방향키 선택, 스페이스 이동, F 마을 정보, Escape 지도로 돌아가기.
-Up and down choose, A goes, X town info, B back to the map.	위아래 선택, A 이동, X 마을 정보, B 지도로 돌아가기.
+Up and down arrows choose\nSpace goes\nTab zooms the map\nEscape closes.	위아래 방향키 선택\n스페이스 이동\nTab 지도 확대\nEscape 닫기.
+Up and down choose\nA goes\nY zooms the map\nB closes.	위아래 선택\nA 이동\nY 지도 확대\nB 닫기.
+Up and down arrows choose\nSpace goes\nF town info\nEscape back to the map.	위아래 방향키 선택\n스페이스 이동\nF 마을 정보\nEscape 지도로 돌아가기.
+Up and down choose\nA goes\nX town info\nB back to the map.	위아래 선택\nA 이동\nX 마을 정보\nB 지도로 돌아가기.
 Mail	메시지
 new	새 메시지
 heart	하트
@@ -154,17 +154,17 @@ house	집
 dog face	강아지 얼굴
 cat face	고양이 얼굴
 No messages	메시지 없음
-Up and down arrows choose, Space reads, Escape closes.	위아래 방향키 선택, 스페이스 읽기, Escape 닫기.
-Up and down choose, A reads, B closes.	위아래 선택, A 읽기, B 닫기.
-Space replies when the text takes a reply, otherwise goes back; Escape goes back.	스페이스는 답장할 수 있는 메시지면 답장하고, 아니면 돌아갑니다. Escape 돌아가기.
-A replies when the text takes a reply, otherwise goes back; B goes back.	A는 답장할 수 있는 메시지면 답장하고, 아니면 돌아갑니다. B 돌아가기.
+Up and down arrows choose\nSpace reads\nEscape closes.	위아래 방향키 선택\n스페이스 읽기\nEscape 닫기.
+Up and down choose\nA reads\nB closes.	위아래 선택\nA 읽기\nB 닫기.
+Space replies when the text takes a reply, otherwise goes back\nEscape goes back.	스페이스는 답장할 수 있는 메시지면 답장하고, 아니면 돌아갑니다\nEscape 돌아가기.
+A replies when the text takes a reply, otherwise goes back\nB goes back.	A는 답장할 수 있는 메시지면 답장하고, 아니면 돌아갑니다\nB 돌아가기.
 Where should I go?	어디로 갈까?
 Area map	지역 지도
 No shortcuts found yet. Find the stairs, a teleporter or a return device to travel to it from here.	아직 찾은 지름길이 없습니다. 계단, 전송 장치 또는 귀환 장치를 찾으면 여기서 그곳으로 이동할 수 있습니다.
-Tab zooms, Escape closes.	Tab 확대, Escape 닫기.
-Y zooms, B closes.	Y 확대, B 닫기.
-Up and down arrows choose, Space opens its entrances, F town info, Escape closes.	위아래 방향키 선택, 스페이스 출입구 목록, F 마을 정보, Escape 닫기.
-The D-pad goes through the list, the stick moves on the map, A opens its entrances, X town info, B closes.	방향 패드로 목록 이동, 스틱으로 지도 이동, A 출입구 목록, X 마을 정보, B 닫기.
+Tab zooms\nEscape closes.	Tab 확대\nEscape 닫기.
+Y zooms\nB closes.	Y 확대\nB 닫기.
+Up and down arrows choose\nSpace opens its entrances\nF town info\nEscape closes.	위아래 방향키 선택\n스페이스 출입구 목록\nF 마을 정보\nEscape 닫기.
+The D-pad goes through the list\nthe stick moves on the map\nA opens its entrances\nX town info\nB closes.	방향 패드로 목록 이동\n스틱으로 지도 이동\nA 출입구 목록\nX 마을 정보\nB 닫기.
 Academics	학력
 Charm	매력
 Courage	용기
@@ -175,8 +175,8 @@ A continues.	A로 계속합니다.
 Space skips to the choices.	스페이스로 선택지까지 건너뜁니다.
 A skips to the choices.	A로 선택지까지 건너뜁니다.
 Game Over	게임 오버
-The up and down arrows go through the results, Space continues.	위아래 방향키로 결과 확인, 스페이스 계속.
-Up and down go through the results, A continues.	위아래로 결과 확인, A 계속.
+The up and down arrows go through the results\nSpace continues.	위아래 방향키로 결과 확인\n스페이스 계속.
+Up and down go through the results\nA continues.	위아래로 결과 확인\nA 계속.
 Battle	전투
 HP	HP
 SP	SP
@@ -192,8 +192,8 @@ Choose target	대상 선택
 all enemies	적 전체
 all allies	아군 전체
 everyone	모두
-Space to confirm, Escape to cancel.	스페이스 결정, Escape 취소.
-A to confirm, B to cancel.	A 결정, B 취소.
+Space to confirm\nEscape to cancel.	스페이스 결정\nEscape 취소.
+A to confirm\nB to cancel.	A 결정\nB 취소.
 Slash	참격
 Strike	타격
 Pierce	관통
@@ -292,25 +292,25 @@ Learned	습득함
 Escape goes back.	Escape로 돌아갑니다.
 B goes back.	B로 돌아갑니다.
 Empty slot	빈 슬롯
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	스페이스 습득. 잊을 스킬을 고를 때는 방향키로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다. Escape 돌아가기.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	A 습득. 잊을 스킬을 고를 때는 방향 패드로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다. B 돌아가기.
-Space learns. When asked to forget one, the arrows move over the slots, two columns of four; up from the top row is the new skill, where Space gives it up.	스페이스 습득. 잊을 스킬을 고를 때는 방향키로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다. 맨 윗줄에서 위로 가면 새 스킬이 있고, 거기서 스페이스를 누르면 습득을 포기합니다.
-A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; up from the top row is the new skill, where A gives it up.	A 습득. 잊을 스킬을 고를 때는 방향 패드로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다. 맨 윗줄에서 위로 가면 새 스킬이 있고, 거기서 A를 누르면 습득을 포기합니다.
-Q and E switch Persona, Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.	Q와 E 페르소나 전환, 스페이스 습득. 잊을 스킬을 고를 때는 방향키로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다. Escape 돌아가기.
-LB and RB switch Persona, A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back.	LB와 RB 페르소나 전환, A 습득. 잊을 스킬을 고를 때는 방향 패드로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다. B 돌아가기.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	스페이스 습득\n잊을 스킬을 고를 때는 방향키로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다\nEscape 돌아가기.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	A 습득\n잊을 스킬을 고를 때는 방향 패드로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다\nB 돌아가기.
+Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nup from the top row is the new skill, where Space gives it up.	스페이스 습득\n잊을 스킬을 고를 때는 방향키로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다\n맨 윗줄에서 위로 가면 새 스킬이 있고, 거기서 스페이스를 누르면 습득을 포기합니다.
+A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nup from the top row is the new skill, where A gives it up.	A 습득\n잊을 스킬을 고를 때는 방향 패드로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다\n맨 윗줄에서 위로 가면 새 스킬이 있고, 거기서 A를 누르면 습득을 포기합니다.
+Q and E switch Persona\nSpace learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.	Q와 E 페르소나 전환\n스페이스 습득\n잊을 스킬을 고를 때는 방향키로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다\nEscape 돌아가기.
+LB and RB switch Persona\nA learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back.	LB와 RB 페르소나 전환\nA 습득\n잊을 스킬을 고를 때는 방향 패드로 슬롯 사이를 이동합니다. 슬롯은 4개씩 2열입니다\nB 돌아가기.
 Shuffle Time	셔플 타임
-Left and right arrows choose a card, Space takes it.	좌우 방향키로 카드 선택, 스페이스로 획득.
-Left and right choose a card, A takes it.	좌우로 카드 선택, A로 획득.
+Left and right arrows choose a card\nSpace takes it.	좌우 방향키로 카드 선택\n스페이스로 획득.
+Left and right choose a card\nA takes it.	좌우로 카드 선택\nA로 획득.
 choose	선택
 Arcana Burst	아르카나 버스트
 Persona overstock. Choose a Persona to release	페르소나가 가득 찼습니다. 떠나보낼 페르소나를 선택하세요
 Gain	획득
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space releases it, Escape back to the list.	위아래 방향키로 항목 이동, Tab과 Shift Tab 섹션 이동, Q와 E 페르소나 전환, 스페이스 떠나보내기, Escape 목록으로 돌아가기.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A releases it, B back to the list.	위아래로 항목 이동, RT와 LT 섹션 이동, LB와 RB 페르소나 전환, A 떠나보내기, B 목록으로 돌아가기.
-Up and down arrows choose a Persona, Space releases it, F shows its stats.	위아래 방향키로 페르소나 선택, 스페이스 떠나보내기, F 스테이터스 보기.
-Up and down choose a Persona, A releases it, X shows its stats.	위아래로 페르소나 선택, A 떠나보내기, X 스테이터스 보기.
-Space confirms, Q and E change Persona, F Persona stats, Escape back.	스페이스 결정, Q와 E 페르소나 변경, F 페르소나 스테이터스, Escape 돌아가기.
-A confirms, LB and RB change Persona, X Persona stats, B back.	A 결정, LB와 RB 페르소나 변경, X 페르소나 스테이터스, B 돌아가기.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace releases it\nEscape back to the list.	위아래 방향키로 항목 이동\nTab과 Shift Tab 섹션 이동\nQ와 E 페르소나 전환\n스페이스 떠나보내기\nEscape 목록으로 돌아가기.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA releases it\nB back to the list.	위아래로 항목 이동\nRT와 LT 섹션 이동\nLB와 RB 페르소나 전환\nA 떠나보내기\nB 목록으로 돌아가기.
+Up and down arrows choose a Persona\nSpace releases it\nF shows its stats.	위아래 방향키로 페르소나 선택\n스페이스 떠나보내기\nF 스테이터스 보기.
+Up and down choose a Persona\nA releases it\nX shows its stats.	위아래로 페르소나 선택\nA 떠나보내기\nX 스테이터스 보기.
+Space confirms\nQ and E change Persona\nF Persona stats\nEscape back.	스페이스 결정\nQ와 E 페르소나 변경\nF 페르소나 스테이터스\nEscape 돌아가기.
+A confirms\nLB and RB change Persona\nX Persona stats\nB back.	A 결정\nLB와 RB 페르소나 변경\nX 페르소나 스테이터스\nB 돌아가기.
 Space attack	스페이스 공격
 A attack	A 공격
 E skills	E 스킬
@@ -335,20 +335,20 @@ F assist	F 어시스트
 RB assist	RB 어시스트
 A and D or the left and right arrows change target.	A와 D 또는 좌우 방향키로 대상 변경.
 Left and right change target.	좌우로 대상 변경.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E or A and D change target, Escape closes.	위아래 방향키로 항목 이동, Tab과 Shift Tab 섹션 이동, Q와 E 또는 A와 D 대상 변경, Escape 닫기.
-Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes.	위아래로 항목 이동, RT와 LT 섹션 이동, LB와 RB 대상 변경, B 닫기.
-Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.	좌우 방향키로 대상 선택, 스페이스 결정, Q 애널라이즈, Escape 돌아가기.
-Left and right choose a target, A confirms, LB analyzes it, B back.	좌우로 대상 선택, A 결정, LB 애널라이즈, B 돌아가기.
-Left and right arrows choose, Space uses it, F personality, Escape back.	좌우 방향키 선택, 스페이스 사용, F 성격, Escape 돌아가기.
-Left and right choose, A uses it, X personality, B back.	좌우 선택, A 사용, X 성격, B 돌아가기.
-Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.	좌우 방향키로 턴을 넘길 동료 선택, 스페이스 턴 넘기기, F 페르소나 스테이터스, Escape 돌아가기.
-Left and right choose who takes the turn, A passes it, X Persona stats, B back.	좌우로 턴을 넘길 동료 선택, A 턴 넘기기, X 페르소나 스테이터스, B 돌아가기.
-Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.	위아래 방향키로 모두를 차례로 확인, 스페이스로 적은 애널라이즈, 동료는 스테이터스 열기, Escape 돌아가기.
-Up and down go through everyone, A analyzes a foe or opens a member's status, B back.	위아래로 모두를 차례로 확인, A로 적은 애널라이즈, 동료는 스테이터스 열기, B 돌아가기.
-Space to attack, Escape to hold back.	스페이스 공격, Escape 공격하지 않기.
-A to attack, B to hold back.	A 공격, B 공격하지 않기.
-Space to guard, Escape to cancel.	스페이스 방어, Escape 취소.
-A to guard, B to cancel.	A 방어, B 취소.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E or A and D change target\nEscape closes.	위아래 방향키로 항목 이동\nTab과 Shift Tab 섹션 이동\nQ와 E 또는 A와 D 대상 변경\nEscape 닫기.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB change target\nB closes.	위아래로 항목 이동\nRT와 LT 섹션 이동\nLB와 RB 대상 변경\nB 닫기.
+Left and right arrows choose a target\nSpace confirms\nQ analyzes it\nEscape back.	좌우 방향키로 대상 선택\n스페이스 결정\nQ 애널라이즈\nEscape 돌아가기.
+Left and right choose a target\nA confirms\nLB analyzes it\nB back.	좌우로 대상 선택\nA 결정\nLB 애널라이즈\nB 돌아가기.
+Left and right arrows choose\nSpace uses it\nF personality\nEscape back.	좌우 방향키 선택\n스페이스 사용\nF 성격\nEscape 돌아가기.
+Left and right choose\nA uses it\nX personality\nB back.	좌우 선택\nA 사용\nX 성격\nB 돌아가기.
+Left and right arrows choose who takes the turn\nSpace passes it\nF Persona stats\nEscape back.	좌우 방향키로 턴을 넘길 동료 선택\n스페이스 턴 넘기기\nF 페르소나 스테이터스\nEscape 돌아가기.
+Left and right choose who takes the turn\nA passes it\nX Persona stats\nB back.	좌우로 턴을 넘길 동료 선택\nA 턴 넘기기\nX 페르소나 스테이터스\nB 돌아가기.
+Up and down arrows go through everyone\nSpace analyzes a foe or opens a member's status\nEscape back.	위아래 방향키로 모두를 차례로 확인\n스페이스로 적은 애널라이즈, 동료는 스테이터스 열기\nEscape 돌아가기.
+Up and down go through everyone\nA analyzes a foe or opens a member's status\nB back.	위아래로 모두를 차례로 확인\nA로 적은 애널라이즈, 동료는 스테이터스 열기\nB 돌아가기.
+Space to attack\nEscape to hold back.	스페이스 공격\nEscape 공격하지 않기.
+A to attack\nB to hold back.	A 공격\nB 공격하지 않기.
+Space to guard\nEscape to cancel.	스페이스 방어\nEscape 취소.
+A to guard\nB to cancel.	A 방어\nB 취소.
 Analyze	애널라이즈
 Arcana	아르카나
 Drops	드롭
@@ -426,30 +426,30 @@ Trade Card	카드 교환
 Trade Item	아이템 교환
 needs	필요
 you have	보유
-How many? Up and down change it by one, left and right by ten, Space confirms, Escape back.	몇 개? 위아래로 1씩, 좌우로 10씩 변경, 스페이스 결정, Escape 돌아가기.
-How many? Up and down change it by one, left and right by ten, A confirms, B back.	몇 개? 위아래로 1씩, 좌우로 10씩 변경, A 결정, B 돌아가기.
-Up and down arrows choose, Space buys, Escape back.	위아래 방향키 선택, 스페이스 구매, Escape 돌아가기.
-Up and down choose, A buys, B back.	위아래 선택, A 구매, B 돌아가기.
-Up and down arrows choose, Space buys, Escape leaves.	위아래 방향키 선택, 스페이스 구매, Escape 나가기.
-Up and down choose, A buys, B leaves.	위아래 선택, A 구매, B 나가기.
-Up and down arrows choose, Space opens, Escape leaves.	위아래 방향키 선택, 스페이스 열기, Escape 나가기.
-Up and down choose, A opens, B leaves.	위아래 선택, A 열기, B 나가기.
-Up and down arrows choose, Space buys, Q and E switch member, Escape back.	위아래 방향키 선택, 스페이스 구매, Q와 E 동료 전환, Escape 돌아가기.
-Up and down choose, A buys, LB and RB switch member, B back.	위아래 선택, A 구매, LB와 RB 동료 전환, B 돌아가기.
-Up and down arrows choose, Space sells, Q and E switch category, Escape back.	위아래 방향키 선택, 스페이스 판매, Q와 E 분류 전환, Escape 돌아가기.
-Up and down choose, A sells, LB and RB switch category, B back.	위아래 선택, A 판매, LB와 RB 분류 전환, B 돌아가기.
-Up and down arrows choose, Space trades, Escape back.	위아래 방향키 선택, 스페이스 교환, Escape 돌아가기.
-Up and down choose, A trades, B back.	위아래 선택, A 교환, B 돌아가기.
-Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.	위아래 방향키 선택, 스페이스 합성, F 장비할 수 있는 동료 보기, Escape 돌아가기.
-Up and down choose, A fuses, X shows who can equip it, B back.	위아래 선택, A 합성, X 장비할 수 있는 동료 보기, B 돌아가기.
-Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.	위아래 방향키 선택, Q와 E 장비할 수 있는 동료 전환, 스페이스 합성, F 또는 Escape 목록으로 돌아가기.
-Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list.	위아래 선택, LB와 RB 장비할 수 있는 동료 전환, A 합성, X 또는 B 목록으로 돌아가기.
-Up and down arrows choose, Space buys, F or Escape back to the list.	위아래 방향키 선택, 스페이스 구매, F 또는 Escape 목록으로 돌아가기.
-Up and down choose, A buys, X or B back to the list.	위아래 선택, A 구매, X 또는 B 목록으로 돌아가기.
-Up and down arrows choose, Q and E switch member, Space buys, F or Escape back to the list.	위아래 방향키 선택, Q와 E 동료 전환, 스페이스 구매, F 또는 Escape 목록으로 돌아가기.
-Up and down choose, LB and RB switch member, A buys, X or B back to the list.	위아래 선택, LB와 RB 동료 전환, A 구매, X 또는 B 목록으로 돌아가기.
-Left and right arrows choose, Space confirms.	좌우 방향키 선택, 스페이스 결정.
-Left and right choose, A confirms.	좌우 선택, A 결정.
+How many? Up and down change it by one\nleft and right by ten\nSpace confirms\nEscape back.	몇 개? 위아래로 1씩\n좌우로 10씩 변경\n스페이스 결정\nEscape 돌아가기.
+How many? Up and down change it by one\nleft and right by ten\nA confirms\nB back.	몇 개? 위아래로 1씩\n좌우로 10씩 변경\nA 결정\nB 돌아가기.
+Up and down arrows choose\nSpace buys\nEscape back.	위아래 방향키 선택\n스페이스 구매\nEscape 돌아가기.
+Up and down choose\nA buys\nB back.	위아래 선택\nA 구매\nB 돌아가기.
+Up and down arrows choose\nSpace buys\nEscape leaves.	위아래 방향키 선택\n스페이스 구매\nEscape 나가기.
+Up and down choose\nA buys\nB leaves.	위아래 선택\nA 구매\nB 나가기.
+Up and down arrows choose\nSpace opens\nEscape leaves.	위아래 방향키 선택\n스페이스 열기\nEscape 나가기.
+Up and down choose\nA opens\nB leaves.	위아래 선택\nA 열기\nB 나가기.
+Up and down arrows choose\nSpace buys\nQ and E switch member\nEscape back.	위아래 방향키 선택\n스페이스 구매\nQ와 E 동료 전환\nEscape 돌아가기.
+Up and down choose\nA buys\nLB and RB switch member\nB back.	위아래 선택\nA 구매\nLB와 RB 동료 전환\nB 돌아가기.
+Up and down arrows choose\nSpace sells\nQ and E switch category\nEscape back.	위아래 방향키 선택\n스페이스 판매\nQ와 E 분류 전환\nEscape 돌아가기.
+Up and down choose\nA sells\nLB and RB switch category\nB back.	위아래 선택\nA 판매\nLB와 RB 분류 전환\nB 돌아가기.
+Up and down arrows choose\nSpace trades\nEscape back.	위아래 방향키 선택\n스페이스 교환\nEscape 돌아가기.
+Up and down choose\nA trades\nB back.	위아래 선택\nA 교환\nB 돌아가기.
+Up and down arrows choose\nSpace fuses\nF shows who can equip it\nEscape back.	위아래 방향키 선택\n스페이스 합성\nF 장비할 수 있는 동료 보기\nEscape 돌아가기.
+Up and down choose\nA fuses\nX shows who can equip it\nB back.	위아래 선택\nA 합성\nX 장비할 수 있는 동료 보기\nB 돌아가기.
+Up and down arrows choose\nQ and E switch between members who can equip it\nSpace fuses\nF or Escape back to the list.	위아래 방향키 선택\nQ와 E 장비할 수 있는 동료 전환\n스페이스 합성\nF 또는 Escape 목록으로 돌아가기.
+Up and down choose\nLB and RB switch between members who can equip it\nA fuses\nX or B back to the list.	위아래 선택\nLB와 RB 장비할 수 있는 동료 전환\nA 합성\nX 또는 B 목록으로 돌아가기.
+Up and down arrows choose\nSpace buys\nF or Escape back to the list.	위아래 방향키 선택\n스페이스 구매\nF 또는 Escape 목록으로 돌아가기.
+Up and down choose\nA buys\nX or B back to the list.	위아래 선택\nA 구매\nX 또는 B 목록으로 돌아가기.
+Up and down arrows choose\nQ and E switch member\nSpace buys\nF or Escape back to the list.	위아래 방향키 선택\nQ와 E 동료 전환\n스페이스 구매\nF 또는 Escape 목록으로 돌아가기.
+Up and down choose\nLB and RB switch member\nA buys\nX or B back to the list.	위아래 선택\nLB와 RB 동료 전환\nA 구매\nX 또는 B 목록으로 돌아가기.
+Left and right arrows choose\nSpace confirms.	좌우 방향키 선택\n스페이스 결정.
+Left and right choose\nA confirms.	좌우 선택\nA 결정.
 attack	공격력
 accuracy	명중
 defense	방어력
@@ -466,8 +466,8 @@ Daily Life	일상
 Fusion	합체
 No message	메시지 없음
 a key	키
-Space for yes, C for no.	스페이스 예, C 아니요.
-A for yes, B for no.	A 예, B 아니요.
+Space for yes\nC for no.	스페이스 예\nC 아니요.
+A for yes\nB for no.	A 예\nB 아니요.
 Thinking	생각
 D-pad up	방향 패드 위
 D-pad down	방향 패드 아래
@@ -494,25 +494,28 @@ Backslash	백슬래시
 Right bracket	오른쪽 대괄호
 Apostrophe	아포스트로피
 Title screen	타이틀 화면
-Q and E turn the pages, Space goes on.	Q와 E 페이지 넘기기, 스페이스 계속.
-LB and RB turn the pages, A goes on.	LB와 RB 페이지 넘기기, A 계속.
-Conversation keys: Space next, B log, Shift auto, Tab fast-forwards.	대화 키: 스페이스 다음, B 로그, Shift 자동, Tab 빨리 감기.
-Conversation keys: A next, L3 log, X auto, Menu button fast-forwards.	대화 키: A 다음, L3 로그, X 자동, Menu 버튼 빨리 감기.
-Field keys: Space checks and talks, Tab menu, M map, B log, Ctrl messages or attack, Shift dash, hold Alt to walk, H saves.	필드 키: 스페이스 조사와 대화, Tab 메뉴, M 지도, B 로그, Ctrl 메시지 또는 공격, Shift 대시, Alt를 누르고 있으면 걷기, H 세이브.
-Field keys: A checks and talks, Y menu, LB map, L3 log, X messages or attack, RT dash, Menu button saves.	필드 키: A 조사와 대화, Y 메뉴, LB 지도, L3 로그, X 메시지 또는 공격, RT 대시, Menu 버튼 세이브.
-In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.	타르타로스에서: Y 오토 리커버, N 이스케이프 로드 등 내비게이터의 지원 스킬.
-In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route.	타르타로스에서: RB 오토 리커버, View 이스케이프 로드 등 내비게이터의 지원 스킬.
-{help.mod} lists the mod's keys, {settings} opens its settings, where Mod keys changes them.	{help.mod} 모드 키 목록, {settings} 모드 설정 열기. 설정의 모드 키에서 키를 바꿀 수 있습니다.
+Q and E turn the pages\nSpace goes on.	Q와 E 페이지 넘기기\n스페이스 계속.
+LB and RB turn the pages\nA goes on.	LB와 RB 페이지 넘기기\nA 계속.
+Conversation keys: Space next\nB log\nShift auto\nTab fast-forwards.	대화 키: 스페이스 다음\nB 로그\nShift 자동\nTab 빨리 감기.
+Conversation keys: A next\nL3 log\nX auto\nMenu button fast-forwards.	대화 키: A 다음\nL3 로그\nX 자동\nMenu 버튼 빨리 감기.
+Field keys: Space checks and talks\nTab menu\nM map\nB log\nCtrl messages or attack\nShift dash\nhold Alt to walk\nH saves.	필드 키: 스페이스 조사와 대화\nTab 메뉴\nM 지도\nB 로그\nCtrl 메시지 또는 공격\nShift 대시\nAlt를 누르고 있으면 걷기\nH 세이브.
+Field keys: A checks and talks\nY menu\nLB map\nL3 log\nX messages or attack\nRT dash\nMenu button saves.	필드 키: A 조사와 대화\nY 메뉴\nLB 지도\nL3 로그\nX 메시지 또는 공격\nRT 대시\nMenu 버튼 세이브.
+In Tartarus: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.	타르타로스에서: Y 오토 리커버\nN 이스케이프 로드 등 내비게이터의 지원 스킬.
+In Tartarus: RB Auto-Recover\nView the navigator's support skills, such as Escape Route.	타르타로스에서: RB 오토 리커버\nView 이스케이프 로드 등 내비게이터의 지원 스킬.
+{help.mod} lists the mod's keys\n{settings} opens its settings, where Mod keys changes them.	{help.mod} 모드 키 목록\n{settings} 모드 설정 열기. 설정의 모드 키에서 키를 바꿀 수 있습니다.
 Both triggers and View open the mod's settings; Mod keys there lists the mod's keys.	양쪽 트리거와 View로 모드 설정을 엽니다. 설정의 모드 키에서 모드 키 목록을 볼 수 있습니다.
+Controls. Up and down to browse, Escape to close.	조작법. 위아래 방향키로 이동하고 Escape로 닫습니다.
+Controls. D-pad up and down to browse, B to close.	조작법. 방향 패드 위아래로 이동하고 B로 닫습니다.
+Controls closed	조작법을 닫았습니다
 No keys to tell here.	여기서 알려 줄 키가 없습니다.
 Mod keys	모드 키
 Hold both triggers, then	양쪽 트리거를 누른 채로
-Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it.	트리거 없이, 탑다운 모드에서: 오른쪽 스틱으로 그 방향의 가장 가까운 관심 지점을 찾습니다. 지점에 있는 동안 RT를 누르면 그곳으로 걸어가서 사용합니다.
-{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again.	{nav.walk.period} 선택한 관심 지점으로 걷기, {nav.use} 그곳으로 걸어가서 사용하기. {poi.nearest} 가장 가까운 지점 선택, 다시 누르면 그다음으로 가까운 지점, {poi.nearest.prev} 뒤로. {poi.again} 선택한 지점 다시 알리기.
+Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way\nRT while it is on one walks there and uses it.	트리거 없이, 탑다운 모드에서: 오른쪽 스틱으로 그 방향의 가장 가까운 관심 지점을 찾습니다\n지점에 있는 동안 RT를 누르면 그곳으로 걸어가서 사용합니다.
+{nav.walk.period} walks to the selected point of interest\n{nav.use} walks there and uses it\n{poi.nearest} selects the nearest one, then the next nearest\n{poi.nearest.prev} goes back\n{poi.again} says the selected one again.	{nav.walk.period} 선택한 관심 지점으로 걷기\n{nav.use} 그곳으로 걸어가서 사용하기\n{poi.nearest} 가장 가까운 지점 선택, 다시 누르면 그다음으로 가까운 지점\n{poi.nearest.prev} 뒤로\n{poi.again} 선택한 지점 다시 알리기.
 Mod settings	모드 설정
 Mod settings closed	모드 설정 닫힘
-Up and down arrows choose, Tab and Shift+Tab change category, left and right arrows change, Space changes, reads or plays, Escape closes.	위아래 방향키 선택, Tab과 Shift+Tab 분류 변경, 좌우 방향키 값 변경, 스페이스 변경, 읽기 또는 재생, Escape 닫기.
-Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes.	위아래 선택, LB와 RB 분류 변경, 좌우 값 변경, A 변경, 읽기 또는 재생, B 닫기.
+Up and down arrows choose\nTab and Shift+Tab change category\nleft and right arrows change\nSpace changes, reads or plays\nEscape closes.	위아래 방향키 선택\nTab과 Shift+Tab 분류 변경\n좌우 방향키 값 변경\n스페이스 변경, 읽기 또는 재생\nEscape 닫기.
+Up and down choose\nLB and RB change category\nleft and right change\nA changes, reads or plays\nB closes.	위아래 선택\nLB와 RB 분류 변경\n좌우 값 변경\nA 변경, 읽기 또는 재생\nB 닫기.
 Exploring	탐색
 Sonar	소나
 Volume	음량
@@ -561,8 +564,8 @@ Press another key, or Escape.	다른 키를 누르거나 Escape를 누르세요.
 moves to	기능의 키가 바뀜:
 back on its default	기본값으로 돌아감
 already its default	이미 기본값
-Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.	위아래 방향키 선택, Enter로 키 변경: 그다음 새 키를 누르세요. Delete 기본값으로 되돌리기, Escape 설정으로 돌아가기.
-Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings.	위아래 선택, A로 키 변경: 그다음 키보드에서 새 키를 누르세요. X 기본값으로 되돌리기, B 설정으로 돌아가기.
+Up and down arrows choose\nEnter changes the key: then press the new one\nDelete puts a key back on its default\nEscape goes back to the settings.	위아래 방향키 선택\nEnter로 키 변경: 그다음 새 키를 누르세요\nDelete 기본값으로 되돌리기\nEscape 설정으로 돌아가기.
+Up and down choose\nA changes the key: then press the new one on the keyboard\nX puts a key back on its default\nB goes back to the settings.	위아래 선택\nA로 키 변경: 그다음 키보드에서 새 키를 누르세요\nX 기본값으로 되돌리기\nB 설정으로 돌아가기.
 Exit	출구
 A door or a way into another area.	문 또는 다른 구역으로 가는 통로.
 Person	사람
@@ -656,20 +659,20 @@ meters	미터
 meter	미터
 less than 1 meter	1미터 미만
 percent	퍼센트
-Up and down arrows choose, Space confirms, Escape back.	위아래 방향키 선택, 스페이스 결정, Escape 돌아가기.
-Up and down choose, A confirms, B back.	위아래 선택, A 결정, B 돌아가기.
-Up and down arrows choose, Q and E switch tabs, Space opens, Escape back.	위아래 방향키 선택, Q와 E 탭 전환, 스페이스 열기, Escape 돌아가기.
-Up and down choose, LB and RB switch tabs, A opens, B back.	위아래 선택, LB와 RB 탭 전환, A 열기, B 돌아가기.
-Up and down arrows choose, Space confirms.	위아래 방향키 선택, 스페이스 결정.
-Up and down choose, A confirms.	위아래 선택, A 결정.
+Up and down arrows choose\nSpace confirms\nEscape back.	위아래 방향키 선택\n스페이스 결정\nEscape 돌아가기.
+Up and down choose\nA confirms\nB back.	위아래 선택\nA 결정\nB 돌아가기.
+Up and down arrows choose\nQ and E switch tabs\nSpace opens\nEscape back.	위아래 방향키 선택\nQ와 E 탭 전환\n스페이스 열기\nEscape 돌아가기.
+Up and down choose\nLB and RB switch tabs\nA opens\nB back.	위아래 선택\nLB와 RB 탭 전환\nA 열기\nB 돌아가기.
+Up and down arrows choose\nSpace confirms.	위아래 방향키 선택\n스페이스 결정.
+Up and down choose\nA confirms.	위아래 선택\nA 결정.
 N shows how other players answered.	N으로 다른 플레이어들의 답을 봅니다.
 View shows how other players answered.	View로 다른 플레이어들의 답을 봅니다.
 N what other players did today.	N 오늘 다른 플레이어들이 한 일.
 View what other players did today.	View 오늘 다른 플레이어들이 한 일.
-Up and down arrows read the answers, N or Escape closes.	위아래 방향키로 답 읽기, N 또는 Escape 닫기.
-Up and down read the answers, View or B closes.	위아래로 답 읽기, View 또는 B 닫기.
-Up and down arrows read, Tab jumps to the next kind of activity, N or Escape closes.	위아래 방향키로 읽기, Tab 다음 활동 종류로 이동, N 또는 Escape 닫기.
-Up and down read, RT jumps to the next kind of activity, View or B closes.	위아래로 읽기, RT 다음 활동 종류로 이동, View 또는 B 닫기.
+Up and down arrows read the answers\nN or Escape closes.	위아래 방향키로 답 읽기\nN 또는 Escape 닫기.
+Up and down read the answers\nView or B closes.	위아래로 답 읽기\nView 또는 B 닫기.
+Up and down arrows read\nTab jumps to the next kind of activity\nN or Escape closes.	위아래 방향키로 읽기\nTab 다음 활동 종류로 이동\nN 또는 Escape 닫기.
+Up and down read\nRT jumps to the next kind of activity\nView or B closes.	위아래로 읽기\nRT 다음 활동 종류로 이동\nView 또는 B 닫기.
 Other players' answers	다른 플레이어들의 답
 What other players did today	오늘 다른 플레이어들이 한 일
 Getting other players' data.	다른 플레이어들의 데이터를 받는 중.
@@ -677,8 +680,8 @@ Other players' data could not be fetched.	다른 플레이어들의 데이터를
 {}, {} percent	{}, {}퍼센트
 Daily life	일상
 Tartarus	타르타로스
-Up and down arrows choose, Space opens, Escape closes.	위아래 방향키 선택, 스페이스 열기, Escape 닫기.
-Up and down choose, A opens, B closes.	위아래 선택, A 열기, B 닫기.
+Up and down arrows choose\nSpace opens\nEscape closes.	위아래 방향키 선택\n스페이스 열기\nEscape 닫기.
+Up and down choose\nA opens\nB closes.	위아래 선택\nA 열기\nB 닫기.
 Go to	이동
 Talk	대화
 Listen	엿듣기
@@ -757,8 +760,8 @@ Choose the second Persona.	두 번째 페르소나를 선택하세요.
 Fusion Search. Choose a Persona to fuse.	합체 검색. 만들 페르소나를 선택하세요.
 from	재료:
 and	및
-Space confirms, Q and E sort, Escape back.	스페이스 결정, Q와 E 정렬, Escape 돌아가기.
-A confirms, LB and RB sort, B back.	A 결정, LB와 RB 정렬, B 돌아가기.
+Space confirms\nQ and E sort\nEscape back.	스페이스 결정\nQ와 E 정렬\nEscape 돌아가기.
+A confirms\nLB and RB sort\nB back.	A 결정\nLB와 RB 정렬\nB 돌아가기.
 No Persona can be fused.	합체할 수 있는 페르소나가 없습니다.
 Special Fusion. Choose a Persona to fuse.	특수 합체. 만들 페르소나를 선택하세요.
 ready to fuse	합체 가능
@@ -766,22 +769,22 @@ Compendium. Select a Persona.	전서. 페르소나를 선택하세요.
 Who shall you register?	누구를 등록하겠습니까?
 Register this Persona?	이 페르소나를 등록하겠습니까?
 Summon this Persona?	이 페르소나를 소환하겠습니까?
-Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.	스페이스 등록, Page Down과 Page Up 섹션 이동, Q와 E 페르소나 전환, F 스킬과 상성, Tab 등록된 스테이터스, Escape 돌아가기.
-A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back.	A 등록, RT와 LT 섹션 이동, LB와 RB 페르소나 전환, X 스킬과 상성, Y 등록된 스테이터스, B 돌아가기.
-Up and down arrows choose, Space opens its status, Tab marks it, F registers the marked ones or all, Escape back.	위아래 방향키 선택, 스페이스 스테이터스 열기, Tab 표시하기, F 표시한 것 또는 전부 등록, Escape 돌아가기.
-Up and down choose, A opens its status, Y marks it, X registers the marked ones or all, B back.	위아래 선택, A 스테이터스 열기, Y 표시하기, X 표시한 것 또는 전부 등록, B 돌아가기.
-Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	스페이스 소환, Tab과 Shift Tab 섹션 이동, Q와 E 페르소나 전환, F 스킬과 상성, Escape 돌아가기.
-A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	A 소환, RT와 LT 섹션 이동, LB와 RB 페르소나 전환, X 스킬과 상성, B 돌아가기.
-Tab and Shift Tab jump between sections, Space continues.	Tab과 Shift Tab 섹션 이동, 스페이스 계속.
-RT and LT jump between sections, A continues.	RT와 LT 섹션 이동, A 계속.
-Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.	위아래 방향키 선택, 스페이스 페이지 열기, Q와 E 정렬, Tab 등록된 것만, F 잠금, Escape 돌아가기.
-Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back.	위아래 선택, A 페이지 열기, LB와 RB 정렬, Y 등록된 것만, X 잠금, B 돌아가기.
+Space registers it\nPage Down and Page Up jump between sections\nQ and E switch Persona\nF skills and affinities\nTab registered stats\nEscape back.	스페이스 등록\nPage Down과 Page Up 섹션 이동\nQ와 E 페르소나 전환\nF 스킬과 상성\nTab 등록된 스테이터스\nEscape 돌아가기.
+A registers it\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nY registered stats\nB back.	A 등록\nRT와 LT 섹션 이동\nLB와 RB 페르소나 전환\nX 스킬과 상성\nY 등록된 스테이터스\nB 돌아가기.
+Up and down arrows choose\nSpace opens its status\nTab marks it\nF registers the marked ones or all\nEscape back.	위아래 방향키 선택\n스페이스 스테이터스 열기\nTab 표시하기\nF 표시한 것 또는 전부 등록\nEscape 돌아가기.
+Up and down choose\nA opens its status\nY marks it\nX registers the marked ones or all\nB back.	위아래 선택\nA 스테이터스 열기\nY 표시하기\nX 표시한 것 또는 전부 등록\nB 돌아가기.
+Space summons\nTab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	스페이스 소환\nTab과 Shift Tab 섹션 이동\nQ와 E 페르소나 전환\nF 스킬과 상성\nEscape 돌아가기.
+A summons\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	A 소환\nRT와 LT 섹션 이동\nLB와 RB 페르소나 전환\nX 스킬과 상성\nB 돌아가기.
+Tab and Shift Tab jump between sections\nSpace continues.	Tab과 Shift Tab 섹션 이동\n스페이스 계속.
+RT and LT jump between sections\nA continues.	RT와 LT 섹션 이동\nA 계속.
+Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nEscape back.	위아래 방향키 선택\n스페이스 페이지 열기\nQ와 E 정렬\nTab 등록된 것만\nF 잠금\nEscape 돌아가기.
+Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nB back.	위아래 선택\nA 페이지 열기\nLB와 RB 정렬\nY 등록된 것만\nX 잠금\nB 돌아가기.
 makes	결과:
 cannot fuse	합체 불가
 above your level	레벨이 부족함
 already in your stock	이미 보유 중
-Space confirms, F Persona stats, Escape back.	스페이스 결정, F 페르소나 스테이터스, Escape 돌아가기.
-A confirms, X Persona stats, B back.	A 결정, X 페르소나 스테이터스, B 돌아가기.
+Space confirms\nF Persona stats\nEscape back.	스페이스 결정\nF 페르소나 스테이터스\nEscape 돌아가기.
+A confirms\nX Persona stats\nB back.	A 결정\nX 페르소나 스테이터스\nB 돌아가기.
 equipped	장비 중
 Result	결과
 Material	재료
@@ -801,23 +804,23 @@ picks	개 선택
 Inherits	계승
 not chosen	선택 안 함
 Fusing.	합체 중.
-Up and down arrows move, Space takes a skill or puts it back, Escape back.	위아래 방향키 이동, 스페이스로 스킬 선택 또는 해제, Escape 돌아가기.
-Up and down move, A takes a skill or puts it back, B back.	위아래 이동, A로 스킬 선택 또는 해제, B 돌아가기.
-Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.	스페이스 합체, Tab과 Shift Tab 섹션 이동, Q와 E 결과와 재료 페이지 넘기기, F 스킬과 상성, Escape 돌아가기.
-A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back.	A 합체, RT와 LT 섹션 이동, LB와 RB 결과와 재료 페이지 넘기기, X 스킬과 상성, B 돌아가기.
+Up and down arrows move\nSpace takes a skill or puts it back\nEscape back.	위아래 방향키 이동\n스페이스로 스킬 선택 또는 해제\nEscape 돌아가기.
+Up and down move\nA takes a skill or puts it back\nB back.	위아래 이동\nA로 스킬 선택 또는 해제\nB 돌아가기.
+Space fuses\nTab and Shift Tab jump between sections\nQ and E page through the result and its materials\nF skills and affinities\nEscape back.	스페이스 합체\nTab과 Shift Tab 섹션 이동\nQ와 E 결과와 재료 페이지 넘기기\nF 스킬과 상성\nEscape 돌아가기.
+A fuses\nRT and LT jump between sections\nLB and RB page through the result and its materials\nX skills and affinities\nB back.	A 합체\nRT와 LT 섹션 이동\nLB와 RB 결과와 재료 페이지 넘기기\nX 스킬과 상성\nB 돌아가기.
 on	켜짐
 @target:on	대상
 off	꺼짐
 unavailable	사용 불가
 This copy of Persona 3 Reload is not the version Arcana was made for, such as the demo or an older update. To keep the game from freezing, menus are not read. Messages and the field still are.	이 페르소나3 리로드는 체험판이나 이전 업데이트처럼 Arcana가 대상으로 만든 버전이 아닙니다. 게임이 멈추지 않도록 메뉴는 읽지 않습니다. 메시지와 필드는 계속 읽습니다.
-Up and down arrows choose, Space opens, Escape back. {settings} opens the mod's settings.	위아래 방향키 선택, 스페이스 열기, Escape 돌아가기. {settings} 모드 설정 열기.
-Up and down choose, A opens, B back. Both triggers and View open the mod's settings.	위아래 선택, A 열기, B 돌아가기. 양쪽 트리거와 View로 모드 설정을 엽니다.
-Up and down arrows choose, Tab and Shift Tab jump between modes and tracks, Space sets it, F plays or stops a track, E marks or unmarks a favorite, Escape back.	위아래 방향키 선택, Tab과 Shift Tab 모드와 곡 사이 이동, 스페이스 설정, F 곡 재생 또는 정지, E 즐겨찾기 표시 또는 해제, Escape 돌아가기.
-Up and down choose, RT and LT jump between modes and tracks, A sets it, X plays or stops a track, RB marks or unmarks a favorite, B back.	위아래 선택, RT와 LT 모드와 곡 사이 이동, A 설정, X 곡 재생 또는 정지, RB 즐겨찾기 표시 또는 해제, B 돌아가기.
-Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.	위아래 방향키 선택, 스페이스 또는 좌우 방향키 재생 목록 열기, H 기본값 복원, Escape 돌아가기. {settings} 모드 설정 열기.
-Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	위아래 선택, A 또는 좌우 재생 목록 열기, Menu 버튼 기본값 복원, B 돌아가기. 양쪽 트리거와 View로 모드 설정을 엽니다.
-Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.	위아래 방향키 선택, 좌우 방향키 변경, 스페이스 변경 사항 저장, H 기본값 복원, Escape 돌아가기. {settings} 모드 설정 열기.
-Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings.	위아래 선택, 좌우 변경, A 변경 사항 저장, Menu 버튼 기본값 복원, B 돌아가기. 양쪽 트리거와 View로 모드 설정을 엽니다.
+Up and down arrows choose\nSpace opens\nEscape back\n{settings} opens the mod's settings.	위아래 방향키 선택\n스페이스 열기\nEscape 돌아가기\n{settings} 모드 설정 열기.
+Up and down choose\nA opens\nB back\nBoth triggers and View open the mod's settings.	위아래 선택\nA 열기\nB 돌아가기\n양쪽 트리거와 View로 모드 설정을 엽니다.
+Up and down arrows choose\nTab and Shift Tab jump between modes and tracks\nSpace sets it\nF plays or stops a track\nE marks or unmarks a favorite\nEscape back.	위아래 방향키 선택\nTab과 Shift Tab 모드와 곡 사이 이동\n스페이스 설정\nF 곡 재생 또는 정지\nE 즐겨찾기 표시 또는 해제\nEscape 돌아가기.
+Up and down choose\nRT and LT jump between modes and tracks\nA sets it\nX plays or stops a track\nRB marks or unmarks a favorite\nB back.	위아래 선택\nRT와 LT 모드와 곡 사이 이동\nA 설정\nX 곡 재생 또는 정지\nRB 즐겨찾기 표시 또는 해제\nB 돌아가기.
+Up and down arrows choose\nSpace or the left and right arrows open the playlist\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	위아래 방향키 선택\n스페이스 또는 좌우 방향키 재생 목록 열기\nH 기본값 복원\nEscape 돌아가기\n{settings} 모드 설정 열기.
+Up and down choose\nA or left and right open the playlist\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	위아래 선택\nA 또는 좌우 재생 목록 열기\nMenu 버튼 기본값 복원\nB 돌아가기\n양쪽 트리거와 View로 모드 설정을 엽니다.
+Up and down arrows choose\nleft and right arrows change\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.	위아래 방향키 선택\n좌우 방향키 변경\n스페이스 변경 사항 저장\nH 기본값 복원\nEscape 돌아가기\n{settings} 모드 설정 열기.
+Up and down choose\nleft and right change\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings.	위아래 선택\n좌우 변경\nA 변경 사항 저장\nMenu 버튼 기본값 복원\nB 돌아가기\n양쪽 트리거와 View로 모드 설정을 엽니다.
 key code	키 코드
 Playlist	재생 목록
 Modes	모드
@@ -864,35 +867,35 @@ Number	번호
 found	발견
 discontinued	수색 중단
 searching	수색 중
-Up and down arrows choose, Space accepts or reports, F info, X sorts, Escape closes.	위아래 방향키 선택, 스페이스 수락 또는 보고, F 정보, X 정렬, Escape 닫기.
-Up and down choose, A accepts or reports, X info, RT sorts, B closes.	위아래 선택, A 수락 또는 보고, X 정보, RT 정렬, B 닫기.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips the one shown, Escape back.	Tab과 Shift Tab 섹션 이동, Q와 E 페르소나 전환, 스페이스 표시된 페르소나 장착, Escape 돌아가기.
-RT and LT jump between sections, LB and RB switch Persona, A equips the one shown, B back.	RT와 LT 섹션 이동, LB와 RB 페르소나 전환, A 표시된 페르소나 장착, B 돌아가기.
-Tab and Shift Tab jump between sections, Q and E switch member, Escape back.	Tab과 Shift Tab 섹션 이동, Q와 E 동료 전환, Escape 돌아가기.
-RT and LT jump between sections, LB and RB switch member, B back.	RT와 LT 섹션 이동, LB와 RB 동료 전환, B 돌아가기.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, Escape closes Persona status.	위아래 방향키로 항목 이동, Tab과 Shift Tab 섹션 이동, Q와 E 동료 전환, Escape 페르소나 스테이터스 닫기.
-Up and down go through the lines, LB and RB switch member, B closes Persona status.	위아래로 항목 이동, LB와 RB 동료 전환, B 페르소나 스테이터스 닫기.
+Up and down arrows choose\nSpace accepts or reports\nF info\nX sorts\nEscape closes.	위아래 방향키 선택\n스페이스 수락 또는 보고\nF 정보\nX 정렬\nEscape 닫기.
+Up and down choose\nA accepts or reports\nX info\nRT sorts\nB closes.	위아래 선택\nA 수락 또는 보고\nX 정보\nRT 정렬\nB 닫기.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips the one shown\nEscape back.	Tab과 Shift Tab 섹션 이동\nQ와 E 페르소나 전환\n스페이스 표시된 페르소나 장착\nEscape 돌아가기.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips the one shown\nB back.	RT와 LT 섹션 이동\nLB와 RB 페르소나 전환\nA 표시된 페르소나 장착\nB 돌아가기.
+Tab and Shift Tab jump between sections\nQ and E switch member\nEscape back.	Tab과 Shift Tab 섹션 이동\nQ와 E 동료 전환\nEscape 돌아가기.
+RT and LT jump between sections\nLB and RB switch member\nB back.	RT와 LT 섹션 이동\nLB와 RB 동료 전환\nB 돌아가기.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nEscape closes Persona status.	위아래 방향키로 항목 이동\nTab과 Shift Tab 섹션 이동\nQ와 E 동료 전환\nEscape 페르소나 스테이터스 닫기.
+Up and down go through the lines\nLB and RB switch member\nB closes Persona status.	위아래로 항목 이동\nLB와 RB 동료 전환\nB 페르소나 스테이터스 닫기.
 Tab or C stops Rush.	Tab 또는 C로 러시를 멈춥니다.
 The Menu button or B stops Rush.	Menu 버튼 또는 B로 러시를 멈춥니다.
-Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.	Tab과 Shift Tab 섹션 이동, Q와 E 페르소나 전환, F 스킬과 상성, Escape 돌아가기.
-RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back.	RT와 LT 섹션 이동, LB와 RB 페르소나 전환, X 스킬과 상성, B 돌아가기.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.	Tab과 Shift Tab 섹션 이동\nQ와 E 페르소나 전환\nF 스킬과 상성\nEscape 돌아가기.
+RT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back.	RT와 LT 섹션 이동\nLB와 RB 페르소나 전환\nX 스킬과 상성\nB 돌아가기.
 Tactics	작전
 Terminal. Where do you want to go?	터미널. 어디로 가겠습니까?
-Up and down arrows choose, Space travels, Escape closes.	위아래 방향키 선택, 스페이스 이동, Escape 닫기.
-Up and down choose, A travels, B closes.	위아래 선택, A 이동, B 닫기.
+Up and down arrows choose\nSpace travels\nEscape closes.	위아래 방향키 선택\n스페이스 이동\nEscape 닫기.
+Up and down choose\nA travels\nB closes.	위아래 선택\nA 이동\nB 닫기.
 Entrance	출입구
 Floor	층
 furthest floor reached	최고 도달 층
-Up and down arrows choose, Space confirms, Z plays the credits.	위아래 방향키 선택, 스페이스 결정, Z 크레딧 재생.
-Up and down choose, A confirms, LT plays the credits.	위아래 선택, A 결정, LT 크레딧 재생.
-Up and down arrows switch request, F or Escape back to the list.	위아래 방향키 의뢰 전환, F 또는 Escape 목록으로 돌아가기.
-Up and down switch request, X or B back to the list.	위아래 의뢰 전환, X 또는 B 목록으로 돌아가기.
-Up and down arrows switch request, Space accepts, F or Escape back to the list.	위아래 방향키 의뢰 전환, 스페이스 수락, F 또는 Escape 목록으로 돌아가기.
-Up and down switch request, A accepts, X or B back to the list.	위아래 의뢰 전환, A 수락, X 또는 B 목록으로 돌아가기.
-Up and down arrows choose, Space confirms, Escape closes.	위아래 방향키 선택, 스페이스 결정, Escape 닫기.
-Up and down choose, A confirms, B closes.	위아래 선택, A 결정, B 닫기.
-Up and down arrows scroll, Space replays the voice, Escape closes.	위아래 방향키 스크롤, 스페이스 음성 다시 재생, Escape 닫기.
-Up and down scroll, A replays the voice, B closes.	위아래 스크롤, A 음성 다시 재생, B 닫기.
+Up and down arrows choose\nSpace confirms\nZ plays the credits.	위아래 방향키 선택\n스페이스 결정\nZ 크레딧 재생.
+Up and down choose\nA confirms\nLT plays the credits.	위아래 선택\nA 결정\nLT 크레딧 재생.
+Up and down arrows switch request\nF or Escape back to the list.	위아래 방향키 의뢰 전환\nF 또는 Escape 목록으로 돌아가기.
+Up and down switch request\nX or B back to the list.	위아래 의뢰 전환\nX 또는 B 목록으로 돌아가기.
+Up and down arrows switch request\nSpace accepts\nF or Escape back to the list.	위아래 방향키 의뢰 전환\n스페이스 수락\nF 또는 Escape 목록으로 돌아가기.
+Up and down switch request\nA accepts\nX or B back to the list.	위아래 의뢰 전환\nA 수락\nX 또는 B 목록으로 돌아가기.
+Up and down arrows choose\nSpace confirms\nEscape closes.	위아래 방향키 선택\n스페이스 결정\nEscape 닫기.
+Up and down choose\nA confirms\nB closes.	위아래 선택\nA 결정\nB 닫기.
+Up and down arrows scroll\nSpace replays the voice\nEscape closes.	위아래 방향키 스크롤\n스페이스 음성 다시 재생\nEscape 닫기.
+Up and down scroll\nA replays the voice\nB closes.	위아래 스크롤\nA 음성 다시 재생\nB 닫기.
 An earlier line, from before this session	이번 세션 전의 이전 대사
 None	없음
 Shift. Pass the turn to	시프트. 턴을 넘길 동료:
@@ -902,36 +905,36 @@ Swords	소드
 Coins	코인
 Cups	컵
 Wands	완드
-Up and down arrows choose, Q and E switch category, Space uses, Escape back.	위아래 방향키 선택, Q와 E 분류 전환, 스페이스 사용, Escape 돌아가기.
-Up and down choose, LB and RB switch category, A uses, B back.	위아래 선택, LB와 RB 분류 전환, A 사용, B 돌아가기.
-Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.	위아래 방향키로 슬롯 선택, 스페이스 변경, Q와 E 동료 전환, Escape 돌아가기.
-Up and down choose a slot, A changes it, LB and RB switch member, B back.	위아래로 슬롯 선택, A 변경, LB와 RB 동료 전환, B 돌아가기.
-Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.	위아래 방향키 선택, 스페이스 장비, Q와 E 동료 전환, F 다시 읽기, Escape 돌아가기.
-Up and down choose, A equips, LB and RB switch member, X reads it again, B back.	위아래 선택, A 장비, LB와 RB 동료 전환, X 다시 읽기, B 돌아가기.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space on its name equips it, F reads it again, H releases, Escape back.	위아래 방향키로 항목 이동, Tab과 Shift Tab 섹션 이동, Q와 E 페르소나 전환, 이름에서 스페이스 장착, F 다시 읽기, H 떠나보내기, Escape 돌아가기.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A on its name equips it, X reads it again, Menu button releases, B back.	위아래로 항목 이동, RT와 LT 섹션 이동, LB와 RB 페르소나 전환, 이름에서 A 장착, X 다시 읽기, Menu 버튼 떠나보내기, B 돌아가기.
-Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips it, Escape back.	Tab과 Shift Tab 섹션 이동, Q와 E 페르소나 전환, 스페이스 장착, Escape 돌아가기.
-RT and LT jump between sections, LB and RB switch Persona, A equips it, B back.	RT와 LT 섹션 이동, LB와 RB 페르소나 전환, A 장착, B 돌아가기.
-Up and down arrows choose, Space opens their page, Q and E tactics, F joins or leaves the party, Escape back.	위아래 방향키 선택, 스페이스 페이지 열기, Q와 E 작전, F 파티 참가 또는 이탈, Escape 돌아가기.
-Up and down choose, A opens their page, LB and RB tactics, X joins or leaves the party, B back.	위아래 선택, A 페이지 열기, LB와 RB 작전, X 파티 참가 또는 이탈, B 돌아가기.
-Up and down arrows choose, Space changes their tactic, Q and E back to stats, F joins or leaves the party, Escape back.	위아래 방향키 선택, 스페이스 작전 변경, Q와 E 스테이터스로 돌아가기, F 파티 참가 또는 이탈, Escape 돌아가기.
-Up and down choose, A changes their tactic, LB and RB back to stats, X joins or leaves the party, B back.	위아래 선택, A 작전 변경, LB와 RB 스테이터스로 돌아가기, X 파티 참가 또는 이탈, B 돌아가기.
-Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, X Persona status, Z Theurgy, F joins or leaves the party, Escape back.	위아래 방향키로 항목 이동, Tab과 Shift Tab 섹션 이동, Q와 E 동료 전환, X 페르소나 스테이터스, Z 테우르기아, F 파티 참가 또는 이탈, Escape 돌아가기.
-Up and down go through the lines, RT and LT jump between sections, LB and RB switch member, X joins or leaves the party, B back.	위아래로 항목 이동, RT와 LT 섹션 이동, LB와 RB 동료 전환, X 파티 참가 또는 이탈, B 돌아가기.
-Up and down arrows choose, F info, X sorts, Q and E switch tabs, Escape closes.	위아래 방향키 선택, F 정보, X 정렬, Q와 E 탭 전환, Escape 닫기.
-Up and down choose, X info, RT sorts, LB and RB switch tabs, B closes.	위아래 선택, X 정보, RT 정렬, LB와 RB 탭 전환, B 닫기.
-Up and down arrows choose, F reads it again, X sorts, Q and E switch tabs, Escape closes.	위아래 방향키 선택, F 다시 읽기, X 정렬, Q와 E 탭 전환, Escape 닫기.
-Up and down choose, X reads it again, RT sorts, LB and RB switch tabs, B closes.	위아래 선택, X 다시 읽기, RT 정렬, LB와 RB 탭 전환, B 닫기.
-Up and down arrows choose, F reads it again, X sorts, Escape closes.	위아래 방향키 선택, F 다시 읽기, X 정렬, Escape 닫기.
-Up and down choose, X reads it again, RT sorts, B closes.	위아래 선택, X 다시 읽기, RT 정렬, B 닫기.
-Left and right arrows move a day, up and down arrows a week, Q and E change month, F opens the part-time jobs, Escape closes.	좌우 방향키 하루 이동, 위아래 방향키 일주일 이동, Q와 E 월 변경, F 아르바이트 열기, Escape 닫기.
-Left and right move a day, up and down a week, LB and RB change month, X opens the part-time jobs, B closes.	좌우 하루 이동, 위아래 일주일 이동, LB와 RB 월 변경, X 아르바이트 열기, B 닫기.
-Up and down arrows go through the jobs, F or Escape closes them.	위아래 방향키로 아르바이트 확인, F 또는 Escape 닫기.
-Up and down go through the jobs, X or B closes them.	위아래로 아르바이트 확인, X 또는 B 닫기.
-Up and down arrows choose, Q and E switch link, Escape back.	위아래 방향키 선택, Q와 E 커뮤니티 전환, Escape 돌아가기.
-Up and down choose, LB and RB switch link, B back.	위아래 선택, LB와 RB 커뮤니티 전환, B 돌아가기.
-Left and right arrows choose, Q and E switch character, F personality, Escape back.	좌우 방향키 선택, Q와 E 캐릭터 전환, F 성격, Escape 돌아가기.
-Left and right choose, LB and RB switch character, X personality, B back.	좌우 선택, LB와 RB 캐릭터 전환, X 성격, B 돌아가기.
+Up and down arrows choose\nQ and E switch category\nSpace uses\nEscape back.	위아래 방향키 선택\nQ와 E 분류 전환\n스페이스 사용\nEscape 돌아가기.
+Up and down choose\nLB and RB switch category\nA uses\nB back.	위아래 선택\nLB와 RB 분류 전환\nA 사용\nB 돌아가기.
+Up and down arrows choose a slot\nSpace changes it\nQ and E switch member\nEscape back.	위아래 방향키로 슬롯 선택\n스페이스 변경\nQ와 E 동료 전환\nEscape 돌아가기.
+Up and down choose a slot\nA changes it\nLB and RB switch member\nB back.	위아래로 슬롯 선택\nA 변경\nLB와 RB 동료 전환\nB 돌아가기.
+Up and down arrows choose\nSpace equips\nQ and E switch member\nF reads it again\nEscape back.	위아래 방향키 선택\n스페이스 장비\nQ와 E 동료 전환\nF 다시 읽기\nEscape 돌아가기.
+Up and down choose\nA equips\nLB and RB switch member\nX reads it again\nB back.	위아래 선택\nA 장비\nLB와 RB 동료 전환\nX 다시 읽기\nB 돌아가기.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace on its name equips it\nF reads it again\nH releases\nEscape back.	위아래 방향키로 항목 이동\nTab과 Shift Tab 섹션 이동\nQ와 E 페르소나 전환\n이름에서 스페이스 장착\nF 다시 읽기\nH 떠나보내기\nEscape 돌아가기.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA on its name equips it\nX reads it again\nMenu button releases\nB back.	위아래로 항목 이동\nRT와 LT 섹션 이동\nLB와 RB 페르소나 전환\n이름에서 A 장착\nX 다시 읽기\nMenu 버튼 떠나보내기\nB 돌아가기.
+Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips it\nEscape back.	Tab과 Shift Tab 섹션 이동\nQ와 E 페르소나 전환\n스페이스 장착\nEscape 돌아가기.
+RT and LT jump between sections\nLB and RB switch Persona\nA equips it\nB back.	RT와 LT 섹션 이동\nLB와 RB 페르소나 전환\nA 장착\nB 돌아가기.
+Up and down arrows choose\nSpace opens their page\nQ and E tactics\nF joins or leaves the party\nEscape back.	위아래 방향키 선택\n스페이스 페이지 열기\nQ와 E 작전\nF 파티 참가 또는 이탈\nEscape 돌아가기.
+Up and down choose\nA opens their page\nLB and RB tactics\nX joins or leaves the party\nB back.	위아래 선택\nA 페이지 열기\nLB와 RB 작전\nX 파티 참가 또는 이탈\nB 돌아가기.
+Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nF joins or leaves the party\nEscape back.	위아래 방향키 선택\n스페이스 작전 변경\nQ와 E 스테이터스로 돌아가기\nF 파티 참가 또는 이탈\nEscape 돌아가기.
+Up and down choose\nA changes their tactic\nLB and RB back to stats\nX joins or leaves the party\nB back.	위아래 선택\nA 작전 변경\nLB와 RB 스테이터스로 돌아가기\nX 파티 참가 또는 이탈\nB 돌아가기.
+Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nX Persona status\nZ Theurgy\nF joins or leaves the party\nEscape back.	위아래 방향키로 항목 이동\nTab과 Shift Tab 섹션 이동\nQ와 E 동료 전환\nX 페르소나 스테이터스\nZ 테우르기아\nF 파티 참가 또는 이탈\nEscape 돌아가기.
+Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch member\nX joins or leaves the party\nB back.	위아래로 항목 이동\nRT와 LT 섹션 이동\nLB와 RB 동료 전환\nX 파티 참가 또는 이탈\nB 돌아가기.
+Up and down arrows choose\nF info\nX sorts\nQ and E switch tabs\nEscape closes.	위아래 방향키 선택\nF 정보\nX 정렬\nQ와 E 탭 전환\nEscape 닫기.
+Up and down choose\nX info\nRT sorts\nLB and RB switch tabs\nB closes.	위아래 선택\nX 정보\nRT 정렬\nLB와 RB 탭 전환\nB 닫기.
+Up and down arrows choose\nF reads it again\nX sorts\nQ and E switch tabs\nEscape closes.	위아래 방향키 선택\nF 다시 읽기\nX 정렬\nQ와 E 탭 전환\nEscape 닫기.
+Up and down choose\nX reads it again\nRT sorts\nLB and RB switch tabs\nB closes.	위아래 선택\nX 다시 읽기\nRT 정렬\nLB와 RB 탭 전환\nB 닫기.
+Up and down arrows choose\nF reads it again\nX sorts\nEscape closes.	위아래 방향키 선택\nF 다시 읽기\nX 정렬\nEscape 닫기.
+Up and down choose\nX reads it again\nRT sorts\nB closes.	위아래 선택\nX 다시 읽기\nRT 정렬\nB 닫기.
+Left and right arrows move a day\nup and down arrows a week\nQ and E change month\nF opens the part-time jobs\nEscape closes.	좌우 방향키 하루 이동\n위아래 방향키 일주일 이동\nQ와 E 월 변경\nF 아르바이트 열기\nEscape 닫기.
+Left and right move a day\nup and down a week\nLB and RB change month\nX opens the part-time jobs\nB closes.	좌우 하루 이동\n위아래 일주일 이동\nLB와 RB 월 변경\nX 아르바이트 열기\nB 닫기.
+Up and down arrows go through the jobs\nF or Escape closes them.	위아래 방향키로 아르바이트 확인\nF 또는 Escape 닫기.
+Up and down go through the jobs\nX or B closes them.	위아래로 아르바이트 확인\nX 또는 B 닫기.
+Up and down arrows choose\nQ and E switch link\nEscape back.	위아래 방향키 선택\nQ와 E 커뮤니티 전환\nEscape 돌아가기.
+Up and down choose\nLB and RB switch link\nB back.	위아래 선택\nLB와 RB 커뮤니티 전환\nB 돌아가기.
+Left and right arrows choose\nQ and E switch character\nF personality\nEscape back.	좌우 방향키 선택\nQ와 E 캐릭터 전환\nF 성격\nEscape 돌아가기.
+Left and right choose\nLB and RB switch character\nX personality\nB back.	좌우 선택\nLB와 RB 캐릭터 전환\nX 성격\nB 돌아가기.
 Order Obtained	입수순
 Consumable Items	소비 아이템
 Skill Cards	스킬 카드
@@ -1085,7 +1088,7 @@ Ag	속
 Lu	운
 Large Shadow	대형 섀도
 Relearn a skill	스킬 다시 배우기
-Up and down choose a forgotten skill, Enter relearns it; then the arrows move over the slots, two columns of four, to choose the skill it replaces. Escape goes back.	위아래로 잊은 스킬을 고르고 Enter로 다시 배웁니다. 그다음 화살표로 4개씩 2열의 슬롯을 움직여 대신할 스킬을 고릅니다. Esc로 돌아갑니다.
-Up and down choose a forgotten skill, A relearns it; then the D-pad moves over the slots, two columns of four, to choose the skill it replaces. B goes back.	위아래로 잊은 스킬을 고르고 A로 다시 배웁니다. 그다음 방향 패드로 4개씩 2열의 슬롯을 움직여 대신할 스킬을 고릅니다. B로 돌아갑니다.
+Up and down choose a forgotten skill\nEnter relearns it\nthen the arrows move over the slots, two columns of four, to choose the skill it replaces\nEscape goes back.	위아래로 잊은 스킬을 고릅니다\nEnter로 다시 배웁니다\n그다음 화살표로 4개씩 2열의 슬롯을 움직여 대신할 스킬을 고릅니다\nEsc로 돌아갑니다.
+Up and down choose a forgotten skill\nA relearns it\nthen the D-pad moves over the slots, two columns of four, to choose the skill it replaces\nB goes back.	위아래로 잊은 스킬을 고릅니다\nA로 다시 배웁니다\n그다음 방향 패드로 4개씩 2열의 슬롯을 움직여 대신할 스킬을 고릅니다\nB로 돌아갑니다.
 Into the monorail	모노레일 안으로
 {} skill card	스킬 카드 {}

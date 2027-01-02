@@ -34,6 +34,13 @@ std::string of(long long part, long long whole);   // kOfFormat: "2 of 5" (core/
 std::string count(long long n, Tr one, Tr other);
 std::string count(long long n, Tr word);   // a word that keeps one form in English ("3 yen")
 
+// In a controls list each newline starts a new row, including in translations. A few prompts
+// also read their alternatives together outside the menu.
+inline std::string inline_hint(std::string text) {
+  for (size_t i = 0; (i = text.find('\n', i)) != std::string::npos; i += 2) text.replace(i, 1, ", ");
+  return text;
+}
+
 // Key hints come in two wordings: kX() names the keyboard keys, or the controller's buttons (Xbox names) while the
 // player is on a controller (input.cpp decides: whichever the game was last driven with).
 bool pad_hints();
@@ -73,7 +80,7 @@ inline constexpr Tr kTitleOpening{"Opening movie. Press any button to skip."};
 inline constexpr Hint kCreditsRolling{"Credits. Tab twice skips them.", "Credits. The Menu button twice skips them."};
 inline constexpr Hint kCreditsPaused{"Credits paused. Tab skips them, Enter resumes.", "Credits paused. The Menu button skips them, A resumes."};
 inline constexpr Tr kCreditsResumed{"Credits resumed."};
-inline constexpr Hint kCreditsKeys{"Enter pauses and resumes the credits. Tab, while they are paused, skips them.", "A pauses and resumes the credits. The Menu button, while they are paused, skips them."};
+inline constexpr Hint kCreditsKeys{"Enter pauses and resumes the credits\nTab, while they are paused, skips them.", "A pauses and resumes the credits\nThe Menu button, while they are paused, skips them."};
 // The two boot notices are images: what they say, in the mod's own words.
 inline constexpr Tr kTitleCaution{
     "Caution. The game shows violence, bullying and suicide, so please take care and take breaks when you need "
@@ -93,7 +100,7 @@ inline constexpr Tr kDifficultyFmt{"{} difficulty"};   // a save slot's difficul
 inline constexpr Tr kContract{"Contract."};
 inline constexpr Tr kFirstName{"First name"};
 inline constexpr Tr kLastName{"Last name"};
-inline constexpr Hint kTypeThenEnter{"Type it, then press Enter.", "D-pad chooses a key, A types it, B erases, Y capitals, X reads the name, Start confirms. B with nothing typed closes."};
+inline constexpr Hint kTypeThenEnter{"Type it, then press Enter.", "D-pad chooses a key\nA types it\nB erases\nY capitals\nX reads the name\nStart confirms\nB with nothing typed closes."};
 // The contract's on-screen keyboard (a controller): its keys' spoken names and what it says.
 inline constexpr Tr kVkSpace{"space"};
 inline constexpr Tr kCapital{"capital"};   // before a capital letter: "capital Q"
@@ -111,7 +118,7 @@ inline constexpr Tr kBlank{"blank"};
 inline constexpr Tr kNameDone{"Done"};
 inline constexpr Tr kNamesMissing{"Both names are needed first."};
 inline constexpr Hint kPressAnyKey{"Any key continues.", "Any button continues."};
-inline constexpr Hint kNameEntryOptions{"Up and down choose a name or Done. Enter retypes a name, or signs on Done.", "Up and down choose a name or Done. A retypes a name, or signs on Done."};
+inline constexpr Hint kNameEntryOptions{"Up and down choose a name or Done\nEnter retypes a name, or signs on Done.", "Up and down choose a name or Done\nA retypes a name, or signs on Done."};
 inline constexpr Tr kSaveGame{"Save game"};
 inline constexpr Tr kLoadGame{"Load game"};
 inline constexpr Tr kCarryOverSave{"Choose the save data to carry over"};
@@ -164,18 +171,18 @@ inline constexpr Tr kItemNumber{"item"};   // an item with no known name: "item 
 inline constexpr Tr kSpent{"Spent"};
 inline constexpr Hint kGetItemClose{"Space closes it.", "A closes it."};
 inline constexpr Hint kMoviePaused{"Movie paused. Tab skips it, Enter resumes.", "Movie paused. The Menu button skips it, A resumes."};
-inline constexpr Tr kMovieBoxKeys{"Movie description. Enter, Space or A continues. Review repeats the description."};
+inline constexpr Tr kMovieBoxKeys{"Movie description. Enter, Space or A continues\nReview repeats the description."};
 inline constexpr Tr kMovieResumed{"Resumed"};
 inline constexpr Tr kCredits{"Credits"};
-inline constexpr Hint kMovieKeys{"Enter pauses and resumes the movie. Tab, while it is paused, skips it.", "A pauses and resumes the movie. The Menu button, while it is paused, skips it."};
+inline constexpr Hint kMovieKeys{"Enter pauses and resumes the movie\nTab, while it is paused, skips it.", "A pauses and resumes the movie\nThe Menu button, while it is paused, skips it."};
 inline constexpr Hint kOpeningKeys{"Any key skips the movie.", "Any button skips the movie."};
 inline constexpr Hint kMoviePlaying{"Movie playing. Enter pauses, Tab twice skips it.", "Movie playing. A pauses, the Menu button twice skips it."};
 inline constexpr Tr kTownMap{"Town map"};
 inline constexpr Tr kTownMapPlaces[] = {"Gekkoukan High School", "Student Dormitory", "Paulownia Mall", "Port Island Station",
                                                  "Iwatodai Station Strip Mall", "Naganaki Shrine"};
-inline constexpr Hint kFastTravelKeys{"Up and down arrows choose, Space goes, Tab zooms the map, Escape closes.", "Up and down choose, A goes, Y zooms the map, B closes."};
+inline constexpr Hint kFastTravelKeys{"Up and down arrows choose\nSpace goes\nTab zooms the map\nEscape closes.", "Up and down choose\nA goes\nY zooms the map\nB closes."};
 // The town map's entrance list: cancel goes back to the map (FUN_141454640 case 5).
-inline constexpr Hint kEntranceKeys{"Up and down arrows choose, Space goes, F town info, Escape back to the map.", "Up and down choose, A goes, X town info, B back to the map."};
+inline constexpr Hint kEntranceKeys{"Up and down arrows choose\nSpace goes\nF town info\nEscape back to the map.", "Up and down choose\nA goes\nX town info\nB back to the map."};
 inline constexpr Tr kMail{"Mail"};
 inline constexpr Tr kMailNew{"new"};
 inline constexpr Tr kMailUnread{"unread"};   // a text not opened yet (the list draws it with a closed envelope)
@@ -183,23 +190,23 @@ inline constexpr Tr kNewMail{"New mail"};          // a mail arrived (the field'
 inline constexpr Tr kUnreadMailOne{"unread mail"};  // the status key: "1 unread mail", "2 unread mails"
 inline constexpr Tr kUnreadMails{"unread mails"};
 inline constexpr Tr kMailEmpty{"No messages"};
-inline constexpr Hint kMailKeys{"Up and down arrows choose, Space reads, Escape closes.", "Up and down choose, A reads, B closes."};
+inline constexpr Hint kMailKeys{"Up and down arrows choose\nSpace reads\nEscape closes.", "Up and down choose\nA reads\nB closes."};
 // An open text (FUN_141475cb0 case 5): Space replies to one that takes a reply, else goes back like cancel.
-inline constexpr Hint kMailOpenKeys{"Space replies when the text takes a reply, otherwise goes back; Escape goes back.", "A replies when the text takes a reply, otherwise goes back; B goes back."};
+inline constexpr Hint kMailOpenKeys{"Space replies when the text takes a reply, otherwise goes back\nEscape goes back.", "A replies when the text takes a reply, otherwise goes back\nB goes back."};
 inline constexpr Tr kTownMapWhere{"Where should I go?"};   // the game's own entrance-list title, matched
 inline constexpr Tr kAreaMap{"Area map"};
 // Tartarus' map before the floor's stairs, teleporter, return device or Monad door is found: no shortcut to take yet.
 inline constexpr Tr kNoShortcuts{"No shortcuts found yet. Find the stairs, a teleporter or a return device to travel to it from here."};
-inline constexpr Hint kAreaMapKeys{"Tab zooms, Escape closes.", "Y zooms, B closes."};
-inline constexpr Hint kTownMapHelp{"Up and down arrows choose, Space opens its entrances, F town info, Escape closes.",
-                                   "The D-pad goes through the list, the stick moves on the map, A opens its entrances, X town info, B closes."};
+inline constexpr Hint kAreaMapKeys{"Tab zooms\nEscape closes.", "Y zooms\nB closes."};
+inline constexpr Hint kTownMapHelp{"Up and down arrows choose\nSpace opens its entrances\nF town info\nEscape closes.",
+                                   "The D-pad goes through the list\nthe stick moves on the map\nA opens its entrances\nX town info\nB closes."};
 inline constexpr Tr kSocialStats[] = {"Academics", "Charm", "Courage"};
 inline constexpr Tr kRank{"rank"};
 inline constexpr Tr kStatsUp{"Stats up."};
 inline constexpr Hint kSpaceContinues{"Space continues.", "A continues."};
 inline constexpr Hint kGameOverKeys{"Space skips to the choices.", "A skips to the choices."};
 inline constexpr Tr kGameOver{"Game Over"};   // the game's own words, when its message file is not loaded
-inline constexpr Hint kResultKeys{"The up and down arrows go through the results, Space continues.", "Up and down go through the results, A continues."};
+inline constexpr Hint kResultKeys{"The up and down arrows go through the results\nSpace continues.", "Up and down go through the results\nA continues."};
 // Battle
 inline constexpr Tr kBattle{"Battle"};
 inline constexpr Tr kHP{"HP"};
@@ -226,7 +233,7 @@ inline constexpr Tr kAllUnits{"everyone"};
 inline constexpr Tr kPartySide{"Party"};
 inline constexpr Tr kEnemySide{"Enemies"};
 inline constexpr Tr kBothSides{"Everyone"};
-inline constexpr Hint kAllTargetsKeys{"Space to confirm, Escape to cancel.", "A to confirm, B to cancel."};
+inline constexpr Hint kAllTargetsKeys{"Space to confirm\nEscape to cancel.", "A to confirm\nB to cancel."};
 // EBtlDataAnalyze 0..6: normal, null, repel, drain, weak, resist, unknown
 inline constexpr Tr kAttrNames[] = {"Slash", "Strike", "Pierce", "Fire", "Ice", "Elec", "Wind", "Light", "Dark"};
 inline constexpr Tr kAffinity[] = {"", "nulls", "repels", "drains", "weak to", "resists", ""};
@@ -313,25 +320,25 @@ inline constexpr Tr kLearned{"Learned"};
 inline constexpr Hint kCBack{"Escape goes back.", "B goes back."};
 inline constexpr Tr kEmptySlot{"Empty slot"};
 // A level up (after a battle, or a fusion's bonus): the Persona is fixed; only a skill card's page switches Persona.
-inline constexpr Hint kLearnLevelUpKeys{"Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.", "A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back."};
+inline constexpr Hint kLearnLevelUpKeys{"Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.", "A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back."};
 // A battle's level up has no way back (Escape does nothing there): giving the skill up is the new skill's own card.
-inline constexpr Hint kLearnBattleKeys{"Space learns. When asked to forget one, the arrows move over the slots, two columns of four; up from the top row is the new skill, where Space gives it up.", "A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; up from the top row is the new skill, where A gives it up."};
-inline constexpr Hint kLearnSkillKeys{"Q and E switch Persona, Space learns. When asked to forget one, the arrows move over the slots, two columns of four; Escape goes back.", "LB and RB switch Persona, A learns. When asked to forget one, the D-pad moves over the slots, two columns of four; B goes back."};
+inline constexpr Hint kLearnBattleKeys{"Space learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nup from the top row is the new skill, where Space gives it up.", "A learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nup from the top row is the new skill, where A gives it up."};
+inline constexpr Hint kLearnSkillKeys{"Q and E switch Persona\nSpace learns\nWhen asked to forget one, the arrows move over the slots, two columns of four\nEscape goes back.", "LB and RB switch Persona\nA learns\nWhen asked to forget one, the D-pad moves over the slots, two columns of four\nB goes back."};
 // Be Blue V's treatment: a teammate's Persona relearns a skill it forgot ("Isis: Relearn a skill").
 inline constexpr Tr kRelearnSkill{"Relearn a skill"};
 inline constexpr Tr kRelearnedFmt{"Learned {}, in place of {}"};
-inline constexpr Hint kRelearnKeys{"Up and down choose a forgotten skill, Enter relearns it; then the arrows move over the slots, two columns of four, to choose the skill it replaces. Escape goes back.", "Up and down choose a forgotten skill, A relearns it; then the D-pad moves over the slots, two columns of four, to choose the skill it replaces. B goes back."};
+inline constexpr Hint kRelearnKeys{"Up and down choose a forgotten skill\nEnter relearns it\nthen the arrows move over the slots, two columns of four, to choose the skill it replaces\nEscape goes back.", "Up and down choose a forgotten skill\nA relearns it\nthen the D-pad moves over the slots, two columns of four, to choose the skill it replaces\nB goes back."};
 inline constexpr Tr kShuffleTime{"Shuffle Time"};
-inline constexpr Hint kShuffleKeys{"Left and right arrows choose a card, Space takes it.", "Left and right choose a card, A takes it."};
+inline constexpr Hint kShuffleKeys{"Left and right arrows choose a card\nSpace takes it.", "Left and right choose a card\nA takes it."};
 inline constexpr Tr kChoose{"choose"};
 inline constexpr Tr kArcanaBurst{"Arcana Burst"};
 inline constexpr Tr kPersonaOverstock{"Persona overstock. Choose a Persona to release"};
 inline constexpr Tr kGain{"Gain"};                   // the overstock list's new Persona: "Gain: Apsaras, ..."
 // The overstock's status page (F): Space releases the Persona shown, Q / E go through the list (FUN_141011540).
-inline constexpr Hint kOverstockPageKeys{"Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space releases it, Escape back to the list.", "Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A releases it, B back to the list."};
-inline constexpr Hint kOverstockKeys{"Up and down arrows choose a Persona, Space releases it, F shows its stats.",
-                                     "Up and down choose a Persona, A releases it, X shows its stats."};
-inline constexpr Hint kSkillKeys{"Space confirms, Q and E change Persona, F Persona stats, Escape back.", "A confirms, LB and RB change Persona, X Persona stats, B back."};
+inline constexpr Hint kOverstockPageKeys{"Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace releases it\nEscape back to the list.", "Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA releases it\nB back to the list."};
+inline constexpr Hint kOverstockKeys{"Up and down arrows choose a Persona\nSpace releases it\nF shows its stats.",
+                                     "Up and down choose a Persona\nA releases it\nX shows its stats."};
+inline constexpr Hint kSkillKeys{"Space confirms\nQ and E change Persona\nF Persona stats\nEscape back.", "A confirms\nLB and RB change Persona\nX Persona stats\nB back."};
 inline constexpr Hint kKeyAttack{"Space attack", "A attack"};
 inline constexpr Hint kKeySkills{"E skills", "Y skills"};
 inline constexpr Hint kKeyItems{"R items", "X items"};
@@ -346,14 +353,14 @@ inline constexpr Hint kKeyTheurgy{"T Theurgy", "RT Theurgy"};
 inline constexpr Hint kKeyShift{"B shift", "LT shift"};
 inline constexpr Hint kKeyAssist{"F assist", "RB assist"};
 inline constexpr Hint kChangeTargetKeys{"A and D or the left and right arrows change target.", "Left and right change target."};
-inline constexpr Hint kAnalyzeKeys{"Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E or A and D change target, Escape closes.",
-                                   "Up and down go through the lines, RT and LT jump between sections, LB and RB change target, B closes."};
-inline constexpr Hint kTargetKeys{"Left and right arrows choose a target, Space confirms, Q analyzes it, Escape back.", "Left and right choose a target, A confirms, LB analyzes it, B back."};
-inline constexpr Hint kTheurgyKeys{"Left and right arrows choose, Space uses it, F personality, Escape back.", "Left and right choose, A uses it, X personality, B back."};
-inline constexpr Hint kShiftKeys{"Left and right arrows choose who takes the turn, Space passes it, F Persona stats, Escape back.", "Left and right choose who takes the turn, A passes it, X Persona stats, B back."};
-inline constexpr Hint kSurveyKeys{"Up and down arrows go through everyone, Space analyzes a foe or opens a member's status, Escape back.", "Up and down go through everyone, A analyzes a foe or opens a member's status, B back."};
-inline constexpr Hint kAllOutKeys{"Space to attack, Escape to hold back.", "A to attack, B to hold back."};
-inline constexpr Hint kGuardKeys{"Space to guard, Escape to cancel.", "A to guard, B to cancel."};
+inline constexpr Hint kAnalyzeKeys{"Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E or A and D change target\nEscape closes.",
+                                   "Up and down go through the lines\nRT and LT jump between sections\nLB and RB change target\nB closes."};
+inline constexpr Hint kTargetKeys{"Left and right arrows choose a target\nSpace confirms\nQ analyzes it\nEscape back.", "Left and right choose a target\nA confirms\nLB analyzes it\nB back."};
+inline constexpr Hint kTheurgyKeys{"Left and right arrows choose\nSpace uses it\nF personality\nEscape back.", "Left and right choose\nA uses it\nX personality\nB back."};
+inline constexpr Hint kShiftKeys{"Left and right arrows choose who takes the turn\nSpace passes it\nF Persona stats\nEscape back.", "Left and right choose who takes the turn\nA passes it\nX Persona stats\nB back."};
+inline constexpr Hint kSurveyKeys{"Up and down arrows go through everyone\nSpace analyzes a foe or opens a member's status\nEscape back.", "Up and down go through everyone\nA analyzes a foe or opens a member's status\nB back."};
+inline constexpr Hint kAllOutKeys{"Space to attack\nEscape to hold back.", "A to attack\nB to hold back."};
+inline constexpr Hint kGuardKeys{"Space to guard\nEscape to cancel.", "A to guard\nB to cancel."};
 inline constexpr Tr kAnalyze{"Analyze"};
 // Analyze's other panels, in the detail buffer: "Arcana Magician", "Skills: Agi, Rakunda", "Drops: Mask of Cruelty".
 inline constexpr Tr kArcanaWord{"Arcana"};
@@ -439,23 +446,23 @@ inline constexpr Tr kAntiqueMenu[] = {"Fuse Equipment", "Trade Card", "Trade Ite
 inline constexpr Tr kNeeds{"needs"};
 inline constexpr Tr kYouHave{"you have"};
 inline constexpr Tr kWalletFmt{"You have {}"};   // a shop list's wallet ("You have 360 yen")
-inline constexpr Hint kHowMany{"How many? Up and down change it by one, left and right by ten, Space confirms, Escape back.",
-                               "How many? Up and down change it by one, left and right by ten, A confirms, B back."};
-inline constexpr Hint kShopListBackKeys{"Up and down arrows choose, Space buys, Escape back.", "Up and down choose, A buys, B back."};
-inline constexpr Hint kShopListKeys{"Up and down arrows choose, Space buys, Escape leaves.", "Up and down choose, A buys, B leaves."};
-inline constexpr Hint kShopTopKeys{"Up and down arrows choose, Space opens, Escape leaves.", "Up and down choose, A opens, B leaves."};
-inline constexpr Hint kShopWeaponKeys{"Up and down arrows choose, Space buys, Q and E switch member, Escape back.", "Up and down choose, A buys, LB and RB switch member, B back."};
-inline constexpr Hint kShopSellKeys{"Up and down arrows choose, Space sells, Q and E switch category, Escape back.", "Up and down choose, A sells, LB and RB switch category, B back."};
-inline constexpr Hint kShopTradeKeys{"Up and down arrows choose, Space trades, Escape back.", "Up and down choose, A trades, B back."};
+inline constexpr Hint kHowMany{"How many? Up and down change it by one\nleft and right by ten\nSpace confirms\nEscape back.",
+                               "How many? Up and down change it by one\nleft and right by ten\nA confirms\nB back."};
+inline constexpr Hint kShopListBackKeys{"Up and down arrows choose\nSpace buys\nEscape back.", "Up and down choose\nA buys\nB back."};
+inline constexpr Hint kShopListKeys{"Up and down arrows choose\nSpace buys\nEscape leaves.", "Up and down choose\nA buys\nB leaves."};
+inline constexpr Hint kShopTopKeys{"Up and down arrows choose\nSpace opens\nEscape leaves.", "Up and down choose\nA opens\nB leaves."};
+inline constexpr Hint kShopWeaponKeys{"Up and down arrows choose\nSpace buys\nQ and E switch member\nEscape back.", "Up and down choose\nA buys\nLB and RB switch member\nB back."};
+inline constexpr Hint kShopSellKeys{"Up and down arrows choose\nSpace sells\nQ and E switch category\nEscape back.", "Up and down choose\nA sells\nLB and RB switch category\nB back."};
+inline constexpr Hint kShopTradeKeys{"Up and down arrows choose\nSpace trades\nEscape back.", "Up and down choose\nA trades\nB back."};
 // A shop with both Trade Card and Trade Item: Q / E (LB / RB) switch between them in the list (FUN_14140c420).
-inline constexpr Hint kShopTradeBothKeys{"Up and down arrows choose, Space trades, Q and E switch between cards and items, Escape back.", "Up and down choose, A trades, LB and RB switch between cards and items, B back."};
+inline constexpr Hint kShopTradeBothKeys{"Up and down arrows choose\nSpace trades\nQ and E switch between cards and items\nEscape back.", "Up and down choose\nA trades\nLB and RB switch between cards and items\nB back."};
 // The antique shop's fusion list (state 0x11, FUN_141400750) and its who-can-equip view (F: 0x12, FUN_141400430).
-inline constexpr Hint kShopFuseKeys{"Up and down arrows choose, Space fuses, F shows who can equip it, Escape back.", "Up and down choose, A fuses, X shows who can equip it, B back."};
-inline constexpr Hint kShopFuseDetailKeys{"Up and down arrows choose, Q and E switch between members who can equip it, Space fuses, F or Escape back to the list.", "Up and down choose, LB and RB switch between members who can equip it, A fuses, X or B back to the list."};
+inline constexpr Hint kShopFuseKeys{"Up and down arrows choose\nSpace fuses\nF shows who can equip it\nEscape back.", "Up and down choose\nA fuses\nX shows who can equip it\nB back."};
+inline constexpr Hint kShopFuseDetailKeys{"Up and down arrows choose\nQ and E switch between members who can equip it\nSpace fuses\nF or Escape back to the list.", "Up and down choose\nLB and RB switch between members who can equip it\nA fuses\nX or B back to the list."};
 // A buy list's second view (F: state 8, FUN_1413f1250): the same list, Space buys.
-inline constexpr Hint kShopDetailKeys{"Up and down arrows choose, Space buys, F or Escape back to the list.", "Up and down choose, A buys, X or B back to the list."};
-inline constexpr Hint kShopDetailWeaponKeys{"Up and down arrows choose, Q and E switch member, Space buys, F or Escape back to the list.", "Up and down choose, LB and RB switch member, A buys, X or B back to the list."};
-inline constexpr Hint kShopYesNoKeys{"Left and right arrows choose, Space confirms.", "Left and right choose, A confirms."};
+inline constexpr Hint kShopDetailKeys{"Up and down arrows choose\nSpace buys\nF or Escape back to the list.", "Up and down choose\nA buys\nX or B back to the list."};
+inline constexpr Hint kShopDetailWeaponKeys{"Up and down arrows choose\nQ and E switch member\nSpace buys\nF or Escape back to the list.", "Up and down choose\nLB and RB switch member\nA buys\nX or B back to the list."};
+inline constexpr Hint kShopYesNoKeys{"Left and right arrows choose\nSpace confirms.", "Left and right choose\nA confirms."};
 inline constexpr Tr kAttack{"attack"};
 inline constexpr Tr kAccuracy{"accuracy"};
 inline constexpr Tr kDefence{"defense"};
@@ -482,7 +489,7 @@ inline constexpr Tr kEmojiNames[] = {
   "crescent moon", "hamburger", "cup of coffee", "movie camera", "pill", "mail envelope", "gift", "yen sign",
   "house", "dog face", "cat face"
 };
-inline constexpr Hint kYesNoHint{"Space for yes, C for no.", "A for yes, B for no."};
+inline constexpr Hint kYesNoHint{"Space for yes\nC for no.", "A for yes\nB for no."};
 inline constexpr Tr kThinking{"Thinking"};
 // The buttons a message page draws as icons (tutorials), by the game's icon id: the key on the keyboard (the game's
 // default) and the controller's button. The keyboard has other keys for some of them by place: in battle, and in the
@@ -556,47 +563,49 @@ inline constexpr Tr kKeyAcute{"Acute accent"};
 inline constexpr Tr kKeyInvertedExclamation{"Inverted exclamation mark"};
 inline constexpr Tr kKeyTilde{"Tilde"};
 inline constexpr Tr kTitleScreen{"Title screen"};
-inline constexpr Hint kTutorialKeys{"Q and E turn the pages, Space goes on.", "LB and RB turn the pages, A goes on."};
-inline constexpr Hint kDialogueKeys{"Conversation keys: Space next, B log, Shift auto, Tab fast-forwards.",
-                                    "Conversation keys: A next, L3 log, X auto, Menu button fast-forwards."};
-inline constexpr Hint kFieldKeys{"Field keys: Space checks and talks, Tab menu, M map, B log, Ctrl messages or attack, Shift dash, hold Alt to walk, H saves.",
-                                 "Field keys: A checks and talks, Y menu, LB map, L3 log, X messages or attack, RT dash, Menu button saves."};
+inline constexpr Hint kTutorialKeys{"Q and E turn the pages\nSpace goes on.", "LB and RB turn the pages\nA goes on."};
+inline constexpr Hint kDialogueKeys{"Conversation keys: Space next\nB log\nShift auto\nTab fast-forwards.",
+                                    "Conversation keys: A next\nL3 log\nX auto\nMenu button fast-forwards."};
+inline constexpr Hint kFieldKeys{"Field keys: Space checks and talks\nTab menu\nM map\nB log\nCtrl messages or attack\nShift dash\nhold Alt to walk\nH saves.",
+                                 "Field keys: A checks and talks\nY menu\nLB map\nL3 log\nX messages or attack\nRT dash\nMenu button saves."};
 // Added to the field's keys on a Tartarus floor. Auto-Recover's button is the one its tutorial draws (icon 117).
 // N (View) is the game's Navi: the navigator's support skills (Jamming, Escape Route, Tartarus Search; tutorials
 // Dungeon 24 to 29). "N Navi" alone left players asking what it does (2026-11-15).
-inline constexpr Hint kTartarusKeys{"In Tartarus: Y Auto-Recover, N the navigator's support skills, such as Escape Route.",
-                                    "In Tartarus: RB Auto-Recover, View the navigator's support skills, such as Escape Route."};
+inline constexpr Hint kTartarusKeys{"In Tartarus: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.",
+                                    "In Tartarus: RB Auto-Recover\nView the navigator's support skills, such as Escape Route."};
 // The same keys on a floor of Episode Aigis' dungeon (the Abyss of Time is not Tartarus).
-inline constexpr Hint kDungeonKeys{"In the dungeon: Y Auto-Recover, N the navigator's support skills, such as Escape Route.",
-                                   "In the dungeon: RB Auto-Recover, View the navigator's support skills, such as Escape Route."};
+inline constexpr Hint kDungeonKeys{"In the dungeon: Y Auto-Recover\nN the navigator's support skills, such as Escape Route.",
+                                   "In the dungeon: RB Auto-Recover\nView the navigator's support skills, such as Escape Route."};
 // The help keys (F1 = this screen's keys, Shift+F1 = the mod's own keys, F2 its settings; on a controller, the mod
 // layer's Menu, and View for the settings, whose last row reads the keys).
 // Every {name} is a binding's key now (keys::fill): the player may have moved it.
-inline constexpr Hint kModKeysHint{"{help.mod} lists the mod's keys, {settings} opens its settings, where Mod keys changes them.", "Both triggers and View open the mod's settings; Mod keys there lists the mod's keys."};
+inline constexpr Hint kModKeysHint{"{help.mod} lists the mod's keys\n{settings} opens its settings, where Mod keys changes them.", "Both triggers and View open the mod's settings; Mod keys there lists the mod's keys."};
+inline constexpr Hint kControlsTitle{"Controls. Up and down to browse, Escape to close.", "Controls. D-pad up and down to browse, B to close."};
+inline constexpr Tr kControlsClosed{"Controls closed"};
 inline constexpr Tr kNoKeys{"No keys to tell here."};
 inline constexpr Tr kModKeys{"Mod keys"};
 inline constexpr Tr kPadLayer{"Hold both triggers, then"};
 // The top-down mode's right stick, after the layer's buttons in the controller's list of mod keys and in F1's field keys.
-inline constexpr Tr kPadScanKeys{"Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way; RT while it is on one walks there and uses it."};
+inline constexpr Tr kPadScanKeys{"Without the triggers, in top-down mode: the right stick finds the nearest point of interest that way\nRT while it is on one walks there and uses it."};
 inline constexpr Tr kScanAll{"All"};
 inline constexpr Tr kScanEmptyFmt{"{}, empty"};
-inline constexpr Tr kPadScanFilter{"Hold both triggers and move the right stick to filter the scan. Up selects All. Release the triggers to scan."};
-inline std::string pad_scan_keys() { return std::string(kPadScanKeys) + " " + kPadScanFilter; }
+inline constexpr Tr kPadScanFilter{"Hold both triggers and move the right stick to filter the scan\nUp selects All\nRelease the triggers to scan."};
+inline std::string pad_scan_keys() { return std::string(kPadScanKeys) + "\n" + kPadScanFilter; }
 // F1 in the field: the walk that uses its point (Shift+Period; RT on the right stick's point in top-down mode).
-inline constexpr Tr kFieldWalkUseKeys{"{nav.walk.period} walks to the selected point of interest, {nav.use} walks there and uses it; {poi.nearest} selects the nearest one, then the next nearest, {poi.nearest.prev} goes back; {poi.again} says the selected one again."};
+inline constexpr Tr kFieldWalkUseKeys{"{nav.walk.period} walks to the selected point of interest\n{nav.use} walks there and uses it\n{poi.nearest} selects the nearest one, then the next nearest\n{poi.nearest.prev} goes back\n{poi.again} says the selected one again."};
 // The mod settings menu (settings.cpp)
 inline constexpr Tr kModSettings{"Mod settings"};
 inline constexpr Tr kModSettingsClosed{"Mod settings closed"};
-inline constexpr Hint kModSettingsKeys{"Up and down arrows choose, Tab and Shift+Tab change category, left and right arrows change, Space changes, reads or plays, Escape closes.",
-                                       "Up and down choose, LB and RB change category, left and right change, A changes, reads or plays, B closes."};
+inline constexpr Hint kModSettingsKeys{"Up and down arrows choose\nTab and Shift+Tab change category\nleft and right arrows change\nSpace changes, reads or plays\nEscape closes.",
+                                       "Up and down choose\nLB and RB change category\nleft and right change\nA changes, reads or plays\nB closes."};
 // Its categories, in order.
 inline constexpr Tr kCatExploring{"Exploring"};
 inline constexpr Tr kCatSonar{"Sonar"};
 inline constexpr Tr kCatVolume{"Volume"};
 inline constexpr Tr kSonarVolumes{"Sonar volumes"};
 inline constexpr Tr kHelpSonarVolumes{"Opens a list where you can adjust each sonar sound separately."};
-inline constexpr Hint kSonarVolumeKeys{"Up and down arrows choose a sound, left and right arrows adjust its volume. Escape goes back to Sonar.",
-                                       "Up and down choose a sound, left and right adjust its volume. B goes back to Sonar."};
+inline constexpr Hint kSonarVolumeKeys{"Up and down arrows choose a sound\nleft and right arrows adjust its volume\nEscape goes back to Sonar.",
+                                       "Up and down choose a sound\nleft and right adjust its volume\nB goes back to Sonar."};
 inline constexpr Tr kCatDialogue{"Dialogue"};
 inline constexpr Tr kCatDescription{"Audio description"};
 inline constexpr Tr kCatControls{"Controls and help"};
@@ -685,8 +694,8 @@ inline constexpr Tr kKeysPressAnother{"Press another key, or Escape."};
 inline constexpr Tr kKeysMovesTo{"moves to"};   // "<what the other key does> moves to Apostrophe"
 inline constexpr Tr kKeysBackToDefault{"back on its default"};
 inline constexpr Tr kKeysAlreadyDefault{"already its default"};
-inline constexpr Hint kModKeysPageKeys{"Up and down arrows choose, Enter changes the key: then press the new one. Delete puts a key back on its default, Escape goes back to the settings.",
-                                       "Up and down choose, A changes the key: then press the new one on the keyboard. X puts a key back on its default, B goes back to the settings."};
+inline constexpr Hint kModKeysPageKeys{"Up and down arrows choose\nEnter changes the key: then press the new one\nDelete puts a key back on its default\nEscape goes back to the settings.",
+                                       "Up and down choose\nA changes the key: then press the new one on the keyboard\nX puts a key back on its default\nB goes back to the settings."};
 // The sound test: each row plays one of the mod's sounds (name, then what it means). The sonar's rows are named by
 // their kind alone (the user's call, 2026-11-17: no "Sonar:" before every row); the description says what it is.
 struct SoundTest { Tr name; Tr help; };
@@ -781,16 +790,16 @@ inline constexpr Tr kMetersUnit{"meters"};
 inline constexpr Tr kMeterUnit{"meter"};
 inline constexpr Tr kLessThanOneMeter{"less than 1 meter"};
 inline constexpr Tr kPercent{"percent"};
-inline constexpr Hint kListKeys{"Up and down arrows choose, Space confirms, Escape back.", "Up and down choose, A confirms, B back."};
-inline constexpr Hint kTutorialListKeys{"Up and down arrows choose, Q and E switch tabs, Space opens, Escape back.", "Up and down choose, LB and RB switch tabs, A opens, B back."};
-inline constexpr Hint kChooseKeys{"Up and down arrows choose, Space confirms.", "Up and down choose, A confirms."};
+inline constexpr Hint kListKeys{"Up and down arrows choose\nSpace confirms\nEscape back.", "Up and down choose\nA confirms\nB back."};
+inline constexpr Hint kTutorialListKeys{"Up and down arrows choose\nQ and E switch tabs\nSpace opens\nEscape back.", "Up and down choose\nLB and RB switch tabs\nA opens\nB back."};
+inline constexpr Hint kChooseKeys{"Up and down arrows choose\nSpace confirms.", "Up and down choose\nA confirms."};
 // The game's online features (Network Functions on; N is the game's View button). Over a class question's answers:
 // how other players answered (Voice Answer). In town: what other players did today (Voice Action).
 inline constexpr Hint kNetAnswerKey{"N shows how other players answered.", "View shows how other players answered."};
 inline constexpr Hint kNetActionKey{"N what other players did today.", "View what other players did today."};
 // The two screens are menus: a row per answer, or per kind of activity with the activities the game notes under it.
-inline constexpr Hint kNetAnswerKeys{"Up and down arrows read the answers, N or Escape closes.", "Up and down read the answers, View or B closes."};
-inline constexpr Hint kNetActionKeys{"Up and down arrows read, Tab jumps to the next kind of activity, N or Escape closes.", "Up and down read, RT jumps to the next kind of activity, View or B closes."};
+inline constexpr Hint kNetAnswerKeys{"Up and down arrows read the answers\nN or Escape closes.", "Up and down read the answers\nView or B closes."};
+inline constexpr Hint kNetActionKeys{"Up and down arrows read\nTab jumps to the next kind of activity\nN or Escape closes.", "Up and down read\nRT jumps to the next kind of activity\nView or B closes."};
 inline constexpr Tr kNetAnswerTitle{"Other players' answers"};
 inline constexpr Tr kNetActionTitle{"What other players did today"};
 inline constexpr Tr kNetWaiting{"Getting other players' data."};   // the review key before the figures come
@@ -798,7 +807,7 @@ inline constexpr Tr kNetFailed{"Other players' data could not be fetched."};
 inline constexpr Tr kNetPercent{"{}, {} percent"};   // an answer or kind of activity, then its share
 // The three kinds of activity the game sorts other players' days into, in its own order.
 inline constexpr Tr kNetActionKinds[3] = {"Daily life", "Social Links", "Tartarus"};
-inline constexpr Hint kCampKeys{"Up and down arrows choose, Space opens, Escape closes.", "Up and down choose, A opens, B closes."};
+inline constexpr Hint kCampKeys{"Up and down arrows choose\nSpace opens\nEscape closes.", "Up and down choose\nA opens\nB closes."};
 // Points of interest
 // A way into another area: said by its name alone, which is where it leads ("Gekkoukan High School exit" was taken
 // for the way out of the school; the players' call, 2026-11-09). This is the one with no name.
@@ -941,7 +950,7 @@ inline constexpr Tr kFusionSecond{"Choose the second Persona."};
 inline constexpr Tr kFusionSearch{"Fusion Search. Choose a Persona to fuse."};
 inline constexpr Tr kFusionFrom{"from"};
 inline constexpr Tr kFusionAnd{"and"};
-inline constexpr Hint kFusionSearchKeys{"Space confirms, Q and E sort, Escape back.", "A confirms, LB and RB sort, B back."};
+inline constexpr Hint kFusionSearchKeys{"Space confirms\nQ and E sort\nEscape back.", "A confirms\nLB and RB sort\nB back."};
 inline constexpr Tr kFusionNone{"No Persona can be fused."};
 // The sort the bumpers (Q / E) pick, said under the list's title and again whenever it changes. Fusion Search's three
 // in the game's order, then the compendium's.
@@ -963,18 +972,18 @@ inline constexpr Tr kCompendiumCarriedOver{"Carried-over Compendium. Select a Pe
 inline constexpr Tr kRegister{"Who shall you register?"};
 inline constexpr Tr kRegisterThis{"Register this Persona?"};
 inline constexpr Tr kSummonThis{"Summon this Persona?"};
-inline constexpr Hint kStatusConfirmKeys{"Space registers it, Page Down and Page Up jump between sections, Q and E switch Persona, F skills and affinities, Tab registered stats, Escape back.", "A registers it, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, Y registered stats, B back."};
-inline constexpr Hint kRegisterKeys{"Up and down arrows choose, Space opens its status, Tab marks it, F registers the marked ones or all, Escape back.", "Up and down choose, A opens its status, Y marks it, X registers the marked ones or all, B back."};
-inline constexpr Hint kCompendiumPageKeys{"Space summons, Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.", "A summons, RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back."};
-inline constexpr Hint kLevelUpKeys{"Tab and Shift Tab jump between sections, Space continues.", "RT and LT jump between sections, A continues."};
-inline constexpr Hint kCompendiumKeysAstrea{"Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, X switches compendium, Escape back.", "Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, RT switches compendium, B back."};
-inline constexpr Hint kCompendiumCarriedKeys{"Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, X switches compendium, Escape back.", "Up and down choose, A opens its page, LB and RB sort, Y registered only, RT switches compendium, B back."};
-inline constexpr Hint kCompendiumKeys{"Up and down arrows choose, Space opens its page, Q and E sort, Tab registered only, F lock, Escape back.", "Up and down choose, A opens its page, LB and RB sort, Y registered only, X lock, B back."};
+inline constexpr Hint kStatusConfirmKeys{"Space registers it\nPage Down and Page Up jump between sections\nQ and E switch Persona\nF skills and affinities\nTab registered stats\nEscape back.", "A registers it\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nY registered stats\nB back."};
+inline constexpr Hint kRegisterKeys{"Up and down arrows choose\nSpace opens its status\nTab marks it\nF registers the marked ones or all\nEscape back.", "Up and down choose\nA opens its status\nY marks it\nX registers the marked ones or all\nB back."};
+inline constexpr Hint kCompendiumPageKeys{"Space summons\nTab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.", "A summons\nRT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back."};
+inline constexpr Hint kLevelUpKeys{"Tab and Shift Tab jump between sections\nSpace continues.", "RT and LT jump between sections\nA continues."};
+inline constexpr Hint kCompendiumKeysAstrea{"Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nX switches compendium\nEscape back.", "Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nRT switches compendium\nB back."};
+inline constexpr Hint kCompendiumCarriedKeys{"Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nX switches compendium\nEscape back.", "Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nRT switches compendium\nB back."};
+inline constexpr Hint kCompendiumKeys{"Up and down arrows choose\nSpace opens its page\nQ and E sort\nTab registered only\nF lock\nEscape back.", "Up and down choose\nA opens its page\nLB and RB sort\nY registered only\nX lock\nB back."};
 inline constexpr Tr kFusionGives{"makes"};
 inline constexpr Tr kFusionImpossible{"cannot fuse"};
 inline constexpr Tr kAboveYourLevel{"above your level"};
 inline constexpr Tr kAlreadyOwned{"already in your stock"};
-inline constexpr Hint kFusionKeys{"Space confirms, F Persona stats, Escape back.", "A confirms, X Persona stats, B back."};
+inline constexpr Hint kFusionKeys{"Space confirms\nF Persona stats\nEscape back.", "A confirms\nX Persona stats\nB back."};
 inline constexpr Tr kEquipped{"equipped"};
 inline constexpr Tr kFusionResult{"Result"};
 inline constexpr Tr kFusionMaterial{"Material"};
@@ -996,13 +1005,13 @@ inline constexpr Tr kPicks{"picks"};   // "chosen, 1 of 2 picks": apart from the
 inline constexpr Tr kInherits{"Inherits"};
 inline constexpr Tr kNotChosen{"not chosen"};
 inline constexpr Tr kFusing{"Fusing."};
-inline constexpr Hint kFusingKeys{"Tab pauses the animation and offers to skip it, Tab again skips it.", "The Menu button pauses the animation and offers to skip it, the Menu button again skips it."};
+inline constexpr Hint kFusingKeys{"Tab pauses the animation and offers to skip it\nTab again skips it.", "The Menu button pauses the animation and offers to skip it\nthe Menu button again skips it."};
 // The game's skip prompt in an event scene ("Skip" beside a pause mark): said when it comes up, and when it is
 // cancelled.
 inline constexpr Hint kSkipPrompt{"Paused. Tab skips, Escape resumes.", "Paused. The Menu button skips, B resumes."};
 inline constexpr Tr kSkipResumed{"Resumed."};
-inline constexpr Hint kInheritSkill{"Up and down arrows move, Space takes a skill or puts it back, Escape back.", "Up and down move, A takes a skill or puts it back, B back."};
-inline constexpr Hint kFusionConfirmKeys{"Space fuses, Tab and Shift Tab jump between sections, Q and E page through the result and its materials, F skills and affinities, Escape back.", "A fuses, RT and LT jump between sections, LB and RB page through the result and its materials, X skills and affinities, B back."};
+inline constexpr Hint kInheritSkill{"Up and down arrows move\nSpace takes a skill or puts it back\nEscape back.", "Up and down move\nA takes a skill or puts it back\nB back."};
+inline constexpr Hint kFusionConfirmKeys{"Space fuses\nTab and Shift Tab jump between sections\nQ and E page through the result and its materials\nF skills and affinities\nEscape back.", "A fuses\nRT and LT jump between sections\nLB and RB page through the result and its materials\nX skills and affinities\nB back."};
 // Config (System > Config, and the title screen's)
 inline constexpr Tr kConfig{"Config"};
 inline constexpr Tr kOn{"on"};   // a setting's value
@@ -1010,13 +1019,13 @@ inline constexpr Tr kOnTarget{"@target:on"};   // "Weak on Junpei", "Use Agi on 
 inline constexpr Tr kOff{"off"};
 inline constexpr Tr kUnavailable{"unavailable"};
 inline constexpr Tr kUnsupportedBuild{"This copy of Persona 3 Reload is not the version Arcana was made for, such as the demo or an older update. To keep the game from freezing, menus are not read. Messages and the field still are."};
-inline constexpr Hint kConfigTabKeys{"Up and down arrows choose, Space opens, Escape back. {settings} opens the mod's settings.", "Up and down choose, A opens, B back. Both triggers and View open the mod's settings."};
-inline constexpr Hint kBgmKeys{"Up and down arrows choose, Tab and Shift Tab jump between modes and tracks, Space sets it, F plays or stops a track, E marks or unmarks a favorite, Escape back.", "Up and down choose, RT and LT jump between modes and tracks, A sets it, X plays or stops a track, RB marks or unmarks a favorite, B back."};
+inline constexpr Hint kConfigTabKeys{"Up and down arrows choose\nSpace opens\nEscape back\n{settings} opens the mod's settings.", "Up and down choose\nA opens\nB back\nBoth triggers and View open the mod's settings."};
+inline constexpr Hint kBgmKeys{"Up and down arrows choose\nTab and Shift Tab jump between modes and tracks\nSpace sets it\nF plays or stops a track\nE marks or unmarks a favorite\nEscape back.", "Up and down choose\nRT and LT jump between modes and tracks\nA sets it\nX plays or stops a track\nRB marks or unmarks a favorite\nB back."};
 // A music row: Space (or left and right) opens its playlist; the game's confirm would save and leave.
-inline constexpr Hint kConfigBgmRowKeys{"Up and down arrows choose, Space or the left and right arrows open the playlist, H restores defaults, Escape back. {settings} opens the mod's settings.", "Up and down choose, A or left and right open the playlist, Menu button restores defaults, B back. Both triggers and View open the mod's settings."};
-inline constexpr Hint kConfigKeys{"Up and down arrows choose, left and right arrows change, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.", "Up and down choose, left and right change, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings."};
+inline constexpr Hint kConfigBgmRowKeys{"Up and down arrows choose\nSpace or the left and right arrows open the playlist\nH restores defaults\nEscape back\n{settings} opens the mod's settings.", "Up and down choose\nA or left and right open the playlist\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings."};
+inline constexpr Hint kConfigKeys{"Up and down arrows choose\nleft and right arrows change\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.", "Up and down choose\nleft and right change\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings."};
 // The key configuration's pages: Q / E (LB / RB) the device, A / D or left / right the category, F (X) rebinds.
-inline constexpr Hint kConfigKeyPageKeys{"Up and down arrows choose, Q and E switch device, left and right arrows switch category, F changes the key, Space saves changes, H restores defaults, Escape back. {settings} opens the mod's settings.", "Up and down choose, LB and RB switch device, left and right switch category, X changes the button, A saves changes, Menu button restores defaults, B back. Both triggers and View open the mod's settings."};
+inline constexpr Hint kConfigKeyPageKeys{"Up and down arrows choose\nQ and E switch device\nleft and right arrows switch category\nF changes the key\nSpace saves changes\nH restores defaults\nEscape back\n{settings} opens the mod's settings.", "Up and down choose\nLB and RB switch device\nleft and right switch category\nX changes the button\nA saves changes\nMenu button restores defaults\nB back\nBoth triggers and View open the mod's settings."};
 inline constexpr Tr kKeyCode{"key code"};
 // The key configuration's pages (drawn as pictures): device, then category.
 inline constexpr Tr kCfgKeyboard{"Keyboard"};
@@ -1074,30 +1083,30 @@ inline constexpr Tr kUnknown{"unknown"};
 inline constexpr Tr kMissingFound{"found"};
 inline constexpr Tr kMissingDiscontinued{"discontinued"};
 inline constexpr Tr kMissingSearching{"searching"};
-inline constexpr Hint kRequestKeys{"Up and down arrows choose, Space accepts or reports, F info, X sorts, Escape closes.", "Up and down choose, A accepts or reports, X info, RT sorts, B closes."};
+inline constexpr Hint kRequestKeys{"Up and down arrows choose\nSpace accepts or reports\nF info\nX sorts\nEscape closes.", "Up and down choose\nA accepts or reports\nX info\nRT sorts\nB closes."};
 // The battle's Persona page from a skill list: OK equips the Persona shown (BP_BtlGuiPersonaStatus: CheckPersonaChange,
 // SetEquipPersona); opened from Shift, Survey or a target (IsStrategy) OK does nothing and L1 / R1 switch the member.
-inline constexpr Hint kPersonaStatusKeys{"Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips the one shown, Escape back.", "RT and LT jump between sections, LB and RB switch Persona, A equips the one shown, B back."};
-inline constexpr Hint kBattleMemberStatusKeys{"Tab and Shift Tab jump between sections, Q and E switch member, Escape back.", "RT and LT jump between sections, LB and RB switch member, B back."};
+inline constexpr Hint kPersonaStatusKeys{"Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips the one shown\nEscape back.", "RT and LT jump between sections\nLB and RB switch Persona\nA equips the one shown\nB back."};
+inline constexpr Hint kBattleMemberStatusKeys{"Tab and Shift Tab jump between sections\nQ and E switch member\nEscape back.", "RT and LT jump between sections\nLB and RB switch member\nB back."};
 // A member's Persona status opened from their Stats page (X): Q / E switch the member (FUN_14135d270).
-inline constexpr Hint kStatsPersonaKeys{"Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, Escape closes Persona status.", "Up and down go through the lines, LB and RB switch member, B closes Persona status."};
+inline constexpr Hint kStatsPersonaKeys{"Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nEscape closes Persona status.", "Up and down go through the lines\nLB and RB switch member\nB closes Persona status."};
 // Rush running with no battle menu up: the GUI's OPTION toggles it, CANCEL turns it off (BP_BtlGuiComponent).
 inline constexpr Hint kRushRunningKeys{"Tab or C stops Rush.", "The Menu button or B stops Rush."};
 // The Velvet Room's Persona page (F on a fusion list): the result page's skills and affinities switch works there too.
-inline constexpr Hint kVelvetPersonaKeys{"Tab and Shift Tab jump between sections, Q and E switch Persona, F skills and affinities, Escape back.", "RT and LT jump between sections, LB and RB switch Persona, X skills and affinities, B back."};
+inline constexpr Hint kVelvetPersonaKeys{"Tab and Shift Tab jump between sections\nQ and E switch Persona\nF skills and affinities\nEscape back.", "RT and LT jump between sections\nLB and RB switch Persona\nX skills and affinities\nB back."};
 inline constexpr Tr kTacticsHeading{"Tactics"};
 inline constexpr Tr kTerminal{"Terminal. Where do you want to go?"};
-inline constexpr Hint kTerminalKeys{"Up and down arrows choose, Space travels, Escape closes.", "Up and down choose, A travels, B closes."};
+inline constexpr Hint kTerminalKeys{"Up and down arrows choose\nSpace travels\nEscape closes.", "Up and down choose\nA travels\nB closes."};
 inline constexpr Tr kEntrance{"Entrance"};
 inline constexpr Tr kFloorTitle{"Floor"};
 inline constexpr Tr kYouAreHere{"furthest floor reached"};
 // The title menu: Z opens the credits (UTitleStateSelect: action 0x1a, LT).
-inline constexpr Hint kTitleMenuKeys{"Up and down arrows choose, Space confirms, Z plays the credits.", "Up and down choose, A confirms, LT plays the credits."};
+inline constexpr Hint kTitleMenuKeys{"Up and down arrows choose\nSpace confirms\nZ plays the credits.", "Up and down choose\nA confirms\nLT plays the credits."};
 // Request info (F on a request, UIRequest state 9; FUN_1415a9370): up and down switch request; Space accepts at the Velvet Room.
-inline constexpr Hint kRequestInfoKeys{"Up and down arrows switch request, F or Escape back to the list.", "Up and down switch request, X or B back to the list."};
-inline constexpr Hint kRequestInfoVelvetKeys{"Up and down arrows switch request, Space accepts, F or Escape back to the list.", "Up and down switch request, A accepts, X or B back to the list."};
-inline constexpr Hint kSelectKeys{"Up and down arrows choose, Space confirms, Escape closes.", "Up and down choose, A confirms, B closes."};
-inline constexpr Hint kLogKeys{"Up and down arrows scroll, Space replays the voice, Escape closes.", "Up and down scroll, A replays the voice, B closes."};
+inline constexpr Hint kRequestInfoKeys{"Up and down arrows switch request\nF or Escape back to the list.", "Up and down switch request\nX or B back to the list."};
+inline constexpr Hint kRequestInfoVelvetKeys{"Up and down arrows switch request\nSpace accepts\nF or Escape back to the list.", "Up and down switch request\nA accepts\nX or B back to the list."};
+inline constexpr Hint kSelectKeys{"Up and down arrows choose\nSpace confirms\nEscape closes.", "Up and down choose\nA confirms\nB closes."};
+inline constexpr Hint kLogKeys{"Up and down arrows scroll\nSpace replays the voice\nEscape closes.", "Up and down scroll\nA replays the voice\nB closes."};
 inline constexpr Tr kLogEarlier{"An earlier line, from before this session"};
 inline constexpr Tr kLogNone{"None"};   // the log has no lines (the game's own word for it)
 inline constexpr Tr kShift{"Shift. Pass the turn to"};
@@ -1113,25 +1122,25 @@ inline constexpr Tr kSuitWands{"Wands"};
 // F the X button, X RT, Z LT, H the Menu button.
 inline constexpr Tr kItemFilters[] = {"All Items", "Recovery", "Damage", "Ailments", "Support", "Protection", "Other"};
 inline constexpr Hint kItemFilterKeys{"Tab and Shift Tab or Page Down and Page Up change filter.", "RT and LT change filter."};
-inline constexpr Hint kItemListKeys{"Up and down arrows choose, Q and E switch category, Space uses, Escape back.", "Up and down choose, LB and RB switch category, A uses, B back."};
-inline constexpr Hint kEquipSlotKeys{"Up and down arrows choose a slot, Space changes it, Q and E switch member, Escape back.", "Up and down choose a slot, A changes it, LB and RB switch member, B back."};
-inline constexpr Hint kEquipGearKeys{"Up and down arrows choose, Space equips, Q and E switch member, F reads it again, Escape back.", "Up and down choose, A equips, LB and RB switch member, X reads it again, B back."};
-inline constexpr Hint kCampPersonaKeys{"Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch Persona, Space on its name equips it, F reads it again, H releases, Escape back.", "Up and down go through the lines, RT and LT jump between sections, LB and RB switch Persona, A on its name equips it, X reads it again, Menu button releases, B back."};
-inline constexpr Hint kCampPersonaStatusKeys{"Tab and Shift Tab jump between sections, Q and E switch Persona, Space equips it, Escape back.", "RT and LT jump between sections, LB and RB switch Persona, A equips it, B back."};
-inline constexpr Hint kStatsKeys{"Up and down arrows choose, Space opens their page, Q and E tactics, F joins or leaves the party, Escape back.", "Up and down choose, A opens their page, LB and RB tactics, X joins or leaves the party, B back."};
+inline constexpr Hint kItemListKeys{"Up and down arrows choose\nQ and E switch category\nSpace uses\nEscape back.", "Up and down choose\nLB and RB switch category\nA uses\nB back."};
+inline constexpr Hint kEquipSlotKeys{"Up and down arrows choose a slot\nSpace changes it\nQ and E switch member\nEscape back.", "Up and down choose a slot\nA changes it\nLB and RB switch member\nB back."};
+inline constexpr Hint kEquipGearKeys{"Up and down arrows choose\nSpace equips\nQ and E switch member\nF reads it again\nEscape back.", "Up and down choose\nA equips\nLB and RB switch member\nX reads it again\nB back."};
+inline constexpr Hint kCampPersonaKeys{"Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch Persona\nSpace on its name equips it\nF reads it again\nH releases\nEscape back.", "Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch Persona\nA on its name equips it\nX reads it again\nMenu button releases\nB back."};
+inline constexpr Hint kCampPersonaStatusKeys{"Tab and Shift Tab jump between sections\nQ and E switch Persona\nSpace equips it\nEscape back.", "RT and LT jump between sections\nLB and RB switch Persona\nA equips it\nB back."};
+inline constexpr Hint kStatsKeys{"Up and down arrows choose\nSpace opens their page\nQ and E tactics\nF joins or leaves the party\nEscape back.", "Up and down choose\nA opens their page\nLB and RB tactics\nX joins or leaves the party\nB back."};
 // Where the party can't be changed (Tartarus's floors, a story day), the game hides its party key too.
-inline constexpr Hint kStatsKeysLocked{"Up and down arrows choose, Space opens their page, Q and E tactics, Escape back.", "Up and down choose, A opens their page, LB and RB tactics, B back."};
-inline constexpr Hint kTacticsListKeysLocked{"Up and down arrows choose, Space changes their tactic, Q and E back to stats, Escape back.", "Up and down choose, A changes their tactic, LB and RB back to stats, B back."};
-inline constexpr Hint kTacticsListKeys{"Up and down arrows choose, Space changes their tactic, Q and E back to stats, F joins or leaves the party, Escape back.", "Up and down choose, A changes their tactic, LB and RB back to stats, X joins or leaves the party, B back."};
+inline constexpr Hint kStatsKeysLocked{"Up and down arrows choose\nSpace opens their page\nQ and E tactics\nEscape back.", "Up and down choose\nA opens their page\nLB and RB tactics\nB back."};
+inline constexpr Hint kTacticsListKeysLocked{"Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nEscape back.", "Up and down choose\nA changes their tactic\nLB and RB back to stats\nB back."};
+inline constexpr Hint kTacticsListKeys{"Up and down arrows choose\nSpace changes their tactic\nQ and E back to stats\nF joins or leaves the party\nEscape back.", "Up and down choose\nA changes their tactic\nLB and RB back to stats\nX joins or leaves the party\nB back."};
 // On a pad the triggers jump the page's sections (its Persona and Theurgy sections hold what the game's triggers open).
-inline constexpr Hint kStatsPageKeys{"Up and down arrows go through the lines, Tab and Shift Tab jump between sections, Q and E switch member, X Persona status, Z Theurgy, F joins or leaves the party, Escape back.", "Up and down go through the lines, RT and LT jump between sections, LB and RB switch member, X joins or leaves the party, B back."};
-inline constexpr Hint kCampRequestKeys{"Up and down arrows choose, F info, X sorts, Q and E switch tabs, Escape closes.", "Up and down choose, X info, RT sorts, LB and RB switch tabs, B closes."};
-inline constexpr Hint kMissingPersonsKeys{"Up and down arrows choose, F reads it again, X sorts, Q and E switch tabs, Escape closes.", "Up and down choose, X reads it again, RT sorts, LB and RB switch tabs, B closes."};
-inline constexpr Hint kMissingBoardKeys{"Up and down arrows choose, F reads it again, X sorts, Escape closes.", "Up and down choose, X reads it again, RT sorts, B closes."};
-inline constexpr Hint kCalendarKeys{"Left and right arrows move a day, up and down arrows a week, Q and E change month, F opens the part-time jobs, Escape closes.", "Left and right move a day, up and down a week, LB and RB change month, X opens the part-time jobs, B closes."};
-inline constexpr Hint kCalendarPlansKeys{"Up and down arrows go through the jobs, F or Escape closes them.", "Up and down go through the jobs, X or B closes them."};
-inline constexpr Hint kSocialPageKeys{"Up and down arrows choose, Q and E switch link, Escape back.", "Up and down choose, LB and RB switch link, B back."};
-inline constexpr Hint kTheurgyListKeys{"Left and right arrows choose, Q and E switch character, F personality, Escape back.", "Left and right choose, LB and RB switch character, X personality, B back."};
+inline constexpr Hint kStatsPageKeys{"Up and down arrows go through the lines\nTab and Shift Tab jump between sections\nQ and E switch member\nX Persona status\nZ Theurgy\nF joins or leaves the party\nEscape back.", "Up and down go through the lines\nRT and LT jump between sections\nLB and RB switch member\nX joins or leaves the party\nB back."};
+inline constexpr Hint kCampRequestKeys{"Up and down arrows choose\nF info\nX sorts\nQ and E switch tabs\nEscape closes.", "Up and down choose\nX info\nRT sorts\nLB and RB switch tabs\nB closes."};
+inline constexpr Hint kMissingPersonsKeys{"Up and down arrows choose\nF reads it again\nX sorts\nQ and E switch tabs\nEscape closes.", "Up and down choose\nX reads it again\nRT sorts\nLB and RB switch tabs\nB closes."};
+inline constexpr Hint kMissingBoardKeys{"Up and down arrows choose\nF reads it again\nX sorts\nEscape closes.", "Up and down choose\nX reads it again\nRT sorts\nB closes."};
+inline constexpr Hint kCalendarKeys{"Left and right arrows move a day\nup and down arrows a week\nQ and E change month\nF opens the part-time jobs\nEscape closes.", "Left and right move a day\nup and down a week\nLB and RB change month\nX opens the part-time jobs\nB closes."};
+inline constexpr Hint kCalendarPlansKeys{"Up and down arrows go through the jobs\nF or Escape closes them.", "Up and down go through the jobs\nX or B closes them."};
+inline constexpr Hint kSocialPageKeys{"Up and down arrows choose\nQ and E switch link\nEscape back.", "Up and down choose\nLB and RB switch link\nB back."};
+inline constexpr Hint kTheurgyListKeys{"Left and right arrows choose\nQ and E switch character\nF personality\nEscape back.", "Left and right choose\nLB and RB switch character\nX personality\nB back."};
 inline constexpr Tr kItemCategories[] = {"Order Obtained", "Consumable Items", "Skill Cards", "Materials & Valuables", "Event & Misc."};
 inline constexpr Tr kItem{"Item"};
 inline constexpr Tr kNoItems{"No items"};

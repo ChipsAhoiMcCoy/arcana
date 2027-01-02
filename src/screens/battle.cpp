@@ -102,8 +102,8 @@ class BattleScreen : public Screen {
   std::string top_keys() {
     std::string s;
     for (auto& c : kCmds)
-      if (open(c)) s += (s.empty() ? "" : ", ") + std::string((*c.key)());
-    return s + ". " + strings::kChangeTargetKeys();
+      if (open(c)) s += std::string((*c.key)()) + "\n";
+    return s + strings::kChangeTargetKeys();
   }
 
   // ---- what happened: each unit's HP and SP are watched, and the action banner (the skill name the game shows at the
@@ -1033,14 +1033,14 @@ class BattleScreen : public Screen {
         if (shuffle_ui() || result_phase()) break;
         prompt_said_ = true;
         screens::set_keys(strings::kAllOutKeys);
-        speech::speak(std::format("{} {}", strings::kAllOutTitle, strings::kAllOutKeys()), speech::Game);
+        speech::speak(std::format("{} {}", strings::kAllOutTitle, strings::inline_hint(strings::kAllOutKeys())), speech::Game);
         break;
       }
       case 11:
         if (prompt_said_) break;
         prompt_said_ = true;
         screens::set_keys(strings::kGuardKeys);
-        speech::speak(std::format("{} {}", strings::kGuardTitle, strings::kGuardKeys()), speech::Player);
+        speech::speak(std::format("{} {}", strings::kGuardTitle, strings::inline_hint(strings::kGuardKeys())), speech::Player);
         break;
       // 8 Analyze: its own page (BattleAnalyze) once the screen's component is made; nothing is said before.
       default: break;

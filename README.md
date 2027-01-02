@@ -35,14 +35,14 @@ With 3D scenes enabled, Arcana pauses to describe each title screen design the f
 
 Once the title menu opens, press Semicolon or hold both triggers and press B (Circle on PlayStation) to hear the current artwork described. This works even with 3D scenes turned off.
 
-F1 reads the controls for the current screen. F2 opens Arcana's settings. On a controller, hold both triggers and press Menu or View.
+Press F1 to browse the current screen's controls with Up and Down. Escape closes the list. F2 opens Arcana's settings. On a controller, hold both triggers and press Menu for controls or View for settings.
 
 ## Keys
 
 The game's own controls work as usual. The mod adds:
 
-- F1: The controls of the screen you are on (a menu, battle, conversation or the field)
-- Shift+F1: The mod's own keys
+- F1: Browse the controls for this screen
+- Shift+F1: Read all of the mod's keys at once
 - F2: Mod settings
 - F3: Turn sonar on or off
 - Hold Alt: Walk. The game only runs on the keyboard (a controller's stick walks when pushed gently); while you hold Alt the movement keys walk, as holding Shift dashes. Shift with Alt still dashes. Outside Tartarus you always dash without Shift, and holding Shift runs (in Tartarus and Episode Aigis' dungeons you run as before, since a dash there draws the Shadows' notice). The mod's keys work while you hold it, and the mod's walk to a point of interest dashes or runs with you. Auto-walk stops when an encounter takes control, even before its first message.
@@ -79,7 +79,7 @@ Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the f
 - RB: Social Links
 - L3: Party
 - R3: Turn sonar on or off
-- Menu: The controls of the screen you are on (like F1)
+- Menu: Browse the controls for this screen (like F1)
 - View: Mod settings (like F2)
 
 A single trigger waits up to 50 milliseconds by default for the other trigger. If both are held during that time, only the mod layer opens. A quick tap acts as soon as you release it. Holding a trigger past the delay starts its usual action. Pulling the other trigger later still opens the layer, but the first action may already have started.
@@ -120,7 +120,13 @@ Each filter change plays the selection tone, even when the same item stays highl
 
 ### Key hints
 
-Key hints are only spoken when you press F1 (or triggers + Menu): the keys of the current menu, battle, conversation (next, log, auto, skip), tutorial (Q and E, or LB and RB, turn pages; each page is read with its position, and a picture is described after the page that first shows it) or field ("Space checks and talks, Tab menu, M map, ..."). Escape is Back / Cancel in menus and battle prompts, except in the contract, where it is the game's; C, the game's own key, works too (on the battle command wheel both are the game's Guard).
+Press **F1** or hold both triggers and press **Menu** to open the Controls list for the current menu, battle, conversation, tutorial or field. You can release the triggers. Arcana reads the first control and its position. The field pauses while the list is open.
+
+- Use Up and Down or the D-pad to hear one control at a time. Home and End jump to the first and last controls.
+- Enter, Space or Backslash (A or X) repeats the current row. Browsing and repeating leave your game selection alone.
+- Escape, Backspace or F1 (B or Menu) closes the list. Inside Arcana's settings, you return to the same option.
+
+In tutorials, Q and E (LB and RB) turn pages. Arcana reads each page with its position and describes a picture after the page that first shows it. Escape is Back / Cancel in menus and battle prompts, except in the contract, where it is the game's. C, the game's own key, works too. On the battle command wheel both are the game's Guard.
 
 Hints follow what you play with: after a controller button they name Xbox buttons ("A reads, B closes"), after a game key they name keyboard keys again, and tutorial button icons switch the same way. The mod's own keys don't switch them. With a controller connected and nothing pressed yet, hints start on the controller.
 
@@ -146,7 +152,7 @@ F1 always gives the current screen's keys. These are not described elsewhere her
 
 F2 (or triggers + View) opens the settings from anywhere; the game's Config screen lists them too. The game gets none of your keys while they are open, and while you are exploring it stands still, as under the camp menu: Shadows, characters and the field's sounds wait until you close the settings.
 
-They work like any other menu: up and down choose (at either end a further press repeats the row), Home and End jump, left and right change the value (every row runs from off, or its least, at the left to on, or its most, at the right), Space or Enter (A) steps through values, F1 (Menu) reads these keys, and Escape, Backspace or F2 (B or View) closes (in Mod keys and Sonar volumes, Escape, Backspace and B return to the parent row). Tab and Shift+Tab (Page Down / Page Up, RB / LB) switch category, wrapping. Each row says what it does after its name, value and position. Changes are saved at once to `%LOCALAPPDATA%\Arcana\settings.ini`. The menu plays the game's own menu sounds.
+They work like any other menu: up and down choose (at either end a further press repeats the row), Home and End jump, left and right change the value (every row runs from off, or its least, at the left to on, or its most, at the right), Space or Enter (A) steps through values, F1 (Menu) opens the Controls list, and Escape, Backspace or F2 (B or View) closes (in Mod keys and Sonar volumes, Escape, Backspace and B return to the parent row). Tab and Shift+Tab (Page Down / Page Up, RB / LB) switch category, wrapping. Each row says what it does after its name, value and position. Changes are saved at once to `%LOCALAPPDATA%\Arcana\settings.ini`. The menu plays the game's own menu sounds.
 
 Always on, with no setting: always dash outside Tartarus, the Shadow alerts and the Shadow sight in Tartarus, sounds behind you played lower (in top-down mode, from the south), and keeping your heading through passages (see Top-down exploration).
 
@@ -253,7 +259,7 @@ If the selected device is unavailable, Arcana uses the Windows default and remem
 
 - The caution and photosensitivity notices stay up until you press Space or A, instead of moving on after 7 seconds.
 - Title screen, title menu and difficulty selection with descriptions in both New Game and New Game+. If you decline the final Merciless prompt, focus returns to the difficulty list.
-- The contract is a menu ("First name, blank, 1 of 3", "Last name", "Done"). Enter (A) on a name opens it for typing; each letter typed or deleted is said, the left and right arrows, Home and End read the character they land on, up and down read the whole name, and Enter saves. Enter (A) on Done signs. On a controller, A on a name opens the mod's on-screen keyboard (QWERTY: a row of digits, three rows of letters with dash, apostrophe and period, then Space, Capitals, Erase and Done): the D-pad moves across the keys ("w, 2 of 10"; up and down say the row; at an edge a further press says the key again), A types the key, B erases the last letter, Y turns capitals on or off (a name's first letter, and one after a space or dash, is a capital anyway), X reads the name so far, and Start saves the name. The mod's layer (both triggers) works while it is open: triggers + Menu reads these buttons. B with nothing typed closes the keyboard and leaves the name blank. A keyboard still works while it is open. Steam's own controller keyboard (Big Picture, Steam Deck), which a screen reader does not read, is never used here: the mod's keyboard takes its place.
+- The contract is a menu ("First name, blank, 1 of 3", "Last name", "Done"). Enter (A) on a name opens it for typing; each letter typed or deleted is said, the left and right arrows, Home and End read the character they land on, up and down read the whole name, and Enter saves. Enter (A) on Done signs. On a controller, A on a name opens the mod's on-screen keyboard (QWERTY: a row of digits, three rows of letters with dash, apostrophe and period, then Space, Capitals, Erase and Done): the D-pad moves across the keys ("w, 2 of 10"; up and down say the row; at an edge a further press says the key again), A types the key, B erases the last letter, Y turns capitals on or off (a name's first letter, and one after a space or dash, is a capital anyway), X reads the name so far, and Start saves the name. The mod's layer (both triggers) works while it is open: triggers + Menu opens the list of buttons. B with nothing typed closes the keyboard and leaves the name blank. A keyboard still works while it is open. Steam's own controller keyboard (Big Picture, Steam Deck), which a screen reader does not read, is never used here: the mod's keyboard takes its place.
 
 ### In the field
 

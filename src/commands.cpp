@@ -93,22 +93,23 @@ static void screen_keys() {
   else if (screens::current()) {
     k = screens::keys();
     // Wherever the detail buffer has something to read (a battle's units, a row with a description kept off it).
-    if (screens::battle_details::in_focus()) k += (k.empty() ? "" : " ") + std::string(strings::kDetailKeys());
+    if (screens::battle_details::in_focus()) k += (k.empty() ? "" : "\n") + std::string(strings::kDetailKeys());
   }
   else if (ue::UObject* btl = screens::battle_core(); btl && ue::call_ret<bool>(btl, "CheckRequestRushMode")) k = strings::kRushRunningKeys();
   else if (world::player()) {
-    if (poi::tartarus_floor() > 0) k = std::string(strings::kFieldKeys()) + " " + (dat::astrea() ? strings::kDungeonKeys() : strings::kTartarusKeys()) + " ";
-    else k = std::string(strings::kFieldKeys()) + " ";
+    k = strings::kFieldKeys();
+    const int floor = poi::tartarus_floor();
+    if (floor > 0) k += std::string("\n") + (dat::astrea() ? strings::kDungeonKeys() : strings::kTartarusKeys());
     // In town with Network Functions on (flag 0x40000068) and past its tutorial's lock (0x4000002D), N (View) shows
     // what other players did today (screens/net_voice.cpp).
-    if (poi::tartarus_floor() == 0 && party::flag(0x40000068) && !party::flag(0x4000002D)) k += std::string(strings::kNetActionKey()) + " ";
+    if (floor == 0 && party::flag(0x40000068) && !party::flag(0x4000002D)) k += std::string("\n") + strings::kNetActionKey();
     // The mod's walk that uses its point: Shift+Period, or on a controller RT on the top-down scan's point.
-    if (!strings::pad_hints()) k += keys::fill(strings::kFieldWalkUseKeys.c_str()) + " ";
-    else if (topdown::active()) k += strings::pad_scan_keys() + " ";
-    k += keys::fill(strings::kModKeysHint());
+    if (!strings::pad_hints()) k += "\n" + keys::fill(strings::kFieldWalkUseKeys.c_str());
+    else if (topdown::active()) k += "\n" + strings::pad_scan_keys();
+    k += "\n" + keys::fill(strings::kModKeysHint());
   }
-  if (k.empty()) k = std::string(strings::kNoKeys) + " " + keys::fill(strings::kModKeysHint());
-  speech::speak(k, speech::Player);
+  if (k.empty()) k = std::string(strings::kNoKeys) + "\n" + keys::fill(strings::kModKeysHint());
+  settings::open_controls(k);
 }
 
 // The controller's mod layer opened (both triggers): a tick, and in the field the points of interest at once.
