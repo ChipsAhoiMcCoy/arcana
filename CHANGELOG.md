@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- At Naganaki Shrine, Monetary Offering has moved from Objects (2) to Shops (6) and uses the shop sonar sound.
 - Save and Load now say “New Game Plus” and read the full slot details for a playthrough already underway. Episode Aigis completion badges also keep the slot details. Corrected translations that made a completed save sound like a command to delete data.
 - Canceling the final Merciless prompt in New Game+ returns spoken focus to the difficulty list and lets you choose again.
 - New Game+ now announces the difficulty menu, the highlighted difficulty and its description after you load clear data. Reviewing a difficulty reads the combat description once, followed by the rules for changing difficulty.

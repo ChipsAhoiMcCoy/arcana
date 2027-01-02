@@ -172,6 +172,7 @@ TEST_CASE("check_kind: shops, doors and things by their name's row") {
   CHECK(check_kind(2) == CheckKind::Shop);          // Ramen Shop
   CHECK(check_kind(3101002) == CheckKind::Shop);
   CHECK(check_kind(3101004) == CheckKind::Shop);    // Police Station
+  CHECK(check_kind(6101001) == CheckKind::Shop);    // Monetary Offering at Naganaki Shrine
   CHECK(check_kind(1) == CheckKind::Door);          // Classroom Door
   CHECK(check_kind(10000207) == CheckKind::Door);   // Velvet Room in Fountain Square
   CHECK(check_kind(3101012) == CheckKind::Door);    // Door to Velvet Room in event copies
