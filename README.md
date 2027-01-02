@@ -19,7 +19,7 @@ Arcana supports the full Steam game on Windows. If Arcana doesn't recognize your
 
 ## Install and uninstall
 
-Already on 0.8.0 or newer? Press F2 (both triggers and View on a controller), choose Updates and press Enter on the available version. It installs the next time you start the game. See the [changelog](CHANGELOG.md) for the full list of changes.
+Already on 0.8.0 or newer? Press F2 (both triggers and View on a controller), use Tab or RB to reach Updates, then press Enter or A on the available version to download it. It installs the next time you start the game. See the [changelog](CHANGELOG.md) for the full list of changes.
 
 1. Download the newest Arcana zip from the [Releases page](https://github.com/ChipsAhoiMcCoy/arcana/releases) and extract it.
 2. Copy `dsound.dll` and the `Arcana` folder into the game's `P3R\Binaries\Win64` folder, the one with `P3R.exe` (by default `C:\Program Files (x86)\Steam\steamapps\common\P3R\P3R\Binaries\Win64`).
@@ -165,7 +165,7 @@ Always on, with no setting: always dash outside Tartarus, the Shadow alerts and 
 
 **Sonar**
 
-- **Sonar** is on by default. Press F3 or hold both triggers and press R3 to turn it on or off. If you used Classic or New, sonar stays on with the Classic rhythm and volume. If you turned it off, it stays off.
+- **Sonar** is on by default. Press F3 or hold both triggers and press R3 to turn it on or off. If you used Classic or New, sonar stays on with the Classic rhythm and volume. If you turned it off, it stays off. You can still point the right stick at a destination to hear it while sonar is off.
 - Plays: the selected point only (at any distance), the list's category only, or everything nearby
 - Range: 10 meters by default. Choose 5, 10, 15, 20, 30 or 40. Sonar uses the exact distance. At 10 meters a point still sounds. Just beyond that it goes quiet, even if the list rounds the distance to 10 meters. Events and selected-only guidance still sound at any distance.
 - Exits (including doors and stairs), NPCs, Shops, Objects, Events, Twilight Fragments: off, on, each kind on its own. Changing one plays its sound
@@ -269,7 +269,7 @@ If the selected device is unavailable, Arcana uses the Windows default and remem
 - Items and money gained or spent ("Got Bead times 3, 500 yen"), and party HP or SP changing outside battle.
 - Achievements as they unlock, with their name and what they are for ("Achievement unlocked: SEES the Day. Joined the Specialized Extracurricular Execution Squad."), in your Steam language: Steam shows them only in its overlay.
 - Press Semicolon or hold both triggers and press B (Circle) to hear the layout of the current area. Directions use fixed landmarks such as entrances and stairs, wherever you are in the room. When a portrait is visible, the first press describes the speaker. Press again on the same line to hear the surroundings, including restaurant and shop interiors, school rooms, bedrooms and the Velvet Room. If the place is unknown, this key no longer repeats a scene action. Outdoor descriptions follow the time of day, the season and story changes.
-- The town map ("Go Elsewhere") opens on your current destination. Up and down follow map order ("Paulownia Mall, 2 of 3"). You can also move around the map with the stick. Each destination announces its markers for requests (!), Social Links and Linked Episodes (!!). Press F or X on a controller for Town Info. You hear the names and status on the Social Links panel or the shops, places and availability in the Facility Guide, followed by the destination description. Space opens the entrance list, which says when an entrance is closed.
+- The town map ("Go Elsewhere") opens on your current destination. Up and down follow map order ("Paulownia Mall, 2 of 3"). You can also move around the map with the stick. Each destination announces its markers for requests (!), Social Links and Linked Episodes (!!). Press F or X on a controller for Town Info. You hear the names and status on the Social Links panel or the shops, places and availability in the Facility Guide, followed by the destination description. Request markers tell you a request is nearby without naming its target. Space opens the entrance list, which says when an entrance is closed.
 - Press M in town, at school or in the dorm to open "Where should I go?" with "Town Map" first when available. Each stop announces nearby markers from its floor preview, such as "1F Faculty Office Hallway, 3 of 8, Social Link". Multiple markers of the same type include a count. When several stops share a floor, Arcana lists each marker at the closest stop on the map. If the map opens showing your current floor, you still hear the markers for the highlighted stop. Where the story allows no travel, M opens the area map instead (Escape or C closes it). Other town keys: H saves anywhere, Ctrl opens messages, B the log.
 - SELECT lists (the shrine's fortune and the like): the activity and question, then each entry. The rooftop garden lists each seedling with how many you own and what it grows, in how many days.
 

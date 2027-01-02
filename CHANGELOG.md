@@ -2,21 +2,38 @@
 
 ## Unreleased
 
-- Press F1 or hold both triggers and press Menu to browse this screen's controls one at a time. Use Up and Down or the D-pad to move, Enter or A to repeat, and Escape or B to return. Shift+F1 still reads all the mod's keys at once.
-- On the title menu, press Semicolon or hold both triggers and press B (Circle on PlayStation) to hear the current artwork described in the main story or Episode Aigis. Your selection stays in place.
-- Sonar now has two settings, On and Off. Both Classic and New carry over as On, with Classic's timing, volume and right-stick behavior. Off stays Off. Press F3 or hold both triggers and press R3 to switch sonar on or off.
-- Pressing Semicolon a second time during dialogue now describes 21 more interiors, including Hagakure Ramen. If Arcana cannot identify the place, it no longer repeats an earlier scene action. Automatic scene descriptions are unchanged.
-- You can turn off Story cut-ins under Audio description in the F2 menu. These descriptions are on by default.
-- All 41 story cut-ins now describe facial expressions without the “Close-up” introduction. In Episode Aigis, the descriptions address you directly when your face appears.
-- At Naganaki Shrine, Monetary Offering has moved from Objects (2) to Shops (6) and uses the shop sonar sound.
-- Save and Load now say “New Game Plus” and read the full slot details for a playthrough already underway. Episode Aigis completion badges also keep the slot details. Corrected translations that made a completed save sound like a command to delete data.
-- Canceling the final Merciless prompt in New Game+ returns spoken focus to the difficulty list and lets you choose again.
-- New Game+ now announces the difficulty menu, the highlighted difficulty and its description after you load clear data. Reviewing a difficulty reads the combat description once, followed by the rules for changing difficulty.
-- The screen reader now reads new and MAX Social Link poems in the game's text language alongside the selected voice track. Space, Enter or controller A advances a passage. Backslash or both triggers and X repeats it.
-- Ordinary dialogue choice lists now open and close at your Menu animation speed so you can confirm sooner. Dialogue boxes, voices, scenes and Social Link rank cards keep their usual pace with Auto on or off.
-- Side-by-side dialogue choices now speak when the game accepts either answer. Previously, a long opening animation could leave a confirm waiting in silence until you moved away and canceled it.
-- Two choices near the end of the main story no longer cut off the narrator. The ending and credits have clearer descriptions of gestures, portraits and the scenes within them, with revised English pronunciation for several names.
-- Quick travel (M) now announces and counts nearby Social Links, Linked Episodes and requests automatically. When hallways share a floor, you hear each marker at the closest stop. The town map announces marker types. Town Info (F or controller X) reads the visible panel in order and keeps request targets unnamed. The Town map areas setting has been removed from F2.
+## 0.15.0
+
+### Controls and navigation
+
+- Press F1 or hold both triggers and press Menu to browse the controls for the current screen. Release the triggers and use Up and Down or the D-pad to hear one control at a time. Enter or A repeats it. Escape or B takes you back without moving your selection. Shift+F1 still reads all the mod's keys at once.
+- Open quick travel with M to hear how many Social Links, Linked Episodes and requests are near each stop. When several hallways share a floor, each marker goes to the closest stop.
+- The town map announces the types of markers at each destination. Press F or controller X for Town Info to hear the names and status of Social Links or the shops and places in the Facility Guide, in the order shown. Request targets stay unnamed. The Town map areas setting is gone from F2.
+- Sonar is back to On and Off. Both Classic and New carry over as On with Classic's timing, volume and right-stick behavior. Off stays Off. Press F3 or hold both triggers and press R3 to switch sonar on or off. You can still scan with the right stick when sonar is off.
+- At Naganaki Shrine, look for Monetary Offering under Shops on 6. It moved from Objects on 2 and now uses the shop sonar sound.
+
+### Dialogue and Social Links
+
+- When you form a Social Link or reach MAX, your screen reader reads the poem in the game's text language. The game's narration still plays in your chosen voice language. Press Space, Enter or controller A to advance one passage. Backslash or both triggers and X repeats it. With Auto on, the passages follow the narration.
+- Ordinary dialogue choices open and close at your Menu animation speed so you can confirm sooner. Dialogue boxes, voices, scenes and Social Link rank cards keep their usual pace with Auto on or off.
+- When two answers appear side by side, you hear the first answer as soon as the game accepts a choice. Previously, confirming during the opening animation could leave you waiting in silence.
+
+### Audio description
+
+- On the title menu, press Semicolon or hold both triggers and press B (Circle on PlayStation) to hear the current artwork described without moving your selection. This works in the main story and Episode Aigis, even with 3D scenes off.
+- During dialogue, press Semicolon or both triggers and B to describe the speaker, then press again on the same line to hear the setting. Arcana recognizes 21 more interiors, including Hagakure Ramen. If it can't identify the place, it no longer repeats an earlier scene action. Automatic scene descriptions are unchanged.
+- All 41 story cut-ins describe facial expressions without the “Close-up” introduction. In Episode Aigis, the descriptions address you directly when your face appears. To skip these descriptions, turn off Story cut-ins under Audio description in F2. They are on by default.
+- Two choices near the end of the main story no longer cut off the narrator. The ending and credits have clearer descriptions of gestures, portraits and scenes. The English narrator also pronounces several names more accurately.
+
+### Saves and New Game Plus
+
+- Save and Load now say “New Game Plus” and read the full slot details for a playthrough already underway. You also hear the full details for Episode Aigis saves with completion badges. In some languages, the wording for a completed save used to sound like a command to delete data.
+- When you load clear data, Arcana announces the difficulty menu, the highlighted difficulty and its description. Reviewing a difficulty reads its combat description once, followed by the rules for changing difficulty.
+- If you decline the final Merciless prompt, focus returns to the difficulty list so you can choose again.
+
+### For developers
+
+- The development launcher now checks for player sessions across all ports before starting the game. This prevents a background game from receiving the player's controller input while sharing the same saves.
 
 ## 0.14.0
 

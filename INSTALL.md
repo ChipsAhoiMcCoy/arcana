@@ -18,6 +18,8 @@ You need the Steam version of Persona 3 Reload on Windows, already installed. Th
 
 5. Start your screen reader, then the game from Steam. After a while you will hear "Arcana loaded".
 
+Press F1 or hold both triggers and press Menu to browse the controls for the current screen. Release the triggers and use Up and Down or the D-pad to move. Enter or A repeats a control. Escape or B returns to the game.
+
 ## Update
 
 If you have Arcana 0.8.0 or newer, you can update in the game.
@@ -59,7 +61,7 @@ Check that you have the full Steam game and the [latest Arcana release](https://
 ### Speech works, but no wall tones, sonar or narrator
 
 - Press F2 (both triggers and View on a controller), then open Volume. Check Master and the volume for the sound you are missing. Under Output device, choose Windows default or the device you are listening to. If you just reconnected it, reopen F2 to refresh the list. Your screen reader and game audio have their own outputs.
-- If sonar is silent, open Sonar in F2 and set the Sonar row to Classic or New. Press F3 or hold both triggers and press R3 to turn sonar off or restore the last mode you used.
+- If sonar is silent, open Sonar in F2 and check that the Sonar row is set to On. Press F3 or hold both triggers and press R3 to switch sonar on or off.
 - If only one sonar sound is missing, check its switch under Sonar and its level under Sonar volumes. The Exits switch covers doors and stairs, but stairs have their own volume.
 - Check these exist:
   - `Win64\Arcana\assets\audio\walltones\2\north.wav`
