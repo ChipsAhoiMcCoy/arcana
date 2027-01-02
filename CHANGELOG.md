@@ -13,7 +13,7 @@
 - Canceling the final Merciless prompt in New Game+ returns spoken focus to the difficulty list and lets you choose again.
 - New Game+ now announces the difficulty menu, the highlighted difficulty and its description after you load clear data. Reviewing a difficulty reads the combat description once, followed by the rules for changing difficulty.
 - The screen reader now reads new and MAX Social Link poems in the game's text language alongside the selected voice track. Space, Enter or controller A advances a passage. Backslash or both triggers and X repeats it.
-- Menu animation speed now speeds up the opening and closing of ordinary dialogue choices, so you can confirm sooner. Voices, scenes and Social Link rank cards keep their usual pace.
+- Ordinary dialogue choice lists now open and close at your Menu animation speed so you can confirm sooner. Dialogue boxes, voices, scenes and Social Link rank cards keep their usual pace with Auto on or off.
 - Side-by-side dialogue choices now speak when the game accepts either answer. Previously, a long opening animation could leave a confirm waiting in silence until you moved away and canceled it.
 - Two choices near the end of the main story no longer cut off the narrator. The ending and credits have clearer descriptions of gestures, portraits and the scenes within them, with revised English pronunciation for several names.
 - Quick travel (M) now announces and counts nearby Social Links, Linked Episodes and requests automatically. When hallways share a floor, you hear each marker at the closest stop. The town map announces marker types. Town Info (F or controller X) reads the visible panel in order and keeps request targets unnamed. The Town map areas setting has been removed from F2.

@@ -56,20 +56,12 @@ void remember_review(const std::string& line) { g_last_page = line; }
 std::string last_page() { return g_last_page; }
 // What the mod has read of one window. `page` is the address of the page read last, only ever compared with the
 // window's current one; `sel_obj` is the choice list read last (index -1: none).
-struct Seen { void* page = nullptr; WeakObj sel_obj, choice_prompt; uint64_t seq = 0; std::string spoken, chosen; std::set<std::string> said;
+struct Seen { void* page = nullptr; WeakObj sel_obj; uint64_t seq = 0; std::string spoken, chosen; std::set<std::string> said;
               int tut_page = -1; std::string tut_picture, tutorial_line, assist_name; };
 // What a window said is forgotten when it closes (tick): the game reuses its proc and page for the next notice (the
 // camp Persona list's "already equipped", the same text each Enter, was read only the first time, 2026-10-31).
 static std::map<WeakObj::Key, Seen> g_seen;   // by UMsgProcItem (its index and name, not its address)
 static uint64_t g_pages_spoken = 0;
-
-// The list goes away before the question starts closing. Keep the exact window
-// with its page so a following line on the same message proc keeps normal time.
-bool is_choice_prompt(UObject* window) {
-  for (const auto& [key, s] : g_seen)
-    if (s.choice_prompt.resolve() == window) return true;
-  return false;
-}
 
 // A page is compared with its digits blanked (core::no_digits): a countdown rewrites its page every second ("Settings
 // will revert in 9 seconds.", the display settings prompt, 2026-10-28) and must be read once, not on every tick.
@@ -685,11 +677,7 @@ void tick() {
     auto seen = g_seen.find(key);
     Seen s = seen != g_seen.end() ? seen->second : Seen{};
     g_hush = false;
-    void* previous_page = s.page;
     bool has_text = item && is_live(item) && read_window(tk, s, item, sel);
-    if (!has_text || previous_page != s.page) s.choice_prompt = {};
-    if (has_text && sel && is_live(sel) && get<UObject*>(sel, "mpSelProcWindow"))
-      s.choice_prompt = WeakObj::of(get<UObject*>(item, "mpMsgProcWindow"));
     // The window closed (its proc's state +0x30 at 7 closing / 8 closed, or no item): what it said is forgotten. A
     // fresh page with no text yet (state 1, a frame or two) keeps it.
     int proc_state = 0;

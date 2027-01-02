@@ -31,13 +31,6 @@ inline float choice_window_delta(uint8_t status, uint8_t requests, float delta, 
   return (opening || closing) && scale > 1.f ? delta * scale : delta;
 }
 
-// The thought bubble closes in four fixed steps. Leave the final step and
-// completion to the game's tick, even at the highest menu speed.
-inline float thought_close_elapsed(float elapsed, float scale) {
-  constexpr float last_step = 3.f / 30.f;
-  return scale >= 4.f && elapsed < last_step ? last_step : elapsed;
-}
-
 // A reaction can start after the page appears. A start already claimed by an older page
 // is not this one's, even when two lines use the same clip.
 inline bool claim_voice_start(uint64_t start, uint64_t& used) {

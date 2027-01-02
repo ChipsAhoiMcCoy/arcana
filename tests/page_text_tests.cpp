@@ -52,17 +52,8 @@ TEST_CASE("Only an ordinary choice window's opening and closing use menu speed")
   CHECK(choice_window_delta(3, 0, dt, 4) == dt * 4);
   CHECK(choice_window_delta(4, 3, dt, 16) == dt);
   CHECK(choice_window_delta(1, 1, dt, 1) == dt);  // Off
+  CHECK(choice_window_delta(3, 2, dt, 1) == dt);  // Off during close
   CHECK(choice_window_delta(3, 2, 0, 16) == 0);    // paused
-}
-
-TEST_CASE("A thought prompt's fixed-step close still runs its final game tick") {
-  using p3a::core::thought_close_elapsed;
-  constexpr float step = 1.f / 30;
-  CHECK(thought_close_elapsed(0, 1) == 0);
-  CHECK(thought_close_elapsed(step, 1) == step);
-  CHECK(thought_close_elapsed(0, 4) + step >= 4 * step);
-  CHECK(thought_close_elapsed(0, 16) < 4 * step);
-  CHECK(thought_close_elapsed(4 * step, 16) == 4 * step);
 }
 
 TEST_CASE("A fusion unlock waits for the system window to take OK") {
