@@ -24,32 +24,6 @@ TEST_CASE("audio outputs follow endpoint IDs across reordering, duplicate names 
   CHECK(output_index(devices, "b") == -1);
 }
 
-TEST_CASE("Sonar steps through Off, Classic and New and wraps back to Off") {
-  const auto modes = SonarPreference::choices();
-  auto step = [&](int current, int delta) {
-    return modes[step_index(value_index(modes, current), (int)modes.size(), delta)];
-  };
-  CHECK(step(SonarOff, 1) == SonarClassic);
-  CHECK(step(SonarClassic, 1) == SonarNew);
-  CHECK(step(SonarNew, -1) == SonarClassic);
-  CHECK(step(SonarNew, 0) == SonarOff);
-}
-
-TEST_CASE("Sonar remembers the active mode when toggled off, including older settings") {
-  SonarPreference pref;
-  CHECK(pref.restore(1, false) == SonarNew);
-  CHECK(pref.restore(1, true) == SonarClassic);
-  CHECK(pref.restore(0, true) == SonarOff);
-  CHECK(pref.toggle(SonarOff) == SonarClassic);
-  CHECK(pref.restore(2, false) == SonarClassic);
-  for (auto mode : {SonarNew, SonarClassic}) {
-    pref.select(mode);
-    CHECK(pref.toggle(mode) == SonarOff);
-    pref.select(SonarOff);
-    CHECK(pref.toggle(SonarOff) == mode);
-  }
-}
-
 TEST_CASE("settings_text: a line of the file is a key and a number") {
   std::string key; int v = 0;
   CHECK(parse_setting("poi_range=40\n", key, v));

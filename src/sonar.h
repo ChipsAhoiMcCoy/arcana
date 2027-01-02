@@ -18,7 +18,6 @@ namespace p3a::sonar {
 // however far; and the "Sonar plays" setting narrows the field to the list's category or to the selected point alone
 // (heard at any distance: a homing sound). Shadows have their own sounds (shadow.cpp).
 void tick();                       // game thread
-void set_classic(bool classic);     // settings load and live changes
 void toggle();                     // the key: on or off, said
 // The focus solos this point among sonar pulses. Shadow warnings and wall tones continue.
 void selected(const poi::Poi& p);  // the list chose this point: the focus until the layer closes, a few seconds after a
@@ -30,8 +29,7 @@ void stick_off();                  // the stick let go
 // Grim Dark's route ping (its world.cpp ping_reviewed), played once from where p is whenever something is focused (the
 // list, Shift+Semicolon, the right stick), sonar on or off: review_straight.wav when the hero can see it and walk
 // straight there, review_path.wav when the walk goes round something, review_unreachable.wav when there is no way.
-// The stick keeps a sounding point on its existing beat through the ping unless Classic sonar is on.
-// A list selection or a point outside the field starts repeating after the ping.
+// The focused point starts repeating after the ping. Background sonar restarts on release.
 void ping(const poi::Poi& p);
 // The settings menu changed `id`: the sound that shows the change (a kind's own, or one at the new volume), played
 // straight ahead. False when the option has no sound to show.

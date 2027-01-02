@@ -583,7 +583,7 @@ void solo(core::SonarSolo selection) {
     std::lock_guard lk(g_mu);
     g_solo = selection;
   }
-  log::writef("audio: solo {} point {} field {}", selection.active ? "on" : "off", selection.point, selection.field);
+  log::writef("audio: solo {} point {}", selection.active ? "on" : "off", selection.point);
 }
 int sample_rate() { return kRate; }
 // A sound's pitch stays as it started (the lower pitch from behind); where it is heard from moves, and with it the
@@ -749,13 +749,12 @@ std::string status() {
   // Held voices and focused pings: each one's volume, its distance curve's gain and its place.
   std::string held;
   for (const Shot& s : g_shots) {
-    const bool focused = s.focus || (s.bus == Bus::Sonar && g_solo.active && !soloed_out(s));
-    if (s.bus == Bus::Sonar && !s.dead) held += std::format("sonar vol {:.2f} focus {} point {}\n", s.vol, focused, s.point);
-    if ((s.hold || (focused && s.spot.placed)) && !s.dead) {
+    if (s.bus == Bus::Sonar && !s.dead) held += std::format("sonar vol {:.2f} focus {} point {}\n", s.vol, s.focus, s.point);
+    if ((s.hold || (s.focus && s.spot.placed)) && !s.dead) {
       float l, r;
       core::SpatialCue c = core::spatial_cue(s.spot.right * std::max(s.spot.flat_m, 0.0f), s.spot.ahead * std::max(s.spot.flat_m, 0.0f), kPanWidthM, kRate);
       core::spatial_pan_gains(c.pan, l, r);
-      if (focused) held += std::format("focus map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} ",
+      if (s.focus) held += std::format("focus map ({:.0f}, {:.0f}, {:.0f}) right {:+.2f} ahead {:+.2f} ",
                                        s.spot.map.x, s.spot.map.y, s.spot.map.z, s.spot.right, s.spot.ahead);
       held += std::format("hold {} vol {:.2f} falloff {} gain {:.3f} at {:.2f} m (flat {:.2f}) pan {:+.2f} left {:.3f} right {:.3f} rear {:.1f} dB\n", s.hold, s.vol,
                           s.spot.falloff != core::Falloff::None, s.fall, s.spot.dist_m, s.spot.flat_m, c.pan, l, r, c.rear_shelf_db);

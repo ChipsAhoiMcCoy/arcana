@@ -62,7 +62,7 @@ void set_bus_volume(Bus b, float v);
 // A one-shot sample from a place: mono at the mixer rate (sample_rate), starting and ending on silence. Through the
 // HRTF (panned without it). rate != 1 plays it faster or slower, pitch and length together.
 using Pcm = std::shared_ptr<const std::vector<float>>;
-// focus: a standalone focus sound or preview. A stick scan can also isolate a field sound by point.
+// focus: a focused point or preview, allowed to play while background sonar is quiet.
 // start_s: when it starts (now_s's clock), placed to the sample inside the mixer's block, so a rhythm queued a little
 // ahead keeps its beat instead of falling on the game's frames and the mixer's 10 ms blocks; 0 or a time gone by: at
 // once.

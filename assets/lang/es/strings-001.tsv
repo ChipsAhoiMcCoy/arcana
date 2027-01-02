@@ -525,7 +525,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	El idioma del juego
 Sound test	Prueba de sonido
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Un tono por cada pared cercana: delante, detrás, a la izquierda y a la derecha. Cada uno suena más fuerte cuanto más cerca está la pared. Suenan siempre, solo mientras te mueves o nunca.
-Nearby points sound faster and louder as you approach. Distant points sound less often and more quietly in Classic. {sonar} turns sonar off or restores your last mode.	Los puntos suenan más rápido y más fuerte al acercarte. En el modo clásico, los puntos lejanos suenan con menos frecuencia y a menor volumen. {sonar} apaga el sonar o restaura el último modo.
+Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Cada punto de interés cercano repite su propio sonido desde donde está, más rápido y más fuerte cuanto más cerca está. {sonar} también lo activa y desactiva.
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Qué puntos suenan en el sonar: todo lo cercano, solo la categoría en la que está la lista de puntos de interés, o solo el punto que hayas seleccionado allí, a cualquier distancia.
 How far away a thing can be and still sound.	A qué distancia puede estar algo y seguir sonando.
 Whether this kind of thing sounds. Changing it plays its sound.	Si este tipo de cosa suena. Al cambiarlo, se reproduce su sonido.
@@ -605,8 +605,6 @@ The wall tone for a wall on your left.	El tono de pared para una pared a tu izqu
 Controller layer	Capa del mando
 Both triggers are held: the mod's controller layer is open.	Ambos gatillos están pulsados: la capa del mando del mod está abierta.
 Wall tones	Tonos de pared
-Classic	Clásico
-New	Nuevo
 Plays	Reproduce
 everything nearby	todo lo cercano
 the list's category only	solo la categoría de la lista

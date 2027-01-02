@@ -525,7 +525,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	Oyunun dili
 Sound test	Ses testi
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Yakınındaki her duvar için bir ton: önde, arkada, solda ve sağda. Duvar yaklaştıkça her biri yükselir. Sürekli, yalnızca hareket ederken ya da hiç çalmazlar.
-Nearby points sound faster and louder as you approach. Distant points sound less often and more quietly in Classic. {sonar} turns sonar off or restores your last mode.	Noktalara yaklaştıkça sesleri hızlanır ve yükselir. Klasik modda uzaktaki noktaların sesi daha seyrek ve daha kısık duyulur. {sonar} sonarı kapatır veya son kullandığın modu geri getirir.
+Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Yakınındaki her ilgi noktası kendi sesini bulunduğu yerden tekrarlar; ne kadar yakınsa o kadar hızlı ve yüksek. {sonar} da onu açıp kapatır.
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Sonarın hangi noktaları çaldığı: yakındaki her şey, yalnızca ilgi noktaları listesinin bulunduğu kategori ya da yalnızca orada seçtiğin nokta, her mesafede.
 How far away a thing can be and still sound.	Bir şeyin ne kadar uzakta olup hâlâ duyulabileceği.
 Whether this kind of thing sounds. Changing it plays its sound.	Bu tür şeylerin ses çıkarıp çıkarmadığı. Değiştirmek sesini çalar.
@@ -605,8 +605,6 @@ The wall tone for a wall on your left.	Solundaki bir duvarın duvar tonu.
 Controller layer	Kontrolcü katmanı
 Both triggers are held: the mod's controller layer is open.	İki tetik de basılı: modun kontrolcü katmanı açık.
 Wall tones	Duvar tonları
-Classic	Klasik
-New	Yeni
 Plays	Çalınanlar
 everything nearby	yakındaki her şey
 the list's category only	yalnızca listenin kategorisi

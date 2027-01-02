@@ -525,7 +525,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	La langue du jeu
 Sound test	Test des sons
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	Un son pour chaque mur proche : devant, derrière, à gauche et à droite. Chacun devient plus fort à mesure que le mur se rapproche. Ils jouent tout le temps, seulement quand vous bougez, ou jamais.
-Nearby points sound faster and louder as you approach. Distant points sound less often and more quietly in Classic. {sonar} turns sonar off or restores your last mode.	Les points sonnent plus vite et plus fort quand tu te rapproches. En mode classique, les points éloignés sonnent moins souvent et moins fort. {sonar} coupe le sonar ou rétablit le dernier mode utilisé.
+Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	Chaque point d'intérêt proche répète son propre son depuis l'endroit où il se trouve, plus vite et plus fort à mesure qu'il est proche. {sonar} l'active ou le désactive aussi.
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	Quels points le sonar joue : tout ce qui est proche, seulement la catégorie où se trouve la liste des points d'intérêt, ou seulement le point que vous y avez sélectionné, à n'importe quelle distance.
 How far away a thing can be and still sound.	Jusqu'à quelle distance une chose peut encore se faire entendre.
 Whether this kind of thing sounds. Changing it plays its sound.	Si ce genre de chose se fait entendre. Le changer joue son son.
@@ -605,8 +605,6 @@ The wall tone for a wall on your left.	Le son de mur pour un mur à votre gauche
 Controller layer	Couche manette
 Both triggers are held: the mod's controller layer is open.	Les deux gâchettes sont maintenues : la couche manette du mod est ouverte.
 Wall tones	Sons des murs
-Classic	Classique
-New	Nouveau
 Plays	Joue
 everything nearby	tout ce qui est proche
 the list's category only	seulement la catégorie de la liste

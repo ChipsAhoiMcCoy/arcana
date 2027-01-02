@@ -525,7 +525,7 @@ The language of everything the mod says itself: menus, hints and descriptions. T
 The game's language	遊戲的語言
 Sound test	音效測試
 A tone for each wall near you: ahead, behind, left and right. Each grows louder as the wall gets closer. They play all the time, only while you move, or not at all.	你附近的每面牆各有一個音調：前方、後方、左方和右方。牆越近，音調越大聲。可以設為一直播放、只在移動時播放，或完全不播放。
-Nearby points sound faster and louder as you approach. Distant points sound less often and more quietly in Classic. {sonar} turns sonar off or restores your last mode.	越靠近興趣點，聲音就越快、越大聲。經典模式下，遠處的興趣點發聲間隔更長，音量更小。按 {sonar} 可關閉聲納或恢復上次使用的模式。
+Every point of interest near you repeats its own sound from where it is, faster and louder the closer it is. {sonar} also switches it.	你附近的每個興趣點，會從它所在的位置重複播放自己的聲音，越近越快、越大聲。{sonar} 也能切換開關。
 Which points the sonar plays: everything nearby, only the category the points of interest list is on, or only the point you selected there, at any distance.	聲納播放哪些興趣點：附近的全部、只有興趣點列表目前所在的類別，或只有你在列表中選擇的那一個，不論距離。
 How far away a thing can be and still sound.	物體在多遠以內仍會發出聲音。
 Whether this kind of thing sounds. Changing it plays its sound.	這類物體是否發出聲音。變更時會播放它的聲音。
@@ -605,8 +605,6 @@ The wall tone for a wall on your left.	左方牆壁的牆壁音調。
 Controller layer	控制器層
 Both triggers are held: the mod's controller layer is open.	正按住兩個扳機鍵：模組的控制器層已開啟。
 Wall tones	牆壁音調
-Classic	經典
-New	新版
 Plays	播放範圍
 everything nearby	附近的全部
 the list's category only	只有列表的類別

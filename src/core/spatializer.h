@@ -24,12 +24,12 @@ struct SpatialCue {
 // The cues for a thing `east` / `north` metres from the listener. Within `pan_width` metres the pan follows the
 // sideways offset itself; beyond it, the bearing.
 SpatialCue spatial_cue(float east, float north, float pan_width, int sample_rate);
-// Preserve the stereo crossover. Apply a gentler roll-off to level so distant cues
-// remain distinct from the game mix (about 48% at 10 m and 30% at 30 m).
+// Sonar and route pings halve in level at the reference distance. Other cues
+// use a gentler roll-off (about 48% at 10 m and 30% at 30 m).
 inline constexpr float kPanWidthM = 3.048f;
 inline constexpr float kRefDistanceM = 3.048f;
 inline constexpr float kMinGain = 0.08f;
-enum class Falloff { None, Standard, Classic };
+enum class Falloff { None, Standard, Sonar };
 float distance_gain(float dist_m, Falloff curve = Falloff::Standard);
 // Stereo gains for a pan: constant power, the level difference capped at 12 dB, centre 0.707 / 0.707.
 void spatial_pan_gains(float pan, float& left, float& right);

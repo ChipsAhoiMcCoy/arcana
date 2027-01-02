@@ -32,7 +32,6 @@ enum Description { DescOff, DescAudio, DescReader };
 enum SceneMode { SceneOff, SceneOn, SceneOnce };
 // WallTones: when the tones play (walltones::set_mode). A saved 1 from the old on/off toggle is WallMoving.
 enum WallMode { WallOff, WallMoving, WallContinuous };
-void toggle_sonar();   // F3 and R3 restore the last active mode
 void set(Id id, int value);   // applies it (wall tones, volume) and saves
 
 // The menu: modal while open (the game gets no keys or buttons; the field keeps running).
