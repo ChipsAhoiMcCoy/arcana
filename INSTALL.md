@@ -1,24 +1,29 @@
 # Installing Arcana
 
-You need the Steam version of Persona 3 Reload on Windows, already installed. The mod includes no game files and doesn't change any.
+Install the full Steam version of Persona 3 Reload on Windows 10 or 11 first. Arcana adds its own files beside the game and leaves the game's files and saves alone.
 
 ## Install
 
-1. Download the newest `arcana-<version>.zip` from the Releases page: https://github.com/ChipsAhoiMcCoy/arcana/releases
-2. Extract it anywhere. You get `dsound.dll`, an `Arcana` folder, `README.txt` and `INSTALL.txt`.
-3. Find the game's folder. In a default Steam install it is:
+1. Open the [latest Arcana release](https://github.com/ChipsAhoiMcCoy/arcana/releases/latest). Under **Assets**, choose `arcana-<version>.zip`. Skip the checksum file ending in `.sha256` and the source code archives.
+2. Extract the zip. Look for `dsound.dll`, the `Arcana` folder, `README.txt` and `INSTALL.txt`.
+3. In your Steam library, open Persona 3 Reload's **Properties**, then **Installed Files**, then **Browse**. Open `P3R`, then `Binaries`, then `Win64`. This folder contains `P3R.exe`. The default location is:
 
    `C:\Program Files (x86)\Steam\steamapps\common\P3R\P3R\Binaries\Win64`
 
-   Elsewhere: in your Steam library, open Persona 3 Reload's properties, then Installed Files, then Browse, then go into `P3R`, `Binaries`, `Win64`. It is the folder with `P3R.exe` in it.
-4. Copy `dsound.dll` and the `Arcana` folder into it. These two paths should now exist:
+4. Copy `dsound.dll` and the entire `Arcana` folder next to `P3R.exe`. Check for these two paths:
 
    - `Win64\dsound.dll`
    - `Win64\Arcana\arcana.dll`
 
-5. Start your screen reader, then the game from Steam. After a while you will hear "Arcana loaded".
+5. Start your screen reader, then launch the game from Steam. Listen for “Arcana loaded”. If you don't use a screen reader, Arcana uses Windows speech.
+
+## First launch
+
+Press Space or A at each notice. If you hear a title screen description, press Enter, Space or A to finish it. Press again at “Press any button” to open the title menu.
 
 Press F1 or hold both triggers and press Menu to browse the controls for the current screen. Release the triggers and use Up and Down or the D-pad to move. Enter or A repeats a control. Escape or B returns to the game.
+
+Arcana follows your game's text language by default. To change it, press F2 or hold both triggers and press View. Use Tab or RB to reach Language. This changes Arcana's speech and descriptions while leaving the game's language alone.
 
 ## Update
 
@@ -35,7 +40,7 @@ Coming from a version named Persona 3 Access (0.2.0 or older)? Delete the old `W
 
 ## Uninstall
 
-Delete `Win64\dsound.dll` and `Win64\Arcana`. To also remove settings and logs, delete `%LOCALAPPDATA%\Arcana` (press Windows+R, paste that path, press Enter). Your saves are not touched.
+Close the game. Remove `Win64\dsound.dll` and `Win64\Arcana`. To also remove settings and logs, delete `%LOCALAPPDATA%\Arcana` (press Windows+R, paste that path, press Enter). Your saves are untouched.
 
 ## Troubleshooting
 
@@ -56,7 +61,7 @@ Delete `Win64\dsound.dll` and `Win64\Arcana`. To also remove settings and logs, 
 
 If Arcana doesn't recognize the game version, it disables menu reading. Messages and some exploration features may still work. If Arcana says it could not find the game engine, it stops loading.
 
-Check that you have the full Steam game and the [latest Arcana release](https://github.com/ChipsAhoiMcCoy/arcana/releases). If the problem continues, please report it with the log and mention whether it started after a game update.
+Check that you have the full Steam game and the [latest Arcana release](https://github.com/ChipsAhoiMcCoy/arcana/releases/latest). If the problem continues, please [report it](https://github.com/ChipsAhoiMcCoy/arcana/issues) with the log and mention whether it started after a game update.
 
 ### Speech works, but no wall tones, sonar or narrator
 

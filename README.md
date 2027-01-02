@@ -1,80 +1,113 @@
 # Arcana
 
-Arcana is a screen-reader accessibility mod for Persona 3 Reload on Steam. It speaks the game through your screen reader and adds sound for getting around: wall tones, a sonar of the people, doors, exits and things around you, and an auto-walk to any place of interest.
+**Play Persona 3 Reload with a screen reader.** Arcana is an accessibility mod for blind and low-vision players on Windows. It reads menus and unvoiced dialogue, guides you with positional sound, and describes the action between spoken lines.
 
-This is an unofficial fan project, not affiliated with or endorsed by Atlus or SEGA. It includes no game files; you need your own copy of the game. Persona 3 Reload and related names and characters belong to their owners.
+[Download Arcana for Windows](https://github.com/ChipsAhoiMcCoy/arcana/releases/latest) · [Installation and troubleshooting](INSTALL.md) · [What's new](CHANGELOG.md)
 
-## Status
+Arcana supports the main story and the **Episode Aigis** DLC from start to finish. Its developer has beaten the main game with Arcana, and other players have completed both stories and defeated every superboss.
 
-Arcana is in alpha. Both the main story and Episode Aigis have been played through with Arcana. Please report any problems you encounter.
+You can play entirely with a **keyboard or gamepad**. Arcana supports **all 13 of the game's text languages** and follows your game language by default.
 
-Arcana supports the full Steam game on Windows. If Arcana doesn't recognize your game version, it warns you at startup and disables menu reading. Messages and some exploration features may still work.
+## What you can do
+
+- **Explore by sound.** Hear how close you are to walls, follow sonar to a shop or a friend, or pick a destination and let Arcana walk you there.
+- **Follow the story.** Listen to the original voice acting and hear descriptions of animated movies and 3D scenes. Ask about a speaker's appearance, outfit or surroundings during dialogue.
+- **Plan your day.** Check your objective, browse messages and hear how many Social Links are available near each quick travel stop.
+- **Fight in Tartarus.** Hear when a Shadow is facing away and when it's in reach. In battle, check party health, buffs and enemy weaknesses without losing your place.
+- **Fuse Personas.** Hear what each pair will create, compare stats and choose which skills to pass on.
 
 ## Requirements
 
-- Persona 3 Reload, Steam version (app 2161700), on Windows 10 or 11.
-- A screen reader such as NVDA or JAWS. Without one, the mod uses Windows speech.
-- A keyboard or a controller.
-- Headphones are recommended.
+- The full [Steam version of Persona 3 Reload](https://store.steampowered.com/app/2161700/) on Windows 10 or 11. The DLC is optional.
+- A keyboard or gamepad. Headphones help you tell where sounds come from.
+- Start NVDA, JAWS or your preferred screen reader before the game. If you don't use a screen reader, Arcana uses Windows speech.
 
 ## Install and uninstall
 
-Already on 0.8.0 or newer? Press F2 (both triggers and View on a controller), use Tab or RB to reach Updates, then press Enter or A on the available version to download it. It installs the next time you start the game. See the [changelog](CHANGELOG.md) for the full list of changes.
+1. Open the [latest release](https://github.com/ChipsAhoiMcCoy/arcana/releases/latest). Under **Assets**, download `arcana-<version>.zip` and extract it. The source code archives don't include the built mod.
+2. In Steam, open Persona 3 Reload's **Properties**, then **Installed Files**, then **Browse**. Open `P3R\Binaries\Win64` and look for `P3R.exe`.
+3. Copy `dsound.dll` and the entire `Arcana` folder next to `P3R.exe`. Start the game from Steam and listen for “Arcana loaded”.
 
-1. Download the newest Arcana zip from the [Releases page](https://github.com/ChipsAhoiMcCoy/arcana/releases) and extract it.
-2. Copy `dsound.dll` and the `Arcana` folder into the game's `P3R\Binaries\Win64` folder, the one with `P3R.exe` (by default `C:\Program Files (x86)\Steam\steamapps\common\P3R\P3R\Binaries\Win64`).
-3. Start your screen reader, then the game from Steam.
+**Already installed?** From Arcana 0.8.0 onward, press F2 or hold both triggers and press View. Use Tab or RB to reach Updates. Press Enter or A on the first row to check or download, then restart the game when the download is ready.
 
-To uninstall, delete those two from `Win64`. Settings and logs are in `%LOCALAPPDATA%\Arcana`; delete it too if you want them gone. Saves are not touched. Details and troubleshooting are in [INSTALL.md](INSTALL.md).
+**To uninstall**, close the game and remove `dsound.dll` and the `Arcana` folder from `Win64`. Your saves are untouched. See the [installation guide](INSTALL.md) for the default folder, manual updates and removing settings.
 
 ## First run
 
-Wait for “Arcana loaded”. Press Space or controller A at each of the caution and photosensitivity notices.
+1. Press Space or A at each of the caution and photosensitivity notices.
+2. With 3D scenes enabled, Arcana describes each title screen design the first time you see it. Press Enter, Space or A to finish the description. When you hear “Press any button”, press again to open the title menu.
+3. Use Up and Down or the D-pad to move. Press Enter or A to choose. To hear the title menu artwork described, press Semicolon or hold both triggers and press B, even with 3D scenes off.
 
-With 3D scenes enabled, Arcana pauses to describe each title screen design the first time you see it. Press Backslash or hold both triggers and press X to hear it again. Press Enter, Space or A to finish the description. When you hear “Press any button”, press again to open the title menu. Use Up and Down or the D-pad to move and Enter or A to choose.
+**Find the controls for any screen.** Press F1 or hold both triggers and press Menu. Release the triggers, then use Up and Down or the D-pad to hear one control at a time. Escape or B takes you back to the same selection.
 
-Once the title menu opens, press Semicolon or hold both triggers and press B (Circle on PlayStation) to hear the current artwork described. This works even with 3D scenes turned off.
+**Learn the sounds.** Press F2 or hold both triggers and press View. Use Tab or RB to reach Sound test. From the first category, Shift+Tab or LB takes you straight there. Choose a sound with Up or Down to learn what it means, then press Enter or A to hear it.
 
-Press F1 to browse the current screen's controls with Up and Down. Escape closes the list. F2 opens Arcana's settings. On a controller, hold both triggers and press Menu for controls or View for settings.
+### Try your first walk
+
+Once you can move freely, up is north. Try finding a door.
+
+- **Keyboard.** Press 1 to hear the nearest exit. Press 1 again to cycle through exits. Press Period to walk to the one you want. Press Period again or move to stop.
+- **Gamepad.** Hold both triggers. Use D-pad Left or Right to find Exits, then Up or Down to choose a destination. Press A to start walking and release the triggers. Move the left stick to stop.
+
+## Player guide
+
+- [Keyboard controls](#keys), [gamepad controls](#on-a-controller) and [menu navigation](#in-menus)
+- [Mod settings](#mod-settings), [audio description](#audio-description), [language](#language) and [updates](#updates)
+- [Exploration](#top-down-exploration), [points of interest](#points-of-interest) and [sound cues](#sounds)
+- [Story and dialogue](#story-messages-and-movies), [Social Links](#social-stats-and-social-links) and [shops](#shops)
+- [Tartarus](#tartarus), [battles](#battles), [battle rewards](#after-battles) and [Persona fusion](#velvet-room)
+- [Troubleshooting](INSTALL.md#troubleshooting), [known issues](KNOWN_ISSUES.md) and [reporting bugs](#reporting-bugs)
 
 ## Keys
 
-The game's own controls work as usual. The mod adds:
+These are the default keyboard controls. You can change Arcana's shortcuts under [Mod keys](#mod-keys). For gamepad shortcuts, skip to [On a controller](#on-a-controller).
 
-- F1: Browse the controls for this screen
-- Shift+F1: Read all of the mod's keys at once
-- F2: Mod settings
-- F3: Turn sonar on or off
-- Hold Alt: Walk. The game only runs on the keyboard (a controller's stick walks when pushed gently); while you hold Alt the movement keys walk, as holding Shift dashes. Shift with Alt still dashes. Outside Tartarus you always dash without Shift, and holding Shift runs (in Tartarus and Episode Aigis' dungeons you run as before, since a dash there draws the Shadows' notice). The mod's keys work while you hold it, and the mod's walk to a point of interest dashes or runs with you. Auto-walk stops when an encounter takes control, even before its first message.
-- For a field attack, use the key shown under Config, Key Configuration Settings, Keyboard, Field and dungeon, Mail, Attack. The game distinguishes Left Ctrl and Right Ctrl.
-- Slash: Where am I: date (with the moon: "full moon", or the days to the next one, as the date in the corner counts them), area, yen, unread mail when you can open the phone, and current objective. On a floor of Tartarus or of Episode Aigis' dungeon it adds the Major Arcana cards you have taken in Shuffle Time since you went in, which the game shows only as the Arcana Burst gauge in Shuffle Time ("Arcana Burst: Fool, Justice"): their effects last while you explore
-- Shift+Slash: Social stats with their ranks
-- Shift+Backslash: Social Links: each arcana with its partner and rank
-- Backslash: Repeat the current dialogue, tutorial page, reward card or scene description. In menus, hear the focused item and its position. With no window or menu open, repeat the last message or reward card.
-- Right / Left bracket: Next (farther) / previous (nearer) point of interest in the category
-- Shift+Right / Shift+Left bracket: Next / previous category, read from its nearest
-- Apostrophe: Walk to the selected point of interest (press again, or move, to stop)
-- Use 1 for Exits (including doors), 2 for Objects, 3 for Events, 4 for Shadows, 5 for NPCs and 6 for Shops. The first press selects the nearest point in that category. Press again to move farther out, wrapping back to the nearest. Shift+number goes in reverse, starting at the farthest point. You hear the category name only when the list is empty (“No Shadows”). The bracket keys follow your selection.
-- 1 to 5 in a battle: quick checks on your party. 1 to 4 are the party's four slots in order (1 is you). The first press of a slot's key says the member's name and HP ("Junpei, HP 180 of 212"); each press of the same key after that says the next part: SP, ailments, buffs and debuffs (with turns left, guarding, charges, shields and walls), the Theurgy gauge, then round to HP again. The name is said only when you move to another slot's key. Shift with the key goes back a part. 5 says the navigator's SP ("Fuuka, navigator, SP 248 of 248"), which pays for her support
-- Comma: Select the nearest point of interest of any category, said as the bracket keys say it with its place among all of them, without its category ("Vending Machine, 3 meters, north, 1 of 9"). Press again for the next nearest, wrapping round. It does not walk: Apostrophe or Period then goes there
-- Shift+Comma: Back through the same list, toward the nearest; as the first press, the farthest
-- Period: Walk to the selected point of interest, as Apostrophe does (press again, or move, to stop)
-- Shift+Period: Walk to the selected point and use it: Space is pressed for you once its prompt (check, talk, open) comes up. Arcana skips the prompt announcement when it presses Space for you. If you only walk there with Period, you still hear the prompt. Nothing is pressed where no prompt comes, as at an exit
-- Shift+Apostrophe: Party: each member's level, HP and SP, then the navigator's SP
-- Semicolon: Describe the title menu artwork or the current area. During dialogue, describe the speaker. On a Persona or Shadow in focus (a battle target, a fusion, the compendium, a new Persona speaking after its fusion), describe it. In the Equip menu, describe the outfit. On a Social Link in the camp menu, describe its picture
-- Shift+Semicolon: The selected point of interest again, from where you stand, with its sound
+### Help and review
+
+- **F1** opens the controls for this screen. **Shift+F1** reads all of Arcana's shortcuts.
+- **F2** opens mod settings. **F3** switches sonar on or off.
+- **Backslash** repeats the current dialogue, tutorial page, reward card or scene description. In a menu, it reads the focused item and its position. With no window or menu open, it repeats the last message or reward card.
+- **Semicolon** describes the title artwork, area, speaker, Persona or Shadow in focus. During dialogue, press again on the same line to hear the setting. In Equip, it describes the outfit. On a Social Link, it describes the picture.
+
+### Check your progress
+
+- **Slash** reads the date, moon phase or days to the next full moon, location, yen, unread mail when available and current objective. In Tartarus and the Episode Aigis dungeon, it also lists the Major Arcana cards you've taken in Shuffle Time on this visit. Their effects last while you explore.
+- **Shift+Slash** reads your social stats and ranks.
+- **Shift+Backslash** reads each Social Link's arcana, partner and rank.
+- **Shift+Apostrophe** reads each party member's level, HP and SP, then the navigator's SP.
+
+### Find a destination
+
+- **1** finds exits and doors, **2** objects, **3** events, **4** Shadows, **5** NPCs and **6** shops. The first press selects the nearest match. Keep pressing to move farther away and wrap to the nearest. Hold Shift to go in reverse, starting with the farthest. You hear the category name only when the list is empty, such as “No Shadows”.
+- **Right bracket** selects the next, farther point in that category. **Left bracket** moves back toward you. Hold Shift with either key to change categories and start at the nearest point.
+- **Comma** cycles through all categories together, nearest first. For example, “Vending Machine, 3 meters, north, 1 of 9”. **Shift+Comma** goes back, starting at the farthest.
+- **Shift+Semicolon** repeats the selected point and its sound from where you stand.
+
+### Walk and interact
+
+- **Period** or **Apostrophe** walks to your selection. Press again or move to stop. Auto-walk also stops when an encounter begins.
+- **Shift+Period** walks there and presses Space when the interaction prompt appears. You won't hear the prompt when Arcana acts for you. At destinations without a prompt, such as exits, Arcana only walks.
+- **Alt** makes the movement keys walk. You can use Arcana's shortcuts while holding it. On a controller, push the stick gently to walk.
+- **Shift** changes speed. Outside dungeons you dash by default and Shift makes you run. In Tartarus and the Episode Aigis dungeon you run by default and Shift makes you dash, which can alert Shadows. Shift overrides Alt to dash. Auto-walk follows your running or dashing speed.
+- For a field attack, check **Config**, **Key Configuration Settings**, **Keyboard**, **Field and dungeon**, **Mail**, **Attack**. The game distinguishes Left Ctrl and Right Ctrl.
+
+### Check your party in battle
+
+- **1 through 4** select party slots in order, starting with you. You'll hear the member's name and HP, for example “Junpei, HP 180 of 212”.
+- Press the same number again for SP, ailments, buffs and debuffs, then the Theurgy gauge and back to HP. Details include turns left, guarding, charges, shields and walls. Hold Shift to go back one step. You hear the name again when you switch slots.
+- **5** reads the navigator's SP, which pays for support skills.
 
 ### On a controller
 
-Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the field, the selected point of interest (or the nearest of the current category if none is selected), after anything still being read: opening the layer does not cut speech off. While you hold them the game ignores your buttons:
+Hold **both triggers (LT and RT)** to use Arcana's shortcuts. You'll hear a tick. In the field, once speech finishes, you'll hear your selection or the nearest point in the current category. The game ignores button presses while you hold both triggers. The button names below follow the Xbox layout.
 
 - D-pad left / right: Previous / next category
 - D-pad up / down: Previous (nearer) / next (farther) point of interest
-- In a battle, the D-pad is your party instead, as 1 to 4 on the keyboard: up the first slot (you), right the second, down the third, left the fourth; each press of the same direction says the next part. A says the navigator's SP
-- A: Walk to the selected point (again, or push the left stick, to stop)
+- In battle, use the D-pad to check your party. Up selects you, Right the second slot, Down the third and Left the fourth. Repeat a direction to hear the next detail. A reads the navigator's SP.
+- In the field, A walks to the selected point. Press it again or move the left stick to stop.
 - B (Circle on PlayStation): Describe the title menu artwork, the area, the person talking, the Persona or Shadow in focus, or a Social Link's picture
 - X: Repeat the message, card or description, or read the focused menu item, like Backslash.
-- Y: Where am I
+- Y: Hear the date, location and objective, like Slash
 - LB: Social stats
 - RB: Social Links
 - L3: Party
@@ -84,9 +117,15 @@ Hold both triggers (LT and RT) for the mod's keys. You hear a tick and, in the f
 
 A single trigger waits up to 50 milliseconds by default for the other trigger. If both are held during that time, only the mod layer opens. A quick tap acts as soon as you release it. Holding a trigger past the delay starts its usual action. Pulling the other trigger later still opens the layer, but the first action may already have started.
 
-In top-down mode (always on while you walk freely), the right stick no longer turns the camera while you walk. Push it toward a direction (up is north) to snap to the nearest point of interest that way: you hear its name, any status from the object list, and the distance ("Iwatodai Station, 8 meters"), and its sound repeats from where it is while you hold the stick, even with the sonar off. The point starts repeating after the route ping. Background sonar resumes when you let go. Other sonar points go quiet while you hold it. Shadow warnings and wall tones keep playing. It speaks again when another point takes over. Press RT while on a point to walk there and use it, as Shift+Period does; that press does not dash.
+#### Scan with the right stick
 
-**Filter the right stick scan.** While walking freely, hold both triggers and move the right stick. Arcana says each category as you turn. If the stick is already tilted when you open the layer, you hear the wheel directly. A menu tick means there are targets. For an empty category you hear the game's buzzer and the name followed by “empty”, for example “Shadows, empty”.
+While you can walk freely, point the right stick in a direction. Up is north. You'll hear the nearest point that way, its status and its distance, for example “Iwatodai Station, 8 meters”. After the route ping, the point's sound repeats from its location while you hold the stick, even with sonar off. When you find a different point, Arcana announces it.
+
+Press RT while pointing at a destination to walk there and use it, just like Shift+Period. This press won't dash. While you scan, other sonar sounds go quiet. Shadow warnings and wall tones keep playing. Release the stick to resume background sonar.
+
+#### Filter the right stick scan
+
+While walking freely, hold both triggers and move the right stick. Arcana says each category as you turn. If the stick is already tilted when you open the layer, you hear the wheel directly. A menu tick means there are targets. For an empty category you hear the game's buzzer and the name followed by “empty”, for example “Shadows, empty”.
 
 Release the triggers to select the last category you heard. Keep the stick tilted to hear a target in that direction immediately, or center it first to scan later. You can select an empty category too. Each new map starts on All. The D-pad list and background sonar keep their own settings.
 
@@ -110,13 +149,19 @@ Every menu (title, camp, shops, the Velvet Room, battle lists and the rest) is t
 
 Everything else (C to go back, Q and E for pages) is the game's, and if the game moves its highlight (stick, mouse, page change) the mod follows.
 
-**Item filters.** Arcana offers filters only when they can narrow the list. In categories like Skill Cards, Arcana skips "All Items" and reads the first item after the category name. F1 only lists filter controls when you can use them.
+#### Item filters
+
+Arcana offers filters only when they can narrow the list. In categories like Skill Cards, Arcana skips "All Items" and reads the first item after the category name. F1 only lists filter controls when you can use them.
 
 Cycle through All Items, Recovery (HP, SP and revival), Damage, Ailments (inflict or cure), Support (buffs, debuffs and charge effects), Protection (reflecting barriers) and Other. The list wraps, skipping effects that match every item or none. An item can appear in several filters. Up and Down move through the matches in game order. Arcana reads your position among those matches and moves the game's highlight to the same item. The on-screen list stays intact.
 
 Each filter change plays the selection tone, even when the same item stays highlighted. Each filter remembers your place while you browse. Canceling target selection returns to the same filter. Closing Items or changing the camp category with Q and E (LB and RB) clears the filter.
 
-**Details.** Every item, skill, piece of gear and setting reads its description right after its name, cost or count and position: "Mediarama, 16 SP, 2 of 2, Moderately restores party's HP." This covers the camp menu's entries and help lines; items and skills in the camp menu, in battle and in fusion inheritance; Equip's gear; skills on a Persona's status page; and Config's settings. The details keys read it again. The details keys also walk what is too long to say on every move: whoever is in focus in battle (HP, SP, ailments, affinities), a party member on the Stats list (Persona, stats, skills), and the acting member after a battle skill's description, starting from the top each time you land on a row. F1 mentions the details keys wherever a row has them.
+#### Review details
+
+When you move to an item, skill, piece of gear or setting, Arcana reads its description after the name, cost or count and position. For example, “Mediarama, 16 SP, 2 of 2, Moderately restores party's HP.” This works in camp, battle, fusion inheritance, Equip, Persona status and Config.
+
+Press Ctrl+Down or Ctrl+Up, or move the right stick down or up, to review details one line at a time. In battle you can check HP, SP, ailments and affinities for the current target, or review the acting member after a skill's description. In Stats you can check a member's Persona, stats and skills. Each new row starts at the first detail. F1 lists these controls when they're available.
 
 ### Key hints
 
@@ -150,20 +195,23 @@ F1 always gives the current screen's keys. These are not described elsewhere her
 
 ## Mod settings
 
-F2 (or triggers + View) opens the settings from anywhere; the game's Config screen lists them too. The game gets none of your keys while they are open, and while you are exploring it stands still, as under the camp menu: Shadows, characters and the field's sounds wait until you close the settings.
+Press **F2** or hold both triggers and press **View**. You can also find Arcana's settings in the game's Config menu. While settings are open, the game ignores your controls. Exploration pauses, but battles, dialogue and scenes continue.
 
-They work like any other menu: up and down choose (at either end a further press repeats the row), Home and End jump, left and right change the value (every row runs from off, or its least, at the left to on, or its most, at the right), Space or Enter (A) steps through values, F1 (Menu) opens the Controls list, and Escape, Backspace or F2 (B or View) closes (in Mod keys and Sonar volumes, Escape, Backspace and B return to the parent row). Tab and Shift+Tab (Page Down / Page Up, RB / LB) switch category, wrapping. Each row says what it does after its name, value and position. Changes are saved at once to `%LOCALAPPDATA%\Arcana\settings.ini`. The menu plays the game's own menu sounds.
+- **Tab and Shift+Tab** or **RB and LB** switch categories and wrap at either end. Page Down and Page Up also work.
+- **Up and Down** select a row. You'll hear its name, value, position and what it does. At either end, moving farther repeats the row. Home and End jump to the first and last rows.
+- **Left and Right** adjust the value from lowest to highest. Enter, Space or A cycles through the choices. Changes are saved immediately in `%LOCALAPPDATA%\Arcana\settings.ini`.
+- **F1 or Menu** opens the controls list. **Escape, Backspace or B** returns from Mod keys or Sonar volumes to its parent row, or closes settings. **F2 or View** closes settings directly.
 
-Always on, with no setting: always dash outside Tartarus, the Shadow alerts and the Shadow sight in Tartarus, sounds behind you played lower (in top-down mode, from the south), and keeping your heading through passages (see Top-down exploration).
+Arcana always keeps your heading through passages, makes sounds behind you lower, and enables Shadow alerts and sight cues in Tartarus. Outside dungeons, you dash by default.
 
-**Exploring**
+### Exploring
 
 - Points of interest range: 60 meters; 20, 40, 100 or 150
 - Same floor only: off, on. In a place with several floors (the Strip Mall, Paulownia Mall, the dorm), the points of interest list and the sonar leave out everything on the other floors; the stairs between floors stay
 - Wall tones: only while moving; off or continuous (standing still too)
 - Wall tone range: 5 meters; 1 to 10 in steps of 1
 
-**Sonar**
+### Sonar
 
 - **Sonar** is on by default. Press F3 or hold both triggers and press R3 to turn it on or off. If you used Classic or New, sonar stays on with the Classic rhythm and volume. If you turned it off, it stays off. You can still point the right stick at a destination to hear it while sonar is off.
 - Plays: the selected point only (at any distance), the list's category only, or everything nearby
@@ -175,26 +223,26 @@ Set separate levels for Exits (including doors), NPCs, Shops, Objects, Events, T
 
 Zero silences that sound in the field, when focusing a point and in Sound test. The route ping still plays. The Exits switch under Sonar still controls both doors and stairs for background sonar.
 
-**Tartarus**
+### Tartarus settings
 
 - Shadow sight range: 10 meters; 2 to 16 in steps of 2. How far from the edge of a Shadow's sight you start to hear it
 - Strike assist: off, on. In Tartarus, when you attack, you turn to the Shadow your strike can reach, whichever way it is (with no Shadow in reach, to a breakable object)
 - Relaxed Reaper rate: off, on. In Tartarus, you can stay on a floor twice as long before the Reaper comes (about six minutes on a normal floor instead of three); Fuuka's warning still comes shortly before it. Turned on while on a floor, the time left there doubles (and halves when turned off)
 - Slower Shadow reactions: off, on. In Tartarus, a Shadow that spots you waits a full second before it chases you, or before a rare Shadow runs away. The game's own wait is 0.8 seconds, and half a second for a rare Shadow
 
-**Battle**
+### Battle
 
 - Always advantage: off, on. Every battle you start by touching a Shadow begins with your advantage, as if you had struck it from behind: also when you strike it face to face and when it reaches you first. Boss and story battles stay as the game has them.
 - HP and SP at each turn: off, on. Each turn says the acting member's HP and SP after their name. Off, a turn says whose it is and the target; 1 to 4 (triggers + D-pad) read your party's HP and SP, and Backslash the whole summary. Off by default
 
-**Dialogue**
+### Dialogue
 
 - Voiced dialogue: not read (the voice plays alone), speaker's name only, read aloud. Unvoiced lines are always read. A voiced line is not read even if its voice is silent (voice volume at zero): choose read aloud then. A speaker is named only on the first of their lines in a row
 - Read voiced exploring lines: off, on. Fuuka's and the party's voiced lines while you explore (Tartarus, the full moon operations) are read aloud as their voice plays, whatever Voiced dialogue says: useful with Japanese voices. Lines in battle are not read. Off by default
 - When a line ends: off, say Next, page turn sound, message chime sound, cursor tick sound. The cue when a line waits for you to continue: on a voiced line when the voice finishes, on an unvoiced one after the reading (a sound plays as the reading begins on screen readers that can't report its end, such as NVDA)
 - Read subtitles: off, on. The screen reader reads the subtitles of movies and cutscenes. They are in the log (B) either way. Off by default
 
-**Audio description**
+### Audio description
 
 - Movies can be off, read by the narrator or read by your screen reader. The narrator lowers the movie sound while speaking. Turning Movies off also disables extended descriptions.
 - Extended movie descriptions are off by default. Turn them on for more detail at 342 moments in 28 movies across the main story and Episode Aigis. The soundtrack fades out as the movie pauses for your screen reader to describe the action, even if you chose the narrator. The fades are shorter near dialogue. Press Backslash or both triggers and X to repeat it. F1 lists the controls. Press Enter, Space or controller A to continue, even while the reader is speaking. You'll hear the same continue sound as in a 3D scene, then the soundtrack fades back in. With the game's Auto on, the movie continues after the same reading time as a 3D scene. Tab or the Menu button opens the game's pause prompt, even during a description. Follow the spoken prompt to resume or press the same button again to skip. Other movies, including openings and credits, keep your regular Movies setting.
@@ -204,7 +252,9 @@ Zero silences that sound in the field, when focusing a point and in Sound test. 
 - Each description in a 3D story scene pauses the scene like a message window, with its sounds, and your screen reader reads it; once it is said you hear "Next" (or the sound chosen in "When a line ends"), and Enter, Space or A goes on. A press also stops the reading, as it does in a message window. With the game's Auto on, it goes on by itself after about the time a screen reader takes to read it (2 seconds, or 0.06 seconds per character for a longer one). Backslash reads the description again, and F1 names the box's key. Fast-forward skips descriptions. These descriptions are in the log (B). A battle's posed moments wait the same way, with a full description: a boss's entrance (what it looks like), a big reveal mid-fight and a member's first summon; while such a box is up, Tab and the pad's Menu button do nothing. Theurgies wait the same way (see Theurgies). A battle's quick moments (a boss falling, the monorail speeding up) are read as they play
 - Story cut-ins are on by default. Turn them off to skip the brief descriptions of facial expressions before dialogue. Dialogue, full-screen pictures and 3D scene descriptions keep their own behaviour.
 
-**Volume** (sliders run from 0 to 100 percent in steps of 10)
+### Volume
+
+Use Left and Right to adjust each volume from 0 to 100 percent in steps of 10.
 
 - Master: 100 percent. Every sound the mod plays, not the game's own
 - Sonar: 50 percent. Changing it plays a sonar sound
@@ -215,26 +265,42 @@ Zero silences that sound in the field, when focusing a point and in Sound test. 
 
 If the selected device is unavailable, Arcana uses the Windows default and remembers your choice. If you stream, check the Output device row before going live. After reconnecting a device, reopen F2 to refresh the list and try the saved device again.
 
-**Controls and help**
+### Controls and help
 
 - Menu animation speed: off, 4 times, 8 times, 16 times. While a menu is up (the camp menu, the Velvet Room, shops, the save list and the other menus the mod reads), the game runs that many times faster while the menu is busy, so menus open, close and change sooner and take your keys sooner. A menu waiting for your key runs at normal speed, so idle lines (Igor's, the shopkeepers') keep their pace. The game's menu sounds still play, and the characters on screen (the hero at the fusion table, the camp's party) move at their normal speed. In battle only a menu's opening is sped, before it takes your keys: the command wheel as a turn starts (the game holds its keys for a third of a second) and the battle's lists as they open (the Theurgy list's opening took almost a second); every attack, skill and enemy action keeps its normal speed. After the fight, Shuffle Time and the victory screen are sped while they animate (the cards dealing and playing their effects, the results pages sliding in), and run at normal speed while they wait for your key. In conversations, ordinary choice lists open and close at menu speed so you can confirm sooner. The dialogue box behind the list closes at normal speed with Auto on or off. Side-by-side story choices, voices, Social Link rank cards and scenes keep their normal pace. After you end the game over poem, the fade and the list of what to do run at menu speed. 16 times by default
 - Trigger delay lets you choose Off, 25, 50 (default), 75, 100 or 150 milliseconds. It applies to game controls, menu sections, item filters and RT while scanning with the right stick. Choose a longer delay if pressing both triggers sometimes activates a single trigger first. Off makes single triggers act immediately.
 - Mod keys: Space or Enter (A) opens the list of the mod's keys, where you can change them (below)
 
-**Language**
+### Language
 
-- Language of the mod: the game's language, English, 日本語, Français, Italiano, Deutsch, Español, Português, Polski, Türkçe, Русский, 한국어, 简体中文, 繁體中文. Everything the mod says itself (menus, hints, places and portraits, the looks of Personas and Shadows, audio descriptions) in that language; the game's own text is in the game's language either way. On "the game's language" by default: the mod follows the language Steam runs the game in. In any language but English, the descriptions of the animated movies are read by your screen reader too (the narrator's voice speaks English only), so Movies shows the screen reader. Translations are in `Arcana/assets/lang`; a line with no translation is said in English
+Arcana follows the game's text language by default. To choose a different language for Arcana's menus, hints and descriptions, open **Language of the mod**. The game's own text stays in the language you selected in Steam.
 
-**Updates**
+The 13 choices are English, 日本語, Français, Italiano, Deutsch, Español, Português, Polski, Türkçe, Русский, 한국어, 简体中文 and 繁體中文.
+
+The recorded movie narrator speaks English. In other languages, your screen reader reads the descriptions. Extended movie descriptions always use your screen reader. Arcana reads any missing translation in English. The translation files are in `Arcana/assets/lang`.
+
+### Updates
 
 - The first row tells you which version you have. If you hear “Enter checks for updates”, press Enter or controller A to check. When you hear that a version is available, press Enter or A on that row to download it.
 - To hear the release notes first, move down to the “What's new” row and press Enter or A.
 - You can keep playing during the download. Return to the first row to check progress. Arcana checks the download against GitHub's checksum and unpacks it into `Arcana\update`. Once you hear that the update is downloaded, restart the game to install it. If the update fails, the installed version stays in place.
 - Check at startup is on by default. Arcana checks GitHub when the game starts and announces each new version once. You choose when to download it. GitHub sees your IP address. Arcana sends no details about you or your game. Turn this setting off to check manually.
 
-**Mod keys** lists every keyboard key of the mod as a row: what it does, then its key ("Walk to the selected point of interest, Apostrophe"). Keys that go back with Shift (Shift+Comma, Shift with a number key) are not listed: they move with their key, so if Comma becomes K, Shift+K goes back. Enter (A) on a row, then press the new key, with Shift if you like (not for a key that goes back with Shift): it is said and saved at once to `%LOCALAPPDATA%\Arcana\keys.ini`. A key another of the mod's actions already uses swaps with it (that action takes your old key, and you hear where it went). The keys the game needs (W A S D and the arrows, Space, Enter, Escape, Backspace, Tab) and Ctrl or Alt chords are refused with the game's buzz, and the row waits for another key. Escape (B) cancels. Delete (X) puts the focused key back on its default; the last row, Reset all keys to default, puts every one back. The first row, Read all keys, reads them all at once, as Shift+F1 does. Escape or Backspace (B) goes back to the settings, on Mod keys; F2 (View) closes the settings. This document names the default keys. The controller's keys (both triggers held) are fixed.
+### Mod keys
 
-**Sound test** plays each of the mod's sounds with Space or Enter (A), whatever is switched off, and says what it means: each sonar sound (and one played from behind you), the Shadow's growl (plain and hunting), the Shadow alarm and losing you, the Shadow sight sizzle (far, and at the edge) and the hum while a wall hides you, the two strike-reach rings, the four wall tones, the controller tick and the stairs' knocks.
+Open **Controls and help**, then **Mod keys**. Each row announces the action and its shortcut. The first row, Read all keys, reads the whole list like Shift+F1. Gamepad shortcuts are fixed.
+
+1. Select an action and press Enter or A. Press the new key, with Shift if you like. Arcana announces it and saves it immediately in `%LOCALAPPDATA%\Arcana\keys.ini`. If another action uses that key, the two actions swap shortcuts.
+2. Actions that use Shift to go backwards keep both directions together. For example, changing Comma to K also changes Shift+Comma to Shift+K. Choose a key without Shift for these actions.
+3. Arcana reserves W, A, S, D, the arrows, Space, Enter, Escape, Backspace, Tab and combinations with Ctrl or Alt. If you hear the game's buzzer, choose another key. Escape or B cancels.
+
+Delete or X restores the selected default. The last row, Reset all keys to default, restores every shortcut.
+
+### Sound test
+
+Press Space, Enter or A to hear a sound and what it means. Try the sonar cues, a sound from behind you, the Shadow growl and alarm, the sound of losing a Shadow, the sight sizzle and the hum when a wall hides you. You can also hear both strike cues, all four wall tones, the controller tick and the knocks for stairs.
+
+You can preview sounds even when their switches are off. If a sound is silent, check its volume.
 
 ## What is covered
 
@@ -392,20 +458,20 @@ Placed sounds shift in your ears as you walk or turn. You hear them to the left 
 
 ## Known limits
 
-See [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for translation and screen reader testing, how speech and pausing work, and what to do if a game update affects Arcana.
+See [known issues and compatibility](KNOWN_ISSUES.md) for language support, speech settings, pausing and what to do after a game update.
 
 ## Reporting bugs
 
-Please open an issue at https://github.com/ChipsAhoiMcCoy/arcana/issues with:
+[Report a problem on GitHub](https://github.com/ChipsAhoiMcCoy/arcana/issues). Tell us where you were, what you did, what you heard and what you expected. Include your Arcana version, screen reader and version, game language, and whether you used a keyboard or gamepad.
 
-- What you did, what you heard, and what you expected.
-- Your screen reader, and keyboard or controller.
-- The log, `%LOCALAPPDATA%\Arcana\arcana.log` (after a restart, the previous session is `arcana.last-play.log`). It holds what the mod spoke, including story text, and may show your Windows user name, so look it over before sharing.
+If you can, [include the log](INSTALL.md#finding-the-log). The current session is in `%LOCALAPPDATA%\Arcana\arcana.log`. After a restart, look for `arcana.last-play.log` in the same folder. **Review it before sharing.** It can include story dialogue and your Windows user name.
 
 ## Credits
 
 Arcana builds on Grim Dark by Austin Hicks and Dark Vision by Bradley Renshaw. It uses Prism, Steam Audio, Microsoft Detours and miniaudio. The movie narrator is the Kokoro voice model's af_heart voice. Thanks to the Persona 3 Reload modding community. See [CREDITS.md](CREDITS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## License
+
+Arcana is an unofficial fan project. Atlus and SEGA do not sponsor or endorse it. Arcana includes no game files. You need your own copy of the game. Persona 3 Reload and related names and characters belong to their owners.
 
 The mod's code is under the zlib license ([LICENSE](LICENSE)). Parts from other projects keep their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The license covers the mod only, not the game.

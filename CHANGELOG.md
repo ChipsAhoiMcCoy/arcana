@@ -2,7 +2,11 @@
 
 ## Unreleased
 
+- The [player guide](README.md#player-guide) now links directly to controls, settings and gameplay topics. The first-run instructions cover finding a door with the keyboard or gamepad and learning the sound cues.
+
 ## 0.15.0
+
+Arcana's first full release supports the main story and Episode Aigis, keyboard and gamepad play, and all 13 of the game's text languages.
 
 ### Controls and navigation
 
