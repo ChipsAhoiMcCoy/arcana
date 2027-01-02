@@ -16,6 +16,7 @@
 #include "log.h"
 #include "msg.h"
 #include "seh.h"
+#include "settings.h"
 #include "screens/util.h"
 #include "ue/scan.h"
 #include <format>
@@ -33,10 +34,10 @@ WeakObj g_seen;          // the actor last looked at
 float g_progress = 0;    // its slide-in progress then
 bool g_primed = false;   // the first tick after loading: a cut-in already up is not new
 
-// The self-test: each kCutins row started in turn; a row passes once tick() reads that picture.
-struct Test { bool running = false; size_t row = 0; int wait = 0; std::vector<std::string> results; };
+// The self-test starts each picture in turn. Track detection even when the player has turned speech off.
+struct Test { bool running = false; const char* result = nullptr; size_t row = 0; int wait = 0; std::vector<std::string> results; };
 Test g_test;
-int g_heard_chara = 0, g_heard_pic = 0;   // the cut-in tick() read last
+
 using Start_t = void (*)(void* vm, int chara, int pic, int a4, int a5, int side, int a7);
 using Stop_t = uint64_t (*)();
 Start_t start_fn() {
@@ -57,12 +58,12 @@ void test_tick() {
   if (g_test.row >= n) { g_test.running = false; guarded([] { stop_fn()(); }); return; }
   const auto& c = rows[g_test.row];
   if (g_test.wait == 0) {
-    g_heard_chara = g_heard_pic = 0;
+    g_test.result = nullptr;
     guarded([&] { stop_fn()(); start_fn()(nullptr, c.chara, c.pic, -1, -1, 0, 0); });
   }
-  bool heard = g_heard_chara == c.chara && g_heard_pic == c.pic;
-  if (heard || ++g_test.wait > kTestTicks) {
-    g_test.results.push_back(std::format("{} {}/{}: {}", heard ? "ok  " : "FAIL", c.chara, c.pic, c.description(dat::astrea())));
+  if (g_test.result || ++g_test.wait > kTestTicks) {
+    g_test.results.push_back(std::format("{} {}/{}: {}", g_test.result ? g_test.result : "FAIL",
+                                         c.chara, c.pic, c.description(dat::astrea())));
     ++g_test.row;
     g_test.wait = 0;
   }
@@ -94,8 +95,13 @@ void tick() {
   if (chara <= 0 || progress <= 0 || (was > 0 && progress >= was)) return;   // nothing new sliding in
   const char* text = describe(chara, pic);
   log::writef("cutin: character {} picture {}{}", chara, pic, text ? "" : " (no description)");
-  g_heard_chara = chara; g_heard_pic = pic;
-  msg::say_description(text);
+  // Track slide-ins even when muted so enabling the setting never reads a picture already up.
+  const bool enabled = settings::on(settings::CutinDescription);
+  if (enabled) msg::say_description(text);
+  if (g_test.running && g_test.row < std::size(strings::kCutins)) {
+    const auto& expected = strings::kCutins[g_test.row];
+    if (expected.chara == chara && expected.pic == pic) g_test.result = enabled ? "ok  " : "off ";
+  }
 }
 
 void register_routes() {

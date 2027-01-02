@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- You can turn off Story cut-ins under Audio description in the F2 menu. These descriptions are on by default.
 - All 41 story cut-ins now describe facial expressions without the “Close-up” introduction. In Episode Aigis, the descriptions address you directly when your face appears.
 - At Naganaki Shrine, Monetary Offering has moved from Objects (2) to Shops (6) and uses the shop sonar sound.
 - Save and Load now say “New Game Plus” and read the full slot details for a playthrough already underway. Episode Aigis completion badges also keep the slot details. Corrected translations that made a completed save sound like a command to delete data.

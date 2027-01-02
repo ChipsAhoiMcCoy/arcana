@@ -544,6 +544,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	读屏软件在动画和过场的字幕出现时朗读它们。无论如何，字幕都会留在记录中。
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	在台词之间描述动画剧情影片中的画面：由旁白语音朗读，或由读屏软件朗读。
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	在台词之间描述用游戏 3D 引擎演出的剧情场景中的画面。不重复描述：已听过的描述不再朗读，所以反复出现的场景，例如打工或吃饭，只在第一次描述。
+Describes the expression when a character's face flashes across the screen before a line of dialogue.	角色的面部特写在台词前一闪而过时，描述角色的表情。
 How loud the narrator of the animated movies is.	动画影片旁白的音量。
 Lists the mod's keys, to change them.	列出模组的按键，以便更改。
 Read all keys	读出所有按键
@@ -640,6 +641,7 @@ When a line ends	台词结束时
 Read subtitles	朗读字幕
 Movies	动画影片
 3D scenes	3D 场景
+Story cut-ins	剧情特写
 suppress repeated descriptions	不重复描述
 narrator's voice	旁白语音
 screen reader	读屏软件

@@ -763,6 +763,8 @@ inline constexpr Tr kSetSubtitles{"Read subtitles"};
 inline constexpr Tr kSetAudioDescription{"Movies"};
 inline constexpr Tr kSetTheurgyDescription{"Theurgies"};
 inline constexpr Tr kSetSceneDescription{"3D scenes"};
+inline constexpr Tr kSetCutinDescription{"Story cut-ins"};
+inline constexpr Tr kHelpCutinDescription{"Describes the expression when a character's face flashes across the screen before a line of dialogue."};
 inline constexpr Tr kSceneOnce{"suppress repeated descriptions"};
 inline constexpr Tr kDescAudio{"narrator's voice"};
 inline constexpr Tr kDescReader{"screen reader"};

@@ -544,6 +544,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Программа экранного доступа читает субтитры роликов и катсцен по мере их появления. В журнале они есть в любом случае.
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	То, что происходит на экране в анимационных сюжетных роликах, описывается между репликами: голосом рассказчика или программой экранного доступа.
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	То, что происходит на экране в сюжетных сценах на 3D-движке игры, описывается между репликами. Без повторов описаний: уже услышанное описание не читается снова, так что сцена, которая повторяется, смена на подработке или еда, описывается только в первый раз.
+Describes the expression when a character's face flashes across the screen before a line of dialogue.	Описывает выражение лица персонажа, когда перед репликой на экране на миг появляется его лицо.
 How loud the narrator of the animated movies is.	Громкость рассказчика анимационных роликов.
 Lists the mod's keys, to change them.	Список клавиш мода, чтобы изменить их.
 Read all keys	Прочитать все клавиши
@@ -640,6 +641,7 @@ When a line ends	Когда строка закончилась
 Read subtitles	Читать субтитры
 Movies	Ролики
 3D scenes	3D-сцены
+Story cut-ins	Вставки с лицами в сюжете
 suppress repeated descriptions	без повторов описаний
 narrator's voice	голос рассказчика
 screen reader	программа экранного доступа

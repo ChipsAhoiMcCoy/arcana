@@ -544,6 +544,7 @@ What tells you a line has finished and waits for you: the word Next, one of the 
 The screen reader reads the subtitles of movies and cutscenes as they appear. They are in the log either way.	Le lecteur d'écran lit les sous-titres des vidéos et des cinématiques à mesure qu'ils apparaissent. Ils sont dans l'historique de toute façon.
 What is on screen in the animated story movies is described between the lines of dialogue: by a narrator's voice, or read by the screen reader.	Ce qui est à l'écran dans les vidéos animées de l'histoire est décrit entre les répliques : par la voix d'un narrateur, ou lu par le lecteur d'écran.
 What is on screen in the story scenes played in the game's 3D engine is described between the lines. Suppress repeated descriptions: a description you have already heard is not read again, so a scene that comes back, a job shift or a meal, is described the first time only.	Ce qui est à l'écran dans les scènes de l'histoire jouées dans le moteur 3D du jeu est décrit entre les répliques. Ne pas répéter les descriptions : une description déjà entendue n'est pas relue, ainsi une scène qui revient, un service au petit boulot ou un repas, n'est décrite que la première fois.
+Describes the expression when a character's face flashes across the screen before a line of dialogue.	Décrit l'expression d'un personnage quand son visage apparaît brièvement à l'écran avant une réplique.
 How loud the narrator of the animated movies is.	Le volume du narrateur des vidéos animées.
 Lists the mod's keys, to change them.	Liste les touches du mod, pour les changer.
 Read all keys	Lire toutes les touches
@@ -640,6 +641,7 @@ When a line ends	Quand une réplique se termine
 Read subtitles	Lire les sous-titres
 Movies	Vidéos
 3D scenes	Scènes 3D
+Story cut-ins	Visages en surimpression
 suppress repeated descriptions	ne pas répéter les descriptions
 narrator's voice	voix du narrateur
 screen reader	lecteur d'écran

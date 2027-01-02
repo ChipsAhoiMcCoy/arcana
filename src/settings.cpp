@@ -134,6 +134,7 @@ static const Def kDefs[Count] = {
   // load() moves it.
   {"scene_description", strings::kSetSceneDescription, CatDescription, strings::kHelpSceneDescription, Unit::Choice, {SceneOff, SceneOnce, SceneOn}, SceneOnce,
    {strings::kOff, strings::kOn, strings::kSceneOnce}},
+  {"cutin_description", strings::kSetCutinDescription, CatDescription, strings::kHelpCutinDescription, Unit::Toggle, {0, 1}, 1},
   {"master_volume", strings::kSetMasterVolume, CatVolume, strings::kHelpMasterVolume, Unit::Percent, kPercents, 100},
   {"sonar_volume", strings::kSetSonarVolume, CatVolume, strings::kHelpSonarVolume, Unit::Percent, kPercents, 50},     // the Sonar bus
   {"wall_volume", strings::kSetWallVolume, CatVolume, strings::kHelpWallVolume, Unit::Percent, kPercents, 50},
