@@ -8,6 +8,20 @@
 using namespace p3a;
 namespace lang = p3a::core::lang;
 
+TEST_CASE("cut-ins: the shared Aigis picture uses the player's perspective in Episode Aigis") {
+  bool found = false;
+  for (const auto& c : strings::kCutins) {
+    if (c.chara == 7 && c.pic == 2) {
+      found = true;
+      CHECK(std::string(c.description(false).en).starts_with("Aigis "));
+      CHECK(std::string(c.description(true).en).starts_with("You "));
+    } else {
+      CHECK(std::string(c.description(false).en) == c.description(true).en);
+    }
+  }
+  CHECK(found);
+}
+
 TEST_CASE("lang: cultures map to the mod's languages") {
   CHECK(lang::from_culture("en") == lang::En);
   CHECK(lang::from_culture("en-US") == lang::En);

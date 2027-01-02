@@ -11,6 +11,7 @@
 // FUN_1410e21b0 (no script: its VM argument may be null) and checks each is read.
 #include "cutin.h"
 #include "core/strings.h"
+#include "dat.h"
 #include "devserver.h"
 #include "log.h"
 #include "msg.h"
@@ -61,14 +62,14 @@ void test_tick() {
   }
   bool heard = g_heard_chara == c.chara && g_heard_pic == c.pic;
   if (heard || ++g_test.wait > kTestTicks) {
-    g_test.results.push_back(std::format("{} {}/{}: {}", heard ? "ok  " : "FAIL", c.chara, c.pic, c.text));
+    g_test.results.push_back(std::format("{} {}/{}: {}", heard ? "ok  " : "FAIL", c.chara, c.pic, c.description(dat::astrea())));
     ++g_test.row;
     g_test.wait = 0;
   }
 }
 
 const char* describe(int chara, int pic) {
-  for (auto& c : strings::kCutins) if (c.chara == chara && c.pic == pic) return c.text;
+  for (auto& c : strings::kCutins) if (c.chara == chara && c.pic == pic) return c.description(dat::astrea());
   return nullptr;
 }
 }  // namespace
