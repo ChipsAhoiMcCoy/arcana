@@ -30,8 +30,6 @@ bool title_up();
 void cancel_title();
 // The review key on a box: its description said again, by the screen reader or the narrator. False: no box up.
 bool repeat_box();
-// Most recent description actually played in the current scene, for sets without a field name.
-std::string scene_description();
 // The playing movie's or scene's clock.
 Clock clock();
 void tick();                                   // every frame: follow the movie, play its descriptions

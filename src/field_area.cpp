@@ -115,8 +115,7 @@ static int dungeon_floor(int& dungeon) {
 int tartarus_floor() { int dungeon = 0; return dungeon_floor(dungeon); }
 
 static std::string area_name_now();
-// A shop or another screen with its own small set (the weapon shop's LV_F103_119, which no table names) hides the
-// hero: the place is still the one the hero walked in from, the last name read while the hero was there.
+// Scenes and shops can hide the field player. Prefer the visible room to the last field name.
 std::string area_name() {
   static std::string last;
   std::string a = area_name_now();

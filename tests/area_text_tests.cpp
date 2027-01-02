@@ -68,6 +68,28 @@ TEST_CASE("conversation sets identify the place without a field player or hit ac
 
 TEST_CASE("a room scene replaces the last field, independently of the speaker and calendar") {
   for (auto [level, title, detail] : {
+           std::array{"105_122", "Hagakure Ramen.", "ladles"},
+           std::array{"105_121", "Wakatsu Kitchen.", "Slatted"},
+           std::array{"105_112", "Wilduck Burger.", "orange"},
+           std::array{"105_111", "Bookworms.", "pendulum"},
+           std::array{"103_112", "Chagall Café.", "COFFEE"},
+           std::array{"103_113", "Be Blue V.", "Handbags"},
+           std::array{"103_114", "Mandragora.", "cushions"},
+           std::array{"103_118", "Game Parade.", "Arcade machines"},
+           std::array{"103_119", "Police Station.", "lockers"},
+           std::array{"104_111", "Screen Shot.", "popcorn"},
+           std::array{"150_113", "Screen Shot.", "popcorn"},
+           std::array{"101_110", "Auditorium.", "lectern"},
+           std::array{"101_111", "Nurse's Office.", "Metal-framed"},
+           std::array{"101_112", "Faculty Office.", "keys"},
+           std::array{"101_113", "Library.", "reading tables"},
+           std::array{"101_114", "Music Room.", "grand piano"},
+           std::array{"101_115", "Art Room.", "sculpted bust"},
+           std::array{"101_116", "Home Economics Room.", "Sewing machines"},
+           std::array{"101_122", "Classroom 2-E.", "aisles"},
+           std::array{"101_123", "Student Council Room.", "blackboard"},
+           std::array{"107_102", "Kirijo Yakushima Mansion.", "landscapes"},
+           std::array{"150_102", "Hospital Room.", "curtained window"},
            std::array{"102_122", "Junpei's Room.", "guitar"},
            std::array{"102_123", "Amada's Room.", "wire cage"},
            std::array{"102_124", "Sanada's Room.", "punching bag"},
@@ -88,7 +110,7 @@ TEST_CASE("a room scene replaces the last field, independently of the speaker an
     auto text = describe(s);
     CHECK(text.starts_with(title));
     CHECK(has(text, detail));
-    CHECK_FALSE(has(text, "Classroom"));
+    CHECK_FALSE(has(text, "Classroom 2-F"));
     CHECK_FALSE(has(text, "January"));
     CHECK_FALSE(has(text, "Daylight"));
   }

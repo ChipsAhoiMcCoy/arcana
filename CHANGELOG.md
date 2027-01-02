@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Pressing Semicolon a second time during dialogue now describes 21 more interiors, including Hagakure Ramen. If Arcana cannot identify the place, it no longer repeats an earlier scene action. Automatic scene descriptions are unchanged.
 - You can turn off Story cut-ins under Audio description in the F2 menu. These descriptions are on by default.
 - All 41 story cut-ins now describe facial expressions without the “Close-up” introduction. In Episode Aigis, the descriptions address you directly when your face appears.
 - At Naganaki Shrine, Monetary Offering has moved from Objects (2) to Shops (6) and uses the shop sonar sound.

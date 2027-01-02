@@ -44,7 +44,86 @@ constexpr const char* kVelvetRoomText =
     "with gold hands. The side walls are quilted in velvet blue. A pattern of dark points spreads across the "
     "blue carpet around a round table draped to the floor in blue cloth. A deep purple sofa with a buttoned "
     "back and curled arms faces a single chair with a back shaped like a lyre.";
+constexpr const char* kHagakureRoomText =
+    "Round red stools line the wooden counter. Strips of coloured paper listing the dishes hang above it. "
+    "Behind the counter, ladles hang against the white tiles of the kitchen. Small tables stand across the "
+    "aisle.";
+constexpr const char* kWakatsuRoomText =
+    "A green bench runs beneath the windows. Slatted wooden screens divide the tables, with wooden chairs on "
+    "the aisle side.";
+constexpr const char* kWilduckRoomText =
+    "White tables separate an orange bench from red stools. Behind a low partition, orange and white tiles "
+    "cover the wall at the counter.";
+constexpr const char* kBookwormsRoomText =
+    "Tall bookshelves line the walls. Stacks of books surround the wooden counter and crowd the cash "
+    "register. A pendulum clock hangs above the shelves.";
+constexpr const char* kChagallRoomText =
+    "Tables with blue and white checked cloths line a high-backed bench. A glowing COFFEE sign hangs above "
+    "the counter behind it.";
+constexpr const char* kBeBlueRoomText =
+    "Glass cases glow blue around the till. Handbags line a shelf above rows of jewellery. A mannequin "
+    "displays a necklace.";
+constexpr const char* kMandragoraRoomText =
+    "A low table faces a bench with red and green cushions. Green spots of light cover the wall and seats.";
+constexpr const char* kGameParadeRoomText =
+    "Arcade machines line the walls. Bright signs glow above the screens, with red stools in front.";
+constexpr const char* kPoliceStationRoomText =
+    "Posters cover the front of a wooden counter. Behind it are desks, metal lockers and rows of small "
+    "drawers.";
+constexpr const char* kScreenShotRoomText =
+    "The lobby has a chequered floor and a popcorn machine behind the counter. In the auditorium, small "
+    "lights mark the steps between rows of red and purple seats.";
+constexpr const char* kAuditoriumRoomText =
+    "Rows of blue seats face a raised wooden stage. Steps lead up to a lectern in front of a blue curtain "
+    "with gold trim.";
+constexpr const char* kNurseRoomText =
+    "Metal-framed beds stand beside a curtain. Across the room are a desk, a swivel chair and a "
+    "glass-fronted cabinet.";
+constexpr const char* kFacultyRoomText =
+    "Files and stacks of papers cover rows of desks. A board of keys hangs beside a large wall calendar.";
+constexpr const char* kLibraryRoomText =
+    "Chairs line long reading tables beside the library desk. Lamps hang above the tables.";
+constexpr const char* kMusicRoomText =
+    "A grand piano stands with its lid raised. Music stands are spaced out behind it.";
+constexpr const char* kArtRoomText =
+    "Easels and round stools surround a sculpted bust on a pedestal. Buckets stand beside the stools.";
+constexpr const char* kHomeEconomicsRoomText =
+    "Sewing machines sit on long worktables with round stools. Dress forms stand between the tables.";
+constexpr const char* kClass2ERoomText =
+    "Rows of individual desks face the front of the classroom. Narrow aisles separate the rows of "
+    "metal-framed chairs.";
+constexpr const char* kCouncilRoomText =
+    "Folding chairs line long tables beside a blackboard. A noticeboard hangs next to a window with yellow "
+    "curtains.";
+constexpr const char* kMansionRoomText =
+    "A red carpet runs between stone columns to white double doors trimmed in gold. Framed landscapes hang "
+    "on the walls.";
+constexpr const char* kHospitalRoomText =
+    "A bed with white covers stands beside a curtained window. A small cabinet and a round stool fit between "
+    "the bed and the window.";
 const Room kRooms[] = {
+    {105, 122, strings::kHagakureRoom, kHagakureRoomText},
+    {105, 121, strings::kWakatsuRoom, kWakatsuRoomText},
+    {105, 112, strings::kWilduckRoom, kWilduckRoomText},
+    {105, 111, strings::kBookwormsRoom, kBookwormsRoomText},
+    {103, 112, strings::kChagallRoom, kChagallRoomText},
+    {103, 113, strings::kBeBlueRoom, kBeBlueRoomText},
+    {103, 114, strings::kMandragoraRoom, kMandragoraRoomText},
+    {103, 118, strings::kGameParadeRoom, kGameParadeRoomText},
+    {103, 119, strings::kPoliceStationRoom, kPoliceStationRoomText},
+    {104, 111, strings::kScreenShotRoom, kScreenShotRoomText},
+    {150, 113, strings::kScreenShotRoom, kScreenShotRoomText},
+    {101, 110, strings::kAuditoriumRoom, kAuditoriumRoomText},
+    {101, 111, strings::kNurseRoom, kNurseRoomText},
+    {101, 112, strings::kFacultyRoom, kFacultyRoomText},
+    {101, 113, strings::kLibraryRoom, kLibraryRoomText},
+    {101, 114, strings::kMusicRoom, kMusicRoomText},
+    {101, 115, strings::kArtRoom, kArtRoomText},
+    {101, 116, strings::kHomeEconomicsRoom, kHomeEconomicsRoomText},
+    {101, 122, strings::kClass2ERoom, kClass2ERoomText},
+    {101, 123, strings::kCouncilRoom, kCouncilRoomText},
+    {107, 102, strings::kMansionRoom, kMansionRoomText},
+    {150, 102, strings::kHospitalRoom, kHospitalRoomText},
     {102, 122, strings::kJunpeiRoom, kJunpeiRoomText},
     {102, 123, strings::kAmadaRoom, kAmadaRoomText},
     {102, 124, strings::kSanadaRoom, kSanadaRoomText},

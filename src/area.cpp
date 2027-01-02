@@ -7,7 +7,6 @@
 // - the season, Christmas and January's decline: the calendar, on the dates DT_FldVariationSubLevelTable streams
 //   their sets; the dorm's Christmas tree is its own object (BP_F102_102_Christmas, shown or hidden by the game).
 #include "area.h"
-#include "ad.h"
 #include "flow.h"
 #include "msg.h"
 #include "core/area_text.h"
@@ -117,7 +116,7 @@ void describe() {
   std::string d = ca::describe(s);
   if (d.empty() && s.major) d = poi::area_name_of(s.major, s.minor);
   if (d.empty() && s.name != strings::kUnknownArea) d = s.name;
-  if (d.empty()) d = ad::scene_description();
+  // A scene cue can describe an earlier action. Keep the area key about the current place.
   if (d.empty()) {
     if (auto* screen = screens::current()) d = screen->describe();
     if (d.empty()) d = strings::kUnknownArea.c_str();
